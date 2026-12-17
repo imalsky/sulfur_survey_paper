@@ -1477,6 +1477,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       bins on 8 of the 10 detectors that hold them: it spreads Brackett alpha (4.05 um) into its neighbours;
     - C, each row held over its own interval: 0.02 to 1.87 / 8.0 / 2.06 ppm.
     The large errors of A sit on hydrogen lines of F stars with grazing orbits.
+  - The same test on the publication bins, which the pass bar is judged on (A only): 0.05 to 4.36 ppm rms per
+    detector. Largest bins: 19.6 ppm (HAT-P-30b, the same bin), 16.3 ppm (WASP-96b NRS2 at 4.66 um, no row
+    inside) and 13.2 ppm (WASP-96b NRS1 at 3.28 um, no row); the largest SO2 bin is 12.9 ppm (WASP-96b at
+    4.05 um, one row on Brackett alpha). WASP-96b's published bins are at R = 300, with errors of 150 ppm or
+    more, so the term is under 0.1 of a bin error there.
   - The driver: `prefetch_ld.py` writes the host's interpolated model and Eureka! reads it as a custom grid.
     The written model equals ExoTiC-LD's public trilinear interpolation (a driver test); its coefficients
     equal the grid study's to 1e-8; all 13 hosts are written and a star off the grid is refused. A band with

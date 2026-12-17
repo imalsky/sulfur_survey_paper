@@ -1,6 +1,6 @@
 #!/bin/bash
 # Write each host's interpolated model with the driver's prefetch_ld.py, then run band_rows.py on every bins file
-# of the ten G395 visits (science and publication grids), stagger_truth.py on every science bins file, and
+# of the ten G395 visits (science and publication grids), stagger_truth.py on the same files, and
 # depth_response.py. usage: run.sh WORKDIR CPUS
 set -eu
 P=/home/imalsky/VULCAN_Project/sulfur_survey_paper
@@ -21,7 +21,7 @@ while read -r t feh teff logg mode per; do
             b=$P/data/inhouse_reductions/$t/$det/bins_$v.txt
             [ -f "$b" ] || continue
             echo "$t-$det-$v $b $W/models/$t.txt $L $mode"
-            [ "$v" = sci ] && echo "$t-$det-sci $L $W/models/$t.txt $b $mode $feh $teff $logg \
+            echo "$t-$det-$v $L $W/models/$t.txt $b $mode $feh $teff $logg \
 $P/data/inhouse_reductions/$t/orbit.json $det $per" >> "$W/truth_jobs.txt"
         done
     done
