@@ -1501,8 +1501,22 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       and slope -0.4 +- 0.3 ppm/um; the sloped table gives offset -0.1 +- 0.2 ppm, slope +0.3 +- 0.3 ppm/um
       and amplitudes 1.000 +- 0.015 and 0.995 +- 0.006. So the refitted orbit moves a recovered depth by under
       2 ppm.
-  - Owed (`todo.md`): WASP-15b (G395H, both detectors), running.
-  - Verdict: WORKED on WASP-166b (G395M): every injected change returns within 2 ppm and 1 ppm/um.
+  - WASP-15b (G395H, both detectors, 30 bins each; driver at `fb124ad`, three runs from one new download of 41
+    to 49 minutes each; `results/w15_*`):
+    - The unchanged visit returns the production spectra of both detectors and the orbit exactly.
+    - A flat +200 ppm, the orbit refitted: NRS1 offset +0.4 +- 0.3 ppm and slope -0.1 +- 1.1 ppm/um (scatter
+      of the bins 1.6 ppm, largest 3.6 ppm); NRS2 offset -0.5 +- 0.5 ppm and slope -0.4 +- 1.3 ppm/um (2.7 ppm,
+      largest 5.7 ppm).
+    - The sloped table, the orbit refitted: NRS1 (3.9 to 50.1 ppm, no feature on it) offset +0.2 +- 0.3 ppm and
+      slope -0.7 +- 1.1 ppm/um; NRS2 (57.1 to 225.4 ppm) offset -0.2 +- 0.6 ppm, slope -2.5 +- 1.5 ppm/um,
+      feature amplitudes 0.953 +- 0.034 (71.5 of 75.0 ppm) and 0.992 +- 0.012 (148.9 of 150.0 ppm).
+    - With the orbit of the unchanged run: flat +200 ppm gives -0.4 +- 0.3 ppm and -0.8 +- 1.1 ppm/um (NRS1),
+      -1.3 +- 0.3 ppm and +0.4 +- 0.9 ppm/um (NRS2); the sloped table gives 0.0 +- 0.3 ppm and
+      -0.5 +- 0.9 ppm/um (NRS1), -0.6 +- 0.5 ppm and -0.2 +- 1.2 ppm/um with amplitudes 0.986 +- 0.028 and
+      0.999 +- 0.010 (NRS2).
+  - Verdict: WORKED on both visits (G395M and G395H): every injected change returns within 2 ppm in the offset,
+    4 ppm in a feature and 2.5 ppm/um in the slope, against limits of 10 ppm and 5 ppm/um. The largest slope,
+    -2.5 +- 1.5 ppm/um on WASP-15b NRS2, is 1.7 of its own error and goes to -0.2 with the unchanged orbit.
 - **Limb-darkening grid: Stagger at the nearest node against MPS-ATLAS, 15 hosts and 36 visit-modes** [M,
   `records/reduction_checks/ld_grids/`: `coverage.py`, `coeffs.py`, `bias.py`, `survey_setup.py` with their tables and
   logs; an independent recomputation of 5 visit-modes in `review/` agrees to 0.1 ppm].

@@ -1,0 +1,12 @@
+bins 30; expected change 57.1 to 225.4 ppm, mean 117.4 ppm; recovered mean 116.8 ppm
+recovered minus expected: mean -0.6 ppm, standard deviation 2.7 ppm, largest 6.6 ppm
+fit offset -0.17 +- 0.63 ppm at 4.456 um
+fit slope -2.46 +- 1.46 ppm/um
+fit residuals: standard deviation 2.68 ppm
+feature_4.05um: amplitude 0.953 +- 0.034, recovered peak +71.5 +- 2.5 ppm of +75.0 ppm injected
+feature_4.30um: amplitude 0.992 +- 0.012, recovered peak +148.9 +- 1.8 ppm of +150.0 ppm injected
+pass: |offset| <= 10 ppm
+pass: |slope| <= 5 ppm/um
+pass: feature_4.05um: |amplitude - 1| x peak <= 10 ppm
+pass: feature_4.30um: |amplitude - 1| x peak <= 10 ppm
+PASSED
