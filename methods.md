@@ -159,8 +159,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 
 - Each detector and each visit is fitted alone, as BOWIE-ALIGN does. Its white-light fit gives the mid-transit
   time, a/R* and inclination, which are fixed in its spectral fits.
-- All orbits are circular. Only TOI-1130b has a measured eccentricity (0.05); a circular fit of it changes a
-  depth by under 0.1 ppm [M].
+- All orbits are circular. Three planets have a measured eccentricity: TOI-1130b (0.05), WASP-107b (0.05 +- 0.01,
+  Welbanks et al. 2024) and GJ 3470b (0.024 +- 0.012, Beatty et al. 2024). A circular fit of TOI-1130b changes a
+  depth by under 0.1 ppm [M]; the other two are not measured yet.
 - The baseline is a line in time, with an exponential ramp where it lowers the white-light BIC by more than 10.
   The ramp's time scale is then fixed in the spectral fits and its amplitude fitted per bin.
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
