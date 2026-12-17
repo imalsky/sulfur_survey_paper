@@ -101,4 +101,5 @@ planets are deleted.
 19. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
     the error scaled by the scatter, starts an investigation and does not fail the visit. After the queue.
 20. **Injection into the raw ramps** (an outside review): a flat +200 ppm and a sloped spectrum with two
-    features added to WASP-166b and WASP-15b, recovered within 10 ppm and 5 ppm/um. The tool passes its Stage 1 proof; a first full run is going.
+    features added to WASP-166b and WASP-15b, recovered within 10 ppm and 5 ppm/um. The tool passes its
+    Stage 1 proof; a first full run is going.
