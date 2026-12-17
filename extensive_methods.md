@@ -391,8 +391,19 @@
     reported and does not decide alone: from 5 to 10 um the published WASP-39b reductions differ pairwise by a
     median of 0.46 (Eureka!, SPARTA), 0.59 (Eureka!, Tiberius) and 0.48 sigma (SPARTA, Tiberius), and the four
     published HD 209458b spectra by 0.26 to 0.57 [I, an outside review of the draft recipe].
-  - MIRI decorrelation against trace position and width: the baseline and 15 of 16 public MIRI files use it;
-    the NIRSpec recipe has none. One measured run on WASP-39b decides it for every MIRI visit (owed).
+  - MIRI decorrelation against trace position and width: none, for every MIRI visit. The baseline and 15
+    of 16 public MIRI files use it and the NIRSpec recipe has none; the run on WASP-39b decided it. Without
+    the terms the 5-10 um depths move by 7 ppm rms (at most 0.08 sigma), and BIC prefers the fit without
+    them in white light (by 7.5) and in 25 of 28 channels, none the other way [M, `notes.md` "MIRI pilot"].
+  - MIRI Stage 3 gain: the gain file the jwst pipeline itself used, named in the Stage 3 file. Eureka! 1.4
+    cannot take the baseline's scalar 3.1, and its own lookup returns another file (`errors_found.md`
+    item 14). Depths differ by 11 ppm rms between the three gains [M, `notes.md` "MIRI pilot"].
+  - MIRI bins are cut on the wavelength map of the pinned CRDS context. A comparison with the baseline
+    record is binned on the record's older map: the two differ by up to 0.17 um at the blue end [M,
+    `notes.md` "MIRI pilot"].
+  - MIRI jump step and first group: not decided. The baseline used the two-point difference and kept the
+    first group; today's pipeline clips across integrations in files of 100 or more. Each choice moves the
+    5-10 um depths by about 50 ppm in the mean and up to 1 sigma in a bin [M, `notes.md` "MIRI pilot"].
   - A spot crossing with no published window (WASP-80b MIRI: its paper fits three spots and gives no times):
     the window is set from the residuals of our own white-light fit. The rule is written and reviewed
     before that visit is run (owed); no published reduction does this.

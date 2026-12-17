@@ -14,8 +14,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   HAT-P-12b, WASP-166b (offset +36 ppm explained, part of its slope open: "WASP-166b offset ladder"),
   HAT-P-30b, WASP-39b, HAT-P-26b, TOI-1130b and WASP-96b (offsets of +73 and +123 ppm not explained). The
   products of the other visits are older and stale until the queue reaches them. NIRCam, MIRI, SOSS: no
-  visit reduced; the SOSS baseline record is reproduced with its first pass replaced by ours ("SOSS replica",
-  "SOSS, both passes from raw data").
+  visit reduced by the driver. One pilot from raw data each for NIRCam F322W2 and MIRI (WASP-39b) matches
+  its baseline record ("NIRCam pilot", "MIRI pilot"); the SOSS baseline record is reproduced with its first
+  pass replaced by ours ("SOSS replica", "SOSS, both passes from raw data").
   PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
@@ -1062,6 +1063,68 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     published spectra, not stage by stage.
   - Not run: any Stage 5 fit. Not explained: the summary "Stage 4 MAD" line differs (4093 ppm ours, 3636 ppm
     published) although the 49 per-channel values agree exactly.
+- **MIRI pilot: WASP-39b LRS (2783/1) from raw data against the record of Powell et al. 2024 (Zenodo
+  10055845)** [M, `records/reduction_checks/baseline_miri/pilot_w39/`: `scripts/`, `logs/`, `results/`].
+  Verdict: Eureka! 1.4 with the record's settings reproduces the record's light curves; five blue bins stay
+  low and are not explained.
+  - Software: Eureka! 1.4, jwst 2.0.1, CRDS context 1535, against the record's Eureka! 0.9, jwst 1.8.3. Every
+    depth below is a least-squares fit at tolerance 1e-8, in units of the record's bin error where "err" is
+    written.
+  - Light curves at the record's 28 bins, on the record's wavelength map (`logs/compare_lc_rec.log`): rms
+    difference per point 749 ppm (0.30 err) in 5-10 um, 2369 ppm (0.24 err) in 10-12 um, 172 ppm (0.30 err) in
+    white light. Our point errors are 12 % smaller (white 21 %) at the same gain; not explained.
+  - Depths, 5-10 um, 20 bins:
+    - ours against the record's light curves, both through the same fit (`logs/fit_noyp_vs_reffit2.log`):
+      mean -7 ppm, rms 63 ppm, largest +164 ppm (0.50 err), median 0.25 err;
+    - ours against the published spectrum (`logs/fit_rec_vs_record.log`): mean -31, rms 170 ppm, median
+      0.48 err, largest -1.87 err at 8.875 um. The record's own light curves through our fit give rms 150 ppm
+      (`logs/fit_reffit2_vs_record.log`), so most of that is the fit (the record used NUTS and starry with
+      free limb darkening), not the reduction;
+    - against SPARTA and Tiberius: median 0.60 and 0.65 err.
+  - Not explained: 5.125, 5.625, 5.875, 6.125 and 6.625 um are 0.37 to 0.67 err shallower than the record's
+    light curves fitted the same way. Ruled out by a run each: reference files, Stage 3 gain, both repairs,
+    background rows, the column test, the trim, the trace terms, the wavelength column, the fit. Left: the
+    Stage 1 code (jwst 1.8.3 against 2.0.1) and Eureka! 0.9 against 1.4 in Stages 3-4; the second needs the
+    record's Stage 2 images, published for one segment only. The jump branch and the first group move the
+    same bins by +50 to +137 ppm.
+  - Stage 1-2 on the one segment the record publishes (`logs/compare_calints_seg2.log`): with today's
+    reference files the science images differ by +0.13 % on the trace and the Poisson variance by +24 %, all
+    from the reference files. With the record's gain, dark and mask files they match to 0.025 % and 96 % of
+    the record's jump flags are reproduced. The record's whole context (1045) cannot run in jwst 2.0.1.
+  - One step at a time from the record's settings, 5-10 um, mean / rms / largest (`logs/step_*.log`):
+    - jump step clipping across integrations (the jwst 2.0.1 default for 100 or more integrations in a file)
+      against the record's two-point difference: +53 / 70 / +137 ppm (1.08 err). Two-point flags 3.7 % of
+      trace pixels and 0.7 % of background pixels; clipping flags 0.53 % and 0.56 % (`logs/jump_stats.log`).
+      Threshold 6 against 7: 7 ppm rms under clipping, 37 ppm under two-point;
+    - first group dropped (the record keeps it): +42 / 63 / +135 ppm (1.06 err). It removes about 74 % of
+      two-point's trace flags;
+    - last group kept (the record drops it): +4 / 10 / +39 ppm. Two-point flags it in 94 % of pixels, so the
+      ramp fit stops before it;
+    - trace position and width terms removed: +0.2 / 7 / -16 ppm (0.08 err). BIC prefers the fit without
+      them: white light by 7.5, 25 of 28 channels by more than 10, no channel the other way
+      (`logs/bic_yp.log`);
+    - today's wavelength map against the record's: -6 / 70 / -187 ppm (1.02 err). It moves 5.00 um to 5.17 um
+      at the blue end, and 20 of 28 bins then hold different detector rows (`logs/wavelength_shift.log`);
+    - background from one row closer, as Eureka! 0.9 did: +9 / 17 / +40 ppm;
+    - 10 integrations trimmed against 9 (145 s is 9): -1 / 7 / -18 ppm;
+    - Stage 4 column test at 7 sigma: +6 / 27 / +123 ppm (0.49 err);
+    - Stage 3 gain (3.1, the CRDS file Eureka! finds, the file jwst uses): 11 ppm rms, nearly all one bin
+      (+50 ppm at 8.875 um); errors change by -25 % and -15 %;
+    - both driver repairs: at most 3 ppm.
+  - Past 10 um (`logs/red_table.log`): every arm, and the record's own light curves through our fit, keeps a
+    drop of 876 to 1008 ppm from 9-10 um to 10-12 um; the published drops are 1140 (Eureka!), 989 (SPARTA)
+    and 1230 ppm (Tiberius). No setting removes the drop or makes it. Our red end sits about 400 ppm above
+    the published Eureka! one, and so do the record's light curves through our fit: that offset is the fit.
+  - Fitter limits found on the way: least squares at tolerance 1e-6 is not converged for this model (up to
+    110 ppm, 0.37 err, in 5-10 um; 1e-8 agrees with 1e-10 to 1.2 ppm rms). At 10-12 um, with free limb
+    darkening and a ramp, least squares has several minima: light curves equal to 1 ppm give depths 585 ppm
+    apart (0.70 err), so no red-end change below that size is assigned to a setting.
+  - What Eureka! 1.4 does on MIRI: it turns the frame, so its x axis is detector rows. The Stage 4 column
+    test and `mask_columns` act on detector rows, which is right. The driver's gain-map repair is right on
+    MIRI. The driver's static-flag rule returns nothing on MIRI; turned to rows it flags rows 192-194 and
+    351-353 (11.06 and 6.86 um). The median-frame test leaves 43 of the 49 window rows untested.
+  - Cost: download 3.1 h (one segment needed a resumed download); Stage 1 1.2 min and Stage 2 0.7 min a
+    segment, Stage 3 under 1 min, the fits about 22 min on 7 CPUs; disk peak 39 GB.
 - **MIRI: fits of the published light curves** (WASP-39b, 2783/1, Zenodo 10055845, Powell et al. 2024)
   [M, `records/reduction_checks/baseline_miri/`: `run_fit.py`, `compare_spectrum.py`, `bic_white.py`, `steps.log`,
   `compare_spectrum_lsq.log`; least squares only, no sampling]. The record holds its Eureka! light curves as

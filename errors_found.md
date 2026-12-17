@@ -287,6 +287,16 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
   and Stages 3-4 still finish without an error [M, WASP-39b F322W2, arm `glbs_rxr` of
   `records/reduction_checks/baseline_nircam/pilot_f322w2/`]. Avoided: `bg_row_by_row False` is written in every
   Stage 3 file, and the NIRCam recipe has no group-level background.
+- **A scalar `gain` stops Stage 3 on MIRI:** `bright2flux.py:74` makes it a 0-dimensional array and line 118
+  asks for a two-dimensional one, so the published MIRI control files with `gain 3.1` cannot run in 1.4 [M,
+  code read; WASP-39b MIRI pilot, `records/reduction_checks/baseline_miri/pilot_w39/`].
+- **Eureka!'s own gain lookup returns a different file from the one jwst used:** with no gain key on MIRI,
+  Stage 3 converts with 5.5 e-/DN everywhere, while the images were made with a gain map of median 4.44
+  (header `R_GAIN`, `jwst_miri_gain_0042`) [M, `logs/gain_weights_crds.log`, `compare_calints_seg2.log` of
+  the same pilot]. Its lookup sends fewer header keywords than jwst does (`bright2flux.py:316-357`) [I for
+  the cause]. Size on WASP-39b: errors about 12 % too small; depths differ by 0.8 ppm rms and at most 2 ppm
+  between the two files in 5-10 um (`logs/step_crds.log`, `step_g42.log`). Avoided: the Stage 3 file names
+  the gain file.
 - **Saturation flags can be overwritten by DO_NOT_USE flags** (Eureka! issue 724, open) [I, as the search read it].
   Bears on the PRISM saturation rule only.
 - **stcal 1.22.1** "fixed logic that could turn sigma clipping off" in the jump step; the survey runs 1.22.0 [I,
