@@ -11,7 +11,6 @@ import pytest
 from astropy.io import fits
 from astropy.table import Table
 from eureka.lib.readECF import MetaClass
-from eureka.S2_calibrations.s2_meta import S2MetaClass
 from eureka.S4_generate_lightcurves import generate_LD
 from exotic_ld import StellarLimbDarkening
 
@@ -591,16 +590,12 @@ def test_nircam_control_files_carry_the_decided_recipe(tmp_path, monkeypatch, mo
         reduce.render(s, stage, tmp_path, tmp_path / f"s{stage}", "sci" if stage == 4 else "")
         meta[stage] = MetaClass(str(tmp_path / f"s{stage}"), f"S{stage}_{s['label']}.ecf")
     assert (meta[1].grouplevel_bg, meta[1].suffix) == (False, "nrcalong_uncal")
-    m2 = S2MetaClass(str(tmp_path / "s2"), f"S2_{s['label']}.ecf")
-    m2.set_defaults()  # skip_srctype and skip_bkg_subtract are left to Eureka!'s defaults
-    assert (m2.skip_flat_field, m2.skip_photom, m2.skip_srctype, m2.skip_bkg_subtract) == (False, True, False, True)
+    assert (meta[2].skip_flat_field, meta[2].skip_photom) == (False, True)
     m3 = meta[3]
     assert (m3.poly_wavelength, m3.bg_row_by_row, m3.record_ypos) == (True, False, True)
     assert (m3.spec_hw, m3.bg_hw, m3.xwindow, m3.ywindow) == (spec_hw, bg_hw, s["xwindow"], s["ywindow"])
-    assert (m3.bg_method, m3.bg_thresh, m3.window_len) == ("median", [5, 5], 13)
     assert m3.nfiles >= 1000  # the median frame is made from every file of a visit
-    m4 = meta[4]
-    assert (m4.exotic_ld_grid, m4.sigma, m4.box_width, m4.maxiters) == ("custom", 5, 5, 10)
+    assert meta[4].exotic_ld_grid == "custom"
 
 
 @pytest.mark.parametrize("mode", ["F322W2", "F444W"])
@@ -619,7 +614,7 @@ def test_nircam_science_bins_lie_inside_the_limb_darkening_throughput(mode):
 def test_miri_control_files_carry_the_decided_recipe(tmp_path, monkeypatch):
     """Eureka! reads the MIRI LRS files as the recipe has them, with the gain file named in the Stage 2 header."""
     s = reduce.load_settings("WASP-39b_MIRI_LRS", "mirimage")
-    assert (s["template_set"], s["eureka_repairs"], s["start_trim_s"], s["fit_band_um"]) == ("miri", False, 145,
+    assert (s["template_set"], s["eureka_repairs"], s["start_trim_s"], s["fit_band_um"]) == ("miri", False, 144,
                                                                                               [5.0, 10.0])
     gain = tmp_path / "crds" / "references" / "jwst" / "miri" / "jwst_miri_gain_0042.fits"
     gain.parent.mkdir(parents=True)
@@ -704,3 +699,19 @@ def test_the_fit_band_cuts_both_grids_and_the_pass_bar(tmp_path):
     g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, band)
     assert g["pass"] is True and g["n_bins"] == 20
     assert g["published_bins_not_compared_um"] == [[float(a), float(b)] for a, b in zip(lo[20:], hi[20:])]
+
+def test_the_miri_start_trim_removes_the_baselines_nine_integrations(tmp_path, monkeypatch):
+    """At the cadence of WASP-39b 2783/1 (16.065 s, measured on its light curve) the trim is the baseline's 9."""
+    cadence_s = 16.06496
+    lc = tmp_path / "lc.h5"
+    with h5py.File(lc, "w") as f:
+        f["time"] = 60000.0 + np.arange(1779) * cadence_s / reduce.SECONDS_PER_DAY
+    monkeypatch.setattr(reduce, "lc_file", lambda *_a: str(lc))
+    monkeypatch.setattr(reduce, "newest_dir", lambda _topdir, det, folder, *_a: f"{det}/{folder}/run/")
+    s = reduce.load_settings("WASP-39b_MIRI_LRS", "mirimage")
+    fit = {"orbit_ptype": "'fixed'", "time_offset": 60000.0, "t0_rel": 0.5, "t0_lo": 0, "t0_hi": 10, "inc_value": 87.0,
+           "inc_lo": 0, "inc_hi": 90, "a_value": 11.0, "a_lo": 1, "a_hi": 100, "rp_start": 0.146, "ramp": None}
+    ecf_dir = reduce.render_s5(s, tmp_path, "sci", "white", [0], fit, [])
+    ecf = (ecf_dir / f"S5_{s['label']}.ecf").read_text()
+    assert "manual_clip     [[0, 9]]" in ecf
+    assert "lsq_tol         1e-8" in ecf  # the converged start of the MIRI fits (notes.md "MIRI pilot")

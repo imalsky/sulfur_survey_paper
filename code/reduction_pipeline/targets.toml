@@ -77,7 +77,9 @@ ld_mode = "JWST_MIRI_LRS"
 template_set = "miri"
 stage3_revision = 1
 eureka_repairs = false
-start_trim_s = 145           # the baseline's 9 integrations (its Stage 5 file), as elapsed time
+# Start trim: the baseline's Stage 5 file removes 9 integrations (manual_clip [[None,9]]); at the 16.065 s cadence
+# of 2783/1 the 10th starts 144.58 s after the first, so 144 s removes those 9 and 145 s would remove 10.
+start_trim_s = 144
 fit_band_um = [5.0, 10.0]
 min_file_integrations = 100  # jwst's minimum_sigclip_groups: below it the jump step falls back to the two-point difference
 gain_from_stage1 = true      # the baseline's scalar gain cannot run in Eureka! 1.4, and its own lookup finds another file
