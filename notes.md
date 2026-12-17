@@ -1396,6 +1396,26 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   `orbit.json`]: offsets -2.5 and -14.7 ppm, median 0.185 and 0.267 sigma, no bin beyond 2 sigma, error
   ratios 0.968 and 0.923, slopes -11 +- 46 and +0 +- 45 ppm/um, shortest chains 45 and 41 autocorrelation
   times. Largest unlisted step 4.8 and 3.3 sigma in the residuals and 3.8 and 3.3 sigma in the trace screen.
+- **Injection into the raw ramps: the tool, its Stage 1 proof and the first full run** [M,
+  `records/reduction_checks/raw_injection/`: `inject_uncal.py`, `cut_uncal.py`, `make_tables.py`, `proof.py`,
+  `compare_injection.py`, the launchers, `logs/`, `results/`]. A wavelength-dependent change of transit depth
+  is multiplied into the trace rows of the raw ramps (after undoing the superbias, the background and the
+  non-linearity, then putting them back), and the visit is reduced again from raw data in a copy of the driver.
+  - Stage 1 proof (WASP-166b, the rates of a cut-out): recovered over intended 1.000167 +- 0.000046 for a 1 %
+    change over 1253 columns, 1.0012 +- 0.0015 at 200 ppm, 0.9994 +- 0.0012 on a shifted ingress; pixels off
+    the trace and the data-quality flags do not change (`logs/proof.log`, `logs/ingress.log`).
+  - First full run (WASP-166b, G395M, Stages 1-5 on the science grid, 58 bins, the orbit refitted):
+    - the unchanged visit, downloaded again, returns the production spectrum and orbit exactly (0.00 ppm in
+      every bin, the emcee fits included);
+    - a flat +200 ppm returns +200.5 +- 0.2 ppm (scatter of the bins 1.5 ppm, largest 4.1 ppm), slope
+      -0.5 +- 0.3 ppm/um; the white-light depth rises by 201.0 ppm (2906.5 to 3107.5) and the fitted orbit
+      moves from a/R* 11.429 and 88.184 deg to 11.405 and 88.154 deg (`results/w166_flat200_vs_orig.csv`).
+  - What it tests: the response of the recovered depth to a change of the true depth (background dilution,
+    non-linearity, flux-dependent extraction losses, clipping, detrending that eats a transit). What it cannot
+    see: any bias common to both runs, which cancels. A 1 % dilution would lose only 2 ppm of 200.
+  - Owed (`todo.md`): a flat +1000 ppm, the sloped table with two features, the fit with the unchanged
+    orbit, and WASP-15b; all after the limb-darkening change, since the injected law must be the fitted one.
+  - Verdict: WORKED so far (one visit, one table).
 - **Limb-darkening grid: Stagger at the nearest node against MPS-ATLAS, 15 hosts and 36 visit-modes** [M,
   `records/reduction_checks/ld_grids/`: `coverage.py`, `coeffs.py`, `bias.py`, `survey_setup.py` with their tables and
   logs; an independent recomputation of 5 visit-modes in `review/` agrees to 0.1 ppm].
@@ -1728,6 +1748,23 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   rule is coded.
 - Not clear cut, by the review: the first group, threshold 6 against 7, no trace terms for every visit, the
   neighbour rows, the blue slope.
+
+#### Raw-ramp injection tool and test design (no review file saved)
+
+- The injection is right in implementation (high confidence): one pixel followed by hand from the table to
+  the written ramp matches the file; the approximations (white radius for every channel, mid-point times, the
+  polynomial's zero point) are under 0.3 ppm at +200 ppm and under 4 ppm at +1 % [I, the review's numbers].
+  SETTLED.
+- The test measures a response, not an absolute spectrum: an additive bias cancels, and a 1 % dilution passes
+  at +200 ppm. REAL: stated in the entry, and a flat +1000 ppm variant is added to the plan.
+- The launchers stop at Stage 5 and write no spectrum and no comparison. REAL: the spectrum is exported with
+  the driver's `write_science` and compared by `compare_injection.py`; folding both into the launcher is owed.
+- Refit the injected run with the unchanged run's orbit as well, to separate the orbit's part. REAL, owed.
+- The statistic: bin means of the table ignore masked columns and flux weights (up to 2.9 ppm); the two
+  feature bands overlap, so the features should be fitted jointly with a line; the printed "rms" is a
+  standard deviation [I, the review's numbers]. REAL, owed before the sloped table is judged.
+- The resume launcher checks little (one detector, no check of the variant or of the segments), and neither
+  launcher clears old markers. REAL, small: owed with the launcher change.
 
 #### Four open points of the reductions (asked after the six passed visits; no review file saved)
 

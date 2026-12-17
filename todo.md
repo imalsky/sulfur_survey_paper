@@ -106,6 +106,7 @@ planets are deleted.
     resolution and binned down.
 17. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
     the error scaled by the scatter, starts an investigation and does not fail the visit. After the queue.
-18. **Injection into the raw ramps** (an outside review): a flat +200 ppm and a sloped spectrum with two
-    features added to WASP-166b and WASP-15b, recovered within 10 ppm and 5 ppm/um. The tool passes its
-    Stage 1 proof; a first full run is going.
+18. **Injection into the raw ramps** (an outside review): the first full run recovers a flat +200 ppm on
+    WASP-166b to +0.5 +- 0.2 ppm (`notes.md` "Injection into the raw ramps"). Owed, after the limb-darkening
+    change: +1000 ppm, the sloped table with two features, the unchanged-orbit fit, WASP-15b; then the
+    comparison folded into the launcher.
