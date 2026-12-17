@@ -31,6 +31,13 @@ PASSES = ("firstpass", "secondpass")
 CRDS_SERVER_URL = "https://jwst-crds.stsci.edu"  # the record's run_DMS.py
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
 SKIP_INTEGRATIONS = 1  # the record's create_lcurves.py leaves integration 0 out of the white-light baseline
+# Out-of-transit integrations end this long before the predicted first contact or start this long after the last
+# one. Ours: it allows for ephemeris error (extensive_methods.md "Reduction settings and their sources", SOSS).
+BASELINE_MARGIN_MIN = 15.0
+MINUTES_PER_DAY = 1440.0
+HOURS_PER_DAY = 24.0
+BJD_MINUS_BMJD = 2400000.5
+CLEAR = "CLEAR"  # the SOSS science exposure's FILTER; an F277W exposure of the same visit is not reduced
 # Step groups in run_stageN's order. A group is one run_stageN call with every other step skipped; steps that pass
 # state to the next inside run_stageN stay together (Stage 2 bad pixels and tracing).
 STAGE1_STEPS = ["DQInitStep", "SaturationStep", "SuperBiasStep", "RefPixStep", "DarkCurrentStep", "OneOverFStep",
@@ -71,12 +78,56 @@ def visit_settings(table: dict[str, Any], target: str) -> dict[str, Any]:
     return s
 
 
-def yaml_values(s: dict[str, Any], uncal_dir: Path, products: dict[str, Any]) -> dict[str, str]:
+def uncal_times(uncal_dir: Path) -> tuple[Any, Any]:
+    """Return the start and end times (BMJD_TDB, days) of every integration of the CLEAR exposure, in order."""
+    import numpy as np  # noqa: PLC0415  (not needed by the part form)
+    from astropy.io import fits  # noqa: PLC0415
+
+    rows: dict[int, tuple[float, float]] = {}
+    for f in sorted(uncal_dir.glob("*_nis_uncal.fits")):
+        with fits.open(f) as h:
+            if h[0].header["FILTER"] != CLEAR:
+                continue
+            t = h["INT_TIMES"].data
+            rows.update(zip(t["integration_number"].tolist(),
+                            zip(t["int_start_BJD_TDB"].tolist(), t["int_end_BJD_TDB"].tolist(), strict=True),
+                            strict=True))  # fmt: skip
+    if not rows:
+        raise FileNotFoundError(f"no {CLEAR} *_nis_uncal.fits files in {uncal_dir}")
+    numbers = sorted(rows)
+    if numbers != list(range(numbers[0], numbers[0] + len(numbers))):
+        raise ValueError(f"{uncal_dir}: integration numbers are not contiguous: {numbers[0]}-{numbers[-1]}, "
+                         f"{len(numbers)} found")  # fmt: skip
+    start, end = (np.array([rows[n][k] for n in numbers]) for k in (0, 1))
+    return start, end
+
+
+def baseline_integrations(s: dict[str, Any], start: Any, end: Any) -> list[int]:
+    """Return exoTEDRF's baseline_ints, [n before, -n after], from the target's ephemeris.
+
+    start, end : integration start and end times, BMJD_TDB (days). An integration is out of transit when it ends
+    BASELINE_MARGIN_MIN before the predicted first contact, or starts that long after the last. The mid-transit
+    time is t0_start_bjd when the target gives one, else the epoch of t0_bjd (period) nearest the visit's middle.
+    """
+    if "t0_start_bjd" in s:
+        tc = s["t0_start_bjd"] - BJD_MINUS_BMJD
+    else:
+        t0 = s["t0_bjd"] - BJD_MINUS_BMJD
+        tc = t0 + round((0.5 * (start[0] + end[-1]) - t0) / s["period"]) * s["period"]
+    half, margin = 0.5 * s["t14_h"] / HOURS_PER_DAY, BASELINE_MARGIN_MIN / MINUTES_PER_DAY
+    n_before = int((end < tc - half - margin).sum())
+    n_after = int((start > tc + half + margin).sum())
+    log.info("%s: mid-transit %.5f BMJD, contacts %.5f-%.5f, margin %.0f min: %d integrations before, %d after, of %d",
+             s["target"], tc, tc - half, tc + half, BASELINE_MARGIN_MIN, n_before, n_after, start.size)  # fmt: skip
+    if n_before == 0 or n_after == 0:
+        raise ValueError(f"{s['target']}: {n_before} out-of-transit integrations before and {n_after} after the "
+                         f"transit predicted at {tc:.5f} BMJD; check the ephemeris (t0_bjd, period, t14_h, "
+                         f"t0_start_bjd)")  # fmt: skip
+    return [n_before, -n_after]
+
+
+def yaml_values(s: dict[str, Any], uncal_dir: Path, baseline: list[int], products: dict[str, Any]) -> dict[str, str]:
     """Return the template's placeholder values for one pass; products holds the three first-pass inputs or None."""
-    lo, hi = s["baseline_ints"]
-    if not (isinstance(lo, int) and isinstance(hi, int) and lo > 0 and hi < 0):
-        raise ValueError(f"{s['target']}: baseline_ints {s['baseline_ints']} must be [first in-transit integration, "
-                         f"minus the integrations after egress], e.g. [95, -52]")  # fmt: skip
     crds = os.environ.get("CRDS_PATH")
     if not crds:
         raise OSError("CRDS_PATH is not set: launch through queue.sh, which sets the CRDS cache")
@@ -89,7 +140,7 @@ def yaml_values(s: dict[str, Any], uncal_dir: Path, products: dict[str, Any]) ->
             "soss_background_file": quoted(PAPER / s["soss_background_file"]),
             "soss_timeseries": quoted(products["soss_timeseries"]), "centroids": quoted(products["centroids"]),
             "outlier_maps": "None" if flags is None else json.dumps([str(f) for f in flags]),
-            "baseline_ints": json.dumps([lo, hi]), "st_teff": str(s["teff"]), "st_logg": str(s["logg"]),
+            "baseline_ints": json.dumps(baseline), "st_teff": str(s["teff"]), "st_logg": str(s["logg"]),
             "st_met": str(s["feh"]), "planet_letter": quoted(s["planet"][-1])}  # fmt: skip
 
 
@@ -174,11 +225,10 @@ def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python:
 
     s = visit_settings(table, target)
     uncal_dir = topdir / s["uncal_dir"]
-    if not list(uncal_dir.glob("*_nis_uncal.fits")):
-        raise FileNotFoundError(f"{target}: no *_nis_uncal.fits files in {uncal_dir}")
     work, logs, ecf = topdir / "exotedrf", topdir / "logs", topdir / "ecf" / "soss"
     if work.exists():
         raise FileExistsError(f"earlier exoTEDRF output in {work} would mix with this run's; move it aside first")
+    baseline = baseline_integrations(s, *uncal_times(uncal_dir))
     logs.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, **ONE_THREAD, CRDS_CONTEXT=s["crds_context"], CRDS_SERVER_URL=CRDS_SERVER_URL,
                MPLBACKEND="Agg")  # fmt: skip
@@ -186,13 +236,13 @@ def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python:
     products: dict[str, Any] = {"soss_timeseries": None, "outlier_maps": None, "centroids": None}
     for name in PASSES:
         t0 = time.time()
-        yaml = render_yaml(yaml_values(s, uncal_dir, products), ecf / f"{name}.yaml")
+        yaml = render_yaml(yaml_values(s, uncal_dir, baseline, products), ecf / f"{name}.yaml")
         spectra = run_pass(name, yaml, work / name, name == "firstpass", part_cmd, env, logs)
         log.info("%s done in %.0f s: %s", name, time.time() - t0, spectra)
         if name == "firstpass":
             out = work / name
             lc = out / "white_lcurve_order1.npy"
-            np.save(lc, white_light_estimate(spectra, s["baseline_ints"]))
+            np.save(lc, white_light_estimate(spectra, baseline))
             flags = sorted((out / OUT / "Stage1").glob("*pixelflags.fits"))
             products = {"soss_timeseries": lc, "outlier_maps": flags,
                         "centroids": one("*_centroids.csv", out / OUT / "Stage2")}  # fmt: skip

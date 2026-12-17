@@ -72,15 +72,15 @@ def test_rendered_yaml_is_complete(tmp_path, monkeypatch):
     """Both passes fill every placeholder, and the first-pass products reach the second pass's keys."""
     monkeypatch.setenv("CRDS_PATH", str(tmp_path / "crds"))
     table = {"defaults": {"uncal_dir": "uncal", "SOSS": {"soss_background_file": "bg.npy", "stage3_revision": 1}},
-             "V": {"mode": "SOSS", "planet": "HAT-P-12b", "baseline_ints": [95, -52], "teff": 4665, "logg": 4.614,
-                   "feh": -0.2}}  # fmt: skip
+             "V": {"mode": "SOSS", "planet": "HAT-P-12b", "teff": 4665, "logg": 4.614, "feh": -0.2}}  # fmt: skip
     s = soss_stage123.visit_settings(table, "V")
     flags = [tmp_path / f"seg00{i}_pixelflags.fits" for i in (1, 2)]
     passes = {"firstpass": {"soss_timeseries": None, "outlier_maps": None, "centroids": None},
               "secondpass": {"soss_timeseries": tmp_path / "lc.npy", "outlier_maps": flags,
                              "centroids": tmp_path / "c.csv"}}  # fmt: skip
     for name, products in passes.items():
-        out = soss_stage123.render_yaml(soss_stage123.yaml_values(s, tmp_path / "uncal", products), tmp_path / name)
+        values = soss_stage123.yaml_values(s, tmp_path / "uncal", [95, -52], products)
+        out = soss_stage123.render_yaml(values, tmp_path / name)
         text = out.read_text()
         assert "$" not in text
         c = yaml.safe_load(text)
@@ -92,3 +92,18 @@ def test_rendered_yaml_is_complete(tmp_path, monkeypatch):
         else:
             assert c["outlier_maps"] == [str(f) for f in flags]
             assert c["centroids"] == str(tmp_path / "c.csv")
+
+
+def test_baseline_rule():
+    """Out of transit: ending 15 min before first contact or starting 15 min after the last, at the nearest epoch."""
+    period, t14_h, cadence_s = 3.0, 2.5, 50.0  # contacts at -+75 min, so the limits are -+90 min (5400 s)
+    t0_bjd = 2400000.5 + 60000.0 - 100 * period  # an epoch 100 periods before the visit's transit at 60000.0
+    start = 60000.0 + (-12960.0 + cadence_s * np.arange(518)) / 86400.0  # 518 integrations from 3.6 h before
+    end = start + cadence_s / 86400.0
+    s = {"target": "V", "t0_bjd": t0_bjd, "period": period, "t14_h": t14_h}
+    # ends before -5400 s: (i + 1) 50 < 7560, i <= 150; starts after +5400 s: i 50 > 18360, i >= 368
+    assert soss_stage123.baseline_integrations(s, start, end) == [151, -150]
+    shifted = {**s, "t0_start_bjd": 2400000.5 + 60000.0 + 1000.0 / 86400.0}  # a measured mid-transit wins
+    assert soss_stage123.baseline_integrations(shifted, start, end) == [171, -130]
+    with pytest.raises(ValueError, match="ephemeris"):
+        soss_stage123.baseline_integrations({**s, "t14_h": 7.0}, start, end)
