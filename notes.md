@@ -1210,10 +1210,50 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     bins). Flux and wavelength are 93 % correlated there, so an additive term such as the background cannot be
     told from a red-end effect. It is not noise: with the published model our errors are 1.02 to 1.03 of the
     published ones in every quarter of the band. It is not one bin: red bins with no masked column read
-    +20.9 +- 3.8 ppm against +6.8 +- 1.5 ppm in the blue (`mask_check.log`). The test needs Stages 2-4
-    run again (`todo.md` item 18).
+    +20.9 +- 3.8 ppm against +6.8 +- 1.5 ppm in the blue (`mask_check.log`). Stages 2-4 were then run
+    again from the archive's rate files ("WASP-166b red excess: four arms").
   - Verdict: the constant is explained and changes no result (each retrieval fits one offset a group). The
-    slope is two thirds explained; the rest is open (`errors_found.md` "Not explained yet").
+    slope is two thirds explained; the rest is split further in the next entry.
+- **WASP-166b red excess: four arms from the archive's rate files** [M,
+  `records/reduction_checks/baseline_w166/`: `run_mayo.py`, `arm_depths.py`, `arm_compare.py`, and `arms/`
+  with the launcher, the five depth tables and `arm_compare.log`]. The six rate files of today's archive
+  (jwst 3.0.0, context 1584; the paper used 1.13.3) go through Stages 2-4 twice: the published recipe (`mast`:
+  its control files, 10 hand-masked columns, median frame from all files) and the driver's (`ours`: 54 masked
+  columns). Each is run with the median frame of Stage 3 made from all six files and from the first file only
+  (`nf1`; the driver's setting is `nfiles 1`). `driver` is the production product (our Stage 1, first file).
+  Every arm is fitted by least squares with the published orbit, a line and the trace terms. Numbers are
+  means over the 104 of 128 bins that hold no masked column in any arm, in the bands 2.8-3.4, 3.4-4.0,
+  4.0-4.6 and 4.6-5.2 um.
+
+  | Difference (ppm) | 2.8-3.4 | 3.4-4.0 | 4.0-4.6 | 4.6-5.2 | Slope (ppm/um) |
+  | --- | --- | --- | --- | --- | --- |
+  | `mast`, free limb darkening, minus published | +2.6 +- 0.6 | +6.0 +- 1.4 | +9.9 +- 2.0 | +28.9 +- 3.8 | +13.8 +- 1.8 |
+  | `mast` minus `ours`, all files (the recipe of Stages 2-4) | -1.5 +- 1.3 | -1.7 +- 1.9 | -4.2 +- 2.4 | -7.2 +- 3.9 | -2.7 +- 1.9 |
+  | `mast`: all files minus first file | -7.1 +- 0.8 | -10.2 +- 1.2 | -31.7 +- 2.2 | -4.4 +- 9.8 | +1.7 +- 4.1 |
+  | `ours`: all files minus first file | -7.7 +- 0.7 | -12.1 +- 1.3 | -32.6 +- 2.1 | -6.4 +- 9.9 | +1.1 +- 4.1 |
+  | `ours`, all files, minus `driver` | -4.7 +- 0.5 | -8.8 +- 0.5 | -7.5 +- 1.2 | -12.5 +- 2.6 | -4.1 +- 1.1 |
+  | `ours`, first file, minus `driver` | +3.0 +- 1.0 | +3.2 +- 1.4 | +25.1 +- 2.3 | -6.2 +- 11.1 | -5.2 +- 4.5 |
+  | `mast` minus `driver` | -6.2 +- 1.4 | -10.5 +- 1.9 | -11.7 +- 3.0 | -19.8 +- 4.7 | -6.8 +- 2.2 |
+
+  The first row has the free coefficients; the others have the model's coefficients held fixed.
+
+  - **The published recipe reproduces the published spectrum.** What `mast` leaves against the published
+    table (row 1) is the shift of the published estimator: the 200-draw test gives +3, +9, +18 and +28 ppm at
+    3.03, 3.74, 4.46 and 5.04 um ("Limb-darkening rule test"). So no red excess is left on the published side,
+    and the archive's newer calibration does not matter at this level.
+  - **The recipes of Stages 2-4 agree** on the same rate files: under 8 ppm in every band, slope 1.4 sigma.
+  - **The median frame from the first file only makes depths deeper on these rate files:** by 7 and 11 ppm
+    below 4.0 um and 32 ppm at 4.0-4.6 um, in both recipes. Past 4.6 um the first-file arms are twice as
+    noisy (band errors 9-11 ppm against 4-6).
+  - **The production product does not show that 32 ppm.** It uses the first file too, but on our own Stage 1,
+    and sits 5 to 13 ppm above the all-files arm in every band. Why the two Stage 1 products respond
+    differently to the same setting is not known [open].
+  - **What is left of the tilt:** `mast` minus `driver` is -6.8 +- 2.2 ppm/um, about 10 ppm across the band:
+    2.7 from the recipe and 4.1 from our Stage 1 with the first-file frame, not separated.
+  - Scope: the first-file effect is measured on the archive's Stage 1 only. The same pair from raw data
+    through the driver's own Stage 1 is owed (`todo.md` item 19) before `nfiles` is judged as a setting.
+  - Verdict: WORKED as a test of the published side (no error there beyond `errors_found.md` item 17).
+    INCONCLUSIVE for ours until the driver-path pair is run.
 - **Slopes of ours minus published with the scaled error, all six passed visits** [M, from each visit's
   `compare.json` inputs; the pass bar's own slope error takes the two reductions as independent and is 2 to 7
   times larger]: WASP-15b +3 +- 19 and -53 +- 16 ppm/um (NRS2: 3.4 sigma; the published NRS2 spectrum has a false

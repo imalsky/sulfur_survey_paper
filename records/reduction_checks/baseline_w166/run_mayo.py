@@ -1,12 +1,14 @@
 """Run one Eureka! stage of WASP-166b with the control files published by Mayo et al. 2025 (Zenodo record 14503925).
 
-usage: run_mayo.py RUN_DIR STAGE ARM [lsq]
+usage: run_mayo.py RUN_DIR STAGE ARM [lsq] [KEY=VALUE ...]
   RUN_DIR  holds Stage1/ (for Stage 2) or Stage2/ (for Stage 3): the images to start from
   STAGE    2, 3, 4 or 5
   ARM      shipped (Eureka! 1.4 as released) or both (its two Stage 3 defects repaired, as the survey driver
            does); Stage 2 has no arm and takes "shipped"
   lsq      Stage 5 only: least squares in place of the published nested sampling, which takes about 40 minutes
            a channel here (2000 live points, 132 channels). Output goes to Stage5_ARM_lsq.
+  KEY=VALUE  a key of the stage's control file set to another value, for a one-setting test (printed like
+           every other change); the key must be in the published file
 
 The files are those of the constant-width reduction (v81), used as they are. Only the keys in CHANGES below are
 changed, and each change is printed. Outputs: RUN_DIR/Stage2, Stage3_ARM, Stage4_ARM, Stage5_ARM.
@@ -54,7 +56,7 @@ def newest_run(folder: pathlib.Path) -> pathlib.Path:
     return runs[-1]
 
 
-def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int, lsq: bool) -> str:
+def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int, lsq: bool, tests: dict[str, str]) -> str:
     """Write the published control file of a stage with the listed changes; return its folder."""
     tag = "" if stage == 2 else f"_{arm}"
     before = {2: "Stage1", 3: "Stage2", 4: f"Stage3_{arm}", 5: f"Stage4_{arm}"}[stage]
@@ -70,6 +72,8 @@ def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int, lsq: 
         changes["ncpu"] = str(ncpu)
     if lsq:
         changes["fit_method"] = "[lsq]"
+    changes.update(tests)
+    seen = set()
     out_dir = run / "ecf" / f"s{stage}{tag}"
     out_dir.mkdir(parents=True, exist_ok=True)
     lines = []
@@ -79,9 +83,14 @@ def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int, lsq: 
             lines.append(line)
             continue
         key, old = body[0], " ".join(body[1:])
+        seen.add(key)
         if changes[key] != old:
             print(f"S{stage}: {key} {old}  ->  {changes[key]}")
         lines.append(f"{key}    {changes[key]}")
+    if missing := set(tests) - seen:
+        raise SystemExit(
+            f"S{stage}: the published file has no key {sorted(missing)}; a test changes existing keys only"
+        )
     for key, value in ADDED.get(stage, {}).items():
         print(f"S{stage}: added {key} {value}")
         lines.append(f"{key}    {value}")
@@ -93,13 +102,15 @@ def write_control_file(run: pathlib.Path, stage: int, arm: str, ncpu: int, lsq: 
 
 def main() -> None:
     """Run the stage named on the command line."""
-    lsq = sys.argv[4:] == ["lsq"]
-    if len(sys.argv) not in (4, 5) or sys.argv[3] not in ("shipped", "both") or (len(sys.argv) == 5 and not lsq):
+    extra = sys.argv[4:]
+    lsq = extra[:1] == ["lsq"]
+    tests = dict(a.split("=", 1) for a in extra[lsq:] if "=" in a)
+    if len(sys.argv) < 4 or sys.argv[3] not in ("shipped", "both") or len(tests) != len(extra) - lsq:
         raise SystemExit(__doc__)
     run, stage, arm = pathlib.Path(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
     if lsq and stage != 5:
         raise SystemExit("lsq applies to Stage 5 only")
-    ecf_dir = write_control_file(run, stage, arm, len(os.sched_getaffinity(0)), lsq)
+    ecf_dir = write_control_file(run, stage, arm, len(os.sched_getaffinity(0)), lsq, tests)
     if stage == 3 and arm == "both":
         sys.path.insert(0, str(DRIVER))
         import reduce
