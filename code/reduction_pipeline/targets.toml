@@ -16,8 +16,10 @@ uncal_dir = "uncal"
 ncpu = 18                    # CPUs of one queue lane (LANES in queue.sh)
 exotic_ld_direc = "data/reduction_reference_files/exotic_ld_data"
 nwalkers = 50
-nsteps = 3000                # walkers, steps and burn-in of the white-light and channel fits: the HAT-P-30b paper's
-nburn = 1000
+# Walkers, steps and burn-in of the white-light and channel fits: the HAT-P-30b paper's 50 walkers, with twice its
+# 3000 steps (ours), so that every kept chain is over 20 autocorrelation times (WASP-94Ab NRS2 was 15 at 2000 kept).
+nsteps = 6000
+nburn = 2000
 tilt_events = []
 spot_windows = []            # spot-crossing windows to remove, each {start_bmjd, end_bmjd, source} (BMJD_TDB)
 a_lo_frac = 0.6

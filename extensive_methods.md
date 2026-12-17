@@ -783,8 +783,9 @@ measured; the HAT-P-30b file has 10).
     variance) [M, code read], and real light curves are about 1.3 times noisier.
   - The retrieval adds no further inflation.
   - Every published BOWIE-ALIGN fit file in hand has the same multiplier free [M].
-- The fits of the current driver use emcee with 50 walkers, 3000 steps and 1000 burn-in steps, for the
-  white-light and the channel fits [M, `code/reduction_pipeline/targets.toml`].
+- The fits of the current driver use emcee with 50 walkers, 6000 steps and 2000 burn-in steps, for the
+  white-light and the channel fits [M, `code/reduction_pipeline/targets.toml`]; the products on disk were made
+  with 3000 and 1000, and every visit is refitted with the longer chain (decided).
   - These are the values of the HAT-P-30b paper, which states them for the white-light fit. Using them for the
     channels is our choice.
   - The WASP-15b baseline files have 50 walkers, 1000 steps and 500 burn-in. Under the baseline rule this is a
@@ -1576,7 +1577,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | Prior on Rp/R*, white and spectroscopic fits | Normal, N(catalogue Rp/R*, 0.01) | F for the form and width; C for the centre (the files hold a rounded catalogue value) |
 | Priors on the orbit in the white-light fit | uniform; bounds in "Survey reductions" | C |
 | Starting values | pscomppars: P, T0, a/R*, inc, Rp/Rs | P |
-| Walkers, steps, burn-in | 50, 3000, 1000, for white and spectroscopic fits | R for white; C for spectroscopic (the paper gives none) |
+| Walkers, steps, burn-in | 50, 6000, 2000, for white and spectroscopic fits: the paper's walkers, twice its steps so every kept chain is over 20 autocorrelation times (WASP-94Ab NRS2 was 15 at 2000 kept); products made before this change used 3000 and 1000 | R (walkers), ours (steps) |
 | ncpu (emcee) | 1 | C (a 32-process pool ran at the same speed, about 30 steps/s) |
 
 ### Wall time and disk
