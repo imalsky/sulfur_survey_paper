@@ -926,12 +926,12 @@ measured; the HAT-P-30b file has 10).
       [M, outside review, `notes.md` "Outside reviews: reductions" "Automatic step search on white-light
       residuals"]. The review calls
       it a sensitivity, not evidence of real jumps.
-    - The level jumps above are from the archive's quick-look spectra. On our reductions no step is
-      significant at either boundary: the largest is +62 +- 28 ppm (NRS1 white, 1.3 to 2.2 sigma). The three exposures are the baseline before, the transit and the
-      baseline after, so two free steps are close to a change of depth and triple the depth errors
-      (`notes.md` "Steps at TOI-1130b's exposure boundaries"). No paper names an event there, so by the rule
-      no step is fitted. An offset between the exposures of up to about 30 ppm (60 ppm on NRS1) cannot be told
-      from depth; a part of it that changes with wavelength would tilt the spectrum.
+    - The level jumps above are from the archive's quick-look spectra. On our reductions no step is significant at
+      either boundary: the largest is +62 +- 28 ppm (NRS1 white, 1.3 to 2.2 sigma). The three exposures are the
+      baseline before, the transit and the baseline after, so two free steps are close to a change of depth and triple
+      the depth errors (`notes.md` "Steps at TOI-1130b's exposure boundaries"). No paper names an event there, so by
+      the rule no step is fitted. An offset between the exposures of up to about 30 ppm (60 ppm on NRS1) cannot be
+      told from depth; a part of it that changes with wavelength would tilt the spectrum.
   - No paper uses an automatic rule to stop a visit. One paper locates a known event automatically: the ExoTEP
     fit of Alderson et al. 2023 searched a running median of Eureka!'s `ydriftwidth` (the trace width) for the
     largest offset [M, `records/reduction_recipe_notes/downloads/2211.10488.txt`, Fitting pipeline 5]. We also
