@@ -11,9 +11,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   visits used as published until their mode passes (`methods.md` "The 13 planets"). WASP-94Ab and Kepler-12b
   left the sample for limb asymmetry ("Sample selection").
 - Reductions: only G395H and G395M have run. At Stage 3 revision 4, six visits pass their bars: WASP-15b,
-  HAT-P-12b, WASP-166b (offset +36 ppm, explained: "WASP-166b offset ladder"), HAT-P-30b, WASP-39b and HAT-P-26b. The products
-  of the other visits are older and stale until the queue reaches them. NIRCam, MIRI, SOSS: no visit reduced; the SOSS
-  baseline record is reproduced ("SOSS replica"). PRISM is dropped ("PRISM baseline form").
+  HAT-P-12b, WASP-166b (offset +36 ppm, explained: "WASP-166b offset ladder"), HAT-P-30b, WASP-39b and
+  HAT-P-26b. The products of the other visits are older and stale until the queue reaches them. NIRCam, MIRI,
+  SOSS: no visit reduced; the SOSS baseline record is reproduced ("SOSS replica"). PRISM is dropped ("PRISM
+  baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
   removes a constant offset (NRS2; NRS1 is being redone). The cause is the jwst cosmic-ray step at threshold
@@ -1024,14 +1025,14 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The estimator: the published table is a posterior median. Sampling the published model with its priors
     (emcee, 32 walkers, 2500 steps) reads 6.5 ppm below least squares in the weighted mean: +8.0 ppm, scatter
     16.3 ppm after the offset, error ratio 1.02. Free coefficients sit at a bound in 51 (u1) and 38 (u2) of
-    the 128 least-squares fits, so the median depends on the prior's edges.
+    the 128 least-squares fits, so the median depends on the prior's edges [I].
   - What is left, +8.0 ppm, is in the light curves. Our Stage 1 was measured at +4.8 ppm ("WASP-166b
     replicas"); the other 3 ppm (our Stage 2-4 settings, and the published recipe as run here) is not separated.
   - The two orbits are one choice too. Mayo et al. 2025 (Table 12) hold the orbit of their own white-light fit
     of this visit, with limb darkening free: a/R* 11.57 +0.12/-0.11, 88.39 +0.16/-0.15 deg. Our white light
     curve gives 11.606 +- 0.120 and 88.433 +- 0.166 deg with u1 and u2 free, and 11.423 +- 0.100 and
-    88.176 +- 0.122 deg with the model's coefficients. So about 29 of the 36 ppm follow from fitting limb
-    darkening or holding it at the model.
+    88.176 +- 0.122 deg with the model's coefficients. So 22 ppm, and with the estimator about 29 of the 36
+    ppm, follow from fitting limb darkening or holding it at the model.
   - Which is closer to the truth is not settled. The white light curve prefers stronger limb darkening than the
     Stagger node (u1 + u2 0.241 against 0.194): chi-square falls by 55 of 26,861 for two parameters, which is
     18 after the error multiplier and about 6.5 after the correlated-noise ratio of 1.67, near 2 sigma [I].
