@@ -1961,9 +1961,9 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   limit is described as three estimated errors, and the test has a negative slope and a numerical check of
   the error. Its simulation [M, the review's own, not rerun here]: with independent errors 0.57 % of flat
   comparisons exceed 3; with a correlation of 0.3 between neighbouring bins 3.6 %; with 0.5, 10 %. The 17
-  detector fits have lag-one correlations of -0.21 to +0.17. One point is open: Eureka! builds the
-  limb-darkening bands from successive lower edges, and TOI-1130b NRS2 has gaps of up to 0.0028 um between
-  published bins (`todo.md` item 15).
+  detector fits have lag-one correlations of -0.21 to +0.17. It also names the limb-darkening bands that
+  Eureka! builds from successive lower edges where published bins have gaps (TOI-1130b NRS2, up to 0.0028
+  um): SETTLED, already measured at 0.43 ppm at most (`errors_found.md`, the Eureka! band item).
 
 #### Driver brought to the WASP-15b baseline (commits `20c397e`-`cecce67`; acted on in `bb85740`)
 
@@ -2208,7 +2208,7 @@ readings [I].
 - TOI-1130b exposure boundaries unchecked by the current screens: todo.md item 15.
 - `p7thresh` 60 against smaller values untested: todo.md item 15.
 - Orbit and limb-darkening errors: todo.md item 9. (The pass-bar slope limit is in the bar now.)
-- Limb-darkening band on gapped comparison grids (at most 0.43 ppm): todo.md item 15; edge join elsewhere: not recorded.
+- Limb-darkening band on gapped comparison grids: measured, at most 0.43 ppm; edge join elsewhere: not recorded.
 - Mode diagnostics of the two repairs (NIRCam, PRISM, SOSS, MIRI): todo.md item 2, register rows.
 - One column mask for all grids; bins under half their columns flagged: not recorded.
 - Wording: "none ran the outlier test"; "every published file agrees"; `lsq_first` source: no todo item.

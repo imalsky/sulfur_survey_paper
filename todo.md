@@ -112,8 +112,7 @@ pass bar. The retrieval files of the removed planets are deleted.
     limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Also from `errors_found.md` item 14 and
     `notes.md` "Defects found in our own work": the read-noise variance scaling, the background-row asymmetry
     and the stcal 1.22.1 fix; `.downloaded` set before `.staged`; the missing check of the point-to-point
-    scatter; the phase guard's time scales; the limb-darkening bands that Eureka! builds from successive
-    lower edges where published bins have gaps (TOI-1130b NRS2). Sort each into a fix or a note.
+    scatter; the phase guard's time scales. Sort each into a fix or a note.
 16. **Bin width at the detector's own resolution** (`notes.md` "Outside reviews: survey design"): no offset at
     twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit refitted at the detector's own
     resolution and binned down.
