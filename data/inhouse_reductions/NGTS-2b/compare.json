@@ -1,0 +1,75 @@
+{
+ "target": "NGTS-2b",
+ "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
+ "orbit": {
+  "nrs1": {
+   "t0_bjd_tdb": 2460501.8892539367,
+   "a_rs": 7.715913256412879,
+   "inc": 87.29863509064208,
+   "rp": 0.0994755064276729,
+   "scatter_mult": 1.677337717964019,
+   "steps": []
+  },
+  "nrs2": {
+   "t0_bjd_tdb": 2460501.8891294575,
+   "a_rs": 7.737181334411977,
+   "inc": 87.34297417959294,
+   "rp": 0.0989547967074254,
+   "scatter_mult": 1.5675471734888768,
+   "steps": []
+  }
+ },
+ "stage3_revision": 4,
+ "groups": {
+  "nrs1": {
+   "n_bins": 30,
+   "published_bins_not_compared_um": [],
+   "offset_ppm": -2.5132500787129484,
+   "median_abs_resid_sigma": 0.1850893418028531,
+   "fraction_beyond_2sigma": 0.0,
+   "median_error_ratio_ours_over_published": 0.9683722502043095,
+   "slope_ppm_per_um": -10.683673386462061,
+   "slope_err_ppm_per_um": 46.30758662362897,
+   "median_scatter_mult": 1.2690294613716016,
+   "shortest_chain_over_tau": 45.213219275691685,
+   "checks": {
+    "median_abs_resid_below_0.5": true,
+    "fraction_beyond_2sigma_below_0.05": true,
+    "error_ratio_in_0.7_1.4": true
+   },
+   "pass": true,
+   "published": "Fairman et al. 2026 (BOWIE-ALIGN), Tiberius R100",
+   "published_file": "data/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS1_R100.csv"
+  },
+  "nrs2": {
+   "n_bins": 30,
+   "published_bins_not_compared_um": [
+    [
+     5.1538945,
+     5.2054335
+    ]
+   ],
+   "offset_ppm": -14.690609972952906,
+   "median_abs_resid_sigma": 0.26718419911518543,
+   "fraction_beyond_2sigma": 0.0,
+   "median_error_ratio_ours_over_published": 0.9228707982766303,
+   "slope_ppm_per_um": 0.26318943577995446,
+   "slope_err_ppm_per_um": 45.14842159487112,
+   "median_scatter_mult": 1.3087983764734923,
+   "shortest_chain_over_tau": 40.70377262958756,
+   "checks": {
+    "median_abs_resid_below_0.5": true,
+    "fraction_beyond_2sigma_below_0.05": true,
+    "error_ratio_in_0.7_1.4": true
+   },
+   "pass": true,
+   "published": "Fairman et al. 2026 (BOWIE-ALIGN), Tiberius R100",
+   "published_file": "data/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS2_R100.csv"
+  }
+ },
+ "science_files": [
+  "G395H_NRS1_R100.csv",
+  "G395H_NRS2_R100.csv"
+ ],
+ "pass_all": true
+}
