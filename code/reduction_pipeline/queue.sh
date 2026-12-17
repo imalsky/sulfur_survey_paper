@@ -132,7 +132,8 @@ download_loop() {
         fi
         if kept_stage3 "$t" "$dets"; then
             say "$t Stage 3 kept on disk: no download, resume at Stage 4"
-            touch "$M/$t.downloaded" "$M/$t.staged"
+            touch "$M/$t.staged"  # before .downloaded, so that no lane sees the target without it
+            touch "$M/$t.downloaded"
             continue
         fi
         while true; do
@@ -192,6 +193,11 @@ process() {
         say "$t deleting uncal and Stage 1-2 output (Stage 3 done for $dets)"
         rm -rf "$R/$t/uncal"
         for det in ${dets//+/ }; do rm -rf "$R/$t/$det/Stage1" "$R/$t/$det/Stage2"; done
+        if [ -e "$R/$t/uncal" ]; then
+            say "$t FAILED: uncal folder still on disk after the delete"
+            echo "uncal not deleted" > "$M/$t.failed"
+            return 1
+        fi
         touch "$M/$t.staged"
     fi
     for det in ${dets//+/ }; do
@@ -203,8 +209,11 @@ process() {
     for v in sci pub; do
         step "$t" "stage5_$v" 10h "$PY" -E -s "$D/reduce.py" "$t" s5 "$v" || return 1
     done
+    local n0=0
+    [ -e "$R/$t/logs/compare.log" ] && n0=$(wc -l < "$R/$t/logs/compare.log")
     step "$t" compare 30m "$PY" -E -s "$D/compare.py" "$t" || return 1
-    grep -E '^(nrs|PASS|FAIL)' "$R/$t/logs/compare.log" | sed "s/^/    $t /" >> "$LOG"
+    # This run's lines only (the log is appended to); one line per detector, then PASS or FAIL
+    tail -n +$((n0 + 1)) "$R/$t/logs/compare.log" | grep -E '^([a-z0-9]+ \{|PASS|FAIL)' | sed "s/^/    $t /" >> "$LOG"
     date '+%F %T' > "$M/$t.done"
 }
 
