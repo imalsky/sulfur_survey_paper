@@ -1734,12 +1734,79 @@ Unmeasured: `bg_thresh` [5,5] and `window_len` 13 against E's [7,7] and 7, and l
 
 #### MIRI LRS (MIRIMAGE)
 
-Templates `templates/miri/`; mode tables `[defaults.MIRI_LRS]` and `[defaults.MIRI_LRS.mirimage]` in `targets.toml`.
-The rows below are the settings MIRI sets apart from the templates; the table of every template setting is owed.
+Templates `templates/miri/`; mode tables `[defaults.MIRI_LRS]` and `[defaults.MIRI_LRS.mirimage]` in `targets.toml`
+(`eureka_repairs = false`, `gain_from_stage1 = true`, `start_trim_s = 144`, `fit_band_um = [5.0, 10.0]`,
+`min_file_integrations = 100`). K below is the baseline record's control files (Powell et al. 2024, Zenodo
+10055845, `Eureka!_ECF_files/`, Eureka! 0.9 and jwst 1.8.3); a step is the size in `notes.md` "MIRI pilot", as
+mean, rms and largest 5-10 um depth change in ppm. Eureka! 1.4 turns the MIRI frame, so its x axis is detector
+rows (dispersion) and `ywindow` is in detector rows, `xwindow` in detector columns.
 
 | Stage | Setting | Value | Source |
 |---|---|---|---|
+| 1 | jump_rejection_threshold | 7.0 | K; decided ("Where a setting comes from"). Threshold 6: 7 ppm rms under clipping |
+| 1 | minimum_sigclip_groups | 100 (`min_file_integrations`): the jump step clips across integrations | decided: the jump step as released. K's jwst 1.8.3 had the two-point difference only; step +53, 70, +137. `reduce.py` refuses a segment file with fewer than 100 integrations (`check_segment_lengths`), where jwst would fall back to two-point |
+| 1 | skip_firstframe, skip_lastframe | True, False: the first group kept, the last dropped | K; the first group kept is decided by the maintainer. Dropping it as well: +42, 63, +135 (two-point) |
+| 1 | skip_ipc, skip_rscd; the other Stage 1 steps (group scale, DQ init, saturation, reference pixels, linearity, dark, jump, ramp fit, gain scale) | True, True; run | K |
+| 1 | skip_reset; skip_emicorr, skip_clean_flicker_noise; remove_390hz, grouplevel_bg | False; True, True; False, False | C: keys K's versions lack. The reset step runs as in jwst 1.8.3, the two newer jwst steps are skipped [I]; no group-level background, as K |
+| 1 | ramp_fit_algorithm, default_ramp_fit_weighting | 'default', default | K |
+| 1 | maximum_cores | `ncpu` of `targets.toml` | machine limit; K `ramp_fit_max_cores 'all'` |
+| 2 | skip_flat_field, skip_srctype; skip_photom, skip_extract_1d, skip_bkg_subtract, skip_wavecorr and the NIRSpec steps | False, False; True | K, with the 1.4 names `skip_imprint` and `skip_msaflagopen` |
+| 3 | xwindow, ywindow | [11, 60], [140, 393] | K |
+| 3 | spec_hw, bg_hw, bg_thresh, bg_deg, p3thresh | 5, 11, [5,5], 0, 5 | K |
+| 3 | bg_method | mean | the 1.4 spectral default; K leaves the key out. The pilot ran mean |
+| 3 | Extraction: optimal; fittype, src_pos_type, median_thresh, window_len, prof_deg, p5thresh, p7thresh, record_ypos, dqmask | meddata, gaussian, 5, 7, 3, 10, 10, True, True | K |
+| 3 | nfiles, max_memory, ncpu | 100 (every file of a visit), 0.5, `ncpu` | K, except `ncpu` (machine limit; K 16) |
+| 3 | Gain | `gainfile`: the gain file jwst used in Stage 1 (`R_GAIN` of the Stage 2 files, from the CRDS cache) | decided ("Where a setting comes from"); K's scalar 3.1 crashes Eureka! 1.4 and Eureka!'s own lookup finds another file (`errors_found.md` item 14). The three gains differ by 11 ppm rms |
+| 3 | Gain-map and median-frame repairs | off: Eureka! as released (`eureka_repairs = false`) | as NIRCam; both repairs together move the pilot by at most 3 ppm |
+| 4 | Bins | K's 0.25 um bins, cut to the fit band 5.0-10.0 um (`methods.md` "Data"): 20 bins, binned on the pinned map (jwst_1535, specwcs_0009) | L; K, `nspecchan 28` over 5-12 um. The 10-12 um bins are dropped by `write_bins` and by the pass bar |
+| 4 | Pass-bar grid | the published edges carried to the same detector rows on the pinned map (`records/reduction_checks/baseline_miri/pin_reference_edges.py`, `MIRI_LRS_Eureka_pinned.csv`) | decided ("Where a setting comes from": the comparison bins on the record's map). On the published edges, 20 of 28 bins hold other rows: -6, 70, -187 |
+| 4 | mask_columns | the static-flag rule on detector rows (`static_dq_columns` reads `DISPAXIS`): rows 192-194 and 351-353 on WASP-39b | L, T (the column rule turned to rows) |
+| 4 | mad_sigma, mad_box_width | 7, 21 | 1.4 defaults (K's Eureka! 0.9 has no such test). Step at 7 sigma: +6, 27, +123 |
+| 4 | clip_binned, sigma, box_width, maxiters | True, 5, 20, 20 | L for `sigma` (K 4); K for the rest |
+| 4 | recordDrift, correctDrift, drift_*, sub_mean, sub_continuum, highpassWidth | True, False, K's values, True, True, 10 | K |
+| 4 | Limb darkening | ExoTiC-LD, MPS-ATLAS set 1, quadratic, `exotic_ld_grid custom`, minmu 0.1, throughput JWST_MIRI_LRS | L, as G395H. K fits it free (`compute_ld False`). MPS set 1 has no rows from 10.02 to 20 um |
+| 5 | Start trim | 144 s from the first integration: 9 integrations at the 16.065 s cadence of 2783/1 | K (`manual_clip [[None,9]]`); 145 s would remove 10. 10 against 9: -1, 7, -18 |
+| 5 | lsq_tol | 1e-8 | T: at 1e-6 Powell stops up to 110 ppm short in 5-10 um; 1e-8 is within 1.2 ppm rms of 1e-10 |
+| 5 | Trace position and width terms | none | decided ("Where a setting comes from"); K uses them. Step +0.2, 7, -16 |
+| 5 | Fitter, error term, ramp, orbit | as G395H ("Survey reductions"); K: NUTS with starry and free limb darkening, neither in Eureka! 1.4 | L |
 | 5 | Orbit of a partial transit | `fixed_orbit = true` per target: a/R*, inclination and mid-transit held at the `targets.toml` values (mid-transit `t0_bjd` plus whole periods, or `t0_start_bjd`) in the white-light fit too; Rp/R*, baseline, ramp and error term fitted as usual. `white_fit.py` then needs one contact inside the data, and `manifest.py` takes the visit as a partial transit. Only HD 209458b 2667/51, with our catalogue values (a/R* 8.81, i 86.71 deg, mid-transit 2460140.48253 BJD_TDB) | L (`methods.md` "Data"); published practice in "A visit without a complete transit": Chubb et al. 2026 fix the orbit too, at a/R* 8.78 and mid-transit 2460140.48408 with no source named, so ours are kept |
+
+#### NIRISS SOSS (SUBSTRIP256, orders 1 and 2)
+
+Stages 1-3 run in exoTEDRF, not Eureka!: `soss_stage123.py` runs both passes in the exoTEDRF 2.0.0 Python (jwst
+1.12.5, `.exotedrf-env-baseline`) and `soss_to_specdata.py` writes each order as a Eureka! Stage 3 file, which the
+driver's Stage 4, `white_fit.py`, Stage 5 and `compare.py` read like any other detector (the orders are the
+detectors `order1` and `order2`). Templates `templates/SOSS/` (`run_DMS.yaml`; `S4.ecf` is the NIRSpec file with
+`s4_order` set; `S5.ecf` and `S5.epf` are the NIRSpec files); mode tables `[defaults.SOSS]`, `[defaults.SOSS.order1]`
+and `[defaults.SOSS.order2]` in `targets.toml`. H below is the baseline record (Heinke et al. 2026, HAT-P-12b
+1281/3, Zenodo 19356398, `Reduction/`: `run_DMS.yaml`, `run_DMS.py`, `create_lcurves.py`, `fit_lcurves.py`).
+
+| Setting | Value | Source |
+|---|---|---|
+| Software, Stages 1-3 | exoTEDRF 2.0.0 with jwst 1.12.5; CRDS context jwst_1293.pmap (`crds_context`), server jwst-crds.stsci.edu | M (`methods.md` "Data"); H (`run_DMS.py`) |
+| Configuration | `templates/SOSS/run_DMS.yaml`: H's `run_DMS.yaml` byte for byte except the 11 keys filled per visit below. So among others: dark current skipped; jump thresholds 15 up the ramp and 10 in time; 1/f correction `scale-achromatic` at the group and integration level; trace mask widths 40 and 70; box extraction of width 35; trace stability on; no contaminant or order 0 masks | H; a dry render against H's own files differs in none of 61 keys [M, `notes.md` "SOSS replica"] |
+| Run path | Stage 1 stops after the jump step; the ramp fit and gain scale run per segment in one process each (stcal single-process, bitwise the same slopes); the uncal files open as ramp models | H's run split (`notes.md` "SOSS replica"); `errors_found.md` item 15 (ramp models) |
+| Passes | a first pass with the three first-pass inputs (`soss_timeseries`, `outlier_maps`, `centroids`) unset, then the standard pass fed its pixel flags (written between the ramp fit and the gain scale), white light curve and trace centroids | M (`methods.md` "Data"); `notes.md` "SOSS, both passes from raw data" |
+| First-pass white light curve | order 1 summed over every column, divided by its mean over the out-of-transit integrations without integration 0 | H (`create_lcurves.py`, `first_run/make_lcurves.ipynb`) |
+| baseline_ints (out-of-transit integrations) | one rule for every visit, set in `soss_stage123.py` from the ephemeris: integrations that end more than 15 min before the predicted first contact, or start more than 15 min after the last; mid-transit `t0_start_bjd` when given, else `t0_bjd` plus whole periods; T14 `t14_h`. The numbers go to the run's log. HAT-P-12b 1281/3: [93, -44], 15.1 and 16.0 min from the predicted contacts. H's [95, -52] stop 12.2 and 4.3 min from the same contacts (8.4 and 8.1 min from its fitted mid-transit, 3.8 min earlier) | M (the rule); ours (the 15 min margin, for ephemeris error); P |
+| Background | H's `model_background256.npy` (`soss_background_file`), scaled once per integration in rows 230-250, columns 350-550 (exoTEDRF's default box), not differential | H |
+| Stellar values (wavelength calibration, `st_teff`, `st_logg`, `st_met`) | the target table's teff, logg, feh: HAT-P-12b 4650, 4.61, -0.29 | M (one source for every planet), P. H used 4665, 4.614, -0.20 (Mancini et al. 2018) |
+| planet_letter | the last letter of the target's `planet` | H |
+| Stage 3 to Eureka! | per order: columns with no wavelength, or zero flux in every integration, are dropped; sorted by wavelength, `x` the detector column; flux and error in DN/s; time BMJD_TDB (exoTEDRF's column named BJD holds BMJD); mask = not finite or exactly 0. No `data_format`, so Eureka! reads the file as custom (aperture folder `ap0_bg0`); `inst niriss` | C; flux, error, wavelength and time bitwise those of exoTEDRF [M, the HAT-P-12b check] |
+| Static-flag columns; trace-width screen | none: `masked_columns` is empty (exoTEDRF's own bad-pixel and outlier steps run); exoTEDRF writes no trace width, so `white_fit.py` runs only the residual screen | C |
+| Bins | constant R = 100: order 1 0.85-2.81 um, order 2 0.63-0.85 um; `fit_band_um` per order the same, so on the published grid only bins wholly inside are fitted and compared | L (R = 100); ranges of the H paper section 3.1 (0.85-2.83 and 0.6-0.85 um), cut to the ExoTiC-LD throughput files (SOSSo1 0.83-2.81 um, SOSSo2 0.63-1.26 um) |
+| Limb darkening | ExoTiC-LD, MPS-ATLAS set 1, quadratic, throughput JWST_NIRISS_SOSSo1 and JWST_NIRISS_SOSSo2 (`ld_mode` per order) | L, as G395H. H fits it free |
+| Other Stage 4 keys | the NIRSpec template unchanged, `mask_columns` [] | as G395H |
+| Start trim | 87 s: integration 0 at the 87.9 s cadence of 1281/3 | H (`fit_lcurves.py` line 17 masks integration 0) |
+| Spot-crossing windows | HAT-P-12b 1281/3: 60115.464605-60115.481271 BMJD_TDB, 0.4-0.8 h after H's fitted mid-transit 60115.447938 (Table A.1): integrations 165-180 of 254 | L ("Light curves"); the H paper section 5.1 names the deviation (integrations 164-179 counted without integration 0) and its record marks this window (`plots.ipynb`, `tweaks/spot_model/`). H's standard spectrum keeps these integrations |
+| Stage 5 | as G395H ("Survey reductions") | L |
+| Pass-bar references | one per order (`records/reduction_checks/new_mode_references/make_references.py`). HAT-P-12b: H's `fit_lcurves/transspec.csv` (centre and half width; the archive table has the same centres and depths and no widths) | C |
+
+WASP-166b 2062/4 is SUBSTRIP96. exoTEDRF's background step scales the whole model, at its 96-row box (rows 5-21,
+columns 5-401), so the 256-row model cannot serve it as it is. It needs a 96-row model: the SUBSTRIP96 rows of the
+256-row model, which start 10 rows up (first full-frame row 1803 against 1793; to be checked on the visit's
+headers). Order 2 does not fall on SUBSTRIP96, so `soss_to_specdata.py` must also write order 1 alone. Until both
+are done the visit is not in `queue.sh` `TARGETS`.
 
 ### Notes from the published recipes
 
