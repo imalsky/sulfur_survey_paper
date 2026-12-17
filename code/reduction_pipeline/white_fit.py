@@ -36,6 +36,7 @@ BJD_MINUS_BMJD = 2400000.5
 SEED = 1234
 PRIOR_EDGE_FRAC = 0.01  # a fitted value within this fraction of the prior width from a bound is refused
 SCREEN_WINDOW = 15  # integrations in each running median of the two screens
+SOSS_NO_WIDTH = {"skipped": "SOSS: exoTEDRF Stage 3 writes no trace width"}  # the orbit.json entry
 # Trace-width step above which a visit stops, in the units of step_sigma. The WASP-39b 1366/3 tilt event gives
 # 11.6 on NRS1 but only 3.5 on NRS2; the largest value on the eight G395 visits with no reported event is 5.7
 # (WASP-166b NRS1; each visit's orbit.json "tilt_screen"). The width alone therefore does not show that a visit has no event.
@@ -238,7 +239,10 @@ def main() -> None:
     old = [str(topdir / d / f"Stage5_{tag}") for d in dets for tag in FITS if (topdir / d / f"Stage5_{tag}").exists()]
     if old:
         raise FileExistsError(f"earlier white-light output {old} would mix with this run's; move it aside first")
-    screen = {d: tilt_screen(topdir, d, settings[d]["tilt_events"], settings[d]["stage3_revision"]) for d in dets}
+    # SOSS: exoTEDRF's Stage 3 gives no trace-width series, so only the residual screen runs (extensive_methods.md
+    # "Reduction settings and their sources", NIRISS SOSS)
+    screen = {d: SOSS_NO_WIDTH if settings[d]["mode"] == "SOSS" else
+              tilt_screen(topdir, d, settings[d]["tilt_events"], settings[d]["stage3_revision"]) for d in dets}
     (topdir / "logs").mkdir(exist_ok=True)
     cpus = sorted(os.sched_getaffinity(0))
     fits, procs = {}, {}

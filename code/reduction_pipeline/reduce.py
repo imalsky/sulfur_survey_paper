@@ -323,8 +323,10 @@ def check_segment_lengths(uncal: list[str], minimum: int) -> None:
 
 def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") -> None:
     det = s["detector"]
-    values = dict(s, topdir=str(topdir) + "/", xwindow=str(s["xwindow"]), ywindow=str(s["ywindow"]),
-                  ignore_low="None" if s["ignore_low"] < 0 else str(s["ignore_low"]))
+    values = dict(s, topdir=str(topdir) + "/")
+    if stage <= 3:  # the extraction window: SOSS has none here, its Stages 1-3 run in soss_stage123.py
+        values.update(xwindow=str(s["xwindow"]), ywindow=str(s["ywindow"]),
+                      ignore_low="None" if s["ignore_low"] < 0 else str(s["ignore_low"]))
     if stage == 1:
         values.update(inputdir=s["uncal_dir"] + "/", outputdir=f"{det}/Stage1/")
     elif stage in (2, 3):
@@ -457,6 +459,8 @@ def repair_median_frame_clip() -> None:
 
 def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     s = load_settings(target, det)
+    if stage <= 3 and s["mode"] == "SOSS":
+        raise ValueError(f"{target}: SOSS Stages 1-3 run in soss_stage123.py (exoTEDRF), not in Eureka!")
     topdir = topdir_of(target)
     ecf_dir = topdir / "ecf" / det / (f"s{stage}_{variant}" if variant else f"s{stage}")
     if stage == 4:
