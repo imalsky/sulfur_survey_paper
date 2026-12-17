@@ -151,9 +151,25 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   that only stop a visit. Record: `notes.md` "Outside reviews".
 - **Steps at TOI-1130b's exposure boundaries.** Fitted as a test in the review of the superseded step search, on
   the old reductions: median depths moved by -104 ppm (NRS1) and -3 ppm (NRS2) [M, outside review]. Not adopted: no
-  paper names an event there. Inconclusive whether a jump is real; not yet checked on the current reductions.
-  Record: `notes.md` "Outside reviews: reductions" "Automatic step search on white-light residuals";
-  `records/reduction_checks/ephem_check/`.
+  paper names an event there. Record: `notes.md` "Outside reviews: reductions" "Automatic step search on
+  white-light residuals"; `records/reduction_checks/ephem_check/`.
+  - On the current reductions [M, `records/reduction_checks/TOI-1130b_checks/gap_steps.py`, a log per
+    detector]: a step at each boundary is fitted by linear least squares about the production fit, with a
+    change of depth and a line. White light: -18 +- 26 and +62 +- 28 ppm (NRS1), -38 +- 32 and -34 +- 34 ppm
+    (NRS2). Over the 30 science bins of a detector the mean steps are -21 +- 19 and +61 +- 21 ppm (NRS1) and
+    -44 +- 27 and -32 +- 29 ppm (NRS2); the bins scatter about the mean as their errors allow (chi-square 28
+    to 40 for 29), no bin is beyond 2.6 sigma, and the largest trend with wavelength is -154 +- 76 ppm across
+    NRS1 at the second boundary. The errors are for white noise; the NRS1 white light curve has beta 1.74
+    (`white_beta.log`), so its +62 ppm step is about 1.3 sigma.
+  - Why the earlier test moved the depths: the boundaries are at points 891 and 1782 and the transit covers
+    points 918 to 1781, so the three exposures are the baseline before, the transit and the baseline after.
+    Two free steps are then close to a change of depth: they raise the white depth error from 8.5 to 25 ppm
+    (NRS1) and from 10.5 to 30 ppm (NRS2), and a bin's from 34 to 99 and from 51 to 148 ppm (medians). The
+    depth moves by -41 ppm (NRS1 white; bins: median -66, sd 116) and -1 ppm (NRS2; -5, sd 134), inside
+    those errors.
+  - Verdict: no step is detected, and none is fitted (the rule: a step only where a paper identifies an event).
+    Stated limit: an offset between this visit's exposures of up to about 30 ppm cannot be told from depth;
+    one that is constant over a detector goes into that detector's fitted offset in the retrieval.
 - **Removing one integration of the WASP-39b tilt event.** The first six reductions removed only 270. Changed to
   three (270-272), as Alderson et al. 2023; the bin scatter against the shared-orbit run rose from 0.10 to 0.19
   sigma [M]. Commit `7ed5379`. Record: `notes.md` "Reduction checks: results" (WASP-39b).
@@ -1843,8 +1859,9 @@ Contents from each record's page or description only [I].
 - Exclusions left WASP-96b searchable only at 30-35 of 152; TOI-1130b gaps (891, 1782) excluded [I]. Injected
   jumps of -100 to -500 ppm escaped and biased depths +49 to +169 ppm; -2500 ppm on WASP-96b gave -207 ppm [I].
   REAL: the method failed (notes.md "An automatic step search").
-- Steps fitted at TOI-1130b's two gaps moved median depths -104/-3 ppm [I]. REAL and open, todo.md item 15: whether
-  the current screens see them is not checked (extensive_methods.md "Tilt events").
+- Steps fitted at TOI-1130b's two gaps moved median depths -104/-3 ppm [I]. REAL, measured on the current
+  reductions: no step is detected (largest +62 +- 28 ppm, NRS1 white), and the boundaries sit at first and
+  last contact, so free steps are close to a change of depth ("Steps at TOI-1130b's exposure boundaries").
 - Integration 270 partly affected (+1189/+978 ppm); masking it moved depths +13.3/+10.5 ppm [I]. REAL and fixed:
   three integrations removed (`7ed5379`).
 - WASP-39b spectra without the tilt step are 379/347 ppm shallower [I]: evidence that the step matters.
@@ -2316,7 +2333,7 @@ readings [I].
 - Correlated-noise ratio not computed by the driver: closed. It is listed by the record script for every
   fitted bin of the nine reduced visits, and the docs say where it comes from.
 - `listed_event_sigma` and the screen limits untested: todo.md item 15. No contact exclusion: no todo item.
-- TOI-1130b exposure boundaries unchecked by the current screens: todo.md item 15.
+- TOI-1130b exposure boundaries: closed, measured ("Steps at TOI-1130b's exposure boundaries").
 - `p7thresh` 60 against smaller values untested: todo.md item 15.
 - Orbit and limb-darkening errors: todo.md item 9. (The pass-bar slope limit is in the bar now.)
 - Limb-darkening band on gapped comparison grids: measured, at most 0.43 ppm; edge join elsewhere: not recorded.
