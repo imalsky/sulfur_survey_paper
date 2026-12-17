@@ -167,9 +167,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     (NRS1) and from 10.5 to 30 ppm (NRS2), and a bin's from 34 to 99 and from 51 to 148 ppm (medians). The
     depth moves by -41 ppm (NRS1 white; bins: median -66, sd 116) and -1 ppm (NRS2; -5, sd 134), inside
     those errors.
-  - Verdict: no step is detected, and none is fitted (the rule: a step only where a paper identifies an event).
-    Stated limit: an offset between this visit's exposures of up to about 30 ppm cannot be told from depth;
-    one that is constant over a detector goes into that detector's fitted offset in the retrieval.
+  - Verdict: INCONCLUSIVE, not significant. The largest step, at the boundary at last contact on NRS1, is 1.3
+    to 2.2 sigma; the white light curve and the bins are one signal seen twice, since the bins share the
+    white light curve's correlated noise. No step is fitted (the rule: a step only where a paper identifies
+    an event). Stated limit: an offset between this visit's exposures of up to about 30 ppm (60 ppm on NRS1)
+    cannot be told from depth. Its constant part goes into the detector's fitted offset in the retrieval; a
+    part that changes with wavelength would tilt the NRS1 spectrum (the trend above is 2.0 sigma). Not clear
+    cut: `todo.md`, decisions.
 - **Removing one integration of the WASP-39b tilt event.** The first six reductions removed only 270. Changed to
   three (270-272), as Alderson et al. 2023; the bin scatter against the shared-orbit run rose from 0.10 to 0.19
   sigma [M]. Commit `7ed5379`. Record: `notes.md` "Reduction checks: results" (WASP-39b).
@@ -640,10 +644,12 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     over the white-noise value has a median of 1.67 on WASP-166b (99th percentile of shuffled residuals 1.21),
     and 1.19 and 1.12 on HAT-P-30b (1.23).
   - **Correlated noise in the science-bin light curves** (`red_noise/channel_beta.csv`, from `beta.py` on the
-    fitted light curves of the nine reduced visits; one log per detector in `red_noise/channels/`): none. Over
+    fitted light curves of the nine reduced visits; one log per detector in `red_noise/channels/`): not
+    detectable in a single bin. Over
     the 16 detector spectra the median beta of a detector's bins is 0.95 to 1.01 and the largest single bin
     1.34 (TOI-1130b NRS2). 5 of 536 bins are above the 99th percentile of their own shuffled residuals, and
-    5.4 are expected by chance. The correlated noise of the white light curves does not show at R = 100.
+    5.4 are expected by chance. The correlated noise of the white light curves is common to the bins: it
+    is too small to see in one bin, and it is still in every depth as a shared shift.
     WASP-94Ab has no science fit (it stopped at its chain floor).
   - **Pipeline errors against the scatter, and the read-noise scaling of Eureka! 1.4** [E,
     `records/reduction_checks/error_budget/read_noise_scaling.log`, six detector spectra]: a column's
@@ -1845,10 +1851,10 @@ Contents from each record's page or description only [I].
 - Screens blind in the first 30 and last 29 integrations (59 of 465 on WASP-39b), within 30 of a listed event,
   to steps under about 800 ppm (median score 4.3 at 300 ppm) and to a listed integration k off (3.3-7.4 for
   k = 1-7) [I]. SETTLED as a stated limit: extensive_methods.md "Tilt events".
-- `listed_event_sigma` is recorded but never tested. REAL and open: todo.md item 15 (white_fit.py:71-81 [M, code]).
+- `listed_event_sigma` is recorded but never tested. REAL and open, no todo item (white_fit.py:71-81 [M, code]).
 - Healthy visits can stop: red noise (TOI-1130b NRS2 width 6.2, limit 8), gaps, spots, no contact exclusion
-  (HAT-P-12b's 4.3 sits 18 min before first contact) [I]. REAL and open: the screen limits, todo.md item 15; no
-  contact exclusion, no todo item.
+  (HAT-P-12b's 4.3 sits 18 min before first contact) [I]. REAL: the screen limits are measured below and are
+  a decision in todo.md; no contact exclusion, no todo item.
   - Where the nine reduced visits stand (16 detector spectra, each `orbit.json`) [M]: the trace-width
     screen reads 2.6 to 5.7 sigma away from listed events (limit 8; largest WASP-166b), and the residual
     screen 3.2 to 5.3 sigma (limit 10; largest TOI-1130b NRS1). No healthy visit is within a factor 1.4 of a
@@ -1863,6 +1869,15 @@ Contents from each record's page or description only [I].
     ppm, 50 to 100 % at 800 ppm and 98 to 100 % at 1200 ppm. Verdict: the screen guards against events of
     about 1000 ppm and more (the WASP-39b event is 2900 ppm), not against small ones; a smaller event is
     found only by a paper or by the trace width. The limit is a decision for the maintainer (`todo.md`).
+    - The refit is linear with the orbit fixed, so the shares stopped are upper limits: a full fit absorbs
+      more of a step.
+    - The depth change is the white one. A step common to a detector moves all its bins together, and the
+      retrieval's offset per detector takes that; only the part that changes with wavelength biases the
+      spectrum. The WASP-39b event's fitted step differs by 11 % between NRS1 and NRS2 (2884 and 2566 ppm).
+    - False stops [M, `screen_null.py`, `screen_null.log`]: over 200 surrogates of each light curve's
+      residuals with the same power spectrum and no step, none reads above 10, and 2 of 3,200 read above 7
+      (0.5 % on NGTS-2b NRS1 and WASP-39b NRS1, 0 on the other 14). The 99th percentile of the largest
+      statistic is 4.7 to 6.3. The surrogates are Gaussian and stationary. Only G395 is measured.
 - `t_bmjd` lacked `time_offset`; the walker guard could never fire (2000 x k is a multiple of 50); masked points
   read as 0.0; `source` unchecked; a silent default. REAL and fixed: `7ed5379` (white_fit.py:93-113 [M, code]).
 - Tests that cannot fail (trend too small, steptime assert repeats the formula, channel pass with an event, guards
@@ -1883,8 +1898,9 @@ Contents from each record's page or description only [I].
   jumps of -100 to -500 ppm escaped and biased depths +49 to +169 ppm; -2500 ppm on WASP-96b gave -207 ppm [I].
   REAL: the method failed (notes.md "An automatic step search").
 - Steps fitted at TOI-1130b's two gaps moved median depths -104/-3 ppm [I]. REAL, measured on the current
-  reductions: no step is detected (largest +62 +- 28 ppm, NRS1 white), and the boundaries sit at first and
-  last contact, so free steps are close to a change of depth ("Steps at TOI-1130b's exposure boundaries").
+  reductions: no significant step (largest +62 +- 28 ppm, NRS1 white, 1.3 to 2.2 sigma), and the boundaries
+  sit at first and last contact, so free steps are close to a change of depth ("Steps at TOI-1130b's
+  exposure boundaries"). A decision for the maintainer.
 - Integration 270 partly affected (+1189/+978 ppm); masking it moved depths +13.3/+10.5 ppm [I]. REAL and fixed:
   three integrations removed (`7ed5379`).
 - WASP-39b spectra without the tilt step are 379/347 ppm shallower [I]: evidence that the step matters.
@@ -2359,7 +2375,8 @@ readings [I].
   fitted bin of the nine reduced visits, and the docs say where it comes from.
 - Screen limits: measured by injection ("Outside reviews: reductions"); the limit is a decision in todo.md.
   `listed_event_sigma` is recorded and not tested; no contact exclusion: no todo item.
-- TOI-1130b exposure boundaries: closed, measured ("Steps at TOI-1130b's exposure boundaries").
+- TOI-1130b exposure boundaries: measured, not significant; a decision in todo.md ("Steps at TOI-1130b's
+  exposure boundaries").
 - `p7thresh` 60 against smaller values untested: todo.md item 15.
 - Orbit and limb-darkening errors: todo.md item 9. (The pass-bar slope limit is in the bar now.)
 - Limb-darkening band on gapped comparison grids: measured, at most 0.43 ppm; edge join elsewhere: not recorded.

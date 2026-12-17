@@ -22,7 +22,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 11 | Six published records | Text and files disagree, or a setting does nothing | Not measured; none moves a published result found | No |
 | 12 | Eureka! 1.4 with the Stagger grid | Limb darkening always from the nearest grid node, which is far from several hosts | Up to 166 ppm in one bin, a 102 ppm tilt | Ours: yes for WASP-80b and HAT-P-12b SOSS if kept; open |
 | 13 | Old CRDS NIRSpec bad-pixel masks | One hot pixel per detector not flagged | Two bins 130 and 64 ppm | Ours: no (current masks). Theirs: possibly one bin of error 2 [I] |
-| 14 | Eureka! 1.4 and stcal 1.22.0 | Defects the driver does not repair, most fixed upstream since | Not measured | Not known; open |
+| 14 | Eureka! 1.4 and stcal 1.22.0 | Defects the driver does not repair, most fixed upstream since | Two sized: read-noise term, errors up to 17 % too small; MIRI gain, 12 % | Read-noise term: no; the rest not known |
 | 15 | exoTEDRF and a public converter | Code defects that break or mislabel a run; one integration per file left unmasked | Not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
 | 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | No: the spec builder detects both |
 | 17 | Published WASP-166b spectrum (Eureka!, Mayo et al. 2025) | Posterior median with limb darkening free in 0-1 reads low where the coefficients are near zero | About 3 ppm at 3 um to 28 ppm at 5 um | Theirs: a tilt of about -13 ppm/um, under half a bin error at 5 um. Ours: no |
@@ -280,9 +280,10 @@ issue trackers"; not re-read].
     the true one. With it corrected, a column's error rises by 0.2 to 1.7 % on WASP-15b and HAT-P-12b
     (integrations of 41 and 28 s), 5 to 13 % on TOI-1130b (8 s) and 5 to 17 % on WASP-166b (3.6 s), most at
     the red end.
-  - The pipeline errors are too small for another reason as well: a column's point-to-point scatter is 1.19 to
-    1.53 times its pipeline error, and this defect gives at most 28 % of the missing variance (WASP-166b, red
-    end) and 1 to 6 % on the long integrations.
+  - This defect is a small part of a larger gap whose cause is not assigned: a column's point-to-point scatter
+    is 1.19 to 1.53 times its pipeline error, and the defect gives at most 28 % of the missing variance
+    (WASP-166b, red end) and 1 to 6 % on the long integrations. These are upper limits: they scale with t - 1,
+    and t is known to one frame.
   - It changes no result: each fit scales its errors to the scatter of its light curve. Not measured: the
     change of the optimal-extraction weights, which use this variance.
 - **Background rows one row further out above the trace:** Stage 3 sets `bg_y2` = trace + `bg_hw` + 1 and
@@ -318,7 +319,7 @@ issue trackers"; not re-read].
 - **Saturation flags can be overwritten by DO_NOT_USE flags** (Eureka! issue 724, open) [I, as the search read it].
   Bears on the PRISM saturation rule only.
 - **stcal 1.22.1** "fixed logic that could turn sigma clipping off" in the jump step; the survey runs 1.22.0 [I,
-  the change log as the search read it]. Whether it touches our runs is not checked. Open, no `todo.md` item.
+  the change log as the search read it]. Whether it touches our runs is not checked. Open: `todo.md` item 15.
 
 ## 15. exoTEDRF and a public converter
 
@@ -468,7 +469,8 @@ issue trackers"; not re-read].
   transit 44 h from the visit centre, phase +0.45, while the visit's own light curve has it at the centre
   (2460543.0656 BJD_TDB). The white flux also jumps in level at the two exposure boundaries (60542.515 and
   60542.600 BMJD), near ingress and egress [M, `records/reduction_checks/ephem_check/TOI-1130b_3385_o002/result.txt`].
-  The survey uses the measured mid-time (`targets.toml`); the jumps are `todo.md` item 15.
+  The survey uses the measured mid-time (`targets.toml`); on our reductions no step there is significant
+  (`notes.md` "Steps at TOI-1130b's exposure boundaries").
 - **PRISM replica, Stage 5:** 5 of 12 channels of the short emcee run stopped in Eureka!'s least-squares start,
   when batman's non-linear limb-darkening model raised "convergence failure in calculation of scale factor".
   Channel 75 started at ln probability 59,828 there and at 70,952 in the every-channel run, where it converged

@@ -35,10 +35,17 @@ results and review findings in `notes.md`.
    autocorrelation times long; the floor is 20. Choose: a longer chain for every visit, with all ten fitted
    again (my recommendation, at the next refit); a longer chain for this visit only; or leave it out.
 7. **White-light residual screen: keep its limit at 10, or lower it to 7?** Injected steps show that it stops
-   a visit only for an unlisted step of about 1000 ppm or more; a 400 ppm step passes and moves the white
-   depth by about 110 ppm (up to 235). At 7 it would stop most 800 ppm steps; the nine visits read 3.2 to
-   5.3. Neither limit sees a step under 400 ppm. My recommendation: 7, from the next refit; no spectrum
-   changes unless a visit stops. Record: `notes.md` "Outside reviews: reductions".
+   a visit only for an unlisted step of about 1000 ppm or more (upper limits: the refit is linear). A 400 ppm
+   step passes and moves the white depth by about 110 ppm; the retrieval's offset per detector takes the part
+   common to the detector, so only its change with wavelength biases a spectrum. At 7 it would stop most 800
+   ppm steps, with false stops under 1 % on the 16 G395 light curves; the other modes are not measured.
+   Neither limit sees a step under 400 ppm. My recommendation: 7 from the next refit, with the same null
+   run on each new mode first. Record: `notes.md` "Outside reviews: reductions".
+8. **TOI-1130b: a possible step at an exposure boundary.** The three exposures are the baseline before, the
+   transit and the baseline after. At the boundary at last contact NRS1 reads +62 +- 28 ppm (1.3 to 2.2
+   sigma); NRS2 and the other boundary read nothing. Fitting steps moves the NRS1 depths by -41 ppm and
+   triples the errors. My recommendation: fit no step (no paper names an event) and state the limit. Record:
+   `notes.md` "Steps at TOI-1130b's exposure boundaries".
 
 Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
 again later); NIRSpec PRISM is not used; limb darkening is interpolated to each host; the 700 K floor stays,
