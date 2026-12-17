@@ -1292,12 +1292,20 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     against 10 included (2.7 +- 1.9), the first-file frame (2.2 +- 0.5) and our Stage 1 (1.9 +- 0.7).
   - **The whole slope against the published table** (+22.4 +- 3.6 ppm/um, fixed coefficients): 15.6 is in
     `mast` already (the limb-darkening rule and the published estimator), 6.8 is the three terms above.
+  - **The same pair on WASP-15b (G395H, both detectors)** [M, `records/reduction_checks/nfiles_pair/`:
+    `pair_depths.py`, `WASP-15b/` with the launcher, logs and tables]: raw data downloaded again, Stages
+    1-4 in a copy of the driver, the median frame from the first file and from all three; 30 bins a
+    detector, one least-squares fit with the driver's orbit. First file minus all files: NRS1 +0.2 +- 0.1
+    ppm (largest bin 1.7 ppm, slope -0.7 +- 0.3 ppm/um); NRS2 +0.7 +- 0.2 ppm (largest bin 4.8 ppm, slope
+    +1.1 +- 0.6 ppm/um). The first-file arm equals the production light curves in every bin (0.0 ppm), a
+    second exact repeat from a new download.
   - Verdict: WORKED for the red excess of this visit: no error on the published side beyond
-    `errors_found.md` item 17, none found on ours; it is the sum of stated choices. OPEN for `nfiles` as a
-    setting: the first-file frame is the fragile choice (32 ppm in the SO2 and CO2 band on another Stage
-    1), the paper on this visit and 66 of 73 public control files use all files, and the pass bar cannot
-    see such a bump (it is under a bin error). The same pair on WASP-15b (G395H) is running; the choice
-    is the maintainer's (`todo.md` "Decisions for you").
+    `errors_found.md` item 17, none found on ours; it is the sum of stated choices. For `nfiles` as a
+    setting: on the driver's own Stage 1 the first-file frame moves depths by under 5 ppm in every bin
+    tested (G395M and both G395H detectors, two visits), so no spectrum needs a rerun for it. It is
+    still the less stable choice (32 ppm in the SO2 and CO2 band on the archive's Stage 1, cause not
+    known), and the paper on WASP-166b and 66 of 73 public control files use all files. Which value the
+    driver holds from now on is the maintainer's choice (`todo.md` "Decisions for you").
 - **Slopes of ours minus published with the scaled error, all six passed visits** [M, from each visit's
   `compare.json` inputs; the pass bar's own slope error takes the two reductions as independent and is 2 to 7
   times larger]: WASP-15b +3 +- 19 and -53 +- 16 ppm/um (NRS2: 3.4 sigma; the published NRS2 spectrum has a false
@@ -1745,11 +1753,11 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Injection through the full pipeline. Inject into the raw ramps, differentially (keep the real transit and
   add a known depth change), on WASP-166b and WASP-15b: a flat +200 ppm, and a slope of 50 ppm/um with features
   of 75 ppm at 4.05 um and 150 ppm at 4.3 um; pass when the mean and the feature contrasts return within 10 ppm
-  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 19.
+  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 18.
 - Slope test. The review reproduced the ten slopes (WASP-166b +21.9 with errors 10.8 independent, 3.9 scaled
   and 3.8 by a heteroscedastic estimate; WASP-15b NRS2 -53.1 with 46.0, 15.5 and 18.4 ppm/um) and recommends
   keeping the bar and adding a 3 sigma scaled-slope trigger that starts an investigation and rejects nothing
-  (high confidence). REAL and open: `todo.md` item 18.
+  (high confidence). REAL and open: `todo.md` item 17.
 
 #### Driver brought to the WASP-15b baseline (commits `20c397e`-`cecce67`; acted on in `bb85740`)
 

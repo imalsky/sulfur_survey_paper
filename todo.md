@@ -13,11 +13,11 @@ results and review findings in `notes.md`.
    recommendation, and an outside review's at medium confidence). Two papers on sample visits drop it.
    Dropping it moved depths by 42 ppm in the mean and up to 1 sigma in a bin (`notes.md` "MIRI pilot").
 3. **NIRSpec: spatial profile from the first file of a visit (in use), or from all files?** In use: the
-   first file (`nfiles 1`, from the BOWIE-ALIGN control files). On WASP-166b it moves our depths by 0 to 4 ppm.
-   On the archive's Stage 1 of the same visit it adds 32 ppm at 4.0-4.6 um, and the cause is not known. The
-   paper on that visit and 66 of 73 public control files use all files. All files (my recommendation, unless
-   the WASP-15b pair now running shows nothing) means the 10 G395 visits are reduced again from raw data,
-   about 2 days of queue time (`notes.md` "WASP-166b red excess: four arms").
+   first file (`nfiles 1`, from the BOWIE-ALIGN control files). On our own Stage 1 it moves depths by under
+   5 ppm in every bin (WASP-166b and both WASP-15b detectors), so nothing needs a rerun. On the archive's
+   Stage 1 of WASP-166b it added 32 ppm at 4.0-4.6 um, cause not known, and most public control files use all
+   files. My recommendation: keep the 10 spectra, and switch to all files at the next change to Stages 1-3,
+   when the visits are reduced again anyway (`notes.md` "WASP-166b red excess: four arms").
 4. **Planet mass: fixed (in use), or sampled?** The test an outside reviewer asked for is run. On WASP-39b
    (mass error 10.7 %) a 1 sigma mass error moves the CO2 band by 3 to 4 times its error, and S/O by roughly
    half its error bar; on HD 189733b (3.4 %) it does almost nothing. The chemistry's gravity also moves SO2,
@@ -104,11 +104,8 @@ planets are deleted.
 16. **Bin width at the detector's own resolution** (`notes.md` "Outside reviews: survey design"): no offset at
     twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit refitted at the detector's own
     resolution and binned down.
-17. **`nfiles 1` in the NIRSpec driver:** on WASP-166b (G395M) it moves production depths by 0 to 4 ppm, but
-    by 32 ppm at 4.0-4.6 um on the archive's Stage 1 (`notes.md` "WASP-166b red excess: four arms"). The
-    same pair on WASP-15b (G395H) is running. The setting is a decision above.
-18. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
+17. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
     the error scaled by the scatter, starts an investigation and does not fail the visit. After the queue.
-19. **Injection into the raw ramps** (an outside review): a flat +200 ppm and a sloped spectrum with two
+18. **Injection into the raw ramps** (an outside review): a flat +200 ppm and a sloped spectrum with two
     features added to WASP-166b and WASP-15b, recovered within 10 ppm and 5 ppm/um. The tool passes its
     Stage 1 proof; a first full run is going.
