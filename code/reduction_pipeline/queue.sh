@@ -11,10 +11,12 @@ P=/home/imalsky/VULCAN_Project/sulfur_survey_paper
 R=$P/data/inhouse_reductions
 D=$P/code/reduction_pipeline
 PY=/home/imalsky/VULCAN_Project/.eureka-env/bin/python
+EXOTEDRF_PY=/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python  # SOSS Stages 1-3 (soss_stage123.py)
 TARGETS=(WASP-15b WASP-166b HAT-P-12b HAT-P-30b WASP-39b HAT-P-26b TOI-1130b WASP-96b WASP-94Ab NGTS-2b
          WASP-107b_G395H HD209458b_F322W2 HD209458b_F444W HD189733b_F322W2 WASP-80b_F322W2 WASP-80b_F444W
          WASP-107b_F322W2 WASP-107b_F444W GJ3470b_F322W2 GJ3470b_F444W
-         HAT-P-12b_MIRI_LRS WASP-80b_MIRI_LRS WASP-107b_MIRI_LRS)
+         HAT-P-12b_MIRI_LRS WASP-80b_MIRI_LRS WASP-107b_MIRI_LRS
+         HAT-P-12b_SOSS WASP-39b_SOSS TOI-1130b_SOSS WASP-107b_SOSS)  # WASP-166b_SOSS, WASP-96b_SOSS: targets.toml
 LANES=(8-25 26-43 44-61)     # one CPU set per lane, 18 CPUs each: set them inside the free CPUs before a start
 DL_CPUS=8-61
 DL_AHEAD=2                   # downloaded targets whose uncal is still on disk, at most
@@ -76,12 +78,12 @@ step() {
     return $rc
 }
 
-# info TARGET: print "program obs det1+det2"
+# info TARGET: print "program obs det1+det2 mode"
 info() {
     "$PY" -E -s -c "
 import sys; sys.path.insert(0, '$D')
 from reduce import load_targets, detectors
-x = load_targets()['$1']; print(x['program'], x['obs'], '+'.join(detectors('$1')))"
+x = load_targets()['$1']; print(x['program'], x['obs'], '+'.join(detectors('$1')), x['mode'])"
 }
 
 in_manifest() {
@@ -123,11 +125,13 @@ on_disk() {  # targets downloaded whose uncal is not yet deleted
 }
 
 download_loop() {
-    local CPUS=$DL_CPUS t prog obs dets n gb
+    local CPUS=$DL_CPUS t prog obs dets mode files n gb
     for t in "${TARGETS[@]}"; do
         finished "$t" && continue
         mkdir -p "$R/$t/logs"
-        read -r prog obs dets < <(info "$t")
+        read -r prog obs dets mode < <(info "$t")
+        files=$dets
+        [ "$mode" = SOSS ] && files=nis  # the orders are on one detector
         if ! in_manifest "$t" "$prog" "$obs"; then
             say "$t REFUSED: no accepted transit row for $prog obs $obs in manifest.csv"
             echo "not in manifest" > "$M/$t.failed"
@@ -147,7 +151,7 @@ download_loop() {
         say "$t download: home quota free $gb GiB"
         for n in $(seq 1 $DL_ATTEMPTS); do
             if step "$t" "download_attempt$n" "$DL_TIMEOUT" \
-                "$PY" -I "$D/query_mast.py" "$prog" "$obs" "$R/$t/uncal" download "$dets"; then
+                "$PY" -I "$D/query_mast.py" "$prog" "$obs" "$R/$t/uncal" download "$files"; then
                 rm -f "$M/$t.failed"
                 touch "$M/$t.downloaded"
                 break
@@ -181,12 +185,23 @@ set_aside() {
 }
 
 process() {
-    local t=$1 prog obs dets det v st
-    read -r prog obs dets < <(info "$t")
+    local t=$1 prog obs dets mode det v st
+    read -r prog obs dets mode < <(info "$t")
     wait_for_uv "$t"
     set_aside "$t" "$dets" || return 1
     if [ -e "$M/$t.staged" ]; then
         say "$t resuming at Stage 4"
+    elif [ "$mode" = SOSS ]; then  # exoTEDRF Stages 1-3, both passes, both orders; it keeps no Stage 1-2 cube
+        rm -rf "$R/$t/exotedrf"
+        step "$t" soss_stage123 6h "$PY" -E -s "$D/soss_stage123.py" "$t" --exotedrf-python "$EXOTEDRF_PY" || return 1
+        say "$t deleting uncal (Stage 3 done for $dets)"
+        rm -rf "$R/$t/uncal"
+        if [ -e "$R/$t/uncal" ]; then
+            say "$t FAILED: uncal folder still on disk after the delete"
+            echo "uncal not deleted" > "$M/$t.failed"
+            return 1
+        fi
+        touch "$M/$t.staged"
     else
         for det in ${dets//+/ }; do
             for st in 1 2 3; do
