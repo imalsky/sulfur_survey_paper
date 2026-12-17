@@ -1489,7 +1489,7 @@ commit.
 The tables below are the HAT-P-30b known-answer reduction; the survey targets (`queue.sh`) use the same
 settings for G395H with the changes in "Survey reductions" at the end, which also holds the G395M table. Each
 other mode gets its own table of every setting below "Survey reductions", written when its templates are
-committed: NIRCam F322W2 and F444W has one; MIRI LRS and NIRISS SOSS do not yet. The settings shared by every
+committed: NIRCam F322W2 and F444W, MIRI LRS and NIRISS SOSS each have one. The settings shared by every
 mode (orbit, error term, ramp, start trim, spot windows, limb darkening, bins, pass bar) are in "Survey
 reductions".
 
@@ -1770,6 +1770,43 @@ rows (dispersion) and `ywindow` is in detector rows, `xwindow` in detector colum
 | 5 | Trace position and width terms | none | decided ("Where a setting comes from"); K uses them. Step +0.2, 7, -16 |
 | 5 | Fitter, error term, ramp, orbit | as G395H ("Survey reductions"); K: NUTS with starry and free limb darkening, neither in Eureka! 1.4 | L |
 | 5 | Orbit of a partial transit | `fixed_orbit = true` per target: a/R*, inclination and mid-transit held at the `targets.toml` values (mid-transit `t0_bjd` plus whole periods, or `t0_start_bjd`) in the white-light fit too; Rp/R*, baseline, ramp and error term fitted as usual. `white_fit.py` then needs one contact inside the data, and `manifest.py` takes the visit as a partial transit. Only HD 209458b 2667/51, with our catalogue values (a/R* 8.81, i 86.71 deg, mid-transit 2460140.48253 BJD_TDB) | L (`methods.md` "Data"); published practice in "A visit without a complete transit": Chubb et al. 2026 fix the orbit too, at a/R* 8.78 and mid-transit 2460140.48408 with no source named, so ours are kept |
+
+#### NIRISS SOSS (SUBSTRIP256, orders 1 and 2)
+
+Stages 1-3 run in exoTEDRF, not Eureka!: `soss_stage123.py` runs both passes in the exoTEDRF 2.0.0 Python (jwst
+1.12.5, `.exotedrf-env-baseline`) and `soss_to_specdata.py` writes each order as a Eureka! Stage 3 file, which the
+driver's Stage 4, `white_fit.py`, Stage 5 and `compare.py` read like any other detector (the orders are the
+detectors `order1` and `order2`). Templates `templates/SOSS/` (`run_DMS.yaml`; `S4.ecf` is the NIRSpec file with
+`s4_order` set; `S5.ecf` and `S5.epf` are the NIRSpec files); mode tables `[defaults.SOSS]`, `[defaults.SOSS.order1]`
+and `[defaults.SOSS.order2]` in `targets.toml`. H below is the baseline record (Heinke et al. 2026, HAT-P-12b
+1281/3, Zenodo 19356398, `Reduction/`: `run_DMS.yaml`, `run_DMS.py`, `create_lcurves.py`, `fit_lcurves.py`).
+
+| Setting | Value | Source |
+|---|---|---|
+| Software, Stages 1-3 | exoTEDRF 2.0.0 with jwst 1.12.5; CRDS context jwst_1293.pmap (`crds_context`), server jwst-crds.stsci.edu | M (`methods.md` "Data"); H (`run_DMS.py`) |
+| Configuration | `templates/SOSS/run_DMS.yaml`: H's `run_DMS.yaml` byte for byte except the 11 keys filled per visit below. So among others: dark current, extract-2D and wavelength-correction steps skipped; jumps flagged in time only (threshold 10; `flag_up_ramp` False); Stage 2 outliers at 15 in space and 10 in time; 1/f correction `scale-achromatic` at the group and the integration level; trace mask widths 40 and 70; box extraction of width 35; trace stability and PCA (10 components) on; no order 0 mask and no F277W exposure | H; rendered with H's own values it differs from H's file in none of its 61 keys [M] |
+| Run path | Stage 1 stops after the jump step; the ramp fit and gain scale run per segment in one process each (stcal single-process, bitwise the same slopes); the uncal files open as ramp models | H's run split (`notes.md` "SOSS replica"); `errors_found.md` item 15 (ramp models) |
+| Passes | a first pass with the three first-pass inputs (`soss_timeseries`, `outlier_maps`, `centroids`) unset, then the standard pass fed its pixel flags (written between the ramp fit and the gain scale), white light curve and trace centroids | M (`methods.md` "Data"); `notes.md` "SOSS, both passes from raw data" |
+| First-pass white light curve | order 1 summed over every column, divided by its mean over the out-of-transit integrations without integration 0 | H (`create_lcurves.py`, `first_run/make_lcurves.ipynb`) |
+| baseline_ints (out-of-transit integrations) | one rule for every visit, set in `soss_stage123.py` from the ephemeris: integrations that end more than 15 min before the predicted first contact, or start more than 15 min after the last; mid-transit `t0_start_bjd` when given, else `t0_bjd` plus whole periods; T14 `t14_h`. The numbers go to the run's log. HAT-P-12b 1281/3: [93, -44], 15.1 and 16.0 min from the predicted contacts. H's [95, -52] stop 12.2 and 4.3 min from the same contacts (8.4 and 8.1 min from its fitted mid-transit, 3.8 min earlier) | M (the rule); ours (the 15 min margin, for ephemeris error); P |
+| Background | H's `model_background256.npy` (`soss_background_file`), scaled once per integration in rows 230-250, columns 350-550 (exoTEDRF's default box), not differential | H |
+| Stellar values (wavelength calibration, `st_teff`, `st_logg`, `st_met`) | the target table's teff, logg, feh: HAT-P-12b 4650, 4.61, -0.29 | M (one source for every planet), P. H used 4665, 4.614, -0.20 (Mancini et al. 2018) |
+| planet_letter | the last letter of the target's `planet` | H |
+| Stage 3 to Eureka! | per order: columns with no wavelength, or zero flux in every integration, are dropped; sorted by wavelength, `x` the detector column; flux and error in DN/s; time BMJD_TDB (exoTEDRF's column named BJD holds BMJD); mask = not finite or exactly 0. No `data_format`, so Eureka! reads the file as custom (aperture folder `ap0_bg0`); `inst niriss` | C; flux, error, wavelength and time bitwise those of exoTEDRF [M, the HAT-P-12b check] |
+| Static-flag columns; trace-width screen | none: `masked_columns` is empty (exoTEDRF's own bad-pixel and outlier steps run); exoTEDRF writes no trace width, so `white_fit.py` runs only the residual screen | C |
+| Bins | constant R = 100: order 1 0.85-2.81 um, order 2 0.63-0.85 um; `fit_band_um` per order the same, so on the published grid only bins wholly inside are fitted and compared | L (R = 100); ranges of the H paper section 3.1 (0.85-2.83 and 0.6-0.85 um), cut to the ExoTiC-LD throughput files (SOSSo1 0.83-2.81 um, SOSSo2 0.63-1.26 um) |
+| Limb darkening | ExoTiC-LD, MPS-ATLAS set 1, quadratic, throughput JWST_NIRISS_SOSSo1 and JWST_NIRISS_SOSSo2 (`ld_mode` per order) | L, as G395H. H fits it free |
+| Other Stage 4 keys | the NIRSpec template unchanged, `mask_columns` [] | as G395H |
+| Start trim | 87 s: integration 0 at the 87.9 s cadence of 1281/3 | H (`fit_lcurves.py` line 17 masks integration 0) |
+| Spot-crossing windows | HAT-P-12b 1281/3: 60115.464605-60115.481271 BMJD_TDB, 0.4-0.8 h after H's fitted mid-transit 60115.447938 (Table A.1): integrations 165-180 of 254 | L ("Light curves"); the H paper section 5.1 names the deviation (integrations 164-179 counted without integration 0) and its record marks this window (`plots.ipynb`, `tweaks/spot_model/`). H's standard spectrum keeps these integrations |
+| Stage 5 | as G395H ("Survey reductions") | L |
+| Pass-bar references | one per order (`records/reduction_checks/new_mode_references/make_references.py`). HAT-P-12b: H's `fit_lcurves/transspec.csv` (centre and half width; the archive table has the same centres and depths and no widths) | C |
+
+WASP-166b 2062/4 is SUBSTRIP96. exoTEDRF's background step scales the whole model, at its 96-row box (rows 5-21,
+columns 5-401), so the 256-row model cannot serve it as it is. It needs a 96-row model: the SUBSTRIP96 rows of the
+256-row model, which start 10 rows up (first full-frame row 1803 against 1793; to be checked on the visit's
+headers). Order 2 does not fall on SUBSTRIP96, so `soss_to_specdata.py` must also write order 1 alone. Until both
+are done the visit is not in `queue.sh` `TARGETS`.
 
 ### Notes from the published recipes
 
