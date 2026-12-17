@@ -1070,13 +1070,13 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   low and are not explained.
   - Software: Eureka! 1.4, jwst 2.0.1, CRDS context 1535, against the record's Eureka! 0.9, jwst 1.8.3. Every
     depth below is a least-squares fit at tolerance 1e-8, in units of the record's bin error where "err" is
-    written.
+    written. A "largest" value is the bin with the largest change in ppm, with that bin's change in err.
   - Light curves at the record's 28 bins, on the record's wavelength map (`logs/compare_lc_rec.log`): rms
     difference per point 749 ppm (0.30 err) in 5-10 um, 2369 ppm (0.24 err) in 10-12 um, 172 ppm (0.30 err) in
     white light. Our point errors are 12 % smaller (white 21 %) at the same gain; not explained.
   - Depths, 5-10 um, 20 bins:
     - ours against the record's light curves, both through the same fit (`logs/fit_noyp_vs_reffit2.log`):
-      mean -7 ppm, rms 63 ppm, largest +164 ppm (0.50 err), median 0.25 err;
+      mean -7 ppm, rms 63 ppm, largest +164 ppm (0.50 err), median 0.25 err; the largest in err is 0.67;
     - ours against the published spectrum (`logs/fit_rec_vs_record.log`): mean -31, rms 170 ppm, median
       0.48 err, largest -1.87 err at 8.875 um. The record's own light curves through our fit give rms 150 ppm
       (`logs/fit_reffit2_vs_record.log`), so most of that is the fit (the record used NUTS and starry with
@@ -1590,6 +1590,40 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Measure the SO2 band against its continuum. REAL and fixed: -1.9 ppm, 0.06 sigma [M,
   records/reduction_checks/baseline_w15/limb_step.log].
 - Test `minmu` 0.1 against 0.2 through the full fit; record the nearest Stagger point. Not recorded.
+
+#### MIRI pilot: jump step, first group and the blue bins (no review file saved)
+
+- Jump step. The review recommends clipping across integrations for every MIRI visit (high confidence), at
+  the baseline's threshold 7 (medium). Its evidence, run again here: in the two-point run, 81.6 % of the
+  trace pixels from 5 to 7 um carry a jump flag, against 6.8 % from 7 to 10 um and 1.0 % past 10 um, and 7
+  blue rows are flagged in every integration [M, `records/reduction_checks/baseline_miri/pilot_w39/logs/
+  jump_blue_check.log`]. Cosmic rays cannot do that, so two-point splits most blue ramps on a detector
+  response. Dyrek et al. 2024 (arXiv:2403.00676) are cited for false early-group flags on bright pixels;
+  Bouwman et al. 2023 (arXiv:2211.16123), Valentine et al. 2024 (arXiv:2410.08148) and Inglis et al. 2024
+  (arXiv:2409.11395) for thresholds of 5, 15 and 16 [I: the papers exist, their content is not checked].
+  REAL: adopted (`extensive_methods.md` "Where a setting comes from").
+- First group. The review keeps the first group and drops the last (medium and high confidence), from the
+  baseline, Morrison et al. 2023 (arXiv:2308.16327) and the STScI guidance for time series [I]. Against it:
+  the WASP-80b paper drops both, and one HD 209458b reduction preferred both dropped [I]. WASP-39b has 100
+  groups [M, file header]; HD 209458b has 7. REAL: adopted, and listed as not clear cut.
+- The two choices overlap and are not the same: after their means are removed they change the 20 bins by
+  46 and 48 ppm rms, with a correlation of 0.69 [I, the review's count from the fit tables]. The arm with
+  clipping and the first group dropped was not run. OPEN: it needs the raw data again.
+- The blue bins. The review finds the elimination incomplete and accepts the pilot provisionally (medium).
+  - The record does not mask the first integration of a segment in its spectral light curves; removing
+    those points changes the five bins by 1 to 3 ppm [I, the review's refit]. REAL: the pilot's report was
+    wrong on this point, and the notes entry does not repeat it.
+  - A constant fitted to ours minus the record's light curves is -34 ppm; after it the median is 0.19 and
+    the largest 0.61 sigma [I].
+  - The "largest" column of the pilot's logs gives the bin with the largest difference in ppm, with that
+    bin's value in error units; it is not the largest in error units [M, `scripts/compare_fit.py`]. REAL:
+    stated in the notes entry.
+- Template. The review agrees with the gain file of Stage 1, no trace terms (it reproduced the BIC
+  differences), the bad-row rule turned to detector rows, and least squares at 1e-8. It asks that the
+  neighbour rows be tested apart: rows 351-353 are half of the native 6.75-7 um bin. OPEN: one test when the
+  rule is coded.
+- Not clear cut, by the review: the first group, threshold 6 against 7, no trace terms for every visit, the
+  neighbour rows, the blue slope.
 
 #### Four open points of the reductions (asked after the six passed visits; no review file saved)
 

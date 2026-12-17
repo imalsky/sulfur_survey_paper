@@ -401,9 +401,16 @@
   - MIRI bins are cut on the wavelength map of the pinned CRDS context. A comparison with the baseline
     record is binned on the record's older map: the two differ by up to 0.17 um at the blue end [M,
     `notes.md` "MIRI pilot"].
-  - MIRI jump step and first group: not decided. The baseline used the two-point difference and kept the
-    first group; today's pipeline clips across integrations in files of 100 or more. Each choice moves the
-    5-10 um depths by about 50 ppm in the mean and up to 1 sigma in a bin [M, `notes.md` "MIRI pilot"].
+  - MIRI cosmic rays: the jwst jump step as released, clipping across integrations, at the baseline's
+    threshold 7. The baseline (jwst 1.8.3) could only use the two-point difference, which flags 82 % of
+    the trace pixels from 5 to 7 um on WASP-39b: a detector response, not cosmic rays. The change moves the
+    5-10 um depths by +53 ppm in the mean and 70 ppm rms. The driver refuses a MIRI file with fewer than
+    100 integrations, where jwst would fall back to two-point. Threshold 6 against 7 is 7 ppm rms [M,
+    `notes.md` "MIRI pilot"; an outside review agrees, "Outside reviews" "MIRI pilot: jump step, first
+    group and the blue bins"].
+  - MIRI groups: the first group is kept and the last dropped, as in the baseline. Dropping the first as
+    well moves the 5-10 um depths by +42 ppm in the mean and 63 ppm rms under two-point; under clipping it
+    is not measured. Not clear cut: two papers on sample visits drop both [I, same review].
   - A spot crossing with no published window (WASP-80b MIRI: its paper fits three spots and gives no times):
     the window is set from the residuals of our own white-light fit. The rule is written and reviewed
     before that visit is run (owed); no published reduction does this.

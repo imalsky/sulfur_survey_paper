@@ -9,6 +9,9 @@ results and review findings in `notes.md`.
    pass is in use (my recommendation): on HAT-P-12b it moves no depth by more than 0.13 sigma. A second one
    comes closer to the published first-pass files and costs 50 minutes and 21 GB a visit
    (`notes.md` "SOSS, both passes from raw data").
+2. **MIRI: keep the first group of each ramp?** In use: kept, as in the published WASP-39b reduction (my
+   recommendation, and an outside review's at medium confidence). Two papers on sample visits drop it.
+   Dropping it moved depths by 42 ppm in the mean and up to 1 sigma in a bin (`notes.md` "MIRI pilot").
 
 Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out); NIRSpec PRISM is not used;
 limb darkening is interpolated to each host; the 700 K floor stays, with its limit stated; MIRI stays 5-10 um;
@@ -34,9 +37,9 @@ planets are deleted.
    - limb darkening from MPS-ATLAS set 1, interpolated to each host by ExoTiC-LD (`trilinear`), in the driver:
      a coefficient file per visit for Eureka!, a guard that refuses a bin with no grid row inside it, a review,
      and a refit of Stages 4-5 of every finished visit (`notes.md` "Limb-darkening grid");
-   - MIRI: the WASP-39b pilot matches its baseline record (`notes.md` "MIRI pilot"). Owed: the jump-step
-     branch and the first group (an outside review is asked for; both come to the maintainer); the
-     bad-column rule along MIRI's axis in the driver; the templates;
+   - MIRI: the WASP-39b pilot matches its baseline record (`notes.md` "MIRI pilot"). Owed: one arm with
+     clipping and the first group dropped (it needs the raw data again); the bad-row rule in the driver,
+     with its neighbour rows tested apart; the guard on files under 100 integrations; the templates;
    - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
    - SOSS: the baseline record is reproduced with both passes from raw data (`notes.md` "SOSS, both passes
      from raw data"); one first pass per visit is the rule. Owed: the SOSS path in the driver; a
