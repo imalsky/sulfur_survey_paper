@@ -2164,7 +2164,9 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 - C/O log-uniform (prior median 0.13). REAL and fixed: uniform (methods.md table; VR notes "The survey model after
   the prior review").
 - C/O top 0.70 cuts published tails (0.61-0.62; WASP-94Ab 0.75 +- 0.46) [I]. SETTLED: edge kept (methods.md
-  table, "the edges are ours"). Reporting pile-up at the C/O and Kzz edges: not recorded.
+  table, "the edges are ours"). Reporting pile-up at the C/O and Kzz edges: covered, each run's
+  certificate lists the posterior weight in every tenth of each prior (its `conditioning` block; on the saved
+  WASP-39b run lnKzz has 0.01 in the lowest tenth and 0.00 in the highest) [M].
 - log10 kappa_IR top 2 mostly rejected by the T-P window: 40-64 % of draws valid, 52-81 % with top 0.5 [I]. REAL
   and fixed in part: top now 1 (methods.md table).
 - Spot term on G395-only F-star planets. REAL and fixed: no spot term in the main fit (methods.md "Starspots").
@@ -2372,7 +2374,8 @@ readings [I].
 - Final specs rebuilt by the builder: todo.md item 10.
 - MIRI edge tolerance 1e-6 um; "same weights" wording of the cold check: no todo item.
 - Sample-freeze claim and Kepler-12b epoch evidence; HSO excluded-band test: no todo item.
-- C/O and Kzz edge pile-up report; reason for 1.02 um against a bluer edge: not recorded.
+- C/O and Kzz edge pile-up report: closed, the certificate's `conditioning` block holds it. Reason for
+  1.02 um against a bluer edge: not recorded.
 
 ### Outside reviews: field audits
 
