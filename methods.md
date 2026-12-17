@@ -16,7 +16,8 @@
   (TOI-5205b, Kepler-12b). Every result is given with and without these two planets.
 - It is centred on public JWST NIRSpec (G395H, G395M) and NIRCam transit spectra that cover 3.9-4.6 um, where
   SO2 and CO2 absorb.
-- Published NIRISS SOSS and MIRI LRS spectra are included where they exist.
+- NIRISS SOSS and MIRI LRS spectra are included where they exist. Every mode is reduced in house; a published
+  spectrum stands in only until our reduction of that mode passes ("Data").
 
 ### Cuts
 
