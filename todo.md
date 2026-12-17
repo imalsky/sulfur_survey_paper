@@ -12,6 +12,12 @@ results and review findings in `notes.md`.
 2. **MIRI: keep the first group of each ramp?** In use: kept, as in the published WASP-39b reduction (my
    recommendation, and an outside review's at medium confidence). Two papers on sample visits drop it.
    Dropping it moved depths by 42 ppm in the mean and up to 1 sigma in a bin (`notes.md` "MIRI pilot").
+3. **NIRSpec: spatial profile from the first file of a visit (in use), or from all files?** In use: the
+   first file (`nfiles 1`, from the BOWIE-ALIGN control files). On WASP-166b it moves our depths by 0 to 4 ppm.
+   On the archive's Stage 1 of the same visit it adds 32 ppm at 4.0-4.6 um, and the cause is not known. The
+   paper on that visit and 66 of 73 public control files use all files. All files (my recommendation, unless
+   the WASP-15b pair now running shows nothing) means the 10 G395 visits are reduced again from raw data,
+   about 2 days of queue time (`notes.md` "WASP-166b red excess: four arms").
 
 Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out); NIRSpec PRISM is not used;
 limb darkening is interpolated to each host; the 700 K floor stays, with its limit stated; MIRI stays 5-10 um;
@@ -95,9 +101,9 @@ planets are deleted.
 17. **Mass test (asked by an outside review):** a Fisher test with forward models of what a 1 sigma mass
     error does to S/O and the other results, WASP-39b first, then HD 189733b, HAT-P-26b and NGTS-2b. If the
     shift is not small against the posterior width, the fixed mass comes back to the maintainer.
-18. **`nfiles 1` in the NIRSpec driver:** on WASP-166b (G395M) it moves depths by 0 to 4 ppm and stays
-    (`notes.md` "WASP-166b red excess: four arms"). Owed: the same pair on one G395H visit (WASP-15b, with
-    its injection run).
+18. **`nfiles 1` in the NIRSpec driver:** on WASP-166b (G395M) it moves production depths by 0 to 4 ppm, but
+    by 32 ppm at 4.0-4.6 um on the archive's Stage 1 (`notes.md` "WASP-166b red excess: four arms"). The
+    same pair on WASP-15b (G395H) is running. The setting is a decision above.
 19. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
     the error scaled by the scatter, starts an investigation and does not fail the visit. After the queue.
 20. **Injection into the raw ramps** (an outside review): a flat +200 ppm and a sloped spectrum with two

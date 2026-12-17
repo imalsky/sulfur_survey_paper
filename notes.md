@@ -1253,20 +1253,25 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     - `drv_nf1` equals the production product in every bin (largest difference 0.0 ppm, both fits): Stages
       1-4 repeat exactly from a new download, on other CPUs.
     - First file minus all files, on our own Stage 1: +0.1 +- 0.1, +0.5 +- 0.2, +1.2 +- 0.5 and +4.1 +- 1.2
-      ppm in the four bands; slope +2.2 +- 0.5 ppm/um. The bin errors are 30 to 60 ppm. So `nfiles 1` is not
-      a setting that moves this spectrum, and it stays (its source is the HAT-P-30b control files).
+      ppm in the four bands; slope +2.2 +- 0.5 ppm/um. The bin errors are 30 to 60 ppm. So `nfiles 1` does
+      not move this visit's production spectrum. That is one visit: the other nine are not tested.
     - Our Stage 1 minus the archive's, same recipe, all files (`drv_nf6` minus `ours`): +4.6 +- 0.4,
       +8.3 +- 0.5, +6.3 +- 1.0 and +8.5 +- 1.6 ppm; slope +1.9 +- 0.7 ppm/um. A constant near 7 ppm.
     - Why the archive's rate files respond to the first-file frame by 32 ppm and ours by 1 ppm is not
-      known and is not followed: the archive's Stage 1 is not the production path. The two differ in the
-      jwst release and in the group-level background step, which only ours has.
+      known. The two Stage 1 products differ in the jwst release and in the group-level background step,
+      which only ours has (`grouplevel_bg True` in the saved Stage 1 control file). The all-files frame is
+      the stable one: it gives the same depths on both Stage 1 products to a constant near 7 ppm.
   - **What is left of the tilt:** `driver` minus `mast` is +6.8 +- 2.2 ppm/um, about 10 ppm more in the red
     than in the blue. It is the sum of three small terms: the recipe of Stages 2-4, 54 masked columns
     against 10 included (2.7 +- 1.9), the first-file frame (2.2 +- 0.5) and our Stage 1 (1.9 +- 0.7).
   - **The whole slope against the published table** (+22.4 +- 3.6 ppm/um, fixed coefficients): 15.6 is in
     `mast` already (the limb-darkening rule and the published estimator), 6.8 is the three terms above.
-  - Verdict: WORKED. No error on the published side beyond `errors_found.md` item 17, none found on ours;
-    the red excess is closed as the sum of stated choices. No setting changes.
+  - Verdict: WORKED for the red excess of this visit: no error on the published side beyond
+    `errors_found.md` item 17, none found on ours; it is the sum of stated choices. OPEN for `nfiles` as a
+    setting: the first-file frame is the fragile choice (32 ppm in the SO2 and CO2 band on another Stage
+    1), the paper on this visit and 66 of 73 public control files use all files, and the pass bar cannot
+    see such a bump (it is under a bin error). The same pair on WASP-15b (G395H) is running; the choice
+    is the maintainer's (`todo.md` "Decisions for you").
 - **Slopes of ours minus published with the scaled error, all six passed visits** [M, from each visit's
   `compare.json` inputs; the pass bar's own slope error takes the two reductions as independent and is 2 to 7
   times larger]: WASP-15b +3 +- 19 and -53 +- 16 ppm/um (NRS2: 3.4 sigma; the published NRS2 spectrum has a false
