@@ -266,8 +266,9 @@ the authors; the replicas follow the files.
 
 ## 14. Eureka! 1.4 and stcal 1.22.0: defects the driver does not repair
 
-Only the read-noise scaling is sized on our spectra. Most are fixed on the Eureka! development branch since 1.4 [I, as the search read
-the commits, `notes.md` "Outside reviews: public code and issue trackers"; not re-read].
+Two are sized on our spectra: the read-noise scaling and the MIRI gain lookup. Most are fixed on the Eureka!
+development branch since 1.4 [I, as the search read the commits, `notes.md` "Outside reviews: public code and
+issue trackers"; not re-read].
 
 - **Read-noise variance scaled once:** `rate2count` multiplies the read-noise variance `v0` by the integration
   time once, where a variance needs its square (`eureka/S3_data_reduction/bright2flux.py:34-36`) [M, code read].
