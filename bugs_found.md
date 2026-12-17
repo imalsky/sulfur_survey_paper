@@ -89,8 +89,8 @@ show the named fixes].
   survives its delete; the queue log shows only the current compare run (the log is appended to, and the
   old grep also missed `nrcalong` and `mirimage`). The verdict was always the exit code of `compare.py`.
 - **`build_register.py` looked in the wrong template path** [M, code read]: it took the template folder from the mode
-  name, so only the NIRSpec modes and SOSS Stages 4-5 matched, and the register had no template column for the
-  other modes. It does not change a reduction. Fixed in `5748cca`: the modes and their `template_set` come from
+  name, so only the NIRSpec modes and SOSS Stages 4-5 matched, and the other modes' rows read "no template for
+  this mode yet". It does not change a reduction. Fixed in `5748cca`: the modes and their `template_set` come from
   `targets.toml`, SOSS Stages 1-3 come from `run_DMS.yaml`, and `choice_register.csv` now has rows for G395H,
   G395M, F322W2, F444W, MIRI_LRS and SOSS. PRISM, which the driver does not handle, has no generated rows.
 
