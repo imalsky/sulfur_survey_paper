@@ -157,6 +157,8 @@ def _check_accepted(target: str, record: Path, failed: set[tuple[str, str]]) -> 
     The row's commit must hold this very file, so that a rerun needs a fresh acceptance.
     """
     table = REDUCED / ACCEPTED_FAILURES
+    if not table.exists():
+        raise NotAcceptedError(f"{target}: {record} failed the pass bar and {table} is missing: restore it from git")
     with table.open() as fh:
         rows = [r for r in csv.DictReader(fh) if r["target"] == target and (r["detector"], r["check"]) in failed]
     missing = sorted(failed - {(r["detector"], r["check"]) for r in rows})
@@ -166,6 +168,8 @@ def _check_accepted(target: str, record: Path, failed: set[tuple[str, str]]) -> 
             f"in {table}: diagnose the failure; only the maintainer adds a row"
         )
     for commit in sorted({r["commit"] for r in rows}):
+        if not re.fullmatch(r"[0-9a-f]{40}", commit):  # a branch or HEAD would follow a rerun
+            raise NotAcceptedError(f"{target}: {table} names {commit!r}, not a full commit hash: write the 40-hex hash")
         shown = subprocess.run(
             ["git", "-C", str(record.parent), "show", f"{commit}:./{record.name}"], capture_output=True, check=False
         )
@@ -627,7 +631,7 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
         cuts.append("No MIRI bin is fitted, so the Mie cloud is off")
     inhouse = {group for group, _, _, src in p["products"] if src[0] == "inhouse"}
     origin = {
-        "reduced in house at R100": [g for g in products if g in inhouse],
+        "reduced in house": [g for g in products if g in inhouse],
         "used as published": [g for g in products if g not in inhouse],
     }
     header = [

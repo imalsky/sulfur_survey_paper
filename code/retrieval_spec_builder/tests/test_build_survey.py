@@ -9,6 +9,7 @@ from typing import Any
 
 import build_survey as b
 import numpy as np
+import planets
 import pytest
 import uv
 
@@ -215,6 +216,16 @@ def test_an_acceptance_made_on_an_earlier_comparison_is_refused(survey: Survey) 
     assert written(repo) == []
 
 
+def test_an_acceptance_that_names_a_branch_and_not_a_commit_is_refused(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE))
+    table = record.parents[1] / b.ACCEPTED_FAILURES
+    table.write_text(re.sub(r"[0-9a-f]{40}", "HEAD", table.read_text()))
+    (refusal,) = b.build(planet, *tables)
+    assert "full commit hash" in refusal
+    assert written(repo) == []
+
+
 def test_a_planet_with_products_of_several_modes_reads_each_target_and_refuses_a_missing_one(survey: Survey) -> None:
     planet, tables, repo, record, _ = survey
     nircam = record.parents[1] / "Planet_F322W2"
@@ -224,9 +235,7 @@ def test_a_planet_with_products_of_several_modes_reads_each_target_and_refuses_a
     (nircam / "compare.json").write_text(
         json.dumps(rec | {"science_files": ["F322W2_NRCALONG_R100.csv"], "groups": groups})
     )
-    planet["products"].append(
-        ("F322W2", "v3", "F322W2_NRCALONG_R100.csv", ("inhouse", "Planet_F322W2/F322W2_NRCALONG"))
-    )
+    planet["products"] += planets._nircam("Planet", "F322W2", "v3")
     (refusal,) = b.build(planet, *tables)  # the F322W2 spectrum is not there yet
     assert "Planet_F322W2" in refusal
     assert written(repo) == []
@@ -235,7 +244,7 @@ def test_a_planet_with_products_of_several_modes_reads_each_target_and_refuses_a
     assert b.build(planet, *tables) == []
     spec = (repo / "runs/survey/planet_all.yaml").read_text()
     assert "combo: [G395M, MIRI, F322W2]" in spec
-    assert "# Groups reduced in house at R100: G395M, F322W2; used as published: MIRI." in spec
+    assert "# Groups reduced in house: G395M, F322W2; used as published: MIRI." in spec
     assert np.loadtxt(repo / "data/survey/planet/F322W2_NRCALONG_R100.csv", delimiter=",", skiprows=1).shape[0] == 2
 
 
