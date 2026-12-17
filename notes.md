@@ -423,7 +423,8 @@ For the retrieval method. The settled choices are in `extensive_methods.md` "Dec
   - **The phase guard adds 2400000.5 to an MJD in UTC and compares it with a BJD in TDB**
     (`code/reduction_pipeline/manifest.py:36-40`) [M, code read]: the scales differ by up to about 10 min [E: the
     barycentric light time, up to 8.3 min, plus 69 s]. It matters only for a transit centre within minutes of a
-    visit edge. No `todo.md` item.
+    visit edge. Left as it is: the closest transit centre of the 11 visits in the manifest is 1.37 h from an
+    edge (WASP-96b; the next is 2.26 h) [M, `data/inhouse_reductions/manifest.csv`].
 - **Our own records: statements that the primary files contradict**
   - **`notes.md` "Outside reviews: field audits" "NIRISS SOSS and MIRI LRS audit"** says the public timing
     controls on WASP-39b and HAT-P-12b MIRI skip dark and flat. Their files run both: `skip_dark_current False`
