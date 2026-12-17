@@ -47,8 +47,8 @@ pass bar. The retrieval files of the removed planets are deleted.
 
 1. **G395H and G395M.** Refitted with the new limb darkening at Stage 1-3 revision 4: seven visits pass, two
    are held on the slope check and WASP-94Ab stopped (decisions 5 and 6). Left: check
-   the WASP-166b and HAT-P-12b outlier bins; the ramp rule and the crossing masks in the white-light fit; the
-   injection and seed-repeat tests at this recipe; a target for HAT-P-1b (it has no published table to compare
+   the WASP-166b and HAT-P-12b outlier bins; the ramp rule and the crossing masks in the white-light fit; a
+   target for HAT-P-1b (it has no published table to compare
    with); the figure of ours against published.
 2. **NIRCam (7 visits), MIRI (4), SOSS (5).** For each mode: reproduce its baseline record, close its
    choices, pass a known-answer visit and an injection test. MIRI enters a fit from 5 to 10 um only. The SOSS

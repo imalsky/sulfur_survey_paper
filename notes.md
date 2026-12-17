@@ -1517,6 +1517,23 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: WORKED on both visits (G395M and G395H): every injected change returns within 2 ppm in the offset,
     4 ppm in a feature and 2.5 ppm/um in the slope, against limits of 10 ppm and 5 ppm/um. The largest slope,
     -2.5 +- 1.5 ppm/um on WASP-15b NRS2, is 1.7 of its own error and goes to -0.2 with the unchanged orbit.
+- **Seed repeat of the fits: WASP-15b (G395H) and WASP-166b (G395M)** [M,
+  `records/reduction_checks/seed_repeat/`: `run_seed.sh`, `seed_scatter.py`, `results/`; driver `fb124ad`].
+  The white-light fit and the channel fits on the science grid are run again from the production Stage 4
+  light curves, with 1000 and then 2000 added to the white-light seed and to every Stage 5 chunk seed. The
+  first fit is the production spectrum (byte-identical files).
+  - WASP-15b: the depths move by 1.8 and 1.3 ppm rms on NRS1 and by 2.5 and 2.7 ppm on NRS2, which is 0.03 to
+    0.04 of a bin error. The largest change in a bin is 5.6 ppm, and at most 0.10 of that bin's error. The mean
+    depth moves by under 0.8 ppm. The bin errors change by under 5 %.
+  - WASP-166b: 1.1 and 1.3 ppm rms, 0.03 to 0.04 of a bin error; the largest change in a bin is 5.0 ppm,
+    0.10 of its error. The mean depth moves by under 0.4 ppm, and the bin errors change by under 5 %.
+  - Orbits: the inclination moves by at most 0.009 deg, against errors of 0.07 deg (WASP-15b) and 0.13 deg
+    (WASP-166b); a/R* by at most 0.004 (WASP-15b) and 0.008 (WASP-166b); Rp/R* by at most 3e-6.
+  - A repeat with the same seeds moves the depths by the same amount (at most 0.08 of a bin error, "WASP-15b
+    through the driver again"), because the sampler's moves are not seeded. So the test measures the fits' own
+    scatter, and a new seed adds nothing that can be seen above it.
+  - Verdict: WORKED for both gratings. The scatter of the fits is 0.03 to 0.04 of a bin error per bin and under
+    1 ppm in the mean. Owed: the same test for each new mode.
 - **Limb-darkening grid: Stagger at the nearest node against MPS-ATLAS, 15 hosts and 36 visit-modes** [M,
   `records/reduction_checks/ld_grids/`: `coverage.py`, `coeffs.py`, `bias.py`, `survey_setup.py` with their tables and
   logs; an independent recomputation of 5 visit-modes in `review/` agrees to 0.1 ppm].
