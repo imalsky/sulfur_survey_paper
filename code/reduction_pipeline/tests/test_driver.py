@@ -162,6 +162,10 @@ def test_white_bic_prefers_a_ramp_only_where_there_is_one(tmp_path):
     table.write(tmp_path / "ramped_lin" / "S5_test_Table_Save_white.txt", format="ascii.ecsv")
     drop = white_fit.white_bic(str(tmp_path / "ramped_lin"), 7) - white_fit.white_bic(str(tmp_path / "ramped"), 9)
     assert drop > white_fit.RAMP_BIC_MARGIN
+    table["lcerr"][5] = 0.0
+    table.write(tmp_path / "ramped_lin" / "S5_test_Table_Save_white.txt", format="ascii.ecsv", overwrite=True)
+    with pytest.raises(ValueError, match="error of 0 or less"):
+        white_fit.white_bic(str(tmp_path / "ramped_lin"), 7)
 
 
 
@@ -186,6 +190,15 @@ def test_every_target_and_default_mode_is_known_to_the_manifest():
     modes = {t["mode"] for name, t in table.items() if name not in ("defaults", "excluded")}
     modes |= {k for k, v in table["defaults"].items() if isinstance(v, dict)}
     assert modes <= set(manifest.MODES), sorted(modes - set(manifest.MODES))
+
+
+def test_the_manifest_window_is_the_visit_of_the_named_mode():
+    import manifest
+    rows = [{"obs_id": "jw01234-o001_t1_nirspec_g395h", "filters": "F290LP;G395H", "t_min": "1.0", "t_max": "1.1"},
+            {"obs_id": "jw01234-o001_t1_nirspec_prism", "filters": "CLEAR;PRISM", "t_min": "1.3", "t_max": "1.4"}]
+    assert manifest.visit_window(rows, "1234", 1, "G395H")[:2] == (1.0, 1.1)
+    with pytest.raises(ValueError, match="not in that mode"):
+        manifest.visit_window(rows, "1234", 1, "F322W2")
 
 def ptypes(epf: str) -> dict:
     rows = [line.split() for line in epf.splitlines() if line and not line.startswith("#")]

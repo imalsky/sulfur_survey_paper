@@ -197,10 +197,13 @@ def _inhouse_path(target: str, stem: str) -> Path:
             f"{target} {name}: {record.name} was not judged on {unjudged or sorted(PASS_BAR_CHECKS)} of the pass "
             "bar: run the driver's compare.py for the target again"
         )
-    if rec.get("pass_all") is not True:
-        failed = {
-            (det, check) for det, group in groups.items() for check, ok in group["checks"].items() if ok is not True
-        }
+    failed = {(det, check) for det, group in groups.items() for check, ok in group["checks"].items() if ok is not True}
+    if (rec.get("pass_all") is True) == bool(failed):
+        raise NotAcceptedError(
+            f"{target} {name}: {record.name} says pass_all {rec.get('pass_all')} but its checks fail on "
+            f"{sorted(failed)}: the record is inconsistent, run the driver's compare.py for the target again"
+        )
+    if failed:
         _check_accepted(target, record, failed)
     if rec.get("stage3_revision") != _driver_revision(target):
         raise NotAcceptedError(
@@ -235,7 +238,7 @@ def load(src: tuple[Any, ...]) -> Bins:
         path = REPO / src[1] if kind == "csv" else _inhouse_path(*src[1].split("/"))
         d = np.atleast_2d(np.loadtxt(path, delimiter=",", skiprows=1))
         d = d[np.argsort(d[:, 1])]
-        r, e = d[:, 4], 0.5 * (d[:, 5] + d[:, 6])  # the two errors averaged, as the retrieval reads them
+        r, e = d[:, 4], 0.5 * (np.abs(d[:, 5]) + np.abs(d[:, 6]))  # as the retrieval reads them (observations.py)
         out = d[:, 1], d[:, 2], d[:, 3], r**2, 2 * r * e
     else:
         wl, bw, dep, err = READERS[kind](RAW / src[1])
@@ -625,7 +628,7 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
     rp_cm = float(np.sqrt(np.median(dep_all)) * rstar_cm)
     more, cfg_rel, g, teq = _case_files(p, s, rp_cm, uvt)
     files.update(more)
-    miri = "MIRI" in products
+    miri = any(_mode_of(group) == "MIRI" for group in products)
     mie = p["mie"] if miri else None  # the Mie cloud is for the 10 um silicate band: no MIRI bin, no Mie cloud
     if p["mie"] and not miri:
         cuts.append("No MIRI bin is fitted, so the Mie cloud is off")

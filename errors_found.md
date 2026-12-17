@@ -28,6 +28,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 17 | Published WASP-166b spectrum (Eureka!, Mayo et al. 2025) | Posterior median with limb darkening free in 0-1 reads low where the coefficients are near zero | About 3 ppm at 3 um to 28 ppm at 5 um | Theirs: a tilt of about -13 ppm/um, under half a bin error at 5 um. Ours: no |
 | 18 | ExoTiC-LD 3.2.1 with the MPS-ATLAS grids | Coarse model rows are treated as points, and a narrow bin takes one row | Up to 20 ppm in one G395 bin, 14 ppm in one NIRCam science bin | Ours: not in the SO2 band |
 | 19 | Eureka! 1.4 (`generate_LD.py`) | Band edges in angstroms are compared with the throughput edge in um, so the G395H and F444W throughput is always extended | 0 inside the shipped range | No |
+| 20 | Eureka! 1.4 (Stage 4 column outlier test) | A column with any masked integration gets a NaN scatter and escapes both column tests | 0 on HAT-P-12b NRS1: no usable column is partly masked | No, while columns are masked whole |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -439,6 +440,19 @@ issue trackers"; not re-read].
   `records/reduction_checks/ld_grids/band_rows_nircam/throughput_extension.py`, `logs/throughput_extension.log`].
 - **Changes a result?** No. Inside the shipped range the curve is unchanged, and a band past the shipped edge
   gets the polynomial, which is what the extension is for.
+
+## 20. Eureka! 1.4: a column with one masked integration escapes the Stage 4 column test
+
+- **Who:** Eureka! 1.4, `S4_generate_lightcurves/outliers.py` (`mad_sigma`, the test that masks noisy columns).
+- **What:** the normalized light curves are filled with NaN where masked, and the scatter of each column is
+  `np.ma.median(np.ma.abs(np.ma.ediff1d(...)))` of that plain array, which is NaN if any value is NaN. Columns with
+  a NaN scatter are then left out of both outlier tests, so a column with one masked integration is never masked,
+  however noisy.
+- **Proof:** read in the installed source; the statistic of a 500-point series with one NaN is NaN [M]. On our
+  HAT-P-12b NRS1 Stage 3 products (two runs), no usable column has a masked integration: columns are masked
+  whole, 0 of 1274 and 0 of 1276 [M].
+- **Changes a result?** No, while Stage 3 masks columns whole. A mode or visit whose Stage 3 masks single
+  integrations of a column would lose the column test there; each new mode's first visit is checked for it.
 
 ## Not explained yet (not known to be errors)
 

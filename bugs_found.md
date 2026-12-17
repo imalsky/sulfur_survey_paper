@@ -67,6 +67,20 @@ show the named fixes].
   the NIRCam and MIRI targets raised `KeyError`, and `manifest.csv` still marked WASP-39b 1366/2 as waiting.
   Fixed in this commit: every mode with its MAST filter token, a refusal when the filters disagree, a test that
   every mode in `targets.toml` is known, and the manifest rerun (two transits added, 17 rows).
+- **Spec builder: the acceptance gate trusted `pass_all`** [M, CONFIRMED by a review's in-memory edit]: with
+  `pass_all` true it read no check, so a record whose flag and checks disagree admitted a failed spectrum. It now
+  derives the failures from the checks and refuses a record whose flag disagrees, with a test.
+- **Spec builder: errors summed with their signs** [M, code read]: the builder averaged the lower and upper errors
+  as written, the retrieval reader their absolute values. No product on disk has a negative error, so no spec
+  changed. It now takes absolute values, as the reader does.
+- **Spec builder: MIRI was found by group name** [M, code read]: `"MIRI" in products` misses a group named with a
+  visit suffix (`MIRI_v1`), which would switch the Mie cloud off and drop MIRI from the fit window. It now uses
+  the group's mode.
+- **`manifest.py` judged a transit against the span of all modes in one observation** [M, CONFIRMED with an
+  in-memory case]: an observation holding two modes could put a transit in the gap between them. The window is
+  now taken from the rows of the visit's mode only, with a test. The manifest is unchanged.
+- **The white-light BIC took an error of 0** [M, CONFIRMED in memory]: a zero `lcerr` gave a NaN BIC, and the NaN
+  comparison kept the linear baseline silently. It now refuses such a table, with a test.
 
 ## Driver and spec builder: open
 
@@ -124,6 +138,38 @@ The driver is not edited while the queue runs; each product is checked by hand f
 - **Spec builder: the pass-bar-reference guard in `build()` cannot fire**; `EDGE_TOL` (1e-6 um) is tighter than
   the 5-decimal widths of some published tables; the fit window is chosen by bin centre, while the model band
   needs the whole bin [M].
+- **NIRCam Stage 2-4 templates differ from the pilot that passed, with no recorded reason** [M, by diff]: they
+  follow the WASP-80b control files (`bg_method` median, `bg_thresh` 5, `window_len` 13, `xwindow` [15, 1709],
+  `record_ypos`, Stage 2 `skip_srctype` and `skip_bkg_subtract` at their defaults, Stage 4 `box_width` 5,
+  `maxiters` 10), the pilot the ERS files. The WASP-39b F322W2 run is the first test of this set. `todo.md` item 3.
+- **The MIRI known-answer comparison bins on our wavelength map, not the record's** [M, code read and
+  `baseline_miri/pilot_w39/logs/wavelength_shift.log`: 8 of 28 bins share their rows]: `write_bins` takes the
+  published bin edges but our Stage 3 wavelengths, so the pass bar compares different detector rows. The MIRI
+  builder is told.
+- **The MIRI driver writes no spectrum past 10 um** (`fit_band_um` [5, 10]), while `methods.md` "Data" asks for the
+  5-12 um spectrum to be shown. A reporting arm, or a methods correction, is owed.
+- **The MIRI driver fits with emcee after least squares at tolerance 1e-6**; the pilot passed on least squares at
+  1e-8, and 1e-6 stopped up to 110 ppm short there [M, `notes.md` "MIRI pilot"].
+- **NIRCam's jump-step method depends on file length and is not logged**: F322W2 files of about 92 integrations
+  run the two-point method (measured, 2.5 ppm rms); F444W files of other lengths run clipping, unmeasured.
+- **`query_mast.py` verifies the files it downloads, but Stage 1 reads every `*_<det>_uncal.fits` in the folder**
+  [M, code read]: a leftover file of another visit would enter Stage 1. Fix: record the verified names and
+  require Stage 1's set to match.
+- **`queue.sh` writes `.staged` without checking that the raw files were deleted**, and a lane that stops on low
+  quota leaves its target claimed until the queue restarts [M, code read].
+- **The static-flag mask finds the trace over every row**, not only the extraction window (`reduce.py`), so a
+  brighter row outside the window can move it [CONFIRMED in memory by a review].
+- **The half-coverage bin check counts wavelength extremes, not usable columns**, so a bin with one usable column
+  can pass [CONFIRMED in memory by a review].
+- **Two parallel lanes can read a half-written ExoTiC-LD throughput file on a cold cache** [PLAUSIBLE]; every file
+  the queued targets need is on disk now.
+- **Spec builder, smaller**: with three overlapping modes the pair winners are scored after earlier cuts; two
+  visits of one detector would share a file name or offset; a bin above the retrieval's resolving-power limit can
+  decide an overlap cut and then be dropped; HD 209458b MIRI and HAT-P-12b SOSS widths are rebuilt from centres
+  although the releases give them (up to 32 % wider for HAT-P-12b SOSS); the BOWIE-ALIGN converter would read a
+  sixth column as the upper error; the 1-bar radius is integrated on a profile with local gravity, the written
+  profile with fixed gravity (22 km on HAT-P-26b); the C/O prior ends are 0.06 % high [all from one review's reads
+  and in-memory checks; not yet re-checked here].
 
 ## Retrieval
 

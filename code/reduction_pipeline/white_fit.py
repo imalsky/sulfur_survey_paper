@@ -61,6 +61,8 @@ def white_bic(run_dir: str, nfree: int) -> float:
     resid = np.ma.filled(np.ma.asarray(table["lcdata"] - table["model"], dtype=np.float64), np.nan)
     err = np.ma.filled(np.ma.asarray(table["lcerr"], dtype=np.float64), np.nan)
     kept = np.isfinite(resid) & np.isfinite(err)
+    if np.any(err[kept] <= 0):
+        raise ValueError(f"{found[0]}: {int(np.sum(err[kept] <= 0))} unmasked points have an error of 0 or less")
     chi2 = np.sum((resid[kept] / err[kept]) ** 2 + np.log(2.0 * np.pi * err[kept] ** 2))
     return float(chi2 + nfree * np.log(np.count_nonzero(kept)))
 

@@ -20,11 +20,16 @@ MODES = {"G395H": ("NIRSpec G395H", "G395H"), "G395M": ("NIRSpec G395M", "G395M"
          "MIRI_LRS": ("MIRI LRS", "P750L"), "SOSS": ("NIRISS SOSS", "GR700XD")}
 
 
-def visit_window(rows: list[dict], program: str, obs: int) -> tuple[float, float, str]:
+def visit_window(rows: list[dict], program: str, obs: int, token: str | None = None) -> tuple[float, float, str]:
+    """Start and end (MJD) and filters of one observation's level-3 rows; with a token, only the rows of that mode."""
     tag = f"jw0{program}-o{obs:03d}"
     hit = [r for r in rows if r["obs_id"].startswith(tag)]
     if not hit:
         raise KeyError(f"no MAST level-3 row starts with {tag}")
+    if token is not None:
+        hit = [r for r in hit if token in r["filters"].split(";")]
+        if not hit:
+            raise ValueError(f"no MAST level-3 row of {tag} holds {token}, so the visit is not in that mode")
     return min(float(r["t_min"]) for r in hit), max(float(r["t_max"]) for r in hit), hit[0]["filters"]
 
 
@@ -38,10 +43,7 @@ def main() -> None:
         if t["mode"] not in MODES:
             raise KeyError(f"{name}: mode {t['mode']} has no entry in manifest.py MODES {sorted(MODES)}")
         mode, token = MODES[t["mode"]]
-        start, end, filters = visit_window(rows, t["program"], t["obs"])
-        if token not in filters.split(";"):
-            raise ValueError(f"{name}: MAST filters {filters!r} of {t['program']}/{t['obs']} do not hold {token}, "
-                             f"so the visit is not in mode {t['mode']}")
+        start, end, filters = visit_window(rows, t["program"], t["obs"], token)
         mid_bjd = 0.5 * (start + end) + BJD_MINUS_MJD
         epoch = round((mid_bjd - t["t0_bjd"]) / t["period"])
         tc_cat = t["t0_bjd"] + epoch * t["period"]
