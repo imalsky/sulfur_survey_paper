@@ -17,6 +17,10 @@ results and review findings in `notes.md`.
    1e12, and one grid study puts WASP-39b and WASP-15b near 1e6. My recommendation: keep 1e7-1e12.
 3. **Emails for unpublished MIRI visits of sample planets** (HD 189733b 2001/1, HAT-P-26b 1177/6, HAT-P-1b
    2950/1): yours to send. No published spectrum of any of the three was found on arXiv.
+4. **Cold check: how much time a run must leave for it.** With the second solve, the check on WASP-39b needs
+   a run to finish about 100 minutes before its own stop time (estimate); without it, a run could finish at
+   the stop time. A run that finishes later skips the check and must be resumed for it. Keep this and give
+   each job the extra time (my recommendation), or judge on the first solve alone when the second does not fit.
 
 Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
 again later); NIRSpec PRISM is not used; limb darkening is interpolated to each host; the 700 K floor stays,
@@ -61,11 +65,11 @@ pass bar (item 17). The retrieval files of the removed planets are deleted.
    end (about 1 h). The spec builder is fixed and reviewed. The cold check on two full batches of the saved
    WASP-39b posterior passes its shift limit and fails its lost-rows limit (item 7).
    Detail: `records/retrieval_method_checks/pre_final_review/findings.txt`.
-7. **Cold check: a second solve of the lost rows** (decided). A row counts as lost only after a second cold
-    solve at a higher step cap; the 15 % limit stays and is not raised after a failure. Owed: the code in
-    vulcan-retrieval, a review, and one test batch on the saved WASP-39b posterior (NAS), to see how many rows
-    are still lost before any rule changes. The Kzz floor waits for that count (decision 2). With it: the
-    outside review's benchmark of cold, higher-cap solves of posterior rows and rejected draws.
+7. **Cold check: a second solve of the lost rows** (decided; built and reviewed in vulcan-retrieval). A row
+    counts as lost only after a second cold solve at three times the step cap; the 15 % limit is unchanged.
+    Owed: one GPU batch of the 601 rows the two saved WASP-39b cold batches lost (`scratch/cold_check/
+    second_cap.pbs` in vulcan-retrieval, about 2 hours), to see how many are still lost before any rule
+    changes. The Kzz floor waits for that count (decision 2). Evidence: vulcan-retrieval notes "Warm starts".
 8. **Injection tests of S/O** (three truths on WASP-39b, then a hot G395H-only and a cool methane-rich case),
     after the in-house spectra pass. One NAS job of about 46 h each.
     They also fix the thresholds of the S/O classes, before any final run.
