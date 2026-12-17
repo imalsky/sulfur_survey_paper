@@ -1,0 +1,1512 @@
+Draft version December 17, 2026
+Typeset using LATEX twocolumn style in AASTeX631
+
+arXiv:2612.25669v1 [astro-ph.EP] 16 Dec 2026
+
+Support for sub-Neptune Cool Dayside Temperatures:
+The Null Detection of an Eclipse of GJ 3470b with JWST
+Laura Flagg ,1, 2 Jake D. Turner ,3 Ray Jayawardhana ,4 V. Abby Boehm ,3 Ryan Challener ,3
+Louis-Philippe Coulombe ,5, 6 Guangwei Fu ,7 David Lafrenière ,6, 8 Nikole Lewis ,3 Loı̈c Albert ,6, 8
+Lisa Dang ,9, 10 Doug Johnstone ,11, 12 Lisa Kaltenegger ,3 Gillis Lowry ,3, 13 Stefan Pelletier ,14
+Caroline Piaulet-Ghorayeb ,15, ∗ Michael Radica ,15, † and Jared Splinter 16, 17
+1 Department of Astronomy & Astrophysics, 525 Davey Laboratory, The Pennsylvania State University, University Park, PA 16802, USA
+2 Center for Exoplanets and Habitable Worlds, 525 Davey Laboratory, The Pennsylvania State University, University Park, PA 16802,
+
+USA
+3 Department of Astronomy & Carl Sagan Institute, Cornell University, Ithaca, NY 14853, USA
+4 Department of Astronomy, California Institute of Technology, Pasadena, CA 91125, USA
+5 Planétarium de Montréal, Espace pour la Vie, 4801 av. Pierre-de Coubertin, Montréal, Canada
+6 Trottier Institute for Research on Exoplanets, Department of Physics, Université de Montréal, Montréal, Canada
+7 Department of Physics and Astronomy, Johns Hopkins University, 3400 N. Charles Street, Baltimore, MD 21218, USA
+8 Département de Physique, Université de Montréal, 1375 Avenue Thérèse-Lavoie-Roux, Montréal, QC, H2V 0B3, Canada
+9 Waterloo Centre for Astrophysics and Department of Physics and Astronomy, University of Waterloo; Waterloo, Ontario, Canada N2L
+
+3G1
+10 Département de physique and Institut Trottier de recherche sur les exoplanètes, Université de Montréal, C.P. 6128, Succ. Centre-ville,
+
+Montréal, H3C 3J7, Québec, Canada
+11 NRC Herzberg Astronomy and Astrophysics, 5071 West Saanich Road, Victoria, BC, V9E 2E7, Canada
+12 Department of Physics and Astronomy, University of Victoria, Victoria, BC, V8P 5C2, Canada
+13 Department of Physics & Astronomy, San Francisco State University, San Francisco, CA 94132 USA
+14 Observatoire astronomique de l’Université de Genève, 51 chemin Pegasi 1290 Versoix, Switzerland
+15 Department of Astronomy & Astrophysics, University of Chicago, 5640 South Ellis Avenue, Chicago, IL 60637, USA
+16 Trottier Space Institute at McGill, 3550 rue University, Montréal, QC H3A 2A7, Canada
+17 Department of Earth and Planetary Sciences, McGill University, 3450 rue University, Montréal, QC H3A OE8, Canada
+
+ABSTRACT
+Warm sub-Neptunes are an interesting class of exoplanets whose atmospheric chemistry can be
+well-studied with the James Webb Space Telescope (JWST). Recent observations with JWST of such
+planets have clarified some issues, but have also raised new questions. GJ 3470 b is a prominent
+example of a warm sub-Neptune. In this paper, we report on the analysis of its emission spectrum,
+obtained with NIRSpec G395H on JWST. We do not detect an eclipse in our JWST data. After
+calculating orbital parameters based on new TESS data of the system and confirming that we did not
+miss the eclipse due to the timing of our JWST observations, we set a 2σ upper limit of 600 K on the
+blackbody temperature based on the null detection. We also analyze archival data at both 3.6 and 4.5
+µm from the IRAC instrument on the Spitzer Space Telescope independently, and find that planetary
+emission may be weaker than previously reported. Based on these findings and comparisons to similar
+planets, we discuss the potential characteristics of GJ 3470 b’s atmosphere, such as the presence of
+aerosols — and what that may mean for the atmospheres of other warm sub-Neptunes.
+1. INTRODUCTION
+
+Corresponding author: Laura Flagg
+laura.s.flagg@gmail.com
+∗ E. Margaret Burbidge Postdoctoral Fellow
+† NSERC Postdoctoral Fellow
+
+Due to its unprecedented sensitivity, wavelength
+range, and spectral resolution, the James Webb Space
+Telescope (JWST) has been used extensively to explore
+transiting exoplanet atmospheres, from giant planets
+hotter than the coolest stars (e.g. Coulombe et al. 2023)
+to smaller water-rich worlds (e.g. Piaulet-Ghorayeb et al.
+2024) — and everything in between. But one target population JWST is uniquely suited for is transiting, warm,
+
+2
+sub-Neptunes. While data from facilities like the Hub- Table 1. Relevant system and planet parameters for GJ 3470b from
+ble Space Telescope (HST) exist for a few, mostly giant prior observations. Sources: [1] Beatty et al. (2024); [2] Palle et al.
+planets, JWST has improved our understanding of at- (2020); [3] Stefànsson et al. (2022); [4] Claret (2017)
+mospheres of lower-mass planets. In particular, the senParameter
+value
+source
+sitivity of JWST has allowed us to obtain and analyze
+the emission spectra of warm sub-Neptunes such as GJ
+Stellar Properties
+436 b (Mukherjee et al. 2025) and GJ 1214 b (Kempton
+R∗ (R⊙ )
+0.50± 0.01
+[1]
+et al. 2023; Malsky et al. 2025).
+M
+(M
+)
+0.44±
+0.04
+[1]
+∗
+⊙
+GJ-3470 b is a sub-Neptune transiting an M dwarf
+3725± 54
+[2]
+host. The planet was discovered by Bonfils et al. (2012) Teff (K)
+0.3569
+[4]
+with HARPS radial velocities (RVs), and followed up TESS linear limb darkening
+[4]
+with TRAPPIST to show that the planet was also tran- TESS quadratic limb darkening 0.3063
+siting. It was immediately identified as an excellent tarPlanet Properties
+get for atmospheric characterization.
+733± 23
+[2]
+The planet has been observed in transmission by a Teq (K)
+P
+(days)
+3.33666001±
+0.00000014
+[1]
+number of instruments, including HST (Ehrenreich et al.
+14.05 ± 0.35
+[1]
+2014; Benneke et al. 2019a), Spitzer (Demory et al. a/R∗
+0.125 ± 0.001
+[3]
+2013), and CARMENES (Dash et al. 2024). These ob- e
+-83.4± 1.7
+[3]
+servations have revealed a muted, but not entirely fea- ω (degrees)
+0.07746± 0.00015
+[1]
+tureless spectrum with detections of species like H2 O. Rp /R∗ in F322W2 bandbass
+0.0767± 0.00014
+[1]
+Rayleigh scattering has also been detected (e.g. Nascim- Rp /R∗ in F444W bandbass
+beni et al. 2013; Dragomir et al. 2015; Chen et al.
+2017). Ninan et al. (2020) and Palle et al. (2020)
+found He I absorption in the transmission spectrum
+using HPF and CARMENES, respectively. Recently,
+In this paper, we present observations of GJ 3470 b
+Beatty et al. (2024) analyzed the transmission spectrum
+during eclipse taken with JWST/NIRSpec G395H. Deusing JWST/NIRCam, detecting numerous species bespite confirming that the timing of observations matches
+sides H2 O, including CH4 , CO, and SO2 . Their retrieval
+the predicted eclipse timing, we do not detect an eclipse,
+also requires GJ 3470 b to harbor clouds to match the
+indicating that the planet likely has a cooler than extransmission spectrum, which agrees with Benneke et al.
+pected day side. We then compare our data to exoplanet
+(2019a).
+atmosphere forward models, and discuss how GJ 3470 b
+The planet has also been observed in emission. Benfits in the context of other warm sub-Neptunes.
+neke et al. (2019a) reported a detection of the planetary
+eclipse in the 3.6 µm band at a level of 110 ± 40 ppm
+by coadding 10 separate Spitzer eclipses; no eclipse was
+2. TESS LIGHT CURVE FITTING
+detected at 4.5 µm. The eclipse was offset in time from
+As there were concurrent TESS observations, we first
+that of a circular orbit, indicating an eccentric orbit.
+used the TESS observations of GJ 3470b to measure
+This timing offset was supported by radial velocity obthe transit times and thus constrain the eclipse timing.
+servations of GJ 3470 b by Stefànsson et al. (2022).
+TESS observed the target in five Sectors1 : Sectors 44 –
+With similar properties to well-characterized planets
+46 (2021 Oct 12 to 2022 Dec 30) and Sectors 71 – 72
+like GJ1214 b or GJ 436 b, GJ 3470 b is an ideal com(2023 Oct 16 to 2023 Dec 07). We use the Data Validaparative target.While clouds exist in all three systems,
+tion Timeseries light curves because they have less scattransmission spectra had indicated that GJ 3470 b might
+ter in their out-of-transit (OoT) baseline. We followed
+be less cloudy than GJ 1214 b or GJ 436 b. In emission,
+the same procedure as in Ridden-Harper et al. (2020);
+recent JWST studies show that GJ 436 b and GJ 1214 b
+Turner et al. (2021, 2022) to model the light curves and
+both have cool daysides, with observed dayside temperadetermine the transit ephemeris.
+tures comparable to or lower than their calculated equiTo update the planetary parameters and orbital
+librium temperatures (Kempton et al. 2023; Mukherjee
+ephemeris,
+the GJ 3470b TESS transits were modeled
+et al. 2025; Malsky et al. 2025). However, given the
+limited sample size, it remains unclear whether this represents a real trend and, if so, what physical mechanisms
+1 The TESS light curves for GJ 3470 are available at
+may be driving it.
+doi:10.17909/pax5-8717
+
+3
+with the EXOplanet MOdeling Package (EXOMOP; Pearson et al. 2014; Turner et al. 2017)2 . EXOMOP creates a
+model transit using the analytic equations of Mandel &
+Agol (2002) and uses a Differential Evolution Markov
+Chain Monte Carlo (DE-MCMC; Eastman et al. 2013)
+to sample the the posterior of the model parameters.
+To account for red noise, EXOMOP uses three different
+complementary methods (residual permutation, timeaveraging, and wavelet). Each TESS transit was modeled with EXOMOP independently with 206 (6.4×107 ) links
+and 20 chains for the DE-MCMC model. The GelmanRubin statistic (Gelman & Rubin 1992) is used to ensure chain convergence (Ford 2006). We performed our
+modeling for two scenarios: one where the eccentricity
+(e) and the argument of pericenter (ω) are both zero
+and the other where e=0.125 and ω=-83.4◦ (Stefànsson
+et al. 2022). The scaled semi-major axis (a/R∗ ), planetto-star radius (Rp /R∗ ), mid-transit time (tc ), and inclination (i) are set as free parameters for every transit.
+We fit each transit independently primarily to derive an
+individual mid-transit time for every epoch, which is required to update the ephemeris and search for transit
+timing variations. The linear and quadratic limb darkening coefficients and e and ω are fixed during the analysis. The linear and quadratic limb darkening coefficients
+are taken from Claret (2017) and are set to 0.3569 and
+0.3063, respectively. The light curve of GJ 3470b was
+phase-folded at each derived mid-transit time and modeled with EXOMOP to derive posterior distribution on the
+fitted planetary and orbital parameters.
+The updated transit ephemeris and planetary parameters (a/R∗ , Rp /R∗ , i, and transit duration) for both
+scenarios can be found in Table 2. Our results are insensitive to the priors used. The individual TESS midtransit times can be found in the Appendix in Table A1.
+The difference in the mid-transit times derived between
+e=0 and e ̸=0 cases is on average 0.7 seconds. This
+difference is negligible and well within 1σ as the average derived error on tc is ∼69 seconds. We updated the
+ephemeris and derived a new period (P ) and mid-transit
+(tc [0]) using the procedure outlined in Ridden-Harper
+et al. (2020); Turner et al. (2022). We do not find any
+TTVs in the data (Appendix A). Between the two scenarios, the ephemeris, Rp /R∗ , and i are well within 1σ
+but the a/R∗ and transit duration differ by 3.5 σ and
+2.3 σ, respectively. These results are as expected since
+a/R∗ and transit duration most directly affected by the
+eccentricity correction factor (Kipping 2008).
+2 EXOMOPv7.0; https://github.com/astrojake/EXOMOP
+
+3. IR DATA AND REDUCTIONS
+
+3.1. Spitzer Observations
+Spitzer’s InfraRed Array Camera (IRAC) observed 20
+photometric eclipses of GJ 3470 b: 10 eclipses at 3.6
+µm and 10 eclipses at 4.5 µm in 2014 and 2015 (PI:
+Knutson, PID: 10054), previously reported in Benneke
+et al. (2019a). Here, we have independently re-reduced
+the data using the Photometry for Orbits, Eclipses, and
+Transits (POET) pipeline (e.g., Blecic et al. 2013; Hardy
+et al. 2017; Challener et al. 2021, 2022) for comparison.
+We begin with Basic Calibrated Data files processed
+through the Spitzer pipeline version S19.2.0. Then, we
+mask any permanently bad pixels and perform twiceiterated 4σ bad-pixel rejection on pixel columns in 64frame chunks. Next, we fit a 2D Gaussian function with
+a constant background level to each image to determine
+the precise sub-pixel location of the star on the detector. We then perform aperture photometry using circular apertures with both constant radii of [2.0, 2.1, 2.2,
+2.3, 2.4, 2.5, 2.7, 2.8, 2.9, 3.0, 3.5, 4.0, 4.5, 5.0] pixels,
+and variable aperture radii following Lewis et al. (2013)
+with scaling factors of [0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3].
+We determine the background level of each frame by
+taking the average flux level of an annulus with radii of
+7 and 15 pixels centered on the star. This produces the
+light curves that we model in Section 4.1.
+3.2. JWST Observations
+The eclipse of GJ 3470b was observed with
+JWST/NIRSpec using the G395H/F290LP grating/filter on 4 November 2023 using the Bright Object Time Series observing mode, available at doi:
+10.17909/t9vy-pm47. The target was part of NIRISS
+Exploration of the Atmospheric diversity of Transiting exoplanets (NEAT), a NIRISS GTO program (PID
+1201) with David Lafreniere as PI. The G395H/F290LP
+configuration projects the trace onto two detectors;
+NRS1 covers ∼2.9 to 3.7 µm, and NRS2 covers ∼3.9 to
+5.1 µm. Our observations started at 07:52 and ended at
+12:29 UTC. The SUB2048 subarray was used along the
+detector readout pattern NRSRAPID. There were 10
+groups per integration for 1675 total integrations. Each
+integration was 9.9 s, including a 0.9 s detector reset.
+We used three separate pipelines for data reduction
+and light curve fitting: Eureka (Bell et al. 2022), Juniper
+(e.g. MacDonald et al. 2026), and Tswift (e.g. Fu et al.
+2022; Bello-Arufe et al. 2026).
+We used Eureka! version 0.10 and the JWST pipeline
+version 1.11.4. We ran stage 1 Eureka! pipeline, which
+is a wrapper for stage 1 of the JWST pipeline. We
+include a correction for 1/f noise at the group stage,
+choosing the background as pixels at least 16 pixels from
+
+4
+the center of the trace. As with other reductions (e.g.
+May et al. 2023), we skip the jump detection step, which
+added noise. In stage 2, we skip the flat fielding and
+photom steps.
+In stage 3 of Eureka!, we remove the background and
+extract the spectrum using optimal extraction, based on
+Horne (1986). Our procedure differs from Horne (1986)
+in that we define the aperture width, instead of calculating it. The background level is defined only with pixels
+more than 10 pixels from the center of the trace; we excluded pixels that were outliers by more than 10σ in the
+time direction or 2.5σ in the spatial (y) direction, similar to May et al. (2023). For defining the aperture, we
+constructed a median frame, excluding pixels that were
+outliers at the 10σ level. We can choose the width of the
+extracted trace based on which gives the least point-topoint scatter; we found that an aperture half-width of 2
+pixels worked well for this data.
+For Tswift reduction, we started with the uncal.fits
+files and used the default JWST stage1 pipeline to produce the darkcurrentstep.fits files. Then we masked
+out the spectral trace and performed column-by-column
+1/f subtraction at the group level using the column median. Next, we used the default JWST pipeline to obtain
+the rampfitstep.fits files. Then we cleaned the bad
+pixels from each frame by comparing each frame to the
+median frame over entire exposure to flag all the outlier pixels; the bad pixels are then set to the median
+frame pixel values. We extracted the spectral trace using a 7-pixel wide aperture. By summing all columns,
+we produced the white light curve for NRS1 and NRS2
+as shown in figure 1. No visible eclipse can be identified
+in either the NRS1 or NRS2 white light curve.
+We also process our observations with Juniper, a modular pipeline for JWST NIRSpec observations which
+has been previously used for analysis of transiting hot
+Jupiters (MacDonald et al. 2026). Juniper contains a
+wrapper for JWST pipeline version 1.15.1, from which
+we used Stages 1 and 2. We started our processing
+from the uncal.fits files available from MAST. We execute all steps of JWST Stage 1 except for jump detection which has been seen to increase scatter when
+using earlier builds of the JWST pipeline (e.g., JWST
+Transiting Exoplanet Community Early Release Science
+Team et al. 2023), handling cosmic ray corrections in
+a later custom stage. We additionally treat sky background and 1/f noise through group-level background
+subtraction performed prior to the ramp fitting step
+of Stage 1, shown in previous work to significantly decrease scatter of the extracted light curves (MacDonald
+et al. 2026). We exclude from our background region
+any part of the detector within 9 pixels above or below
+
+the trace, and subtract the median value of each column excluding the masked region. We then execute the
+Assign WCS, Source Type Determination, Wavelength
+Correction, and Extract 2D steps of JWST Stage 2 to
+calibrate the wavelength solution of the array, leaving
+all other steps disabled.
+We then ran Juniper Stage 3 which uses custom processes to reject cosmic rays at the 10σ level (JWST
+Transiting Exoplanet Community Early Release Science
+Team et al. 2023), mask hot pixels flagged by Laplacian Edge Detection (van Dokkum 2001), remove residual background signal, and track displacements of the
+trace across the detector as well as changes in the trace
+cross-dispersion width. We used Juniper Stage 4 to
+extract the 1D spectral timeseries using the optimal
+weighting method of Horne (1986). Our extraction aperture was centered on the trace including two rows above
+and below. The first 200 integrations of the exposure
+were dropped to minimize contributions from the settling ramp (Alderson et al. 2023). We then extracted our
+broad-band and spectral light curves consistent with the
+procedure used by the other pipelines presented here.
+The light curves of the three reductions are within the
+1σ uncertainty of each other, as shown in Figure 1. The
+noise per integration levels were comparable to what we
+expected based on the JWST ETC. Most notably, in
+none of the three reductions is an eclipse clearly visible
+in the data.
+We broke the data down into bins 0.2 µm wide to
+create 10 separate light curves, 4 for NRS1 and 6 for
+NRS2. The Eureka! version of those light curves are
+plotted in Figure 2. Again, no eclipse is visible in any
+of the light curves.
+4. IR LIGHT CURVE FITTING
+
+As described in detail in Section 3.2, our analysis
+showed no visible eclipse in our observations. Therefore, starting with the light curve fitting, we had to adjust our methods from those typically used to analyze
+eclipse spectroscopy.
+4.1. Spitzer Light Curve Fitting
+As with the Spitzer data reduction, we perform lightcurve fitting using POET. We use a Mandel & Agol
+(2002) eclipse model, E(t) to fit for the planetary
+signal. We also simultaneously fit for IRAC’s two
+well-documented systematic effects: a non-flat baseline
+“ramp” and sub-pixel sensitivity variations, which create a correlation between observed flux and the exact
+position of the star on the detector.
+For the ramp, we use an exponential plus linear or
+linear function of time t, R(t), for 3.6 µm and 4.5 µm,
+respectively, defined as
+
+5
+
+Figure 1. The white light curves for NRS1 (top) and NRS2 (bottom) for all three reductions, binned with 10 points per bin.
+The differences between reductions are smaller than both the individual error bars as well as the variability in the light curve.
+There is no clear eclipse signal in any of the three reductions.
+
+R(t) = 1 + r0 t + r1 exp(−t/r2 ),
+
+(1)
+
+R(t) = 1 + r0 t.
+
+(2)
+
+For the sub-pixel sensitivity systematic, we use BiLinearly Interpolated Subpixel Sensitivity (BLISS, Stevenson et al. 2012) mapping. In brief, BLISS mapping grids
+the pixels into sub-pixels and assigns sensitivity values
+to each sub-pixel by assuming that all uncorrected flux
+variation is due to sensitivity variations, thereby introducing no additional free parameters. The complete
+model is
+F (t) = Fs E(t)M (x, y)R(t),
+
+(3)
+
+where Fs is the stellar flux and M (x, y) is the BLISS
+map, which depends on sub-pixel position (x, y). In
+total, the model has six free parameters: Fs , eclipse
+depth, eclipse midpoint, r0 , r1 , and r2 . Due to the weak
+eclipse signals, we fix the eclipse duration to 0.021123
+orbital phase and the eclipse ingress/egress durations
+to 0.0014699 orbital phase based on TESS observations
+(see Section 4.2.1).
+We fit the data and explore parameter uncertainties
+using the Markov-chain Monte Carlo (MCMC) package
+MC3 (Cubillos et al. 2017), using 106 iterations across
+six chains. To reduce the influence of the ramp systematic, we remove the first 30 minutes of each observation.
+Then we fit each eclipse observation separately, using all
+the photometry aperture sizes listed in Section 3.1. For
+each aperture, we compute a “binned-σ” χ2 (Deming
+et al. 2015) and take the lowest value as our preferred
+reduction method, thereby minimizing noise across all
+timescales.
+
+Finally, we use our noise-minimized photometry to
+perform a joint fit to all 20 eclipses. We share one
+parameter for eclipse midpoint across all eclipses, one
+eclipse-depth parameter across all 3.6 µm eclipses, and
+one eclipse-depth parameter across all 4.5 µm eclipses.
+Each eclipse has individual Fs and ramp parameters.
+With this joint fit, we find a 3.6 µm eclipse depth of
+53 ± 55 ppm and a 4.5 µm eclipse depth of 14 ± 31
+ppm. Benneke et al. (2019a) reported a 3.6 µm eclipse
+depth of 115+27
+−26 ppm and a 4.5 µm eclipse depth of
+3 ± 22 ppm. While our eclipse depth are consistent with
+Benneke et al. (2019a) at ≤ 1σ, our reanalysis shows a
+weaker eclipse at 3.6 µm consistent with non-detection.
+This discrepancy could be due to a number of differences in our data reduction and light-curve modeling
+approaches. Most significantly, we used BLISS mapping
+while Benneke et al. (2019a) used Pixel-Level Decorrelation (Deming et al. 2015) to correct for sub-pixel sensitivity variations. Both methods have proven accurate
+on numerous Spitzer IRAC data sets, including a data
+challenge (Ingalls et al. 2016), but this does not rule
+out potential differences in results, especially when the
+eclipse signal is so weak in individual observations. Like
+Benneke et al. (2019a), we see a large variation in eclipse
+depth of the individual 3.6 µm observations, which highlights the challenge of correcting the intrapixel sensitivity variations at this wavelength (see Appendix B). Ultimately, our reanalysis suggests that the 3.6 µm eclipse
+depth uncertainty could have been underestimated in
+the past, and the planetary emission may be lower than
+previously thought.
+4.2. Confirming Eclipse Timing
+
+6
+vations are often more sensitive to orbital parameters
+such as eccentricity and angle of periastron than transit fitting. The results of our light curve fitting for the
+TESS data is found in Table 2.
+
+4.2.2. Monte Carlo Sampling of the Eclipse Timing
+Using the results from the transit timing as described
+in Section 4.2.1, we had two sets of full orbital parameters for the system. If the orbit is circular, the timing is
+extremely well constrained given the small uncertainties
+in transit timing mid-point and period. We calculate an
+uncertainty of 83 seconds on the eclipse timing, and the
+predicted timing would put the eclipse well within our
+observations (Figure 3). We thus would observe the entire eclipse (Figure 4). If, however, we allow for the orbit
+to have a non-zero eccentricity, the timing of the eclipse
+depends on the specific eccentricity and angle of periastron. If we assume the parameters are exactly those
+from Stefànsson et al. (2022), we would observe the entire eclipse, as indicated by the red square in Figure 4.
+However, considering there is some uncertainty in those
+measurements, then there could be a chance we missed
+the eclipse with our observations.
+
+Figure 3. The timing of our observations, along with the
+distribution of ingress start times and egress end times from
+our 5,000,000 draws for our Monte Carlo simulation.
+Figure 2. Light curves for each of the wavelength bins for
+the Eureka! reduction. The darker color is the binned version of each light curve.
+
+4.2.1. Confirmation of the Transit Timing
+The transit timing of GJ 3470 b was calculated from
+the TESS data (Section 2). Sector 71 overlaps with
+the JWST observations. Therefore, we have strong
+constraints on the transit timing before and after the
+eclipse. In one case, we assumed an eccentricity of 0.
+In the other case, we use the eccentricity and angle of
+periastron as derived from RV observations. RV obser-
+
+Some of the orbital parameters from the RVs, such as
+eccentricity, had not insubstantial uncertainties (Table
+1). This is typical for RV data, because while it has
+generally been more sensitive to eccentricity or angle of
+periastron than transit fitting is, eccentricity (and similarly, angle of periastron) can still be hard to measure
+precisely. To incorporate those uncertainties and calculate the odds of us missing the eclipse, we created a
+Monte Carlo sampling of all the relevant orbital parameters with their uncertainties to calculate the uncertainty
+on the timing of the eclipse. Along with transit midpoint
+and orbital period, since eccentricity and angle of peri-
+
+7
+Table 2. The orbital parameters of GJ 3470b measured from the TESS observations. Sources: [1] Beatty et al. (2024), [2] Biddle
+et al. (2014)
+Parameter
+
+symbol
+
+value
+
+prior
+
+source for prior
+
+P
+Tc
+a/R∗
+i
+
+3.33665224± 0.00000094
+2456340.72599± 0.00098
+16.61± 0.25
+89.99± 0.45
+111.54± 0.12
+0.07479± 0.0003
+
+N (3.33666001, 0.00000014)
+N (2459884.250655, 0.000015)
+N (14.05, 0.35)
+N (88.7, 0.1)
+
+1
+1
+1
+1
+
+N (0.07642,0.00037)
+
+2
+
+3.33665214± 0.00000093
+2456340.72610± 0.00097
+14.60± 0.32
+89.99± 0.72
+110.97± 0.12
+0.07507± 0.00036
+
+N (3.33666001, 0.00000014)
+N (2459884.250655 , 0.000015)
+N (14.05, 0.35)
+N (88.7, 0.1)
+
+1
+1
+1
+1
+
+N (0.07642, 0.00037)
+
+2
+
+assuming e=0.125, ω = −83.4◦
+planet orbital period (days)
+transit midpoint (BJDT DB )
+scaled semi-major axis
+inclination (degrees)
+transit duration (minutes)
+scaled planet radius in TESS bandbass
+
+Rp /R∗
+
+assuming e=0
+planet orbital period (days)
+transit midpoint (BJDT DB )
+scaled semi-major axis
+inclination (degrees)
+transit duration (minutes)
+scaled planet radius in TESS bandbass
+
+P
+Tc
+a/R∗
+i
+Rp /R∗
+
+4.3. Red Noise in JWST Spectrum
+
+Figure 4. The fraction of the eclipse observed with our
+JWST observations assuming the transit mid-point and period from the TESS data. If there is a circular or nearcircular orbit, we observed the entirety of the eclipse. If the
+eccentricity and angle of periastron are exactly that from the
+RV analysis (marked by the red square), we also observed the
+entire eclipse.
+
+astron are correlated, we performed the analysis using
+ecosω and esinω and their associated uncertainties, as
+calculated by Stefànsson et al. (2022). We performed 5
+million simulations, assuming a normal distribution centered around the best-fit value for each parameter with
+the width of the distribution corresponding to the 1σ
+uncertainty. In all of our simulated eclipse timings, the
+observations cover the entire eclipse, as shown in Figure
+3. Thus, for the remainder of this paper, our analysis
+was performed with the assumption that our observations fully captured the entirety of the eclipse.
+
+There was a non-negligible amount of “red” noise in
+the light curves at wavelengths between 3.0 and 4.0 microns; the red noise in the longer wavelength light curves
+as well as the NRS2 white light curve was insignificant.
+This largely showed up at timescales greater than 2-3
+minutes. To determine the source of this noise, we attempted to correlate the flux observed with other variables both instrumental and astronomical. For both
+the Eureka! and Juniper pipelines, there appeared
+to be a weak correlation between the spatial position
+(y-position) of the trace on the detector and the flux.
+While we tried other variables, such as x-position or
+trace width, no other variables displayed correlations.
+We also tried correlating the JWST light curves with
+the simultaneous TESS light curves to see if the noise
+was astrophysical. We binned the JWST data to the
+time sampling of the 20 second cadence TESS data,
+which should be able to probe the timescales at which
+the noise is seen. We then cross-correlated the two data
+sets. However, the cross-correlation function showed no
+indications of any correlation between the two, indicating that the noise was either not astrophysical or at a
+level or wavelength not captured by TESS.
+4.4. Eclipse Fitting
+We continued our three independent analyses through
+the light curve fitting stage. Because there is no visible
+eclipse seen in the light curves, we cannot fit for the tim-
+
+8
+ing of the eclipse with these light curves. Instead, for
+all three reductions, we used two fixed orbital solutions,
+one with a zero eccentricity and one with a non-zero eccentricity. The transit mid-point time and the orbital
+period were determined from the TESS observations as
+described in Section 4.2.1. The eclipse timing was then
+calculated based on what it would be given either an eccentricity that equaled 0, as postulated by Beatty et al.
+(2024), or an eccentricity equal to the value found by
+RVs (Table 1) along with its corresponding angle of periastron. In both cases, fixing the orbit of the planet
+means that the timing and duration of the eclipse were
+fixed, and the only free variables were the depth of the
+eclipse and any systematics. For all light curve fits, we
+allowed the fitted eclipse depth to be negative despite
+not being physically meaningful so that we could properly sample the mean of the posterior distribution.
+For the data from Eureka!, we continued with stage
+5 of the pipeline. We first fit all the light curves with
+a batman (Kreidberg 2015) eclipse model and a linear
+systematics model. We include a term to inflate the
+uncertainties. We then compared this to allowing for
+other instrumental systematics; we found that the only
+additional parameter to have a significant effect was the
+position of the trace in the spatial direction (i.e. the
+y-position on the detector) for some of the light curves.
+To be consistent, for our final fit, we fit all light curves
+with five free parameters: Fp /F∗ , two parameters for the
+linear fit, the error inflation term, and the correlation of
+the y-position. All fits were run with emcee (ForemanMackey et al. 2013) for 2000 steps with 200 walkers.
+For Tswift reduction, we continued with the extracted
+light curves from earlier steps and fitted them with orbital parameters fixed to values in Table 2 using batman
+(Kreidberg 2015) with a constant and a linear slope in
+time as systematics parameters. The resulting spectra
+are featureless, consistent with a flat line as shown in
+Figure 5.
+We ran Juniper Stage 5 to fit our light curves using
+a linear least-squares fit to obtain initial estimates of
+the eclipse, followed by an MCMC fit to derive depth
+posteriors. While this Stage would typically be used to
+estimate the mid-eclipse time, no eclipse was detected
+in the broad-band light curves and so we fixed the mideclipse time as described above. Our fitted models combine a batman (Kreidberg 2015) secondary eclipse model
+with a linear-in-time polynomial trend. We additionally tested a variety of systematics models detrending
+against the trace position and cross-dispersion width.
+Of these models, only the sub-pixel variations in crossdispersion position were found to correlate with the extracted light curves. As stated above, we permitted our
+
+fits to use negative eclipse depths despite these values
+being unphysical. This choice was motivated by the
+fact that an eclipse non-detection would result in eclipse
+depth converging to the edge of the prior, thereby arbitrarily increasing precision of the measured eclipse depth
+beyond what is justified by the scatter in our data.
+For all three pipelines, the emission spectra for the
+fixed orbital parameters appear featureless and close to
+an eclipse depth of 0 (Figure 5), consistent with our
+analysis of the data from Spitzer (Figure 6). This is
+also consistent with the lack of eclipse visible in the light
+curves.
+
+Figure 5. The emission spectra generated for all three
+pipelines for both sets of fixed orbital parameters with
+e=0.125 on top and e=0 on the bottom. Both spectra appear
+featureless.
+
+Figure 6. The emission spectra generated for the Eureka!
+pipeline with e=0.125 in comparison to the data from
+Spitzer. The data from JWST is consistent with our updated reduction of the Spitzer data with POET.
+
+Since this only represents two possible orbital solutions, we also did six additional fits with the Eureka!
+light curves. We held the length of the eclipse fixed
+to that from the circular orbit solution and only varied
+the midpoint. The seven eclipses sample the parameter
+space between the circular and elliptical orbital solu-
+
+9
+tions with regards to eclipse midpoint time. The data
+for those six plus the fit for the original circular orbit
+solution are shown in Appendix C. The results are consistent with those from the other orbital solutions, with
+no eclipse detected at any wavelength with any timing
+variation.
+5. THE ATMOSPHERE OF GJ 3470 B
+
+For parts of the analysis of the atmosphere of GJ 3470
+b, we have to assume a distance between the star and
+the planet. If the orbit is circular, the distance is a/R∗ ,
+14.6. If the orbit is elliptical, the distance varies as a
+function of orbital position. At the time of the eclipse,
+the planet is near periastron, so it would be slightly
+closer at a distance of 14.3 R∗ . Fortunately, these two
+measurements overlap within uncertainties of each other
+(see Table 2). We will use the value of 14.3 for this
+section. Using this distance, we assume an albedo of 0.0
+to calculate the Teq for the planet at the time of the
+eclipse of Teq = 696.5 K (Seager 2010).
+Since we have no detections and see no eclipse, we
+found upper limits for the eclipse depths — and therefore associated brightness temperatures — by allowing
+the timing of the eclipse to vary. We fit the eclipse with
+Eureka! at 7 different epochs evenly spaced between
+that of the circular eclipse and the end of our observations, i.e. spanning the eclipse timing center between
+that of the circular orbit and the best fit elliptical orbit.
+This accounts for uncertainties in the timing. The data
+from these seven fits is presented in Appendix C. We
+then took the 95th%-ile eclipse depth from the MCMC
+per wavelength bin as 2σ upper limits for that wavelength bin. For each bin, we took the highest of the 7
+upper limits from the seven different fits as the final upper limit in eclipse depth for that bin. Those results are
+plotted in Figure 7. We then compare our upper limit
+“emission spectrum” to blackbodies. We find that all
+of our data seem to be consistent with blackbodies less
+than 600 K.
+We also calculate the brightness temperature as a
+function of wavelength like in Gressier et al. (2025). We
+Monte Carlo sample the eclipse depths to convert them
+into temperatures. All negative eclipse depths are converted to a temperature of 0. We then take the 95th%ile of those temperatures to get our 2σ upper limits in
+brightness temperature (Figure 8). We compare those
+upper limits to a parametric model for brightness temperatures based on the geometric albedo and an underlying blackbody temperature, similar to that in Evans
+et al. (2013). Blackbody temperatures up to 600 K and a
+range of geometric albedos from 0.0 to 0.9 are consistent
+with the data. Based on these limits on the brightness
+
+Figure 7. Blackbody curves of different temperatures in
+comparison with our upper limit emission spectrum. We
+find that all of our data is consistent with blackbodies <600
+K.
+
+temperature of the dayside, we also estimate that the
+planet has a Bond albedo of >0.5.
+
+Figure 8. Brightness temperatures upper limits, plotted
+with parametric functions representing the brightness temperature as a function of wavelength given a blackbody temperature and an albedo.
+
+5.1. Forward Models
+Based on the null detection of the eclipse, we produce
+a variety of forward models, varying the atmospheric
+metallicity and cloud top pressure of GJ 3470 b’s atmosphere to explore the range of atmospheric scenarios that
+are consistent with the observations. Thermal emission
+spectra of the planet are simulated using the SCARLET
+framework (Benneke & Seager 2012; Benneke & Seager
+2013; Benneke 2015; Benneke et al. 2019b,a), taking as
+input the atmospheric metallicity, carbon-to-oxygen ratio, and absorbed energy to compute GJ 3470 b’s thermal structure in a self-consistent manner. SCARLET
+then computes the disk-integrated planet-to-star flux ratio spectra, considering the opacities of H2 O (Polyansky
+
+10
+et al. 2018), CH4 (Hargreaves et al. 2020), CO (Li et al.
+2015), CO2 (Yurchenko et al. 2020), NH3 (Coles et al.
+2019), H2 S (Azzam et al. 2016), Na, and K (Piskunov
+et al. 1995; Burrows & Volobuyev 2003). We produce
+12 models considering atmospheric metallicities of 1 and
+100 times solar, cloud top pressures of 100 bar (cloudless), 10 mbar, and 0.1 mbar, and Bond albedos of 0 and
+0.5. We assume a solar C/O (0.55; Asplund et al. 2009),
+and compute the corresponding molecular abundances
+using fastchem2 (Stock et al. 2022). The dayside’s energy input is computed assuming full heat redistribution
+(f = 1). We model the effect of the clouds by setting
+the thermal structure to an isotherm below the cloud
+top when computing the planet’s thermal emission.
+We compare the self-consistent models to the data in
+Figure 9. For the AB = 0 cases, only solar metallicity and clouds p < 10 mbar, or 100× solar with clouds
+p < 0.1 mbar can qualitatively reproduce the low thermal emission observed at the wavelengths of G395H
+NRS2. When increasing the Bond albedo to 0.5, thus
+decreasing the planet’s overall energy budget, we find
+that all models, with the exception of the 1× solar
+cloudless scenario, qualitatively match the observations.
+Therefore, it seems that both models with an elevated
+cloud cover and/or a high albedo can explain the nondetection of thermal emission over the NIRSpec G395H
+wavelength range. Notably, all our models predict negligible thermal emission at the wavelengths of NRS1 due
+to the strong methane feature centered at 3.3µm, the absence of which was needed to explain the elevated 3.6µm
+Spitzer datapoint in Benneke et al. (2019a). Further observations over the G395H NRS2 wavelength, as well as
+complementary observations deeper in the infrared with
+MIRI LRS (λ = 5–12 µm) where the planet-to-star contrast is more favourable, would help distinguish between
+competing scenarios.
+5.2. Potential Aerosols in the Atmosphere of GJ 3470
+b
+GJ 3470 b joins the collection of lower temperature
+planets (<700 K; GJ 1214b and GJ 436b from Kempton et al. 2023; Mukherjee et al. 2025, respectively) that
+have dayside temperatures that do not exceed their equilibrium temperatures calculated assuming an albedo of
+zero and full heat redistribution. This is in comparison
+with hotter planets, which typically have dayside temperatures that exceed their equilibrium temperatures
+(Mukherjee et al. 2025); models have predicted more
+efficient heat redistribution on cooler planers (Showman
+et al. 2020) which could contribute to the difference between these warm planets and hotter planets. Beyond
+the cooler dayside temperatures, all three orbit an M
+
+dwarf host star, ranging from an M2 for GJ 3470 b
+to an M4.5 for GJ 1214 b. They also have comparable equilibrium temperatures, between 500 and 700 K.
+Empirical evidence indicates that transmission spectra
+become mostly flat and featureless at these equilibrium
+temperatures (Roy et al. 2025; Brande et al. 2024).
+For GJ 3470 b, the colder dayside temperature is due
+to some combination of higher albedo and circulation of
+heat away from the dayside (e.g. Cowan & Agol 2011).
+While the forward models are consistent with some type
+of aerosols, given the data for GJ 3470 b, we can not conclusively break the degeneracy between the two. However, the data for GJ 1214 b allowed Kempton et al.
+(2023) to measure a Bond albedo of 0.51 ± 0.06, while
+Malsky et al. (2025) measured a Bond albedo of 0.42
+± 0.11. Again, no known aerosol is confirmed to be
+able to induce such a high bond albedo at the temperatures of GJ 1214 b, although Ohno (2024) suggests diamonds as a possible source. For GJ 436 b, Mukherjee et al. (2025) were only able to calculate a 3σ upper limit of 0.66 for its Bond albedo; they did not get
+a constraint on the lower bound of the Bond albedo.
+Given the very similar equilibrium temperatures as well
+as host star flux, similar chemistry could occur in the
+atmospheres of all three sub-Neptunes, as temperature
+is the primary driver of the species of aerosols found in
+exoplanets (Gao et al. 2021). However, GJ 1214 b does
+have the most muted transmission spectrum of the three,
+which could be indicative of a different mechanism for
+cooling the day side. But while the albedos of GJ 436
+b and GJ 3470 b remain unknown due to the degeneracy between albedo and heat redistribution, the other
+similarities between the observations of the planets, including their cool day side temperatures and relatively
+featureless and “flat” transmission spectra in comparison to the whole exoplanet population, suggests that the
+same unknown aerosol in GJ 1214 b’s atmosphere could
+also exist in the atmosphere of GJ 3470 b and GJ 436 b.
+Future work in modeling or lab experiments could help
+constrain the nature of this unknown aerosol.
+Beyond these three planets, if indeed all three contain the same aerosol, would other sub-Neptunes at
+these temperatures also have this aerosol? If so, they
+would also have cooler dayside temperatures, thus making them more difficult to study in emission. For GJ
+3470 b specifically, observing the predicted eclipse with
+MIRI could help constrain the atmosphere, as would a
+full phase-curve. To determine if cooler daysides are indeed a trend, we will need to detect and measure the
+dayside emission from a larger sample of warm subNeptunes.
+
+11
+
+Figure 9. Planet-to-star flux ratio spectrum of GJ 3470 b (black circles) compared to SCARLET self-consistent atmospheric
+models for atmospheric metallicites of 1 and 100 times solar, cloud top pressures of 100 bar (red), 10 mbar (green), and 0.1 mbar
+(blue), and Bond albedos of 0 and 0.5. High-altitude clouds that are opaque at the wavelengths covered by NIRSpec G395H,
+and/or an elevated Bond albedo, are needed to reproduce the lack of observed spectral features and the non-detection of an
+eclipse. The measured Spitzer eclipse depths measured with POET (orange squares) are shown for comparison.
+6. CONCLUSIONS
+
+We did not detect statistically significant evidence of
+an eclipse in our JWST NIRSpec/G395H observations
+of GJ 3470 b, which could indicate that 1) our observing window did not catch the secondary eclipse or 2)
+that the eclipse is too shallow for a robust detection.
+If the observations did overlap with the eclipse timing
+calculated from the RVs and our new analysis of TESS
+data, then the non-detection implies that GJ 3470 b has
+a cool dayside temperature. As this would be the third
+sub-Neptune around 600 to 700 K in equilibrium temperature with a cool dayside, our result hints at a shared
+cause, including the possibility of a type of cloud or haze
+whose formation peaks around those temperatures.
+To confirm these results, we would need either MIRI
+observations or more sensitive NIR eclipse observations
+where an eclipse is confidently detected; a phase curve
+with JWST would allow for an estimate of the bond
+albedo. More RV measurements to improve the orbit
+
+fit could also help. Additionally, observations of other
+sub-Neptunes in this temperature range could reveal
+whether the cool dayside temperatures are indeed common.
+
+Software:
+SpectRes (Carnall 2017), NumPy
+(Oliphant 2006; Van Der Walt et al. 2011), Matplotlib
+(Hunter 2007), astropy (Collaboration et al. 2013)
+ACKNOWLEDGEMENTS
+We thank the anonymous referee for their helpful comments.
+J.D.T. was supported by NASA through
+Grant/Contract No. G06165 issued through the TESS
+General Investigator Program. This project was undertaken with the financial support of the Canadian
+Space Agency through grant 18JWSTGTO2. LA ackowledges support from the Canadian Space Agency
+(CSA) grant 22EXPJWST. L.-P.C. acknowledges support from Mitacs through the Mitacs Accelerate pro-
+
+12
+gram, in partnership with the Montreal Planetarium,
+and from the Canadian Space Agency through grants
+25JWGO4B01 and 25JWGO4B03. L.D. acknowledge
+support from the Natural Sciences and Engineering Research Council (NSERC) through the Discovery Grant
+(RGPIN-2026-05075), the University of Waterloo Faculty of Science, the Waterloo Centre for Astrophysics,
+the Trottier Family Foundation. C.P.-G. acknowledges
+
+support from the E. Margaret Burbidge Prize Postdoctoral Fellowship from the Brinson Foundation, and from
+the Suzuki Postdoctoral Fellowship. S.P. acknowledges
+support from the Swiss National Science Foundation under grant 51NF40 205606 within the framework of the
+National Centre of Competence in Research PlanetS.
+D.J. is supported by NRC Canada and by an NSERC
+Discovery Grant.
+
+REFERENCES
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023,
+Nature, 614, 664, doi: 10.1038/s41586-022-05591-3
+Asplund, M., Grevesse, N., Sauval, A. J., & Scott, P. 2009,
+ARA&A, 47, 481,
+doi: 10.1146/annurev.astro.46.060407.145222
+Azzam, A. A. A., Tennyson, J., Yurchenko, S. N., &
+Naumenko, O. V. 2016, MNRAS, 460, 4063,
+doi: 10.1093/mnras/stw1133
+Beatty, T. G., Welbanks, L., Schlawin, E., et al. 2024, The
+Astrophysical Journal, 970, L10,
+doi: 10.3847/2041-8213/ad55e9
+Bell, T., Ahrer, E.-M., Brande, J., et al. 2022, The Journal
+of Open Source Software, 7, 4503,
+doi: 10.21105/joss.04503
+Bello-Arufe, A., Hu, R., Zilinskas, M., et al. 2026, The
+Astronomical Journal, 171, 354,
+doi: 10.3847/1538-3881/ae4fba
+Benneke, B. 2015, Strict Upper Limits on the
+Carbon-to-Oxygen Ratios of Eight Hot Jupiters from
+Self-Consistent Atmospheric Retrieval.
+https://arxiv.org/abs/1504.07655
+Benneke, B., & Seager, S. 2012, ApJ, 753, 100,
+doi: 10.1088/0004-637X/753/2/100
+Benneke, B., & Seager, S. 2013, The Astrophysical Journal,
+778, 153, doi: 10.1088/0004-637x/778/2/153
+Benneke, B., Knutson, H. A., Lothringer, J., et al. 2019a,
+Nature Astronomy, 3, 813,
+doi: 10.1038/s41550-019-0800-5
+Benneke, B., Wong, I., Piaulet, C., et al. 2019b, The
+Astrophysical Journal Letters, 887, L14,
+doi: 10.3847/2041-8213/ab59dc
+Biddle, L. I., Pearson, K. A., Crossfield, I. J. M., et al.
+2014, Monthly Notices of the Royal Astronomical
+Society, 443, 1810, doi: 10.1093/mnras/stu1199
+Blecic, J., Harrington, J., Madhusudhan, N., et al. 2013,
+ApJ, 779, 5, doi: 10.1088/0004-637X/779/1/5
+Bonfils, X., Gillon, M., Udry, S., et al. 2012, Astronomy
+&amp; Astrophysics, 546, A27,
+doi: 10.1051/0004-6361/201219623
+
+Brande, J., Crossfield, I. J. M., Kreidberg, L., et al. 2024,
+The Astrophysical Journal Letters, 961, L23,
+doi: 10.3847/2041-8213/ad1b5c
+Burrows, A., & Volobuyev, M. 2003, ApJ, 583, 985,
+doi: 10.1086/345412
+Carnall, A. C. 2017, arXiv:1705.05165 [astro-ph].
+https://arxiv.org/abs/1705.05165
+Challener, R. C., Harrington, J., Cubillos, P. E., Blecic, J.,
+& Smalley, B. 2022, PSJ, 3, 86, doi: 10.3847/PSJ/ac1e9e
+Challener, R. C., Harrington, J., Jenkins, J., et al. 2021,
+PSJ, 2, 9, doi: 10.3847/PSJ/abc954
+Chen, G., Guenther, E. W., Pallé, E., et al. 2017,
+Astronomy & Astrophysics, 600, A138,
+doi: 10.1051/0004-6361/201630228
+Claret, A. 2017, Astronomy & Astrophysics, 600, A30,
+doi: 10.1051/0004-6361/201629705
+Coles, P. A., Yurchenko, S. N., & Tennyson, J. 2019,
+MNRAS, 490, 4638, doi: 10.1093/mnras/stz2778
+Collaboration, A., Robitaille, T. P., Tollerud, E. J., et al.
+2013, Astronomy and Astrophysics, 558, A33,
+doi: 10.1051/0004-6361/201322068
+Coulombe, L.-P., Benneke, B., Challener, R., et al. 2023,
+Nature, 620, 292, doi: 10.1038/s41586-023-06230-1
+Cowan, N. B., & Agol, E. 2011, The Astrophysical Journal,
+729, 54, doi: 10.1088/0004-637X/729/1/54
+Cubillos, P., Harrington, J., Loredo, T. J., et al. 2017, AJ,
+153, 3, doi: 10.3847/1538-3881/153/1/3
+Dash, S., Brogi, M., Gandhi, S., et al. 2024, Monthly
+Notices of the Royal Astronomical Society, 530, 3100,
+doi: 10.1093/mnras/stae997
+Deming, D., Knutson, H., Kammer, J., et al. 2015, ApJ,
+805, 132, doi: 10.1088/0004-637X/805/2/132
+Demory, B.-O., Torres, G., Neves, V., et al. 2013, The
+Astrophysical Journal, 768, 154,
+doi: 10.1088/0004-637X/768/2/154
+Dragomir, D., Benneke, B., Pearson, K. A., et al. 2015, The
+Astrophysical Journal, 814, 102,
+doi: 10.1088/0004-637X/814/2/102
+
+13
+Eastman, J., Gaudi, B. S., & Agol, E. 2013, Publications of
+the Astronomical Society of the Pacific, 125, 83,
+doi: 10.1086/669497
+Ehrenreich, D., Bonfils, X., Lovis, C., et al. 2014,
+Astronomy &amp; Astrophysics, 570, A89,
+doi: 10.1051/0004-6361/201423809
+Evans, T. M., Pont, F., Sing, D. K., et al. 2013, The
+Astrophysical Journal, 772, L16,
+doi: 10.1088/2041-8205/772/2/L16
+Ford, E. B. 2006, The Astrophysical Journal, 642, 505,
+doi: 10.1086/500802
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, Publications of the Astronomical Society of the
+Pacific, 125, 306, doi: 10.1086/670067
+Fu, G., Espinoza, N., Sing, D. K., et al. 2022, The
+Astrophysical Journal Letters, 940, L35,
+doi: 10.3847/2041-8213/ac9977
+Gao, P., Wakeford, H. R., Moran, S. E., & Parmentier, V.
+2021, Journal of Geophysical Research (Planets), 126,
+e06655, doi: 10.1029/2020JE006655
+Gelman, A., & Rubin, D. B. 1992, Statistical Science, 7,
+457, doi: 10.1214/ss/1177011136
+Gressier, A., MacDonald, R. J., Espinoza, N., et al. 2025,
+The Astronomical Journal, 169, 57,
+doi: 10.3847/1538-3881/ad97bf
+Hardy, R. A., Harrington, J., Hardin, M. R., et al. 2017,
+ApJ, 836, 143, doi: 10.3847/1538-4357/836/1/143
+Hargreaves, R. J., Gordon, I. E., Rey, M., et al. 2020,
+ApJS, 247, 55, doi: 10.3847/1538-4365/ab7a1a
+Horne, K. 1986, Publications of the Astronomical Society of
+the Pacific, 98, 609, doi: 10.1086/131801
+Hunter, J. D. 2007, Computing in Science & Engineering, 9,
+90, doi: 10.1109/MCSE.2007.55
+Ingalls, J. G., Krick, J. E., Carey, S. J., et al. 2016, AJ,
+152, 44, doi: 10.3847/0004-6256/152/2/44
+JWST Transiting Exoplanet Community Early Release
+Science Team, Ahrer, E.-M., Alderson, L., et al. 2023,
+Nature, 614, 649, doi: 10.1038/s41586-022-05269-w
+Kempton, E. M. R., Zhang, M., Bean, J. L., et al. 2023,
+Nature, 620, 67, doi: 10.1038/s41586-023-06159-5
+Kipping, D. M. 2008, MNRAS, 389, 1383,
+doi: 10.1111/j.1365-2966.2008.13658.x
+Kreidberg, L. 2015, Publications of the Astronomical
+Society of the Pacific, 127, 1161, doi: 10.1086/683602
+Larsen, S. S., Turner, J. D., Lewis, N. K., et al. 2026, AJ,
+172, 159, doi: 10.3847/1538-3881/ae8cfb
+Lewis, N. K., Knutson, H. A., Showman, A. P., et al. 2013,
+ApJ, 766, 95, doi: 10.1088/0004-637X/766/2/95
+Li, G., Gordon, I. E., Rothman, L. S., et al. 2015, ApJS,
+216, 15, doi: 10.1088/0067-0049/216/1/15
+
+MacDonald, R. J., O’Connor, C. E., Boehm, V. A., et al.
+2026, Nature, 655, 76, doi: 10.1038/s41586-026-10514-7
+Malsky, I., Rauscher, E., Stevenson, K., et al. 2025, The
+Astronomical Journal, 169, 221,
+doi: 10.3847/1538-3881/adb7e8
+Mandel, K., & Agol, E. 2002, The Astrophysical Journal,
+580, L171, doi: 10.1086/345520
+May, E. M., MacDonald, R. J., Bennett, K. A., et al. 2023,
+The Astrophysical Journal, 959, L9,
+doi: 10.3847/2041-8213/ad054f
+Mukherjee, S., Schlawin, E., Bell, T. J., et al. 2025, The
+Astrophysical Journal, 982, L39,
+doi: 10.3847/2041-8213/adba46
+Nascimbeni, V., Piotto, G., Pagano, I., et al. 2013,
+Astronomy and Astrophysics, 559, A32,
+doi: 10.1051/0004-6361/201321971
+Ninan, J. P., Stefansson, G., Mahadevan, S., et al. 2020,
+The Astrophysical Journal, 894, 97,
+doi: 10.3847/1538-4357/ab8559
+Ohno, K. 2024, The Astrophysical Journal, 977, 188,
+doi: 10.3847/1538-4357/ad8e67
+Oliphant, T. E. 2006, A Guide to NumPy (Trelgol
+Publishing USA)
+Palle, E., Nortmann, L., Casasayas-Barris, N., et al. 2020,
+Astronomy and Astrophysics, 638, A61,
+doi: 10.1051/0004-6361/202037719
+Pearson, K. A., Turner, J. D., & Sagan, T. G. 2014, New
+Astronomy, 27, 102, doi: 10.1016/j.newast.2013.08.002
+Piaulet-Ghorayeb, C., Benneke, B., Radica, M., et al. 2024,
+The Astrophysical Journal Letters, 974, L10,
+doi: 10.3847/2041-8213/ad6f00
+Piskunov, N. E., Kupka, F., Ryabchikova, T. A., Weiss,
+W. W., & Jeffery, C. S. 1995, A&AS, 112, 525
+Polyansky, O. L., Kyuberis, A. A., Zobov, N. F., et al.
+2018, MNRAS, 480, 2597, doi: 10.1093/mnras/sty1877
+Ridden-Harper, A., Turner, J. D., & Jayawardhana, R.
+2020, The Astronomical Journal, 160, 249,
+doi: 10.3847/1538-3881/abba1e
+Roy, P.-A., Benneke, B., Fournier-Tondreau, M., et al. 2025,
+Nature Astronomy, doi: 10.1038/s41550-025-02723-3
+Seager, S. 2010, Exoplanet Atmospheres: Physical Processes
+Showman, A. P., Tan, X., & Parmentier, V. 2020, Space
+Science Reviews, 216, 139,
+doi: 10.1007/s11214-020-00758-8
+Stefànsson, G., Mahadevan, S., Petrovich, C., et al. 2022,
+The Astrophysical Journal, 931, L15,
+doi: 10.3847/2041-8213/ac6e3c
+Stevenson, K. B., Harrington, J., Fortney, J. J., et al. 2012,
+ApJ, 754, 136, doi: 10.1088/0004-637X/754/2/136
+
+14
+Stock, J. W., Kitzmann, D., & Patzer, A. B. C. 2022,
+Monthly Notices of the Royal Astronomical Society, 517,
+4070–4080, doi: 10.1093/mnras/stac2623
+Turner, J. D., Flagg, L., Ridden-Harper, A., &
+Jayawardhana, R. 2022, The Astronomical Journal, 163,
+281, doi: 10.3847/1538-3881/ac686f
+Turner, J. D., Ridden-Harper, A., & Jayawardhana, R.
+2021, The Astronomical Journal, 161, 72,
+doi: 10.3847/1538-3881/abd178
+Turner, J. D., Leiter, R. M., Biddle, L. I., et al. 2017,
+Monthly Notices of the Royal Astronomical Society, 472,
+3871, doi: 10.1093/mnras/stx2221
+
+Van Der Walt, S., Colbert, S. C., & Varoquaux, G. 2011,
+Computing in Science & Engineering, 13, 22
+van Dokkum, P. G. 2001, Publications of the Astronomical
+Society of the Pacific, 113, 1420, doi: 10.1086/323894
+Yurchenko, S. N., Mellor, T. M., Freedman, R. S., &
+Tennyson, J. 2020, MNRAS, 496, 5282,
+doi: 10.1093/mnras/staa1874
+
+15
+
+APPENDIX
+
+A. TESS TRANSIT TIMINGS
+
+The mid-transit time for each TESS transit fit for a fixed circular orbit (e=0, ω=0◦ ) and an eccentric orbit (e=0.125,
+ω=−83.4◦ ) can be found in Table A1. The difference in the mid-transit times derived between e=0 and e ̸=0 cases is
+on average 0.7 seconds A1). This difference is negligible and well within 1σ as the average derived error on tc is ∼69
+seconds. See Section 4.2.1 for more details on the modeling.
+
+Figure A1. Differences in the derived mid-transit times between the circular orbit and the eccentric orbit. The mean difference
+between the two cases is 0.70 seconds and the median transit error is ∼69 seconds. Therefore, the timing between the two cases
+are consistent wit each other.
+
+We also searched for TTVs in the data using the procedure outlined in Larsen et al. (2026). The observed minus
+calculated (O-C) plot for the fixed circular orbit (the eccentric orbit O-C plot is nearly identical) can be found in
+Figure A2. We performed a reduced chi-squared (χ2red ) test on the O-C and found a χ2red = 1.13, indicating that
+the O-C scatter is consistent with the measurement errors. Finally, we produced a Lomb-Scargle (LS) periodogram
+to search for any periodicity in the O-C plot. We find no evidence of periodicity in the LS as no signal is above the
+standard False-Alarm Probability (FAP) rates. From both of these tests, we find no evidence of TTVs. The same
+result holds for the eccentric orbit.
+B. SPITZER INDIVIDUAL ECLIPSES
+
+In Figure B4 we show the individual eclipse depths for each Spitzer observation to highlight the variability in eclipse
+depths, particularly at 3.6 µm. Note that, because single eclipses are very low signal and more prone to correlated
+noise, the locations of the eclipses are poorly constrained and inconsistent between visits. The joint fit and the resulting
+eclipse depths given in the main text (Section 4.1), where eclipse timing consistency is enforced, should be treated as
+the true planetary brightness.
+C. DATA FOR ECLIPSE FITS WITH VARYING MIDPOINTS
+
+In table C, we report the eclipse depths measured at each wavelength for the seven eclipse fits. The seven eclipses
+sample the parameter space between the circular and elliptical orbital solutions with regards to eclipse midpoint time.
+
+16
+Table A1. Individual TESS mid-transit times for GJ 3470b derived using EXOMOP for a fixed circular orbit (e=0, ω=0◦ )
+and an eccentric orbit (e=0.125, ω=−83.4◦ )
+Epoch
+
+e=0, ω=0◦
+Tc (BJDT DB ) 1σ Error
+
+e=0.125, ω=−83.4◦
+Tc (BJDT DB ) 1σ Error
+
+947
+948
+949
+950
+952
+953
+954
+955
+956
+957
+958
+960
+961
+963
+964
+965
+966
+968
+969
+970
+1168
+1169
+1170
+1172
+1173
+1174
+1176
+1177
+1178
+1180
+1181
+1182
+
+2459500.53395
+2459503.87221
+2459507.20929
+2459510.54584
+2459517.21876
+2459520.55635
+2459523.89187
+2459527.22835
+2459530.56578
+2459533.90137
+2459537.23893
+2459543.91162
+2459547.24982
+2459553.92173
+2459557.25849
+2459560.59573
+2459563.93250
+2459570.60442
+2459573.94313
+2459577.27940
+2460237.93570
+2460241.27258
+2460244.60897
+2460251.28245
+2460254.61909
+2460257.95552
+2460264.62933
+2460267.96557
+2460271.30253
+2460277.97486
+2460281.31092
+2460284.64986
+
+2459500.53400
+2459503.87222
+2459507.20930
+2459510.54584
+2459517.21877
+2459520.55637
+2459523.89191
+2459527.22835
+2459530.56578
+2459533.90137
+2459537.23893
+2459543.91162
+2459547.24982
+2459553.92174
+2459557.25849
+2459560.59575
+2459563.93246
+2459570.60446
+2459573.94317
+2459577.27927
+2460237.93571
+2460241.27263
+2460244.60898
+2460251.28245
+2460254.61911
+2460257.95554
+2460264.62933
+2460267.96556
+2460271.30256
+2460277.97489
+2460281.31095
+2460284.64985
+
+0.00077
+0.00050
+0.00054
+0.00053
+0.00052
+0.00050
+0.00049
+0.00068
+0.00049
+0.00055
+0.00066
+0.00053
+0.00056
+0.00056
+0.00050
+0.00056
+0.00060
+0.00058
+0.00057
+0.00063
+0.00059
+0.00052
+0.00057
+0.00052
+0.00050
+0.00066
+0.00048
+0.00063
+0.00053
+0.00053
+0.00067
+0.00049
+
+0.00074
+0.00049
+0.00053
+0.00052
+0.00054
+0.00052
+0.00048
+0.00068
+0.00049
+0.00055
+0.00066
+0.00053
+0.00056
+0.00056
+0.00050
+0.00055
+0.00070
+0.00056
+0.00060
+0.00059
+0.00064
+0.00061
+0.00056
+0.00051
+0.00049
+0.00067
+0.00046
+0.00063
+0.00068
+0.00053
+0.00068
+0.00048
+
+Table C2. Eclipse depths (ppm) for each fit. The seven eclipses sample the parameter space between the circular and elliptical
+orbital solutions with regards to eclipse midpoint time.
+tecl
+Eclipse start Eclipse end
+Phase at
+(MJD)
+(MJD)
+(MJD)
+eclipse midpoint
+60252.4507 60252.4117 60252.4898
+0.5000
+60252.4557
+
+60252.4167
+
+60252.4948
+
+0.5015
+
+60252.4607
+
+60252.4217
+
+60252.4998
+
+0.5030
+
+60252.4657
+
+60252.4267
+
+60252.5048
+
+0.5045
+
+60252.4707
+
+60252.4317
+
+60252.5098
+
+0.5060
+
+60252.4757
+
+60252.4367
+
+60252.5148
+
+0.5075
+
+60252.4807
+
+60252.4417
+
+60252.5198
+
+0.5090
+
+3.0
+
+3.2
+
+3.4
+
+3+13
+−14
+
+3+13
+−12
+
+13+14
+−14
+
+5+13
+−13
+
+20+15
+−15
+22+15
+−15
+31+16
+−17
+19+18
+−18
+−9+20
+−20
+
+3.6
+
+10+12
+−12
+
+4.0
+4.2
+4.4
+Wavelength (µm)
++17
++20
+3+13
+5+15
+−13
+−15 −12−16 −16−20
+
+−3+22
+−22
+
+6+13
+−13
+
++15
++17
++21
+0+14
+−13 17−15 −25−17 −27−21
+
+5+23
+−23
+
+4+25
+−25
+
+10+30
+−30
+
+2+14
+−14
+
+−6+14
+−14
+
++15
++17
++21
+6+14
+−14 20−16 −23−18 −22−21
+
+−9+23
+−24
+
+−6+27
+−27
+
+16+30
+−29
+
+13+14
+−14
+20+15
+−15
+10+17
+−17
+−17+19
+−19
+
+0+14
+−14
+2+15
+−15
+−8+17
+−16
+−35+19
+−19
+
+−10+24
+−24
+−24+26
+−26
+−27+29
+−29
+−23+32
+−33
+
+−5+27
+−26
+−14+29
+−29
+−31+33
+−32
+−10+37
+−36
+
+15+30
+−30
+
+9+15
+−15
+22+16
+−16
+23+17
+−17
+−3+19
+−19
+
+20+16
+−15
+37+18
+−17
+23+19
+−19
+6+22
+−22
+
+−23+17
+−18
+−12+20
+−20
+−28+21
+−22
+−26+23
+−24
+
+−23+22
+−21
+−16+24
+−24
+−24+26
+−26
+−6+29
+−29
+
+4.6
+
+4.8
+
+5.0
+
++27
+19+25
+−24 −1−28
+
+24+33
+−33
+20+37
+−37
+34+41
+−41
+
+17
+
+Figure A2. O-C Plot for the GJ 3470 b TESS mid-transit times.
+
+Figure A3. Lomb-Scargle periodogram of the GJ 3470 b O-C plot. The standard False-Alarm Probabilities (FAP) of 1%, 5%,
+and 10% are shown. No signal is found above the FAP values. Therefore, we find no evidence of periodicity in the O-C plot.
+
+18
+
+Figure B4. Eclipse depths from each individual Spitzer observation (blue) overlaid on the 1σ confidence region from the joint
+fit (gray). There is significant scatter in the 3.6 µm eclipse depths, highlighting the correlated noise at this wavelength. As
+noted in the text, the individual eclipses have low signal and inconsistent timings; these eclipse depths should be treated with
+caution and the joint fit should be treated as the true measurement.
+
+

@@ -1,0 +1,2745 @@
+Draft version January 5, 2026
+Typeset using LATEX twocolumn style in AASTeX62
+
+Evidence for a Nonzero Eccentricity Superpuff Exoplanet WASP-107 b Using JWST Occultation Observation
+Yunke Wu,1, 2 Zixin Zhang,1, 2 Xinyue Ma,1, 2 Zhangliang Chen,1, 2 Wenqin Wang,1, 2 Shangfei Liu,1, 2 Cong Yu,1, 2
+Dichang Chen,1, 2 and Bo Ma1, 2
+—
+
+arXiv:2601.00640v1 [astro-ph.EP] 2 Jan 2026
+
+1 School of Physics and Astronomy, Sun Yat-sen University, Zhuhai 519082, China; mabo8@mail.sysu.edu.cn
+2 CSST Science Center for the Guangdong-Hong Kong-Macau Great Bay Area, Sun Yat-sen University, Zhuhai 519082, China
+
+ABSTRACT
+WASP-107 b is an extremely low-density super-puff exoplanet whose inflated radius and evidence
+of strong internal heating make it a key target for understanding planetary structure and evolution.
+Its orbital eccentricity is a critical parameter for testing mechanisms such as tidal heating and higheccentricity migration, yet previous measurements have remained inconclusive. Due to the large radial
+velocity jitter caused by stellar activity, and the presence of at least one additional planet in the system,
+previous radial velocity measurements could not robustly determine the eccentricity of WASP-107 b.
+Here we combine the new JWST secondary eclipse data with transit timing data from HST, TESS, and
+JWST to measure the eccentricity of WASP-107 b. Our joint analysis shows that WASP-107 b has an
+eccentricity of 0.09±0.02, a mass of 0.096±0.005 MJ , and an orbital period of 5.721487±0.000001 days.
+We find the 99.7% lower limit of the eccentricity is about 0.04. These new measurements are consistent
+with the scenario in which WASP-107 b is in the final stage of high-eccentricity migration. Preliminary
+estimate shows that eccentricity-driven tidal dissipation can provide a significant contribution to the
+energy required to sustain the observed radius inflation of WASP-107 b. Our results establish the
+dynamical status of one of the most intriguing low-density exoplanets known, and offer new insights
+into its formation and evolution history.
+Keywords: Exoplanet systems — WASP-107 b — Transit technique — Eccentricity
+1. INTRODUCTION
+
+Over 6,000 exoplanets have been confirmed to date,
+predominantly detected through the transit method1 .
+WASP-107 b presents a unique laboratory for exoplanet
+studies with its Jupiter-like radius and Neptune-like
+mass, yielding exceptionally low bulk density (Anderson et al. 2017; Dai & Winn 2017). Its extended atmosphere exhibits significant scale height, enabling detailed
+atmospheric characterization including detections of helium in the eroding atmosphere (Spake et al. 2018), with
+subsequent molecular detections of water vapor, sulfur
+dioxide, silicates, and methane from JWST observations
+(Welbanks et al. 2024; Dyrek et al. 2024).
+Despite extensive atmospheric characterization, the
+formation and evolution of WASP-107 b remain uncerCorresponding author: Bo Ma
+mabo8@mail.sysu.edu.cn
+1 https://exoplanetarchive.ipac.caltech.edu
+
+tain. The planet currently occupies a slightly retrograde, nearly polar orbit (Rubenzahl et al. 2021; Dai
+& Winn 2017). Petrovich et al. (2020) proposed that
+disk-driven resonance migration could explain the existence of close-in planets on highly inclined orbits, while
+Yu & Dai (2024) suggested an alternative scenario in
+which WASP-107 b underwent high-eccentricity migration followed by ongoing orbital decay (see also Piaulet
+et al. 2021; Sethi & Millholland 2025; Batygin 2025).
+The planet’s unusually large radius has motivated various explanations, including tidal dissipation within the
+planet’s interior (Sing et al. 2024; Sethi & Millholland 2025; Welbanks et al. 2024) and Ohmic heating
+driven by atmospheric dynamics and magnetic interactions (Dyrek et al. 2024; Batygin 2025).
+A key orbital parameter for constraining the evolutionary state of WASP-107 b is its eccentricity. Previous measurements by Piaulet et al. (2021) reported an
+eccentricity of e = 0.06 ± 0.04, leaving open the possibility of a circular orbit, and more recently Yee & Vis-
+
+2
+
+Wu et al
+
+sapragada (2025) presented radial-velocity data consistent with zero eccentricity for WASP-107 b. This large
+uncertainty has so far prevented a definitive understanding of the planet’s migration history and internal heating
+energy sources. Measuring secondary eclipse has traditionally been used to deduce a precise measurement of
+the orbital eccentricity (Deming et al. 2005). It would
+simultaneously improve our estimate of WASP-107 b’s
+eccentricity while providing a better constraint on the
+tidal energy dissipation rate in the interior of WASP107 b . Because tidal heating contributions may be significant for its radius inflation, the observation of secondary eclipse would also provide a unique opportunity
+to test the tidal heating model.
+As part of the Exoplanet Ephemerides CHange Observations (ExoEcho) project (Wang et al. 2024; Ma et al.
+2025), we present a new joint analysis of high-precision
+primary transit, secondary eclipse, and radial velocity
+data to measure the orbital eccentricity of WASP-107 b.
+Our analysis incorporates newly obtained observations
+from HST, JWST, and TESS, allowing us to achieve an
+improved orbital solution. We confirm that WASP-107 b
+has a statistically significant non-zero eccentricity and
+place an upper limit on its orbital decay rate, providing
+new insight into its tidal evolution and possible heating
+mechanisms. The more precise eccentricity would also
+allow for a better measurement of the properties of the
+second planet in this system, WASP-107 c.
+This paper is organized as follows. In Section 2, we
+describe the observational data sets and light-curve processing methods. Section 3 uses the transit timing variation (TTV) analysis to constrain the orbital period and
+conjunction time. In Section 4, we perform a joint fit
+of the primary transit, secondary eclipse, and radial velocity data, yielding a precise eccentricity measurement
+for WASP-107 b. Finally, Section 5 discusses the implications of our new measurements for the formation and
+tidal evolution of the WASP-107 system, and Section 6
+summarizes our main findings.
+2. DATA AND OBSERVATION
+
+Proposal information for all data used in this work
+is summarized in Table A2. We analyzed JWST data
+from six observations (five transits, one eclipse) spanning four proposals (1185: PI Thomas Greene; 1201:
+PI David Lafreniere; 1224: PI Stephan Birkmann; 1280:
+PI Pierre-Olivier Lagage), HST data from two proposals
+(14915: PI Laura Kreidberg; 14916: PI Jessica Spake),
+and new TESS Director’s Discretionary Target observations (DDT-085; Program ID 085: PIs Zixin Zhang & Bo
+Ma). These datasets yielded a total of 5 transit timings
+from JWST, 2 from HST, and 2 from TESS. Our team
+
+proposed the TESS observations, which began on April
+9, 2025, at 19:05:42 UT with a 20-second cadence. All
+data are publicly accessible through the MAST archive2
+(STScI 2016).
+We performed light curve analysis separately for each
+facility, which are described in the following subsections.
+We presented analysis for the eclipse data from JWST
+with joint RV data in the next section. The reduced
+light curves and transit model fitting results are shown
+in Figure 1. The best-fit transit middle time data are
+listed in Table 1.
+2.1. JWST
+We extracted white light curves from raw JWST data
+using two pipelines: Eureka! (Bell et al. 2022) and
+exoTEDRF (Radica 2024). Eureka! is a well-established
+spectral reduction tool applied to systems including
+WASP-39 b and TRAPPIST-1 (Ahrer et al. 2023; Rustamkulov et al. 2023; Alderson et al. 2023; Howard
+et al. 2023; Powell et al. 2024). exoTEDRF (previously
+supreme-SPOON) has been similarly validated (Radica
+et al. 2023; Feinstein et al. 2023; Howard et al. 2023;
+Lim et al. 2023). Both pipelines follow similar reduction
+stages: data preprocessing (flat-field correction, background subtraction, unit conversion, etc.), spectral extraction, light curve fitting, and transmission spectrum
+derivation. We used both solely for white light curve extraction and transit timing determination, with pipeline
+settings and light curve results provided online (cf. Section 8).
+We modeled these transits using the batman package
+(Kreidberg 2015), with priors detailed in Table A4 from
+previous studies (Močnik et al. 2017; Kokori et al. 2023;
+Piaulet et al. 2021). Key parameter constraints were
+as follows: a uniform prior U (0, 0.3) for Rp /R⋆ ; a normal prior for tmid centered on preliminary fits with a
+standard deviation of 0.01 days; a fixed orbital period
+P ; normal priors for a/R⋆ (with standard deviation 1)
+and inclination i (with standard deviation 1◦ ); and fixed
+eccentricity e at zero. For limb darkening, we adopted
+reparameterized quadratic coefficients q1 and q2 , each
+uniformly constrained between 0 and 1 (Kipping 2013).
+Our systematics model for each primary transit light
+curve include a linear trend in time, a linear trend with
+spatial position and PSF width, and a flux uncertainty
+multiplier to account for residual noise (Bell et al. 2024;
+Valentine et al. 2024). We have done tests to show that
+these systematics correction are important for obtaining
+the radius ratio between the star and the planet, but
+has negligible impact on the eccentricity measurement
+2 https://mast.stsci.edu
+
+3
+
+1.12
+1.10
+
+Relative Flux
+
+1.08
+
+1185o9-NIRCam F444W
+t0 = 2460130.39191
+
+1224o3-NIRSpec
+t0 = 2460118.94888
+
+1.06
+1.04
+1.02
+
+1201o8-NIRISS SOSS
+t0 = 2460107.50587
+
+1280o1-MIRI LRS
+t0 = 2459964.46875
+
+1.00
+0.98
+
+1185o8-NIRCam F322W2
+t0 = 2459958.74727
+
+4
+
+3
+
+Relative Flux
+
+1.04
+1.02
+
+2
+
+1
+
+0
+
+1
+
+2
+
+Time from Transit Midpoint [hrs]
+
+3
+
+4
+
+3
+
+2
+
+1
+
+0
+
+1
+
+2
+
+0
+
+5
+
+10
+
+15
+
+2
+
+3
+
+Time from Transit Midpoint [hrs]
+
+3
+
+DDT085-1-TESS
+t0 = 2460794.08439
+
+1.00
+0.98
+
+1.02
+
+Best-fit Model
+Binned Data
+Unbinned Data
+
+DDT085-TESS
+t0 = 2460776.91996
+
+15
+
+Relative Flux
+
+Best-fit Model
+Binned Data
+Unbinned Data
+
+10
+
+5
+
+0
+
+5
+
+10
+
+Time from Transit Midpoint [hrs]
+
+15
+
+15
+
+10
+
+5
+
+Time from Transit Midpoint [hrs]
+
+14915-HST
+t0 = 2457910.45465
+
+1.00
+0.98
+
+14916-HST
+t0 = 2457904.73315
+
+3
+
+2
+
+Best-fit Model
+Detrended Data
+
+1
+
+0
+
+1
+
+2
+
+Time from Transit Midpoint [hrs]
+
+3
+
+3
+
+2
+
+1
+
+0
+
+1
+
+Time from Transit Midpoint [hrs]
+
+Figure 1. Reduced light curves and transit model fitting results of WASP-107 b. Left panels show relative flux light curves,
+while right panels display corresponding residuals. Data are presented with vertical offsets for clarity: JWST (top), TESS
+(middle), and HST (bottom), each labeled by observation ID and instrument. For JWST and TESS, un-filled blue points show
+unbinned data and solid blue points show 50-point binned data. For HST, solid blue points represent unbinned normalized
+detrended data. Black lines indicate best-fitting transit models.
+
+4
+
+Wu et al
+
+in this study. Since the secondary eclipse is expected
+to be shallow, we only de-trend the light curve around
+the expected secondary eclipse using a linear polynomial
+with time. We choose not use a linear de-trending correction using spatial position and PSF width to prevent
+from over-fitting. We have conducted timing-averaging
+tests (Pont et al. 2006) to demonstrate the goodness
+of fit for each transit light curve from the JWST data
+(Figure A2).
+2.2. HST
+We obtained HST/WFC3 slitless spectroscopy data
+(grisms G102 and G141; proposals 14915 and 14916)
+and reduced them following Ma et al. (2025) using the
+Iraclis pipeline (Tsiaras et al. 2016a,b, 2018). Transit
+times were derived by fitting white light curves with the
+Mandel & Agol (2002) model. All parameters except
+the mid-transit time (tmid ) and planet-to-star radius ratio (Rp /R⋆ ) were fixed to literature values, and limb
+darkening was modeled nonlinearly (Claret 2000) using
+coefficients from ATLAS models (Howarth 2011).
+2.3. TESS
+We obtained 20-second cadence observations of
+WASP-107 b through the TESS Director’s Discretionary
+Time program (DDT-085). The light curve, processed
+by the SPOC pipeline (Jenkins et al. 2016), contains two
+transits as shown in Figure A1. The data were segmented by transit event, and transit times were derived
+using the same method and priors as in the JWST analysis. Parameter values are specified in Table A4. The
+time-averaging tests for the TESS data are presented in
+Figure A3, to demonstrate the goodness of transit light
+curve fitting.
+2.4. Radial Velocity Measurements
+We adopt the RV measurements from Keck/HIRES
+observations, which are reduced by Piaulet et al. (2021).
+There are a total of 60 RV measurements (see also
+Howard et al. (2025)). Since the star is an active Ktype dwarf, the measurement error is larger than the
+photon-limited error. We thus added a quadratic error
+term σH during our joint fitting process following the
+results of Piaulet et al. (2021). There are another 31
+RV data points from CORALIE (Anderson et al. 2017;
+Piaulet et al. 2021), which have a substantially larger
+uncertainty of ∼ 10 m/s. For this reason, our fiducial
+analysis includes only the HIRES RVs in Section 4, while
+results incorporating the CORALIE RV data are presented in Section A of the Appendix.
+3. ORBITAL PERIOD AND CONJUNCTION TIME
+
+MEASUREMENTS
+
+Before we run a joint-fitting of the photometry and RV
+data, we first pin down the orbital period and inferior
+conjunction time (Tc ) using the primary transit data of
+HST, Kepler, TESS, and JWST described in Section 2.
+3.1. Method
+To obtain a precise measurement of the orbital period
+and inferior conjunction time of WASP-107 b, we performed a transit timing variation (TTV) analysis in this
+section. We combined our measured transit timings with
+literature values (listed in Table 1) and applied two established models for TTV fitting: a linear model and an
+orbital decay model. Both approaches have been extensively used in previous studies (Maciejewski et al. 2016;
+Patra et al. 2017; Yee et al. 2019; Maciejewski et al.
+2021; Yang & Chary 2022; Yang et al. 2024; Wang et al.
+2024; Ma et al. 2025).
+The linear model assumes a constant orbital period:
+tmid (E) = t0 + E × P,
+
+(1)
+
+where tmid is the mid-transit time, P is the orbital period, E is the epoch number (orbits since reference), and
+t0 is the reference mid-transit time.
+To minimize errors over large epoch ranges, we use the
+cumulative form:
+tmid (E) = tmid (E − 1) + PE−1 .
+
+(2)
+
+The orbital decay model incorporates a uniformly
+changing period:
+tmid (E) = t0 + EP +
+
+1 dP 2
+E .
+2 dE
+
+(3)
+
+Its cumulative formulation is:
+tmid (E) = tmid (E − 1) + PE−1 ,
+
+
+PE−1 + PE
+PE = PE−1 + Ṗ
+,
+2
+
+(4)
+
+where Ṗ = dP/dt = P −1 dP/dE is the orbital period
+decay rate.
+We evaluated model performance using the Bayesian
+Information Criterion (BIC) (Schwarz 1978):
+BIC = χ2 + k ln(n),
+
+(5)
+
+where k is the number of parameters (2 for linear, 3
+for decay model) and n is the number of data points.
+A ∆BIC > 10 between models constitutes strong evidence for preferring the lower-BIC model. Bayesian
+inference was performed using dynesty (Speagle 2020;
+Koposov et al. 2022) with Dynamic Nested Sampling
+(Higson et al. 2019).
+
+5
+2016-07-14 2017-07-06 2018-06-28 2019-06-19 2020-06-10 2021-06-02 2022-05-24 2023-05-16 2024-05-06 2025-04-28
+K2
+HST
+TESS-I&W
+20
+JWST
+TESS
+10
+
+O C [s]
+
+30
+
+0
+10
+20
+Secondary eclipse
+E = 507+1/2
+
+30
+40
+50
+
+Orbital Decay Model
+Linear Model
+
+0
+
+100
+
+200
+
+300
+
+Epoch
+
+400
+
+500
+
+Figure 2. Transit timing variations of WASP-107 b with best-fit linear model and orbital decay model. Blue dashed line
+shows best-fitting linear model, while gray dashed line indicates best-fitting orbital decay model. Points are color-coded by
+data source: circular markers denote new measurements from this work (HST, JWST, TESS), and diamond markers represent
+literature data. The corresponding epoch for the only secondary eclipse observation is shown by a vertical red dashed line.
+
+3.2. Modeling Results
+Figure 2 displays the best-fit results for both of the
+linear model (blue dashed line) performs and the orbital decay model (gray dashed curve). We find that
+the linear model can best explain the transit middle
+time data, which gives us an orbital period of Pb =
+5.7214876±0.0000001 days, and inferior conjuction time
+T0,b = 2459958.74727 ± 0.00003 BJD. The orbital decay model gives a substantial orbital decay rate of
+−24 ± 11 ms yr−1 and a small ∆BIC = 2.3 value, which
+suggests the linear model performs equally well as the
+orbital decay model. Thus, we decide to keep using the
+Pb and T0,b from the linear model in our joint-fitting
+analysis in Section 4.
+4. ECCENTRICITY MEASUREMENT
+
+We model the primary JWST transit events, the
+JWST secondary eclipse event, and the HIRES RV data
+simultaneously, during which the Pb and Tb,0 values
+are fixed. We use batman (Kreidberg 2015) package
+to model the transit and eclipse when fitting the light
+curves. The orbital period and inferior conjunction time
+are taken from Section 3. Initial guesses of the other parameters (Pc , Kb , Kc , eb , ec , ωb , ωc , Rp /R⋆ , ib , a/R⋆ )
+are obtained from from Piaulet et al. (2021), Knudstrup
+et al. (2024), and a uniform prior is often adopted. We
+use the emcee package (Foreman-Mackey et al. 2013) to
+do the fitting. We utilize 100 walkers for 10,000 steps,
+where the first 2,000 steps are discarded as burn-in after
+visually check. To assess the convergence of our MCMC
+sampling, we computed the Gelman-Rubin statistic (R̂)
+
+for all fitted parameters. We obtained R̂ = 1.03, which is
+close to unity and indicates that the chains have mixed
+well and reached satisfactory convergence. This value
+of R̂ suggests that the between-chain variance is only
+slightly larger than the within-chain variance, implying
+that the posterior estimates derived from our sampler
+are statistically robust. To reduce the run time of the
+joint fitting, we only use the 1185o8-NIRCam primary
+transit data in our joint fitting because it shows one of
+the lowest relative residual RMS among all five JWST
+transit light curves. Our test runs show that switching
+to the other four transit light curves has negligible effect on the fitting results. We show the final best-fitted
+secondary eclipse data in Figure 3, and RV curves in Figure 4. We fit the linear systematics model (c0 +c1 ∗t) for
+the JWST secondary eclipse data simultaneously with
+the joint fitting. The best-fitting parameters are summarized in Table 2, and the corner plots are shown in
+Figure A4. We adopt the host star mass estimate from
+Piaulet et al. (2021) when deriving the planetary masses
+in Table 2.
+As seen from Table 2, the eccentricity of WASP-107 b
+is 0.09±0.02. This large eccentricity is supported by an
+offset between the observed middle time of secondary
+eclipse and the predicted secondary eclipse middle time
+for a circular orbit (t0,b + Pb /2, as shown in Figure 3).
+This offset is proportional to eb cos ωb (Kopal 1946;
+Alonso 2018). The duration of the secondary eclipse
+is proportional to eb sin ωb . These two constraints from
+the secondary eclipse data, together with RV data, support an non-zero eccentricity for WASP-107 b. We do
+
+6
+
+Wu et al
+
+Table 1. Complete list of transit timings for WASP-107 b
+tmid (BJDTDB )
+
+Uncertainty
+
+Sourcea
+
+Reference
+
+Epoch
+
+Date
+
+2457584.329897
+2457904.7331517
+2457910.4546520
+2458579.86858
+2458591.3117
+2459958.7472685
+2459964.4687522
+2460107.5058741
+2460118.9488811
+2460130.3919121
+2460776.9199579
+2460794.0843876
+
+0.000032
+0.0000465
+0.0000458
+0.0004288
+0.0003547
+0.0000335
+0.0000117
+0.0000098
+0.0000213
+0.0000266
+0.0002028
+0.0002076
+
+K2
+HST
+HST
+TESS-I&W
+TESS-I&W
+JWST
+JWST
+JWST
+JWST
+JWST
+TESS
+TESS
+
+Dai & Winn (2017)
+This work
+This work
+Ivshina & Winn (2022)
+Ivshina & Winn (2022)
+This work
+This work
+This work
+This work
+This work
+This work
+This work
+
+0
+56
+57
+174
+176
+415
+416
+441
+443
+445
+558
+561
+
+2016-07-14
+2017-05-31
+2017-06-05
+2019-04-06
+2019-04-17
+2023-01-14
+2023-01-19
+2023-06-12
+2023-06-23
+2023-07-04
+2025-04-11
+2025-04-28
+
+Table 2. MCMC joint-fit results for WASP-107
+Parameter
+
+Value
+
+Error (+σ / − σ)
+
+Pb (day)
+T0,b (BJD-2450000)
+a/R⋆
+Kb (m s−1 )
+eb
+eb
+eb
+ωb (deg)
+ib (deg)
+Mb (MJup )
+Rp /R∗
+Fp /F∗ (10−5 )
+T0,c (BJD-2450000)
+Pc (days)
+Kc (m s−1 )
+ec
+ωc (deg)
+Mc sin i (MJup )
+u1
+u2
+γH (m s−1 )
+σH (m s−1 )
+c0 (ppm)
+c1 (ppm/day)
+
+≡ 5.7214876
+≡ 9958.74727
+16.5
+14.0
+0.09
+0.04
+0.15
+79.3
+89.55
+0.096
+0.1437
+8.5
+8924
+1066
+9.3
+0.27
+246
+0.35
+0.15
+0.11
+1.3
+4.0
+-53
+-1.43E-3
+
+±0.0000001
+±3 × 10−5
+±0.04
+±0.8
+±0.02
+99.7% lower limit
+99.7% upper limit
++2.5 / -2.7
++0.25 / -0.18
+±0.005
+±0.0003
+±1.8
++67 / -71
++24 / -25
+±1.0
+±0.08
++27 / -30
+±0.04
+±0.03
+±0.06
+±0.7
++0.5 / -0.4
+±14
+±9E-5
+
+Note— Parameter definitions: Kb /Kc = Radial velocity semi-amplitude of component b/c; eb /ec = Orbital eccentricity of component b/c; ωb /ωc
+= Argument of periastron of component b/c; T0,b /T0,c = Transit/mid-transit time of component b/c (relative to BJD-2450000); Pc = Orbital
+period of component c; γH = Systemic radial velocity; σH is the HIRES RV jitter term; Rp /R∗ = Planet-to-star radius ratio; u1 /u2 = Quadratic
+limb-darkening coefficients; Fp /F∗ = Planet-to-star flux ratio; i = Orbital inclination; c0 and c1 are the linear systematic parameters for JWST
+occultation data.
+
+7
+Secondary Eclipse
+
+0.0005 +1
+
+Original data
+Best-fit Occultation
+Secondary Tc for e=0
+Binned data
+
+0.0004
+0.0002
+0.0001
+
+Radial Velocity [m/s]
+
+30
+20
+
+Radial Velocity [m/s]
+
+.5
+
+.0
+
+17
+
+.5
+
+17
+
+.0
+
+16
+
+.5
+
+16
+
+15
+
+5
+
+2
+
+0.1
+
+9
+eb
+
+a
+
+Figure 5. Corner plot showing the correlation between eb
+and a/R⋆ .
+
+10
+0
+10
+20
+30
+30
+20
+
+P_b = 5.72 day
+K_b = 14.0 m/s
+e_b = 0.09
+model
+RV data
+
+WASP-107 c
+
+10
+0
+10
+20
+30
+
+Radial Velocity [m/s]
+
+model
+RV data
+
+WASP-107 b
+
+Kb
+
+0.1
+
+Figure 3. Joint fitting results: Secondary eclipse light curve
+of WASP-107 b. Detrended JWST measurements are shown
+as pale blue dots, and binned into the yellow points. The
+blue curve shows the best-fit occultation (secondary eclipse)
+model. The red dashed line marks the occultation middle
+time (superior conjunction) if WASP-107 b has a zero eccentricity. The time shift of the eclipse is very sensitive to the
+eccentricity, with δt = 2eb Pb cos ωb /π.
+
+6
+
+487.75
+
+0.0
+
+487.70
+
+3
+
+487.65
+
+0.0
+
+487.55
+487.60
+BJD - 2460000.5 (days)
+
+0.0
+
+487.50
+
+16
+
+487.45
+
+14
+
+0.0003
+487.40
+
+12
+
+0.0002
+
+.5
+
+0.0001
+
+a
+eb
+16 16 17 17 0.0 0.0 0.0 0.1 0.1
+.0 .5 .0 .5 3
+6
+9
+2
+5
+
+0.0000
+
+15
+
+Relative flux
+
+0.0003
+
+P_c = 1066 day
+K_c = 9.3 m/s
+e_c = 0.27
+0.4
+
+0.2
+
+0.0
+Orbital Phase
+
+0.2
+
+0.4
+
+Residual Curve
+
+rms = 3.9 m/s
+
+10
+0
+10
+2457800
+
+2458000
+
+2458200
+
+2458400
+Julian Day (days)
+
+2458600
+
+2458800
+
+2459000
+
+Figure 4. Joint fitting results: RV curves. Maximumlikelihood two-planet Keplerian orbital model for WASP-107.
+In the top and middle panel, the Keplerian orbital model for
+the other planet has been subtracted.
+
+not apply a light-travel–time correction when modeling
+the secondary-eclipse timing, as the expected effect is
+only at the level of 1 min. During the fitting, we found
+a tight correlation between the best-fit eb and a/R⋆ ,
+which is shown in Figure 5. An increase of 0.2 in a/R⋆
+will result in a decrease of about 0.01 in the best-fit eccentricity of WASP-107 b. Our joint MCMC analysis
+yields a 99.7% lower limit of eb > 0.04 and an upper
+limit of a/R⋆ < 17.4 for WASP-107 b. This is similar
+to the finding of (Mahajan et al. 2024) that, strong constraint can be put on the stellar mass and radius when
+coupling RV, primary transit and secondary occultation
+data.
+
+Apart from the linear detrending, decorrelation
+against the position and full width half maximum
+(FWHM) of the point spread function (PSF) are often conducted when reducing the secondary eclipse data
+from JWST. However, to avoid over-correcting the data,
+we choose not to apply these corrections, which were
+estimated to be at the level of ∼10 ppm. Given the
+shallow secondary-eclipse signal in the JWST data, we
+have performed three additional tests to assess its significance. First, we repeat the joint fit by assuming a fixed
+zero eccentricity. The resulting ∆BIC = 10.5 relative to
+our best-fit model, which favors a non-zero eccentricity.
+Second, we fit a straight line to the JWST data near
+the expected secondary eclipse by fixing Fp /F⋆ == 0,
+instead of using the batman eclipse model. This new
+fit yields ∆BIC = 12.9 compared to the best-fit model,
+which supports the detection of a secondary eclipse
+signal. Third, we searched for additional eclipse-like
+dips with a width of 3 hr and depth of 85 ppm in the
+∼ 40 hr JWST residual light curves after removing the
+primary transit and detected secondary eclipse; none
+were found. This implies that the probability of the detected secondary eclipse arising from pure instrumental
+systematics is likely to be less than 3/40 ≈ 7.5%.
+We next compare our results with these from Piaulet
+et al. (2021) and Yee & Vissapragada (2025). Piaulet
+et al. (2021) have mainly used radial velocity data to
+obtain an eccentricity of 0.06 ± 0.04 for WASP-107 b,
+while in our study, the constraints come from a combination of transit, eclipse, and RV measurements. Thus, we
+
+8
+
+Wu et al
+
+now have a more precise measurement of the eccentricity
+of WASP-107 b, and can rule out the zero-eccentricity
+scenario for WASP-107 b at a 5 − σ significance.
+In a recent study, Yee & Vissapragada (2025) presented additional radial-velocity measurements and
+found that WASP-107 b is consistent with zero eccentricity, placing a 95% confidence upper limit of
+eb < 0.05. While our measurements place a 95%
+confidence lower limit of eb > 0.06. Several factors
+may contribute to the tension between their results
+and ours. First, unknown stellar RV jitter may bias
+the eccentricity measurement of WASP-107 b. Second,
+the poorly constrained orbital parameters of the outer
+planet WASP-107 c can introduce additional uncertainty on the measurements of planet WASP-107 b’s
+eccentricity. Third, adopting a larger a/R⋆ prior value
+can partially reconcile the discrepancy, as indicated by
+the correlation between eb and a/R⋆ in Figure 5. For
+MCMC method, it is well-known that when the observation data are highly constraining, the prior has little
+influence on the measured value. However, when the
+observation data are not highly-constraining, the prior
+can have a large impact on the measured values. Thus,
+to improve the eccentricity constraint on WASP-107 b in
+the future will likely require (1) a more tight a/R⋆ prior
+from asteroseismology, (2) additional secondary-eclipse
+observations with JWST, and (3) tighter constraints on
+the orbital parameters of the outer planet WASP-107 c.
+5. DISCUSSION
+
+5.1. Orbital Circularization
+The confirmation of non-zero eccentricity (eb = 0.09±
+0.02) of WASP-107 b provides new insights into the ongoing tidal evolution of this dynamically active system.
+For a close-in planet with a period of only 5.7 days,
+such an eccentricity is expected to be rapidly damped
+by tidal dissipation within the planet unless it is actively
+maintained. In the study of Piaulet et al. (2021), they
+have shown that the timescale of tidal circularization for
+WASP-107 b is about 66 Myrs, much shorter than the
+estimated age of the system. Any remaining eccentricity
+of the inner planet resulting from dynamical interactions
+will therefore be quickly dampened by tidal interactions
+with its host star. The persistence of eb > 0 therefore
+implies either a relatively weak tidal quality factor or recent dynamical interactions that excited the eccentricity
+to high values, for instance from the outer companion
+WASP-107 c. In the study of Yu & Dai (2024), they have
+proposed that WASP-107 b could be in the final stage of
+high-e migration and orbital circularization. Our measurement of an eccentricity of 0.09±0.02 is in agreement
+with their study.
+
+5.2. Tidal Inflation
+The large radius of WASP-107 b was initially attributed to a high H/He envelope mass fraction (see,
+e.g., Piaulet et al. (2021)). However, recent independent analyses of JWST spectra by Sing et al. (2024) and
+Welbanks et al. (2024) suggest a core mass greater than
+10 Earth masses, implying a need for an additional energy source in the deep atmosphere, which can keep its
+radius inflated. Possible sources for this internal heating include equilibrium tide dissipation (Welbanks et al.
+2024), obliquity tide dissipation (Leconte et al. 2010a;
+Millholland & Laughlin 2019; Millholland et al. 2020;
+Millholland & Spalding 2020), and Ohmic dissipation
+(Batygin 2025; Dyrek et al. 2024).
+As discussed in previous studies (Piaulet et al. 2021;
+Yu & Dai 2024), WASP-107 b is a key target for understanding the role of inflation in the observed diversity of exo-Neptune densities. The dissipation of stellar
+tidal disturbances within a planet can provide a significant energy source, inflating the planet as it adjusts
+to a new thermal equilibrium and slowing its contraction. While Bodenheimer et al. (2001) invoked tidal
+inflation and non-zero eccentricity to explain the large
+radius of HD 209458 b, subsequent secondary eclipse
+observations confirmed its orbit was circular (Deming
+et al. 2005). In contrast, the measured non-zero eccentricity (eb ≃ 0.09) for WASP-107 b raises the possibility
+that ongoing eccentricity tidal dissipation provides an
+internal heat source that helps maintain its large radius.
+We therefore discuss tidal heating as a potential mechanism for the radius inflation of WASP-107 b (Piaulet
+et al. 2021). Unlike the discussion in Batygin (2025),
+our analysis here focuses on the tidal energy injected
+into, and the heat flux released from, the core of WASP107 b. The core lies at the bottom of the planetary
+atmosphere and heat flux released there plays a more
+significant role in driving the planet’s radius expansion
+(Guillot 2010; Komacek & Youdin 2017). For planetary
+tides, the eccentricity-driven dissipation rate in the core
+of WASP-107 b can be approximated (Jackson et al.
+2008; Leconte et al. 2010b) as:
+Ėtide ≃
+
+5
+n e2
+21 k2 GM⋆2 Rp,core
+,
+2 Qp
+a6
+
+(6)
+
+where k2 is the planet core’s Love number, Qp its tidal
+quality factor of the core of WASP-107 b, n = 2π/P the
+mean motion, and a the semi-major axis. It is custom
+to combine Qp and k2 into the so-called ‘reduced tidal
+quality factor’, Q′ = 3Qp /2k2 .
+To assess the significance of this internal heating, we
+compare Ėtide with the estimated internal heat flux from
+
+9
+the core of WASP-107 b,
+2
+4
+Pcore,rad ≃ 4πRp,core
+σsb Tcore
+≃ 4.7 × 1018 W, ,
+
+(7)
+
+where we adopt Tcore = 460 K and Rp,core = 1.9 R⊕
+for a 12M⊕ heavy-element core (Sing et al. 2024; Batygin 2025). Adopting representative values of the core
+of WASP-107 b (orbital period P ≈ 5.7 d, e = 0.09,
+M⋆ ∼ 0.7 M⊙ , and Rp,core ∼ 1.9 R⊕ ) and equating Ėtide
+to Pcore,rad , we find the modified tidal quality factor
+Q′ ≃ 50 for the core of WASP-107 b. This is consistent with the values for terrestrial planets in the Solar
+system, and typical core material for ice giants (Goldreich & Soter 1966; Welbanks et al. 2024).
+Furthermore, as suggested by Bodenheimer et al.
+(2001), radius inflation can intensify star-planet tidal
+interactions, which can effectively reduce Qp . Thus, our
+preliminary estimates indicate that tidal energy could
+contribute significantly to the internal heating required
+by WASP-107 b, representing a substantial fraction of
+its internal radiation budget. This tidal dissipation deposits energy directly into the planetary interior, potentially providing the energy source needed to substantially slow the planet’s Kelvin–Helmholtz contraction
+and maintain its inflated radius (e.g., Bodenheimer et al.
+2001; Guillot & Showman 2002; Fortney & Nettelmann
+2010). Thus, for WASP-107 b, tidal heating at the estimated level could plausibly contribute to maintaining its
+inflated radius, especially if the dissipation is long-lived
+or the planet’s thermal relaxation time is comparable to
+the tidal circularization timescale.
+Our order-of-magnitude estimate also contains important caveats. First, Ėtide is linearly sensitive to the
+poorly constrained factor Q′ ; if Q′ is significantly larger
+than 102 , the tidal power becomes negligible. Second,
+this calculation does not consider other effects, such as
+high atmospheric opacities, Ohmic dissipation, obliquity
+tide, or reduced cooling from heavy-element enrichment
+and efficient day–night heat redistribution. Third, the
+interior location of the tidal energy deposition remains
+uncertain. Future work that couples interior evolution
+models with the measured orbital parameters, exploring a realistic range of k2 and Qp , will be needed to
+determine whether tidal heating can fully account for
+WASP-107 b’s super-puffed radius or only provides a
+partial contribution.
+
+which may inhibit convective energy transport and lead
+to an inflated stellar radius, thereby biasing age estimates based on standard stellar models (e.g., Feiden &
+Chaboyer 2016; Močnik et al. 2017; Jackson et al. 2018).
+The magnetic inhibition of convection is known to alter stellar structure, particularly in late-type stars, and
+could therefore explain both the larger-than-expected
+radius and the high chromospheric activity observed in
+WASP-107.
+An alternative explanation worth exploring for the observed characteristics of the system, including the large
+planetary radii, the non-zero orbital eccentricity, and
+the host star’s high activity level, is that WASP-107
+may be intrinsically young. Sun et al. (2022) proposed
+that WASP-107 is likely associated with a young stellar
+moving group, with a membership probability of about
+70%. Although current evidence for this association remains tentative, the youth scenario provides a plausible
+framework for interpreting several of the system’s key
+properties, including the planet’s inflated radius and the
+persistence of a measurable eccentricity. The combination of residual tidal heating (Bodenheimer et al. 2001;
+Guillot & Showman 2002) and a still-contracting planet,
+magnetically active host star could thus naturally account for the system’s observed anomalies.
+6. CONCLUSION
+
+We present a comprehensive joint analysis combining
+the JWST primary transit, JWST secondary eclipse,
+and Keck/HIRES radial velocity data for WASP-107 b.
+Our new joint fitting confirms that WASP-107 b possesses a small but significant non-zero orbital eccentricity of eb = 0.09 ± 0.02. Our new eccentricity measurement for WASP-107 b provides tentative evidence that
+the system may be in the final stage of high-eccentricity
+migration, supporting the formation scenario proposed
+by Yu & Dai (2024). While further verification via more
+sophisticated modeling is needed, preliminary estimates
+indicate that eccentricity tidal dissipation could serve as
+one of the primary energy sources sustaining the exceptionally large inflated radius of WASP-107 b. Future
+JWST secondary-eclipse observations of WASP-107 b
+would be highly valuable for further refining its orbital
+eccentricity. Our results also provide timing constraints
+that can help optimize the scheduling of such future
+JWST observations.
+
+5.3. A possibly young exoplanet?
+
+7. ACKNOWLEDGMENTS
+
+There remain several outstanding mysteries about the
+WASP-107 system. One key issue is the apparent age
+discrepancy: different methods yield significantly different stellar ages. This inconsistency has been attributed to the strong magnetic activity of the host star,
+
+We thank the anonymous referee for valuable suggestions that improved our manuscript, particularly regarding the tests of the secondary-eclipse detection significance. We acknowledge the financial support from National Key R&D Program of China (2024YFA1611801),
+
+10
+
+Wu et al
+
+NSFC grant 12073092, 12103098, the science research
+grants from the China Manned Space Project (No.
+CMS-CSST-2025-A26), and the Earth 2.0 research funding from SHAO.
+8. DATA AVAILABILITY
+
+All the JWST, HST, and TESS raw data used in
+this paper can be found in MAST: 10.17909/xcgb-8407.
+The configuration files, analysis notebooks, light curve,
+transit timing variation (TTV) and RV data, results,
+and source code associated with this work will be available on GitHub3 . The software packages utilized in
+this work include: Eureka! v0.10 (Bell et al. 2022),
+exoTEDRF v1.4.0 (Feinstein et al. 2023; Radica et al.
+2023), dynesty (Speagle 2020; Koposov et al. 2022),
+emcee (Foreman-Mackey et al. 2013), Iraclis (Tsiaras
+et al. 2016a,b, 2018), astropy (Astropy Collaboration
+et al. 2022), pandas (team 2025), numpy/scipy (van der
+Walt et al. 2011), and matplotlib (Hunter 2007).
+
+3
+https://github.com/bluecloud135/Eccentricity WASP107b paper.git
+
+11
+REFERENCES
+Ahrer, E.-M., Stevenson, K. B., Mansfield, M., et al. 2023,
+Nature, doi:10.1038/s41586-022-05590-4
+Alderson, L., Wakeford, H. R., Alam, M. K., et al. 2023,
+Nature, doi:10.1038/s41586-022-05591-3
+Alonso, R. 2018, in Handbook of Exoplanets, ed. H. J. Deeg
+& J. A. Belmonte, 40
+Anderson, D. R., Cameron, A. C., Delrez, L., et al. 2017,
+A&A, doi:10.1051/0004-6361/201730439
+Astropy Collaboration, Price-Whelan, A. M., Lim, P. L.,
+et al. 2022, The Astrophysical Journal, 935,
+doi:10.3847/1538-4357/ac7c74
+Batygin, K. 2025, ApJ, 985, 87, publisher: The American
+Astronomical Society.
+https://doi.org/10.3847/1538-4357/adccc4
+Bell, T. J., Ahrer, E.-M., Brande, J., et al. 2022, Journal of
+Open Source Software, doi:10.21105/joss.04503
+Bell, T. J., Crouzet, N., Cubillos, P. E., et al. 2024, Nat
+Astron, doi:10.1038/s41550-024-02230-x
+Bodenheimer, P., Lin, D. N. C., & Mardling, R. A. 2001,
+ApJ, 548, 466
+Claret, A. 2000, Astronomy and Astrophysics, 363, 1081,
+aDS Bibcode: 2000A&A...363.1081C
+Dai, F., & Winn, J. N. 2017, AJ,
+doi:10.3847/1538-3881/aa65d1
+Deming, D., Seager, S., Richardson, L. J., & Harrington, J.
+2005, Nature, 434, 740
+Dyrek, A., Min, M., Decin, L., et al. 2024, Nature,
+doi:10.1038/s41586-023-06849-0
+Feiden, G. A., & Chaboyer, B. 2016, ApJ, 831, 11
+Feinstein, A. D., Radica, M., Welbanks, L., et al. 2023,
+Nature, doi:10.1038/s41586-022-05674-1
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, PASP, 125, 306
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+J. 2013, PASP, doi:10.1086/670067
+Fortney, J. J., & Nettelmann, N. 2010, SSRv, 152, 423
+Goldreich, P., & Soter, S. 1966, Icarus, 5, 375
+Guillot, T. 2010, A&A, 520, A27
+Guillot, T., & Showman, A. P. 2002, A&A, 385, 156
+Higson, E., Handley, W., Hobson, M., & Lasenby, A. 2019,
+Stat Comput, doi:10.1007/s11222-018-9844-0
+Howard, A. W., Sinukoff, E., Blunt, S., et al. 2025, ApJS,
+278, 52, publisher: The American Astronomical Society.
+https://doi.org/10.3847/1538-4365/adc5e4
+Howard, W. S., Kowalski, A. F., Flagg, L., et al. 2023, ApJ,
+doi:10.3847/1538-4357/acfe75
+Howarth, I. D. 2011, MNRAS, 413, 1515
+Hunter, J. D. 2007, Computing in Science & Engineering,
+doi:10.1109/MCSE.2007.55
+
+Ivshina, E. S., & Winn, J. N. 2022, ApJS,
+doi:10.3847/1538-4365/ac545b
+Jackson, B., Greenberg, R., & Barnes, R. 2008, ApJ, 678,
+1396
+Jackson, R. J., Deliyannis, C. P., & Jeffries, R. D. 2018,
+MNRAS, 476, 3245
+Jenkins, J. M., Twicken, J. D., McCauliff, S., et al. 2016, in
+Software and Cyberinfrastructure for Astronomy IV, ed.
+G. Chiozzi & J. C. Guzman, Vol. 9913, International
+Society for Optics and Photonics (SPIE), 99133E
+Kipping, D. M. 2013, Monthly Notices of the Royal
+Astronomical Society, doi:10.1093/mnras/stt1435
+Knudstrup, E., Albrecht, S. H., Winn, J. N., et al. 2024,
+A&A, 690, A379
+Kokori, A., Tsiaras, A., Edwards, B., et al. 2023, ApJS,
+doi:10.3847/1538-4365/ac9da4
+Komacek, T. D., & Youdin, A. N. 2017, ApJ, 844, 94
+Kopal, Z. 1946, in Harvard Observatory Monographs,
+Vol. 6, 1
+Koposov, S., Speagle, J., Barbary, K., et al. 2022, Zenodo,
+doi:10.5281/zenodo.7148446
+Kreidberg, L. 2015, PASP, doi:10.1086/683602
+Leconte, J., Chabrier, G., Baraffe, I., & Levrard, B. 2010a,
+A&A, 516, A64
+—. 2010b, A&A, 516, A64
+Lim, O., Benneke, B., Doyon, R., et al. 2023, ApJL,
+doi:10.3847/2041-8213/acf7c4
+Ma, X., Wang, W., Zhang, Z., et al. 2025, AJ,
+doi:10.3847/1538-3881/ada95d
+Maciejewski, G., Fernández, M., Aceituno, F., et al. 2021,
+A&A, doi:10.1051/0004-6361/202142424
+Maciejewski, G., Dimitrov, D., Fernández, M., et al. 2016,
+A&A, doi:10.1051/0004-6361/201628312
+Mahajan, A. S., Eastman, J. D., & Kirk, J. 2024, ApJL,
+963, L37
+Mandel, K., & Agol, E. 2002, ApJ, doi:10.1086/345520
+Millholland, S., & Laughlin, G. 2019, Nature Astronomy, 3,
+424
+Millholland, S., Petigura, E., & Batygin, K. 2020, ApJ, 897,
+7, publisher: The American Astronomical Society.
+https://doi.org/10.3847/1538-4357/ab959c
+Millholland, S. C., & Spalding, C. 2020, ApJ, 905, 71
+Močnik, T., Hellier, C., Anderson, D. R., Clark, B. J. M., &
+Southworth, J. 2017, Monthly Notices of the Royal
+Astronomical Society, doi:10.1093/mnras/stx972
+Patra, K. C., Winn, J. N., Holman, M. J., et al. 2017, AJ,
+doi:10.3847/1538-3881/aa6d75
+Petrovich, C., Muñoz, D. J., Kratter, K. M., & Malhotra,
+R. 2020, ApJL, doi:10.3847/2041-8213/abb952
+
+12
+
+Wu et al
+
+Piaulet, C., Benneke, B., Rubenzahl, R. A., et al. 2021, AJ,
+doi:10.3847/1538-3881/abcd3c
+Pont, F., Zucker, S., & Queloz, D. 2006, Monthly Notices of
+the Royal Astronomical Society,
+doi:10.1111/j.1365-2966.2006.11012.x
+Powell, D., Feinstein, A. D., Lee, E. K. H., et al. 2024,
+Nature, doi:10.1038/s41586-024-07040-9
+Radica, M. 2024, Journal of Open Source Software,
+doi:10.21105/joss.06898
+Radica, M., Welbanks, L., Espinoza, N., et al. 2023,
+Monthly Notices of the Royal Astronomical Society,
+doi:10.1093/mnras/stad1762
+Rubenzahl, R. A., Dai, F., Howard, A. W., et al. 2021, AJ,
+161, 119, publisher: The American Astronomical Society.
+https://dx.doi.org/10.3847/1538-3881/abd177
+Rustamkulov, Z., Sing, D. K., Mukherjee, S., et al. 2023,
+Nature, doi:10.1038/s41586-022-05677-y
+Schwarz, G. 1978, The Annals of Statistics,
+doi:10.1214/aos/1176344136
+Sethi, R., & Millholland, S. C. 2025, ApJ, 988, 247
+Sing, D. K., Rustamkulov, Z., Thorngren, D. P., et al. 2024,
+Nature, 630, 831, publisher: Nature Publishing Group.
+https://www.nature.com/articles/s41586-024-07395-z
+Spake, J. J., Sing, D. K., Evans, T. M., et al. 2018, Nature,
+doi:10.1038/s41586-018-0067-5
+Speagle, J. S. 2020, Monthly Notices of the Royal
+Astronomical Society, doi:10.1093/mnras/staa278
+STScI. 2016, Hubble Source Catalog, STScI/MAST,
+doi:10.17909/T97P46
+
+Sun, Q., Xuesong Wang, S., Gan, T., & Mann, A. W. 2022,
+Research in Astronomy and Astrophysics, 22, 075008
+team, T. p. d. 2025, pandas-dev/pandas: Pandas, Zenodo,
+doi:10.5281/zenodo.15597513
+Tsiaras, A., Waldmann, I. P., Rocchetto, M., et al. 2016a,
+ApJ, doi:10.3847/0004-637X/832/2/202
+Tsiaras, A., Rocchetto, M., Waldmann, I. P., et al. 2016b,
+ApJ, doi:10.3847/0004-637X/820/2/99
+Tsiaras, A., Waldmann, I. P., Zingales, T., et al. 2018, AJ,
+doi:10.3847/1538-3881/aaaf75
+Valentine, D., Wakeford, H. R., Challener, R. C., et al.
+2024, The Astronomical Journal,
+doi:10.3847/1538-3881/ad5c61
+van der Walt, S., Colbert, S. C., & Varoquaux, G. 2011,
+Computing in Science & Engineering,
+doi:10.1109/MCSE.2011.37
+Wang, W., Zhang, Z., Chen, Z., et al. 2024, ApJS,
+doi:10.3847/1538-4365/ad0847
+Welbanks, L., Bell, T. J., Beatty, T. G., et al. 2024, Nature,
+doi:10.1038/s41586-024-07514-w
+Yang, F., & Chary, R.-R. 2022, AJ,
+doi:10.3847/1538-3881/ac9e50
+Yang, F., Long, R. J., Kerins, E., et al. 2024, Monthly
+Notices of the Royal Astronomical Society: Letters,
+doi:10.1093/mnrasl/slae083
+Yee, S. W., & Vissapragada, S. 2025, arXiv e-prints,
+arXiv:2511.07746
+Yee, S. W., Winn, J. N., Knutson, H. A., et al. 2019, ApJL,
+doi:10.3847/2041-8213/ab5c16
+Yu, H., & Dai, F. 2024, ApJ, doi:10.3847/1538-4357/ad5ffb
+
+13
+
+APPENDIX
+A. JOINT FITTING INCLUDING CORALIE RV DATA
+
+The CORALIE RV data from Anderson et al. (2017) have relatively larger measurement errors and larger jitters
+comparing to the HIRES RV data, as shown in (Piaulet et al. 2021). Thus in our paper, we decided to use the HIRES
+RV data during our joint fitting study in Section 4. We have conducted additional joint fitting after incorporating the
+31 CORALIE RV data points. The fitting results are shown in Table A1 and Figure A5. We do not find significant
+improvements upon the parameters of WASP-107 b comparing the results shown in Section 4. Most of the parameters
+are within 1-σ to the best-fit results of Piaulet et al. (2021).
+Table A1. MCMC joint-fit results for WASP-107
+including additional CORALIE radial-velocity data.
+Parameter
+
+Value
+
+Error (+σ / − σ)
+
+Pb (day)
+T0,b (BJD-2450000)
+a/R⋆
+Kb (m s−1 )
+eb
+eb
+eb
+ωb (deg)
+ib (deg)
+Mb (MJup )
+Rp /R∗
+Fp /F∗ (10−5 )
+T0,c (BJD-2450000)
+Pc (days)
+Kc (m s−1 )
+ec
+ωc (deg)
+Mc sin i (MJup )
+u1
+u2
+γH (m s−1 )
+γC (m s−1 )
+σH (m s−1 )
+σC (m s−1 )
+c0 (ppm)
+c1 (ppm/day)
+
+≡ 5.7214876
+≡ 9958.74727
+16.5
+14.2
+0.09
+0.04
+0.15
+79.2
+89.53
+0.097
+0.1437
+8.2
+8932
+1084
+8.9
+0.29
+246
+0.34
+0.15
+0.10
+1.3
+2.0
+4.0
+5.3
+-51
+-1.43E-3
+
+±0.0000001
+±3 × 10−5
+±0.04
+±0.8
+±0.02
+99.7% lower limit
+99.7% upper limit
++2.3 / -2.5
++0.27 / -0.20
+±0.005
+±0.0003
+±1.8
++45 / -37
++15 / -19
+±0.9
+±0.08
++27 / -30
+±0.04
+±0.03
+±0.06
+±0.7
+±2.0
++0.5 / -0.4
++2.6 / -2.9
+±13
+±9E-5
+
+Note— Parameter definitions: Kb /Kc = Radial velocity semi-amplitude of component b/c; eb /ec = Orbital eccentricity of component b/c; ωb /ωc
+= Argument of periastron of component b/c; T0,b /T0,c = Transit/mid-transit time of component b/c (relative to BJD-2450000); Pc = Orbital
+period of component c; γH, C = Systemic radial velocity for HIRES and CORALIE data sets; σH, C are the HIRES and CORALIE RV jitters term;
+Rp /R∗ = Planet-to-star radius ratio; u1 /u2 = Quadratic limb-darkening coefficients; Fp /F∗ = Planet-to-star flux ratio; i = Orbital inclination;
+c0 and c1 are the linear systematic parameters for JWST occultation data.
+
+B. ADDITIONAL TABLE AND PLOTS
+
+14
+
+Wu et al
+Table A2. Observation Proposal Information Used in This Work
+Planet
+
+Mission
+
+Instrument
+
+Proposal ID
+
+Observation
+
+Proposal PI
+
+Type
+
+WASP-107 b
+WASP-107 b
+WASP-107 b
+WASP-107 b
+WASP-107 b
+WASP-107 b
+WASP-107 b
+WASP-107 b
+WASP-107 b
+
+JWST
+JWST
+JWST
+JWST
+JWST
+JWST
+HST
+HST
+TESS
+
+NIRCam F322W2
+NIRCam F444W
+MIRI LRS
+NIRISS SOSSa
+NIRSpec BOTSa
+NIRSpec BOTSa
+WFC3 G141
+WFC3 G102
+Photometer
+
+1185
+1185
+1280
+1201
+1224
+1201
+14915
+14916
+DDT085
+
+8
+9
+1
+8
+3
+502
+-
+
+Thomas Greene
+Thomas Greene
+Pierre-Olivier Lagage
+David Lafreniere
+Stephan Birkmann
+David Lafreniere
+Laura Kreidberg
+Jessica Spake
+Zixin Zhang & Bo Ma
+
+transit
+transit
+transit
+transit
+transit
+eclipse
+transit
+transit
+transit
+
+Note—
+a For higher precision, we only used NRS1 detector data for NIRSpec observation and order 1 data for NIRISS observation.
+
+Table A3. System parameters of WASP-107 b from
+previous studies
+Parameter
+
+Value
+
+Source
+
+Rp /R⋆
+P (days)
+a/R⋆
+i (◦ )
+Mp (MJ )
+Rp (RJ )
+M⋆ (M⊙ )
+R⋆ (R⊙ )
+
+0.1446 ± 0.0002
+5.72148926 ± 8.5e-07
+17.96 ± 0.05
+89.56 ± 0.08
+0.096 ± 0.005
+0.924 ± 0.022
+0.683 ± 0.017
+0.67 ± 0.02
+
+Kokori et al. (2023)
+Kokori et al. (2023)
+Kokori et al. (2023)
+Kokori et al. (2023)
+Piaulet et al. (2021)
+Močnik et al. (2017)
+Piaulet et al. (2021)
+Piaulet et al. (2021)
+
+Table A4. Priors for transit light
+curve analysis
+Parameter
+
+Priora
+
+Type
+
+Rp /R⋆
+tmid
+P (days)
+a/R⋆
+i (◦ )
+e
+u1
+u2
+
+U (0, 0.3)
+N (t0 , 0.01)b
+5.72148926
+N (17.96, 1)
+N (89.56, 1)
+0
+U (0, 1)
+U (0, 1)
+
+uniform
+normal
+fixedc
+normal
+normal
+fixedc
+uniform
+uniform
+
+Note—
+a Based on Table A3
+b t from preliminary fit
+0
+c Period (P ) and eccentricity (e) are fixed for consistency with convention and computational efficiency; tests with free parameters showed negligible
+impact on results.
+
+Relative Flux
+
+15
+
+1.010
+1.005
+1.000
+0.995
+0.990
+0.985
+0.980
+0.975
+0.970
+
+75
+
+80
+
+85
+
+90
+
+Time [BJD TDB]
+
+95
+
++2.4607e6
+
+Figure A1. Full TESS light curve for WASP-107 b
+
+102
+
+Bin Size [seconds]
+103
+
+104
+
+102
+
+1201o8-NIRISS SOSS White Noise
+1224o3-NIRSpec Fit RMS
+1224o3-NIRSpec White Noise
+1185o9-NIRCam F444W Fit RMS
+1185o9-NIRCam F444W White Noise
+
+102
+
+Bin Size [seconds]
+103
+
+104
+
+100
+
+Relative Residual RMS
+
+Residual RMS [ppm]
+
+1185o8-NIRCam F322W2 Fit RMS
+1185o8-NIRCam F322W2 White Noise
+1280o1-MIRI LRS Fit RMS
+1280o1-MIRI LRS White Noise
+1201o8-NIRISS SOSS Fit RMS
+
+10 1
+1185o8-NIRCam F322W2 Fit RMS
+1280o1-MIRI LRS Fit RMS
+1201o8-NIRISS SOSS Fit RMS
+1224o3-NIRSpec Fit RMS
+1185o9-NIRCam F444W Fit RMS
+White Noise
+
+100
+
+101
+
+Bin Size [N frames]
+
+102
+
+100
+
+101
+
+Bin Size [N frames]
+
+102
+
+Figure A2. Time-averaging tests for JWST light curves. Left: Residual RMS versus bin size.
+√ Dashed lines show expected
+white noise. Right: Relative residual RMS versus bin number N . Gray dashed line indicates 1/ N white-noise expectation.
+
+Bin Size [seconds]
+
+102
+
+103
+
+DDT085-TESS Fit RMS
+DDT085-TESS White Noise
+
+104
+
+Bin Size [seconds]
+
+102
+
+DDT085-1-TESS Fit RMS
+DDT085-1-TESS White Noise
+
+103
+
+104
+
+100
+
+Residual RMS [ppm]
+
+Relative Residual RMS
+
+103
+
+10 1
+DDT085-TESS Fit RMS
+DDT085-1-TESS Fit RMS
+White Noise
+
+102
+100
+
+101
+
+Bin Size [N frames]
+
+102
+
+100
+
+101
+
+Bin Size [N frames]
+
+Figure A3. Time-averaging tests for TESS data (cf. Figure A2).
+
+102
+
+Kb
+
+3
+
+eb
+
+24
+
+t0c
+
+Pc
+
+Kc
+
+ec
+
+wc
+
+gamma
+
+u1
+
+u2
+
+0.6
+
+0.4
+
+fp
+
+inc
+
+a
+
+jitter
+
+00
+
+6
+
+5
+
+1
+0.0 00
+00
+0
+0.0 75
+00
+0
+0.0 50
+00
+0.0 025
+00
+00
+0.0 0
+01
+8
+0.0
+01
+6
+0.0
+01
+4
+0.0
+01
+2
+
+0.0
+
+4
+
+3
+
+.5
+
+.0
+
+.5
+
+17
+
+17
+
+16
+
+.0
+
+.5
+
+.0
+
+16
+
+15
+
+90
+
+.8
+
+.6
+
+.4
+
+.2
+
+89
+
+89
+
+89
+
+89
+
+00
+0
+0.0 25
+00
+0
+0.0 50
+00
+0
+0.0 75
+00
+1
+0.0 00
+00
+12
+5
+
+0.0
+
+0.2
+
+2
+
+9
+
+0.1
+
+0.0
+
+6
+
+0.0
+
+3
+
+0.0
+
+5
+
+0
+
+5
+
+44
+
+0.1
+
+rp
+
+44
+
+0.1
+
+43
+
+0
+
+4.5
+
+3.0
+
+1.5
+
+43
+
+0.1
+
+0
+
+1.5
+0.0
+
+36
+
+0
+
+0
+
+0
+
+30
+
+24
+
+18
+
+0
+12.5
+0
+
+0.4
+
+0.3
+
+0.2
+
+0.1
+
+14
+
+12
+
+10
+
+8
+
+6
+
+40
+
+11
+
+0.1
+
+0
+
+80
+
+20
+
+10
+
+10
+
+96
+
+84
+58
+60
+24 0
+58
+75
+24 0
+58
+90
+24 0
+59
+05
+24 0
+59
+20
+0
+
+wb
+
+80
+
+76
+
+72
+
+68
+
+5
+
+0.1
+
+2
+
+0.1
+
+9
+
+0.0
+
+6
+
+0.0
+
+0.0
+
+16
+
+14
+
+12
+
+8
+
+01
+
+0.0
+6
+
+01
+
+0.0
+
+c1
+0
+0.0 0.0 0.0 c0
+0
+0
+00 00 00 .000 .000
+01 .001
+10 07 05 02 00
+0
+4
+2
+0
+5
+0
+5
+
+0.0
+3
+
+4
+
+5
+
+jitter
+
+6
+
+.5
+
+15
+.0
+
+16
+
+a
+16 17 17
+.5 .0 .5
+
+.2
+
+89
+.4
+
+89
+
+inc
+0.0 0.0 0.0 0.0fp 0.0
+89 89 900002 0005 0007 0010 0012
+.6 .8 .0 5
+0
+5
+0
+5
+
+0.2
+
+u2
+
+0.4
+
+0.6
+3
+
+0.0
+
+0.0
+6
+
+u1
+0.0 0.1
+9
+2
+
+rp
+0.1 0.1 0.1 0.1
+43 43 44 44
+0
+5
+0
+5
+
+1.5
+
+0.0
+
+1.5
+
+gamma
+
+3.0
+
+4.5 120
+
+18
+0
+
+wc
+24
+30
+0
+0
+
+0
+
+36
+0.1
+
+0.2
+
+0.3
+
+ec
+
+0.4
+
+0.5
+6
+
+8
+
+10
+
+Kc
+
+12
+
+14
+
+Pc
+24 24 24 2t0c
+2
+5
+5
+5 45 45
+96 102 108 114 860 875 890 905 920
+0
+0
+0
+0 0
+0
+0
+0
+0
+
+68
+
+72
+
+wb
+
+76
+
+80
+
+eb
+84 0.03 0.06 0.09 0.12 0.15
+
+16
+Wu et al
+
+c0
+
+c1
+
+Figure A4. Corner plot for the mcmc fitting using only the HIRES RV data. The limb-darkening coefficients u1 and u2 refer
+to the parameterization of Kipping (2013).
+
+Kb
+
+eb
+
+wb
+
+85
+
+80
+
+75
+
+70
+
+5
+
+2
+
+9
+
+6
+
+0.1
+
+0.1
+
+0.0
+
+0.0
+
+.5
+
+.0
+
+.5
+
+16
+
+15
+
+13
+
+t0c
+
+Pc
+
+Kc
+
+ec
+
+wc
+
+gamma
+
+rp
+
+5
+
+0
+
+5
+
+u1
+
+0
+
+0.7
+
+0.0
+
+fp
+
+inc
+
+a
+
+jitter
+
+gamma2
+
+jitter2
+
+9
+
+5
+
+05
+
+00
+
+00
+0
+0.0 25
+00
+0.0000
+01
+8
+0.0
+01
+6
+0.0
+01
+4
+0.0
+01
+2
+
+0.0
+
+0
+
+0
+
+07
+
+00
+
+c0
+
+0.0
+
+10
+
+00
+
+12
+
+0.0
+
+0.0
+
+6
+
+3
+
+9
+
+6
+
+3
+
+0
+
+3
+
+6
+
+5
+
+4
+
+3
+
+.4
+
+17
+
+.8
+
+.2
+
+.6
+
+16
+
+16
+
+15
+
+5
+00
+0
+0.0 25
+00
+0
+0.0 50
+00
+07
+0.0 5
+00
+1
+0.0 00
+00
+12
+5
+89
+.00
+89
+.25
+89
+.50
+89
+.75
+90
+15.00
+.0
+
+u2
+
+0.6
+
+5
+
+0.4
+
+0
+
+0.3
+
+5
+
+2
+
+9
+
+0.1
+
+0.1
+
+0.0
+
+6
+
+0.0
+
+3
+
+0.0
+
+44
+
+0.1
+
+44
+
+0.1
+
+43
+
+0
+
+3.0
+
+1.5
+
+43
+
+0.1
+
+0.1
+
+0
+
+0.0
+
+1.5
+
+32
+
+0
+
+0
+
+0
+
+28
+
+24
+
+20
+
+0.5
+
+0.4
+
+0.3
+
+0.2
+
+0.1
+
+12
+
+10
+
+8
+
+6
+
+58
+8
+24 00
+58
+8
+24 80
+58
+9
+24 60
+59
+0
+24 40
+59
+12
+0
+10
+00
+10
+50
+11
+00
+11
+50
+
+24
+
+0.0
+
+.0
+
+12
+
+01
+
+8
+
+0.0
+01
+6
+
+0.0
+
+c1
+0.0 0.0 0.0 c00.0 0.0
+0
+0
+00
+0
+0
+0
+01 .001
+10 007 005 002 000
+0
+4
+2
+0
+5
+0
+5
+
+3
+
+6
+
+9
+
+jitter2
+
+12
+3
+
+0
+
+3
+
+gamma2
+
+6
+
+9
+
+3
+
+4
+
+jitter
+
+5
+
+1
+6 5.0
+
+15
+.6
+
+a
+
+.2
+
+16
+.8
+
+16
+
+inc
+0.0 0.0 0.0 0.0fp 0.0
+17 89.0 89.2 89.5 89.7 90.00002 0005 0007 0010 0012
+.4 0
+5
+0
+5
+0 5
+0
+5
+0
+5
+
+u2
+0.1 0.3 0.4 0.6 0.7 0.0
+5
+0
+5
+0
+5
+3
+
+0.0
+6
+
+u1
+0.0 0.1
+9
+2
+
+rp
+0
+0
+0
+43 .143 .144 .144
+0
+5
+0
+5
+
+0.1
+1.5
+
+1.5
+
+gamma
+
+0.0
+
+3.0
+
+20
+0
+
+24
+0
+
+wc
+
+28
+0
+0
+
+32
+0.1
+
+0.2
+
+0.3
+
+ec
+
+0.4
+
+0.5
+6
+
+8
+
+Kc
+
+10
+
+12
+00
+
+10
+
+10
+50
+0
+
+Pc
+11
+0
+
+11
+50
+
+24 24 24 t0c24 24
+58 58 58 59 59
+80 88 96 04 12 7
+0
+0
+0
+0
+0 0
+75
+
+80
+
+wb
+
+85
+6
+
+0.0
+9
+
+0.0
+
+eb
+0.1 0.1
+2
+5
+
+17
+
+c1
+
+Figure A5. Corner plot for the mcmc fitting using both of the HIRES and CORALIE RV data. The limb-darkening coefficients
+u1 and u2 refer to the parameterization of Kipping (2013).
+
+
