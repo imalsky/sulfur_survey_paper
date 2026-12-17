@@ -2,6 +2,7 @@
 # Time-dependence check: the same 120-integration cut, but with an orbit whose first contact falls mid-cut
 # (tables/orbit_shifted.json), so f goes from exactly 1 to ingress values. Inject 1 %, Stage 1, compare.
 set -Eeuo pipefail
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 P=/home/imalsky/VULCAN_Project/sulfur_survey_paper
 T=$P/scratch/raw_injection
 PY=/home/imalsky/VULCAN_Project/.eureka-env/bin/python
@@ -19,13 +20,13 @@ R=$T/runs
 V=$R/inj1pct_ingress
 rm -rf "$V" "$T/INGRESS_DONE" "$T/INGRESS_FAILED"
 mkdir -p "$V/uncal"
-run "$T/inject_uncal.py" "$R/orig/uncal/$SEG" "$V/uncal/$SEG" --depth-table "$T/tables/flat_1pct.csv" \
+run "$HERE/inject_uncal.py" "$R/orig/uncal/$SEG" "$V/uncal/$SEG" --depth-table "$T/tables/flat_1pct.csv" \
     --ld-table "$T/tables/ld_quad.csv" --specdata "$S3" --orbit "$ORBIT" --detector nrs1 --period 5.44354215 \
     --superbias $C/jwst_nirspec_superbias_0343.fits --linearity $C/jwst_nirspec_linearity_0024.fits \
     --saturation $C/jwst_nirspec_saturation_0028.fits --seed 2062
-run "$T/proof.py" ecf "$P/code/reduction_pipeline/templates/S1.ecf" "$V/ecf" "$V" 766
+run "$HERE/proof.py" ecf "$P/code/reduction_pipeline/templates/S1.ecf" "$V/ecf" "$V" 766
 (cd "$V" && taskset -c 36 "$PY" -E -s -c "from eureka.S1_detector_processing.s1_process import rampfitJWST; rampfitJWST('proof_nrs1', ecf_path='$V/ecf/')" >> "$LOG" 2>&1)
-run "$T/proof.py" compare "$R/orig" "$V" "$R/orig/uncal/$SEG" "$V/uncal/${SEG%.fits}_injected_columns.csv" \
+run "$HERE/proof.py" compare "$R/orig" "$V" "$R/orig/uncal/$SEG" "$V/uncal/${SEG%.fits}_injected_columns.csv" \
     "$ORBIT" 5.44354215 "$T/tables/ld_quad.csv" "$T/tables/flat_1pct.csv" "$S3" "$T/results/compare_1pct_ingress.csv"
-run "$T/proof.py" hdus "$R/orig/uncal/$SEG" "$V/uncal/$SEG"
+run "$HERE/proof.py" hdus "$R/orig/uncal/$SEG" "$V/uncal/$SEG"
 date '+%F %T' > "$T/INGRESS_DONE"

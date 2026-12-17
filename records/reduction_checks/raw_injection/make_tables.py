@@ -3,7 +3,8 @@
 usage:
   make_tables.py OUT_DIR S4_LCDATA_H5
 
-Writes OUT_DIR/flat_200ppm.csv, flat_1pct.csv, structured.csv (slope plus two Gaussian features) and
+Writes OUT_DIR/flat_200ppm.csv, flat_1000ppm.csv, flat_1pct.csv, structured.csv (slope plus two Gaussian
+features; one column feature_<centre>um per feature holds that feature alone, for compare_injection.py) and
 ld_quad.csv (the Stage 4 ExoTiC-LD quadratic coefficients of each bin, the ones Stage 5 holds fixed).
 """
 
@@ -16,6 +17,7 @@ import numpy as np
 
 WAVE_LO_UM, WAVE_HI_UM, WAVE_STEP_UM = 2.70, 5.30, 0.001  # covers G395M and both G395H detectors
 FLAT_SMALL_PPM = 200.0
+FLAT_MID_PPM = 1000.0
 FLAT_LARGE_PPM = 10000.0  # the 1 % proof
 SLOPE_PPM_PER_UM = 50.0
 SLOPE_PIVOT_UM = 2.70  # the slope is zero here, so the structured change is positive at every wavelength
@@ -32,25 +34,32 @@ def _write(path: Path, header: list[str], rows: list[list[float]]) -> None:
 
 
 def main() -> None:
-    """Write the four tables."""
+    """Write the five tables."""
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
     out, lcdata = Path(sys.argv[1]), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     wave = np.round(np.arange(WAVE_LO_UM, WAVE_HI_UM + WAVE_STEP_UM / 2, WAVE_STEP_UM), 6)
-    structured = SLOPE_PPM_PER_UM * (wave - SLOPE_PIVOT_UM)
-    for centre, amp, sigma in FEATURES:
-        structured += amp * np.exp(-0.5 * ((wave - centre) / sigma) ** 2)
+    features = {
+        f"feature_{centre:.2f}um": amp * np.exp(-0.5 * ((wave - centre) / sigma) ** 2)
+        for centre, amp, sigma in FEATURES
+    }
+    structured = SLOPE_PPM_PER_UM * (wave - SLOPE_PIVOT_UM) + sum(features.values())
     for name, depth in (
         ("flat_200ppm", np.full_like(wave, FLAT_SMALL_PPM)),
+        ("flat_1000ppm", np.full_like(wave, FLAT_MID_PPM)),
         ("flat_1pct", np.full_like(wave, FLAT_LARGE_PPM)),
-        ("structured", structured),
     ):
         _write(
             out / f"{name}.csv",
             ["wave_um", "delta_depth_ppm"],
             [[w, round(d, 6)] for w, d in zip(wave, depth, strict=True)],
         )
+    _write(
+        out / "structured.csv",
+        ["wave_um", "delta_depth_ppm", *features],
+        [[w, *(round(c[i], 6) for c in (structured, *features.values()))] for i, w in enumerate(wave)],
+    )
     with h5py.File(lcdata, "r") as f:
         lo, hi, u = f["wave_low"][:], f["wave_hi"][:], f["exotic-ld_quad"][:]
     _write(

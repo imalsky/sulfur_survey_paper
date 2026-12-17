@@ -1,35 +1,85 @@
-"""Compare the spectrum of an injected run with the spectrum of the unchanged run, bin by bin.
+"""Compare the spectrum of an injected run with the spectrum of the unchanged run, bin by bin, against limits.
 
-usage: compare_injection.py ORIG_SPECTRUM_CSV INJECTED_SPECTRUM_CSV DEPTH_TABLE_CSV OUT_CSV
+usage: compare_injection.py ORIG_SPECTRUM_CSV INJECTED_SPECTRUM_CSV DEPTH_TABLE_CSV SPECDATA_H5 STAGE3_RECORD OUT_CSV
 
-The two spectra are driver products (columns wave_low, wave_hig, rp/rs and its two errors, in microns and as
-a radius ratio). DEPTH_TABLE_CSV is the injected depth change (wave_um, delta_depth_ppm). The recovered change
-of a bin is the depth of the injected run minus the depth of the unchanged run; the expected change is the
-mean of the table over the bin. Prints the mean and the slope of recovered minus expected, and the contrast of
-each feature of the structured table, in ppm. Errors are standard errors from the scatter of the bins: both
-runs share their photons, so the bin errors of the fits do not apply to the difference.
+The two spectra are driver products (columns wave_low, wave_hig, rp/rs, in microns and as a radius ratio). The
+recovered change of a bin is the depth of the injected run minus the depth of the unchanged run.
+
+DEPTH_TABLE_CSV is the injected depth change (wave_um, delta_depth_ppm), as make_tables.py writes it; each
+column named feature_* holds one feature alone (the structured table). The expected change of a bin is the
+table at each detector column's wavelength (as inject_uncal.py injects it), averaged with the weights of the
+driver's bin: the stellar flux of each column (time median of the Stage 3 optimal spectrum, SPECDATA_H5), over
+the columns inside the bin and not in the masked_columns of the driver's Stage 3 record (STAGE3_RECORD, the
+STAGE3_COMPLETE file of that Stage 3 run).
+
+One least-squares fit: recovered - expected continuum = offset + slope * (wave - mean wave)
++ sum_k amplitude_k * template_k, where the continuum is the table less its fitted features and template_k is
+the expected change of feature k alone. A perfect recovery gives offset 0, slope 0 and every amplitude 1. With no
+feature the offset is the mean of recovered minus expected. A feature is fitted on a detector whose bins hold
+its centre; otherwise it is reported as not on this detector. Errors come from the scatter of the fit
+residuals: both runs share their photons, so the bin errors of the fits do not apply to the difference.
+
+Writes OUT_CSV (per bin), prints the summary and exits non-zero when a limit is missed.
 """
 
+import json
 import pathlib
 import sys
 
+import h5py
 import numpy as np
 import pandas as pd
 
 PPM = 1.0e6
 EDGE_TOL_UM = 1.0e-6  # the two runs use the same bin grid
-# (centre um, half-width of the band read on the feature, half-width of the gap to the continuum bands) in um
-FEATURE_BANDS = ((4.05, 0.04, 0.12), (4.30, 0.08, 0.24))
+FEATURE_PREFIX = "feature_"
+# Limits of the test (outside review of the test design, notes.md "Raw-ramp injection tool and test design")
+OFFSET_LIMIT_PPM = 10.0
+SLOPE_LIMIT_PPM_PER_UM = 5.0
+FEATURE_LIMIT_PPM = 10.0  # |amplitude - 1| x injected peak
 
 
 def spectrum(path: pathlib.Path) -> pd.DataFrame:
     """Bin edges in microns and depths in ppm of one driver spectrum file."""
     d = pd.read_csv(path)
-    return pd.DataFrame({"lo": d["wave_low"], "hi": d["wave_hig"], "depth_ppm": d["rp/rs"] ** 2 * PPM})
+    out = pd.DataFrame({"lo": d["wave_low"], "hi": d["wave_hig"], "depth_ppm": d["rp/rs"] ** 2 * PPM})
+    if not np.all(np.isfinite(out.to_numpy())):
+        raise ValueError(f"{path}: a bin edge or depth is not finite")
+    return out
+
+
+def column_weights(
+    specdata: pathlib.Path, record: pathlib.Path, lo: np.ndarray, hi: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Wavelength (um) and bin weight of every detector column; weight 0 if masked or in no bin [lo, hi)."""
+    masked = json.loads(record.read_text())["masked_columns"]
+    with h5py.File(specdata, "r") as f:
+        x = np.asarray(f["x"][:])
+        wave = np.asarray(f["wave_1d"][:], dtype=np.float64)
+        flux = np.where(np.asarray(f["optmask"][:], dtype=bool), np.nan, np.asarray(f["optspec"][:], dtype=np.float64))
+    flux = np.nanmedian(flux, axis=0)
+    used = np.logical_not(np.isin(x, masked)) & np.any((wave >= lo[:, None]) & (wave < hi[:, None]), axis=0)
+    bad = used & np.logical_not(np.isfinite(flux) & (flux > 0))
+    if bad.any():
+        raise ValueError(f"{specdata}: unmasked columns {x[bad].tolist()} in the bins have no positive median flux")
+    return wave, np.where(used, flux, 0.0)
+
+
+def bin_means(lo: np.ndarray, hi: np.ndarray, wave: np.ndarray, weight: np.ndarray, values: np.ndarray) -> np.ndarray:
+    """Weighted mean of per-column values over each bin [lo, hi) (the driver's Eureka! Stage 4 rule)."""
+    out = np.empty(len(lo))
+    for i, (a, b) in enumerate(zip(lo, hi, strict=True)):
+        w = np.where((wave >= a) & (wave < b), weight, 0.0)
+        if w.sum() <= 0:
+            raise ValueError(f"bin {a}-{b} um has no unmasked column")
+        out[i] = np.sum(w * values) / w.sum()
+    return out
 
 
 def main() -> None:
-    """Write the per-bin table and print the summary."""
+    """Write the per-bin table, print the summary and exit non-zero when a limit is missed."""
+    if len(sys.argv) != 7:
+        raise SystemExit(__doc__)
     orig, injected = spectrum(pathlib.Path(sys.argv[1])), spectrum(pathlib.Path(sys.argv[2]))
     table = pd.read_csv(sys.argv[3])
     if (
@@ -37,41 +87,76 @@ def main() -> None:
         or np.abs(orig[["lo", "hi"]].to_numpy() - injected[["lo", "hi"]].to_numpy()).max() > EDGE_TOL_UM
     ):
         raise ValueError(f"the two spectra are on different bins: {len(orig)} and {len(injected)} rows")
-    wave, change = table["wave_um"].to_numpy(), table["delta_depth_ppm"].to_numpy()
-    expected = np.array([change[(wave >= a) & (wave < b)].mean() for a, b in zip(orig["lo"], orig["hi"], strict=True)])
-    mid = 0.5 * (orig["lo"] + orig["hi"]).to_numpy()
+    lo, hi = orig["lo"].to_numpy(), orig["hi"].to_numpy()
+    wave_col, weight = column_weights(pathlib.Path(sys.argv[4]), pathlib.Path(sys.argv[5]), lo, hi)
+    tw = table["wave_um"].to_numpy()
+    inside = weight > 0
+    if wave_col[inside].min() < tw[0] or wave_col[inside].max() > tw[-1]:
+        raise ValueError(
+            f"{sys.argv[3]} spans {tw[0]}-{tw[-1]} um; the bins hold columns at "
+            f"{wave_col[inside].min():.4f}-{wave_col[inside].max():.4f} um"
+        )
+
+    def expect(name: str) -> np.ndarray:
+        return bin_means(lo, hi, wave_col, weight, np.interp(wave_col, tw, table[name].to_numpy()))
+
+    expected = expect("delta_depth_ppm")
+    names = [c for c in table.columns if c.startswith(FEATURE_PREFIX)]
+    templates = {c: expect(c) for c in names}
     recovered = (injected["depth_ppm"] - orig["depth_ppm"]).to_numpy()
-    out = pd.DataFrame(
-        {"wave_low": orig["lo"], "wave_hig": orig["hi"], "expected_ppm": expected, "recovered_ppm": recovered}
-    )
-    out.to_csv(sys.argv[4], index=False, float_format="%.3f")
+    mid = 0.5 * (lo + hi)
+    out = pd.DataFrame({"wave_low": lo, "wave_hig": hi, "expected_ppm": expected, "recovered_ppm": recovered})
+    for c in names:
+        out[f"expected_{c}"] = templates[c]
+    out.to_csv(sys.argv[6], index=False, float_format="%.3f")
+
+    fitted, peaks = [], {}
+    for c in names:
+        k = int(np.argmax(np.abs(table[c].to_numpy())))
+        centre, peaks[c] = tw[k], float(table[c].iloc[k])
+        if lo.min() <= centre < hi.max():
+            fitted.append(c)
+        else:
+            print(f"{c}: centre {centre:.3f} um not on this detector's bins ({lo.min():.3f}-{hi.max():.3f} um)")
+    design = np.column_stack([np.ones_like(mid), mid - mid.mean()] + [templates[c] for c in fitted])
+    y = recovered - (expected - sum((templates[c] for c in fitted), np.zeros_like(expected)))
+    coef, *_ = np.linalg.lstsq(design, y, rcond=None)
+    resid = y - design @ coef
+    n, p = design.shape
+    if n <= p:
+        raise ValueError(f"{n} bins for {p} fitted parameters")
+    err = np.sqrt(np.diag(np.sum(resid**2) / (n - p) * np.linalg.inv(design.T @ design)))
 
     miss = recovered - expected
-    ok = np.isfinite(miss)
-    n = int(ok.sum())
-    coef, cov = np.polyfit(mid[ok] - mid[ok].mean(), miss[ok], 1, cov=True)
-    print(f"bins {n} of {len(miss)}; expected change {expected[ok].min():.1f} to {expected[ok].max():.1f} ppm")
     print(
-        f"recovered minus expected: mean {miss[ok].mean():+.1f} +- {miss[ok].std(ddof=1) / np.sqrt(n):.1f} ppm, "
-        f"rms {miss[ok].std(ddof=1):.1f} ppm, largest {np.abs(miss[ok]).max():.1f} ppm"
+        f"bins {n}; expected change {expected.min():.1f} to {expected.max():.1f} ppm, mean {expected.mean():.1f} ppm; "
+        f"recovered mean {recovered.mean():.1f} ppm"
     )
-    print(f"slope of recovered minus expected: {coef[0]:+.1f} +- {np.sqrt(cov[0, 0]):.1f} ppm/um")
-    for centre, half, gap in FEATURE_BANDS:
-        on = ok & (np.abs(mid - centre) <= half)
-        off = ok & (np.abs(mid - centre) > gap) & (np.abs(mid - centre) <= gap + 2 * half)
-        if on.sum() == 0 or off.sum() == 0:
-            continue
-        want = expected[on].mean() - expected[off].mean()
-        got = recovered[on].mean() - recovered[off].mean()
-        err = (
-            np.hypot(miss[on].std(ddof=1) / np.sqrt(on.sum()), miss[off].std(ddof=1) / np.sqrt(off.sum()))
-            if on.sum() > 1
-            else np.nan
-        )
+    print(
+        f"recovered minus expected: mean {miss.mean():+.1f} ppm, standard deviation {miss.std(ddof=1):.1f} ppm, "
+        f"largest {np.abs(miss).max():.1f} ppm"
+    )
+    print(f"fit offset {coef[0]:+.2f} +- {err[0]:.2f} ppm at {mid.mean():.3f} um")
+    print(f"fit slope {coef[1]:+.2f} +- {err[1]:.2f} ppm/um")
+    print(f"fit residuals: standard deviation {np.sqrt(np.sum(resid**2) / (n - p)):.2f} ppm")
+    checks = {
+        f"|offset| <= {OFFSET_LIMIT_PPM:g} ppm": abs(coef[0]) <= OFFSET_LIMIT_PPM,
+        f"|slope| <= {SLOPE_LIMIT_PPM_PER_UM:g} ppm/um": abs(coef[1]) <= SLOPE_LIMIT_PPM_PER_UM,
+    }
+    for c, a, e in zip(fitted, coef[2:], err[2:], strict=True):
         print(
-            f"feature at {centre:.2f} um: contrast expected {want:+.1f}, recovered {got:+.1f} +- {err:.1f} ppm "
-            f"({int(on.sum())} bins on, {int(off.sum())} off)"
+            f"{c}: amplitude {a:.3f} +- {e:.3f}, recovered peak {a * peaks[c]:+.1f} +- {e * abs(peaks[c]):.1f} ppm "
+            f"of {peaks[c]:+.1f} ppm injected"
         )
+        checks[f"{c}: |amplitude - 1| x peak <= {FEATURE_LIMIT_PPM:g} ppm"] = (
+            abs(a - 1.0) * abs(peaks[c]) <= FEATURE_LIMIT_PPM
+        )
+    for name, ok in checks.items():
+        print(f"{'pass' if ok else 'MISSED'}: {name}")
+    if not all(checks.values()):
+        print("FAILED")
+        raise SystemExit(1)
+    print("PASSED")
 
 
 if __name__ == "__main__":

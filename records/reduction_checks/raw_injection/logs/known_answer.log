@@ -1,0 +1,56 @@
+--- zero (exit 1)
+bins 58; expected change 9.7 to 225.3 ppm, mean 75.3 ppm; recovered mean 0.0 ppm
+recovered minus expected: mean -75.3 ppm, standard deviation 53.3 ppm, largest 225.3 ppm
+fit offset -60.15 +- 0.01 ppm at 3.903 um
+fit slope -50.02 +- 0.01 ppm/um
+fit residuals: standard deviation 0.05 ppm
+feature_4.05um: amplitude -0.000 +- 0.001, recovered peak -0.0 +- 0.0 ppm of +75.0 ppm injected
+feature_4.30um: amplitude 0.000 +- 0.000, recovered peak +0.0 +- 0.0 ppm of +150.0 ppm injected
+MISSED: |offset| <= 10 ppm
+MISSED: |slope| <= 5 ppm/um
+MISSED: feature_4.05um: |amplitude - 1| x peak <= 10 ppm
+MISSED: feature_4.30um: |amplitude - 1| x peak <= 10 ppm
+FAILED
+
+--- perfect (exit 0)
+bins 58; expected change 9.7 to 225.3 ppm, mean 75.3 ppm; recovered mean 75.3 ppm
+recovered minus expected: mean +0.0 ppm, standard deviation 0.0 ppm, largest 0.0 ppm
+fit offset +0.00 +- 0.00 ppm at 3.903 um
+fit slope -0.00 +- 0.00 ppm/um
+fit residuals: standard deviation 0.00 ppm
+feature_4.05um: amplitude 1.000 +- 0.000, recovered peak +75.0 +- 0.0 ppm of +75.0 ppm injected
+feature_4.30um: amplitude 1.000 +- 0.000, recovered peak +150.0 +- 0.0 ppm of +150.0 ppm injected
+pass: |offset| <= 10 ppm
+pass: |slope| <= 5 ppm/um
+pass: feature_4.05um: |amplitude - 1| x peak <= 10 ppm
+pass: feature_4.30um: |amplitude - 1| x peak <= 10 ppm
+PASSED
+
+--- f430_x0.8 (exit 1)
+bins 58; expected change 9.7 to 225.3 ppm, mean 75.3 ppm; recovered mean 72.9 ppm
+recovered minus expected: mean -2.4 ppm, standard deviation 6.7 ppm, largest 28.9 ppm
+fit offset +0.00 +- 0.00 ppm at 3.903 um
+fit slope -0.00 +- 0.00 ppm/um
+fit residuals: standard deviation 0.00 ppm
+feature_4.05um: amplitude 1.000 +- 0.000, recovered peak +75.0 +- 0.0 ppm of +75.0 ppm injected
+feature_4.30um: amplitude 0.800 +- 0.000, recovered peak +120.0 +- 0.0 ppm of +150.0 ppm injected
+pass: |offset| <= 10 ppm
+pass: |slope| <= 5 ppm/um
+pass: feature_4.05um: |amplitude - 1| x peak <= 10 ppm
+MISSED: feature_4.30um: |amplitude - 1| x peak <= 10 ppm
+FAILED
+
+--- f405_x0.8 (exit 1)
+bins 58; expected change 9.7 to 225.3 ppm, mean 75.3 ppm; recovered mean 74.7 ppm
+recovered minus expected: mean -0.6 ppm, standard deviation 2.5 ppm, largest 13.3 ppm
+fit offset +0.00 +- 0.00 ppm at 3.903 um
+fit slope -0.00 +- 0.00 ppm/um
+fit residuals: standard deviation 0.00 ppm
+feature_4.05um: amplitude 0.800 +- 0.000, recovered peak +60.0 +- 0.0 ppm of +75.0 ppm injected
+feature_4.30um: amplitude 1.000 +- 0.000, recovered peak +150.0 +- 0.0 ppm of +150.0 ppm injected
+pass: |offset| <= 10 ppm
+pass: |slope| <= 5 ppm/um
+MISSED: feature_4.05um: |amplitude - 1| x peak <= 10 ppm
+pass: feature_4.30um: |amplitude - 1| x peak <= 10 ppm
+FAILED
+
