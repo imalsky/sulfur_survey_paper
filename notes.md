@@ -256,12 +256,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **Sampling the planet mass** (asked by an outside review). What 43 published JWST free retrievals do: 22 fix
   it (10 stated, 12 implied), 14 sample the mass or gravity in at least one code, 7 do not say; where sampled,
   the common form is a Gaussian prior at the published value and error, on log g (6 papers) or on the mass (3)
-  [M, `records/retrieval_method_checks/mass_treatment/`]. The code's `infer_lnM` does this in the radiative
-  transfer only; the chemistry keeps the fixed mass. Verdict: INCONCLUSIVE as a count (fixed leads 22 to 14
-  overall, sampling leads 14 to 10 among papers that state it). The mass stays fixed, the simplest
-  established method (decided by the maintainer). What a mass error does to a fit is measured in
-  "Mass sensitivity test". One finding on a published prior: Fairman et al. 2026's N(2.858, 0.026) on log g for NGTS-2b
-  matches the radius error alone; with the 17 % mass error it would be about 0.078 dex [I].
+  [M, `records/retrieval_method_checks/mass_treatment/`]. Verdict: INCONCLUSIVE as a count (fixed leads 22
+  to 14 overall, sampling leads 14 to 10 among papers that state it). The count alone left the mass fixed;
+  the measurement in "Mass sensitivity test" then decided for sampling it. One finding on a published prior:
+  Fairman et al. 2026's N(2.858, 0.026) on log g for NGTS-2b matches the radius error alone; with the 17 % mass
+  error it would be about 0.078 dex [I].
 - **Mass sensitivity test: what a 1 sigma mass error does to a fit** (asked by an outside review) [M,
   `records/retrieval_method_checks/mass_treatment/fisher_test/`: `report.txt`, `scripts/`, `logs/`, `results/`; the
   saved columns stay in vulcan-retrieval `scratch/mass_fisher/`]. Forward models (a cold chemistry solve, then
@@ -278,17 +277,17 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     error grows by 11 to 19 %. The test's own validity check fails here: the SO2 band is one-sided in S/O
     (+319 ppm at +0.25 sd, -15 ppm at -0.25 sd), and the predicted point for a heavier mass does not converge.
   - **Mass in the chemistry too:** at that row the chemistry's gravity moves the SO2 band by -142 ppm per +1
-    sigma (linear, within 0.375 sigma), and by +222 ppm at -1 sigma (exact). The code's `infer_lnM` samples
-    the mass in the radiative transfer only and cannot show this. The T-P part is the same as a change of
-    kappa, so a fit absorbs it.
+    sigma (linear, within 0.375 sigma), and by +222 ppm at -1 sigma (exact). The T-P part is the same
+    as a change of kappa, so a fit absorbs it.
   - **HD 189733b (3.4 %):** chi-square 2.6 at fixed parameters, CO2 band 7 ppm; S/O moves by 0.13 to 0.16
     posterior sd; errors grow by at most 1 % (S/O) and 8 % (Kzz). Linear, and the chemistry part is negligible.
   - Not covered: the 48 % of the WASP-39b posterior in the hot, low-Kzz zone (the best row could not be
     differentiated there); HAT-P-26b (11.9 %) and NGTS-2b (16.9 %), not run.
   - Verdict: WORKED as a measure of size. By the reviewer's criterion the fixed mass fails on WASP-39b and
     passes on HD 189733b. Decided: the mass is sampled for all 13 planets, with a normal prior at the
-    published value and error; the code change is open (`todo.md`). The review of the test is in "Outside
-    reviews: retrieval".
+    published value and error. The code now does this in the chemistry and the radiative transfer
+    (vulcan-retrieval `9f0cad4`, reviewed; its notes "Design records"), and six specs are rebuilt with it.
+    The review of the test is in "Outside reviews: retrieval".
 
 ## Retrieval: sampler and warm starts
 

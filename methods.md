@@ -205,7 +205,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 | Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | Every planet |
 | Mie cloud | log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5 | Fits with MIRI |
 | Offsets | +-600 ppm per group, integrated out | Measured JWST offsets reach 282-482 ppm |
-| Mass | Normal, the most precise published mass and its error | The fit code still fixes it (`todo.md`) |
+| Mass | Normal in the mass, the most precise published value and its error, cut at zero | Sets the gravity of the chemistry and of the spectrum |
 
 - The chemistry is VULCAN 3 with the 2025 SNCHO network, from 100 bar to 1e-8 bar.
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar, with correlated-k opacity.
@@ -261,7 +261,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   about 9 of the 15 hosts checked, and the sources disagree by more than our S/O error.
 - The mass is sampled, with a normal prior at the published value and error (decided). Most published
   retrievals fix it. A mass 1 sigma higher, with the chemistry held, moves the model's CO2 band by 131 ppm
-  (3.9 sigma) on WASP-39b. The fits run so far fixed the mass, and the code change is open (`todo.md`).
+  (3.9 sigma) on WASP-39b. The sampled mass sets the gravity of the chemistry and of the spectrum. The
+  temperature profile keeps the published mass, which equals a shift of its sampled opacity. The fits run so
+  far fixed the mass.
 - S/O may be only a limit for the three planets above 1500 K.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
 - Until the SOSS and MIRI reductions pass, only the NIRSpec and NIRCam spectra are reduced uniformly.

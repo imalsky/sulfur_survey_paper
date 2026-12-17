@@ -1355,7 +1355,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - Record: `extensive_methods.md` "What the papers on each planet did".
 - The likelihood is diagonal.
 - The mass is sampled, with a normal prior at the most precise published value and its error (decided; the
-  fits run so far fixed it, and the code change is open in `todo.md`). A mass 1 sigma higher in the
+  fits run so far fixed it). A mass 1 sigma higher in the
   radiative transfer, with the chemistry held, moves the model's CO2 band by 131 ppm (3.9 sigma) and SO2 by
   15 ppm (0.5 sigma) on WASP-39b [M, vulcan-retrieval
   notes]. The shift of a fitted posterior is not measured.
@@ -1368,9 +1368,16 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - Papers on the sample's own planets that sample it: Kirk et al. 2025 (WASP-15b), Claringbold et al. 2026
     (HAT-P-30b), Mayo et al. 2025 (WASP-166b), Fairman et al. 2026 (NGTS-2b), Tada et al. 2025 (WASP-39b).
     Kirk et al. report that a Gaussian mass prior "made no difference" to their posteriors.
-  - The retrieval code can sample the mass with a Gaussian prior (`infer_lnM`), but only in the radiative
-    transfer: the chemistry, the temperature profile and the 1-bar radius keep the fixed mass [M,
-    vulcan-retrieval `docs/code.md`]. No paper on disk samples gravity inside a kinetics retrieval [I].
+  - The retrieval code samples the mass (`infer_lnM`) with a normal prior in the mass itself, cut at zero,
+    and one sampled value sets the gravity of the chemistry and of the radiative transfer [M, vulcan-retrieval
+    `7b01b78`, `docs/method.md` "Parameters"]. No paper on disk samples gravity inside a kinetics retrieval [I].
+    - The temperature profile keeps the published mass. Gravity enters it only with the sampled opacity, so a
+      mass ratio m is the same profile at an opacity m times larger: at most 0.08 dex for NGTS-2b's 16.9 %
+      error, the largest of the sample [I, vulcan-retrieval notes "Physics assumptions and limitations"].
+    - The chemistry holds its radius near 1 bar and the radiative transfer holds the sampled reference
+      radius, so the two gravities agree in GM, not at every pressure. The size of this is not measured.
+    - Six specs are rebuilt with the sampled mass: HAT-P-12b, HAT-P-26b, NGTS-2b, TOI-1130b, WASP-15b and
+      WASP-96b. The others are rebuilt when their spectra are accepted (`todo.md`).
   - The fit mass against other sources: the Archive composite differs by 4.1 of our sigma for HAT-P-30b, 3.1
     for HD 209458b and 2.7 for WASP-15b, and by at most 1.1 when both errors are combined [M,
     `mass_sources.csv`].

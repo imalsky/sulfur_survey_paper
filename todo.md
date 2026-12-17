@@ -119,9 +119,9 @@ pass bar. The retrieval files of the removed planets are deleted.
 17. **Injection into the raw ramps** (an outside review): done for G395M (WASP-166b) and G395H (WASP-15b,
     both detectors). Every injected change returns within 2 ppm, 4 ppm in a feature and 2.5 ppm/um, also with
     the unchanged orbit (`notes.md` "Injection into the raw ramps"). Owed: the same test for each new mode.
-18. **The planet mass as a sampled parameter** (decided): a normal prior at the most precise published mass
-    with its error, for all 13 planets. Owed: the gravity of the chemistry and of the radiative transfer must
-    both follow the sampled mass (today's switch moves the radiative transfer only), the spec builder, a
-    review, and paired fits that show the cost.
+18. **The planet mass as a sampled parameter** (decided): the code and the spec builder are done and reviewed,
+    and six specs are rebuilt with it. Owed: the specs of WASP-39b, HD 209458b, HD 189733b, WASP-80b, HAT-P-30b,
+    WASP-166b and HAT-P-1b still fix the mass (they also keep the old 200 K floor and sample target) and are
+    rebuilt when their spectra are accepted, before any run; paired fits that show the cost.
 19. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.

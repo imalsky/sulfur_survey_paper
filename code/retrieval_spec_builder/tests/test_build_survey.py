@@ -135,6 +135,8 @@ def test_build_writes_the_case_and_keeps_mie_only_with_a_miri_bin(survey: Survey
     spec = (repo / "runs/survey/planet_all.yaml").read_text()
     assert "cloud_model: powerlaw_mie" in spec
     assert "combo: [G395M, MIRI]" in spec
+    assert "infer_lnM: true" in spec  # the mass is sampled, with its fractional error as the prior's sigma
+    assert "prior_lnM_sigma: 0.0500 " in spec
     assert np.loadtxt(repo / "data/survey/planet/MIRI_LRS.csv", delimiter=",", skiprows=1).shape[0] == 2
 
     write_product(repo / "data/miri_source.csv", [10.2, 10.6, 11.0])  # no bin wholly inside 5-10 um

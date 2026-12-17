@@ -417,8 +417,7 @@ def _spec_text(p: Planet, f: dict[str, Any]) -> str:
     t = _setkey(
         t,
         "prior_lnM_sigma",
-        f"{s['mass_frac_err']:.4f}             "
-        "# the mass's fractional error (the mass is fixed: read by the mass check only)",
+        f"{s['mass_frac_err']:.4f}             # the mass's fractional error: sigma of the normal prior on M / M0",
     )
     t = _setkey(
         t,
