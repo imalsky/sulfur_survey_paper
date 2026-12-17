@@ -1,21 +1,21 @@
 {
  "target": "WASP-15b",
- "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
+ "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its error scaled by the scatter about the line; sigma = quadrature sum of both errors",
  "orbit": {
   "nrs1": {
-   "t0_bjd_tdb": 2460336.66638168,
-   "a_rs": 7.548507287772813,
-   "inc": 86.2072069399199,
-   "rp": 0.0927348239335162,
-   "scatter_mult": 1.6853636901698328,
+   "t0_bjd_tdb": 2460336.666382454,
+   "a_rs": 7.588366831904381,
+   "inc": 86.30607442477945,
+   "rp": 0.0925925498307004,
+   "scatter_mult": 1.703120179454659,
    "steps": []
   },
   "nrs2": {
-   "t0_bjd_tdb": 2460336.666421211,
-   "a_rs": 7.532930863408748,
-   "inc": 86.19169300125554,
-   "rp": 0.0930262822170149,
-   "scatter_mult": 1.5983539831023743,
+   "t0_bjd_tdb": 2460336.666422037,
+   "a_rs": 7.561952497761329,
+   "inc": 86.26317954182637,
+   "rp": 0.0929407066309661,
+   "scatter_mult": 1.6084441842166093,
    "steps": []
   }
  },
@@ -24,18 +24,22 @@
   "nrs1": {
    "n_bins": 30,
    "published_bins_not_compared_um": [],
-   "offset_ppm": -59.35882543236221,
-   "median_abs_resid_sigma": 0.29745216241120076,
+   "offset_ppm": -86.30609027014313,
+   "median_abs_resid_sigma": 0.29213980723406785,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 0.9336914004869331,
-   "slope_ppm_per_um": 2.935574038648698,
-   "slope_err_ppm_per_um": 47.664542259665986,
-   "median_scatter_mult": 1.2583475162343376,
-   "shortest_chain_over_tau": 42.106797326359455,
+   "median_error_ratio_ours_over_published": 0.9358379760147447,
+   "slope_ppm_per_um": 7.210351198804279,
+   "slope_err_ppm_per_um": 47.737498894836726,
+   "slope_err_scaled_ppm_per_um": 18.611063737128152,
+   "slope_over_scaled_err": 0.38742284163048585,
+   "chi2_per_dof_about_line": 0.15199281911964485,
+   "median_scatter_mult": 1.259888780071433,
+   "shortest_chain_over_tau": 45.29089387546729,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
-    "error_ratio_in_0.7_1.4": true
+    "error_ratio_in_0.7_1.4": true,
+    "slope_within_3_scaled_errors": true
    },
    "pass": true,
    "published": "Kirk et al. 2025 (MNRAS 537, 3027), Eureka! R100",
@@ -49,18 +53,22 @@
      5.205433166
     ]
    ],
-   "offset_ppm": -55.127499211320995,
-   "median_abs_resid_sigma": 0.2870337794632074,
+   "offset_ppm": -71.71424041538017,
+   "median_abs_resid_sigma": 0.2810013297355739,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 0.9446136936751409,
-   "slope_ppm_per_um": -53.06487313364362,
-   "slope_err_ppm_per_um": 45.972927232266805,
-   "median_scatter_mult": 1.3210419005805587,
-   "shortest_chain_over_tau": 43.25472125766084,
+   "median_error_ratio_ours_over_published": 0.953886354822256,
+   "slope_ppm_per_um": -38.656278105531904,
+   "slope_err_ppm_per_um": 45.98196138950014,
+   "slope_err_scaled_ppm_per_um": 15.606728579625402,
+   "slope_over_scaled_err": 2.4768982114546225,
+   "chi2_per_dof_about_line": 0.11519901618627161,
+   "median_scatter_mult": 1.3218581078972924,
+   "shortest_chain_over_tau": 41.32291479553628,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
-    "error_ratio_in_0.7_1.4": true
+    "error_ratio_in_0.7_1.4": true,
+    "slope_within_3_scaled_errors": true
    },
    "pass": true,
    "published": "Kirk et al. 2025 (MNRAS 537, 3027), Eureka! R100",

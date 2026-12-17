@@ -1,13 +1,13 @@
 {
  "target": "HAT-P-12b",
- "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
+ "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its error scaled by the scatter about the line; sigma = quadrature sum of both errors",
  "orbit": {
   "nrs1": {
-   "t0_bjd_tdb": 2459987.425597755,
-   "a_rs": 11.72000554616364,
-   "inc": 88.964270620718,
-   "rp": 0.1370747840450417,
-   "scatter_mult": 1.5063449247223153,
+   "t0_bjd_tdb": 2459987.4255979382,
+   "a_rs": 11.711092555434089,
+   "inc": 88.9393837641536,
+   "rp": 0.1371398865520387,
+   "scatter_mult": 1.5069586059525182,
    "steps": []
   }
  },
@@ -29,18 +29,22 @@
      5.18
     ]
    ],
-   "offset_ppm": -1.1663171731926996,
-   "median_abs_resid_sigma": 0.38305960021010854,
+   "offset_ppm": 16.366071815608368,
+   "median_abs_resid_sigma": 0.42687564645222176,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 0.8561992767940656,
-   "slope_ppm_per_um": -7.604889516157852,
-   "slope_err_ppm_per_um": 25.976904015616494,
-   "median_scatter_mult": 1.2587805523543811,
-   "shortest_chain_over_tau": 42.84370382225676,
+   "median_error_ratio_ours_over_published": 0.8518294233642798,
+   "slope_ppm_per_um": -9.538852100469397,
+   "slope_err_ppm_per_um": 25.988307537944376,
+   "slope_err_scaled_ppm_per_um": 16.51671071527748,
+   "slope_over_scaled_err": 0.5775273457835788,
+   "chi2_per_dof_about_line": 0.40391606781469896,
+   "median_scatter_mult": 1.2592230351192881,
+   "shortest_chain_over_tau": 42.227919498498416,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
-    "error_ratio_in_0.7_1.4": true
+    "error_ratio_in_0.7_1.4": true,
+    "slope_within_3_scaled_errors": true
    },
    "pass": true,
    "published": "Crouzet et al. 2025, CASCADe",

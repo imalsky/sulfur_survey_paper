@@ -461,7 +461,10 @@
       a 3 sigma clip in a 5-point box; dynesty with 2000 live points; the orbit fixed; both limb-darkening
       coefficients free; trace position and width terms; Eureka! v0.10 [M,
       `notes.md` "Published records on disk"].
-    - Ours passes against it, with a constant offset of +35.8 ppm at Stage 3 revision 4. About 29 ppm of it
+    - With the survey's limb darkening the offset is +28.7 ppm and the slope +22.3 +- 3.9 ppm/um, which fails
+      the slope check; the visit is held (`notes.md` "Refit with the MPS-ATLAS limb darkening"). The split
+      below was measured with the earlier model (Stagger at the nearest node).
+    - Ours passed the three checks on single bins, with a constant offset of +35.8 ppm. About 29 ppm of it
       is the limb-darkening rule: the paper fits both coefficients, in its white-light orbit and in every
       channel, and the survey holds them at the model. About 8 ppm is in the light curves (our Stage 1
       4.8 ppm). The difference also has a slope of +21.9 +- 3.9 ppm/um: 14 ppm/um of it is the same rule

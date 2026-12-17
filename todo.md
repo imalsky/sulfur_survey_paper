@@ -21,19 +21,32 @@ results and review findings in `notes.md`.
    a run to finish about 100 minutes before its own stop time (estimate); without it, a run could finish at
    the stop time. A run that finishes later skips the check and must be resumed for it. Keep this and give
    each job the extra time (my recommendation), or judge on the first solve alone when the second does not fit.
+5. **WASP-166b and HAT-P-30b fail the new slope check and are held.** Both pass the three other checks.
+   - WASP-166b: +22.3 +- 3.9 ppm/um against Mayo et al. 2025. Assigned by tests: 15.6 ppm/um is their free
+     limb darkening and its estimator, 6.8 ppm/um three small stated choices.
+   - HAT-P-30b NRS2: -37.2 +- 8.4 ppm/um against Claringbold et al. 2026. It was -9.0 (1.1 errors) with their
+     stellar model (Stagger); the survey's MPS-ATLAS model moves it by -28 ppm/um, as predicted to 2 ppm/um.
+   - The model also moved mean depths by up to 37 ppm (HAT-P-30b, WASP-39b, NGTS-2b). The light curves fit
+     equally well with either model, so the data do not say which is right.
+   - Choose: use both spectra, each difference being assigned (my recommendation); or judge the comparison
+     fit with the published paper's limb darkening and keep ours for the science fit; or go back to Stagger.
+   Record: `notes.md` "Refit with the MPS-ATLAS limb darkening".
+6. **WASP-94Ab (check only, not in the sample) stopped in the refit.** Its white-light chain is 15
+   autocorrelation times long; the floor is 20. Choose: a longer chain for every visit, with all ten fitted
+   again (my recommendation, at the next refit); a longer chain for this visit only; or leave it out.
 
 Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
 again later); NIRSpec PRISM is not used; limb darkening is interpolated to each host; the 700 K floor stays,
 with its limit stated; MIRI stays 5-10 um; Kzz stays constant, as a limitation; no H-; no hierarchical model
 for now; the limb-asymmetry limit is 300 K; the stellar UV rule stays as it is; SOSS has one first pass per
 visit; MIRI keeps the first group of each ramp; the NIRSpec spatial profile uses every file from the next
-change to Stages 1-3 on; the planet mass is sampled with a normal prior (item 19); the slope counts in the
-pass bar (item 17). The retrieval files of the removed planets are deleted.
+change to Stages 1-3 on; the planet mass is sampled with a normal prior (item 18); the slope counts in the
+pass bar. The retrieval files of the removed planets are deleted.
 
 ## Work
 
-1. **G395H and G395M.** All 10 visits pass at Stage 1-3 revision 4 (WASP-94Ab only as a known-answer check).
-   Left: the refit of Stages 4-5 of all ten with the new limb darkening (in the driver, reviewed); check
+1. **G395H and G395M.** Refitted with the new limb darkening at Stage 1-3 revision 4: seven visits pass, two
+   are held on the slope check and WASP-94Ab stopped (decisions 5 and 6). Left: check
    the WASP-166b and HAT-P-12b outlier bins; the ramp rule and the crossing masks in the white-light fit; the
    injection and seed-repeat tests at this recipe; a target for HAT-P-1b (it has no published table to compare
    with); the figure of ours against published.
@@ -99,19 +112,18 @@ pass bar (item 17). The retrieval files of the removed planets are deleted.
     limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Also from `errors_found.md` item 14 and
     `notes.md` "Defects found in our own work": the read-noise variance scaling, the background-row asymmetry
     and the stcal 1.22.1 fix; `.downloaded` set before `.staged`; the missing check of the point-to-point
-    scatter; the phase guard's time scales. Sort each into a fix or a note.
+    scatter; the phase guard's time scales; the limb-darkening bands that Eureka! builds from successive
+    lower edges where published bins have gaps (TOI-1130b NRS2). Sort each into a fix or a note.
 16. **Bin width at the detector's own resolution** (`notes.md` "Outside reviews: survey design"): no offset at
     twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit refitted at the detector's own
     resolution and binned down.
-17. **The slope counts in the pass bar** (decided; in `compare.py`, and the spec builder refuses a comparison
-    judged without it). Owed: the visits it holds, listed under "Decisions for you".
-18. **Injection into the raw ramps** (an outside review): the first full run recovers a flat +200 ppm on
+17. **Injection into the raw ramps** (an outside review): the first full run recovers a flat +200 ppm on
     WASP-166b to +0.5 +- 0.2 ppm (`notes.md` "Injection into the raw ramps"). The launcher now exports and
-    compares each run. Owed, after the refit: +1000 ppm, the sloped table with two features, the
+    compares each run. Running on the refitted WASP-166b: +1000 ppm, the sloped table with two features, the
     unchanged-orbit fit, WASP-15b.
-19. **The planet mass as a sampled parameter** (decided): a normal prior at the most precise published mass
+18. **The planet mass as a sampled parameter** (decided): a normal prior at the most precise published mass
     with its error, for all 13 planets. Owed: the gravity of the chemistry and of the radiative transfer must
     both follow the sampled mass (today's switch moves the radiative transfer only), the spec builder, a
     review, and paired fits that show the cost.
-20. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
+19. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.

@@ -1,21 +1,21 @@
 {
  "target": "TOI-1130b",
- "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
+ "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its error scaled by the scatter about the line; sigma = quadrature sum of both errors",
  "orbit": {
   "nrs1": {
-   "t0_bjd_tdb": 2460543.062907265,
-   "a_rs": 14.15752389692028,
-   "inc": 87.75148156917804,
-   "rp": 0.0482203335026826,
-   "scatter_mult": 1.826275592151589,
+   "t0_bjd_tdb": 2460543.062907054,
+   "a_rs": 14.261510413514284,
+   "inc": 87.81080689062064,
+   "rp": 0.04815780388298,
+   "scatter_mult": 1.8281256729638065,
    "steps": []
   },
   "nrs2": {
-   "t0_bjd_tdb": 2460543.0627689143,
-   "a_rs": 14.161980106279016,
-   "inc": 87.7313183259363,
-   "rp": 0.0483375346851078,
-   "scatter_mult": 1.6955169155523384,
+   "t0_bjd_tdb": 2460543.0627679615,
+   "a_rs": 14.1492032978293,
+   "inc": 87.72583093677407,
+   "rp": 0.0483404383635238,
+   "scatter_mult": 1.695975311299229,
    "steps": []
   }
  },
@@ -29,18 +29,22 @@
      2.737235
     ]
    ],
-   "offset_ppm": 11.431967354670364,
-   "median_abs_resid_sigma": 0.39869960266373006,
+   "offset_ppm": 5.3682001460017945,
+   "median_abs_resid_sigma": 0.4067350945141678,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 1.0331210019121886,
-   "slope_ppm_per_um": -16.46801650951712,
-   "slope_err_ppm_per_um": 33.88894269200607,
-   "median_scatter_mult": 1.3759289684300522,
-   "shortest_chain_over_tau": 44.22742892616946,
+   "median_error_ratio_ours_over_published": 1.0377832427958698,
+   "slope_ppm_per_um": -12.460929930671023,
+   "slope_err_ppm_per_um": 33.95586609332583,
+   "slope_err_scaled_ppm_per_um": 16.95932605516081,
+   "slope_over_scaled_err": 0.7347538392823751,
+   "chi2_per_dof_about_line": 0.24945232451822313,
+   "median_scatter_mult": 1.376659063904667,
+   "shortest_chain_over_tau": 43.126345185112235,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
-    "error_ratio_in_0.7_1.4": true
+    "error_ratio_in_0.7_1.4": true,
+    "slope_within_3_scaled_errors": true
    },
    "pass": true,
    "published": "Barat et al. 2026, G395H, errors times sqrt(1.9)",
@@ -49,18 +53,22 @@
   "nrs2": {
    "n_bins": 39,
    "published_bins_not_compared_um": [],
-   "offset_ppm": 8.287497333237015,
-   "median_abs_resid_sigma": 0.47068076770000616,
+   "offset_ppm": 8.230718793343582,
+   "median_abs_resid_sigma": 0.48655645512060736,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 1.0989950827330424,
-   "slope_ppm_per_um": 46.548373670315264,
-   "slope_err_ppm_per_um": 32.75577150879254,
-   "median_scatter_mult": 1.438696753064785,
-   "shortest_chain_over_tau": 42.55752808544099,
+   "median_error_ratio_ours_over_published": 1.0976603508427552,
+   "slope_ppm_per_um": 48.54211504194287,
+   "slope_err_ppm_per_um": 32.71934040713368,
+   "slope_err_scaled_ppm_per_um": 20.78068336829662,
+   "slope_over_scaled_err": 2.335924867417959,
+   "chi2_per_dof_about_line": 0.403376478352916,
+   "median_scatter_mult": 1.4388045431817336,
+   "shortest_chain_over_tau": 42.809934179773876,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
-    "error_ratio_in_0.7_1.4": true
+    "error_ratio_in_0.7_1.4": true,
+    "slope_within_3_scaled_errors": true
    },
    "pass": true,
    "published": "Barat et al. 2026, G395H, errors times sqrt(1.9)",

@@ -63,11 +63,14 @@ numbers have gaps, since `notes.md` cites items by number.
   reductions. So the headline stands; the offset, the slope and the C/O shift on the Eureka! spectrum are what
   the error explains [I].
 - **Does it change ours?** No. We reduce from the raw data with one processing for the whole visit. Against
-  their spectrum the driver's reduction at Stage 1-3 revision 4 has offsets of -59.4 ppm (NRS1) and -55.1 ppm
-  (NRS2) and passes the pass bar (median 0.30 and 0.29 sigma after the offset, limit 0.5) [M,
-  `data/inhouse_reductions/WASP-15b/compare.json`]. By one least-squares recipe under their orbit the NRS1
-  offset is -54.8 ppm: 27.0 ppm from this error, 25.7 ppm from our limb-darkening rule (both coefficients held
-  at the model) and 2.1 ppm from the column rule and window start [M, `offset_close.log`].
+  their spectrum the driver's reduction at Stage 1-3 revision 4 has offsets of -86.3 ppm (NRS1) and -71.7 ppm
+  (NRS2) and passes the pass bar (median 0.29 and 0.28 sigma after the offset, limit 0.5; NRS2 slope
+  -38.7 +- 15.6 ppm/um, limit 3 errors) [M, `data/inhouse_reductions/WASP-15b/compare.json`]. The split was
+  measured with the earlier stellar model (Stagger at the nearest node), where the offsets were -59.4 and
+  -55.1 ppm: by one least-squares recipe under their orbit the NRS1 offset is -54.8 ppm, 27.0 ppm from this
+  error, 25.7 ppm from our limb-darkening rule (both coefficients held at the model) and 2.1 ppm from the
+  column rule and window start [M, `offset_close.log`]. The survey's MPS-ATLAS model adds -27.0 ppm (NRS1)
+  and -14.8 ppm (NRS2) [M, `records/reduction_checks/ld_grids/refit_change/ld_change.log`].
 - **Is it in other published spectra?** Not in the two we could test. TrES-4b's published images, from the same
   team, are flagged evenly in all files [M]. HAT-P-30b's published light curves mask 1 point of 56,425, and our
   reduction from raw data matches that spectrum to 13 and 11 ppm [M].

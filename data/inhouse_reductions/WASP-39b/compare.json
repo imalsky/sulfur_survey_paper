@@ -1,25 +1,25 @@
 {
  "target": "WASP-39b",
- "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
+ "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its error scaled by the scatter about the line; sigma = quadrature sum of both errors",
  "orbit": {
   "nrs1": {
-   "t0_bjd_tdb": 2459791.6120303515,
-   "a_rs": 11.459254273370751,
-   "inc": 87.82064617963272,
-   "rp": 0.1459909946797113,
-   "scatter_mult": 1.7370179829965458,
+   "t0_bjd_tdb": 2459791.612030145,
+   "a_rs": 11.473268233369076,
+   "inc": 87.8429305592028,
+   "rp": 0.145863307316773,
+   "scatter_mult": 1.7527308139464246,
    "steps": [
-    -0.0028807255868145
+    -0.0028836015695592
    ]
   },
   "nrs2": {
-   "t0_bjd_tdb": 2459791.6121275444,
-   "a_rs": 11.416476683881552,
-   "inc": 87.79300802030026,
-   "rp": 0.1465083089429588,
-   "scatter_mult": 1.6094284354023618,
+   "t0_bjd_tdb": 2459791.6121252505,
+   "a_rs": 11.43379171489384,
+   "inc": 87.81748344307677,
+   "rp": 0.14639760355683,
+   "scatter_mult": 1.6187752885509687,
    "steps": [
-    -0.0025587010666942
+    -0.0025661423174035
    ]
   }
  },
@@ -33,18 +33,22 @@
      2.752743384389258
     ]
    ],
-   "offset_ppm": -37.438220515857246,
-   "median_abs_resid_sigma": 0.31895001419935914,
+   "offset_ppm": -72.15029353101949,
+   "median_abs_resid_sigma": 0.28735075055797304,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 0.9825102138392977,
-   "slope_ppm_per_um": -16.322740716810493,
-   "slope_err_ppm_per_um": 65.84621065840331,
-   "median_scatter_mult": 1.276505134184811,
-   "shortest_chain_over_tau": 35.46410008105642,
+   "median_error_ratio_ours_over_published": 0.9704778465026739,
+   "slope_ppm_per_um": -7.360510326761966,
+   "slope_err_ppm_per_um": 65.88119727391046,
+   "slope_err_scaled_ppm_per_um": 30.695834398100583,
+   "slope_over_scaled_err": 0.23978857298035933,
+   "chi2_per_dof_about_line": 0.2170880513083114,
+   "median_scatter_mult": 1.2776973268906249,
+   "shortest_chain_over_tau": 36.90285361838759,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
-    "error_ratio_in_0.7_1.4": true
+    "error_ratio_in_0.7_1.4": true,
+    "slope_within_3_scaled_errors": true
    },
    "pass": true,
    "published": "Carter et al. 2024 (CM24), G395H R100",
@@ -53,18 +57,22 @@
   "nrs2": {
    "n_bins": 29,
    "published_bins_not_compared_um": [],
-   "offset_ppm": -37.67754109818489,
-   "median_abs_resid_sigma": 0.2273204428121722,
+   "offset_ppm": -69.19064122613474,
+   "median_abs_resid_sigma": 0.23156168477780759,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 0.992309618574788,
-   "slope_ppm_per_um": -20.117000134310615,
-   "slope_err_ppm_per_um": 62.04929137750436,
-   "median_scatter_mult": 1.332190678695484,
-   "shortest_chain_over_tau": 36.76077753322618,
+   "median_error_ratio_ours_over_published": 1.0008128715888889,
+   "slope_ppm_per_um": -6.196438226453436,
+   "slope_err_ppm_per_um": 61.9446254389913,
+   "slope_err_scaled_ppm_per_um": 16.501936524222504,
+   "slope_over_scaled_err": 0.3754976403743853,
+   "chi2_per_dof_about_line": 0.07096799930838314,
+   "median_scatter_mult": 1.3333640794179469,
+   "shortest_chain_over_tau": 38.04415194616209,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
-    "error_ratio_in_0.7_1.4": true
+    "error_ratio_in_0.7_1.4": true,
+    "slope_within_3_scaled_errors": true
    },
    "pass": true,
    "published": "Carter et al. 2024 (CM24), G395H R100",
