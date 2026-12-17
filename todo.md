@@ -104,11 +104,11 @@ pass bar. The retrieval files of the removed planets are deleted.
     moves, so a fit repeats; a test of the Stage 4 limb-darkening step end to end, and the model file's origin
     saved with each reduction.
     Until then each product is checked by hand first.
-15. **Review findings with no owner yet** (`notes.md` "Outside reviews: findings of our own work that are still
-    open"): durable Stage 3 and fit provenance; the untested screen
-    limits; the `p7thresh` 60 test. Also from `errors_found.md` item 14 and
-    `notes.md` "Defects found in our own work": the background-row asymmetry
-    and the stcal 1.22.1 fix; `.downloaded` set before `.staged`. Sort each into a fix or a note.
+15. **Review findings, sorted** (`notes.md` "Outside reviews: findings of our own work that are still open").
+    With the next Stage 1-3 change, since they need raw data again: the `p7thresh` 60 test against smaller
+    values; whether the jump-step fix of stcal 1.22.1 touches our runs; the one-row background asymmetry, on
+    each mode's replica (`errors_found.md` item 14). With item 14, since they change no number: durable
+    Stage 3 and fit provenance; a test of the screen limits; `.downloaded` set before `.staged`.
 16. **Injection into the raw ramps** (an outside review): done for G395M (WASP-166b) and G395H (WASP-15b,
     both detectors). Every injected change returns within 2 ppm, 4 ppm in a feature and 2.5 ppm/um, also with
     the unchanged orbit (`notes.md` "Injection into the raw ramps"). Owed: the same test for each new mode.

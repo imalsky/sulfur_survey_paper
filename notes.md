@@ -2334,7 +2334,7 @@ readings [I].
 
 ### Outside reviews: findings of our own work that are still open
 
-- Durable Stage 3 and fit provenance: todo.md item 15. `.downloaded` touched before `.staged`: no todo item.
+- Durable Stage 3 and fit provenance; `.downloaded` touched before `.staged`: todo.md item 15.
 - Core count in the jump step; delete after a failed lookup; `.done` against revision; one queue: todo.md 14.
 - emcee moves unseeded: todo.md item 14. (A chain statistic that is not finite is an error now, and all 1,609
   kept chains of the ten visits are finite; the edge-join test fails with the join removed.)

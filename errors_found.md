@@ -112,7 +112,8 @@ numbers have gaps, since `notes.md` cites items by number.
 - **What:** Eureka! cuts the gain map one row and one column away from the science frame. A good pixel then
   gets its neighbour's gain. The same code is in v0.10 and in the version the WASP-15b and KELT-7b papers used
   [M]. The developers removed it after release 1.4: their issue 901 is closed, with fix commits c306bb7751 and
-  7bde191448 [I, as the search of the issue tracker read it, `notes.md` "Outside reviews: public code and issue trackers"; not re-read].
+  7bde191448 [I, as the search of the issue tracker read it, `notes.md` "Outside reviews: public code and issue
+  trackers"; not re-read].
 - **How big:** it matters where the neighbour is a bad pixel. On WASP-166b two pixels on the trace peak read
   563 and 591 electrons against about 37,000 around them, in a bin that was 447 ppm too deep (5.8 sigma) [M].
 - **Changes a result?** Ours: yes, in the first reductions. The driver now hands Eureka! the map cut correctly.
@@ -121,8 +122,8 @@ numbers have gaps, since `notes.md` cites items by number.
 
 - **What:** the test that should remove hot pixels from the extraction profile changes no pixel, because a
   masked pixel turns its row's statistics into NaN [M]. Their issue 903 is closed with no fix commit found, and
-  the shipped statistics stay the default [I, as the search read it, `notes.md` "Outside reviews: public code and issue trackers"; not
-  re-read]. Whether a later release still needs the driver's repair is not known.
+  the shipped statistics stay the default [I, as the search read it, `notes.md` "Outside reviews: public code and
+  issue trackers"; not re-read]. Whether a later release still needs the driver's repair is not known.
 - **How big:** an unflagged hot pixel stays in the extraction. On HAT-P-12b one column read 14,729 ppm against
   about 19,500 ppm around it, and its bin was 628 ppm too shallow (3.8 sigma) [M]. Error 2 is the same effect.
 - **Changes a result?** Ours: yes, in the first reductions. The driver repairs it. The repair is only safe with
@@ -238,8 +239,8 @@ the authors; the replicas follow the files.
   nearest node (`exotic_ld/ld_computation.py:77`) [M, code read]. The survey first used the Stagger grid,
   as the BOWIE-ALIGN reductions do. Stagger has dwarfs only at 4500-7000 K and no node above solar
   M/H: WASP-80 (4143 K) and TOI-1130 (4360 K) get the 4500 K node, and nine hosts sit 0.01 to 0.26 dex above the
-  grid [M, `records/reduction_checks/ld_grids/coverage.log`]. Interpolation would not help: no Stagger cuboid brackets 14 of the 15
-  hosts.
+  grid [M, `records/reduction_checks/ld_grids/coverage.log`]. Interpolation would not help: no Stagger cuboid
+  brackets 14 of the 15 hosts.
 - **Also:** ExoTiC-LD raises only when a bin has no overlap with the throughput; a bin that overlaps in part is
   cut to the overlap with no warning (`exotic_ld/ld_computation.py:618-627`) [M, code read].
 - **How big** (Stagger at the node against MPS-ATLAS set 1 interpolated at the star; a comparison of two grids,
