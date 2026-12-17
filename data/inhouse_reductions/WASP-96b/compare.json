@@ -2,53 +2,69 @@
  "target": "WASP-96b",
  "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
  "orbit": {
-  "t0_bjd_tdb": 2460532.7832026687,
-  "a_rs": 9.056069526023977,
-  "inc": 85.41170396979439
+  "nrs1": {
+   "t0_bjd_tdb": 2460532.783214894,
+   "a_rs": 9.095867617945556,
+   "inc": 85.45714498255163,
+   "rp": 0.1193061872640789,
+   "scatter_mult": 1.567725657124003,
+   "steps": []
+  },
+  "nrs2": {
+   "t0_bjd_tdb": 2460532.7831953214,
+   "a_rs": 9.018113341342518,
+   "inc": 85.37403755028757,
+   "rp": 0.1195156565899596,
+   "scatter_mult": 1.879263744902408,
+   "steps": []
+  }
  },
+ "stage3_revision": 4,
  "groups": {
   "nrs1": {
-   "n_bins": 86,
+   "n_bins": 75,
    "published_bins_not_compared_um": [],
-   "offset_ppm": 47.88262578010174,
-   "median_abs_resid_sigma": 0.3332415566110993,
+   "offset_ppm": 72.5330652231838,
+   "median_abs_resid_sigma": 0.09069136851698258,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 1.4791265174490096,
-   "slope_ppm_per_um": -25.248457171129544,
-   "slope_err_ppm_per_um": 118.73811254059775,
-   "median_scatter_mult": 1.2899245942989461,
+   "median_error_ratio_ours_over_published": 1.0130294211525495,
+   "slope_ppm_per_um": 25.160343553341608,
+   "slope_err_ppm_per_um": 146.8086801602011,
+   "median_scatter_mult": 1.2754907612525836,
+   "shortest_chain_over_tau": 41.992772561040624,
    "checks": {
     "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
-    "error_ratio_in_0.7_1.4": false
+    "error_ratio_in_0.7_1.4": true
    },
-   "pass": false,
-   "published": "survey file G395H R300",
-   "published_file": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/w96b/G395H_NRS1_R300.csv"
+   "pass": true,
+   "published": "arXiv:2604.05049 Eureka! R300, read from its figure",
+   "published_file": "data/published_spectra/pass_bar_references/WASP-96b/G395H_NRS1_R300_eureka_from_figure.csv"
   },
   "nrs2": {
-   "n_bins": 91,
+   "n_bins": 90,
    "published_bins_not_compared_um": [],
-   "offset_ppm": 124.0219915205667,
-   "median_abs_resid_sigma": 0.5183309654814823,
+   "offset_ppm": 122.96615438229738,
+   "median_abs_resid_sigma": 0.11107212152818463,
    "fraction_beyond_2sigma": 0.0,
-   "median_error_ratio_ours_over_published": 1.5882316819474376,
-   "slope_ppm_per_um": 28.79507002188829,
-   "slope_err_ppm_per_um": 105.24545789784884,
-   "median_scatter_mult": 1.3672441404207334,
+   "median_error_ratio_ours_over_published": 0.978269239275743,
+   "slope_ppm_per_um": -24.274378592278474,
+   "slope_err_ppm_per_um": 125.80044874911653,
+   "median_scatter_mult": 1.3132659758866527,
+   "shortest_chain_over_tau": 41.69517276559375,
    "checks": {
-    "median_abs_resid_below_0.5": false,
+    "median_abs_resid_below_0.5": true,
     "fraction_beyond_2sigma_below_0.05": true,
-    "error_ratio_in_0.7_1.4": false
+    "error_ratio_in_0.7_1.4": true
    },
-   "pass": false,
-   "published": "survey file G395H R300",
-   "published_file": "/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/w96b/G395H_NRS2_R300.csv"
+   "pass": true,
+   "published": "arXiv:2604.05049 Eureka! R300, read from its figure",
+   "published_file": "data/published_spectra/pass_bar_references/WASP-96b/G395H_NRS2_R300_eureka_from_figure.csv"
   }
  },
  "science_files": [
   "G395H_NRS1_R100.csv",
   "G395H_NRS2_R100.csv"
  ],
- "pass_all": false
+ "pass_all": true
 }
