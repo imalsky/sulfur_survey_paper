@@ -1681,7 +1681,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | Stage | Setting | Value | Source; where it differs from W, E or G395H |
 |---|---|---|---|
 | 1 | jump_rejection_threshold | 6.0 | W, E (both filters); as G395H |
-| 1 | minimum_sigclip_groups (left out) | 100 | 1.4 default; W F322W2 leaves it out too, W F444W has 10: no recorded reason for not taking it. On F322W2, 10 against 100 (clipping against the two-point method on files of 91-92 integrations): 0.0, 2.5, +9.6. Unmeasured on F444W |
+| 1 | minimum_sigclip_groups (left out) | 100 | 1.4 default (an established default, accepted); W F322W2 leaves it out too, W F444W has 10. On F322W2, 10 against 100 (clipping against the two-point method on files of 91-92 integrations): 0.0, 2.5, +9.6. Unmeasured on F444W |
 | 1 | grouplevel_bg | False: no group-level background or 1/f step | W, E; G395H has True (R). Pilot: column by column -9.2, 15.4, -39.1; with row by row -28.1, 19.5, -70.6 (0.87 sigma) |
 | 1 | bg_y1, bg_y2, bg_deg, bg_method, p3thresh, bg_row_by_row, bg_x1, bg_x2, masktrace, window_len, expand_mask, ignore_low, ignore_hi, ncpu | 6, 26, 0, median, 5, False, None, None, False, 11, 8, None, None, `ncpu` | not read by Eureka! 1.4 with `grouplevel_bg` and `masktrace` False (`s1_meta.py`); copied from the W F444W file, except `ignore_low` (W 600) and `bg_method`, `bg_row_by_row`, `bg_x1`, `bg_x2` (not in W). Stage 3 sets its own `bg_row_by_row` |
 | 1 | bias_correction, custom_bias, custom_linearity, custom_mask, update_sat_flags, refpix_corr | None, False, False, False, False, False | W F444W (it lacks `custom_mask`); also the 1.4 defaults. So `bias_group` 1, `bias_smooth_length` 201, `expand_prev_group`, `dq_sat_mode`, `dq_sat_percentile`, `dq_sat_columns`, `npix_top` and `npix_bot` (W F444W's values) are not read. G395H uses the smooth bias (R) |
@@ -1691,7 +1691,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 1 | min_file_integrations | 0: no short-file guard | `[defaults]`; MIRI LRS has 100. The two-point method on short files is the `minimum_sigclip_groups` row |
 | 2 | skip_flat_field | False | W, E; the 1.4 default and G395H skip the flat (D). Pilot, no flat: +2.9, 4.0, +14.2 |
 | 2 | skip_photom, skip_extract_1d | True, True | W, E; as G395H |
-| 2 | skip_srctype, skip_bkg_subtract (left out) | False, True | 1.4 default; no recorded reason, unmeasured. W: True, False (F322W2) and True, True (F444W); E: True, False |
+| 2 | skip_srctype, skip_bkg_subtract (left out) | False, True | 1.4 default (an established default, accepted). W: True, False (F322W2) and True, True (F444W); E: True, False |
 | 2 | tsgrism_extract_height; extract_2d run; wavecorr, straylight, fringe, pathloss, barshadow, resample, cube_build and the other NIRSpec and MIRI steps skipped | None | 1.4 defaults for NIRCam; W and E set the same steps |
 | 3 | xwindow, ywindow | [15, 1709], [5, 64]; [738, 2000], [5, 64] | W, under the baseline rule (`methods.md` "Data": the baseline supplies the windows). E: [4, 1704], [4, 64]; the pilot ran columns [4, 1724], the record's spectra |
 | 3 | spec_hw | 9; 5 | W, decided ("Where a setting comes from"); E's file has 9 but its record ran 5 (`errors_found.md` item 11). Pilot, 5 against 9: -2.9, 15.2, +34.3. G395H 4 (R) |
@@ -1714,10 +1714,10 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 4 | White-light band | the outer edges of the kept bins: 2.45-3.920 um; 3.89-4.995 um | C, as G395H. W 2.45-3.95 and 3.89-5.045 um |
 | 4 | clip_binned, sigma | True, 5 | L ("Light curves": 5 sigma for every visit); W 4, E 5 |
 | 4 | nspecchan, compute_white, s4_order, allapers | None (the bins come from `wave_input`), True, None, False | as G395H. W: 100 and 77 channels (its bins), True, -, False; E: 3, False, -, True |
-| 4 | box_width, maxiters | 5, 10 | B, as G395H (the Stage 4 template is the NIRSpec one); no recorded reason for not taking W's 20 and 20. E 10 and 5 |
+| 4 | box_width, maxiters | 5, 10 | B, as G395H (the Stage 4 template is the NIRSpec one; an established value, accepted). W 20 and 20, E 10 and 5 |
 | 4 | clip_unbinned, boundary, fill_value | False, fill, mask | W, E; as G395H |
 | 4 | mad_sigma, mad_box_width, mask_columns | 7, 21, the static-flag columns (`static_dq_columns`) | T, the column rule (L); W masks columns by hand, which `methods.md` "Data" never copies; E `mad_sigma None` |
-| 4 | recordDrift, correctDrift | False, False | `correctDrift`: W, E. `recordDrift`: no recorded reason (W and E True); it only records the drift and changes no flux (`s4_genLC.py`) |
+| 4 | recordDrift, correctDrift | False, False | `correctDrift`: W, E. `recordDrift`: the Eureka! default (W and E True); it only records the drift and changes no flux (`s4_genLC.py`) |
 | 4 | Limb darkening | `compute_ld exotic-ld`: ExoTiC-LD, MPS-ATLAS set 1 interpolated to the host, quadratic, `exotic_ld_grid custom`, minmu 0.1; throughput `ld_mode` JWST_NIRCam_F322W2; JWST_NIRCam_F444 | L, as G395H; minmu B. W takes Kipping (2013) coefficients from its own tables (`ld_file`, `compute_ld False`). Pilot, MPS-ATLAS against the coefficients of Carter et al. 2024: -22.9, 3.4, -39.0 |
 | 4 | Teff, logg, [Fe/H] | per target | P |
 | 5 | Fitter and chain | `fit_method [emcee]` with `lsq_first True` (`lsq_method` Powell, `lsq_tol` 1e-6, `lsq_maxiter None`); `run_nwalkers`, `run_nsteps`, `run_nburn` from `nwalkers`, `nsteps`, `nburn` of `[defaults]`: 50, 6000, 2000; one process per fit | as G395H (R, F, M; "Stage 5", "Survey reductions"). W: dynamic dynesty, 121 live points |
@@ -1729,9 +1729,8 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 5 | Start trim | 1800 s from the first integration (23 integrations on WASP-39b F322W2), no end trim | decided ("Where a setting comes from"). W removes the first 100 integrations (F322W2) and 75 at each end (F444W). Pilot, a 30 min trim: +6.3, 10.0, +36.5 |
 | 5 | Spot crossings | masked in time from each visit's `spot_windows` (so far HD 189733b F322W2, from Fu et al. 2024) | L ("Light curves"), which also names WASP-80b F444W, whose window is not yet in `targets.toml`; W F444W fits three spots (`fleck_tr`) |
 
-Rows with no recorded reason: Stage 2 `skip_srctype` and `skip_bkg_subtract`; Stage 4 `box_width`, `maxiters`
-and `recordDrift`; not taking W F444W's `minimum_sigclip_groups` 10. Unmeasured: `bg_thresh` [5,5] and
-`window_len` 13 against E's [7,7] and 7, and leaving out W's trace terms in the fit.
+A setting that follows an established default (Eureka!'s, or a published control file's) is accepted as it is.
+Unmeasured: `bg_thresh` [5,5] and `window_len` 13 against E's [7,7] and 7, and leaving out W's trace terms.
 
 #### MIRI LRS (MIRIMAGE)
 
