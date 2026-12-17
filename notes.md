@@ -11,7 +11,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   visits used as published until their mode passes (`methods.md` "The 13 planets"). WASP-94Ab and Kepler-12b
   left the sample for limb asymmetry ("Sample selection").
 - Reductions: only G395H and G395M have run. At Stage 3 revision 4, six visits pass their bars: WASP-15b,
-  HAT-P-12b, WASP-166b (offset +38 to +42 ppm, unexplained), HAT-P-30b, WASP-39b and HAT-P-26b. The products
+  HAT-P-12b, WASP-166b (offset +36 ppm, explained: "WASP-166b offset ladder"), HAT-P-30b, WASP-39b and HAT-P-26b. The products
   of the other visits are older and stale until the queue reaches them. NIRCam, MIRI, SOSS: no visit reduced; the SOSS
   baseline record is reproduced ("SOSS replica"). PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
@@ -194,8 +194,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   ppm remains; orbit and limb darkening explain about -27 and +14 ppm [M]. Inconclusive for the offset. Record:
   `records/reduction_checks/WASP-96b_checks/`.
 - **WASP-166b against Mayo et al. 2025.** Passes (0.25 sigma) with a +42 ppm offset; the column-rule arms give +38
-  ppm [M]. The cause of the offset is open. Record: `records/reduction_checks/rerun_4d06b6b/`,
-  `outlier_bins/column_rule.log`.
+  ppm [M]. The offset is the limb-darkening rule ("WASP-166b offset ladder"). Record:
+  `records/reduction_checks/rerun_4d06b6b/`, `outlier_bins/column_rule.log`.
 - **HAT-P-30b known answer.** Passes from raw data, 0.09 and 0.17 sigma, offsets 13 and 12 ppm [M]. The +12 ppm comes
   mostly from the white-light orbit, inside 1 sigma [M]. Worked. Commit `4d06b6b`. Record:
   `records/reduction_checks/rerun_4d06b6b/`.
@@ -731,9 +731,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The orbit held in the channel fits moves every depth: with the survey's white-light orbit (a/R* 11.366,
     88.105 deg, b 0.376) in place of the published one (11.57, 88.40 deg, b 0.323), the same light curves
     read +18.5 ppm higher (scatter 3.9 ppm over the channels).
-  - So of the +38 ppm between our reduction and the published table, about 26 ppm is explained (orbit 18.5,
-    Stage 1 4.8, replica 2.4). The other 12 ppm is not broken down: we hold limb darkening to the model
-    where they fit both coefficients, and they decorrelate against trace position and width.
+  - These parts were measured on different bases (132 replica bins with limb darkening free, an earlier
+    survey orbit) and are not summed. The split of the offset on one set of light curves is in "WASP-166b
+    offset ladder". The published orbit is the paper's own white-light fit, not a literature orbit.
 - **WASP-15b through the driver from raw data (Stage 1-3 revision 3)** [M, `data/inhouse_reductions/WASP-15b/
   compare.json`; `baseline_w15/driver_vs_base.log`, `stellar_step.log`, `driver_offset.log`].
   - Pass on both detectors: median 0.28 and 0.28 sigma, no bin beyond 2 sigma of 30 and 30, error ratio 0.93 and
@@ -1010,7 +1010,38 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   no bin beyond 2 sigma, error ratio 0.938, slope +21.9 +- 10.8 ppm/um (2.0 sigma), median error multiplier 1.51,
   shortest chain 43 autocorrelation times. The former outlier bin at 3.474 um reads 2827 +- 48 ppm against the
   published 2857 +- 56 (-0.39 sigma after the offset); the largest residual is 1.07 sigma (4.966 um). The
-  science spectrum has 58 bins. The +35.8 ppm offset is not explained (`errors_found.md` "Not explained yet").
+  science spectrum has 58 bins. The +35.8 ppm offset is split in the next entry.
+- **WASP-166b offset ladder: the +36 ppm against Mayo et al. 2025 is the limb-darkening rule** [M,
+  `records/reduction_checks/baseline_w166/offset_ladder.py`, `offset_ladder.log`, `offset_sampler.py`,
+  `offset_sampler.log`, `offset_sampler.csv`]. One least-squares recipe on the driver's own light curves
+  (Stage 3 revision 4, the 128 compared bins, the pass bar's weights), one change a rung.
+  - Rung 1, the survey's recipe (own orbit, model limb darkening, a line): +36.4 ppm. It reproduces the
+    driver's emcee value of +35.8 ppm (least squares minus emcee +0.9 ppm, scatter 1.8 ppm).
+  - The published orbit (a/R* 11.57, 88.40 deg) in place of ours (11.429, 88.184 deg): -6.2 ppm with limb
+    darkening fixed, -15.6 ppm with it free. Both coefficients free in 0-1 in place of the model's: -7.6 ppm
+    under our orbit, -17.0 ppm under theirs. The two do not add; together they give +14.0 ppm (-22.4 ppm).
+  - The published trace position and width terms: +0.5 ppm (+14.5 ppm; scatter 9.2 ppm over the channels).
+  - The estimator: the published table is a posterior median. Sampling the published model with its priors
+    (emcee, 32 walkers, 2500 steps) reads 6.5 ppm below least squares in the weighted mean: +8.0 ppm, scatter
+    16.3 ppm after the offset, error ratio 1.02. Free coefficients sit at a bound in 51 (u1) and 38 (u2) of
+    the 128 least-squares fits, so the median depends on the prior's edges.
+  - What is left, +8.0 ppm, is in the light curves. Our Stage 1 was measured at +4.8 ppm ("WASP-166b
+    replicas"); the other 3 ppm (our Stage 2-4 settings, and the published recipe as run here) is not separated.
+  - The two orbits are one choice too. Mayo et al. 2025 (Table 12) hold the orbit of their own white-light fit
+    of this visit, with limb darkening free: a/R* 11.57 +0.12/-0.11, 88.39 +0.16/-0.15 deg. Our white light
+    curve gives 11.606 +- 0.120 and 88.433 +- 0.166 deg with u1 and u2 free, and 11.423 +- 0.100 and
+    88.176 +- 0.122 deg with the model's coefficients. So about 29 of the 36 ppm follow from fitting limb
+    darkening or holding it at the model.
+  - Which is closer to the truth is not settled. The white light curve prefers stronger limb darkening than the
+    Stagger node (u1 + u2 0.241 against 0.194): chi-square falls by 55 of 26,861 for two parameters, which is
+    18 after the error multiplier and about 6.5 after the correlated-noise ratio of 1.67, near 2 sigma [I].
+    Against that, the same paper's SOSS white light curve gives a/R* 11.07 +0.12/-0.11 and 87.78 +0.13/-0.12
+    deg, on the other side of our orbit. The planned MPS-ATLAS coefficients lower our depths by 4 ppm
+    (`ld_grids/bias.csv`).
+  - The slope of the difference stays in the light curves: +22.7 +- 10.8 ppm/um on rung 1 and +17.1 +- 10.8 on
+    rung 5.
+  - Verdict: worked. The offset is a constant set by a stated choice, and each retrieval fits one offset a
+    group, so it changes no result.
 - **HAT-P-30b (G395H, 3838/5) from raw data at Stage 3 revision 4: pass** against Claringbold et al. 2026
   (Eureka!, R = 100, 30 bins a detector) [M, `data/inhouse_reductions/HAT-P-30b/compare.json`]: offsets +15.4
   and +15.8 ppm, median 0.096 and 0.102 sigma, no bin beyond 2 sigma, error ratios 1.013 and 1.000, slopes
@@ -1440,8 +1471,9 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - S/O contrast is not recoverability; classes set after the fits. REAL and open: todo.md item 8.
 - Driver behind methods.md (column test, ramp, crossing). Column rule fixed (S4.ecf 7/21 [M]); ramp and
   crossings: todo.md item 1.
-- Pass bar ignores shared photons; WASP-166b 38-42 ppm and WASP-96b offsets unexplained. REAL and open: todo.md
-  item 9; errors_found.md "Not explained yet".
+- Pass bar ignores shared photons; WASP-166b 38-42 ppm and WASP-96b offsets unexplained. REAL: the WASP-166b
+  offset is now split ("WASP-166b offset ladder"); the rest is open, todo.md item 9 and errors_found.md
+  "Not explained yet".
 - Orbit, limb-darkening, tilt-interval and covariance errors; S/H up to 30,000 x solar; UV, limb and mass
   sensitivity. REAL and open: todo.md item 9.
 - "Sample fixed before any sulfur result" conflicts with the pilots and later additions. REAL and open, no todo

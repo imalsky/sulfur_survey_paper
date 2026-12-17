@@ -422,9 +422,11 @@
       a 3 sigma clip in a 5-point box; dynesty with 2000 live points; the orbit fixed; both limb-darkening
       coefficients free; trace position and width terms; Eureka! v0.10 [M,
       `notes.md` "Published records on disk"].
-    - Ours passes against it, with a constant offset of +38 to +42 ppm, of which about 26 ppm is explained
-      (the orbit held in the channel fits +18.5 ppm, our Stage 1 +4.8 ppm, the published recipe run here
-      +2.4 ppm; `notes.md` "Reduction checks: results", "WASP-166b replicas"). By arm: +42.1 ppm on the
+    - Ours passes against it, with a constant offset of +35.8 ppm at Stage 3 revision 4. About 29 ppm of it
+      is the limb-darkening rule: the paper fits both coefficients, in its white-light orbit and in every
+      channel, and the survey holds them at the model. About 8 ppm is in the light curves (our Stage 1
+      4.8 ppm). It is a constant and no error of either reduction (`notes.md` "Reduction checks: results",
+      "WASP-166b offset ladder"). Earlier arms: +42.1 ppm on the
       rerun at `4d06b6b` (median 0.25 sigma, error ratio 0.93) [M,
       `records/reduction_checks/rerun_4d06b6b/WASP-166b_compare.json`]; +38.5 ppm with the 7 sigma column test
       and +37.6 ppm with the full column rule [M, `records/reduction_checks/outlier_bins/column_rule.log`, arms

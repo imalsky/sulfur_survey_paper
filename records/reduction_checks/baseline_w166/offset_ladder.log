@@ -1,0 +1,29 @@
+128 channels, 2.881-5.164 um, 8880 integrations
+survey orbit    a/R* 11.429, inc 88.184 deg, b 0.362
+published orbit a/R* 11.570, inc 88.400 deg, b 0.323
+
+rung                                               offset   slope +- err    rms after offset
+                                                    (ppm)    (ppm/um)        (ppm)
+0 driver, emcee (compare.json)                       +35.8   +21.9 +- 10.8     27.5
+1 survey orbit, model limb darkening, line           +36.4   +22.7 +- 10.8     27.6
+2 published orbit, model limb darkening              +30.0   +23.2 +- 10.8     27.6
+3 survey orbit, u1 and u2 free                       +29.9   +17.9 +- 10.8     21.7
+4 published orbit, u1 and u2 free                    +14.0   +18.5 +- 10.8     22.2
+5 rung 4 plus trace position and width               +14.5   +17.1 +- 10.8     19.7
+
+least squares minus emcee, rung 1: mean +0.9 ppm, scatter 1.8 ppm
+rung 2 minus rung 1 (orbit, limb darkening fixed): mean -6.2 ppm, scatter 0.9 ppm, slope +0.5 ppm/um
+rung 4 minus rung 3 (orbit, limb darkening free): mean -15.6 ppm, scatter 2.9 ppm, slope +0.6 ppm/um
+rung 3 minus rung 1 (limb darkening free, survey orbit): mean -7.6 ppm, scatter 23.1 ppm, slope -3.1 ppm/um
+rung 4 minus rung 2 (limb darkening free, published orbit): mean -17.0 ppm, scatter 25.1 ppm, slope -3.0 ppm/um
+rung 5 minus rung 4 (trace position and width): mean -0.3 ppm, scatter 9.2 ppm, slope -2.1 ppm/um
+
+rung 4 fitted coefficients: u1 median 0.059 (model 0.068), u2 median 0.163 (model 0.114); at a bound: u1 51 and u2 38 of 128 channels
+rung 4 u1 + u2: median 0.243 (model 0.178)
+
+white light curve, orbit free (least squares; errors from the Jacobian, scaled by the scatter)
+fit                                       a/R*            inc (deg)        b      depth (ppm)   u1     u2    chi2
+model limb darkening (survey)           11.423 +- 0.100   88.176 +- 0.122  0.364    2907.3    0.071  0.123  26861
+u1 and u2 free                          11.606 +- 0.120   88.433 +- 0.166  0.317    2887.7    0.078  0.163  26806
+u1 and u2 free, position and width      11.605 +- 0.120   88.432 +- 0.166  0.318    2888.1    0.077  0.164  26793
+points in the white light curve: 8880
