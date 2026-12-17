@@ -1013,9 +1013,39 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - HAT-P-12b (114 fine bins, 58 compared): mean +0.4 ppm, slope +1.3 +- 6.4 ppm/um; error ratio 1.00.
   - Per bin the two differ by 0.45 and 0.39 of a bin error (rms). The fine bins do not tile the science bins,
     so a shared fine bin brings in light from the neighbouring science bin [I for the cause].
-  - Verdict: no offset or tilt from fitting at R = 100 at this factor of two. Inconclusive for fits at the
-    detector's own resolution, which an outside review asked about: that needs one visit refitted on much finer
-    bins (`todo.md`). The four G395H visits have published bins equal to the science bins and test nothing.
+  - Verdict: no offset or tilt from fitting at R = 100 at this factor of two. The four G395H visits have
+    published bins equal to the science bins and test nothing. The detector's own resolution is the next entry.
+- **Bin width: every detector column fitted and its depths binned down, against fits of the R = 100 light
+  curves** [M, `records/reduction_checks/r100_binning/native_fit.py`, a CSV and a log per detector]. Both arms
+  start from the production Stage 4 spectra and use least squares with one model: a transit times a line, the
+  production orbit and each science bin's fixed limb darkening. The rebuilt R = 100 light curves equal the
+  production ones (same masks, relative difference under 6e-7).
+  - Column depths averaged by flux, minus the direct fit (mean in ppm; slope in ppm/um; rms and largest
+    difference in direct bin errors):
+    - WASP-166b NRS1 (G395M, 1204 columns in 58 bins): -0.00 +- 0.09; -0.01 +- 0.14; 0.017; 0.045.
+    - HAT-P-12b NRS1 (G395M, 1208 in 58): -1.41 +- 1.07; -2.29 +- 1.65; 0.076; 0.472.
+    - WASP-15b NRS1 (G395H, 1367 in 30): +0.95 +- 0.51; -2.94 +- 1.84; 0.061; 0.300.
+    - WASP-15b NRS2 (G395H, 1963 in 30): -1.26 +- 1.68; -1.45 +- 4.37; 0.124; 0.401.
+  - Averaged by inverse variance the means are +0.06, -1.00, +0.82 and -1.50 ppm, and the largest bin
+    differences 0.154, 0.339, 0.320 and 0.508 bin errors. The binned-down error is 0.96 to 0.98 of the direct
+    one (median).
+  - The differences left are the outlier clip, not the order of the two steps: a column is clipped by itself
+    and the mean of the columns by itself, so the two arms drop different integrations. On one shared mask per
+    bin the rms is 0.004 to 0.012 of a bin error, the largest bin 0.029, and the means are -0.01, +0.10, +0.22
+    and +0.40 ppm. The largest single differences fall from -59.5 to -1.1 ppm (HAT-P-12b, 4.99 um), +14.7 to
+    +0.4 (WASP-15b NRS1, 2.85 um) and -34.0 to +2.5 (WASP-15b NRS2, 5.05 um).
+  - The direct least-squares depths equal the production emcee spectrum to 0.022 to 0.038 of a bin error (rms),
+    with errors 1.005 to 1.011 of the production ones.
+  - Limits. With a shared orbit, limb darkening and baseline form the model is close to linear in depth, so
+    the flux-weighted arm agrees with the direct one to first order by construction: the test checks the order
+    of binning and fitting, and the clip. It does not test limb darkening that varies inside a bin (that is
+    the known-answer test of the band integration, "Limb darkening in the driver"), the production sampler on
+    single columns, or anything both arms share. The errors assume independent integrations and columns; a
+    robust slope error for HAT-P-12b is about 2.8 ppm/um, not 1.65 (an outside review's number). WASP-39b is
+    refused: its fit holds a step for a tilt event, which this recipe does not model.
+  - Verdict: WORKED. On these three planets and four detector spectra, fitting the R = 100 light curve gives
+    the depths of fitting columns and binning down: means within 1.5 ppm, no slope, every bin within 0.51 of a
+    bin error, and within 0.03 once the masks are shared. The survey keeps fits at R = 100.
 - **PRISM baseline form: line, ramp or quadratic on the record's light curves** (Zenodo 17295045, WASP-39b
   1366/4; least squares only) [M, `records/reduction_checks/baseline_prism/steps/`].
   - White light curve, 20,594 points (`bic_white.log`): BIC(line) - BIC(line + ramp) is 546 with the record's
@@ -1997,7 +2027,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Injection through the full pipeline. Inject into the raw ramps, differentially (keep the real transit and
   add a known depth change), on WASP-166b and WASP-15b: a flat +200 ppm, and a slope of 50 ppm/um with features
   of 75 ppm at 4.05 um and 150 ppm at 4.3 um; pass when the mean and the feature contrasts return within 10 ppm
-  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 17.
+  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 16.
 - Slope test. The review reproduced the ten slopes (WASP-166b +21.9 with errors 10.8 independent, 3.9 scaled
   and 3.8 by a heteroscedastic estimate; WASP-15b NRS2 -53.1 with 46.0, 15.5 and 18.4 ppm/um) and recommends
   keeping the bar and adding a 3 sigma scaled-slope trigger that starts an investigation and rejects nothing
@@ -2013,6 +2043,23 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   detector fits have lag-one correlations of -0.21 to +0.17. It also names the limb-darkening bands that
   Eureka! builds from successive lower edges where published bins have gaps (TOI-1130b NRS2, up to 0.0028
   um): SETTLED, already measured at 0.43 ppm at most (`errors_found.md`, the Eureka! band item).
+
+#### Bin-width test at the detector's own resolution (script of `56b3fbd`; no review file saved)
+
+The review refitted all 5,742 columns and 176 direct light curves and reproduced every table entry [I].
+
+- The printed "rms" was a standard deviation. REAL, fixed: a true root mean square.
+- The clip wrapper could drop a mask that was already set. REAL, fixed; no result changed (the only partly
+  masked column samples were not finite, and those are masked again).
+- Agreement of the flux-weighted arm is partly by construction. REAL: stated in the script and in "Bin width".
+- "No change of limb darkening inside a bin" was too strong: the stellar model has 1 to 4 rows per science
+  bin. REAL: the claim is removed; the band integration has its own known-answer test.
+- Separate the clip from the order of the steps with one shared mask. REAL, done: a third arm; the largest
+  differences fall to under 0.03 of a bin error [M, our rerun].
+- The errors are conditional on independent points; a robust slope error for HAT-P-12b is about 2.8 ppm/um
+  [I]. REAL: stated; no trend either way.
+- Least squares is not the production sampler on single columns. REAL: stated as a limit.
+- Missing checks: fit success, one file per pattern, equal times, a rebuild tolerance, more digits. REAL, done.
 
 #### Driver brought to the WASP-15b baseline (commits `20c397e`-`cecce67`; acted on in `bb85740`)
 
@@ -2193,9 +2240,9 @@ transfer, sampled everywhere, or other.
 - The wider the wavelength range, the better. SETTLED: every published mode of a planet is in its fit.
 - Check whether the literature prefers an eccentric orbit for any planet. SETTLED: only TOI-1130b is
   eccentric, and a circular fit changes its depths by 0.013 ppm ("Reduction: light curves and fits").
-- Do not fit light curves at R = 100: fit finer and bin down, or avoid binning. OPEN: fits at about R = 200,
-  binned down, match the direct R = 100 fits (mean +0.3 ppm, slope +1.2 +- 3.1 ppm/um; "Bin width"). A test
-  at the detector's own resolution is owed after the queue (`todo.md` item 16).
+- Do not fit light curves at R = 100: fit finer and bin down, or avoid binning. SETTLED by measurement: fits
+  of every detector column, binned down, give the depths of the R = 100 fits on four detector spectra (means
+  within 1.5 ppm, no slope, every bin within 0.51 of a bin error; "Bin width"). The survey keeps R = 100.
 - Let Kzz vary with pressure. SETTLED: Kzz stays constant with height, stated as a limitation with its two
   sources (`methods.md` "Limitations to state in the paper").
 - Do not fix the mass, least of all where it is poorly known. Published retrievals are split (22 fix, 14

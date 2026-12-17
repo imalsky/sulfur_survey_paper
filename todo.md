@@ -40,7 +40,7 @@ again later); NIRSpec PRISM is not used; limb darkening is interpolated to each 
 with its limit stated; MIRI stays 5-10 um; Kzz stays constant, as a limitation; no H-; no hierarchical model
 for now; the limb-asymmetry limit is 300 K; the stellar UV rule stays as it is; SOSS has one first pass per
 visit; MIRI keeps the first group of each ramp; the NIRSpec spatial profile uses every file from the next
-change to Stages 1-3 on; the planet mass is sampled with a normal prior (item 18); the slope counts in the
+change to Stages 1-3 on; the planet mass is sampled with a normal prior (item 17); the slope counts in the
 pass bar. The retrieval files of the removed planets are deleted.
 
 ## Work
@@ -109,15 +109,12 @@ pass bar. The retrieval files of the removed planets are deleted.
     limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Also from `errors_found.md` item 14 and
     `notes.md` "Defects found in our own work": the read-noise variance scaling, the background-row asymmetry
     and the stcal 1.22.1 fix; `.downloaded` set before `.staged`. Sort each into a fix or a note.
-16. **Bin width at the detector's own resolution** (`notes.md` "Outside reviews: survey design"): no offset at
-    twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit refitted at the detector's own
-    resolution and binned down.
-17. **Injection into the raw ramps** (an outside review): done for G395M (WASP-166b) and G395H (WASP-15b,
+16. **Injection into the raw ramps** (an outside review): done for G395M (WASP-166b) and G395H (WASP-15b,
     both detectors). Every injected change returns within 2 ppm, 4 ppm in a feature and 2.5 ppm/um, also with
     the unchanged orbit (`notes.md` "Injection into the raw ramps"). Owed: the same test for each new mode.
-18. **The planet mass as a sampled parameter** (decided): the code and the spec builder are done and reviewed,
+17. **The planet mass as a sampled parameter** (decided): the code and the spec builder are done and reviewed,
     and six specs are rebuilt with it. Owed: the specs of WASP-39b, HD 209458b, HD 189733b, WASP-80b, HAT-P-30b,
     WASP-166b and HAT-P-1b still fix the mass (they also keep the old 200 K floor and sample target) and are
     rebuilt when their spectra are accepted, before any run; paired fits that show the cost.
-19. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
+18. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
