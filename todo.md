@@ -23,9 +23,12 @@ removed planets are deleted.
 
 1. **G395H and G395M.** Refitted with the new limb darkening at Stage 1-3 revision 4: nine visits are accepted
    (two on assigned slopes). Left: a longer white-light chain for all ten at the next refit (WASP-94Ab stopped at
-   its floor); the ramp rule and the crossing masks in the white-light fit; a target for HAT-P-1b.
+   its floor); the ramp rule and the crossing masks in the white-light fit; a target for HAT-P-1b. The spec
+   builder refuses WASP-166b and HAT-P-30b while their `compare.json` reads fail: their accepted slopes need a
+   sourced, machine-readable entry it reads, with a test, before their specs are rebuilt.
 2. **WASP-107b and GJ 3470b (sulfur rule).** Prove each visit in the manifest (public, a transit, published;
-   GJ 3470b G395H 4536/1 only with a paper), then system numbers, UV files, reductions and specs.
+   GJ 3470b G395H 4536/1 only with a paper), the screens the 13 went through (eccentricity, limb asymmetry,
+   ephemeris, own team), a UV source for GJ 3470, then system numbers, reductions and specs.
 3. **NIRCam (7 visits), MIRI (4), SOSS (5).** For each mode: reproduce its baseline record, close its
    choices, pass a known-answer visit and an injection test. MIRI enters a fit from 5 to 10 um only. The SOSS
    visits use exoTEDRF for Stages 1-3 (decided), with our light-curve fits.

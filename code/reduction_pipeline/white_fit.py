@@ -37,7 +37,7 @@ SCREEN_WINDOW = 15  # integrations in each running median of the two screens
 # (TOI-1130b NRS2). The width alone therefore does not show that a visit has no event.
 WIDTH_SIGMA = 8.0
 # White-light residual step above which a visit stops for inspection. The WASP-39b event gives 36.8 (NRS1) and 22.7
-# (NRS2) when its step is left out of the model, and 3.4 and 3.9 once it is fitted; the healthy G395 visits read 3.2
+# (NRS2) when its step is left out of the model, and 4.2 and 5.1 once it is fitted; the healthy G395 visits read 3.2
 # to 5.3. At 7 the screen stops most 800 ppm steps; over 3,200 step-free surrogates of the 16 G395 light curves 2
 # read above 7 (records/reduction_checks/screens/). The papers find events by looking at these same series and fit
 # a step only where they name one, so a stop here is a look, never an automatic step (extensive_methods.md).

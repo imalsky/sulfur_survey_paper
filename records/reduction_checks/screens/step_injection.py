@@ -19,11 +19,12 @@ from astropy.table import Table
 
 PAPER = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(PAPER / "code/reduction_pipeline"))
-from white_fit import RESIDUAL_SIGMA, SCREEN_WINDOW, step_sigma  # noqa: E402
+from white_fit import SCREEN_WINDOW, step_sigma  # noqa: E402
 
 STEPS_PPM = (100.0, 200.0, 300.0, 400.0, 600.0, 800.0, 1200.0)
 N_POSITIONS = 60
-TRIAL_SIGMA = 7.0  # a tighter limit, for comparison only: the nine reduced visits read 3.2 to 5.3 with no step
+RESIDUAL_SIGMA = 10.0  # the driver's limit when the logs were made
+TRIAL_SIGMA = 7.0  # the driver's limit since the decision; the nine reduced visits read 3.2 to 5.3 with no step
 PPM = 1e6
 
 planet, det = sys.argv[1], sys.argv[2]

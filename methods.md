@@ -30,9 +30,10 @@
 - The mass is a measurement, so an upper limit does not count. There is no cut on mass precision.
 - Stars below 4000 K are left out, because M dwarfs have a different UV field and stronger spots.
 - The planet's 4 um transit has a paper by its own team. Data that nobody has published are not used.
-- The sample was fixed before any of our sulfur results was seen. A planet with only an S/O limit stays in.
-  The two planets with limb asymmetry were removed later, by a rule that uses no sulfur result. The sulfur rule
-  uses published detections only, and was added before any final fit.
+- The 13 were fixed before any of our fits. A planet with only an S/O limit stays in. The two planets with limb
+  asymmetry were removed later, by a rule that uses no sulfur result. The sulfur rule was added after interim
+  fits of WASP-39b and HD 189733b on published spectra, and before any final fit; it picks planets by published
+  detections only, never by our results.
 
 ### The 13 planets that pass the cuts
 
@@ -274,8 +275,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - The 700 K floor is above the cool edge of SO2, which models put near 600 K (Crossfield et al. 2025). The
   sample does not test where SO2 disappears with temperature. On the warm side the predicted edge is a
   metallicity limit, about 7 x solar at 800-1000 K and about 21 x at 1650 K [E, read from their figure].
-- The UV proxies are matched in Teff and ignore activity. GJ 3470 is an M dwarf, whose UV is the least like any
-  proxy, and WASP-107 is active.
+- The UV proxies are matched in Teff and ignore activity. GJ 3470 is an M dwarf, whose UV source is still to be
+  found, and WASP-107 is active.
 - WASP-107b fails the spot rule and GJ 3470b breaks the host, mass and temperature cuts; both are in by the
   sulfur rule, and every result is given with and without them.
 - TOI-1130b's three exposures are the baseline before, the transit and the baseline after. An offset between

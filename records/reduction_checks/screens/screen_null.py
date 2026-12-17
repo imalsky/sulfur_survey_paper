@@ -17,10 +17,11 @@ from astropy.table import Table
 
 PAPER = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(PAPER / "code/reduction_pipeline"))
-from white_fit import RESIDUAL_SIGMA, step_sigma  # noqa: E402
+from white_fit import step_sigma  # noqa: E402
 
 N_SURROGATES = 200
-TRIAL_SIGMA = 7.0
+RESIDUAL_SIGMA = 10.0  # the driver's limit when the logs were made
+TRIAL_SIGMA = 7.0  # the driver's limit since the decision
 
 planet, det = sys.argv[1], sys.argv[2]
 (path,) = glob.glob(str(PAPER / "data/inhouse_reductions" / planet / det / "Stage5_white/*/*/*_Table_Save_white.txt"))

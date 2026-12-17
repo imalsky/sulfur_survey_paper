@@ -2293,9 +2293,10 @@ transfer, sampled everywhere, or other.
   "Not explained yet".
 - Orbit, limb-darkening, tilt-interval and covariance errors; S/H up to 30,000 x solar; UV, limb and mass
   sensitivity. REAL and open: todo.md item 10.
-- "Sample fixed before any sulfur result" conflicts with the pilots and later additions. REAL: the sulfur rule
-  adds two planets on published detections, before any final fit, with results given with and without them
-  (methods.md "Cuts").
+- "Sample fixed before any sulfur result" conflicts with the pilots and later additions. REAL, and still true
+  in part: the sulfur rule was added after interim fits of WASP-39b and HD 189733b. It picks planets by published
+  detections, not by our results, before any final fit, and every result is given with and without them; the
+  methods say so (methods.md "Cuts").
 - 3000 effective samples need repeats. todo.md item 10 lists repeats; notes.md lists repeat seeds as decided
   against.
 - Cosmic rays at 6 (NIRSpec, NIRCam), 7 (MIRI). REAL and fixed for NIRSpec: extensive_methods.md "Reduction";
