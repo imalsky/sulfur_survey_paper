@@ -16,7 +16,7 @@ from astroquery.mast import Observations, ObservationsClass
 
 Observations.TIMEOUT = 120  # s, per MAST request
 MIN_SCIENCE_BYTES = 10**8  # science uncal files are about 1 GB, TA files under 1 MB
-N_PARALLEL = 4  # files fetched at once: one MAST connection delivers about 0.7 MB/s
+N_PARALLEL = 12  # files fetched at once: one MAST connection gives about 0.7 MB/s; WASP-80b MIRI (7 files) ran at 5.5 MB/s
 STALL_LIMIT_S = 600  # MAST sends data without pause: no new byte for this long is a hung connection
 STALL_POLL_S = 30
 
