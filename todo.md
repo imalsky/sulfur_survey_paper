@@ -103,9 +103,8 @@ pass bar (item 17). The retrieval files of the removed planets are deleted.
 16. **Bin width at the detector's own resolution** (`notes.md` "Outside reviews: survey design"): no offset at
     twice finer bins (`notes.md` "Bin width"); owed after the queue, one visit refitted at the detector's own
     resolution and binned down.
-17. **The slope counts in the pass bar** (decided): a slope of ours minus published over 3 sigma, with the
-    error scaled by the scatter, stops the visit like any failed bar; the 0.5 sigma median limit is not
-    tightened. Owed: the code in `compare.py`, its review, and the ten visits judged again.
+17. **The slope counts in the pass bar** (decided; in `compare.py`, and the spec builder refuses a comparison
+    judged without it). Owed: the visits it holds, listed under "Decisions for you".
 18. **Injection into the raw ramps** (an outside review): the first full run recovers a flat +200 ppm on
     WASP-166b to +0.5 +- 0.2 ppm (`notes.md` "Injection into the raw ramps"). The launcher now exports and
     compares each run. Owed, after the refit: +1000 ppm, the sloped table with two features, the

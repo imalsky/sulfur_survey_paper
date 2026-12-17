@@ -8,8 +8,12 @@ every compared bin is the same wavelength range in both spectra. Per group (dete
 removing one constant depth offset (weighted mean of ours - published, weights 1/sigma^2):
   sigma = sqrt(our error^2 + published error^2), resid = (ours - offset - published) / sigma,
   pass = median |resid| < 0.5 and fraction |resid| > 2 below 5 % and median(our error / published error)
-  inside [0.7, 1.4].
-Also reported: the weighted straight line of (ours - offset - published) against wavelength (ppm/um).
+  inside [0.7, 1.4] and the slope of the weighted straight line of (ours - offset - published) against
+  wavelength within 3 of its estimated error.
+The slope error is the fit's, times sqrt(chi-square per degree of freedom) about the line: both spectra come
+from the same photons, so sigma overstates the scatter of their difference. It is a screen: it assumes the
+errors of the difference are sigma times one common factor, and a difference that is correlated between
+neighbouring bins makes it too small.
 Writes TARGET/compare.json and TARGET/compare.png, then exits non-zero if any group fails. compare.json records
 the Stage 1-3 revision of the spectra, which the retrieval spec builder checks against the driver's.
 """
@@ -31,6 +35,8 @@ PPM = 1e6
 MEDIAN_ABS_LIMIT = 0.5
 FRACTION_2SIGMA_LIMIT = 0.05
 ERROR_RATIO_RANGE = (0.7, 1.4)
+SLOPE_SIGMA_LIMIT = 3.0  # in the slope's error scaled by the scatter about the line
+MIN_BINS_FOR_SLOPE = 4  # fewer leave under two degrees of freedom for the scatter about a line
 EDGE_TOL_UM = 1e-5
 
 
@@ -91,24 +97,43 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int) -> dic
     rp = ours["rp"].to_numpy()
     d_ours = rp**2
     e_ours = 2 * rp * 0.5 * (ours["err_lo"].to_numpy() + ours["err_hi"].to_numpy())
+    for name, values, positive in (("our depths", d_ours, False), ("published depths", d_pub, False),
+                                   ("our errors", e_ours, True), ("published errors", e_pub, True)):
+        bad = np.flatnonzero(np.logical_not(np.isfinite(values)) | (positive & (values <= 0)))
+        if len(bad):
+            raise ValueError(f"{det}: {name} of bins {bad.tolist()} are not finite{' and positive' * positive} "
+                             f"(first: {values[bad[0]]}); correct the spectrum file before comparing")
     sigma = np.hypot(e_ours, e_pub)
     w = 1.0 / sigma**2
     offset = float(np.sum(w * (d_ours - d_pub)) / np.sum(w))
     diff = d_ours - offset - d_pub
     resid = diff / sigma
     wave = 0.5 * (ours["wave_low"] + ours["wave_hig"]).to_numpy()
-    coef, cov = np.polyfit(wave - wave.mean(), diff, 1, w=1.0 / sigma, cov="unscaled")
+    if len(wave) < MIN_BINS_FOR_SLOPE:
+        raise ValueError(f"{det}: {len(wave)} compared bins, and the slope check needs {MIN_BINS_FOR_SLOPE}; "
+                         "compare against a published spectrum with more bins")
+    x = wave - wave.mean()
+    coef, cov = np.polyfit(x, diff, 1, w=1.0 / sigma, cov="unscaled")
+    chi2_per_dof = float(np.sum(((diff - np.polyval(coef, x)) / sigma) ** 2) / (len(wave) - 2))
+    if chi2_per_dof == 0:
+        raise ValueError(f"{det}: our spectrum minus the published one is an exact straight line, so the two are "
+                         "one file; check that the published file is not a copy of ours")
+    slope_err_scaled = float(np.sqrt(cov[0, 0] * chi2_per_dof))
+    slope_over_err = float(abs(coef[0]) / slope_err_scaled)
     med_abs = float(np.median(np.abs(resid)))
     frac2 = float(np.mean(np.abs(resid) > 2))
     ratio = float(np.median(e_ours / e_pub))
     checks = {"median_abs_resid_below_0.5": med_abs < MEDIAN_ABS_LIMIT,
               "fraction_beyond_2sigma_below_0.05": frac2 < FRACTION_2SIGMA_LIMIT,
-              "error_ratio_in_0.7_1.4": ERROR_RATIO_RANGE[0] <= ratio <= ERROR_RATIO_RANGE[1]}
+              "error_ratio_in_0.7_1.4": ERROR_RATIO_RANGE[0] <= ratio <= ERROR_RATIO_RANGE[1],
+              "slope_within_3_scaled_errors": slope_over_err <= SLOPE_SIGMA_LIMIT}
     return {"n_bins": len(wave), "published_bins_not_compared_um": [[float(a), float(b)] for a, b in
                                                                     zip(dropped["wave_low"], dropped["wave_hig"])],
             "offset_ppm": offset * PPM, "median_abs_resid_sigma": med_abs, "fraction_beyond_2sigma": frac2,
             "median_error_ratio_ours_over_published": ratio,
             "slope_ppm_per_um": float(coef[0] * PPM), "slope_err_ppm_per_um": float(np.sqrt(cov[0, 0]) * PPM),
+            "slope_err_scaled_ppm_per_um": slope_err_scaled * PPM, "slope_over_scaled_err": slope_over_err,
+            "chi2_per_dof_about_line": chi2_per_dof,
             "median_scatter_mult": float(np.median(ours["scatter_mult"])),
             "shortest_chain_over_tau": float(ours["chain_over_tau"].min()), "checks": checks,
             "pass": bool(all(checks.values())),
@@ -140,8 +165,10 @@ def main() -> None:
     target = sys.argv[1]
     topdir = topdir_of(target)
     dets = detectors(target)
+    (topdir / "compare.json").unlink(missing_ok=True)  # an earlier verdict must not stand beside new science files
     out = {"target": target, "criterion": "per group after one constant offset: median |resid| < 0.5, fraction "
-           "|resid| > 2 below 0.05, median error ratio in [0.7, 1.4]; sigma = quadrature sum of both errors",
+           "|resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its "
+           "error scaled by the scatter about the line; sigma = quadrature sum of both errors",
            "orbit": {d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps")}
                      for d, v in json.loads((topdir / "orbit.json").read_text())["detectors"].items()},
            "stage3_revision": stage3_revision(topdir, dets), "groups": {}, "science_files": []}
@@ -172,7 +199,8 @@ def main() -> None:
     fig.savefig(topdir / "compare.png", dpi=300)
     for det, g in out["groups"].items():
         print(det, {k: g[k] for k in ("n_bins", "offset_ppm", "median_abs_resid_sigma", "fraction_beyond_2sigma",
-                                      "median_error_ratio_ours_over_published", "slope_ppm_per_um", "pass")})
+                                      "median_error_ratio_ours_over_published", "slope_ppm_per_um",
+                                      "slope_err_scaled_ppm_per_um", "slope_over_scaled_err", "pass")})
     print("PASS" if out["pass_all"] else "FAIL")
     if not out["pass_all"]:
         raise SystemExit(f"{target}: pass bar failed for {[d for d, g in out['groups'].items() if not g['pass']]}")

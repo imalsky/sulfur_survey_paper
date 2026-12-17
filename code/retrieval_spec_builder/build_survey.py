@@ -45,6 +45,16 @@ WIDTH_RATIO_TOL = 0.05  # how far the median width / spacing may sit from 1 (ful
 NU_MIN = 1900.0  # cm^-1: lowest wavenumber of the model grid; 1e4 / NU_MIN = 5.26 um lies just past WL_HI
 NU_MIN_MIRI = 826.0  # cm^-1: the same with MIRI bins; 1e4 / NU_MIN_MIRI = 12.1 um lies past WL_HI_MIRI
 TIRR_RANGE = (0.4, 1.4)  # the prior on Tirr, in units of sqrt(2) Teq
+# The checks of the pass bar (the driver's compare.py). A comparison written before one of them existed lacks it and
+# is refused, so that the visit is compared again.
+PASS_BAR_CHECKS = frozenset(
+    {
+        "median_abs_resid_below_0.5",
+        "fraction_beyond_2sigma_below_0.05",
+        "error_ratio_in_0.7_1.4",
+        "slope_within_3_scaled_errors",
+    }
+)
 
 FloatArray = NDArray[np.float64]
 BoolArray = NDArray[np.bool_]
@@ -148,6 +158,13 @@ def _inhouse_path(planet: str, stem: str) -> Path:
         raise NotAcceptedError(f"{planet} {name}: not in the science files of {record.name}")
     if rec.get("pass_all") is not True:
         raise NotAcceptedError(f"{planet} {name}: its comparison with the published spectrum did not pass")
+    groups = rec.get("groups") or {}
+    unjudged = sorted({check for group in groups.values() for check in PASS_BAR_CHECKS - set(group.get("checks", {}))})
+    if not groups or unjudged:
+        raise NotAcceptedError(
+            f"{planet} {name}: {record.name} was not judged on {unjudged or sorted(PASS_BAR_CHECKS)} of the pass "
+            "bar: run the driver's compare.py for the planet again"
+        )
     if rec.get("stage3_revision") != _driver_revision():
         raise NotAcceptedError(
             f"{planet} {name}: reduced under Stage 1-3 revision {rec.get('stage3_revision')}, the driver "

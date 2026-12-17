@@ -1,6 +1,7 @@
 """Tests of the spec builder's own rules: the overlap cut, the accepted-reduction gate and what a refusal writes."""
 
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -9,6 +10,10 @@ import build_survey as b
 import numpy as np
 import pytest
 import uv
+
+# The pass bar's checks, as the driver's compare.py names them, read before any test points b.DRIVER elsewhere.
+_CHECKS_BLOCK = (b.DRIVER / "compare.py").read_text().split("checks = {")[1].split("}")[0]
+DRIVER_CHECKS = set(re.findall(r'"([^"]+)":', _CHECKS_BLOCK))
 
 Survey = tuple[b.Planet, tuple[b.Table, b.Table, b.Table, b.Table], Path, Path, Path]  # + repo, record, driver
 
@@ -76,7 +81,9 @@ def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
     (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/published/G395M.csv"\n')
     write_product(reduced / "Planet/spectrum/G395M_NRS1_R100.csv", [3.0, 3.1, 3.2, 3.3])
     record = reduced / "Planet/compare.json"
-    record.write_text(json.dumps({"pass_all": True, "science_files": ["G395M_NRS1_R100.csv"], "stage3_revision": 7}))
+    groups = {"nrs1": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS, True)}}
+    accepted = {"pass_all": True, "science_files": ["G395M_NRS1_R100.csv"], "stage3_revision": 7, "groups": groups}
+    record.write_text(json.dumps(accepted))
     write_product(repo / "data/miri_source.csv", [9.0, 9.4, 9.8, 10.2, 10.6])
     (repo / "runs/survey").mkdir(parents=True)
     for name, value in (("REPO", repo), ("REDUCED", reduced), ("DRIVER", driver)):
@@ -143,6 +150,11 @@ REFUSALS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "older Stage 1-3 recipe": lambda rec: rec | {"stage3_revision": 6},
     "no revision recorded": lambda rec: {k: v for k, v in rec.items() if k != "stage3_revision"},
     "not a science file": lambda rec: rec | {"science_files": []},
+    "judged before the slope check": lambda rec: (
+        rec
+        | {"groups": {"nrs1": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS - {"slope_within_3_scaled_errors"}, True)}}}
+    ),
+    "no group judged": lambda rec: rec | {"groups": {}},
 }
 
 
@@ -152,6 +164,10 @@ def test_a_reduction_that_is_not_accepted_is_refused_and_nothing_is_written(surv
     record.write_text(json.dumps(REFUSALS[why](json.loads(record.read_text()))))
     assert len(b.build(planet, *tables)) == 1
     assert written(repo) == []
+
+
+def test_the_checks_required_of_a_comparison_are_the_checks_the_driver_makes() -> None:
+    assert DRIVER_CHECKS == b.PASS_BAR_CHECKS
 
 
 def test_a_case_that_would_overwrite_a_pass_bar_reference_is_refused(survey: Survey) -> None:

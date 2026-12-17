@@ -191,6 +191,49 @@ def test_pass_bar(tmp_path, offset_ppm, scatter_sigma, error_scale, passes):
     assert g["median_error_ratio_ours_over_published"] == pytest.approx(error_scale, rel=0.03)  # our Rp/R* holds the offset
 
 
+def slope_case(tmp_path, n: int, slope_ppm_per_um: float, scatter_sigma: float, err_pub_value: float = 2e-4):
+    """Write a published spectrum and fits that differ from it by a line plus scatter; return the bar's inputs."""
+    rng = np.random.default_rng(4)
+    lo = 3.0 + 0.02 * np.arange(n)
+    hi = lo + 0.02
+    rp_pub, err_pub = np.full(n, 0.1), np.full(n, err_pub_value)
+    pd.DataFrame({"wave_low": lo, "wave_hig": hi, "rp/rs": rp_pub, "rp/rs_err_low": err_pub,
+                  "rp/rs_err_hih": err_pub}).to_csv(tmp_path / "pub.csv")
+    wave = 0.5 * (lo + hi)
+    depth = (rp_pub**2 + slope_ppm_per_um / compare.PPM * (wave - wave.mean())
+             + scatter_sigma * 2 * rp_pub * 2e-4 * rng.standard_normal(n))
+    (tmp_path / "nrs1").mkdir()
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    fake_stage5(tmp_path, "pub", np.sqrt(depth), np.full(n, 2e-4), lo, hi, rng)
+    return wave, depth - rp_pub**2
+
+
+@pytest.mark.parametrize(("slope_ppm_per_um", "passes"), [(0.0, True), (30.0, False), (-30.0, False)])
+def test_pass_bar_slope(tmp_path, slope_ppm_per_um, passes):
+    """A slope of the difference of either sign fails the bar when the other three checks see nothing."""
+    wave, diff = slope_case(tmp_path, 60, slope_ppm_per_um, 0.3)
+    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT)
+    assert g["pass"] is passes
+    assert g["checks"]["slope_within_3_scaled_errors"] is passes
+    assert all(ok for name, ok in g["checks"].items() if name != "slope_within_3_scaled_errors")
+    # numpy's own scaled covariance with equal weights; the bar's weights differ by under 1e-3 (our depth error
+    # follows Rp/R*), and one degree of freedom fewer would change the error by 9e-3
+    coef, cov = np.polyfit(wave, diff, 1, cov=True)
+    assert g["slope_ppm_per_um"] == pytest.approx(coef[0] * compare.PPM, abs=0.02)
+    assert g["slope_err_scaled_ppm_per_um"] == pytest.approx(np.sqrt(cov[0, 0]) * compare.PPM, rel=2e-3)
+    assert g["slope_err_scaled_ppm_per_um"] < 0.5 * g["slope_err_ppm_per_um"]
+
+
+@pytest.mark.parametrize(("n", "scatter_sigma", "err_pub", "message"),
+                         [(3, 0.3, 2e-4, "slope check needs"), (60, 0.0, 2e-4, "exact straight line"),
+                          (60, 0.3, 0.0, "not finite and positive"), (60, 0.3, np.inf, "not finite and positive")])
+def test_pass_bar_refuses_what_it_cannot_judge(tmp_path, n, scatter_sigma, err_pub, message):
+    """Too few bins, a difference with no scatter and an error that is zero or infinite are refused."""
+    slope_case(tmp_path, n, 0.0, scatter_sigma, err_pub)
+    with pytest.raises(ValueError, match=message):
+        compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT)
+
+
 def test_compare_refuses_a_short_chain_and_stale_files(tmp_path):
     rng = np.random.default_rng(6)
     lo = np.array([3.0, 3.02])

@@ -168,10 +168,12 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 ### Accepting a spectrum
 
 - Each spectrum is compared with a published one of the same visit, after one constant per group is fitted. It
-  passes when all three hold:
+  passes when all four hold:
   1. the median absolute difference is under 0.5 sigma;
   2. under 5 % of bins lie beyond 2 sigma;
-  3. the error ratio is between 0.7 and 1.4.
+  3. the error ratio is between 0.7 and 1.4;
+  4. the slope of the difference against wavelength is within 3 of its error. That error is taken from the
+     scatter of the difference about the line, because the two reductions share their photons.
 - A failed comparison stops the planet. The cause is found with a test, and the maintainer decides.
 - MIRI LRS is compared inside 5.0 to 10.0 um only, the range that enters a fit. Its stage-by-stage match uses the
   WASP-39b record of Powell et al. 2024, the reduction with the drop past 10 um. MIRI is accepted on that
