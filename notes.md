@@ -2207,8 +2207,8 @@ readings [I].
   check in `step_sigma`: no todo item.
 - TOI-1130b exposure boundaries unchecked by the current screens: todo.md item 15.
 - `p7thresh` 60 against smaller values untested: todo.md item 15.
-- Pass-bar slope limit and shared photons; orbit and limb-darkening errors: todo.md item 9 (slope not named).
-- Limb-darkening band on gapped comparison grids (at most 0.43 ppm): no todo item; edge join elsewhere: not recorded.
+- Orbit and limb-darkening errors: todo.md item 9. (The pass-bar slope limit is in the bar now.)
+- Limb-darkening band on gapped comparison grids (at most 0.43 ppm): todo.md item 15; edge join elsewhere: not recorded.
 - Mode diagnostics of the two repairs (NIRCam, PRISM, SOSS, MIRI): todo.md item 2, register rows.
 - One column mask for all grids; bins under half their columns flagged: not recorded.
 - Wording: "none ran the outlier test"; "every published file agrees"; `lsq_first` source: no todo item.
