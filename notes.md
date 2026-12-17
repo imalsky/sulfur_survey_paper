@@ -377,6 +377,10 @@ For the retrieval method. The settled choices are in `extensive_methods.md` "Dec
     after the offset [M, `data/inhouse_reductions/HAT-P-12b/nrs1/Stage5_pub/`, channel 64; `notes.md` "HAT-P-12b
     (G395M, 1281/2) at the current driver"], and WASP-166b has no bin beyond 2 sigma of 128 [M,
     `data/inhouse_reductions/WASP-166b/compare.json`]. Both visits pass.
+  - **After the refit with the MPS-ATLAS limb darkening:** the HAT-P-12b bin reads 18,651 +- 108 ppm (-1.0
+    sigma after the +16 ppm offset) and the WASP-166b bin 2854 +- 48 ppm (-0.4 sigma after the +29 ppm
+    offset); neither visit has a bin beyond 2 sigma [M, each visit's `compare.json` and `Stage5_pub`, channels
+    64 and 33]. Closed.
 - **Our retrieval: the cold spot-check used too few rows**
   - **What:** the end-of-run check solved 200 posterior rows from a cold start. On WASP-39b one row with two
     valid chemistry states moved the S/O bound by 0.5 sigma and failed the run; without it the shift was 0.00.
