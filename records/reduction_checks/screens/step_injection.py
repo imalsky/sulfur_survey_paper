@@ -4,8 +4,9 @@ usage: step_injection.py PLANET DET   (the planet folder in data/inhouse_reducti
 A step of a given size is added to the production white light curve at each of N_POSITIONS integrations, the
 depth and the linear baseline are fitted again by linear least squares about the production model, and the
 driver's own statistic (white_fit.step_sigma) is read on the new residuals. Prints, per step size: the share
-of positions where the screen stops the visit (statistic above white_fit.RESIDUAL_SIGMA), and the change of
-the white depth that the steps it lets through cause; also the share a limit of TRIAL_SIGMA would stop.
+of positions where the screen stops the visit (statistic above RESIDUAL_SIGMA, the driver's limit of 10 when
+the logs were made), and the change of the white depth that the steps it lets through cause; also the share a
+limit of TRIAL_SIGMA would stop.
 The first and last two windows are outside the statistic's reach and are not injected. The refit is linear:
 the orbit stays at its production values.
 """

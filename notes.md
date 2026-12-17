@@ -697,7 +697,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   D nine of 76) under sigma clipping at 6 and 10 and the two-point method at 10; depths by one least-squares
   recipe; each cut against cut A [M, `baseline_w15/recut_compare.log`, `recut_depths.log`, `recut_flags.log`].
   - Pixels flagged: 0.0043 to 0.0050 (clipping at 6; 0.0059 to 0.0069 on cut D, where the step switches to
-    two-point), 0.0036 to 0.0040 (clipping at 10), 0.0057 to 0.0059 (two-point at 10, the same for every cut).
+    two-point), 0.0036 to 0.0042 (clipping at 10), 0.0057 to 0.0059 (two-point at 10, the same for every cut).
   - Eureka! as shipped, 5 sigma binned clip: mean depth within 1.6 ppm of cut A (0.17 sigma of the mean) for
     every rule and cut but one (two-point, cut B, NRS1: -4.5 ppm). Largest bin change 0.16 sigma, but for
     2.861 um (+59 ppm, clipping at 6, cut D) and 2.977 um (-122 ppm, two-point, cut B). SO2 band contrast
@@ -705,7 +705,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - With both repairs on, those two bins move by -2.2 and -1.5 ppm, and the largest bin change is 0.06 sigma
     [M, `baseline_w15/recut_repair_arm.log`; NRS1, the two cases only].
   - Against the published table the three rules agree: NRS1 -31.1, -30.9, -30.5 ppm; NRS2 -71.4, -72.4, -71.6.
-  - File boundaries leave steps of 6 to 27 ppm in the summed light curve, under every rule (`errors_found.md`).
+  - File boundaries leave steps of 4 to 31 ppm in the summed light curve, under every rule (`errors_found.md`).
   - Taken: the released step at threshold 6.
   - The two-point run of cut D, finished later: 0.0057 and 0.0059 of pixels flagged, mean depth within 1.5 ppm
     of cut A, largest bin 1.19 sigma on NRS1 and 0.05 sigma on NRS2 (Eureka! as shipped, 5 sigma clip). It
@@ -1192,16 +1192,16 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The 5 sigma clip masks no channel point beyond the record's own 4 sigma masks.
   - Not done: sampling (the errors of our fit are untested), and every stage before the light curves.
 - **HAT-P-12b (G395M, 1281/2) from raw data at Stage 3 revision 4, earlier limb darkening: pass** [M,
-  `data/inhouse_reductions/HAT-P-12b/compare.json`, Stage 3 revision 4] against Crouzet et al. 2025 (CASCADe),
-  114 bins of 0.02 um: offset -1.2 ppm, median 0.38 sigma, no bin beyond 2 sigma, error ratio 0.86, slope
+  `data/inhouse_reductions/HAT-P-12b/compare.json` at `fb124ad`, Stage 3 revision 4] against Crouzet et al. 2025
+  (CASCADe), 114 bins of 0.02 um: offset -1.2 ppm, median 0.38 sigma, no bin beyond 2 sigma, error ratio 0.86, slope
   -8 +- 26 ppm/um, shortest chain 43 autocorrelation times, median error multiplier 1.26. Three published bins
   are not compared (2.84-2.88 and 5.16-5.18 um). The former outlier bin (4.16-4.18 um) reads 18640 +- 108 ppm
   against the published 18811 +- 133 (-1.3 sigma after the offset); before the bad-column rule and the repairs
   it read 18183 +- 101 (-3.8 sigma). The science spectrum has 58 bins.
 - **WASP-166b (G395M, 2062/3) from raw data at Stage 3 revision 4, earlier limb darkening: pass**
   against Mayo et al. 2025 (0.018 um
-  bins, 128 bins) [M, `data/inhouse_reductions/WASP-166b/compare.json`]: offset +35.8 ppm, median 0.251 sigma,
-  no bin beyond 2 sigma, error ratio 0.938, slope +21.9 +- 10.8 ppm/um (2.0 sigma), median error multiplier 1.51,
+  bins, 128 bins) [M, `data/inhouse_reductions/WASP-166b/compare.json` at `fb124ad`]: offset +35.8 ppm, median 0.251
+  sigma, no bin beyond 2 sigma, error ratio 0.938, slope +21.9 +- 10.8 ppm/um (2.0 sigma), median error multiplier 1.51,
   shortest chain 43 autocorrelation times. The former outlier bin at 3.474 um reads 2827 +- 48 ppm against the
   published 2857 +- 56 (-0.39 sigma after the offset); the largest residual is 1.07 sigma (4.966 um). The
   science spectrum has 58 bins. The +35.8 ppm offset is split in the next entry.
@@ -1279,8 +1279,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
 
   - **The published recipe reproduces the published spectrum.** What `mast` leaves against the published
     table (row 1) is the shift of the published estimator: the 200-draw test gives +3, +9, +18 and +28 ppm at
-    3.03, 3.74, 4.46 and 5.04 um ("Limb-darkening rule test"). So no red excess is left on the published side,
-    and the archive's newer calibration does not matter at this level.
+    3.03, 3.74, 4.46 and 5.04 um ("Limb-darkening rule test"), and `mast` leaves +2.6, +6.0, +9.9 and +28.9 ppm
+    in the bands 2.8-3.4, 3.4-4.0, 4.0-4.6 and 4.6-5.2 um: within about 8 ppm (4.0-4.6 um is 8 ppm below), with
+    single channels against band means. So no red excess beyond that is left on the published side, and the
+    archive's newer calibration does not matter at this level.
   - **The recipes of Stages 2-4 agree** on the same rate files: under 8 ppm in every band, slope 1.4 sigma.
   - **The median frame from the first file only makes depths deeper on these rate files:** by 7 and 11 ppm
     below 4.0 um and 32 ppm at 4.0-4.6 um, in both recipes. Past 4.6 um the first-file arms are twice as
@@ -1321,8 +1323,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     known), and the paper on WASP-166b and 66 of 73 public control files use all files. Decided: the driver
     switches to all files at the next change to Stages 1-3, when every visit is reduced again anyway.
 - **Slopes of ours minus published with the scaled error, six visits, earlier limb darkening** [M, from each visit's
-  `compare.json` inputs; the pass bar's own slope error takes the two reductions as independent and is 2 to 7
-  times larger]: WASP-15b +3 +- 19 and -53 +- 16 ppm/um (NRS2: 3.4 sigma; the published NRS2 spectrum has a false
+  `compare.json` at `fb124ad` inputs; the pass bar's own slope error takes the two reductions as independent and is 2
+  to 7 times larger]: WASP-15b +3 +- 19 and -53 +- 16 ppm/um (NRS2: 3.4 sigma; the published NRS2 spectrum has a false
   slope, `errors_found.md` item 1), HAT-P-30b +6 +- 11 and -9 +- 8, WASP-39b -16 +- 31 and -20 +- 16, HAT-P-26b
   -47 +- 30 and -9 +- 27, HAT-P-12b -8 +- 16, WASP-166b +22 +- 4 (5.7 sigma, split above).
 - **Limb-darkening rule test: fixed, free, or a prior around the model** [M,
@@ -1366,12 +1368,12 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     at every wavelength; emcee, not the published nested sampling.
 - **HAT-P-30b (G395H, 3838/5) from raw data at Stage 3 revision 4, earlier limb darkening: pass**
   against Claringbold et al. 2026
-  (Eureka!, R = 100, 30 bins a detector) [M, `data/inhouse_reductions/HAT-P-30b/compare.json`]: offsets +15.4
-  and +15.8 ppm, median 0.096 and 0.102 sigma, no bin beyond 2 sigma, error ratios 1.013 and 1.000, slopes
+  (Eureka!, R = 100, 30 bins a detector) [M, `data/inhouse_reductions/HAT-P-30b/compare.json` at `fb124ad`]: offsets
+  +15.4 and +15.8 ppm, median 0.096 and 0.102 sigma, no bin beyond 2 sigma, error ratios 1.013 and 1.000, slopes
   +5.9 +- 55.6 and -9.0 +- 53.1 ppm/um, shortest chains 44 and 43 autocorrelation times.
 - **WASP-39b (G395H, 1366/3) from raw data at Stage 3 revision 4, earlier limb darkening: pass**
   against Carter et al. 2024 (R = 100,
-  29 bins a detector) [M, `data/inhouse_reductions/WASP-39b/compare.json`, `orbit.json`]: offsets -37.4 and
+  29 bins a detector) [M, `data/inhouse_reductions/WASP-39b/compare.json` at `fb124ad`, `orbit.json`]: offsets -37.4 and
   -37.7 ppm, median 0.319 and 0.227 sigma, no bin beyond 2 sigma, error ratios 0.983 and 0.992, slopes
   -16.3 +- 65.8 and -20.1 +- 62.0 ppm/um, shortest chains 35 and 37 autocorrelation times. The tilt event
   listed from Alderson et al. 2023 is fitted as a step of -0.288 % (NRS1) and -0.256 % (NRS2); it shows at
@@ -1379,16 +1381,16 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   42 of 1440 columns on NRS1 and 54 of 2035 on NRS2.
 - **HAT-P-26b (G395H, 1312/3) from raw data at Stage 3 revision 4, earlier limb darkening: pass**
   against Gressier et al. 2025
-  (transitspectroscopy, R about 400; 112 and 115 bins) [M, `data/inhouse_reductions/HAT-P-26b/compare.json`,
-  `orbit.json`]: offsets -13.2 and +25.2 ppm, median 0.332 and 0.360 sigma, no bin beyond 2 sigma, error ratios
-  0.873 and 0.896, slopes -47.0 +- 54.0 and -9.3 +- 51.8 ppm/um, shortest chains 40 and 43 autocorrelation
+  (transitspectroscopy, R about 400; 112 and 115 bins) [M, `data/inhouse_reductions/HAT-P-26b/compare.json` at
+  `fb124ad`, `orbit.json`]: offsets -13.2 and +25.2 ppm, median 0.332 and 0.360 sigma, no bin beyond 2 sigma, error
+  ratios 0.873 and 0.896, slopes -47.0 +- 54.0 and -9.3 +- 51.8 ppm/um, shortest chains 40 and 43 autocorrelation
   times. No tilt event is listed for the visit and none is fitted; the largest unlisted step in the trace
   screen is 3.5 (NRS1) and 3.6 sigma (NRS2). One published bin a detector, next to the detector gap, is not compared.
 - **TOI-1130b (G395H, 3385/2) from raw data at Stage 3 revision 4, earlier limb darkening: pass**
   against Barat et al. 2026 with the
   published errors times the paper's own inflation, sqrt(1.9) (28 and 39 bins) [M,
-  `data/inhouse_reductions/TOI-1130b/compare.json`, `orbit.json`]: offsets +11.4 and +8.3 ppm, median 0.399 and
-  0.471 sigma (limit 0.5), no bin beyond 2 sigma, error ratios 1.033 and 1.099, slopes -16.5 +- 33.9 and
+  `data/inhouse_reductions/TOI-1130b/compare.json` at `fb124ad`, `orbit.json`]: offsets +11.4 and +8.3 ppm, median
+  0.399 and 0.471 sigma (limit 0.5), no bin beyond 2 sigma, error ratios 1.033 and 1.099, slopes -16.5 +- 33.9 and
   +46.5 +- 32.8 ppm/um, shortest chains 44 and 43 autocorrelation times. Against the tabulated errors it fails
   as before (error ratios 1.40 and 1.49). No tilt event is listed and none is fitted; the largest unlisted step
   in the white-light residual screen is 5.3 (NRS1) and 4.1 sigma (NRS2), under the limit of 10 and above the
@@ -1396,8 +1398,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
 - **WASP-96b (G395H, 4082/1) from raw data at Stage 3 revision 4, earlier limb darkening: pass**
   against the paper's own Eureka!
   reduction (arXiv:2604.05049, R = 300, read from its figure; 75 and 90 bins) [M,
-  `data/inhouse_reductions/WASP-96b/compare.json`, `orbit.json`]: offsets +72.5 and +123.0 ppm, median 0.091 and
-  0.111 sigma, no bin beyond 2 sigma, error ratios 1.013 and 0.978, slopes +25 +- 147 and -24 +- 126 ppm/um,
+  `data/inhouse_reductions/WASP-96b/compare.json` at `fb124ad`, `orbit.json`]: offsets +72.5 and +123.0 ppm, median
+  0.091 and 0.111 sigma, no bin beyond 2 sigma, error ratios 1.013 and 0.978, slopes +25 +- 147 and -24 +- 126 ppm/um,
   shortest chains 42 and 42 autocorrelation times. Against the paper's exoTEDRF table it fails as before
   (offsets +47.9 and +124.0 ppm, median 0.333 and 0.518 sigma, error ratios 1.48 and 1.59). The offsets are
   not explained: 72 ppm against 48 ppm in NRS1 by reference, and about 123 ppm in NRS2 against both. No tilt
@@ -1405,7 +1407,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   residuals (limit 10) and 2.6 and 5.0 sigma in the trace screen (limit 8).
 - **WASP-94Ab (G395H, 3154/1) from raw data at Stage 3 revision 4, earlier limb darkening: pass**
   against Ahrer et al. 2025
-  (BOWIE-ALIGN), Eureka! R = 100, 30 bins a detector [M, `data/inhouse_reductions/WASP-94Ab/compare.json`,
+  (BOWIE-ALIGN), Eureka! R = 100, 30 bins a detector [M, `data/inhouse_reductions/WASP-94Ab/compare.json` at `fb124ad`,
   `orbit.json`]: offsets +5.9 and -3.2 ppm, median 0.264 and 0.192 sigma, 1 of 30 and 0 of 30 bins beyond 2
   sigma, error ratios 1.035 and 1.013, slopes +9 +- 32 and +10 +- 32 ppm/um, shortest chains 42 and 42
   autocorrelation times. Largest unlisted step 3.2 and 4.9 sigma in the white-light residuals (limit 10) and
@@ -1413,7 +1415,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   known-answer check of the driver against a published Eureka! reduction.
 - **NGTS-2b (G395H, 3838/3) from raw data at Stage 3 revision 4, earlier limb darkening: pass**
   against Fairman et al. 2026
-  (BOWIE-ALIGN), Tiberius R = 100, 30 bins a detector [M, `data/inhouse_reductions/NGTS-2b/compare.json`,
+  (BOWIE-ALIGN), Tiberius R = 100, 30 bins a detector [M, `data/inhouse_reductions/NGTS-2b/compare.json` at `fb124ad`,
   `orbit.json`]: offsets -2.5 and -14.7 ppm, median 0.185 and 0.267 sigma, no bin beyond 2 sigma, error
   ratios 0.968 and 0.923, slopes -11 +- 46 and +0 +- 45 ppm/um, shortest chains 45 and 41 autocorrelation
   times. Largest unlisted step 4.8 and 3.3 sigma in the residuals and 3.8 and 3.3 sigma in the trace screen.
@@ -1787,7 +1789,8 @@ Contents from each record's page or description only [I].
 - Screens blind in the first 30 and last 29 integrations (59 of 465 on WASP-39b), within 30 of a listed event,
   to steps under about 800 ppm (median score 4.3 at 300 ppm) and to a listed integration k off (3.3-7.4 for
   k = 1-7) [I]. SETTLED as a stated limit: extensive_methods.md "Tilt events".
-- `listed_event_sigma` is recorded but never tested. REAL and open, no todo item (`white_fit.py` `tilt_screen` [M, code]).
+- `listed_event_sigma` is recorded but never tested. REAL and open, no todo item (`white_fit.py` `tilt_screen` [M,
+code]).
 - Healthy visits can stop: red noise (TOI-1130b NRS2 width 6.2, limit 8), gaps, spots, no contact exclusion
   (HAT-P-12b's 4.3 sits 18 min before first contact) [I]. REAL: the screen limits are measured below and are
   a decision in todo.md; no contact exclusion, no todo item.
@@ -1828,7 +1831,8 @@ Contents from each record's page or description only [I].
 
 - Review verdict: not sound as a survey rule. The search was replaced by listed events (`c34136a`; notes.md).
 - Noise term is that of means: true SD 0.713 sigma, code 0.577; a score of 10 is 8.10 local sigma [I]. SETTLED:
-  the current code calls the score about 1.25 x sigma with empirical limits (`white_fit.py` `WIDTH_SIGMA`, `RESIDUAL_SIGMA`).
+  the current code calls the score about 1.25 x sigma with empirical limits (`white_fit.py` `WIDTH_SIGMA`,
+  `RESIDUAL_SIGMA`).
 - Red noise: AR(1) rho 0.6 exceeds 10 in 11.71 % of visits, rho 0.7 in 53.93 % [I]. Not recorded for the current
   screens.
 - Exclusions left WASP-96b searchable only at 30-35 of 152; TOI-1130b gaps (891, 1782) excluded [I]. Injected

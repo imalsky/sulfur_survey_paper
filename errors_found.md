@@ -449,8 +449,10 @@ issue trackers"; not re-read].
   published exoTEDRF table; not measured again since the MPS-ATLAS refit. The paper's
   own two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60).
 - **Steps at file boundaries:** cutting one visit into files another way changes the summed light curve by
-  steps of 6 to 27 ppm at the file boundaries, 3 to 8 times the steps away from them, under every cosmic-ray
-  rule (WASP-15b, Eureka! as shipped) [M, `recut_compare.log`]. The mean depth moves by under 2 ppm. The stage
+  steps of 4 to 31 ppm at the file boundaries, under every cosmic-ray rule (WASP-15b, Eureka! as shipped) [M,
+  `recut_compare.log`]. In 30 of its 32 rows the boundary step is larger than the 95th percentile of the steps
+  away from the boundaries, by up to 8 times; in two it is smaller (0.6 and 0.9 times). The mean depth moves by
+  under 2 ppm. The stage
   that makes them is not found.
 - **Eureka! limb-darkening bands:** on a bin grid with gaps, Eureka! 1.4 takes the band of each bin from its
   lower edge to the next bin's lower edge (read in `generate_LD.py`), so the bin before a gap gets coefficients

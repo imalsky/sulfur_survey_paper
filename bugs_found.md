@@ -158,3 +158,19 @@ The driver is not edited while the queue runs; each product is checked by hand f
   - **`extensive_methods.md` claimed at most 10 ppm of error from the model bottom above 300 K;** a review found
     398-628 ppm at the coldest corner of the prior [I, the review's numbers]. Corrected in `24eec2b`, which limits
     the claim (`notes.md` "Referee pass through the methods and the open decisions").
+- **`records/reduction_checks/baseline_w166/orbit_step.py` no longer runs** [M, code read]: it reads `a_rs`, `inc`
+  and `t0_bmjd` at the top of `orbit.json`, which now holds them per detector. Its log, with the +18.5 ppm that
+  `notes.md` "WASP-166b replicas" quotes, was made from an older survey orbit (a/R* 11.366, inc 88.105).
+- **Record scripts that read live products** (`baseline_w166/offset_ladder.py`, `baseline_w15/driver_offset.py`,
+  `eccentricity/ecc_bias.py`, and `screens/` through `white_fit.py`): run again, they read today's products, not
+  those their logs used. The earlier-limb-darkening entries in `notes.md` now name commit `fb124ad`, where their
+  inputs are.
+- **`notes.md` "Bad pixels in the extraction" says only the hot-pixel column moves by more than one error once the
+  gain cut is right**, but `outlier_bins/repair_grid.log` compares against the shipped variant, where columns 184,
+  328, 584 and 329 also move by 1.5 to 1.7 errors. The comparison with the gain cut alone is in no log [M]. Open.
+- **`outlier_bins/w166_pixels.py` takes the WASP-166b row offset from the HAT-P-12b header** [M, code read]; the
+  gain-map pixels it finds sit where expected, so the offset is right for this file.
+- **Numbers in `notes.md` and `errors_found.md` that their logs contradict**, corrected: the steps at file
+  boundaries (4 to 31 ppm, not 6 to 27; not larger than the steps elsewhere in two rows), the share of pixels
+  flagged when clipping at 10 (0.0036 to 0.0042), and the published side's red excess (within about 8 ppm of
+  the estimator's shift, not exactly it).
