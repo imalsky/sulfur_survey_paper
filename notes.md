@@ -1102,6 +1102,27 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     published spectra, not stage by stage.
   - Not run: any Stage 5 fit. Not explained: the summary "Stage 4 MAD" line differs (4093 ppm ours, 3636 ppm
     published) although the 49 per-channel values agree exactly.
+- **HD 189733b F444W (1633/5) through the driver: stopped at the white-light chain floor** [M,
+  `data/inhouse_reductions/HD189733b_F444W/`: `stage_log.jsonl`, `ecf/`; the white-light fit tables stay in the
+  work folder]. Known-answer target against Fu et al. 2024 analysis A (`pass_bar_references/HD189733b/F444W_Fu.csv`,
+  56 bins; it equals their Zenodo record 11459715 to 0.05 ppm). No spot window: the paper sees no starspot crossing
+  in this visit. Stage 1 at `f9dad58`, the rest at `7feae1e`; nothing between them touches the NIRCam path.
+  - Stages 1-4 ran (12 CPUs): Stage 1 51.4 min (jwst ran on one core most of the time), Stage 2 1.8 min, Stage 3
+    6.2 min, Stage 4 0.7 and 1.4 min; peak 54.9 GB in the target folder (uncal 8.3 GB). 7,877 integrations, 660
+    removed by the 30 min start trim; the static-flag rule masks 93 columns; no bin dropped on either grid. Trace
+    screen 5.7 sigma at integration 1683 (limit 8); white-light residual screen 4.0 (limit 7).
+  - White light: the ramp lowers the BIC from -88963.9 to -88994.4 (30.6, above the margin of 10), so the ramp
+    fit is kept; its kept chain is 19.75 autocorrelation times long and `white_fit.py` refuses it (floor 20). The
+    slow parameters are the baseline and the ramp amplitude (c0 and c1 19.8, r0 20.3; the orbit 25-28; the
+    linear fit 57.6). Ramp fit: t0 2459817.000537 BJD_TDB, a/R* 8.897 +- 0.013, i 85.728 +- 0.013 deg, Rp/R*
+    0.15596, scatter multiplier 4.64, r0 3.1e-4, r1 45 per day. Fu et al. give a/R* 8.88 +- 0.01 and i 85.714 +-
+    0.01 (about 1 sigma). The linear fit's orbit is within half a sigma; its Rp/R* is 0.15604 (+27 ppm in depth).
+  - The same ramp fit with 14,000 steps (12,000 kept, same seed; scratch only) reaches 27.3 autocorrelation times
+    and changes no orbit value beyond 1e-5 in a/R*, i and Rp/R*, nor t0 by a second; 21.6 min on one CPU.
+  - Not run: Stage 5 channels and the pass bar. At the measured 10.5-12 steps/s a fit, Stage 5 takes about 30 min
+    (science) and 50 min (published grid) at 6,000 steps on 12 CPUs, twice that at 12,000 [E].
+  - Verdict: inconclusive. The chain length for a visit of thousands of integrations with a ramp is a decision
+    (`todo.md` "Decisions for you").
 - **MIRI pilot: WASP-39b LRS (2783/1) from raw data against the record of Powell et al. 2024 (Zenodo
   10055845)** [M, `records/reduction_checks/baseline_miri/pilot_w39/`: `scripts/`, `logs/`; the fit tables
   stay in the work folder].

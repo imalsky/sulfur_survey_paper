@@ -5,7 +5,9 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-None open.
+1. **Chain length for HD 189733b F444W (1633/5).** Its kept white-light ramp fit is 19.75 autocorrelation times
+   long at 6000 steps (floor 20); 14,000 steps give 27.3 and the same orbit. Raise `nsteps` for this visit, for
+   the NIRCam modes, or for every visit (`notes.md` "HD 189733b F444W (1633/5) through the driver").
 
 Decided, and written into `methods.md` or `extensive_methods.md`: 15 planets, 13 that pass the cuts and 2 by the
 sulfur rule (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
