@@ -9,6 +9,9 @@ results and review findings in `notes.md`.
    (floor 20); at 14,000 it is 27.3, but the baseline and ramp terms are not converged at either length; the orbit
    is the same. Choose: a longer chain (this visit, NIRCam, or every visit), or another rule for such fits
    (`notes.md` "HD 189733b F444W (1633/5) through the driver").
+2. **WASP-39b MIRI pass bar fails on one fit choice** (traced; `records/reduction_checks/baseline_miri/driver_trace/`):
+   our channels hold the ramp rate at the white-light value, the published fit frees it per channel. With it
+   free our spectrum passes (median 0.47), but its chains are 11-12 autocorrelation times. Choose with item 1.
 
 Decided, and written into `methods.md` or `extensive_methods.md`: 15 planets, 13 that pass the cuts and 2 by the
 sulfur rule (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
