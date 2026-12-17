@@ -332,8 +332,14 @@
   - The baseline record (Heinke et al. 2026, HAT-P-12b) is reproduced from raw data on its own software:
     every bin's depth within 0.63 sigma of the record's, fitted the same way [M, `notes.md` "Reduction
     checks: results" "SOSS replica"]. That run was fed the record's first-pass products (pixel flags,
-    white light curve, trace centroids). The record's first-pass settings are not published, so the first
-    pass of a survey visit is not yet tested.
+    white light curve, trace centroids).
+  - Each SOSS visit gets one first pass and then the standard pass. The first pass is the standard
+    configuration with the three first-pass inputs unset; its pixel flags, white light curve and trace
+    centroids feed the standard pass. The record's first-pass settings are not published. On HAT-P-12b
+    this recipe moves no binned depth by more than 0.13 sigma from the run fed the record's own products.
+    A second first pass (centroids in every stage) comes closer to the record's first-pass files and can
+    change a depth by at most 1 ppm in the median, so it is not run [M, `notes.md` "Reduction checks:
+    results" "SOSS, both passes from raw data"].
   - Every SOSS run opens the raw files as ramp models. This departs from the record's own path, which
     stops on the files MAST serves now (`errors_found.md` item 15).
   - exoTEDRF runs as released, with its unmasked reset artefact in the last integration of each file, as

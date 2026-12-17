@@ -33,10 +33,10 @@ planets are deleted.
      and a refit of Stages 4-5 of every finished visit (`notes.md` "Limb-darkening grid");
    - MIRI: one run with trace position and width terms; the bad-column rule along MIRI's axis;
    - the rule for a spot-crossing window where a paper gives none (WASP-80b MIRI);
-   - SOSS: the baseline record is reproduced for its second pass (`notes.md` "SOSS replica"). Owed: both
-     passes of HAT-P-12b from raw data, checked against the record's first-pass files (its first-pass
-     settings are not published); a trace-width series and trace check per visit, since exoTEDRF
-     Stages 1-3 give the width screen nothing to read;
+   - SOSS: the baseline record is reproduced with both passes from raw data (`notes.md` "SOSS, both passes
+     from raw data"); one first pass per visit is the rule. Owed: the SOSS path in the driver; a
+     trace-width series and trace check per visit, since exoTEDRF Stages 1-3 give the width screen nothing
+     to read;
    - an explicit review before accepting HD 189733b F322W2 and WASP-80b F444W;
    - NIRCam: the F322W2 pilot is done and its four choices are decided (`notes.md` "NIRCam pilot"). Owed: the
      F444W pilot, then the templates in the driver.

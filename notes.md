@@ -10,10 +10,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - Sample: 13 planets and 26 visits: 17 NIRSpec and NIRCam visits reduced in house, 9 NIRISS SOSS and MIRI LRS
   visits used as published until their mode passes (`methods.md` "The 13 planets"). WASP-94Ab and Kepler-12b
   left the sample for limb asymmetry ("Sample selection").
-- Reductions: only G395H and G395M have run. At Stage 3 revision 4, seven visits pass their bars: WASP-15b,
+- Reductions: only G395H and G395M have run. At Stage 3 revision 4, eight visits pass their bars: WASP-15b,
   HAT-P-12b, WASP-166b (offset +36 ppm explained, part of its slope open: "WASP-166b offset ladder"),
-  HAT-P-30b, WASP-39b, HAT-P-26b and TOI-1130b. The products of the other visits are older and stale until the queue
-  reaches them. NIRCam, MIRI, SOSS: no visit reduced; the SOSS baseline record is reproduced ("SOSS replica").
+  HAT-P-30b, WASP-39b, HAT-P-26b, TOI-1130b and WASP-96b (offsets of +73 and +123 ppm not explained). The
+  products of the other visits are older and stale until the queue reaches them. NIRCam, MIRI, SOSS: no
+  visit reduced; the SOSS baseline record is reproduced with its first pass replaced by ours ("SOSS replica",
+  "SOSS, both passes from raw data").
   PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
@@ -857,10 +859,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
 - **SOSS replica: the HAT-P-12b record rerun from raw data on its own software** (Zenodo 19356398, Heinke
   et al. 2026, 1281/3; exoTEDRF 2.0.0, jwst 1.12.5, CRDS context 1293) [M,
   `records/reduction_checks/baseline_soss/replica/`: scripts, configuration and `logs/`]. Verdict: worked for
-  the second pass; the first pass is not tested.
+  the second pass; the first pass is tested in the next entry.
   - Scope: the record's standard configuration, fed the record's own first-pass products (pixel flags, white
-    light curve, trace centroids). The first-pass configuration is not in the archive, so nothing here tests a
-    first pass, and every survey visit needs one.
+    light curve, trace centroids). The first-pass configuration is not in the archive, and every survey
+    visit needs a first pass: the next entry tests one.
   - Stage 3 spectra against the record's (`logs/stage3_vs_record.log`): wavelengths and NaN pattern identical.
     Median fractional difference: flux 1.1e-7 (order 1) and 5.4e-7 (order 2), flux error 7.9e-4 and 1.1e-3.
     Worst single point, as a fractional difference: flux 0.025 and 0.20, flux error 3.3 in both orders.
@@ -897,6 +899,43 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     this visit (`errors_found.md` item 11).
   - The scripts in the records take the work folder as an argument; the run of record had it fixed. After that
     edit, a dry run of each part and the input search of every part were repeated; the stages were not rerun.
+- **SOSS, both passes from raw data (HAT-P-12b 1281/3): a first pass of our own moves no depth by more than
+  0.13 sigma** [M, `records/reduction_checks/baseline_soss/twopass/`: scripts, configuration files, `logs/`,
+  `fit/`; the five shared comparison scripts are in `replica/`]. Verdict: worked for the survey's use; the
+  record's own first pass is not reproduced.
+  - No source gives the first-pass configuration. The record's README describes the standard run, the paper
+    says only that a full first pass came first, and Radica et al. 2023 describes one reduction with no first
+    pass [M, `records/planet_papers/pdf/heinke_raw.txt` lines 296-300, `radica23.txt`].
+  - The record's `first_run` files are dated one day before CRDS context 1293 was delivered, so its first pass
+    ran on an older context; 1290 selects the same reference files (`logs/crds_dates.log`).
+  - Three first passes, Stage 3 flux against the record's `first_run` spectra as a median fraction, order 1
+    and order 2 (`logs/compare_stage3_fp*_vs_record_first_run.log`). Scale: the replica against the record's
+    standard run is 1.1e-7 and 5.4e-7; the record's first pass against its standard run is 7.0e-5 and 4.0e-4.
+    - A, the standard configuration with the three first-pass inputs unset (white light curve, pixel flags,
+      trace centroids): 3.3e-5 and 2.0e-4.
+    - B, A without the integration-level 1/f step: 2.1e-4 and 1.4e-3. Rejected.
+    - C, A run again with A's own centroids file given to every stage: 7.4e-6 and 6.1e-5. The closest, and
+      still 65 and 113 times the replica's scale.
+    - A run with all three inputs in every stage (our second pass): 7.1e-5 and 4.0e-4, so that is not it.
+  - A and C match the record's first-pass white light curve to a median 2.8 and 3.0 ppm, its smoothed light
+    curve to 2.8 and 2.6 ppm, and its order-1 centroids to 0.00025 and 0.00008 pixel
+    (`logs/compare_firstpass_fp*.log`).
+  - What is left of C's difference is not identified. It changes from integration to integration within a
+    column, so a reference file or a change of the baseline integrations is unlikely [I]. The trace masks of
+    the 1/f step, from our centroids and from the record's, differ in 1 column of order 1 and 8 to 17 of
+    order 3 (`logs/diagnose_project_fp*.log`, `diagnose_maskedges.log`).
+  - Second pass fed with A's products, against the record's standard run (`logs/sp_*`): Stage 3 flux 6.4e-7
+    and 6.8e-6 (replica 1.1e-7 and 5.4e-7); white light curves 2.6 and 9.8 ppm (replica 2.5 and 9.7).
+  - Depths through the same least-squares fit (`logs/fit_secondpass_vs_*_lsq.log`): against the record's
+    Stage 3, median |difference| 3.0 and 5.2 ppm, largest 40 and 38 ppm (0.50 and 0.37 sigma); the replica gave
+    3.3 and 4.2, largest 51 and 35. Against the replica: median 0.5 and 0.9 ppm, largest 10.4 and 13.5 ppm
+    (0.128 and 0.131 sigma). That is the whole cost of using our own first pass.
+  - Not run: a second pass fed with C's products (it can gain at most that 0.5 and 0.9 ppm); C with a white
+    light curve in Stage 1; other jump settings; contexts older than 1290; the paper's older raw files.
+  - Cost of one pass from raw data on three CPUs: about 50 minutes (Stage 1 to the jump step 32 to 35 min at
+    100 GB of memory, the ramp fits 10.5 min at 29 GB a file, Stage 2 4 min, Stage 3 1 min) and a 21 GB disk
+    peak (`logs/*_part_*.log`).
+  - The drivers expect the scripts in the work folder given as their argument.
 - **PRISM replica, first rung: the record's own Stage 4 and Stage 5 files on its own Stage 3 spectra**
   (Zenodo 17295045, Schleich et al. 2025, WASP-39b 1366/4; 293 detector columns from 2.2 to 5.3 um, 21,500
   integrations) [M, `records/reduction_checks/baseline_prism/`].
@@ -1178,6 +1217,15 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   as before (error ratios 1.40 and 1.49). No tilt event is listed and none is fitted; the largest unlisted step
   in the white-light residual screen is 5.3 (NRS1) and 4.1 sigma (NRS2), under the limit of 10 and above the
   3.5 to 3.6 of the other visits. The download from the archive stalled twice and finished on the third attempt.
+- **WASP-96b (G395H, 4082/1) from raw data at Stage 3 revision 4: pass** against the paper's own Eureka!
+  reduction (arXiv:2604.05049, R = 300, read from its figure; 75 and 90 bins) [M,
+  `data/inhouse_reductions/WASP-96b/compare.json`, `orbit.json`]: offsets +72.5 and +123.0 ppm, median 0.091 and
+  0.111 sigma, no bin beyond 2 sigma, error ratios 1.013 and 0.978, slopes +25 +- 147 and -24 +- 126 ppm/um,
+  shortest chains 42 and 42 autocorrelation times. Against the paper's exoTEDRF table it fails as before
+  (offsets +47.9 and +124.0 ppm, median 0.333 and 0.518 sigma, error ratios 1.48 and 1.59). The offsets are
+  not explained: 72 ppm against 48 ppm in NRS1 by reference, and about 123 ppm in NRS2 against both. No tilt
+  event is listed and none is fitted; the largest unlisted step is 3.4 and 3.6 sigma in the white-light
+  residuals (limit 10) and 2.6 and 5.0 sigma in the trace screen (limit 8).
 - **Limb-darkening grid: Stagger at the nearest node against MPS-ATLAS, 15 hosts and 36 visit-modes** [M,
   `records/reduction_checks/ld_grids/`: `coverage.py`, `coeffs.py`, `bias.py`, `survey_setup.py` with their tables and
   logs; an independent recomputation of 5 visit-modes in `review/` agrees to 0.1 ppm].
