@@ -1,6 +1,7 @@
-"""List or download the science uncal files of one JWST NIRSpec observation from MAST, then verify sizes.
+"""List or download the science uncal files of one JWST observation from MAST, then verify sizes.
 
-usage: query_mast.py PROGRAM OBS OUTDIR {list,download} DETECTORS   (DETECTORS e.g. nrs1+nrs2)
+usage: query_mast.py PROGRAM OBS OUTDIR {list,download} DETECTORS   (DETECTORS e.g. nrs1+nrs2, mirimage)
+The observation and the detector names in the file names select the files, whatever the instrument.
 A downloaded file whose size differs from the MAST product size is an error (a retry fetches it again).
 A download that writes nothing for STALL_LIMIT_S ends with exit code 3, so the caller's retry can run.
 """
@@ -36,8 +37,7 @@ def exit_on_stall(folder: str, limit_s: float, poll_s: float) -> None:
 
 prog, obs, outdir, action, dets = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5].split("+")
 tag = f"jw0{prog}{obs:03d}"
-t = Observations.query_criteria(obs_collection="JWST", proposal_id=prog,
-                                instrument_name="NIRSPEC/SLIT", dataRights="PUBLIC")
+t = Observations.query_criteria(obs_collection="JWST", proposal_id=prog, dataRights="PUBLIC")
 t = t[[str(i).startswith(f"jw0{prog}-o{obs:03d}") for i in t["obs_id"]]]
 prods = Observations.get_product_list(t)
 keep = [str(f).startswith(tag) and any(str(f).endswith(f"_{d}_uncal.fits") for d in dets)
