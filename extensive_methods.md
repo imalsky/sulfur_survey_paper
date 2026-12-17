@@ -651,7 +651,8 @@ measured; the HAT-P-30b file has 10).
 3. The chains are 50 walkers and 6000 steps with 2000 burn-in, for the white-light and channel fits: twice the
    3000 and 1000 that the HAT-P-30b paper's text gives, so that every kept chain is over 20 autocorrelation
    times (WASP-94Ab NRS2 was 15 at 2000 kept). The paper's files have 5000 steps and 100 or 50 walkers; the
-   WASP-15b files have 50 walkers, 1000 steps and 500 burn-in [M, `template_differences.log`]. This is a step still to measure.
+   WASP-15b files have 50 walkers, 1000 steps and 500 burn-in [M, `template_differences.log`]. This is a step
+   still to measure.
 4. Where the detector files of a reduction disagree, the templates keep the NRS1 value or the Eureka! default:
    trace mask 10 pixels then (now 8, the baseline's), saturation step on, median background, `median_thresh` 5, no
    clipping of the unbinned light curves (the paper's text names the binned ones only), least-squares start on.
