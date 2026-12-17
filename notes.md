@@ -1849,6 +1849,11 @@ Contents from each record's page or description only [I].
 - Healthy visits can stop: red noise (TOI-1130b NRS2 width 6.2, limit 8), gaps, spots, no contact exclusion
   (HAT-P-12b's 4.3 sits 18 min before first contact) [I]. REAL and open: the screen limits, todo.md item 15; no
   contact exclusion, no todo item.
+  - Where the nine reduced visits stand (16 detector spectra, each `orbit.json`) [M]: the trace-width
+    screen reads 2.6 to 5.7 sigma away from listed events (limit 8; largest WASP-166b), and the residual
+    screen 3.2 to 5.3 sigma (limit 10; largest TOI-1130b NRS1). No healthy visit is within a factor 1.4 of a
+    limit. The one listed event (WASP-39b) reads 11.6 sigma in the NRS1 width and 3.5 in the NRS2 width: on
+    NRS2 alone the width screen would not find it. A test that injects steps is still owed.
 - `t_bmjd` lacked `time_offset`; the walker guard could never fire (2000 x k is a multiple of 50); masked points
   read as 0.0; `source` unchecked; a silent default. REAL and fixed: `7ed5379` (white_fit.py:93-113 [M, code]).
 - Tests that cannot fail (trend too small, steptime assert repeats the formula, channel pass with an event, guards
