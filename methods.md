@@ -159,7 +159,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   time, a/R* and inclination, which are fixed in its spectral fits.
 - All orbits are circular. Only TOI-1130b has a measured eccentricity (0.05); a circular fit of it changes a
   depth by under 0.1 ppm [M].
-- The baseline is a line in time, with an exponential ramp where the white light curve prefers it.
+- The baseline is a line in time, with an exponential ramp where it lowers the white-light BIC by more than 10.
+  The ramp's time scale is then fixed in the spectral fits and its amplitude fitted per bin.
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
 - Bins are at R = 100. Where the instrument's resolution is lower (MIRI LRS), the bins
   are those of the mode's baseline paper. A bin less than half covered is dropped.
@@ -170,8 +171,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - Bad detector columns are masked before binning by one automatic rule, never by hand: Eureka!'s column test
   (7 sigma, box of 21), plus each column that holds a permanently flagged pixel within one row of the trace, and
   the column on each side of it.
-- The driver repairs two defects of Eureka! 1.4 in the extraction: the gain map is cut where the jwst pipeline
-  cuts it, and the outlier test on the median frame runs on every row.
+- On NIRSpec the driver repairs two defects of Eureka! 1.4 in the extraction: the gain map is cut where the jwst
+  pipeline cuts it, and the outlier test on the median frame runs on every row. NIRCam and MIRI use Eureka! as
+  released: there the gain repair changes nothing and the median-frame repair harms a bin.
 - An outlier bin is listed but never dropped, in the reduction and in the fit.
 - A spot crossing is masked in time, never modelled: HD 189733b F322W2, WASP-80b F444W and WASP-80b MIRI. The
   window comes from the paper on that visit and is listed with its source. Where the paper gives no window
