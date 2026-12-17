@@ -105,7 +105,7 @@ pass bar. The retrieval files of the removed planets are deleted.
     saved with each reduction.
     Until then each product is checked by hand first.
 15. **Review findings with no owner yet** (`notes.md` "Outside reviews: findings of our own work that are still
-    open"): the correlated-noise ratio in the driver; durable Stage 3 and fit provenance; the untested screen
+    open"): durable Stage 3 and fit provenance; the untested screen
     limits; TOI-1130b's exposure boundaries; the `p7thresh` 60 test. Also from `errors_found.md` item 14 and
     `notes.md` "Defects found in our own work": the read-noise variance scaling, the background-row asymmetry
     and the stcal 1.22.1 fix; `.downloaded` set before `.staged`. Sort each into a fix or a note.

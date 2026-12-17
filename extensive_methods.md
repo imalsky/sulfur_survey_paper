@@ -867,11 +867,13 @@ measured; the HAT-P-30b file has 10).
 - **Correlated noise.** The ratio beta is the scatter of the binned residuals times the square root of the bin
   size, over the unbinned scatter, with the median over bins of 2, 5, 10, 15, 20 and 30 minutes (the
   binning test of Pont et al. 2006, astro-ph/0608597). It is listed and changes no error. The driver does not
-  compute it yet: the values below are from a separate script, and the driver step is in `todo.md`.
+  compute it: `records/reduction_checks/red_noise/beta.py` is run on a visit's fitted light curves.
   - Kirk et al. 2025 and Mayo et al. 2025 inspect the binning curve and inflate nothing. Bennett et al. 2025
     (arXiv:2508.10579) inflate each channel's error by it.
   - White-light values measured: 1.67 on WASP-166b, 1.19 and 1.12 on HAT-P-30b
     (`records/reduction_checks/red_noise/white_beta.log`).
+  - Science bins of the nine reduced G395 visits: a detector's median is 0.95 to 1.01, the largest bin 1.34, and
+    5 of 536 bins are above their shuffled 99th percentile, as chance gives (`red_noise/channel_beta.csv`).
   - The maintainer chose to list it, with no inflation and no stop.
 
 - **Clip of binned light curves: 5 sigma for every visit (decided by the maintainer).** The published WASP-15b

@@ -623,6 +623,12 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - **Correlated noise in the white light curves** (`red_noise/white_beta.log`): the scatter of binned residuals
     over the white-noise value has a median of 1.67 on WASP-166b (99th percentile of shuffled residuals 1.21),
     and 1.19 and 1.12 on HAT-P-30b (1.23).
+  - **Correlated noise in the science-bin light curves** (`red_noise/channel_beta.csv`, from `beta.py` on the
+    fitted light curves of the nine reduced visits; one log per detector in `red_noise/channels/`): none. Over
+    the 16 detector spectra the median beta of a detector's bins is 0.95 to 1.01 and the largest single bin
+    1.34 (TOI-1130b NRS2). 5 of 536 bins are above the 99th percentile of their own shuffled residuals, and
+    5.4 are expected by chance. The correlated noise of the white light curves does not show at R = 100.
+    WASP-94Ab has no science fit (it stopped at its chain floor).
 - **HAT-P-30b** also has an earlier known-answer reduction [M, `records/reduction_checks/HAT-P-30b_checks/`].
   - Its bins agree with the published ones to 0.25 sigma (NRS1) and 0.32 sigma (NRS2).
   - An injected spectrum was recovered without bias.
@@ -1862,9 +1868,10 @@ Contents from each record's page or description only [I].
 - One mask for all grids of a visit; flag bins keeping under half their columns. Not recorded.
 - S1600A1 is 1.6 arcsec square; the HAT-P-26 candidate could dilute depths 26-28 % [I, illustrative]. SETTLED:
   no correction, a stated limit (methods.md "Limitations"; extensive_methods.md "Notes on single visits").
-- `isplots_S5 1` makes no binning plot and the driver computes no binning ratio. REAL and open, todo.md item 15: no
-  code in code/reduction_pipeline/ computes beta [M, grep], though extensive_methods.md "Light curves" and the
-  register say the driver lists it.
+- `isplots_S5 1` makes no binning plot and the driver computes no binning ratio. REAL: no code in
+  code/reduction_pipeline/ computes beta [M, grep]. Sorted into a note: the ratio is listed by the record
+  script for every fitted bin ("Correlated noise in the science-bin light curves"), and
+  extensive_methods.md "Light curves" says so. No driver step.
 - Inflate errors by the median beta and stop above 1.5 (WASP-166b 1.67 would stop). SETTLED: listed only
   (extensive_methods.md "Light curves", correlated noise).
 - Settings unlike every BOWIE-ALIGN file (ywindow, slit, `ignore_low`, `minmu`, clips, chains, ...). SETTLED by
@@ -2306,7 +2313,8 @@ readings [I].
 - emcee moves unseeded: todo.md item 14. (A chain statistic that is not finite is an error now, and all 1,609
   kept chains of the ten visits are finite; the edge-join test fails with the join removed.)
 - WASP-166b columns 1095-1096 under the new static-flag code; ramp rule and crossing masks: todo.md item 1.
-- Correlated-noise ratio not computed by the driver, while the docs say it is listed: todo.md item 15.
+- Correlated-noise ratio not computed by the driver: closed. It is listed by the record script for every
+  fitted bin of the nine reduced visits, and the docs say where it comes from.
 - `listed_event_sigma` and the screen limits untested: todo.md item 15. No contact exclusion: no todo item.
 - TOI-1130b exposure boundaries unchecked by the current screens: todo.md item 15.
 - `p7thresh` 60 against smaller values untested: todo.md item 15.
