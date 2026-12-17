@@ -2,6 +2,7 @@
 
 import json
 import re
+import subprocess
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -84,6 +85,7 @@ def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
     groups = {"nrs1": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS, True)}}
     accepted = {"pass_all": True, "science_files": ["G395M_NRS1_R100.csv"], "stage3_revision": 7, "groups": groups}
     record.write_text(json.dumps(accepted))
+    (reduced / b.ACCEPTED_FAILURES).write_text("target,detector,check,reason,commit\n")
     write_product(repo / "data/miri_source.csv", [9.0, 9.4, 9.8, 10.2, 10.6])
     (repo / "runs/survey").mkdir(parents=True)
     for name, value in (("REPO", repo), ("REDUCED", reduced), ("DRIVER", driver)):
@@ -166,6 +168,75 @@ def test_a_reduction_that_is_not_accepted_is_refused_and_nothing_is_written(surv
     record.write_text(json.dumps(REFUSALS[why](json.loads(record.read_text()))))
     assert len(b.build(planet, *tables)) == 1
     assert written(repo) == []
+
+
+SLOPE = "slope_within_3_scaled_errors"
+
+
+def fail_nrs2_slope_and_accept(record: Path, accepted: tuple[str, str]) -> None:
+    """Make `record` fail like HAT-P-30b (nrs1 passes, nrs2 fails the slope), commit it and accept `accepted`.
+
+    The record is committed in a git repository of its own; the acceptance row names that commit.
+    """
+    rec = json.loads(record.read_text())
+    rec["pass_all"] = False
+    rec["groups"]["nrs2"] = {"checks": dict.fromkeys(b.PASS_BAR_CHECKS, True) | {SLOPE: False}}
+    record.write_text(json.dumps(rec))
+    reduced = record.parents[1]
+    git = ["git", "-C", str(reduced), "-c", "user.name=test", "-c", "user.email=test@example.org"]
+    git += ["-c", f"core.hooksPath={reduced / 'no_hooks'}", "-c", "commit.gpgsign=false"]
+    for args in (["init", "-q"], ["add", "Planet/compare.json"], ["commit", "-q", "-m", "x"]):
+        subprocess.run([*git, *args], check=True, capture_output=True)
+    commit = subprocess.run([*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+    with (reduced / b.ACCEPTED_FAILURES).open("a") as fh:
+        fh.write(f"Planet,{accepted[0]},{accepted[1]},a stated choice,{commit}\n")
+
+
+def test_a_failed_check_with_a_matching_acceptance_row_is_built(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE))
+    assert b.build(planet, *tables) == []
+    assert (repo / "data/survey/planet/G395M_NRS1_R100.csv").exists()
+
+
+def test_a_failed_check_with_no_matching_acceptance_row_is_refused(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    fail_nrs2_slope_and_accept(record, ("nrs1", SLOPE))  # the row names the detector that passed
+    assert len(b.build(planet, *tables)) == 1
+    assert written(repo) == []
+
+
+def test_an_acceptance_made_on_an_earlier_comparison_is_refused(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE))
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"rerun": True}))  # a rerun, not yet accepted
+    (refusal,) = b.build(planet, *tables)
+    assert "accept it again" in refusal
+    assert written(repo) == []
+
+
+def test_a_planet_with_products_of_several_modes_reads_each_target_and_refuses_a_missing_one(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    nircam = record.parents[1] / "Planet_F322W2"
+    nircam.mkdir()
+    rec = json.loads(record.read_text())
+    groups = {"nrcalong": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS, True)}}
+    (nircam / "compare.json").write_text(
+        json.dumps(rec | {"science_files": ["F322W2_NRCALONG_R100.csv"], "groups": groups})
+    )
+    planet["products"].append(
+        ("F322W2", "v3", "F322W2_NRCALONG_R100.csv", ("inhouse", "Planet_F322W2/F322W2_NRCALONG"))
+    )
+    (refusal,) = b.build(planet, *tables)  # the F322W2 spectrum is not there yet
+    assert "Planet_F322W2" in refusal
+    assert written(repo) == []
+
+    write_product(nircam / "spectrum/F322W2_NRCALONG_R100.csv", [2.5, 2.6, 2.7])
+    assert b.build(planet, *tables) == []
+    spec = (repo / "runs/survey/planet_all.yaml").read_text()
+    assert "combo: [G395M, MIRI, F322W2]" in spec
+    assert "# Groups reduced in house at R100: G395M, F322W2; used as published: MIRI." in spec
+    assert np.loadtxt(repo / "data/survey/planet/F322W2_NRCALONG_R100.csv", delimiter=",", skiprows=1).shape[0] == 2
 
 
 def test_the_checks_required_of_a_comparison_are_the_checks_the_driver_makes() -> None:

@@ -2,14 +2,16 @@
 
 Run from this folder: python build_survey.py [case ...]. The planet table is planets.py; every rule applied here is in
 methods.md and extensive_methods.md "Building the fit input". A case is refused by name, and nothing is
-written for it, when one of its in-house spectra is missing, failed its comparison or was reduced under an older
-Stage 1-3 recipe, or when a file it would write is a reference of the reduction pipeline's pass bar.
+written for it, when one of its in-house spectra is missing, failed its comparison without a matching row of
+ACCEPTED_FAILURES or was reduced under an older Stage 1-3 recipe, or when a file it would write is a reference of
+the reduction pipeline's pass bar.
 """
 
 import csv
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -55,6 +57,9 @@ PASS_BAR_CHECKS = frozenset(
         "slope_within_3_scaled_errors",
     }
 )
+# In REDUCED: the failed checks the maintainer accepted, one row each (target, detector, check, reason, commit of
+# the compare.json accepted). A failed comparison is refused unless every failed check has a row.
+ACCEPTED_FAILURES = "accepted_comparisons.csv"
 
 FloatArray = NDArray[np.float64]
 BoolArray = NDArray[np.bool_]
@@ -146,29 +151,57 @@ def _reference_files() -> set[Path]:
     return found
 
 
-def _inhouse_path(planet: str, stem: str) -> Path:
+def _check_accepted(target: str, record: Path, failed: set[tuple[str, str]]) -> None:
+    """Raise NotAcceptedError unless each failed (detector, check) of `record` has an accepting row.
+
+    The row's commit must hold this very file, so that a rerun needs a fresh acceptance.
+    """
+    table = REDUCED / ACCEPTED_FAILURES
+    with table.open() as fh:
+        rows = [r for r in csv.DictReader(fh) if r["target"] == target and (r["detector"], r["check"]) in failed]
+    missing = sorted(failed - {(r["detector"], r["check"]) for r in rows})
+    if not failed or missing:
+        raise NotAcceptedError(
+            f"{target}: {record} failed the pass bar ({missing or 'no failed check named'}) with no accepting row "
+            f"in {table}: diagnose the failure; only the maintainer adds a row"
+        )
+    for commit in sorted({r["commit"] for r in rows}):
+        shown = subprocess.run(
+            ["git", "-C", str(record.parent), "show", f"{commit}:./{record.name}"], capture_output=True, check=False
+        )
+        if shown.returncode != 0 or shown.stdout != record.read_bytes():
+            raise NotAcceptedError(
+                f"{target}: {table} accepts {record} as of commit {commit}, and the file differs from that commit: "
+                "the comparison was rerun, so the maintainer must accept it again with the new commit"
+            )
+
+
+def _inhouse_path(target: str, stem: str) -> Path:
     """Return the accepted in-house spectrum of one product; raise NotAcceptedError if missing, failed or stale."""
     name = f"{stem}_R100.csv"
-    path = REDUCED / planet / "spectrum" / name
-    record = REDUCED / planet / "compare.json"
+    path = REDUCED / target / "spectrum" / name
+    record = REDUCED / target / "compare.json"
     if not path.exists() or not record.exists():
-        raise NotAcceptedError(f"{planet} {name}: not reduced")
+        raise NotAcceptedError(f"{target} {name}: {path} or {record} is missing: reduce {target} with the driver")
     rec = json.loads(record.read_text())
     if name not in rec.get("science_files", []):
-        raise NotAcceptedError(f"{planet} {name}: not in the science files of {record.name}")
-    if rec.get("pass_all") is not True:
-        raise NotAcceptedError(f"{planet} {name}: its comparison with the published spectrum did not pass")
+        raise NotAcceptedError(f"{target} {name}: not in the science files of {record}")
     groups = rec.get("groups") or {}
     unjudged = sorted({check for group in groups.values() for check in PASS_BAR_CHECKS - set(group.get("checks", {}))})
     if not groups or unjudged:
         raise NotAcceptedError(
-            f"{planet} {name}: {record.name} was not judged on {unjudged or sorted(PASS_BAR_CHECKS)} of the pass "
-            "bar: run the driver's compare.py for the planet again"
+            f"{target} {name}: {record.name} was not judged on {unjudged or sorted(PASS_BAR_CHECKS)} of the pass "
+            "bar: run the driver's compare.py for the target again"
         )
-    if rec.get("stage3_revision") != _driver_revision(planet):
+    if rec.get("pass_all") is not True:
+        failed = {
+            (det, check) for det, group in groups.items() for check, ok in group["checks"].items() if ok is not True
+        }
+        _check_accepted(target, record, failed)
+    if rec.get("stage3_revision") != _driver_revision(target):
         raise NotAcceptedError(
-            f"{planet} {name}: reduced under Stage 1-3 revision {rec.get('stage3_revision')}, the driver "
-            f"is at {_driver_revision(planet)}: reduce it again"
+            f"{target} {name}: reduced under Stage 1-3 revision {rec.get('stage3_revision')}, the driver "
+            f"is at {_driver_revision(target)}: reduce it again"
         )
     return path
 
@@ -179,7 +212,7 @@ def load(src: tuple[Any, ...]) -> Bins:
     Parameters
     ----------
     src : tuple
-        A source entry of `planets.PLANETS`: ("csv", repo path), ("inhouse", "<Planet>/<stem>") or
+        A source entry of `planets.PLANETS`: ("csv", repo path), ("inhouse", "<target>/<stem>") or
         (reader name, path under RAW, lowest wavelength, highest wavelength, bins kept).
 
     Returns
@@ -592,10 +625,15 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
     mie = p["mie"] if miri else None  # the Mie cloud is for the 10 um silicate band: no MIRI bin, no Mie cloud
     if p["mie"] and not miri:
         cuts.append("No MIRI bin is fitted, so the Mie cloud is off")
+    inhouse = {group for group, _, _, src in p["products"] if src[0] == "inhouse"}
+    origin = {
+        "reduced in house at R100": [g for g in products if g in inhouse],
+        "used as published": [g for g in products if g not in inhouse],
+    }
     header = [
         f"{p['label']}: groups {', '.join(products)}, {wl_all.min():.2f}-{wl_all.max():.2f} um, "
         "under the power-law cloud" + (f" plus {mie[0]} Mie." if mie else "."),
-        "NIRSpec and NIRCam from the in-house Eureka! R100 reduction; NIRISS SOSS and MIRI LRS as published.",
+        "Groups " + "; ".join(f"{how}: {', '.join(gs)}" for how, gs in origin.items() if gs) + ".",
         *cuts,
         "Generated by the survey builder; the rules are in the survey's methods.md.",
     ]
