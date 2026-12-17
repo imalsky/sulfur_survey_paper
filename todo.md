@@ -37,7 +37,9 @@ planets are deleted.
      passes of HAT-P-12b from raw data, checked against the record's first-pass files (its first-pass
      settings are not published); a trace-width series and trace check per visit, since exoTEDRF
      Stages 1-3 give the width screen nothing to read;
-   - an explicit review before accepting HD 189733b F322W2 and WASP-80b F444W.
+   - an explicit review before accepting HD 189733b F322W2 and WASP-80b F444W;
+   - NIRCam: the F322W2 pilot is done and its four choices are decided (`notes.md` "NIRCam pilot"). Owed: the
+     F444W pilot, then the templates in the driver.
 3. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
 4. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
@@ -85,3 +87,13 @@ planets are deleted.
 17. **Mass test (asked by an outside review):** a Fisher test with forward models of what a 1 sigma mass
     error does to S/O and the other results, WASP-39b first, then HD 189733b, HAT-P-26b and NGTS-2b. If the
     shift is not small against the posterior width, the fixed mass comes back to the maintainer.
+18. **WASP-166b red excess** (`errors_found.md` "Not explained yet"): the archive's rate files through the
+    published recipe and through ours, with the same masks and fit, to see which stage makes the +21 ppm past
+    4.6 um.
+19. **`nfiles 1` in the NIRSpec driver:** the median frame comes from the first file of a visit only. On NIRCam
+    that is a -25 ppm step. Owed: the size on WASP-166b and one G395H visit; if it moves depths, a setting
+    change with reruns.
+20. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
+    the error scaled by the scatter, starts an investigation and does not fail the visit. After the queue.
+21. **Injection into the raw ramps** (an outside review): a flat +200 ppm and a sloped spectrum with two
+    features added to WASP-166b and WASP-15b, recovered within 10 ppm and 5 ppm/um. The tool is being built.

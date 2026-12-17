@@ -366,6 +366,19 @@
     the baseline's 9 integrations, which is 9, 114, 31 and 7 integrations on the four visits [I]. The 9 is the
     record's Stage 5 file (`manual_clip [[None,9]]`, Zenodo 10055845); the paper's text says it trimmed the
     first 10 [M, `records/planet_papers/pdf/powell.txt`]. SOSS: as its baseline record.
+  - NIRCam choices closed on the WASP-39b F322W2 pilot (sizes in `notes.md` "NIRCam pilot"; every arm passes the
+    bar, so none is decided by it):
+    - No group-level background in Stage 1, as Ahrer et al. 2023 and the baseline record. Column by column adds
+      noise; row by row moves depths by amplifier, by up to 0.87 sigma.
+    - `poly_wavelength True` on F322W2: the Eureka! template's value and that of every public NIRCam control
+      file on disk, within 2.9 nm of the pipeline solution. F444W: checked against the pipeline array and one
+      stellar line before its first visit.
+    - The median-frame repair is off on NIRCam, which is Eureka! as released: there it changes the mean by
+      -1.9 ppm and harms one bin by 1.0 sigma. The gain-map repair stays on and changes nothing.
+    - Half-widths as the baseline record: 9 (F322W2) and 5 (F444W). The ERS record used 5 on F322W2
+      (`errors_found.md` item 11); 5 against 9 is 15 ppm rms.
+    - `nfiles` covers every file of the visit (the baseline's 4 and 100): with 1 the median frame comes from
+      the first file only, a step of -25 ppm here. `bg_row_by_row False` is written in every Stage 3 file.
   - MIRI acceptance: the light curves must match the baseline record stage by stage. The pass bar is
     reported and does not decide alone: from 5 to 10 um the published WASP-39b reductions differ pairwise by a
     median of 0.46 (Eureka!, SPARTA), 0.59 (Eureka!, Tiberius) and 0.48 sigma (SPARTA, Tiberius), and the four

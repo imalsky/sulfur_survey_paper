@@ -1,0 +1,354 @@
+=== 2026-12-16T14:31:33-08:00 arm sig10 stage 1 on CPUs 24-25 (2)
+S1 sig10: ramp_fit_max_cores 'half'  ->  removed (Eureka! 1.4 does not read it)
+S1 sig10: topdir /Users/megan/Documents/Code/ERS_NIRCam/ERS_NIRCam/  ->  topdir /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/
+S1 sig10: inputdir /Uncalibrated  ->  inputdir uncal/
+S1 sig10: outputdir /Stage1  ->  outputdir runs/sig10/Stage1/
+S1 sig10: added hide_plots True
+S1 sig10: added isplots_S1 1
+S1 sig10: added isplots_S3 1
+S1 sig10: added isplots_S4 1
+S1 sig10: added maximum_cores '2'
+S1 sig10: added ncpu 2
+S1 sig10: added minimum_sigclip_groups 10
+running Stage 1 of arm sig10 with 2 CPU(s), control file in /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/ecf/s1
+
+Starting Stage 1 Processing
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/uncal/
+  Found 4 data file(s) ending in 04103_*nrcalong_uncal.fits
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage1/S1_2026-12-16_nircam_wasp39b_run1/
+Copying S1 control file
+Starting file 1 of 4
+Jump detection with sigma clipping may be inaccurate for unevenly sampled ramps
+Jump detection with sigma clipping may be inaccurate for unevenly sampled ramps
+Starting file 2 of 4
+Jump detection with sigma clipping may be inaccurate for unevenly sampled ramps
+Jump detection with sigma clipping may be inaccurate for unevenly sampled ramps
+Starting file 3 of 4
+Jump detection with sigma clipping may be inaccurate for unevenly sampled ramps
+Jump detection with sigma clipping may be inaccurate for unevenly sampled ramps
+Starting file 4 of 4
+Jump detection with sigma clipping may be inaccurate for unevenly sampled ramps
+Jump detection with sigma clipping may be inaccurate for unevenly sampled ramps
+
+Total time (min): 12.78
+Saving Metadata
+STAGE_DONE sig10 1
+=== 2026-12-16T14:44:26-08:00 arm sig10 stage 1 done in 773 s, peak 2781 MB
+=== 2026-12-16T14:44:26-08:00 arm sig10 stage 2 on CPUs 24-25 (2)
+S2 sig10: skip_imprint_subtract True  ->  removed (Eureka! 1.4 does not read it)
+S2 sig10: skip_msa_flagging True  ->  removed (Eureka! 1.4 does not read it)
+S2 sig10: hide_plots False  ->  hide_plots True
+S2 sig10: topdir /data/JWST/wasp39b/nircam_f322w2/  ->  topdir /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/
+S2 sig10: inputdir S1/nrcalong  ->  inputdir runs/sig10/Stage1/S1_2026-12-16_nircam_wasp39b_run1/
+S2 sig10: outputdir /S2/nrcalong  ->  outputdir runs/sig10/Stage2/
+S2 sig10: added isplots_S1 1
+S2 sig10: added isplots_S3 1
+S2 sig10: added isplots_S4 1
+S2 sig10: added testing_S1 False
+running Stage 2 of arm sig10 with 2 CPU(s), control file in /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/ecf/s2
+
+Starting Stage 2 Reduction
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage1/S1_2026-12-16_nircam_wasp39b_run1/
+  Found 4 data file(s) ending in rateints.fits
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage2/S2_2026-12-16_nircam_wasp39b_run1/
+Copying S2 control file
+Starting file 1 of 4
+Starting file 2 of 4
+Starting file 3 of 4
+Starting file 4 of 4
+Saving Metadata
+
+Total time (min): 0.39
+STAGE_DONE sig10 2
+=== 2026-12-16T14:44:54-08:00 arm sig10 stage 2 done in 28 s, peak 4254 MB
+=== 2026-12-16T14:44:54-08:00 arm sig10 stage 3 on CPUs 24-25 (2)
+S3 sig10: ncpu 16  ->  ncpu 2
+S3 sig10: xwindow [4,1704]  ->  xwindow [4,1724]
+S3 sig10: isplots_S3 3  ->  isplots_S3 1
+S3 sig10: hide_plots False  ->  hide_plots True
+S3 sig10: topdir /data/JWST/wasp39b/nircam_f322w2  ->  topdir /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/
+S3 sig10: inputdir /S2/nrcalong  ->  inputdir runs/sig10/Stage2/S2_2026-12-16_nircam_wasp39b_run1/
+S3 sig10: outputdir /S3/nrcalong  ->  outputdir runs/sig10/Stage3/
+S3 sig10: added isplots_S1 1
+S3 sig10: added isplots_S4 1
+S3 sig10: added testing_S1 False
+S3 sig10: added poly_wavelength True
+S3 sig10: added bg_method std
+running Stage 3 of arm sig10 with 2 CPU(s), control file in /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/ecf/s3
+
+Starting Stage 3 Reduction
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage2/S2_2026-12-16_nircam_wasp39b_run1/
+  Found 4 data file(s) ending in calints.fits
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage3/S3_2026-12-16_nircam_wasp39b_run1/ap9_bg14/
+Using ap=9, bg=14, expand=1
+Copying S3 control file
+Starting batch 1 of 1 with 4 files
+  Reading file 1...  Reading file 2...  Reading file 3...  Reading file 4...
+  Concatenating files...
+  Masking NaNs/infs in data arrays...
+    FLUX has 582306 NaNs/infs, which is 1.54% of all pixels.
+    ERR has 582306 NaNs/infs, which is 1.54% of all pixels.
+    V0 has 582306 NaNs/infs, which is 1.54% of all pixels.
+  Locating source position...
+    Source position on detector is row 31.
+  Converting from data numbers per second (DN/s) to electrons...
+  Automatically getting reference files...
+  Computing clean median frame...
+  Correcting curvature and bringing the trace to the center of the detector...
+    Correcting the wavelength solution...
+    Correcting the curvature over all integrations...
+    Updating src_ypos to new center, row 29...
+  Performing background outlier rejection...
+    Flagged 0.001567% of pixels as bad.
+  Performing CxC background subtraction...
+  0%|          | 0/366 [00:00<?, ?it/s]  0%|          | 1/366 [00:00<00:49,  7.34it/s]  1%|          | 3/366 [00:00<00:30, 12.09it/s]  1%|▏         | 5/366 [00:00<00:27, 13.25it/s]  2%|▏         | 7/366 [00:00<00:26, 13.32it/s]  2%|▏         | 9/366 [00:00<00:26, 13.58it/s]  3%|▎         | 11/366 [00:00<00:27, 13.02it/s]  4%|▎         | 13/366 [00:01<00:29, 12.11it/s]  4%|▍         | 15/366 [00:01<00:29, 11.76it/s]  5%|▍         | 17/366 [00:01<00:29, 11.66it/s]  5%|▌         | 19/366 [00:01<00:30, 11.47it/s]  6%|▌         | 21/366 [00:01<00:26, 12.94it/s]  6%|▋         | 23/366 [00:01<00:25, 13.45it/s]  7%|▋         | 25/366 [00:01<00:25, 13.56it/s]  7%|▋         | 27/366 [00:02<00:25, 13.21it/s]  8%|▊         | 29/366 [00:02<00:27, 12.33it/s]  8%|▊         | 31/366 [00:02<00:27, 12.09it/s]  9%|▉         | 33/366 [00:02<00:28, 11.76it/s] 10%|▉         | 35/366 [00:02<00:28, 11.52it/s] 10%|█         | 38/366 [00:03<00:24, 13.15it/s] 11%|█         | 40/366 [00:03<00:25, 12.57it/s] 11%|█▏        | 42/366 [00:03<00:26, 12.22it/s] 12%|█▏        | 44/366 [00:03<00:24, 13.00it/s] 13%|█▎        | 46/366 [00:03<00:23, 13.48it/s] 13%|█▎        | 48/366 [00:03<00:23, 13.60it/s] 14%|█▎        | 50/366 [00:03<00:23, 13.71it/s] 14%|█▍        | 52/366 [00:04<00:22, 13.97it/s] 15%|█▍        | 54/366 [00:04<00:22, 13.94it/s] 15%|█▌        | 56/366 [00:04<00:22, 14.06it/s] 16%|█▌        | 58/366 [00:04<00:21, 14.34it/s] 16%|█▋        | 60/366 [00:04<00:21, 14.41it/s] 17%|█▋        | 62/366 [00:04<00:21, 14.26it/s] 17%|█▋        | 64/366 [00:04<00:21, 14.21it/s] 18%|█▊        | 66/366 [00:05<00:20, 14.46it/s] 19%|█▊        | 68/366 [00:05<00:20, 14.21it/s] 19%|█▉        | 70/366 [00:05<00:20, 14.46it/s] 20%|█▉        | 72/366 [00:05<00:20, 14.34it/s] 20%|██        | 74/366 [00:05<00:20, 14.17it/s] 21%|██        | 76/366 [00:05<00:20, 14.32it/s] 21%|██▏       | 78/366 [00:05<00:20, 14.07it/s] 22%|██▏       | 80/366 [00:06<00:20, 14.05it/s] 22%|██▏       | 82/366 [00:06<00:20, 14.18it/s] 23%|██▎       | 84/366 [00:06<00:19, 14.27it/s] 23%|██▎       | 86/366 [00:06<00:19, 14.03it/s] 24%|██▍       | 88/366 [00:06<00:19, 14.04it/s] 25%|██▍       | 90/366 [00:06<00:19, 14.09it/s] 25%|██▌       | 92/366 [00:06<00:19, 14.22it/s] 26%|██▌       | 94/366 [00:07<00:19, 14.08it/s] 26%|██▌       | 96/366 [00:07<00:19, 14.19it/s] 27%|██▋       | 98/366 [00:07<00:19, 14.05it/s] 27%|██▋       | 100/366 [00:07<00:18, 14.06it/s] 28%|██▊       | 102/366 [00:07<00:18, 14.12it/s] 28%|██▊       | 104/366 [00:07<00:18, 14.15it/s] 29%|██▉       | 106/366 [00:07<00:18, 14.18it/s] 30%|██▉       | 108/366 [00:08<00:18, 14.19it/s] 30%|███       | 110/366 [00:08<00:18, 14.21it/s] 31%|███       | 112/366 [00:08<00:17, 14.44it/s] 31%|███       | 114/366 [00:08<00:17, 14.26it/s] 32%|███▏      | 116/366 [00:08<00:17, 14.24it/s] 32%|███▏      | 118/366 [00:08<00:17, 14.38it/s] 33%|███▎      | 120/366 [00:08<00:17, 14.24it/s] 33%|███▎      | 122/366 [00:08<00:17, 14.20it/s] 34%|███▍      | 124/366 [00:09<00:17, 14.17it/s] 34%|███▍      | 126/366 [00:09<00:16, 14.44it/s] 35%|███▍      | 128/366 [00:09<00:16, 14.49it/s] 36%|███▌      | 130/366 [00:09<00:16, 14.34it/s] 36%|███▌      | 132/366 [00:09<00:16, 14.39it/s] 37%|███▋      | 134/366 [00:09<00:16, 14.31it/s] 37%|███▋      | 136/366 [00:09<00:16, 14.20it/s] 38%|███▊      | 138/366 [00:10<00:16, 14.14it/s] 38%|███▊      | 140/366 [00:10<00:15, 14.17it/s] 39%|███▉      | 142/366 [00:10<00:15, 14.20it/s] 39%|███▉      | 144/366 [00:10<00:15, 14.22it/s] 40%|███▉      | 146/366 [00:10<00:15, 14.14it/s] 40%|████      | 148/366 [00:10<00:15, 14.12it/s] 41%|████      | 150/366 [00:10<00:15, 14.16it/s] 42%|████▏     | 152/366 [00:11<00:14, 14.27it/s] 42%|████▏     | 154/366 [00:11<00:15, 13.90it/s] 43%|████▎     | 156/366 [00:11<00:15, 13.44it/s] 43%|████▎     | 158/366 [00:11<00:15, 13.85it/s] 44%|████▎     | 160/366 [00:11<00:14, 13.86it/s] 44%|████▍     | 162/366 [00:11<00:14, 14.00it/s] 45%|████▍     | 164/366 [00:11<00:14, 14.06it/s] 45%|████▌     | 166/366 [00:12<00:13, 14.32it/s] 46%|████▌     | 168/366 [00:12<00:14, 13.99it/s] 46%|████▋     | 170/366 [00:12<00:14, 13.95it/s] 47%|████▋     | 172/366 [00:12<00:13, 13.87it/s] 48%|████▊     | 174/366 [00:12<00:13, 13.96it/s] 48%|████▊     | 176/366 [00:12<00:13, 14.23it/s] 49%|████▊     | 178/366 [00:12<00:13, 14.14it/s] 49%|████▉     | 180/366 [00:13<00:12, 14.38it/s] 50%|████▉     | 182/366 [00:13<00:12, 14.33it/s] 50%|█████     | 184/366 [00:13<00:12, 14.26it/s] 51%|█████     | 186/366 [00:13<00:12, 14.25it/s] 51%|█████▏    | 188/366 [00:13<00:12, 14.33it/s] 52%|█████▏    | 190/366 [00:13<00:12, 14.07it/s] 52%|█████▏    | 192/366 [00:13<00:12, 13.91it/s] 53%|█████▎    | 194/366 [00:14<00:12, 14.05it/s] 54%|█████▎    | 196/366 [00:14<00:11, 14.22it/s] 54%|█████▍    | 198/366 [00:14<00:11, 14.32it/s] 55%|█████▍    | 200/366 [00:14<00:11, 14.19it/s] 55%|█████▌    | 202/366 [00:14<00:11, 14.36it/s] 56%|█████▌    | 204/366 [00:14<00:11, 13.90it/s] 56%|█████▋    | 206/366 [00:14<00:11, 14.22it/s] 57%|█████▋    | 208/366 [00:15<00:11, 14.05it/s] 57%|█████▋    | 210/366 [00:15<00:11, 14.18it/s] 58%|█████▊    | 212/366 [00:15<00:10, 14.04it/s] 58%|█████▊    | 214/366 [00:15<00:10, 13.91it/s] 59%|█████▉    | 216/366 [00:15<00:10, 13.98it/s] 60%|█████▉    | 218/366 [00:15<00:10, 14.03it/s] 60%|██████    | 220/366 [00:15<00:10, 14.01it/s] 61%|██████    | 222/366 [00:16<00:10, 14.03it/s] 61%|██████    | 224/366 [00:16<00:10, 14.10it/s] 62%|██████▏   | 226/366 [00:16<00:09, 14.02it/s] 62%|██████▏   | 228/366 [00:16<00:09, 14.05it/s] 63%|██████▎   | 230/366 [00:16<00:09, 14.10it/s] 63%|██████▎   | 232/366 [00:16<00:09, 14.13it/s] 64%|██████▍   | 234/366 [00:16<00:09, 14.26it/s] 64%|██████▍   | 236/366 [00:17<00:09, 14.00it/s] 65%|██████▌   | 238/366 [00:17<00:09, 14.17it/s] 66%|██████▌   | 240/366 [00:17<00:09, 13.76it/s] 66%|██████▌   | 242/366 [00:17<00:08, 13.90it/s] 67%|██████▋   | 244/366 [00:17<00:08, 13.78it/s] 67%|██████▋   | 246/366 [00:17<00:08, 13.64it/s] 68%|██████▊   | 248/366 [00:17<00:08, 13.79it/s] 68%|██████▊   | 250/366 [00:18<00:08, 14.02it/s] 69%|██████▉   | 252/366 [00:18<00:08, 13.83it/s] 69%|██████▉   | 254/366 [00:18<00:08, 14.00it/s] 70%|██████▉   | 256/366 [00:18<00:08, 13.75it/s] 70%|███████   | 258/366 [00:18<00:07, 14.02it/s] 71%|███████   | 260/366 [00:18<00:07, 13.78it/s] 72%|███████▏  | 262/366 [00:18<00:07, 13.87it/s] 72%|███████▏  | 264/366 [00:19<00:07, 13.85it/s] 73%|███████▎  | 266/366 [00:19<00:07, 13.80it/s] 73%|███████▎  | 268/366 [00:19<00:07, 13.84it/s] 74%|███████▍  | 270/366 [00:19<00:06, 13.92it/s] 74%|███████▍  | 272/366 [00:19<00:06, 14.07it/s] 75%|███████▍  | 274/366 [00:19<00:06, 13.97it/s] 75%|███████▌  | 276/366 [00:19<00:06, 13.98it/s] 76%|███████▌  | 278/366 [00:20<00:06, 14.20it/s] 77%|███████▋  | 280/366 [00:20<00:06, 13.99it/s] 77%|███████▋  | 282/366 [00:20<00:05, 14.05it/s] 78%|███████▊  | 284/366 [00:20<00:05, 13.96it/s] 78%|███████▊  | 286/366 [00:20<00:05, 13.96it/s] 79%|███████▊  | 288/366 [00:20<00:05, 14.01it/s] 79%|███████▉  | 290/366 [00:20<00:05, 14.02it/s] 80%|███████▉  | 292/366 [00:21<00:05, 14.07it/s] 80%|████████  | 294/366 [00:21<00:05, 14.06it/s] 81%|████████  | 296/366 [00:21<00:04, 14.04it/s] 81%|████████▏ | 298/366 [00:21<00:04, 13.99it/s] 82%|████████▏ | 300/366 [00:21<00:04, 14.17it/s] 83%|████████▎ | 302/366 [00:21<00:04, 14.06it/s] 83%|████████▎ | 304/366 [00:21<00:04, 14.15it/s] 84%|████████▎ | 306/366 [00:22<00:04, 13.98it/s] 84%|████████▍ | 308/366 [00:22<00:04, 14.21it/s] 85%|████████▍ | 310/366 [00:22<00:03, 14.05it/s] 85%|████████▌ | 312/366 [00:22<00:03, 13.81it/s] 86%|████████▌ | 314/366 [00:22<00:03, 13.71it/s] 86%|████████▋ | 316/366 [00:22<00:03, 14.01it/s] 87%|████████▋ | 318/366 [00:22<00:03, 14.06it/s] 87%|████████▋ | 320/366 [00:23<00:03, 13.91it/s] 88%|████████▊ | 322/366 [00:23<00:03, 13.97it/s] 89%|████████▊ | 324/366 [00:23<00:02, 14.18it/s] 89%|████████▉ | 326/366 [00:23<00:02, 14.30it/s] 90%|████████▉ | 328/366 [00:23<00:02, 14.32it/s] 90%|█████████ | 330/366 [00:23<00:02, 14.17it/s] 91%|█████████ | 332/366 [00:23<00:02, 14.35it/s] 91%|█████████▏| 334/366 [00:24<00:02, 14.00it/s] 92%|█████████▏| 336/366 [00:24<00:02, 13.97it/s] 92%|█████████▏| 338/366 [00:24<00:01, 14.03it/s] 93%|█████████▎| 340/366 [00:24<00:01, 14.02it/s] 93%|█████████▎| 342/366 [00:24<00:01, 14.29it/s] 94%|█████████▍| 344/366 [00:24<00:01, 14.29it/s] 95%|█████████▍| 346/366 [00:24<00:01, 14.05it/s] 95%|█████████▌| 348/366 [00:25<00:01, 14.29it/s] 96%|█████████▌| 350/366 [00:25<00:01, 14.10it/s] 96%|█████████▌| 352/366 [00:25<00:00, 14.16it/s] 97%|█████████▋| 354/366 [00:25<00:00, 14.02it/s] 97%|█████████▋| 356/366 [00:25<00:00, 14.11it/s] 98%|█████████▊| 358/366 [00:25<00:00, 13.98it/s] 98%|█████████▊| 360/366 [00:25<00:00, 14.10it/s] 99%|█████████▉| 362/366 [00:26<00:00, 13.94it/s] 99%|█████████▉| 364/366 [00:26<00:00, 14.18it/s]100%|██████████| 366/366 [00:26<00:00, 14.10it/s]100%|██████████| 366/366 [00:26<00:00, 13.89it/s]
+  Extracting aperture region...
+  Computing standard spectrum...
+  Performing optimal spectral extraction...
+  0%|          | 0/366 [00:00<?, ?it/s]  1%|▏         | 5/366 [00:00<00:10, 35.33it/s]  3%|▎         | 11/366 [00:00<00:08, 41.62it/s]  5%|▍         | 18/366 [00:00<00:06, 52.08it/s]  7%|▋         | 24/366 [00:00<00:07, 48.48it/s]  8%|▊         | 29/366 [00:00<00:08, 41.45it/s] 10%|▉         | 35/366 [00:00<00:07, 43.00it/s] 11%|█         | 41/366 [00:00<00:07, 46.18it/s] 13%|█▎        | 46/366 [00:01<00:07, 45.33it/s] 15%|█▍        | 54/366 [00:01<00:06, 51.71it/s] 16%|█▋        | 60/366 [00:01<00:05, 52.46it/s] 18%|█▊        | 67/366 [00:01<00:05, 55.56it/s] 20%|██        | 74/366 [00:01<00:06, 42.37it/s] 23%|██▎       | 83/366 [00:01<00:06, 40.84it/s] 26%|██▌       | 94/366 [00:01<00:05, 51.63it/s] 28%|██▊       | 101/366 [00:02<00:05, 52.12it/s] 30%|██▉       | 108/366 [00:02<00:04, 55.01it/s] 31%|███       | 114/366 [00:02<00:04, 55.78it/s] 33%|███▎      | 120/366 [00:02<00:04, 52.96it/s] 34%|███▍      | 126/366 [00:02<00:04, 52.77it/s] 36%|███▌      | 132/366 [00:02<00:04, 50.72it/s] 38%|███▊      | 138/366 [00:02<00:05, 42.46it/s] 39%|███▉      | 143/366 [00:03<00:05, 39.28it/s] 42%|████▏     | 152/366 [00:03<00:05, 37.04it/s] 44%|████▍     | 161/366 [00:03<00:04, 42.16it/s] 45%|████▌     | 166/366 [00:03<00:04, 43.40it/s] 47%|████▋     | 171/366 [00:03<00:04, 44.27it/s] 49%|████▊     | 178/366 [00:03<00:03, 48.58it/s] 51%|█████     | 185/366 [00:03<00:03, 46.20it/s] 52%|█████▏    | 192/366 [00:04<00:03, 49.48it/s] 54%|█████▍    | 198/366 [00:04<00:03, 49.63it/s] 56%|█████▌    | 204/366 [00:04<00:03, 44.50it/s] 58%|█████▊    | 211/366 [00:04<00:03, 49.18it/s] 59%|█████▉    | 217/366 [00:04<00:02, 49.72it/s] 61%|██████    | 224/366 [00:04<00:02, 48.60it/s] 63%|██████▎   | 229/366 [00:04<00:02, 47.67it/s] 64%|██████▍   | 235/366 [00:05<00:02, 44.57it/s] 66%|██████▌   | 241/366 [00:05<00:02, 46.57it/s] 67%|██████▋   | 246/366 [00:05<00:02, 45.20it/s] 69%|██████▉   | 252/366 [00:05<00:02, 48.67it/s] 70%|███████   | 257/366 [00:05<00:02, 45.89it/s] 72%|███████▏  | 262/366 [00:05<00:02, 43.52it/s] 73%|███████▎  | 268/366 [00:05<00:02, 47.13it/s] 75%|███████▍  | 273/366 [00:05<00:01, 47.12it/s] 76%|███████▌  | 278/366 [00:05<00:01, 46.99it/s] 77%|███████▋  | 283/366 [00:06<00:01, 46.08it/s] 79%|███████▉  | 290/366 [00:06<00:01, 46.47it/s] 81%|████████  | 297/366 [00:06<00:01, 48.94it/s] 84%|████████▎ | 306/366 [00:06<00:01, 56.56it/s] 86%|████████▌ | 313/366 [00:06<00:00, 59.90it/s] 87%|████████▋ | 320/366 [00:06<00:00, 59.90it/s] 89%|████████▉ | 327/366 [00:06<00:00, 61.25it/s] 91%|█████████▏| 334/366 [00:06<00:00, 57.37it/s] 93%|█████████▎| 342/366 [00:07<00:00, 53.53it/s] 96%|█████████▌| 350/366 [00:07<00:00, 59.43it/s] 98%|█████████▊| 357/366 [00:07<00:00, 54.25it/s] 99%|█████████▉| 363/366 [00:07<00:00, 54.31it/s]100%|██████████| 366/366 [00:07<00:00, 48.83it/s]
+Stage 3 MAD = 4051 ppm
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage3/S3_2026-12-16_nircam_wasp39b_run1/ap9_bg14/S3_nircam_wasp39b_ap9_bg14_SpecData.h5
+Generating figures
+
+Total time (min): 0.93
+STAGE_DONE sig10 3
+=== 2026-12-16T14:45:54-08:00 arm sig10 stage 3 done in 60 s, peak 4829 MB
+=== 2026-12-16T14:45:54-08:00 arm sig10 stage 4 on CPUs 24-25 (2)
+S4 sig10: wave_input /Volumes/emay_data/JWST/data_synthesis/SPECTRAL_BINNING/R100/NIRCam_F322W2/bins_scale1.txt  ->  wave_input /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/ecf/s4/wave_input.txt
+S4 sig10: inst_filter F322W2  ->  filter F322W2
+S4 sig10: exotic_ld_direc /Users/mayem1/Documents/ReferenceData/exotic-ld_data/  ->  exotic_ld_direc /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/reduction_reference_files/exotic_ld_data/
+S4 sig10: isplots_S4 3  ->  isplots_S4 1
+S4 sig10: topdir /Volumes/emay_data/JWST/data_synthesis/  ->  topdir /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/
+S4 sig10: inputdir /DATA/NIRCam_F322W2/20220916_RAW/  ->  inputdir runs/sig10/Stage3/S3_2026-12-16_nircam_wasp39b_run1/
+S4 sig10: outputdir /EUREKA_SLC_REDUCTIONS/NIRCam_F322W2/R100/S4/  ->  outputdir runs/sig10/Stage4/
+S4 sig10: format eureka_nometa  ->  data_format eureka
+S4 sig10: data_inst nircam  ->  dropped (1.4 reads it from the Stage 3 file)
+S4 sig10: added isplots_S1 1
+S4 sig10: added isplots_S3 1
+S4 sig10: added testing_S1 False
+S4 sig10: added mad_sigma None
+running Stage 4 of arm sig10 with 2 CPU(s), control file in /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/ecf/s4
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage3/S3_2026-12-16_nircam_wasp39b_run1/ap9_bg14/S3_nircam_wasp39b_ap9_bg14_SpecData.h5
+
+Starting Stage 4: Generate Light Curves
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage3/S3_2026-12-16_nircam_wasp39b_run1/ap9_bg14/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage4/S4_2026-12-16_nircam_wasp39b_run1/ap9_bg14/
+Copying S4 control file
+Loading S3 save file:
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage3/S3_2026-12-16_nircam_wasp39b_run1/ap9_bg14/S3_nircam_wasp39b_ap9_bg14_SpecData.h5
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage3/S3_2026-12-16_nircam_wasp39b_run1/ap9_bg14/S3_nircam_wasp39b_ap9_bg14_SpecData.h5
+WARNING: The selected meta.wave_min (2.4) is smaller than the shortest wavelength (2.404601896420547)!!
+  If you want to use wavelengths shorter than 2.404601896420547, you will need to decrease your xwindow lower limit in Stage 3.
+WARNING: The selected meta.wave_max (4.22) is larger than the longest wavelength (4.076102452876193)!!
+  If you want to use wavelengths longer than 4.076102452876193, you will need to increase your xwindow upper limit in Stage 3.
+  Using input file to create 49 channels.
+Computing drift/jitter
+  0%|          | 0/366 [00:00<?, ?it/s] 13%|█▎        | 47/366 [00:00<00:00, 469.47it/s] 26%|██▌       | 95/366 [00:00<00:00, 470.73it/s] 40%|███▉      | 145/366 [00:00<00:00, 482.51it/s] 54%|█████▎    | 196/366 [00:00<00:00, 490.43it/s] 67%|██████▋   | 246/366 [00:00<00:00, 491.50it/s] 81%|████████  | 296/366 [00:00<00:00, 490.21it/s] 95%|█████████▍| 346/366 [00:00<00:00, 490.59it/s]100%|██████████| 366/366 [00:00<00:00, 487.89it/s]
+Stage 4 MAD = 4035.96 ppm
+Generating light curves
+  Bandpass 0 = 2.420 - 2.445
+    indices 17 - 42, 26 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 1000 ppm
+  Bandpass 1 = 2.445 - 2.470
+    indices 43 - 68, 26 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 929 ppm
+  Bandpass 2 = 2.470 - 2.496
+    indices 69 - 95, 27 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 968 ppm
+  Bandpass 3 = 2.496 - 2.522
+    indices 96 - 122, 27 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 864 ppm
+  Bandpass 4 = 2.522 - 2.548
+    indices 123 - 149, 27 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 895 ppm
+  Bandpass 5 = 2.548 - 2.574
+    indices 150 - 176, 27 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 933 ppm
+  Bandpass 6 = 2.574 - 2.600
+    indices 177 - 204, 28 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 873 ppm
+  Bandpass 7 = 2.600 - 2.627
+    indices 205 - 232, 28 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 779 ppm
+  Bandpass 8 = 2.627 - 2.654
+    indices 233 - 260, 28 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 823 ppm
+  Bandpass 9 = 2.654 - 2.681
+    indices 261 - 288, 28 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 811 ppm
+  Bandpass 10 = 2.681 - 2.709
+    indices 289 - 317, 29 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 770 ppm
+  Bandpass 11 = 2.709 - 2.737
+    indices 318 - 346, 29 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 795 ppm
+  Bandpass 12 = 2.737 - 2.765
+    indices 347 - 375, 29 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 752 ppm
+  Bandpass 13 = 2.765 - 2.793
+    indices 376 - 404, 29 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 895 ppm
+  Bandpass 14 = 2.793 - 2.822
+    indices 405 - 434, 30 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 789 ppm
+  Bandpass 15 = 2.822 - 2.851
+    indices 435 - 464, 30 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 705 ppm
+  Bandpass 16 = 2.851 - 2.880
+    indices 465 - 494, 30 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 750 ppm
+  Bandpass 17 = 2.880 - 2.910
+    indices 495 - 525, 31 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 731 ppm
+  Bandpass 18 = 2.910 - 2.940
+    indices 526 - 556, 31 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 653 ppm
+  Bandpass 19 = 2.940 - 2.970
+    indices 557 - 587, 31 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 777 ppm
+  Bandpass 20 = 2.970 - 3.000
+    indices 588 - 618, 31 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 709 ppm
+  Bandpass 21 = 3.000 - 3.031
+    indices 619 - 650, 32 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 861 ppm
+  Bandpass 22 = 3.031 - 3.062
+    indices 651 - 682, 32 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 633 ppm
+  Bandpass 23 = 3.062 - 3.093
+    indices 683 - 714, 32 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 725 ppm
+  Bandpass 24 = 3.093 - 3.126
+    indices 715 - 747, 33 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 782 ppm
+  Bandpass 25 = 3.126 - 3.158
+    indices 748 - 780, 33 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 724 ppm
+  Bandpass 26 = 3.158 - 3.190
+    indices 781 - 813, 33 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 745 ppm
+  Bandpass 27 = 3.190 - 3.223
+    indices 814 - 847, 34 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 683 ppm
+  Bandpass 28 = 3.223 - 3.256
+    indices 848 - 881, 34 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 669 ppm
+  Bandpass 29 = 3.256 - 3.289
+    indices 882 - 915, 34 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 731 ppm
+  Bandpass 30 = 3.289 - 3.323
+    indices 916 - 950, 35 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 613 ppm
+  Bandpass 31 = 3.323 - 3.358
+    indices 951 - 985, 35 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 660 ppm
+  Bandpass 32 = 3.358 - 3.392
+    indices 986 - 1020, 35 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 729 ppm
+  Bandpass 33 = 3.392 - 3.427
+    indices 1021 - 1056, 36 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 662 ppm
+  Bandpass 34 = 3.427 - 3.462
+    indices 1057 - 1092, 36 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 707 ppm
+  Bandpass 35 = 3.462 - 3.497
+    indices 1093 - 1128, 36 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 659 ppm
+  Bandpass 36 = 3.497 - 3.533
+    indices 1129 - 1165, 37 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 734 ppm
+  Bandpass 37 = 3.533 - 3.570
+    indices 1166 - 1202, 37 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 705 ppm
+  Bandpass 38 = 3.570 - 3.606
+    indices 1203 - 1239, 37 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 688 ppm
+  Bandpass 39 = 3.606 - 3.643
+    indices 1240 - 1277, 38 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 692 ppm
+  Bandpass 40 = 3.643 - 3.680
+    indices 1278 - 1315, 38 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 701 ppm
+  Bandpass 41 = 3.680 - 3.718
+    indices 1316 - 1353, 38 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 706 ppm
+  Bandpass 42 = 3.718 - 3.756
+    indices 1354 - 1392, 39 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 732 ppm
+  Bandpass 43 = 3.756 - 3.794
+    indices 1393 - 1431, 39 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 734 ppm
+  Bandpass 44 = 3.794 - 3.833
+    indices 1432 - 1471, 40 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 746 ppm
+  Bandpass 45 = 3.833 - 3.872
+    indices 1472 - 1511, 40 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 614 ppm
+  Bandpass 46 = 3.872 - 3.912
+    indices 1512 - 1551, 40 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 754 ppm
+  Bandpass 47 = 3.912 - 3.952
+    indices 1552 - 1592, 41 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 730 ppm
+  Bandpass 48 = 3.952 - 4.025
+    indices 1593 - 1666, 74 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 824 ppm
+Computing ExoTiC limb-darkening coefficients...
+Saving results...
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage4/S4_2026-12-16_nircam_wasp39b_run1/ap9_bg14/S4_nircam_wasp39b_ap9_bg14_SpecData.h5
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/sig10/Stage4/S4_2026-12-16_nircam_wasp39b_run1/ap9_bg14/S4_nircam_wasp39b_ap9_bg14_LCData.h5
+
+Total time (min): 0.49
+STAGE_DONE sig10 4
+=== 2026-12-16T14:46:29-08:00 arm sig10 stage 4 done in 35 s, peak 4848 MB

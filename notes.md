@@ -406,6 +406,13 @@ For the retrieval method. The settled choices are in `extensive_methods.md` "Dec
     398-628 ppm at the coldest corner of the prior [I, the review's numbers]. Corrected in `24eec2b`, which limits
     the claim (`notes.md` "Referee pass through the methods and the open decisions").
 
+- **The visit table's predicted mid-transit is not good enough for contacts**
+  - **What:** `records/planet_selection/new_mode_visits/visits.csv` propagates the archive ephemeris; for
+    WASP-39b F322W2 its mid-transit is 21 min after the T0 of Carter et al. 2024 [M]. The first comparisons of
+    the NIRCam pilot took their in-transit phases from it.
+  - **Changes a result?** No. The table is used for coverage only; the pilot's comparisons were rerun with the
+    paper's orbit, and the old column list is kept as `column_depths_record_oldT0.log`.
+
 ## Reduction checks: results
 
 The measured results behind `methods.md` and `extensive_methods.md`, one entry per check; an entry is named
@@ -955,6 +962,47 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     the mode: it was one visit, WASP-39b 1366/4, whose band SOSS, F322W2 and G395H cover (`methods.md`
     "Data"). No full 293-channel run was made. The per-channel question is not PRISM's alone: the ramp rule is
     for every mode, so it stays open for MIRI and NIRCam (`todo.md` item 2).
+- **NIRCam pilot: WASP-39b F322W2 (1366/2) from raw data against the ERS record (Zenodo 10161743)** [M,
+  `records/reduction_checks/baseline_nircam/pilot_f322w2/`: `scripts/`, `logs/`, `results/`]. Eureka! 1.4 with the
+  ERS control files, Stages 1-4 from the uncal files; depths by least squares on the record's 49 bins with the
+  orbit and limb darkening of Carter et al. 2024. The same fit on the record's own light curves returns its
+  table to +1.0 ppm in the mean and 1.7 ppm rms (`lsq_record.log`).
+  - Result: ours minus the record -14.3 ppm in the mean, 39.7 ppm rms. By the pass bar's statistics: offset
+    -13.2 ppm, median 0.18 sigma, no bin beyond 2 sigma, error ratio 1.05 (`results/lsq_replica.csv`). Every arm
+    below passes the same statistics (median 0.13 to 0.22 sigma), so the bar decides none of the choices.
+  - One setting at a time, depth step against the replica as mean, rms and largest bin (`steps_*.log`):
+    - gain-map repair: 0 (the current gain file is uniform on this detector);
+    - gain-map and median-frame repairs: -1.9, 11.6, -81 ppm (-1.03 sigma at 3.206 um);
+    - `dqmask True`: 0 (jwst 2.0.1 already sets DO_NOT_USE pixels to NaN);
+    - `bg_method mean` +0.3, 0.7; `bg_hw 13` +1.8, 3.9, +12 ppm;
+    - `nfiles 1` (the median frame from the first file only) against 4: -24.7, 5.7, -31 ppm (-0.43 sigma);
+    - pipeline wavelengths against the record's cubic: -1.9, 32.9, -63 ppm (-0.80 sigma);
+    - no flat: +2.9, 4.0; `spec_hw 5` against 9: -2.9, 15.2, +34 ppm (0.37 sigma);
+    - `minimum_sigclip_groups 10` against 100: 0.0, 2.5, +10 ppm;
+    - a 30 min start trim: +6.3, 10.0, +36 ppm (0.45 sigma); MPS-ATLAS set 1 limb darkening: -22.9, 3.4.
+  - Group-level background in Stage 1 (the record used none): column by column -9.2, 15.4 ppm, with the
+    white-light scatter at 418 against 404 ppm; with row by row added -28.1, 19.5, -71 ppm (-0.87 sigma),
+    scatter 332 ppm. 89 to 95 % of the mean square of either step lies between amplifiers
+    (`steps_item1.log`): the row levels come from columns 1724-2043, in one amplifier, where the trace still shows.
+  - The median-frame repair harms one bin on this mode: pixel (838, row 34) is unflagged and a stable 9 % above
+    its neighbours. The repaired test clips it from the median frame, and the column's flux relative to its
+    neighbours then differs out of and in transit (0.9895 and 0.9949; 1.0115 and 1.0126 without the repair)
+    (`both_column838.log`).
+  - What the record did that its control file and paper do not say: half-width 5 (`errors_found.md` item 11),
+    a flat equal to 1 and gain file 0056, the references of late 2022. With those three the absolute flux
+    agrees to 0.7 % (ratio 0.805 without) [M for the aperture; I for the references, since jwst 2.0.1 cannot
+    run that context].
+  - Cause of the depth differences: flagged pixels. The record kept DO_NOT_USE pixels (Ahrer et al. 2023 mask
+    only NaN pixels in the long-wave channel); jwst 2.0.1 sets them to NaN. Leaving out the 351 columns with
+    such a pixel in the aperture takes the rms from 40.4 to 29.1 ppm; leaving out 38 random columns gives 39.4
+    to 41.2 ppm (`steps_controls.log`). With the record's three settings and the 38 most discrepant columns left
+    out of both, 16.9 ppm rms and 0.36 sigma at most (`steps_era_excl.log`). That 17 ppm is not explained.
+  - Pipeline wavelengths (specwcs_0259) minus the record's cubic: -0.3 nm at column 4 to -2.9 nm at column 1100
+    (`wave_check.log`).
+  - A Stage 1 `bg_row_by_row True` turns the broken Stage 3 row-by-row step on (`errors_found.md` item 14).
+  - Verdict: worked, and the four open choices are decided (`extensive_methods.md` "Where a setting comes from").
+    Limits: one visit; the record holds no Stage 1-2 products; the F444W pilot is not run. Open from it:
+    `nfiles 1` is also the driver's NIRSpec setting (`todo.md`).
 - **NIRCam replicas, Stage 4 only** [M, `records/reduction_checks/baseline_nircam/`]: the record's own Stage 4
   control file under Eureka! 1.4, on the record's Stage 3 spectra, one core.
   - F322W2, WASP-39b (Zenodo 10161743, 49 channels at R = 100, 366 integrations): flux identical on all 17,912

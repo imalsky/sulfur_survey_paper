@@ -1,0 +1,1291 @@
+Early Release Science of the exoplanet WASP-39b
+with JWST NIRCam
+Eva-Maria Ahrer 1,2, Kevin B. Stevenson3, Megan Mansfield4,5, Sarah E. Moran6, Jonathan
+Brande7, Giuseppe Morello8,9,10, Catriona A. Murray 11, Nikolay K. Nikolov12, Dominique J.
+M. Petit dit de la Roche13, Everett Schlawin4, Peter J. Wheatley1,2, Sebastian Zieba14,15,
+Natasha E. Batalha16, Mario Damiano17, Jayesh M Goyal18, Monika Lendl13, Joshua D.
+Lothringer19, Sagnick Mukherjee20, Kazumasa Ohno20, Natalie M. Batalha20,21, Matthew P.
+Battley2,1, Jacob L. Bean22, Thomas G. Beatty23, Björn Benneke24, Zachory K.
+Berta-Thompson11, Aarynn L. Carter 20, Patricio E. Cubillos25,26, Tansu Daylan27,28, Néstor
+Espinoza12,29, Peter Gao30, Neale P. Gibson31, Samuel Gill2, Joseph Harrington32, Renyu
+Hu33,34, Laura Kreidberg14, Nikole K. Lewis35, Michael R. Line36, Mercedes López-Morales37,
+Vivien Parmentier38,39, Diana K. Powell37,5, David K. Sing40,29, Shang-Min Tsai38, Hannah R
+Wakeford41, Luis Welbanks36,5, Munazza K. Alam 30, Lili Alderson 41, Natalie H. Allen 29,42,
+David R. Anderson 2,1, Joanna K. Barstow43, Daniel Bayliss2, Taylor J. Bell44, Jasmina
+Blecic45,46, Edward M. Bryant47, Matthew R. Burleigh48, Ludmila Carone25, S.L. Casewell48,
+Quentin Changeat49,12,50, Katy L. Chubb51, Ian J.M. Crossfield7, Nicolas Crouzet52, Leen
+Decin53, Jean-Michel Désert54, Adina D. Feinstein 22,42, Laura Flagg35, Jonathan J. Fortney20,
+John E. Gizis55, Kevin Heng56,2,57, Nicolas Iro58, Eliza M.-R. Kempton59, Sarah Kendrew49,
+James Kirk37,60,61, Heather A. Knutson 34, Thaddeus D. Komacek59, Pierre-Olivier Lagage62,
+Jérémy Leconte63, Jacob Lustig-Yaeger3, Ryan J. MacDonald35,64,5, Luigi Mancini65,66,14, E. M.
+May3, N. J. Mayne67, Yamila Miguel 15,68, Thomas Mikal-Evans14, Karan
+Molaverdikhani56,69,14, Enric Palle8, Caroline Piaulet24, Benjamin V. Rackham70,71,72, Seth
+Redfield73, Laura K. Rogers74, Pierre-Alexis Roy24, Zafar Rustamkulov40, Evgenya L.
+Shkolnik36, Kristin S. Sotzen3,40, Jake Taylor38,24, P. Tremblin75, Gregory S. Tucker76, Jake D.
+Turner35,5, Miguel de Val-Borro77, Olivia Venot78, Xi Zhang79
+
+*Corresponding authors' emails: eva-maria.ahrer@warwick.ac.uk,
+kevin.stevenson@jhuapl.edu
+All author affiliations are listed at the end of the paper
+
+Measuring the metallicity and carbon-to-oxygen (C/O) ratio in exoplanet atmospheres is
+a fundamental step towards constraining the dominant chemical processes at work and,
+if in equilibrium, revealing planet formation histories. Transmission spectroscopye.g., 1,2
+provides the necessary means by constraining the abundances of oxygen- and
+carbon-bearing species; however, this requires broad wavelength coverage, moderate
+spectral resolution, and high precision that, together, are not achievable with previous
+observatories. Now that JWST has commenced science operations, we are able to
+observe exoplanets at previously uncharted wavelengths and spectral resolutions. Here
+we report time-series observations of the transiting exoplanet WASP-39b using JWST’s
+Near InfraRed Camera (NIRCam). The long-wavelength spectroscopic and
+short-wavelength photometric light curves span 2.0 – 4.0 µm, exhibit minimal
+systematics, and reveal well-defined molecular absorption features in the planet’s
+spectrum. Specifically, we detect gaseous H​2O in the atmosphere and place an upper
+limit on the abundance of CH​4. The otherwise prominent CO​2 feature at 2.8 µm is
+largely masked by H​2O. The best-fit chemical equilibrium models favour an
+atmospheric metallicity of 1–100× solar (i.e., an enrichment of elements heavier than
+helium relative to the Sun) and a sub-stellar carbon-to-oxygen (C/O) ratio. The inferred
+high metallicity and low C/O ratio may indicate significant accretion of solid materials
+during planet formatione.g., 3,4 or disequilibrium processes in the upper atmospheree.g., 5,6.
+
+JWST has demonstrated the necessary precision and wavelength coverage to make bulk
+characterization of hot exoplanet atmospheres routine7. The JWST Director’s Discretionary
+Early Release Science (ERS) program provides the scientific community with observations of
+typical targets quickly enough to inform planning for the telescope’s second cycle of
+scheduled observations. The primary goals of the Transiting Exoplanet Community ERS
+program (ERS-1366, led by N. M. Batalha, J. Bean, and K. B. Stevenson) are to demonstrate
+instrument capabilities, quickly build community experience, and seed initial discovery in
+transiting exoplanetary science8,9. The Panchromatic Transmission program observed a single
+exoplanet, WASP-39b, in transmission using four different instrument modes. It included
+overlapping wavelength coverage to cross-compare and validate all three near-infrared (NIR)
+instruments for time-series observations. The observations presented here form one quarter of
+this program, demonstrating the capacity of the Near-Infrared Camera (NIRCam) for
+transiting exoplanet atmospheric characterisation.
+
+WASP-39b is a highly inflated exoplanet of roughly Saturn mass, orbiting its G7
+main-sequence star with a 4.05 day period10. We selected WASP-39b for its inactive host star
+and prominent spectroscopic features, which trace the atmospheric composition of the planet.
+We confirmed the star’s relative inactivity through a photometric monitoring campaign using
+the Next-Generation Transit Survey (NGTS)11 and Transiting Exoplanet Survey Satellite
+(TESS)12 (see Methods). Reported atmospheric metallicities span a range of possible values
+(0.003 – 300× solar)13–18 due to limits on wavelength coverage, lower signal-to-noise ratio
+data, and/or differences between analyses19–22. If the Solar System trend for gas giants23,24 also
+applies to exoplanets, WASP-39b should have an atmospheric metallicity comparable to that
+of Saturn (10 × solar25) and other Saturn-mass exoplanets.
+
+We observed a single transit of WASP-39b with JWST’s NIRCam instrument on 22-23 July
+2022 (19:28 – 03:40 UT). The Grism R and F322W2 filter in the long-wavelength (LW)
+channel dispersed light from 2.420 – 4.025 µm at a spectral resolution R of 1570 - 2594 over
+1023 resolution elements. The short-wavelength (SW) channel allowed the simultaneous
+measurement of light, i.e. photometry, spanning 2.0 – 2.2 µm using the WLP8 weak lens and
+F210M filter. See the Methods section for more details.
+
+The team conducted three independent reductions of the NIRCam LW spectroscopic data and
+four independent fits and analyses of the reduced data. We also performed two independent
+analyses of the SW photometric data. For both data reductions (LW and SW), customising the
+JWST Science Calibration Pipeline (jwst) to allow for minor adaptations to default steps and
+values worked best (see Methods). The wavelength solution available with the reference files
+provided by the JWST Calibration Reference Data System (CRDS) at the time of our analysis
+was inaccurate (particularly for the blue edge of the LW channel), so we redefined our
+wavelength values using a polynomial wavelength calibration derived from a planetary
+nebula observed as part of commissioning (Program 1076).
+
+
+
+
+Figure 1: The relative brightness of the WASP-39 planetary system as a function of time
+and wavelength, as measured by NIRCam. Panels a, b, and c show the spectroscopic data
+while panels d, e, and f present the photometric (short wavelength) channel. The extracted
+flux normalised by the median stellar spectrum is shown in panels a and d, the best-fit transit
+and systematic models are shown in panels b and e, and the residuals are shown in panels c
+and f. The flux decrease results from the transit of exoplanet WASP-39b in front of its star.
+The subtle variation in transit depth around 2.8 µm is due primarily to water vapour in the
+planet’s atmosphere. The vertical striping in the residuals is due to 1/𝑓 noise.
+
+We found no large systematic structures affecting the LW light curves and a minuscule ramp
+at the start of the SW light curve (Figure 1, panel d). The only other systematic identified was
+1/𝑓 noise (or pink noise, where 𝑓 is frequency), which describes the detector’s correlated read
+noise27. For NIRCam, this manifests as weak structures in the dispersion direction, as shown
+in Figure 1c. We did not correct for 1/𝑓 noise in the final LW reduction because it did not
+impact the precision reached by individual spectroscopic light curves (compare tshirt and
+Eureka! in Figure 2 for analyses with and without 1/𝑓 noise corrections). We removed
+structures due to 1/𝑓 noise in the SW reduction (see Methods). We found a linear model in
+time was sufficient to detrend the data, which produced uncertainties 1.18× the photon noise
+limit (median of 135 ppm for the transit depths) at a binned spectral resolution of 15 nm (∼15
+pixels). Similarly, the photometric transit-depth precision was 1.35× the noise limit at
+53 ppm. The residuals are Gaussian (see Extended Data Figure 5 in Methods).
+
+
+
+
+Figure 2: The transit spectrum of WASP-39b as measured from JWST’s NIRCam
+instrument. The coloured points with 1σ uncertainties depict our independent analyses of the
+spectroscopic LW channel (2.420 – 4.025 µm) and photometric SW channel (2.0 – 2.2 µm)
+with their respective throughputs shown in grey. All analyses agree with the broadband
+Spitzer point (black circle, 3.2 – 4.0 µm). The broad feature centred at 2.8 µm spans 2.5 scale
+heights (∼2,000 km) and is due primarily to water vapour within WASP-39b’s atmosphere.
+We note the consistency between analyses in the fine structure.
+
+Figure 2 displays the independently derived transit spectra and photometry. Each reduction is
+consistent with our selected reduction (Eureka!) to better than 1σ, as is the broadband 3.6
+µm Spitzer point13. The overall shape of the spectrum is due primarily to absorption of water
+vapour (feature centred at 2.8 µm). The right-axis scale is in equivalent scale heights, where
+one scale height is approximately 800 km.
+
+To interpret the presence of other molecules within the planetary atmosphere, we compared
+the Eureka! transit spectrum to a set of independently computed atmospheric model grids
+that spanned a range of cloud properties, metallicity values, and C/O ratios (see Methods).
+Figure 3 shows a representative best-fit model highlighting the contributions of major
+molecular absorbers.
+
+
+
+
+Figure 3: Contributions of key absorbers impacting the spectrum. Top: The best-fit
+PICASO 3.0 equilibrium model (10× solar, C/O = 0.229, moderate grey clouds with cloud
+                         −3
+optical depth of 2.5×10​ ) is shown compared to the Eureka! reduction, along with models
+with individual molecular species removed to show its contribution to the spectrum. Each
+model is normalized to the data for illustration by offsetting each model to have the same
+transit depth at 2.8 µm. Water predominately sets the shape of the spectrum, followed by the
+influence of clouds. The grey dashed line shows a cloudy solar-metallicity and stellar-C/O
+atmospheric model, illustrating the lack of a strong CH​4 peak seen in the data. Bottom: The
+opacities of the dominant molecular species at an optical depth of 1 in the atmosphere. In the
+single best-fit model shown in the lower panel, the methane peak at 3.3 µm is blended out by
+water absorption. However, manual scaling of CH​4 gives an upper limit of CH​4 abundance
+(blue line) for the single best-fit model shown in the top panel.
+
+Our spectroscopic wavelength range covered by NIRCam/F322W2 includes absorption
+features due to prominent atmospheric molecules such as H​2O, CO​2, and CH​4. From our
+model grid search, we definitively confirm the presence of H​2O at nearly 16σ. Water vapour
+was previously identified in the atmosphere of WASP-39b using Hubble Space Telescope
+                                                                          +0.05
+(HST) WFC3 observations taken at shorter wavelengths ([H​2O] = − 1. 37−0.13)13. We also see
+weak evidence for CO​2 absorption, previously seen with high confidence using
+NIRSpec/PRISM at 4.3 µm7, but the overlap between the CO​2 feature at 2.8 µm and the
+broad H​2O feature (illustrated in Figure 3) leads to a more tentative identification here. Each
+forward model grid prefers significant cloud coverage, which impacts the spectrum at ∼mbar
+pressures, despite differing cloud parametrisations between grids with varying levels of
+physical complexity (see Methods).
+
+In a hot (∼1000 K) solar-metallicity atmosphere with a stellar C/O ratio, CH​4 would be
+visible as a strong peak at 3.3 µm (grey dashed line in Figure 3, Extended Data Figure 7 in
+Methods) under thermochemical equilibrium. Such a peak is absent in the reduced spectrum.
+We quantified this using a residual fitting test (see Methods). In a higher-metallicity and/or
+lower-C/O atmosphere, carbon is increasingly partitioned into CO and CO​2, and the CH​4
+peak at 3.3 µm disappears. Therefore, the absence of a strong CH​4 peak at 3.3 µm in our data
+drives the metallicity to higher values and the C/O ratio to lower values. We scaled the CH​4
+volume mixing ratio (VMR) within our single best-fit PICASO 3.0 model (10× solar
+metallicity; C/O ratio of 0.229) to determine an upper limit on the abundance of CH​4 at 1
+mbar, where it contributes most strongly to the spectrum. Within our single best-fit model
+                                                                         −5
+scaling, we find an upper limit on CH​4 abundance at 1 mbar of 5.5×10​ (or 55 ppm) VMR,
+                                                       2                                 2
+above which the goodness of fit per free parameter, χν , gets increasingly worse (i.e., χν > 2).
+We also tested whether other data reductions favoured best-fit models with stronger methane
+abundances, but found they did not have any statistical significance.
+
+Driven by this CH​4 upper limit, the single best fit from each grid favours the lowest C/O ratio
+(0.229, 0.3, and 0.35 for PICASO 3.0, PHOENIX, and ATMO, respectively) within that grid.
+These best-fit point values for C/O from the three grids agree well with the value of
+     +0.08
+0. 31−0.05 found by Ref. 13. We examined the effect of an even lower C/O grid point by
+computing the best-fit PICASO 3.0 model with a C/O of 0.115, but found no discernible
+difference in the transit spectrum. Comparing our inferred C/O ratio for WASP-39b’s
+atmosphere to that of its host star, we see that it is substellar (≤ 0.35, whereas WASP-39 is
+0.46±0.09,23). We also note that the C/O ratio shown here represents the carbon-to-oxygen
+fraction of the planet’s upper atmosphere rather than that of the whole atmosphere, as these
+NIRCam observations probe approximately the 0.1 – 10 mbar pressure range. WASP-39b’s
+temperature-pressure profile is cool enough for the formation of silicate (i.e., O-bearing)
+cloud species at depth, which would deplete oxygen from the upper atmosphere and actually
+increase the C/O ratio aloft compared to the bulk planetary envelope28,29.
+
+Figure 4 compares our best-fit metallicity values, shown as separate O and C abundances, and
+C/O ratios to previous studies using HST data, as well as results for exoplanets observed at
+high resolution and Solar System gas giants. The JWST/NIRCam data rule out a super-stellar
+C/O ratio for WASP-39b. Additionally, Figure 4 demonstrates JWST’s capability to measure
+the C/O ratios of giant planet atmospheres by observing both O- and C-bearing species ,
+which until now has only been achieved through high-resolution exoplanet observationse.g.,
+30,31
+     . Similar measurements have been difficult to achieve from HST alone. Even in the Solar
+System gas giants, such constraints have proved difficult from both remote sensing and
+in-situ missions, as the low temperatures of Jupiter, Saturn, Uranus, and Neptune lead to
+condensation of most oxygen-bearing species (e.g., H​2O, CO​2) at high altitudes, prohibiting
+accurate measurement of the O abundancee.g., 32,33.
+
+
+
+
+Figure 4: Trends in elemental abundances and C/O ratio with planet mass. Panels a, b,
+and c show the abundances of oxygen, carbon, and net volatiles (oxygen + carbon),
+respectively, scaled to stellar values. Grey points in panel (a) show HST constraints based on
+≥2σ H​2O detections, with the grey dashed line showing the best-fit trend from Ref. 18. Blue
+points show all previous estimates of the metallicity of WASP-39b from HST data, offset in
+mass for clarity13,15–18. The black points and dashed line in panel b show a fit based on CH​4
+abundances of Solar System giant planets26,41–43. Of the Solar System planets, only Jupiter has
+a constrained oxygen abundance (from Juno observations of H​2O,33). Gold points indicate
+high-resolution observations of H​2O and CO in exoplanets30,31, and red stars show the best-fit
+values for WASP-39b as measured by JWST/NIRCam for each of the three model grids
+described in this paper. The black dashed line in panel d depicts the solar C/O ratio of 0.5544
+and the blue dotted line with a shaded 1σ uncertainty region indicates the measured C/O ratio
+of the star WASP-3923. Our results for WASP-39b favour a super-stellar volatile abundance
+and substellar C/O ratio. However, we emphasize that a full retrieval will be necessary to
+determine accurate means and 1σ error bars for the NIRCam results.
+
+The apparent substellar C/O ratio inferred from chemical equilibrium models may trace
+photochemical processes in the planet’s upper atmosphere. For example, photochemical
+destruction of CH​4 in the upper atmosphere could explain the absence of a CH​4 peak at 3.3
+µme.g., 6,34. The most likely immediate products of CH​4 photolysis, such as HCN or C​2H​2,
+would be produced in abundances too small (≲ a few parts-per-million (ppm),6,34) to be
+robustly detected with a single NIRCam transit, even from complete CH​4 conversion.
+Alternatively, much of the carbon available from CH​4 photolysis could have been oxidized by
+photodissociated H​2O to form CO and CO​26,34–36, though the absolute abundances of these
+two carbon reservoirs would not have been meaningfully altered since their abundances under
+chemical equilibrium are already higher than that of CH​4. Other proposed disequilibrium
+chemistry processes could reduce the CH​4 abundance at the terminator without also
+decreasing the C/O ratio5,37–40. We defer the exploration of complex disequilibrium models to
+atmospheric retrieval analyses using the full set of data provided by the Transiting Exoplanet
+Community ERS program. That dataset will also constrain the presence of additional oxygen-
+and carbon-bearing species to provide a more robust constraint on the C/O ratio than we can
+obtain here. However, the C/O ratio estimate we report from NIRCam is broadly consistent
+with the C/O ratio found from the other individual ERS WASP-39b datasets, which range
+from best-fits that are sub-solar (NIRISS/SOSS, Feinstein et al., submitted; NIRSpec/PRISM
+3.0 - 5.0 µm,7; NIRSpec/G395, Alderson et al., submitted) to a slightly super-solar upper
+limit (NIRSpec/PRISM 0.5 - 5.5 µm, Rustamkulov et al., submitted).
+
+If disequilibrium chemistry is not prevalent in the planet’s upper atmosphere, the inferred
+high metallicity and low C/O ratio can be tied back to WASP-39b’s formation. The most
+prominent scenario is that WASP-39b formed via core accretion exterior to the water-ice line
+and accreted low-C/O solid material in situ and/or while migrating inward within the
+protoplanetary disk4,45,46. Taken as such, JWST observations could offer important clues
+regarding the degree to which hot Jupiter atmospheres undergo solid accretion during their
+early evolution.
+
+Here, we have demonstrated the excellent performance of NIRCam for exoplanet
+transmission spectroscopy. With the first JWST exoplanet spectra now comparable to the first
+near-infrared Jupiter spectra47, the future promises many exciting discoveries and major
+advancements in the formation, evolution, and atmospheric chemistry of hot Jupiters.
+
+
+   1. Stevenson, K. B. et al. Transmission Spectroscopy of the Hot Jupiter WASP-12b from
+      0.7 to 5 µm. 147, 161 (2014).
+   2. Sing, D. K. et al. A continuum from clear to cloudy hot-Jupiter exoplanets without
+      primordial water depletion. 529, 59–62 (2016).
+   3. Öberg, K. I., Murray-Clay, R. & Bergin, E. A. The Effects of Snowlines on C/O in
+      Planetary Atmospheres. 743, L16 (2011).
+4. Espinoza, N., Fortney, J. J., Miguel, Y., Thorngren, D. & Murray-Clay, R. Metal
+    Enrichment Leads to Low Atmospheric C/O Ratios in Transiting Giant Exoplanets.
+    838, L9 (2017).
+5. Cooper, C. S. & Showman, A. P. Dynamics and Disequilibrium Carbon Chemistry in
+    Hot Jupiter Atmospheres, with Application to HD 209458b . 649, 1048–1063 (2006).
+6. Moses, J. I. et al. Disequilibrium Carbon, Oxygen, and Nitrogen Chemistry in the
+    Atmospheres of HD 189733b and HD 209458b. 737, 15 (2011).
+7. JWST TEC ERS Team. Identification of carbon dioxide in an exoplanet atmosphere.
+    Nature (2022).
+8. Stevenson, K. B. et al. Transiting Exoplanet Studies and Community Targets for
+    JWST’s Early Release Science Program. 128, 094401 (2016).
+9. Bean, J. L. et al. The Transiting Exoplanet Community Early Release Science
+    Program for JWST. 130, 114402 (2018).
+10. Faedi, F. et al. WASP-39b: a highly inflated Saturn-mass planet orbiting a late G-type
+    star. 531, A40 (2011).
+11. Wheatley, P. J. et al. The Next Generation Transit Survey (NGTS). 475, 4476–4493
+    (2018).
+12. Ricker, G. R. et al. Transiting Exoplanet Survey Satellite (TESS). Journal of
+    Astronomical Telescopes, Instruments, and Systems 1, 014003 (2015).
+13. Wakeford, H. R. et al. The Complete Transmission Spectrum of WASP-39b with a
+    Precise Water Constraint. 155, 29 (2018).
+14. Fischer, P. D. et al. HST Hot-Jupiter Transmission Spectral Survey: Clear Skies for
+    Cool Saturn WASP-39b. 827, 19 (2016).
+15. Tsiaras, A. et al. A Population Study of Gaseous Exoplanets. 155, 156 (2018).
+16. Kirk, J. et al. LRG-BEASTS: Transmission Spectroscopy and Retrieval Analysis of
+    the Highly Inflated Saturn-mass Planet WASP-39b. 158, 144 (2019).
+17. Pinhas, A., Madhusudhan, N., Gandhi, S. & MacDonald, R. H​2O abundances and
+    cloud properties in ten hot giant exoplanets. 482, 1485–1498 (2019).
+18. Welbanks, L. et al. Mass-Metallicity Trends in Transiting Exoplanets from
+    Atmospheric Abundances of H ​2O, Na, and K. 887, L20 (2019).
+19. Changeat, Q. et al. KELT-11 b: Abundances of Water and Constraints on
+    Carbon-bearing Molecules from the Hubble Transmission Spectrum. 160, 260 (2020).
+20. Mugnai, L. V. et al. ARES. V. No Evidence For Molecular Absorption in the HST
+    WFC3 Spectrum of GJ 1132 b. 161, 284 (2021).
+21. Swain, M. R. et al. Detection of an Atmosphere on a Rocky Exoplanet. 161, 213
+    (2021).
+22. Libby-Roberts, J. E. et al. The Featureless HST/WFC3 Transmission Spectrum of the
+    Rocky Exoplanet GJ 1132b: No Evidence for a Cloud-free Primordial Atmosphere
+    and Constraints on Starspot Contamination. 164, 59 (2022).
+23. Lodders, K. & Fegley, B. The planetary scientist’s companion. (1998).
+24. Kreidberg, L. et al. A Precise Water Abundance Measurement for the Hot Jupiter
+    WASP-43b. 793, L27 (2014).
+25. Fletcher, L. N., Orton, G. S., Teanby, N. A., Irwin, P. G. J. & Bjoraker, G. L. Methane
+    and its isotopologues on Saturn from Cassini/CIRS observations. 199, 351–367
+    (2009).
+26. Schlawin, E. et al. JWST Noise Floor. I. Random Error Sources in JWST NIRCam
+    Time Series. 160, 231 (2020).
+27. Polanski, A. S., Crossfield, I. J. M., Howard, A. W., Isaacson, H. & Rice, M.
+    Chemical Abundances for 25 JWST Exoplanet Host Stars with KeckSpec. Research
+    Notes of the American Astronomical Society 6, 155 (2022).
+28. Lodders, K. & Fegley, B. Atmospheric Chemistry in Giant Planets, Brown Dwarfs,
+    and Low-Mass Dwarf Stars. I. Carbon, Nitrogen, and Oxygen. 155, 393–424 (2002).
+29. Woitke, P. et al. Equilibrium chemistry down to 100 K. Impact of silicates and
+    phyllosilicates on the carbon to oxygen ratio. 614, A1 (2018).
+30. Gandhi, S., Madhusudhan, N., Hawker, G. & Piette, A. HyDRA-H: Simultaneous
+    Hybrid Retrieval of Exoplanetary Emission Spectra. 158, 228 (2019).
+31. Line, M. R. et al. A solar C/O and sub-solar metallicity in a hot Jupiter atmosphere.
+    598, 580–584 (2021).
+32. Li, C. et al. The water abundance in Jupiter’s equatorial zone. Nature Astronomy 4,
+    609–616 (2020).
+33. Atreya, S. K. et al. The Origin and Evolution of Saturn: A Post-Cassini Perspective.
+    arXiv e-prints arXiv:2205.06914 (2022).
+34. Tsai, S.-M. et al. A Comparative Study of Atmospheric Chemistry with VULCAN.
+    923, 264 (2021).
+35. Agúndez, M., Parmentier, V., Venot, O., Hersant, F. & Selsis, F. Pseudo 2D chemical
+    model of hot-Jupiter atmospheres: application to HD 209458b and HD 189733b. 564,
+    A73 (2014).
+36. Hu, R. Photochemistry and Spectral Characterization of Temperate and Gas-rich
+    Exoplanets. 921, 27 (2021).
+37. Steinrueck, M. E., Parmentier, V., Showman, A. P., Lothringer, J. D. & Lupu, R. E.
+    The Effect of 3D Transport-induced Disequilibrium Carbon Chemistry on the
+    Atmospheric Structure, Phase Curves, and Emission Spectra of Hot Jupiter HD
+    189733b. 880, 14 (2019).
+38. Molaverdikhani, K., Henning, T. & Mollière, P. From Cold to Hot Irradiated Gaseous
+    Exoplanets: Fingerprints of Chemical Disequilibrium in Atmospheric Spectra. 883,
+    194 (2019).
+39. Molaverdikhani, K., Henning, T. & Mollière, P. The Role of Clouds on the Depletion
+    of Methane and Water Dominance in the Transmission Spectra of Irradiated
+    Exoplanets. 899, 53 (2020).
+40. Drummond, B. et al. Implications of three-dimensional chemical transport in hot
+    Jupiter      atmospheres:       Results      from       a      consistently     coupled
+    chemistry-radiation-hydrodynamics model. 636, A68 (2020).
+41. Wong, M. H., Mahaffy, P. R., Atreya, S. K., Niemann, H. B. & Owen, T. C. Updated
+    Galileo probe mass spectrometer measurements of carbon, oxygen, nitrogen, and
+    sulfur on Jupiter. 171, 153–170 (2004).
+42. Karkoschka, E. & Tomasko, M. G. The haze and methane distributions on Neptune
+    from HST-STIS spectroscopy. 211, 780–797 (2011).
+43. Sromovsky, L. A., Fry, P. M. & Kim, J. H. Methane on Uranus: The case for a
+    compact CH ​4 cloud layer at low latitudes and a severe CH ​4 depletion at
+    high-latitudes based on re-analysis of Voyager occultation measurements and STIS
+    spectroscopy. 215, 292–312 (2011).
+44. Asplund, M., Grevesse, N., Sauval, A. J. & Scott, P. The Chemical Composition of
+    the Sun. 47, 481–522 (2009).
+45. Ali-Dib, M. Disentangling hot Jupiters formation location from their chemical
+    composition. 467, 2845–2854 (2017).
+46. Cridland, A. J., van Dishoeck, E. F., Alessi, M. & Pudritz, R. E. Connecting planet
+    formation and astrochemistry. A main sequence for C/O in hot exoplanetary
+    atmospheres. 632, A63 (2019).
+47. Danielson, R. E. The Infrared Spectrum of Jupiter. 143, 949 (1966).
+Methods
+As part of this article’s Reproducible Research Compendium, located on Zenodo at
+https://doi.10.5281/zenodo.7101283, we provide a Jupyter Notebook with step-by-step data
+reduction instructions replicating our chosen analysis, saved outputs from various pipeline
+stages, and the data used to generate relevant figures.
+
+Photometric Monitoring of Host Star
+In order to confirm that WASP-39 is a relatively inactive star, and that the JWST observations
+were not adversely affected by stellar activity, we carried out photometric monitoring with
+the ground-based Next Generation Transit Survey (NGTS)11. Monitoring began at the end of
+April 2022 and continued until late August, spanning the JWST ERS transit observations of
+WASP-39b in July. We used one camera on most photometric nights to take a series of 10 s
+images lasting on average for 2 h. The resulting monitoring light curve is plotted in Extended
+Data Figure 1 (top panel), showing one binned point for each night. Also included is the TESS
+sector 51 PDCSAP (Pre-search Data Conditioned Simple Aperture Photometry) light curve of
+WASP-3912, which is binned to 2 h to be comparable with NGTS. Both light curves have been
+detrended against sky brightness. They show evidence for stellar activity, but only with a low
+amplitude of 0.06% in NGTS.
+
+
+
+
+Extended Data Figure 1: Photometric monitoring of WASP-39 (top) and individual
+transit observations (bottom) using NGTS (magenta) and TESS (dark purple). The
+black marks indicate the times of the four JWST ERS transit observations. The monitoring
+light curve shows evidence for optical variability, but with an RMS amplitude of only 0.06%
+in NGTS. The times of the individual transit observations are indicated on the top panel, and
+they are all consistent with transits free of starspot crossings or other features associated with
+stellar activity.
+
+Also plotted in Extended Data Figure 1 (lower panels) are individual transit observations of
+WASP-39b with NGTS and TESS (the times of which are indicated on the monitoring light
+curve). For four of the NGTS transits, we employed multiple cameras. This significantly
+improves the photometric precision48, which is otherwise limited by atmospheric
+scintillation49. The transit models were generated from the system parameters listed in
+Extended Data Table 1. We only fit the transit times and the mutual depth of the TESS
+transits, which is slightly shallower than expected.
+
+The transit observations in Extended Data Figure 1 show no evidence for starspot-crossing
+events, which would be visible as bumps in the transit light curve. The absence of such events
+across multiple high-precision transits provides additional evidence that WASP-39 is a quiet
+star and that the JWST ERS transit observations are unlikely to be adversely affected by
+stellar variability.
+
+JWST NIRCam Observation
+JWST observed the 2.8-hour transit of WASP-39b over a span of 8.2 hours, providing a
+baseline before and after transit to measure transit depths accurately. A dichroic beam splitter
+allows NIRCam to simultaneously observe a target in both short wavelength (SW) and long
+wavelength (LW) channels50,51. The LW channel used the Grism R + F322W2 filter to
+observe a wavelength range of 2.420 – 4.025 µm with a spectroscopic resolving power of
+𝑅∼1, 600 at 4 µm (Extended Data Figure 2, top panel). The SW imaging channel used the
+WLP8 weak lens and F210M filter (2.0 – 2.2 µm) to produce the hexagonal pattern shown in
+the bottom panel of Extended Data Figure 2. Spreading the light prevents saturation, reduces
+variability due to image motion over an imperfect flat field, and allows monitoring of
+mirror-segment alignment. Both SW and LW channels used the SUBGRISM256 subarray
+mode with four output amplifiers and the SHALLOW4 readout pattern to minimize data
+volume. With 12 groups per integration (82.17 s total), we acquired 366 integrations for this
+transit observation.
+Extended Data Figure 2: Raw NIRCam image of the LW (top) and SW (bottom)
+channels. The faint horizontal stripes seen in the LW channel originate from neighbouring
+objects. The SW channel is able to track changes in alignment for individual mirror segments.
+No impactful tilt events were noted in this observation.
+
+Data Reduction and Calibration
+We conducted independent data analyses using multiple pipelines and fitting tools to ensure
+that we obtained the same transmission spectrum using different reduction pipelines. We also
+varied the fitting methods within a given data reduction pipeline.
+
+Many of the reductions presented below used intermediate data products from or made minor
+edits to the JWST Science Calibration Pipeline (jwst)1, which we briefly summarize here.
+jwst is a Python software suite for processing data from all JWST instruments and observing
+modes, and is organised into three stages. Stage 1 takes in uncal.fits files and performs
+detector-level corrections and ramp fitting for individual exposures (i.e., ramps-to-slopes
+conversion; these ramps are the flux increases during an exposure, not to be confused with
+baseline ramps over the course of the entire transit). Stage 2 takes in slope images (ramps)
+from Stage 1 and performs an assignment of the world coordinate system, flat fielding, and
+assignment of a wavelength solution. Stage 3 takes in calibrated 2D images from Stage 2 and
+extracts a time series of 1D spectra. The default pipeline settings include a flux calibration
+step at Stage 2. In all data reductions presented below, we skipped that step, as it introduced
+scatter in the extracted spectral time series. This is justified because the transit depths we
+compute are relative, rather than absolute, flux measurements.
+
+Below we describe the independent data reductions applied to the SW photometry and LW
+spectroscopy, respectively. In each case we note where data reductions deviated from the
+standard jwst pipeline.
+
+
+
+
+1
+    https://jwst-pipeline.readthedocs.io/
+Short-Wavelength Photometry
+We performed two independent short wavelength data reductions using the open-source
+Eureka! and tshirt pipelines.
+
+        Eureka! Short Wavelength Reduction
+        Eureka! is an open-source pipeline designed to perform spectral extraction and
+fitting for JWST exoplanet time-series observations52. The Eureka! short wavelength data
+reduction used the default jwst settings for Stages 1 and 2, with the exception of increasing
+the rejection threshold during jump detection to 10σ, which improved the quality of the
+resulting light curve.
+
+        In Stage 3, we first masked all pixels for which the “DO_NOT_USE” data quality flag
+was raised by the jwst pipeline. We then performed an outlier rejection along the time axis for
+each individual pixel in a segment using a 7σ threshold, repeating this process twice. Next,
+we corrected for the 1/𝑓 noise in each of the four amplifier regions by subtracting the median
+flux in each row calculated without pixels containing the star. We interpolated over flagged
+pixels using a cubic function. Finally, we determined the image centre and performed
+aperture photometry on the target. We explored different target apertures and background
+annuli, and chose the combination that minimised the root-mean-square variations, leading to
+a target aperture radius of 65 pixels and a background annulus from 70 to 90 pixels relative to
+the centre.
+
+      tshirt Short-Wavelength Reduction
+      tshirt is an open source pipeline2 that has tools to modify jwst and performs
+photometric and optimal spectral extraction of light curves.
+
+
+         In the Stage 1 SW analysis, tshirt applied a row-by-row, odd/even-by-amplifier
+(ROEBA) subtraction algorithm that used background pixels to reduce the 1/𝑓 noise. In this
+procedure, background pixels are used to correct each group in a similar fashion as with
+reference pixel correction.3 The ROEBA correction happens after the bias subtraction step.
+First, the median of all even columns’ background rates is subtracted from all even columns
+and the median of all odd columns’ background rates is subtracted from all odd columns to
+remove most pre-amp reset offsets and odd/even pixel effects. Next, the median of each
+column’s background rate is subtracted from each row to remove the 1/𝑓 noise for timescales
+longer than a row read time (5.24 ms). The correction was applied to each group so that 1/𝑓
+noise would not be detected as spurious jumps or cosmic rays by the pipeline. We used all
+pixels more than 201 pixels from the source to estimate the background and 1/𝑓 noise, then
+subtracted the median of each row from all pixels in that row. Stage 2 of jwst was skipped, as
+it only changes the rates from ADU per second to physical units and conducts flat fielding.
+
+2
+    https://tshirt.readthedocs.io/en/latest/
+3
+    https://jwst-pipeline.readthedocs.io/en/latest/jwst/refpix/index.html
+This does not affect the relative measurements of the light curve (due to the high pointing
+precision) and allows for comparison to detector-level effects.
+
+       For the photometric extraction, we used a source radius of 79 pixels and a background
+annulus of 79 to 100 pixels. We performed a 2D Gaussian fit to determine the centre of the
+aperture.
+
+
+Long-Wavelength Spectroscopy
+We performed three independent long-wavelength data reductions, using the Eureka!,
+HANSOLO, and tshirt pipelines.
+
+The reference files in the Calibration Reference Data System (CRDS) at the time of our
+analysis included a linear solution for wavelength as a function of 𝑥 coordinate (the
+dispersion direction), but this is not strictly accurate at the blue end. For all methods, we use
+commissioning program 1076 to derive a third-degree polynomial wavelength solution that
+uses the Pfund and Bracket Hydrogen Series in the planetary nebula IRAS 05248-7007. The
+residuals in this solution are ≲0. 1 nm and the stellar absorption lines in WASP-39 agree with
+the solution to within 1 nm. The difference between the corrected wavelengths and the
+original wavelength solution is almost zero at the red end of the spectrum, but increases to
+about 50 nm at the blue end.
+
+        Eureka! Long-Wavelength Reduction
+        We investigated several variations of the Eureka! long-wavelength data reduction to
+minimise the MAD of the final extracted light curves, with different settings for cosmic-ray
+jump detection, identifying the spectral trace, the aperture size for spectral extraction, the
+region for background subtraction, and limits for outlier rejection. Here we present details of
+the data reduction that produced the spectrum shown in the main body of the paper.
+
+         Stages 1 and 2 were identical to the jwst pipeline, with the exception of increasing the
+rejection threshold during jump detection to 6σ. In Stage 3, we first trimmed the data to a
+subarray extending from pixels 4 − 64 in the cross-dispersion direction and 4 − 1704 in
+the spectral direction. We then masked any pixels with NaN values for the flux or error. We
+fit the spectral trace with a Gaussian profile and corrected for the curvature of the trace to the
+nearest integer pixel. We excluded a region 14 pixels wide on either side of the spectral trace
+from the background calculation and performed a column-by-column linear fit to subtract the
+background. We used a double-iteration 7σ threshold for outlier rejection of the sky
+background along the time axis during background subtraction. Additionally, we used a 7σ
+threshold for outlier rejection during the polynomial fit to the background. To obtain the
+spectrum, we constructed a normalised spatial profile using the median of all data frames,
+then used optimal extraction53 on an aperture with a half-width of 9 pixels. For the optimal
+extraction, we rejected outliers above a 10σ threshold. Extended Data Figure 3 shows the
+curvature-corrected, background-subtracted, median frame with indicated background and
+aperture regions.
+
+
+
+
+Extended Data Figure 3: Curvature-corrected, background-subtracted, median frame.
+We perform optimal spectral extraction on the pixels in between the green dashed lines. We
+use the pixels outside of the two orange solid lines for background subtraction. The flux
+spans -200 – 1000 electrons, thus drawing attention to the residual background features.
+Right: Vertical slice depicting the flux averaged over detector pixels 855 to 865. The
+background region clearly demonstrates some low-level residual structure.
+
+       HANSOLO Long-Wavelength Reduction
+       The HANSOLO (atmospHeric trANsmission SpectrOscopy anaLysis cOde) pipeline
+was originally developed to analyse ground-based transmission spectra observed with
+8m-class telescopes54,55 and was adapted to enable its use on NIRCam data. HANSOLO begins
+with the calibrated rateints.fits outputs of jwst Stage 1.
+
+        We used the LACOSMIC algorithm56 to remove cosmic ray effects from the
+two-dimensional images and identified the spectral trace using a Moffat function fit to each
+column. To remove the sky, we fitted and subtracted a linear trend from each column,
+excluding from the fit a region of 20 pixels on either side of the trace centre. We then
+extracted the spectrum by summing over an aperture with a half-width of 3 pixels. The
+spectra from different images were aligned with each other using cross correlation. To correct
+outlier pixels, each spectrum was normalised to account for the effect of the transit on the
+time series. Outliers > 3σ away from the mean were removed from the time series of each
+wavelength point in the normalised spectra and replaced with the median value over time. We
+then rescaled the spectra to their original amplitudes.
+
+       tshirt Long-Wavelength Reduction
+       As with the short-wavelength reduction, a few modifications were made to the Stage 1
+CalWebb ramps-to-slopes pipeline. ROEBA subtraction reduced 1/𝑓 noise (described above
+for photometry); however, only pixels 1847 to 2044, which are on the rightmost amplifier, are
+available as low-illumination background.
+        For Stage 3, tshirt performed optimal spectral extraction weighted by the
+covariance between pixels27. We used a spectral aperture centred at pixel 34 in the spatial
+direction with a half-width of 5 pixels. We selected the background region to extend between
+pixels 5-24 and 44-65 in the spatial direction. The background was fit with a
+column-by-column linear trend with 3-sigma clipping. For the spectral extraction, we fit the
+spatial profile with a cubic spline with 20 knots and an outlier rejection threshold of 30σ. If a
+pixel was deemed an outlier either by the “DO_NOT_USE” data quality flag or by the spatial
+profile outlier detection, the rest of the spatial profile was weighted by the reference profile to
+ensure that the flux was conserved. For the covariance weighting, a correlation of 8% was
+assumed between pixels as measured by background pixels’ noise properties.
+
+
+Data Analysis and Fitting
+We used both Eureka! and tshirt to fit the short-wavelength light curves. In both cases,
+the light curves were fit with models that included both the transit and systematic noise.
+However, in order to investigate the effect of different systematic models on the resulting
+spectra, each fit used a slightly different noise model. Extended Data Table 1 summarises the
+systematics models which were used in each short-wavelength fit.
+
+For the long-wavelength fits, we summed the data into 15 nm bins (∼ 15 pixels). We
+experimented with bins as small as 10 nm, but found that reducing the bin size below 15 nm
+led to poor constraints on the limb darkening and added additional scatter to the resulting
+spectrum. Extended Data Figure 4 shows that the noise is primarily Gaussian out to long time
+scales of order the length of ingress/egress. Additionally, we created a white light curve by
+summing the extracted spectra over the entire 2.420 – 4.025 µm wavelength region. We
+experimented with different wavelength cut-offs but chose to extract spectra in this
+wavelength region because the low instrument throughput affected the quality of the
+extracted light curves beyond this region. Extended Data Figure 5 shows all reduced
+transmission spectra with one bin added on the blue end and two added on the red end, as
+well as the relative throughput at the wavelengths of these bins. This figure demonstrates the
+large error bars derived from data near the edges of the NIRCam/F322W2 bandpass.
+Therefore, we recommend that future works limit extracted spectra to the wavelength region
+between 2.420 – 4.025 µm.
+Extended Data Table 1: Details of the two methods used to fit the short-wavelength
+photometry. Abbreviations for priors are as follows: U=uniform prior, with numbers
+indicating lower and upper limits; N=normal prior, with numbers indicating mean and sigma;
+LN=log-normal prior, with numbers indicating mean and sigma.
+
+
+
+
+* Subscripts 0, 1, etc. indicate the 0th, 1st, etc. order terms in polynomial models
+
+
+
+
+Extended Data Figure 4: Normalised root mean square error as a function of bin size
+for all spectroscopic channels. The red line shows the expected relationship for perfect
+Gaussian white noise. The black lines show the observed noise from each spectroscopic
+channel for the Eureka! long wavelength reduction. Values for all channels are normalized
+by dividing by the value for a bin size of 1 in order to compare bins with different noise
+levels. The black lines closely follow the red line out to large bin sizes of ≈30 (≈0. 5-hr time
+scales), which demonstrates that the residuals to the fit are dominated by white Gaussian
+noise.
+
+
+
+
+Extended Data Figure 5: Top panel: Transmission spectra from our reductions when
+including additional data on the blue and red edges (now spanning 2.405 – 4.055 µm),
+demonstrating the large error bars and diverging data points near the edges of the NIRCam
+bandpass in the LW spectroscopic channel. The differences in retrieved transmission spectra
+by subtracting the Eureka! spectrum from the other three reduced spectra shown in the top
+panel. This shows the strong agreement between the spectra; however, we do note minor
+disagreements at shorter wavelengths that we attribute to differences in the treatment of
+limb-darkening effects within the individual fitting methods.
+
+We fit the long-wavelength light curves using four independent pipelines:
+chromatic-fitting, Eureka!, HANSOLO, and tshirt. chromatic-fitting is an
+open-source4 Python tool to perform light-curve fitting, built on the data visualiser
+4
+    https://github.com/catrionamurray/chromatic_fitting/
+chromatic (Berta-Thompson, in prep.5). For this work, chromatic-fitting light-curve
+fitting was applied to a Eureka! data reduction. As with the short-wavelength fits, we fit the
+long-wavelength light curves with models that include different noise parameterisations.
+Extended Data Table 2 summarises the systematics models that were used in each
+long-wavelength fit.
+
+
+Extended Data Table 2: Details of the four fitting methods used to fit the long-wavelength
+spectroscopy. Abbreviations for priors are as follows: U = uniform prior, with numbers
+indicating lower and upper limits; LU = log-uniform prior, with numbers indicating lower
+and upper limits; N = normal prior, with numbers indicating mean and sigma; LN =
+log-normal prior, with numbers indicating mean and sigma. The notation ``spec-fixed''
+indicates that a value was fit in the white light curve and fixed to the best-fit value for the
+spectroscopic light curves.
+
+
+
+
+* Note that different fitting methods used different parameterisations of the planetary orbit
+and noise model, so not all methods fit for all of the listed parameters. Parameters marked
+with ``N/A'' were not fit in that method and were instead derived from the other fitted
+parameters.
+
+5
+    https://github.com/zkbt/chromatic/
+† Subscripts 0, 1, etc. indicate the 0th, 1st, etc. order terms in polynomial models.
+‡ The GP model was only applied to the white light curve. For the spectroscopic light curves,
+the divide-white method62 was used to remove the GP systematics.
+
+For all fits, the parameters were estimated with a Markov Chain Monte Carlo (MCMC) fit,
+using either the emcee Python package58 (for fits performed with Eureka!), the pymc3
+Python package59 (implemented through the Exoplanet code60,61, for fits performed with
+chromatic-fitting or tshirt), or the CONAN Python package54,55 (for fits performed
+with HANSOLO). The number of free parameters and the resulting differential MADs of the
+light curves from each fit are also listed in Extended Data Tables 1 and 2. The best-fit
+parameters from the white light-curve fits are given in Extended Data Table 3.
+
+
+Extended Data Table 3: Best-fit orbital parameters from both short-wavelength (SW) and
+white-light long-wavelength (LW) fits.
+
+
+
+
+In the process of performing the fits to the long-wavelength data, we regularly found that the
+best-fit transmission spectra were shifted vertically for different limb-darkening
+parameterisations and, for some reductions, exhibited changes in the apparent size of the
+water feature. In particular, we found that light-curve fits with all limb-darkening coefficients
+fixed to outputs from ExoTiC-LD63–65 could result in a biased planet spectrum and might
+present a higher level of time-correlated noise in the residuals. We attribute this to a
+combination of JWST’s high-precision light curves and deficiencies in the stellar
+limb-darkening models to accurately represent WASP-3966,67. Therefore, the results presented
+here use the quadratic limb darkening law, in its classical form or reparameterised by Ref. 57,
+with one or both coefficients as free parameters. We confirmed that these parameterisations
+produce transmission spectra that are consistent both with each other and with the spectra
+resulting from using more complex limb darkening parameterisations, such as a
+four-parameter law with either fixed or free parameters68. We therefore recommend that
+future transmission spectrum analyses with NIRCam use similar methods. Limb-darkening
+conclusions from the full Transiting Exoplanet Community ERS program will be discussed
+further by Espinoza et al. (in prep.).
+
+The final fitted light curves are shown in Extended Data Figure 6 and the final transmission
+spectra are shown in Figure 2. Both the short wavelength and long wavelength datasets are
+also available in our Reproducible Research Compendium on Zenodo at
+https://doi.10.5281/zenodo.7101283. The median difference between each transmission
+spectrum and the Eureka! spectrum is 0. 87σ (using the maximum error at each point),
+which demonstrates a remarkable level of agreement. Additionally, the residuals showed no
+evidence for time-correlated noise, as shown in Extended Data Figure 5.
+
+For ease of interpretation, we compared our atmospheric models to only one transmission
+spectrum. We selected the Eureka! spectrum, as it was on average nearest the median
+spectrum (the median transit depth at each bin).
+
+
+Atmospheric Forward Modelling
+                                                                                    2
+To interpret the long-wavelength data from NIRCAM/F322W2, we performed χ fits to the
+transmission spectra using three grids of radiative-convective equilibrium models: ATMO69–71,
+PHOENIX72–74, and PICASO 3.075,76. All models used a common set of planetary parameters,
+but had differing opacity sources, cloud treatments, and grid points, described in detail below.
+                                                                        2
+Each model was binned to the resolution of the data to perform the χ fitting. We performed
+these three independent model grid fits to fully vet our inferences about the atmospheric
+metallicity and the presence of specific molecular features within the data.
+
+
+
+
+Extended Data Figure 6: Top Row: Time-series NIRCam data for the WASP-39b system,
+from three independent spectral extractions. Color represents relative brightness at each time
+and wavelength, normalized by the median stellar spectrum. Bottom Row: Resulting
+residuals after fitting the time-series NIRCam data.
+
+
+
+
+        The PICASO 3.0, Vulcan, & Virga Model Grid
+        Our primary atmospheric model grid is built from the open-source
+radiative-convective equilibrium code PICASO (Planetary Intensity Code for Atmospheric
+Spectroscopy Observations)75, version 3.076, which was developed from the Fortran-based
+EGP77–79. We used PICASO 3.0 to generate one-dimensional temperature-pressure profiles
+in thermochemical equilibrium. The base PICASO 3.0 forward model grid computes
+atmospheric mixing ratios using variations of planetary intrinsic temperatures (T​𝑖𝑛𝑡) of 100 K,
+200 K, and 300 K; C/O ratios of 0.229, 0.458, 0.687, 0.916; and atmospheric solar metallicity
+values of 0.1, 0.316, 1.0, 3.162, 10.0, 31.623, 50.119, and 100× solar. The PICASO grid
+assumes full day-night energy redistribution. To compute model transmission spectra from
+the atmospheric profiles, we used opacities described by Ref.79 (see in particular Extended
+Data Table 2); which sources H​2O from Refs.80,81, CH​4 from Refs.82–84, CO​2 from Ref.85, and
+H​2S from Refs.82,86,87.
+
+
+       We then used the one-dimensional CHON-based chemical kinetics code VULCAN34
+and the cloud modelling code Virga88, which is the Python implementation of the Eddysed
+cloud code89, to post-process disequilibrium chemistry from mixing and photochemical
+products as well as the effect of clouds. These additional post-processed grids also include
+                                                  5      11    2
+vertically constant eddy diffusivities (K​𝑧𝑧) of 10​ – 10​ cm​ /s in steps of 2 dex, and both
+clear and cloudy models. For the Vulcan disequilibrium runs, we only computed model grid
+points for a select subset of metallicity values (1, 10, 50, and 100× solar) and C/O ratios
+(0.229, 0.458, 0.687). We found that neither the cloudy nor clear disequilibrium grids from
+                                          2
+VULCAN offered an improvement in the χν value. Given the sparseness of these pre-computed
+disequilibrium grid models, we left rigorous quantification of self-consistent disequilibrium
+chemistry in the atmosphere of WASP-39b to future work.
+
+       Within PICASO, clouds are implemented both as grey absorbers and as Mie scatterers
+using temperature-relevant cloud condensate species from Virga. For the grey clouds, the
+grid specified a cloud optical depth (τ𝑐𝑙𝑜𝑢𝑑) between 1 and 0.1 bar ranging from τ𝑐𝑙𝑜𝑢𝑑 = 3.2×
+  −6
+10​ to 1 in steps of 0.1 dex across all wavelengths. For clouds of specific condensates, we
+used Virga to compute log-normal particle size distributions using sedimentation efficiency
+(f​𝑠𝑒𝑑) values of 0.6 to 10 for MnS, Na​2S, and MgSiO​3 along the range of K​𝑧𝑧. Smaller
+sedimentation efficiencies, f​𝑠𝑒𝑑, with larger eddy diffusivities, K​𝑧𝑧, generated more extended
+cloud decks and stronger cloud opacity.
+        The PHOENIX Model Grid
+        We also used a grid of atmosphere models from the PHOENIX radiative-convective
+equilibrium code to fit the data72–74. Similar to the PICASO 3.0 grid, parameters including
+the day-night energy redistribution factors, interior temperature (200 K, 400 K), bulk
+atmospheric metallicity (0.1, 1, 10, 100× solar), and C/O ratio (136 grid points from 0.3 to 1)
+were varied. Aerosol properties were parameterized through a haze factor (0, 10× multi-gas
+Rayleigh scattering) and a grey cloud deck pressure level (0.3, 3, and 10 mbar). Models with
+molecular abundances quenched at 1 bar to simulate vertical mixing were also calculated.
+The grid also included rainout to account for species sequestered as condensates in the deep
+atmosphere. Opacities are described by Refs. 74,90 and taken from Ref. 86.
+
+        the ATMO Model Grid
+        Similar to the model grids described above, we compared the data to a grid of models
+from the ATMO radiative-convective-thermochemical equilibrium code69–71,91. The ATMO grid
+used similar atmospheric and aerosol parameterisations to those used in the PHOENIX grid
+and also included rainout that accounts for species condensed in the deep atmosphere. Also
+included are day-night energy redistribution factors (0.25, 0.5, 0.75, and 1; with 1 as full
+redistribution), atmospheric metallicity (0.1, 1, 10, 100× solar), interior temperature (100,
+200, 300, 400 K), C/O ratio (0.35, 0.55, 0.7, 0.75, 1.0, 1.5), cloud scattering factor (0, 0.5, 1,
+5, 10, 30, 50× H​2 Rayleigh scattering at 350 nm between 1 and 50 mbar pressure levels), and
+a haze scattering factor (1, 10× multi-gas Rayleigh scattering). Opacities for H​2O, CO​2, and
+CH​4 are taken from Ref. 81–84 and H​2S from Ref. 86.
+
+
+
+Grid Fits to JWST/NIRCam Data
+We applied each of our three grids – ATMO, PHOENIX, and PICASO 3.0 – to fitting the
+NIRCam F322W2 spectrum (2.4 – 4.0 µm). In doing so, we found that the models strongly
+favoured a solar- or super-solar-metallicity atmosphere (1 – 100× solar), a sub-stellar C/O
+ratio (≤ 0.35), and substantial contribution from clouds, which are parameterized differently
+by each model grid (see each grid description above). We show the best fits from each model
+grid in Extended Data Figure 7. This interpretation is in agreement with the results using
+JWST’s NIRSpec/PRISM instrument from 3.0 – 5.0 µm7, improving on the wider spread from
+previous HST-only13–15,17,18,92 or HST and ground-based optical interpretations16.
+Extended Data Figure 7: Measured transmission spectrum compared to atmospheric
+forward model grids. Top: The single best fit for each model grid (shown as solid colored
+                                                                                               2
+lines; PICASO 3.0, ATMO, PHOENIX), fits the planet spectrum (Eureka! reduction) with χν
+≤ 1.22. All single best fits prefer at least solar metallicity and substantial cloud cover. Also
+shown as a grey dashed line is a solar metallicity, stellar C/O ratio atmospheric model,
+demonstrating the lack of methane absorption seen in the spectrum. Because we can put an
+upper limit on the CH​4 abundance, the preferred C/O ratio found by the model grids is
+sub-stellar. Bottom: Residuals of each best fit, shown as the model spectrum subtracted from
+the reduced spectrum and divided by the uncertainty in transit depth. The residuals show
+wavelength-dependent correlations, the origin of which are unknown and left for a future
+study.
+
+
+For the NIRCam-only fit, the PICASO grey-cloud scheme produced a slightly better best fit (
+    2                                                           2
+χν = 1.16) than the PICASO + Virga more realistic clouds (χν = 1.23), both of which were
+                                                            2
+preferred to the clear-model best fit (100× solar) with χν = 1.53. The Virga best-fit grid
+                                                                                         9
+resulted in an atmosphere of 1× solar metallicity, C/O = 0.229, f​𝑠𝑒𝑑 = 0.6, and K​𝑧𝑧 = 10​ cm/s
+2
+​ . This Virga best-fit model consists of clouds of MnS and MgSiO​3 with deep (≥ 100 bars)
+cloud bases and diminishing optical depth up to ∼ mbar pressures.
+
+The best-fit equilibrium model from the PHOENIX grid had 100× solar metallicity, a C/O
+ratio of 0.3, and a cloud deck at 3 mbar. Cloudy models were generally preferred over clear
+                                               2
+models, but not with statistical significance (χν of 1.25 compared to 1.22). The PHOENIX grid
+finds best fits with very high metallicity (100× solar), so this low confidence regarding
+clouds reflects the cloud-metallicity degeneracy inherent in data restricted to narrow
+wavelengthse.g., 93, as well as potentially the sparseness of the model grid.
+
+For the ATMO grid, the best-fit equilibrium model to the NIRCam spectrum was 1× solar
+metallicity, a C/O ratio of 0.35, a cloud factor of 5 and a haze factor of 1. As with the other
+                                                                                             2
+two grids, strongly cloudy models (cloud factor of ≥5) were preferred to clear models (χν of
+1.1 vs 1.2).
+
+
+HST+NIRCam
+
+
+
+
+Extended Data Figure 8: Our JWST/NIRCam spectrum compared to existing
+HST/WFC3 data. As in Extended Data Figure 7, but with the addition of HST/WFC3 data
+from 0.8 to 1.65 µm, showing the comparable precision and complementary wavelength
+coverage offered by the combination of NIRCam and HST/WFC3.
+
+In Extended Data Figure 8, we show the comparison between the spectra of HST/WFC3
+(G141 and G102, covering 0.8 – 1.65 µm) and JWST/NIRCam (F210M+F322W2, 2.0 – 4.0
+µm). We chose to only show Wide Field Camera 3 (WFC3) observations from HST, as these
+are of higher precision than observations from the Space Telescope Imaging Spectrograph
+(STIS) or ground-based data13. Additionally, as HST/WFC3 has the most archival exoplanet
+data of any instrument on Hubble, future JWST exoplanet programs will primarily rely on
+this HST instrument for inter-telescope comparisons or extending the wavelength coverage of
+JWST data. For example, the addition of optical and shorter wavelength near-infrared data
+can help break metallicity degeneracies by better constraining the presence and extent of
+clouds13,e.g., 93. High altitude clouds or hazes can be inferred from their particle sizes, where
+small particles scatter shorter wavelengths more efficiently e.g., 94,95, thus enabling the
+disentanglement of a very cloudy, low metallicity atmosphere from a less cloudy, high
+metallicity atmosphere17.
+
+Molecular Detections
+Once we found the “single best fit” for the PICASO grid to the NIRCam spectrum (10× solar,
+                                                  −3
+C/O = 0.229, grey cloud optical depth = 2.6×10​ from 1 to 0.1 bar), we used this as a base
+model to explore the significance of specific molecular detections. First, we tested whether
+we could improve the best fit in the presence or absence of H​2O, CO​2, CH​4, or H​2S. We reran
+the best-fit base model by zeroing out each of these species in turn, shown in Figure 3, and
+                     2
+then repeating our χ analysis.
+
+                                                                               2
+We found that while the presence of H​2O, H​2S, and CH​4 resulted in a better χν value, only H​2
+O and H​2S did so in a statistically meaningful way. Since H​2S does not contain strong
+molecular features within the NIRCam wavelength range, the Gaussian residual fitting we
+perform for the detection significance of other molecules is not applicable, and we left its
+further quantification to more rigorous atmospheric retrieval analyses. Increasing the CH​4
+                                                                   2
+abundance beyond that of the best-fit model also improved the χν , though again not to high
+statistical significance.
+
+
+
+
+Extended Data Figure 9: Gaussian residual fitting of H​2O and CO​2. The blue points
+show the residual features left after subtracting out the gas in question (CO​2, top, and H​2O,
+bottom) from the single best-fit model. The Gaussian model ensemble fit to the residual is
+shown in red; the best-fit Gaussian ensemble to a flat-line model is shown in blue. We
+strongly detect H​2O at nearly 16σ and show weak evidence for CO​2 (small feature at 2.6 µm)
+at 1.9σ.
+
+With the best fit in hand, we investigated the presence of individual molecular species. For
+molecular detection significances, we performed the same Gaussian residual fitting, shown in
+Extended Data Figure 9, as for the detection of CO​2 in the NIRSpec/PRISM 3.0 - 5.0 µm
+analysis7. We find a Bayes factor, ln(𝐵), of 123.2 between the Gaussian residual and constant
+models for H​2O over the whole NIRCam wavelength range, corresponding to 15.9σ, a strong
+detection. For CO​2 we find ln(𝐵) of 0.82 between the Gaussian residual and constant models
+between 2.4 and 2.9 µm, or 1.9σ, which is a weak or non-detection96. CO​2 is strongly
+detected at 4.3 µm in the NIRSpec data for WASP-39b7, Rustamkulov et al., submitted, Alderson et al., submitted,
+but the strong overlapping H​2O band at 2.8 µm prevents NIRCam from making a significant
+CO​2 detection. Given our upper limit on CH​4 abundance, we also performed the same
+Gaussian residual fitting for CH​4 and find a weak or non-detection at approximately 2σ.
+
+
+Both WASP-39b NIRSpec datasets7, Rustamkulov et al., submitted, Alderson et al., submitted observed evidence for
+a molecular feature near 4.0 µm, which is currently best explained by SO​2. The reddest data
+points (>4.025 µm) from NIRCam also show an increase that is consistent with this feature
+seen in the NIRSpec data. However, as shown in Extended Data Figure 5, these NIRCam data
+points have very large error bars because the detector throughput drops off dramatically past
+4.0 µm. Future investigations to thoroughly explore the physicochemical likelihood of SO​2 in
+the atmosphere of WASP-39b must rely on wavelengths that can fully capture the complete
+absorption feature, which is beyond the reach of high fidelity NIRCam/F322W2
+measurements.
+
+
+Data Availability
+
+The data used in this paper are associated with JWST program ERS 1366 (observation #2)
+and are available from the Mikulski Archive for Space Telescopes (https://mast.stsci.edu). We
+used calibration data from program 1076. All the data and models presented in this
+publication can be found at https://doi.10.5281/zenodo.7101283.
+
+Code Availability
+
+The codes used in this publication to extract, reduce and analyse the data are as follows:
+Batman97, emcee58, Eureka!52, jwst98, chromatic, chromatic-fitting, PyMC359, Exoplanet60,61,
+gCMCRT99, CONAN54,55, ExoTiC-LD63–65, LACOSMIC56, PICASO75,76, Virga88, VULCAN34.
+Methods References
+  48. Bryant, E. M. et al. Simultaneous TESS and NGTS transit observations of WASP-166
+      b. 494, 5872–5881 (2020).
+  49. O’Brien, S. M. et al. Scintillation-limited photometry with the 20-cm NGTS
+      telescopes at Paranal Observatory. 509, 6111–6118 (2022).
+  50. Rieke, M. J., Kelly, D. & Horner, S. Overview of James Webb Space Telescope and
+      NIRCam’s Role. in Cryogenic optical systems and instruments XI (eds. Heaney, J. B.
+      & Burriesci, L. G.) vol. 5904 1–8 (2005).
+  51. Greene, T. P. et al. λ = 2.4 to 5 µm spectroscopy with the James Webb Space
+      Telescope NIRCam instrument. Journal of Astronomical Telescopes, Instruments, and
+      Systems 3, 035001 (2017).
+  52. Bell, T. J. et al. Eureka!: An End-to-End Pipeline for JWST Time-Series
+      Observations. arXiv e-prints arXiv:2207.03585 (2022).
+  53. Horne, K. An optimal extraction algorithm for CCD spectroscopy. 98, 609–617
+      (1986).
+  54. Lendl, M. et al. FORS2 observes a multi-epoch transmission spectrum of the hot
+      Saturn-mass exoplanet WASP-49b. 587, A67 (2016).
+  55. Lendl, M. et al. Signs of strong Na and K absorption in the transmission spectrum of
+      WASP-103b. 606, A18 (2017).
+  56. van Dokkum, P. G. Cosmic-Ray Rejection by Laplacian Edge Detection. 113,
+      1420–1427 (2001).
+  57. Kipping, D. M. Efficient, uninformative sampling of limb darkening coefficients for
+      two-parameter laws. 435, 2152–2160 (2013).
+  58. Foreman-Mackey, D., Hogg, D. W., Lang, D. & Goodman, J. emcee: The MCMC
+      Hammer. 125, 306 (2013).
+  59. Salvatier, J., Wiecki, T. V. & Fonnesbeck, C. Probabilistic programming in Python
+      using PyMC3. PeerJ Computer Science (2016) doi:10.7717/peerj-cs.55.
+  60. Foreman-Mackey, D. et al. exoplanet: Gradient-based probabilistic inference for
+      exoplanet data & other astronomical time series. The Journal of Open Source
+      Software 6, 3285 (2021).
+  61. Luger, R. et al. starry: Analytic Occultation Light Curves. 157, 64 (2019).
+  62. Kreidberg, L. et al. Clouds in the atmosphere of the super-Earth exoplanet GJ1214b.
+      505, 69–72 (2014).
+  63. Wakeford, H. & Grant, D. Exo-TiC/ExoTiC-LD: ExoTiC-LD v2.1 zenodo release.
+      (Zenodo, 2022). doi:10.5281/zenodo.6809899.
+  64. Laginja, I. & Wakeford, H. ExoTiC-ISM: A Python package for marginalised
+      exoplanet transit parameters across a grid of systematic instrument models. The
+      Journal of Open Source Software 5, 2281 (2020).
+  65. Laginja, I. & Wakeford, H. ExoTiC-ISM v2.0.0. (Zenodo, 2020).
+      doi:10.5281/zenodo.3923986.
+  66. Morello, G., Tsiaras, A., Howarth, I. D. & Homeier, D. High-precision Stellar
+      Limb-darkening in Exoplanetary Transits. 154, 111 (2017).
+67. Morello, G. et al. The ExoTETHyS Package: Tools for Exoplanetary Transits around
+    Host Stars. 159, 75 (2020).
+68. Claret, A. A new non-linear limb-darkening law for LTE stellar atmosphere models.
+    Calculations for -5.0 <= log[M/H] <= +1, 2000 K <= T​𝑒𝑓𝑓 <= 50000 K at several
+    surface gravities. 363, 1081–1190 (2000).
+69. Tremblin, P. et al. Fingering Convection and Cloudless Models for Cool Brown
+    Dwarf Atmospheres. 804, L17 (2015).
+70. Goyal, J. M. et al. A library of ATMO forward model transmission spectra for hot
+    Jupiter exoplanets. 474, 5158–5185 (2018).
+71. Goyal, J. M. et al. A library of self-consistent simulated exoplanet atmospheres. 498,
+    4680–4704 (2020).
+72. Hauschildt, P. H., Allard, F. & Baron, E. The NextGen Model Atmosphere Grid for
+    3000<=T​𝑒𝑓𝑓<=10,000 K. 512, 377–385 (1999).
+73. Barman, T. S., Hauschildt, P. H. & Allard, F. Irradiated Planets. 556, 885–895 (2001).
+74. Lothringer, J. D. & Barman, T. S. The PHOENIX Exoplanet Retrieval Algorithm and
+            −
+    Using H​ Opacity as a Probe in Ultrahot Jupiters. 159, 289 (2020).
+75. Batalha, N. E., Marley, M. S., Lewis, N. K. & Fortney, J. J. Exoplanet Reflected-light
+    Spectroscopy with PICASO. 878, 70 (2019).
+76. Mukherjee, S., Batalha, N. E., Fortney, J. J. & Marley, M. S. PICASO 3.0: A
+    One-Dimensional Climate Model for Giant Planets and Brown Dwarfs. arXiv e-prints
+    arXiv:2208.07836 (2022).
+77. McKay, C. P., Pollack, J. B. & Courtin, R. The thermal structure of Titan’s
+    atmosphere. 80, 23–53 (1989).
+78. Fortney, J. J., Marley, M. S., Lodders, K., Saumon, D. & Freedman, R. Comparative
+    Planetary Atmospheres: Models of TrES-1 and HD 209458b. 627, L69–L72 (2005).
+79. Marley, M. S. et al. The Sonora Brown Dwarf Atmosphere and Evolution Models. I.
+    Model Description and Application to Cloudless Atmospheres in Rainout Chemical
+    Equilibrium. 920, 85 (2021).
+80. Barber, R. J., Tennyson, J., Harris, G. J. & Tolchenov, R. N. A high-accuracy
+    computed water line list. 368, 1087–1094 (2006).
+81. Tennyson, J. & Yurchenko, S. The ExoMol Atlas of Molecular Opacities. Atoms 6, 26
+    (2018).
+82. Tennyson, J. & Yurchenko, S. N. ExoMol: molecular line lists for exoplanet and other
+    atmospheres. 425, 21–33 (2012).
+83. Yurchenko, S. N., Tennyson, J., Barber, R. J. & Thiel, W. Vibrational transition
+    moments of CH​4 from first principles. Journal of Molecular Spectroscopy 291, 69–76
+    (2013).
+84. Yurchenko, S. N. & Tennyson, J. ExoMol line lists - IV. The rotation-vibration
+    spectrum of methane up to 1500 K. 440, 1649–1661 (2014).
+85. Huang, X., Gamache, R. R., Freedman, R. S., Schwenke, D. W. & Lee, T. J. Reliable
+                                                                     −1
+   infrared line lists for 13 CO​2 isotopologues up to E’=18,000 cm​      and 1500 K, with
+   line shape parameters. 147, 134–144 (2014).
+   86. Rothman, L. S. et al. The HITRAN2012 molecular spectroscopic database. 130, 4–50
+       (2013).
+   87. Azzam, Ala‘a. A. A., Lodi, L., Yurchenko, S. N. & Tennyson, J. The dipole moment
+       surface for hydrogen sulfide H​2S. 161, 41–49 (2015).
+   88. Rooney, C. M., Batalha, N. E., Gao, P. & Marley, M. S. A New Sedimentation Model
+       for Greater Cloud Diversity in Giant Exoplanets and Brown Dwarfs. 925, 33 (2022).
+   89. Ackerman, A. S. & Marley, M. S. Precipitating Condensation Clouds in Substellar
+       Atmospheres. 556, 872–884 (2001).
+   90. Lothringer, J. D. et al. A New Window into Planet Formation and Migration:
+       Refractory-to-Volatile Elemental Ratios in Ultra-hot Jupiters. 914, 12 (2021).
+   91. Drummond, B. et al. The effects of consistent chemical kinetics calculations on the
+       pressure-temperature profiles and emission spectra of hot Jupiters. 594, A69 (2016).
+   92. Kawashima, Y. & Min, M. Implementation of disequilibrium chemistry to spectral
+       retrieval code ARCiS and application to 16 exoplanet transmission spectra. Indication
+       of disequilibrium chemistry for HD 209458b and WASP-39b. 656, A90 (2021).
+   93. Benneke, B. & Seager, S. How to Distinguish between Cloudy Mini-Neptunes and
+       Water/Volatile-dominated Super-Earths. 778, 153 (2013).
+   94. Pinhas, A. & Madhusudhan, N. On signatures of clouds in exoplanetary transit
+       spectra. 471, 4355–4373 (2017).
+   95. Kitzmann, D. & Heng, K. Optical properties of potential condensates in exoplanetary
+       atmospheres. 475, 94–107 (2018).
+   96. Trotta, R. Bayes in the sky: Bayesian inference and model selection in cosmology.
+       Contemporary Physics 49, 71–104 (2008).
+   97. Kreidberg, L. batman: BAsic Transit Model cAlculatioN in Python. 127, 1161 (2015).
+   98. JWST calibration pipeline developers. jwst: Python library for science observations
+       from the james webb space telescope. GitHub repository (2022).
+   99. Lee, E. K. H. et al. 3D Radiative Transfer for Exoplanet Atmospheres. gCMCRT: A
+       GPU-accelerated MCRT Code. 929, 180 (2022).
+
+
+Acknowledgments: This work is based in part on observations made with the
+NASA/ESA/CSA James Webb Space Telescope. The data were obtained from the Mikulski
+Archive for Space Telescopes (MAST) at the Space Telescope Science Institute (STScI),
+which is operated by the Association of Universities for Research in Astronomy, Inc., under
+NASA contract NAS 5-03127 for JWST. These observations are associated with program
+#1366. Support for this program was provided by NASA through a grant from STScI. This
+work is based in part on data collected under the NGTS project at the European Southern
+Observatory’s La Silla Paranal Observatory. The NGTS facility is operated by a consortium
+of institutes with support from the UK Science and Technology Facilities Council (STFC)
+under projects ST/M001962/1, ST/S002642/1 and ST/W003163/1. This paper includes data
+collected by the TESS mission, obtained from MAST at STScI. Funding for the TESS mission
+is provided by the NASA’s Science Mission Directorate. This article is supported by the UK
+Research and Innovation (UKRI) to fund open access through the University of Warwick.
+Author Contributions
+All authors played a significant role in one or more of the following: development of the
+original proposal, management of the project, definition of the target list and observation
+plan, analysis of the data, theoretical modelling, and preparation of this manuscript. Some
+specific contributions are listed as follows. NMB, JLB, and KBS provided overall program
+leadership and management. EA and KBS led the efforts for this manuscript. DS, EK, HW,
+IC, JLB, KBS, LK, MLM, MRL, NMB, VP, and ZBT made significant contributions to the
+design of the program. KBS generated the observing plan with input from the team. EvSc,
+NE, and TGB provided instrument expertise. BB, EK, HW, IC, JLB, LK, MLM, MRL, NMB,
+and ZBT led or co-led working groups and/or contributed to significant strategic planning
+efforts like the design and implementation of the pre-launch Data Challenges. AC, DS, EvSc,
+NE, NG, TGB, VP generated simulated data for pre-launch testing of methods. CAM, DP,
+EA, EvSc, JB, KBS, MD, MM, NN, SZ reduced the data, modelled the light curves, and
+produced the planetary spectrum. JG, JL, KO, NB, SEM, SM generated theoretical model
+grids for comparison with data. CAM, DP, EA, EvSc, JL, KBS, MM, NN, PJW, SEM made
+significant contributions to the writing of this manuscript. CAM, EA, KBS, MB, MM, PJW,
+SG, SEM, and ZBT generated figures for this manuscript. BVR, EL, GM, JB, SZ, ZBT
+contributed to the writing of this manuscript. JH, ML, NL, PG, PJW, RH, TD, TGB provided
+significant feedback to the manuscript.
+
+
+Competing Interests
+The authors declare no competing interests.
+
+
+Author affiliatons
+1
+  Centre for Exoplanets and Habitability, University of Warwick, Coventry, UK
+2
+  Department of Physics, University of Warwick, Coventry, UK
+3
+  Johns Hopkins APL, Laurel, MD, USA
+4
+  Steward Observatory, University of Arizona, Tucson, AZ, USA
+5
+  NHFP Sagan Fellow
+6
+  Lunar and Planetary Laboratory, University of Arizona, Tucson, AZ, USA.
+7
+  Department of Physics & Astronomy, University of Kansas, Lawrence, KS, USA
+8
+  Instituto de Astrofísica de Canarias (IAC), Tenerife, Spain
+9
+  Departamento de Astrofísica, Universidad de La Laguna (ULL), Tenerife, Spain
+10
+   INAF- Palermo Astronomical Observatory, Piazza del Parlamento, Palermo, Italy
+11
+   Department of Astrophysical and Planetary Sciences, University of Colorado, Boulder, CO,
+USA
+12
+   Space Telescope Science Institute, Baltimore, MD, USA
+13
+   Département d'Astronomie, Université de Genève, Sauverny, Switzerland
+14
+   Max Planck Institute for Astronomy, Heidelberg, Germany
+15
+   Leiden Observatory, University of Leiden, Leiden, The Netherlands
+16
+   NASA Ames Research Center, Moffett Field, CA, USA
+17
+   Jet Propulsion Laboratory, Pasadena, CA, US
+18
+    School of Earth and Planetary Sciences (SEPS), National Institute of Science Education
+and Research (NISER), HBNI, Odisha, India
+19
+   Department of Physics, Utah Valley University, Orem, UT, USA
+20
+    Department of Astronomy & Astrophysics, University of California, Santa Cruz, Santa
+Cruz, CA, USA
+21
+   Astrobiology Program, UC Santa Cruz, Santa Cruz, CA, USA
+22
+   Department of Astronomy & Astrophysics, University of Chicago, Chicago, IL, USA
+23
+   Department of Astronomy, University of Wisconsin-Madison, Madison, WI USA
+24
+   Department of Physics and Institute for Research on Exoplanets, Université de Montréal,
+Montreal, QC, Canada
+25
+   Space Research Institute, Austrian Academy of Sciences, Graz, Austria
+26
+   INAF – Osservatorio Astrofisico di Torino, Pino Torinese, Italy
+27
+   Department of Astrophysical Sciences, Princeton University, Princeton, NJ, USA
+28
+   LSSTC Catalyst Fellow
+29
+   Department of Physics & Astronomy, Johns Hopkins University, Baltimore, MD, USA
+30
+   Earth and Planets Laboratory, Carnegie Institution for Science, Washington, DC, USA
+31
+   School of Physics, Trinity College Dublin, Dublin, Ireland
+32
+   Planetary Sciences Group, Department of Physics and Florida Space Institute, University of
+Central Florida, Orlando, Florida, USA
+33
+    Astrophysics Section, Jet Propulsion Laboratory, California Institute of Technology,
+Pasadena, CA, USA
+34
+    Division of Geological and Planetary Sciences, California Institute of Technology,
+Pasadena, CA, USA
+35
+   Department of Astronomy and Carl Sagan Institute, Cornell University, Ithaca, NY, USA
+36
+   School of Earth and Space Exploration, Arizona State University, Tempe, AZ, USA
+37
+   Center for Astrophysics | Harvard & Smithsonian, Cambridge, MA, USA
+38
+    Atmospheric, Oceanic and Planetary Physics, Department of Physics, University of
+Oxford, Oxford, UK
+39
+    Université Côte d'Azur, Observatoire de la Côte d'Azur, CNRS, Laboratoire Lagrange,
+France
+40
+   Department of Earth and Planetary Sciences, Johns Hopkins University, Baltimore, MD,
+USA
+41
+   School of Physics, University of Bristol, Bristol, UK
+42
+   NSF Graduate Research Fellow
+43
+   School of Physical Sciences, The Open University, Milton Keynes, UK
+44
+   BAER Institute, NASA Ames Research Center, Moffet Field, CA, USA
+45
+   Department of Physics, New York University Abu Dhabi, Abu Dhabi, UAE
+46
+   Center for Astro, Particle and Planetary Physics (CAP3), New York University Abu Dhabi,
+Abu Dhabi, UAE
+47
+    Mullard Space Science Laboratory, University College London, Holmbury St Mary,
+Dorking, Surrey, RH5 6NT, UK
+48
+   School of Physics and Astronomy, University of Leicester, Leicester
+49
+   European Space Agency, Space Telescope Science Institute, Baltimore, MD, USA
+50
+   Department of Physics and Astronomy, University College London, United Kingdom
+51
+   Centre for Exoplanet Science, University of St Andrews, St Andrews, UK
+52
+   Leiden Observatory, Leiden University, Leiden, The Netherlands
+53
+    Institute of Astronomy, Department of Physics and Astronomy, KU Leuven, Leuven,
+Belgium
+54
+    Anton Pannekoek Institute for Astronomy, University of Amsterdam, Amsterdam, The
+Netherlands
+55
+   Department of Physics and Astronomy, University of Delaware, Newark, DE, USA
+56
+   University Observatory Munich, Ludwig Maximilian University, Munich, Germany
+57
+   ARTORG Center for Biomedical Engineering, University of Bern, Bern, Switzerland
+58
+   Institute for Astrophysics, University of Vienna, Vienna, Austria
+59
+   Department of Astronomy, University of Maryland, College Park, MD, USA
+60
+   Department of Physics, Imperial College London, London, UK
+61
+   Imperial College Research Fellow
+62
+   Université Paris-Saclay, Université Paris Cité, CEA, CNRS, AIM, Gif-sur-Yvette, France
+63
+   Laboratoire d'Astrophysique de Bordeaux, Université de Bordeaux, Pessac, France
+64
+   Department of Astronomy, University of Michigan, Ann Arbor, MI, USA
+65
+   Department of Physics, University of Rome "Tor Vergata", Rome, Italy
+66
+   INAF - Turin Astrophysical Observatory, Pino Torinese, Italy
+67
+    Department of Physics and Astronomy, University of Exeter, Exeter, Devon, United
+Kingdom.
+68
+   SRON Netherlands Institute for Space Research, Leiden, the Netherlands
+69
+   Exzellenzcluster Origins, Garching, Germany
+70
+    Department of Earth, Atmospheric and Planetary Sciences, Massachusetts Institute of
+Technology, Cambridge, MA, USA
+71
+     Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of
+Technology, Cambridge, MA, USA
+72
+   51 Pegasi b Fellow
+73
+    Astronomy Department and Van Vleck Observatory, Wesleyan University, Middletown,
+CT, USA
+74
+   Institute of Astronomy, University of Cambridge, Cambridge, UK
+75
+   Maison de la Simulation, CEA, CNRS, Univ. Paris-Sud, UVSQ, Université Paris-Saclay,
+Gif-sur-Yvette, France
+76
+   Department of Physics, Brown University, Providence, RI, USA
+77
+   Planetary Science Institute, Tucson, AZ, USA
+78
+   Université de Paris Cité and Univ Paris Est Creteil, CNRS, LISA, Paris, France
+79
+    Department of Earth and Planetary Sciences, University of California Santa Cruz, Santa
+Cruz, California, USA
+

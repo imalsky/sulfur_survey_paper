@@ -1,0 +1,54 @@
+=== 2026-12-16T15:01:02-08:00 arm ctx0990 stage 1 on CPUs 24-27 (4)
+S1 ctx0990: ramp_fit_max_cores 'half'  ->  removed (Eureka! 1.4 does not read it)
+S1 ctx0990: topdir /Users/megan/Documents/Code/ERS_NIRCam/ERS_NIRCam/  ->  topdir /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/
+S1 ctx0990: inputdir /Uncalibrated  ->  inputdir uncal/
+S1 ctx0990: outputdir /Stage1  ->  outputdir runs/ctx0990/Stage1/
+S1 ctx0990: added hide_plots True
+S1 ctx0990: added isplots_S1 1
+S1 ctx0990: added isplots_S3 1
+S1 ctx0990: added isplots_S4 1
+S1 ctx0990: added maximum_cores '4'
+S1 ctx0990: added ncpu 4
+running Stage 1 of arm ctx0990 with 4 CPU(s), control file in /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/ctx0990/ecf/s1
+
+Starting Stage 1 Processing
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/uncal/
+  Found 4 data file(s) ending in 04103_*nrcalong_uncal.fits
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/runs/ctx0990/Stage1/S1_2026-12-16_nircam_wasp39b_run1/
+Copying S1 control file
+Starting file 1 of 4
+2026-12-16 15:01:08,563 - CRDS - ERROR -  Error determining best reference for 'sirskernel'  =   Unknown reference type 'sirskernel'
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/scripts/run_ctx.py", line 14, in <module>
+    run_stage.main()
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/pilots/nircam/scripts/run_stage.py", line 233, in main
+    getattr(importlib.import_module(module), name)(LABEL, ecf_path=str(ecf_dir) + "/")
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/eureka/S1_detector_processing/s1_process.py", line 116, in rampfitJWST
+    EurekaS1Pipeline().run_eurekaS1(filename, meta, log)
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/eureka/S1_detector_processing/s1_process.py", line 227, in run_eurekaS1
+    self.run(filename)
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/jwst/stpipe/core.py", line 373, in run
+    result = super().run(*args)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/stpipe/step.py", line 584, in run
+    self.prefetch(*args)
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/stpipe/step.py", line 687, in prefetch
+    self._precache_references(args[0])
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/stpipe/pipeline.py", line 233, in _precache_references
+    crds_refs = crds_client.get_multiple_reference_paths(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/stpipe/crds_client.py", line 49, in get_multiple_reference_paths
+    return _get_refpaths(parameters, tuple(reference_file_types), observatory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/stpipe/crds_client.py", line 61, in _get_refpaths
+    bestrefs = crds.getreferences(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/crds/core/heavy_client.py", line 127, in getreferences
+    best_refs_paths = api.cache_references(
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/crds/client/api.py", line 1045, in cache_references
+    wanted = _get_cache_filelist_and_report_errors(bestrefs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/crds/client/api.py", line 1089, in _get_cache_filelist_and_report_errors
+    raise last_error
+crds.core.exceptions.CrdsLookupError: Error determining best reference for 'sirskernel'  =   Unknown reference type 'sirskernel'

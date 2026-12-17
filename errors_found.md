@@ -19,7 +19,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 6 | Eureka! 1.4 | Outlier test on the median frame does nothing | Up to 630 ppm in one bin | Ours: yes, before the repair |
 | 7 | Eureka! 1.4 | Whole-frame background option returns NaN | The run cannot be used | No: the survey does not use the option |
 | 8 | The jwst cosmic-ray step at a high threshold | How many hits it flags depends on the length of each archive file; at threshold 15 it flags few or none | Cause of error 1; 6 ppm in ours at threshold 15 | Theirs: yes (error 1). Ours: no, the survey takes threshold 6 |
-| 11 | Five published records | Text and files disagree, or a setting does nothing | Not measured; none moves a published result found | No |
+| 11 | Six published records | Text and files disagree, or a setting does nothing | Not measured; none moves a published result found | No |
 | 12 | Eureka! 1.4 with the Stagger grid | Limb darkening always from the nearest grid node, which is far from several hosts | Up to 166 ppm in one bin, a 102 ppm tilt | Ours: yes for WASP-80b and HAT-P-12b SOSS if kept; open |
 | 13 | Old CRDS NIRSpec bad-pixel masks | One hot pixel per detector not flagged | Two bins 130 and 64 ppm | Ours: no (current masks). Theirs: possibly one bin of error 2 [I] |
 | 14 | Eureka! 1.4 and stcal 1.22.0 | Defects the driver does not repair, most fixed upstream since | Not measured | Not known; open |
@@ -212,6 +212,12 @@ the authors; the replicas follow the files.
   as local additions (`clip_white`, `sigma_whitelc`, `whitelc_mask`, `S4_wasp39b_nirspec_prism.ecf:38-40`),
   which Eureka! 1.4 does not read [M, source searched]; the paper names a development build, Eureka! 0.10.dev0+g3c10926
   [M, `records/planet_papers/pdf/schleich25_w39prism.txt:1157`].
+- **WASP-39b NIRCam F322W2, the ERS record (Zenodo 10161743):** the paper and the public control file give an
+  extraction half-width of 9 pixels (Ahrer et al. 2023, `records/planet_papers/pdf/ahrer23_w39nircam.txt:551`;
+  `records/reduction_recipe_notes/public_control_files/ERS_NIRCam/ecf/S3_nircam_wasp39b.ecf:25`). The record's
+  Stage 4 file names its input `S3_nircam_wasp39b_ap5_bg14_SpecData`, half-width 5, and with 5 our absolute
+  flux matches the record to 0.7 % [M, `notes.md` "NIRCam pilot"]. Size: 15 ppm rms, 0.37 sigma at most. The
+  record's spectra also span columns 4-1723, where the text says 4-1704 (`:542`) [M].
 - **TrES-4b, Zenodo 15097695:** both spectroscopic fit files hold the planet radius under a prior N(0.09, 0.01)
   (`S5_fit_par_nrs1.epf:14`, `S5_fit_par_nrs2.epf:14`), the same line as the WASP-15b record (Zenodo 14779026);
   its own white-light files start the radius at 0.10452 [M]. The pull on the depths is not measured.
@@ -275,8 +281,12 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
 - **A control-file `inst` line stops the 1.4 reader** ("dictionary changed size"); worked around by setting it on
   the meta object [M, `records/reduction_checks/baseline_nircam/run_baseline.py:52-54`].
 - **Row-by-row background in Stage 3 is broken in 1.4** (it runs before NaN and flagged pixels are masked; Eureka!
-  issues 719 and 905; fix d77abf608c) [I, as the search read them]. Avoided: the NIRCam recipe corrects 1/f at
-  group level in Stage 1, never in Stage 3.
+  issues 719 and 905; fix d77abf608c) [I, as the search read them]. It can be reached without asking for it:
+  `bg_row_by_row True` in a Stage 1 file is carried into Stage 3 through the saved metadata
+  (`S3_data_reduction/s3_meta.py:165` keeps an inherited value), every extracted spectrum then comes out NaN,
+  and Stages 3-4 still finish without an error [M, WASP-39b F322W2, arm `glbs_rxr` of
+  `records/reduction_checks/baseline_nircam/pilot_f322w2/`]. Avoided: `bg_row_by_row False` is written in every
+  Stage 3 file, and the NIRCam recipe has no group-level background.
 - **Saturation flags can be overwritten by DO_NOT_USE flags** (Eureka! issue 724, open) [I, as the search read it].
   Bears on the PRISM saturation rule only.
 - **stcal 1.22.1** "fixed logic that could turn sigma clipping off" in the jump step; the survey runs 1.22.0 [I,
