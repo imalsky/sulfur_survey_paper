@@ -5,7 +5,10 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-None open.
+1. **SOSS: one first pass per visit, or two?** No source gives the published first-pass settings. One first
+   pass is in use (my recommendation): on HAT-P-12b it moves no depth by more than 0.13 sigma. A second one
+   comes closer to the published first-pass files and costs 50 minutes and 21 GB a visit
+   (`notes.md` "SOSS, both passes from raw data").
 
 Decided, and written into `methods.md`: 13 planets (WASP-94Ab and Kepler-12b out); NIRSpec PRISM is not used;
 limb darkening is interpolated to each host; the 700 K floor stays, with its limit stated; MIRI stays 5-10 um;

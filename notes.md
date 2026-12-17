@@ -935,7 +935,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Cost of one pass from raw data on three CPUs: about 50 minutes (Stage 1 to the jump step 32 to 35 min at
     100 GB of memory, the ramp fits 10.5 min at 29 GB a file, Stage 2 4 min, Stage 3 1 min) and a 21 GB disk
     peak (`logs/*_part_*.log`).
-  - The drivers expect the scripts in the work folder given as their argument.
+  - A rerun needs one edit: the drivers call every script from the work folder given as their argument,
+    while two scripts here import the shared comparison code from `replica/`. The run of record had all
+    scripts in one folder.
 - **PRISM replica, first rung: the record's own Stage 4 and Stage 5 files on its own Stage 3 spectra**
   (Zenodo 17295045, Schleich et al. 2025, WASP-39b 1366/4; 293 detector columns from 2.2 to 5.3 um, 21,500
   integrations) [M, `records/reduction_checks/baseline_prism/`].

@@ -337,9 +337,11 @@
     configuration with the three first-pass inputs unset; its pixel flags, white light curve and trace
     centroids feed the standard pass. The record's first-pass settings are not published. On HAT-P-12b
     this recipe moves no binned depth by more than 0.13 sigma from the run fed the record's own products.
-    A second first pass (centroids in every stage) comes closer to the record's first-pass files and can
-    change a depth by at most 1 ppm in the median, so it is not run [M, `notes.md` "Reduction checks:
-    results" "SOSS, both passes from raw data"].
+    A second first pass (centroids in every stage) comes closer to the record's first-pass files. It was
+    not fed to a standard pass; the 0.5 and 0.9 ppm by which our run differs from the one fed the record's
+    products is taken as the most it could gain [M for the 0.13 sigma, I for the bound; `notes.md`
+    "Reduction checks: results" "SOSS, both passes from raw data"]. The choice has no published precedent
+    and is listed for the maintainer in `todo.md`.
   - Every SOSS run opens the raw files as ramp models. This departs from the record's own path, which
     stops on the files MAST serves now (`errors_found.md` item 15).
   - exoTEDRF runs as released, with its unmasked reset artefact in the last integration of each file, as
