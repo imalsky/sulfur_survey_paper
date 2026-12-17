@@ -10,9 +10,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - Sample: 13 planets and 26 visits: 17 NIRSpec and NIRCam visits reduced in house, 9 NIRISS SOSS and MIRI LRS
   visits used as published until their mode passes (`methods.md` "The 13 planets"). WASP-94Ab and Kepler-12b
   left the sample for limb asymmetry ("Sample selection").
-- Reductions: only G395H and G395M have run. At Stage 3 revision 4, six visits pass their bars: WASP-15b,
+- Reductions: only G395H and G395M have run. At Stage 3 revision 4, seven visits pass their bars: WASP-15b,
   HAT-P-12b, WASP-166b (offset +36 ppm explained, part of its slope open: "WASP-166b offset ladder"),
-  HAT-P-30b, WASP-39b and HAT-P-26b. The products of the other visits are older and stale until the queue
+  HAT-P-30b, WASP-39b, HAT-P-26b and TOI-1130b. The products of the other visits are older and stale until the queue
   reaches them. NIRCam, MIRI, SOSS: no visit reduced; the SOSS baseline record is reproduced ("SOSS replica").
   PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
@@ -1080,6 +1080,14 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   0.873 and 0.896, slopes -47.0 +- 54.0 and -9.3 +- 51.8 ppm/um, shortest chains 40 and 43 autocorrelation
   times. No tilt event is listed for the visit and none is fitted; the largest unlisted step in the trace
   screen is 3.5 (NRS1) and 3.6 sigma (NRS2). One published bin a detector, next to the detector gap, is not compared.
+- **TOI-1130b (G395H, 3385/2) from raw data at Stage 3 revision 4: pass** against Barat et al. 2026 with the
+  published errors times the paper's own inflation, sqrt(1.9) (28 and 39 bins) [M,
+  `data/inhouse_reductions/TOI-1130b/compare.json`, `orbit.json`]: offsets +11.4 and +8.3 ppm, median 0.399 and
+  0.471 sigma (limit 0.5), no bin beyond 2 sigma, error ratios 1.033 and 1.099, slopes -16.5 +- 33.9 and
+  +46.5 +- 32.8 ppm/um, shortest chains 44 and 43 autocorrelation times. Against the tabulated errors it fails
+  as before (error ratios 1.40 and 1.49). No tilt event is listed and none is fitted; the largest unlisted step
+  in the white-light residual screen is 5.3 (NRS1) and 4.1 sigma (NRS2), under the limit of 10 and above the
+  3.5 to 3.6 of the other visits. The download from the archive stalled twice and finished on the third attempt.
 - **Limb-darkening grid: Stagger at the nearest node against MPS-ATLAS, 15 hosts and 36 visit-modes** [M,
   `records/reduction_checks/ld_grids/`: `coverage.py`, `coeffs.py`, `bias.py`, `survey_setup.py` with their tables and
   logs; an independent recomputation of 5 visit-modes in `review/` agrees to 0.1 ppm].
