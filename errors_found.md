@@ -25,6 +25,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 14 | Eureka! 1.4 and stcal 1.22.0 | Defects the driver does not repair, most fixed upstream since | Not measured | Not known; open |
 | 15 | exoTEDRF and a public converter | Code defects that break or mislabel a run; one integration per file left unmasked | Not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
 | 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | No: the spec builder detects both |
+| 17 | Published WASP-166b spectrum (Eureka!, Mayo et al. 2025) | Posterior median with limb darkening free in 0-1 reads low where the coefficients are near zero | About 4 ppm at 3 um to 25 ppm at 5 um, if the model coefficients are right | Theirs: a tilt of about -13 ppm/um, under half a bin error at 5 um. Ours: no |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -339,6 +340,23 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
   refuses anything else (`code/retrieval_spec_builder/build_survey.py` `_edges`, `WIDTH_RATIO_TOL`). A reader who
   takes the column as written gets bins half as wide.
 
+## 17. Published WASP-166b spectrum: the posterior median with free limb darkening reads low in the red
+
+- **Who:** Mayo et al. 2025, the Eureka! G395M reduction (Zenodo 14503925): every channel is fitted with u1 and
+  u2 free and uniform in 0-1, and the table holds posterior medians.
+- **What:** near 3-5 um the coefficients are close to zero, so the prior's edge cuts the posterior, and the
+  median depth moves down. The shift grows with the noise, so it is larger in the red.
+- **Proof:** synthetic light curves with a known depth, the model's coefficients and each channel's real
+  scatter. Least squares returns the depth (-0.4 +- 4.9 ppm). The posterior median reads 13.9 +- 4.8 ppm low;
+  against least squares on the same noise -13.5 +- 1.0 ppm, from -3.9 ppm in the bluest quarter to -26.9 ppm in
+  the reddest (slope -13.3 +- 0.9 ppm/um). The real light curves show the same shift (-3.7 to -23.9 ppm) [M,
+  `records/reduction_checks/baseline_w166/offset_injection.log`, `offset_sampler.log`].
+- **Limits:** it holds if the model's coefficients are right; one noise draw a channel; our light curves, not
+  theirs. The white light curve prefers somewhat stronger limb darkening, at about 2 sigma [I].
+- **Changes a result?** Theirs: a tilt of about -13 ppm/um over 2.9-5.2 um, against bin errors near 54 ppm.
+  Ours: no; the survey holds the coefficients at the model. It is two fifths of the slope between the two
+  spectra (`notes.md` "WASP-166b offset ladder").
+
 ## Not explained yet (not known to be errors)
 
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the published Eureka! spectrum drops there. The paper's own
@@ -346,6 +364,10 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
   MIRI from 5.0 to 10.0 um only.
 - **WASP-96b:** our depths are 48 ppm (NRS1) and 124 ppm (NRS2) above the published exoTEDRF table. The paper's
   own two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60).
+- **WASP-166b:** after the limb-darkening rule and the estimator (item 17) are taken out, our depths are 8 ppm
+  above Mayo et al. 2025 with a slope of +8.5 +- 2.4 ppm/um, nearly all past 4.6 um (+27 +- 5 ppm there, +7 below).
+  Not assigned to either reduction: the test needs Stage 1-3 run again from raw data
+  (`notes.md` "WASP-166b offset ladder").
 - **Steps at file boundaries:** cutting one visit into files another way changes the summed light curve by
   steps of 6 to 27 ppm at the file boundaries, 3 to 8 times the steps away from them, under every cosmic-ray
   rule (WASP-15b, Eureka! as shipped) [M, `recut_compare.log`]. The mean depth moves by under 2 ppm. The stage

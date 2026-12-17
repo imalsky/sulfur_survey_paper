@@ -81,11 +81,18 @@ def fit(time, flux, err, orbit, ld, decor, free_orbit=False):
 
 
 def offset_and_slope(wave, diff, sigma):
-    """Weighted mean, slope with its error (ppm/um) and scatter after the mean of a depth difference in ppm."""
+    """Weighted mean, slope (ppm/um) with two errors, and scatter after the mean of a depth difference in ppm.
+
+    The first slope error takes sigma as it is, as the pass bar does. The second scales it by the scatter about
+    the line: the two reductions share their photons, so sigma overstates the noise of their difference.
+    """
     w = 1.0 / sigma**2
     mean = np.average(diff, weights=w)
-    coef, cov = np.polyfit(wave - wave.mean(), diff, 1, w=1.0 / sigma, cov="unscaled")
-    return mean, coef[0], np.sqrt(cov[0, 0]), np.sqrt(np.average((diff - mean) ** 2, weights=w))
+    x = wave - wave.mean()
+    coef, cov = np.polyfit(x, diff, 1, w=1.0 / sigma, cov="unscaled")
+    scaled = np.polyfit(x, diff, 1, w=1.0 / sigma, cov=True)[1]
+    rms = np.sqrt(np.average((diff - mean) ** 2, weights=w))
+    return mean, coef[0], np.sqrt(cov[0, 0]), np.sqrt(scaled[0, 0]), rms
 
 
 def emcee_depths(folder: pathlib.Path, nchan: int) -> tuple[np.ndarray, np.ndarray]:
@@ -146,12 +153,12 @@ def main() -> None:
         f"published orbit a/R* {PUBLISHED_ORBIT[0]:.3f}, inc {PUBLISHED_ORBIT[1]:.3f} deg, "
         f"b {impact(PUBLISHED_ORBIT):.3f}"
     )
-    print("\nrung                                               offset   slope +- err    rms after offset")
-    print("                                                    (ppm)    (ppm/um)        (ppm)")
+    print("\nrung                                               offset   slope +- err (scaled err)  rms after offset")
+    print("                                                    (ppm)    (ppm/um)                  (ppm)")
 
     def report(label, depth):
-        mean, slope, slope_err, rms = offset_and_slope(wave, depth - pub_depth, sigma)
-        print(f"{label:50s} {mean:+7.1f}  {slope:+6.1f} +- {slope_err:4.1f}   {rms:6.1f}")
+        mean, slope, slope_err, scaled_err, rms = offset_and_slope(wave, depth - pub_depth, sigma)
+        print(f"{label:50s} {mean:+7.1f}  {slope:+6.1f} +- {slope_err:4.1f} ({scaled_err:4.1f})         {rms:6.1f}")
         return mean
 
     report("0 driver, emcee (compare.json)", mc_depth)

@@ -99,13 +99,18 @@ def main() -> None:
     d = out["median_ppm"] - out["lsq_ppm"]
     our_err = 0.5 * (out["p84_ppm"] - out["p16_ppm"])
     w = 1.0 / (our_err**2 + out["published_err_ppm"] ** 2)
+    wave = 0.5 * (lo + hi)
     print(f"{len(out)} channels, {NWALKERS} walkers, {NSTEPS} steps after {NBURN} of burn-in")
     print(f"posterior median minus least squares: mean {d.mean():+.1f} ppm, scatter {d.std():.1f} ppm")
     for column, label in (("lsq_ppm", "least squares"), ("median_ppm", "posterior median")):
         diff = out[column] - out["published_ppm"]
         mean = np.average(diff, weights=w)
         rms = np.sqrt(np.average((diff - mean) ** 2, weights=w))
-        print(f"{label} minus published: offset {mean:+.1f} ppm, rms after the offset {rms:.1f} ppm")
+        coef, cov = np.polyfit(wave - wave.mean(), diff, 1, w=np.sqrt(w), cov=True)
+        print(
+            f"{label} minus published: offset {mean:+.1f} ppm, rms after the offset {rms:.1f} ppm, "
+            f"slope {coef[0]:+.1f} +- {np.sqrt(cov[0, 0]):.1f} ppm/um (error scaled by the scatter)"
+        )
     ratio = our_err / out["published_err_ppm"]
     print(f"error ratio, ours over published: median {ratio.median():.3f}")
 
