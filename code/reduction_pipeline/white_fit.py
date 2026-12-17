@@ -48,14 +48,18 @@ RAMP_BIC_MARGIN = 10.0  # BIC drop that adds the ramp, the same for every visit 
 FITS = {"white": None, "white_ramp": {"r1": RAMP_RATE_START, "free": True}}  # Stage 5 tag: the ramp of that fit
 
 
-def white_bic(run_dir: str, scatter_mult: float, nfree: int) -> float:
-    """BIC of one white-light fit from its saved table: Gaussian errors of lcerr x scatter_mult, masked points out."""
+def white_bic(run_dir: str, nfree: int) -> float:
+    """BIC of one white-light fit from its saved table, masked points out.
+
+    The table's lcerr is Eureka!'s unc_fit: the errors already scaled by the fitted scatter_mult (fitters.py, the
+    savetable_S5 call).
+    """
     found = glob.glob(os.path.join(run_dir, "S5_*_Table_Save_white.txt"))
     if len(found) != 1:
         raise FileNotFoundError(f"expected one white-light table in {run_dir}, found {found}")
     table = Table.read(found[0], format="ascii.ecsv")
     resid = np.ma.filled(np.ma.asarray(table["lcdata"] - table["model"], dtype=np.float64), np.nan)
-    err = np.ma.filled(np.ma.asarray(table["lcerr"], dtype=np.float64), np.nan) * scatter_mult
+    err = np.ma.filled(np.ma.asarray(table["lcerr"], dtype=np.float64), np.nan)
     kept = np.isfinite(resid) & np.isfinite(err)
     chi2 = np.sum((resid[kept] / err[kept]) ** 2 + np.log(2.0 * np.pi * err[kept] ** 2))
     return float(chi2 + nfree * np.log(np.count_nonzero(kept)))
@@ -155,8 +159,7 @@ def white_start(s: dict, topdir) -> tuple[dict, list]:
 
 
 def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
-    """One detector's white-light result and its folder, checked against the catalogue radius, the prior bounds
-    and the chain."""
+    """One detector's white-light result and its folder, unchecked: check_white runs on the fit that is kept."""
     det = s["detector"]
     run = glob.glob(str(topdir / det / f"Stage5_{tag}" / "S5_*" / "*" / "S5_emcee_fitparams_white.csv"))
     if len(run) != 1:
@@ -165,19 +168,9 @@ def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
     est = {name: {"median": float(r["50th"]), "err_lo": float(r["50th"] - r["16th"]),
                   "err_hi": float(r["84th"] - r["50th"])} for name, r in table.iterrows()}
     rp, a, t0 = (est[k]["median"] for k in ("rp", "a", "t0"))
-    if abs(rp / s["rp_rs"] - 1.0) > s["rp_check_frac"]:
-        raise ValueError(f"{s['target']} {det}: white-light Rp/R* {rp:.4f} is not within {s['rp_check_frac']:.0%} "
-                         f"of the catalogue {s['rp_rs']:.4f}: wrong planet or a failed fit")
-    for name, value, lo, hi in (("a/R*", a, fit["a_lo"], fit["a_hi"]),
-                                ("mid-transit time", t0, fit["t0_lo"], fit["t0_hi"])):
-        if min(value - lo, hi - value) < PRIOR_EDGE_FRAC * (hi - lo):
-            raise ValueError(f"{s['target']} {det}: {name} {value:.5f} sits at its prior bound [{lo:.5f}, {hi:.5f}]")
     ratio = chain_over_tau(run[0].replace("fitparams_white.csv", "samples_white.h5"), s["nwalkers"],
                            s["nsteps"] - s["nburn"])
-    if ratio < MIN_CHAIN_OVER_TAU:
-        raise ValueError(f"{s['target']} {det}: the white-light chain is {ratio:.0f} autocorrelation times long, "
-                         f"below {MIN_CHAIN_OVER_TAU:.0f}; raise nsteps in targets.toml")
-    bic = white_bic(os.path.dirname(run[0]), est["scatter_mult"]["median"], len(est))
+    bic = white_bic(os.path.dirname(run[0]), len(est))
     return {"time_offset": fit["time_offset"], "t0_bmjd": t0 + fit["time_offset"],
             "t0_bjd_tdb": t0 + fit["time_offset"] + BJD_MINUS_BMJD, "a_rs": a, "inc": est["inc"]["median"], "rp": rp,
             "scatter_mult": est["scatter_mult"]["median"],
@@ -188,11 +181,30 @@ def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
             }, os.path.dirname(run[0])
 
 
+def check_white(s: dict, fit: dict, out: dict) -> None:
+    """Refuse a kept white-light fit with a wrong radius, a/R* or mid-transit at a prior bound, or a short chain."""
+    det = s["detector"]
+    if abs(out["rp"] / s["rp_rs"] - 1.0) > s["rp_check_frac"]:
+        raise ValueError(f"{s['target']} {det}: white-light Rp/R* {out['rp']:.4f} is not within "
+                         f"{s['rp_check_frac']:.0%} of the catalogue {s['rp_rs']:.4f}: wrong planet or a failed fit")
+    for name, value, lo, hi in (("a/R*", out["a_rs"], fit["a_lo"], fit["a_hi"]),
+                                ("mid-transit time", out["t0_bmjd"] - fit["time_offset"], fit["t0_lo"], fit["t0_hi"])):
+        if min(value - lo, hi - value) < PRIOR_EDGE_FRAC * (hi - lo):
+            raise ValueError(f"{s['target']} {det}: {name} {value:.5f} sits at its prior bound [{lo:.5f}, {hi:.5f}]")
+    if out["chain_over_tau"] < MIN_CHAIN_OVER_TAU:
+        raise ValueError(f"{s['target']} {det}: the white-light chain is {out['chain_over_tau']:.0f} "
+                         f"autocorrelation times long, below {MIN_CHAIN_OVER_TAU:.0f}; raise nsteps in targets.toml")
+
+
 def choose_baseline(s: dict, topdir, fit: dict) -> dict:
-    """The white-light result of the fit with the lower BIC, screened for steps, with the baseline choice."""
+    """The white-light result of the fit with the lower BIC, checked and screened for steps, with the choice.
+
+    Only the kept fit is checked: the BIC of the other one is still a fair comparison.
+    """
     (lin, lin_dir), (ramp, ramp_dir) = (read_white(s, topdir, fit, tag) for tag in FITS)
     use_ramp = ramp["bic"] < lin["bic"] - RAMP_BIC_MARGIN
     out, run_dir = (ramp, ramp_dir) if use_ramp else (lin, lin_dir)
+    check_white(s, fit, out)
     out["residual_step"] = residual_screen(run_dir, s["detector"], fit["time_offset"])
     out["baseline"] = {"ramp": use_ramp, "bic_linear": lin["bic"], "bic_ramp": ramp["bic"],
                        "r0": ramp["estimates"]["r0"]["median"], "r1": ramp["estimates"]["r1"]["median"]}

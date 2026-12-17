@@ -154,15 +154,30 @@ def test_white_bic_prefers_a_ramp_only_where_there_is_one(tmp_path):
         (tmp_path / name).mkdir()
         Table({"lcdata": data, "lcerr": err, "model": model}).write(
             tmp_path / name / "S5_test_Table_Save_white.txt", format="ascii.ecsv")
-    flat_lin = white_fit.white_bic(str(tmp_path / "flat"), 1.0, 7)
-    assert white_fit.white_bic(str(tmp_path / "flat"), 1.0, 9) > flat_lin  # two more parameters, same residuals
+    flat_lin = white_fit.white_bic(str(tmp_path / "flat"), 7)
+    assert white_fit.white_bic(str(tmp_path / "flat"), 9) > flat_lin  # two more parameters, same residuals
     (tmp_path / "ramped_lin").mkdir()
     table = Table.read(tmp_path / "ramped" / "S5_test_Table_Save_white.txt", format="ascii.ecsv")
     table["model"] = np.ones(N_INT)
     table.write(tmp_path / "ramped_lin" / "S5_test_Table_Save_white.txt", format="ascii.ecsv")
-    drop = white_fit.white_bic(str(tmp_path / "ramped_lin"), 1.0, 7) - white_fit.white_bic(str(tmp_path / "ramped"), 1.0, 9)
+    drop = white_fit.white_bic(str(tmp_path / "ramped_lin"), 7) - white_fit.white_bic(str(tmp_path / "ramped"), 9)
     assert drop > white_fit.RAMP_BIC_MARGIN
 
+
+
+def test_only_the_kept_white_fit_is_checked(monkeypatch):
+    s = {"target": "T", "detector": "nrs1", "rp_rs": 0.1, "rp_check_frac": 0.1}
+    fit = {"time_offset": 0.0, "a_lo": 5.0, "a_hi": 15.0, "t0_lo": 0.0, "t0_hi": 1.0}
+    est = {"r0": {"median": 1e-3}, "r1": {"median": 30.0}}
+    good = {"rp": 0.1, "a_rs": 10.0, "t0_bmjd": 0.5, "chain_over_tau": 40.0, "estimates": est}
+    short = dict(good, chain_over_tau=10.0)
+    monkeypatch.setattr(white_fit, "residual_screen", lambda *_: {})
+    results = {"white": dict(good, bic=0.0), "white_ramp": dict(short, bic=-5.0)}  # the ramp loses: 5 < margin
+    monkeypatch.setattr(white_fit, "read_white", lambda *args: (dict(results[args[3]]), args[3]))
+    assert white_fit.choose_baseline(s, None, fit)["baseline"]["ramp"] is False
+    results["white_ramp"]["bic"] = -50.0  # the ramp wins, and its short chain is refused
+    with pytest.raises(ValueError, match="autocorrelation times"):
+        white_fit.choose_baseline(s, None, fit)
 
 def ptypes(epf: str) -> dict:
     rows = [line.split() for line in epf.splitlines() if line and not line.startswith("#")]
