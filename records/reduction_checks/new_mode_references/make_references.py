@@ -1,0 +1,239 @@
+"""Write the pass-bar references of the NIRCam, MIRI and G395H visits from their published spectra.
+
+usage: make_references.py RAW_DIR OUT_DIR
+
+RAW_DIR is data/published_spectra/raw and OUT_DIR is data/published_spectra/pass_bar_references. Each reference is
+a CSV in the columns compare.py and reduce.py read: bin centre and edges (um), Rp/R* and its two errors.
+
+Three kinds of source table:
+
+- NASA Exoplanet Archive `.tbl`: CENTRALWAVELNG and BANDWIDTH (um), PL_TRANDEP and its two errors (percent). The
+  archive's BANDWIDTH is a full bin width in some tables and a half width in others, so each spec names which; the
+  script refuses a table whose bins then overlap, and one with many gaps. Where the two errors differ, their mean
+  is taken (only the WASP-107b G395H table has any).
+- Text tables of centre, half width, depth (Rp/R*)^2 and error (WASP-80b F444W and MIRI).
+- Tables with no bin widths (WASP-80b F322W2 and HAT-P-12b MIRI): the
+  edge between two bins is the midpoint of their centres, the outer edges lie half a spacing outside.
+
+A depth error becomes an Rp/R* error as err / (2 Rp/R*). Edges that miss by the rounding of the source (under
+EDGE_SNAP_UM) are set to their mean; a larger gap is a real gap in the published grid and is kept.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+PERCENT = 1e-2
+EDGE_SNAP_UM = 5e-5  # the archive rounds centres and widths to 5 decimals
+MAX_GAP_FRACTION = 0.1  # more gaps than this share of the bins means the width kind is wrong
+HD189_F444W_BANDWIDTH = 0.01959  # HD 189733b: the F444W grid's bandwidth where the two grids interleave (3.89-4.00 um)
+HD189_F444W_FIRST_UM = 3.89  # the interleaved rows start here
+HD209_F322W2_LAST_UM = 3.82  # HD 209458b: F322W2 rows are at or below this centre, F444W at or above F444W_FIRST_UM
+HD209_F444W_FIRST_UM = 4.02
+ARCHIVE_PERCENT_ERRORS = ("PL_TRANDEPERR1", "PL_TRANDEPERR2")
+WASP80_EUREKA = (
+    "zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/final_EurekaResults/EurekaSpectra"
+)
+
+
+def read_archive(path: Path) -> dict[str, np.ndarray]:
+    """Read the columns an Archive `.tbl` needs: centre, bandwidth, depth and the two errors (depth in percent)."""
+    lines = path.read_text().splitlines()
+    header = next(line for line in lines if line.startswith("|"))
+    pos = [m.start() for m in re.finditer(r"\|", header)]
+    names = [header[pos[k] + 1 : pos[k + 1]].strip() for k in range(len(pos) - 1)]
+    data = [line for line in lines if not line.startswith(("\\", "|"))]
+    need = ("CENTRALWAVELNG", "BANDWIDTH", "PL_TRANDEP", *ARCHIVE_PERCENT_ERRORS)
+    out = {}
+    for name in need:
+        i = names.index(name)
+        out[name] = np.array([float(line[pos[i] : pos[i + 1]].replace("null", "nan")) for line in data])
+    return out
+
+
+def archive_rows(path: Path, keep: object = None) -> dict[str, np.ndarray]:
+    """Archive table sorted by centre, as depth (fraction), error (fraction) and bandwidth; `keep` selects rows.
+
+    `keep(centre, bandwidth)` returns a boolean mask. The error is the mean of the two absolute errors.
+    """
+    t = read_archive(path)
+    order = np.argsort(t["CENTRALWAVELNG"])
+    t = {k: v[order] for k, v in t.items()}
+    mask = np.ones(len(order), dtype=bool) if keep is None else keep(t["CENTRALWAVELNG"], t["BANDWIDTH"])
+    e1, e2 = (np.abs(t[k]) for k in ARCHIVE_PERCENT_ERRORS)
+    asym = np.logical_not(np.isclose(e1, e2, rtol=0, atol=1e-9))[mask]
+    return {
+        "centre": t["CENTRALWAVELNG"][mask],
+        "bandwidth": t["BANDWIDTH"][mask],
+        "depth": t["PL_TRANDEP"][mask] * PERCENT,
+        "err": 0.5 * (e1 + e2)[mask] * PERCENT,
+        "asymmetric": asym,
+    }
+
+
+def text_rows(path: Path, columns: tuple[int, int, int, int], skiprows: int) -> dict[str, np.ndarray]:
+    """Rows of a whitespace text table: centre, half width, depth (fraction) and error, in the given columns."""
+    a = np.loadtxt(path, skiprows=skiprows)
+    order = np.argsort(a[:, columns[0]])
+    c, hw, d, e = (a[order, i] for i in columns)
+    return {"centre": c, "bandwidth": 2 * hw, "depth": d, "err": e, "asymmetric": np.zeros(len(c), dtype=bool)}
+
+
+def midpoint_edges(centre: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Bin edges from centres alone: shared edges at the midpoints, outer edges half a spacing outside."""
+    mid = 0.5 * (centre[1:] + centre[:-1])
+    lo = np.concatenate([[centre[0] - (mid[0] - centre[0])], mid])
+    hi = np.concatenate([mid, [centre[-1] + (centre[-1] - mid[-1])]])
+    return lo, hi
+
+
+def snap_edges(lo: np.ndarray, hi: np.ndarray, what: str) -> tuple[np.ndarray, np.ndarray, list[float]]:
+    """Make edges that meet within the source's rounding meet exactly; return the centres of the real gaps.
+
+    Refuses an overlap larger than the rounding, and a table whose gaps exceed MAX_GAP_FRACTION of its bins:
+    both mean the table's width is not the kind the spec says.
+    """
+    lo, hi = lo.copy(), hi.copy()
+    mismatch = lo[1:] - hi[:-1]
+    if np.any(mismatch < -EDGE_SNAP_UM):
+        raise ValueError(f"{what}: {int(np.sum(mismatch < -EDGE_SNAP_UM))} bins overlap: check the width kind")
+    touch = np.abs(mismatch) <= EDGE_SNAP_UM
+    shared = 0.5 * (lo[1:] + hi[:-1])
+    lo[1:][touch] = shared[touch]
+    hi[:-1][touch] = shared[touch]
+    gaps = [float(0.5 * (hi[i] + lo[i + 1])) for i in np.flatnonzero(~touch)]
+    if len(gaps) > MAX_GAP_FRACTION * len(lo):
+        raise ValueError(f"{what}: {len(gaps)} gaps in {len(lo)} bins: check the width kind")
+    return lo, hi, gaps
+
+
+def write_reference(rows: dict[str, np.ndarray], width: str, out: Path, what: str) -> None:
+    """Write one reference CSV; `width` says what `bandwidth` is: full, half, or none (edges from centre midpoints)."""
+    centre = rows["centre"]
+    if width == "none":
+        lo, hi = midpoint_edges(centre)
+    else:
+        half = rows["bandwidth"] * (0.5 if width == "full" else 1.0)
+        lo, hi = centre - half, centre + half
+    lo, hi, gaps = snap_edges(lo, hi, what)
+    depth, err = rows["depth"], rows["err"]
+    if np.any(depth <= 0) or np.any(err <= 0):
+        raise ValueError(f"{what}: non-positive depth or error")
+    radius = np.sqrt(depth)
+    table = pd.DataFrame(
+        {
+            "wave": centre,
+            "wave_low": lo,
+            "wave_hig": hi,
+            "rp/rs": radius,
+            "rp/rs_err_low": err / (2 * radius),
+            "rp/rs_err_hih": err / (2 * radius),
+        }
+    )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    table.to_csv(out, float_format="%.10g")
+    n_asym = int(np.sum(rows["asymmetric"]))
+    note = f", {n_asym} asymmetric errors averaged" if n_asym else ""
+    gap_note = f", gaps at {', '.join(f'{g:.4f}' for g in gaps)} um" if gaps else ""
+    print(f"{what}: {len(table)} bins, {lo.min():.4f}-{hi.max():.4f} um{note}{gap_note} -> {out.name}")
+
+
+def split_at_largest_gap(rows: dict[str, np.ndarray]) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
+    """Split a table in two at the widest gap between neighbouring centres (the NIRSpec detector gap)."""
+    cut = int(np.argmax(np.diff(rows["centre"]))) + 1
+    cols = ("centre", "bandwidth", "depth", "err", "asymmetric")
+    first = {k: rows[k][:cut] for k in cols}
+    second = {k: rows[k][cut:] for k in cols}
+    return first, second
+
+
+def main() -> None:
+    """Write every reference into OUT_DIR."""
+    raw, out = Path(sys.argv[1]), Path(sys.argv[2])
+    tbl = lambda planet, name: raw / planet / name  # noqa: E731
+
+    # HD 209458b NIRCam: one table for both filters; the overlap rows (centres 3.86-3.99 um) go to neither.
+    hd209 = tbl("HD209458b", "HD_209458_b_3.11218_5413_50.tbl")
+    write_reference(
+        archive_rows(hd209, lambda c, _: c <= HD209_F322W2_LAST_UM + 1e-9),
+        "full",
+        out / "HD209458b/F322W2_Xue.csv",
+        "HD209458b F322W2",
+    )
+    write_reference(
+        archive_rows(hd209, lambda c, _: c >= HD209_F444W_FIRST_UM - 1e-9),
+        "full",
+        out / "HD209458b/F444W_Xue.csv",
+        "HD209458b F444W",
+    )
+
+    # HD 189733b NIRCam: one table, two interleaved grids at 3.89-4.00 um told apart by their bandwidth.
+    hd189 = tbl("HD189733b", "HD_189733_b_3.11185_5430_1.tbl")
+
+    def is_f444w(c: np.ndarray, bw: np.ndarray) -> np.ndarray:
+        return (c >= HD189_F444W_FIRST_UM) & (np.round(bw, 5) == HD189_F444W_BANDWIDTH)
+
+    write_reference(
+        archive_rows(hd189, lambda c, bw: ~is_f444w(c, bw)), "full", out / "HD189733b/F322W2_Fu.csv", "HD189733b F322W2"
+    )
+    write_reference(archive_rows(hd189, is_f444w), "full", out / "HD189733b/F444W_Fu.csv", "HD189733b F444W")
+
+    # WASP-80b: F322W2 from the archive (no bin widths); F444W and MIRI from the paper's Eureka! files.
+    write_reference(
+        archive_rows(tbl("WASP-80b", "WASP_80_b_3.11585_5432_1.tbl")),
+        "none",
+        out / "WASP-80b/F322W2_Bell.csv",
+        "WASP-80b F322W2",
+    )
+    eureka = raw / WASP80_EUREKA
+    write_reference(
+        text_rows(eureka / "Bell_WASP80b_F444W_dl015_Bell_v2.dat", (0, 1, 2, 3), 1),
+        "full",
+        out / "WASP-80b/F444W_Triantafillides.csv",
+        "WASP-80b F444W",
+    )
+    write_reference(
+        text_rows(eureka / "Bell_WASP80b_LRS_spot.txt", (0, 1, 2, 3), 1),
+        "full",
+        out / "WASP-80b/MIRI_LRS_Triantafillides.csv",
+        "WASP-80b MIRI LRS",
+    )
+
+    # HAT-P-12b MIRI: CASCADe spectrum, no bin widths in the archive table.
+    write_reference(
+        archive_rows(tbl("HAT-P-12b", "HAT_P_12_b_3.10993_6155_1.tbl")),
+        "none",
+        out / "HAT-P-12b/MIRI_LRS_Heinke.csv",
+        "HAT-P-12b MIRI LRS",
+    )
+
+    # WASP-107b: G395H (one table, split at the detector gap), the two NIRCam filters (BANDWIDTH is a half width
+    # there) and MIRI LRS (BANDWIDTH is a full width).
+    nrs1, nrs2 = split_at_largest_gap(archive_rows(tbl("WASP-107b", "WASP_107_b_3.12045_5452_1.tbl")))
+    write_reference(nrs1, "full", out / "WASP-107b/G395H_NRS1_Sing.csv", "WASP-107b G395H NRS1")
+    write_reference(nrs2, "full", out / "WASP-107b/G395H_NRS2_Sing.csv", "WASP-107b G395H NRS2")
+    write_reference(
+        archive_rows(tbl("WASP-107b", "WASP_107_b_3.12045_5453_2.tbl")),
+        "half",
+        out / "WASP-107b/F322W2_Welbanks.csv",
+        "WASP-107b F322W2",
+    )
+    write_reference(
+        archive_rows(tbl("WASP-107b", "WASP_107_b_3.12045_5453_3.tbl")),
+        "half",
+        out / "WASP-107b/F444W_Welbanks.csv",
+        "WASP-107b F444W",
+    )
+    write_reference(
+        archive_rows(tbl("WASP-107b", "WASP_107_b_3.12045_5285_1.tbl")),
+        "full",
+        out / "WASP-107b/MIRI_LRS_Dyrek.csv",
+        "WASP-107b MIRI LRS",
+    )
+
+
+if __name__ == "__main__":
+    main()
