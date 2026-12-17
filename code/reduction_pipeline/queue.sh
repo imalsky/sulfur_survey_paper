@@ -16,7 +16,7 @@ TARGETS=(WASP-15b WASP-166b HAT-P-12b HAT-P-30b WASP-39b HAT-P-26b TOI-1130b WAS
          WASP-107b_G395H HD209458b_F322W2 HD209458b_F444W HD189733b_F322W2 WASP-80b_F322W2 WASP-80b_F444W
          WASP-107b_F322W2 WASP-107b_F444W GJ3470b_F322W2 GJ3470b_F444W
          HAT-P-12b_MIRI_LRS WASP-80b_MIRI_LRS WASP-107b_MIRI_LRS
-         HAT-P-12b_SOSS WASP-39b_SOSS TOI-1130b_SOSS WASP-107b_SOSS)  # WASP-166b_SOSS, WASP-96b_SOSS: targets.toml
+         HAT-P-12b_SOSS WASP-39b_SOSS WASP-107b_SOSS)  # not runnable yet: WASP-166b_SOSS, WASP-96b_SOSS, TOI-1130b_SOSS
 LANES=(8-25 26-43 44-61)     # one CPU set per lane, 18 CPUs each: set them inside the free CPUs before a start
 DL_CPUS=8-61
 DL_AHEAD=2                   # downloaded targets whose uncal is still on disk, at most

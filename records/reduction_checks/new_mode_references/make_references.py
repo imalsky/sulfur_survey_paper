@@ -36,7 +36,7 @@ import xarray as xr
 PERCENT = 1e-2
 EDGE_SNAP_UM = 5e-5  # the archive rounds centres and widths to 5 decimals
 EDGE_SNAP_4DP_UM = 1.5e-4  # a table given to 4 decimals (TOI-1130b SOSS): each edge is good to 0.75e-4 um
-SOSS_ORDER_SPLIT_UM = 0.85  # TOI-1130b order 2: only bins centred below this are order 2 alone
+SOSS_ORDER_SPLIT_UM = 0.85  # TOI-1130b order 2: only bins centred below this, the order-2 fit band's upper edge
 MAX_GAP_FRACTION = 0.1  # more gaps than this share of the bins means the width kind is wrong
 HD189_F444W_BANDWIDTH = 0.01959  # HD 189733b: the F444W grid's bandwidth where the two grids interleave (3.89-4.00 um)
 HD189_F444W_FIRST_UM = 3.89  # the interleaved rows start here
@@ -324,7 +324,8 @@ def main() -> None:
         ("WASP-107b", "WASP_107_b_3.12045_6189_2.tbl", "none", "order1_Krishnamurthy"),
         ("WASP-107b", "WASP_107_b_3.12045_6189_1.tbl", "none", "order2_Krishnamurthy"),
     ]
-    # TOI-1130b: columns to 4 decimals. Order 2 has two bins; the second (0.83-1.02 um) is mostly order 1 light.
+    # TOI-1130b: columns to 4 decimals. Order 2 has two bins; the second (0.83-1.02 um) is outside the order-2 fit
+    # band (0.63-0.85 um), so only the first is kept.
     toi = tbl("TOI-1130b", "TOI_1130_b_3.12513_6013_1.tbl")
     write_reference(archive_rows(toi), "full", out / "TOI-1130b/SOSS_order1_Barat.csv", "TOI-1130b SOSS order 1",
                     EDGE_SNAP_4DP_UM)  # fmt: skip

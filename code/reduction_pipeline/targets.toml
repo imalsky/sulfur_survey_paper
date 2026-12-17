@@ -135,8 +135,9 @@ sci_bins = "R100:3.89:4.998"
 # NIRISS SOSS (SUBSTRIP256, both orders). Stages 1-3 run in soss_stage123.py: exoTEDRF 2.0.0 with jwst 1.12.5 and
 # the SOSS baseline record's configuration (Heinke et al. 2026, Zenodo 19356398; templates/SOSS/run_DMS.yaml), a
 # first pass then the standard pass. The out-of-transit integrations exoTEDRF normalises by are set in code from
-# the ephemeris (soss_stage123.py). Every setting and its source: extensive_methods.md "Reduction settings and
-# their sources", NIRISS SOSS. Start trim 87 s: the record's fit_lcurves.py drops integration 0 (cadence 87.9 s).
+# the ephemeris (soss_stage123.py); they also set the background scale and the 1/f median frame. Every setting
+# and its source: extensive_methods.md "Reduction settings and their sources", NIRISS SOSS. Start trim 87 s: the
+# record's fit_lcurves.py drops integration 0 (cadence 87.9 s).
 [defaults.SOSS]
 template_set = "SOSS"
 stage3_revision = 1
@@ -791,6 +792,7 @@ pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order1_Radi
 ["WASP-96b_SOSS".order2]
 pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order2_Radica.csv"
 
+# Not in queue.sh TARGETS: its published order 2 has one bin inside the order-2 fit band, and compare.py needs 4.
 ["TOI-1130b_SOSS"]
 planet = "TOI-1130b"
 mode = "SOSS"

@@ -1788,8 +1788,8 @@ and `[defaults.SOSS.order2]` in `targets.toml`. H below is the baseline record (
 | Run path | Stage 1 stops after the jump step; the ramp fit and gain scale run per segment in one process each (stcal single-process, bitwise the same slopes); the uncal files open as ramp models | H's run split (`notes.md` "SOSS replica"); `errors_found.md` item 15 (ramp models) |
 | Passes | a first pass with the three first-pass inputs (`soss_timeseries`, `outlier_maps`, `centroids`) unset, then the standard pass fed its pixel flags (written between the ramp fit and the gain scale), white light curve and trace centroids | M (`methods.md` "Data"); `notes.md` "SOSS, both passes from raw data" |
 | First-pass white light curve | order 1 summed over every column, divided by its mean over the out-of-transit integrations without integration 0 | H (`create_lcurves.py`, `first_run/make_lcurves.ipynb`) |
-| baseline_ints (out-of-transit integrations) | one rule for every visit, set in `soss_stage123.py` from the ephemeris: integrations that end more than 15 min before the predicted first contact, or start more than 15 min after the last; mid-transit `t0_start_bjd` when given, else `t0_bjd` plus whole periods; T14 `t14_h`. The numbers go to the run's log. HAT-P-12b 1281/3: [93, -44], 15.1 and 16.0 min from the predicted contacts. H's [95, -52] stop 12.2 and 4.3 min from the same contacts (8.4 and 8.1 min from its fitted mid-transit, 3.8 min earlier) | M (the rule); ours (the 15 min margin, for ephemeris error); P |
-| Background | H's `model_background256.npy` (`soss_background_file`), scaled once per integration in rows 230-250, columns 350-550 (exoTEDRF's default box), not differential | H |
+| baseline_ints (out-of-transit integrations; they also give the median frames of the background scale and the 1/f correction) | one rule for every visit, set in `soss_stage123.py` from the ephemeris: integrations that end more than 15 min before the predicted first contact, or start more than 15 min after the last; mid-transit `t0_start_bjd` when given, else `t0_bjd` plus whole periods; T14 `t14_h`. The numbers go to the run's log. HAT-P-12b 1281/3: [93, -44], 15.1 and 16.0 min from the predicted contacts. H's [95, -52] stop 12.2 and 4.3 min from the same contacts (8.4 and 8.1 min from its fitted mid-transit, 3.8 min earlier) | M (the rule); ours (the 15 min margin, for ephemeris error); P |
+| Background | H's `model_background256.npy` (`soss_background_file`), one scale for the visit from the median frame of the out-of-transit integrations, in rows 230-250, columns 350-550 (exoTEDRF's default box), not differential | H |
 | Stellar values (wavelength calibration, `st_teff`, `st_logg`, `st_met`) | the target table's teff, logg, feh: HAT-P-12b 4650, 4.61, -0.29 | M (one source for every planet), P. H used 4665, 4.614, -0.20 (Mancini et al. 2018) |
 | planet_letter | the last letter of the target's `planet` | H |
 | Stage 3 to Eureka! | per order: columns with no wavelength, or zero flux in every integration, are dropped; sorted by wavelength, `x` the detector column; flux and error in DN/s; time BMJD_TDB (exoTEDRF's column named BJD holds BMJD); mask = not finite or exactly 0. No `data_format`, so Eureka! reads the file as custom (aperture folder `ap0_bg0`); `inst niriss` | C; flux, error, wavelength and time bitwise those of exoTEDRF [M, the HAT-P-12b check] |
@@ -1806,7 +1806,9 @@ WASP-166b 2062/4 is SUBSTRIP96. exoTEDRF's background step scales the whole mode
 columns 5-401), so the 256-row model cannot serve it as it is. It needs a 96-row model: the SUBSTRIP96 rows of the
 256-row model, which start 10 rows up (first full-frame row 1803 against 1793; to be checked on the visit's
 headers). Order 2 does not fall on SUBSTRIP96, so `soss_to_specdata.py` must also write order 1 alone. Until both
-are done the visit is not in `queue.sh` `TARGETS`.
+are done the visit is not in `queue.sh` `TARGETS`. Nor are WASP-96b 2734/2 (`render_s5` refuses its listed tilt
+event together with the start trim) and TOI-1130b 3385/4 (its published order 2 has one bin inside the order-2
+fit band; the pass bar needs 4).
 
 ### Notes from the published recipes
 
