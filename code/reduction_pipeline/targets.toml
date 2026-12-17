@@ -132,6 +132,34 @@ spec_hw = 5
 ignore_low = -1
 sci_bins = "R100:3.89:4.998"
 
+# NIRISS SOSS (SUBSTRIP256, both orders). Stages 1-3 run in soss_stage123.py: exoTEDRF 2.0.0 with jwst 1.12.5 and
+# the SOSS baseline record's configuration (Heinke et al. 2026, Zenodo 19356398; templates/SOSS/run_DMS.yaml), a
+# first pass then the standard pass. The out-of-transit integrations exoTEDRF normalises by are set in code from
+# the ephemeris (soss_stage123.py). Every setting and its source: extensive_methods.md "Reduction settings and
+# their sources", NIRISS SOSS. Start trim 87 s: the record's fit_lcurves.py drops integration 0 (cadence 87.9 s).
+[defaults.SOSS]
+template_set = "SOSS"
+stage3_revision = 1
+eureka_repairs = false
+start_trim_s = 87
+crds_context = "jwst_1293.pmap"  # the record's run_DMS.py
+soss_background_file = "data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy"
+
+# Orders: the record's wavelength ranges (Heinke et al. 2026 section 3.1: order 1 0.85-2.83 um, order 2
+# 0.6-0.85 um), cut to the ExoTiC-LD SOSS throughput files (order 1 to 2.81 um, order 2 from 0.63 um). Bins:
+# constant R = 100. fit_band_um keeps only the bins of each order's range, on both grids and in the pass bar.
+[defaults.SOSS.order1]
+ld_mode = "JWST_NIRISS_SOSSo1"
+s4_order = 1
+sci_bins = "R100:0.85:2.81"
+fit_band_um = [0.85, 2.81]
+
+[defaults.SOSS.order2]
+ld_mode = "JWST_NIRISS_SOSSo2"
+s4_order = 2
+sci_bins = "R100:0.63:0.85"
+fit_band_um = [0.63, 0.85]
+
 [WASP-39b]
 program = "1366"
 obs = 3
@@ -674,6 +702,138 @@ pub_label = "Chubb et al. 2026 (arXiv:2606.00177; Zenodo 20089901), ExoTiC-MIRI 
 pub_file = "data/published_spectra/pass_bar_references/HD209458b/MIRI_LRS_Chubb.csv"
 
 # Visits checked and not reduced (manifest.csv lists them with the reason).
+["HAT-P-12b_SOSS"]
+planet = "HAT-P-12b"
+mode = "SOSS"
+program = "1281"
+obs = 3
+period = 3.2130598
+t0_bjd = 2454419.19556
+t14_h = 2.3376
+a_rs = 11.77
+inc = 89.0
+rp_rs = 0.1406
+teff = 4650
+logg = 4.61
+feh = -0.29
+transit_evidence = "transit (full): predicted mid-transit 2460115.95059 BJD_TDB, +0.59 h from the exposure mid (2460115.79667-2460116.05513); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid; published PL_TRANMID 2460115.94794 (inside the visit: yes)"
+# Window: 0.4-0.8 h after the record's fitted mid-transit 60115.447938 BMJD (Heinke et al. 2026 Table A.1).
+spot_windows = [{start_bmjd = 60115.464605, end_bmjd = 60115.481271, source = "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219) section 5.1: a localized deviation in both orders from about 25 min after mid-transit for about 25 min (integrations 164-179), possibly a spot crossing; their record's plots.ipynb and tweaks/spot_model/fit_lcurves.ipynb mark it as 0.4-0.8 h after their fitted mid-transit. Their standard spectrum keeps these integrations (spotless fit)"}]
+pub_label = "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), exoTEDRF"
+["HAT-P-12b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order1_Heinke.csv"
+["HAT-P-12b_SOSS".order2]
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order2_Heinke.csv"
+
+["WASP-39b_SOSS"]
+planet = "WASP-39b"
+mode = "SOSS"
+program = "1366"
+obs = 1
+period = 4.0552941
+t0_bjd = 2455342.96913
+t14_h = 2.8032
+a_rs = 11.39
+inc = 87.32
+rp_rs = 0.1457
+teff = 5485
+logg = 4.453
+feh = 0.01
+transit_evidence = "transit (full): predicted mid-transit 2459787.57146 BJD_TDB, +0.84 h from the exposure mid (2459787.36581-2459787.70737); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid"
+pub_label = "Carter et al. 2024 (Nat. Astron. 8, 1008), SOSS R=100"
+["WASP-39b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order1_Carter.csv"
+["WASP-39b_SOSS".order2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order2_Carter.csv"
+
+# SUBSTRIP96: not runnable yet. It needs a 96-row background model and an order-1-only Stage 3 conversion
+# (extensive_methods.md "Reduction settings and their sources", NIRISS SOSS); not in queue.sh TARGETS.
+["WASP-166b_SOSS"]
+planet = "WASP-166b"
+mode = "SOSS"
+program = "2062"
+obs = 4
+period = 5.44354
+t0_bjd = 2457664.3289
+t14_h = 3.6
+a_rs = 11.3
+inc = 88.0
+rp_rs = 0.05301
+teff = 6050
+logg = 4.34
+feh = 0.19
+transit_evidence = "transit (full): predicted mid-transit 2460309.88934 BJD_TDB, +0.82 h from the exposure mid (2460309.66858-2460310.04153); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid; published PL_TRANMID 2460309.89093 (inside the visit: yes)"
+pub_label = "Mayo et al. 2025 (AJ 170, 50; arXiv:2501.00609), Ahsoka + Eureka!"
+["WASP-166b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-166b/SOSS_order1_Mayo.csv"
+
+# Not runnable as it stands: render_s5 refuses a start trim (SOSS 87 s) together with a tilt event; a decision
+# on one of the two is owed. Not in queue.sh TARGETS.
+["WASP-96b_SOSS"]
+planet = "WASP-96b"
+mode = "SOSS"
+program = "2734"
+obs = 2
+period = 3.4252602
+t0_bjd = 2456258.0621
+t14_h = 2.4264
+a_rs = 9.255
+inc = 85.6
+rp_rs = 0.11986
+teff = 5540
+logg = 4.42
+feh = 0.14
+transit_evidence = "transit (full): predicted mid-transit 2459751.82750 BJD_TDB, +0.49 h from the exposure mid (2459751.67342-2459751.94057); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid"
+tilt_events = [{first_integration = 200, n_removed = 1, source = "Radica et al. 2026 (arXiv:2604.05049), exoTEDRF SOSS R=300: provisional integration: Radica et al. 2023 (Sec. 3.1) write 'approximately 1.4 hr after mid-transit (integration ~200)' and elsewhere '~1 hr after the transit midpoint'; integration 200 is about 0.9 h after the predicted tc. The papers fit no step: no discontinuity in their 25-pixel box, a jump term was disfavoured; Radica et al. 2026 remove it by PCA"}]
+pub_label = "Radica et al. 2026 (arXiv:2604.05049), exoTEDRF SOSS R=300"
+["WASP-96b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order1_Radica.csv"
+["WASP-96b_SOSS".order2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order2_Radica.csv"
+
+["TOI-1130b_SOSS"]
+planet = "TOI-1130b"
+mode = "SOSS"
+program = "3385"
+obs = 4
+period = 4.074554
+t0_bjd = 2458658.74627
+t14_h = 1.8373729
+a_rs = 13.77
+inc = 87.49
+rp_rs = 0.048
+teff = 4360
+logg = 4.55
+feh = 0.11
+t0_start_bjd = 2460547.14015
+transit_evidence = "transit (full): predicted mid-transit 2460547.14015 BJD_TDB, -0.10 h from the exposure mid (2460547.01830-2460547.27040); ephemeris measured from 3385/2 (code/reduction_pipeline/targets.toml); published PL_TRANMID 2460546.50000 (inside the visit: no)"
+pub_label = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), exoTEDRF"
+["TOI-1130b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order1_Barat.csv"
+["TOI-1130b_SOSS".order2]
+pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order2_Barat.csv"
+
+["WASP-107b_SOSS"]
+planet = "WASP-107b"
+mode = "SOSS"
+program = "1201"
+obs = 8
+period = 5.7214875
+t0_bjd = 2457584.329899
+t14_h = 2.73864
+a_rs = 18.164
+inc = 89.57
+rp_rs = 0.1462
+teff = 4425
+logg = 4.633
+feh = 0.02
+transit_evidence = "transit (full): predicted mid-transit 2460107.50589 BJD_TDB, +0.76 h from the exposure mid (2460107.34498-2460107.60380); ephemeris records/planet_parameters/downloads/nasa/all.csv (pscomppars) pl_tranmid; published PL_TRANMID 2460107.50585;2460107.50587 (inside the visit: yes;yes)"
+pub_label = "Krishnamurthy et al. 2026 (Nat. Astron. 10, 258; arXiv:2505.20588), exoTEDRF"
+["WASP-107b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-107b/SOSS_order1_Krishnamurthy.csv"
+["WASP-107b_SOSS".order2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-107b/SOSS_order2_Krishnamurthy.csv"
+
 [[excluded]]
 planet = "WASP-39b"
 program = "5634"
