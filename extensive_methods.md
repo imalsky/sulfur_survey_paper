@@ -27,7 +27,7 @@
     brackets the SO2 shoreline). Crossfield et al. 2025 put the steep temperature edge of SO2 near 600 K, so
     all 13 planets (824-1650 K), and every planet that could pass the cut, are on its warm side. The limit is
     stated in the paper. Among the candidates with a public 4 um transit, the ones cooler than the sample are
-    HAT-P-11b (805 K, a reserve), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, out for spots) [M,
+    HAT-P-11b (805 K, a reserve), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, in by the sulfur rule) [M,
     `records/planet_selection/candidates.csv`]. Which planets a lower floor would add was not searched: that
     table starts at 700 K.
   - It is Teq = Teff / sqrt(2 a/R*), which assumes zero albedo and full redistribution.
@@ -110,7 +110,7 @@
 - The search counts a visit as a transit when its midpoint is within 0.1 in phase of mid-transit.
 - The reduction then checks each visit's own light curve (`data/inhouse_reductions/manifest.csv`).
 
-### The 13 planets
+### The 13 planets that pass the cuts
 
 - Fifteen were chosen from the ranked table of 13 Dec. WASP-94Ab and Kepler-12b were then removed for limb
   asymmetry ("Cuts"). Eleven of the 13 have retrieval specs. HAT-P-1b and WASP-80b were added and have
@@ -142,6 +142,19 @@
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (email Sing)** |
 | HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (a figure only, Ashtari et al. 2026) |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
 | WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Bell et al. 2023); F444W 1185/103 (a figure only, Triantafillides et al. 2026) | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
+
+### Added by the sulfur rule
+
+- The rule and its threshold: `methods.md` "Cuts"; why SO2 and not H2S: `notes.md` "Sample selection".
+- WASP-107b: SO2 at 9 sigma in MIRI LRS (Dyrek et al. 2024), also in Welbanks et al. 2024 and Sing et al. 2024.
+  It fails the spot rule at 5.2 sigma. MAST lists NIRSpec G395H 1224/3, G395M 1201/502, NIRCam F322W2 1185/8
+  and F444W 1185/9, and the MIRI LRS visit of Dyrek et al. (program 1280, to be confirmed). Sing et al. 2024 infer
+  Kzz = 10^11.6 +- 0.1, inside the prior.
+- GJ 3470b: SO2 near 4.1 um from NIRCam (Beatty et al. 2024). 11.1 +- 0.9 Earth masses (0.035 MJ), host 3650
+  K, Teq 600 K: it breaks the host, mass and temperature cuts. MAST also lists NIRSpec G395H 4536/1, with no
+  paper found yet.
+- Neither has been through the screens of the other cuts (own team, limb asymmetry). Both are checked when
+  their visits are proved in the manifest.
 
 ### Planets that could still be added
 
@@ -177,6 +190,7 @@
 
 - Five planets pass every cut and are left out, so adding one of them would change a sample rule.
   - WASP-107b (0.104 MJ, 734 K, host 4425 K; G395H 1224/3, F444W 1185/9): its paper prefers spots at 5.2 sigma.
+    It is in the sample by the sulfur rule ("Added by the sulfur rule").
   - WASP-52b (0.460 MJ, 1301 K, host 5000 K; G395H 3969/3): its paper prefers spots at 3.8 sigma on G395H.
   - HAT-P-18b (0.175 MJ, 847 K, host 4870 K; G395M 5844/1): its paper prefers spots at 5.8 sigma on NIRISS.
   - TrES-4b (0.780 MJ, 1784 K, host 6200 K; G395H 3838/1): its published masses differ by a factor of 1.85.
@@ -200,7 +214,7 @@
 
 ## Data
 
-- The table in "The 13 planets" gives the data of each planet, by instrument.
+- The table in "The 13 planets that pass the cuts" gives the data of each planet, by instrument.
 - Six planets have no published NIRISS or MIRI spectrum in the fit: HAT-P-26b, HD 189733b, WASP-15b,
   HAT-P-30b, NGTS-2b and HAT-P-1b.
 - The two added planets, HAT-P-1b and WASP-80b, do not yet have system numbers, UV files, fit inputs or specs.
@@ -210,7 +224,7 @@
 - Data with no paper by their own team are not used, and no author is emailed. They are listed so that they can
   be added later [I, `extensive_methods.md` "What the papers on each planet did"]:
   - the 4 um visits of the five planets that could still be added;
-  - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 13 planets";
+  - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 13 planets that pass the cuts";
   - WASP-39b G140H 8017/1 and G235H 8017/2 ("Notes on single visits").
 - One of these has a spectrum as a figure only: WASP-69b SOSS 5924/2 (Wang et al. 2026, arXiv:2608.19756). The
   WASP-80b MIRI 1177/1 spectrum (arXiv:2604.13168) was a figure only until its authors released it: 28 bins
@@ -310,7 +324,8 @@
 
 ## Reduction
 
-- We reduce every published JWST transit of the 13 planets ourselves, with Eureka!, at R = 100: 26 visits, 17 of
+- We reduce every published JWST transit of the 13 planets ourselves (and of the two sulfur-rule planets, once
+  proved), with Eureka!, at R = 100: 26 visits, 17 of
   NIRSpec (G395H, G395M) and NIRCam grism, 5 of NIRISS SOSS and 4 of MIRI LRS [M, the table in "The 13
   planets"].
 - The NIRSpec recipe is the BOWIE-ALIGN Eureka! reduction of WASP-15b (Kirk et al. 2025) ("Where a setting comes
@@ -500,7 +515,7 @@
 - **Choices that are ours.** No paper is behind these:
 
   1. a BIC difference of 10 to add the ramp;
-  2. two screens that stop a visit with an unlisted step (trace width over 8, white-light residual over 10);
+  2. two screens that stop a visit with an unlisted step (trace width over 8, white-light residual over 7);
      locating an event from the trace width has a paper (Alderson et al. 2023, "Tilt events"), stopping a visit
      on it has none;
   3. a floor of 20 autocorrelation times on a chain, under which a visit stops;
@@ -844,7 +859,7 @@ measured; the HAT-P-30b file has 10).
     2024).
   - The baseline-form test on its light curves also found that a ramp left free in every channel is not
     pinned down by least squares (`notes.md` "PRISM baseline form"). That is a question for the survey's
-    ramp rule in every mode, not for PRISM alone, and it stays open (`todo.md` item 2).
+    ramp rule in every mode, not for PRISM alone, and it stays open (`todo.md` item 3).
   - The replica of the published PRISM reduction and the baseline-form test stay as records
     (`records/reduction_checks/baseline_prism/`). The test script's counted fallback for a batman failure is
     part of that record and runs in no survey reduction.
@@ -909,9 +924,15 @@ measured; the HAT-P-30b file has 10).
   - The trace-width screen has a limit of 8. The WASP-39b event scores 12.1 on NRS1 but only 3.3 on NRS2. The
     largest score on the seven visits with no reported event is 6.2 (TOI-1130b NRS2). The width alone therefore
     cannot clear a visit.
-  - The white-light residual screen has a limit of 10. The WASP-39b event scored 36.8 and 22.7 with the step
-    left out of the model (measured with one integration removed). With the step fitted, the largest score left
-    is 3.5 and 3.9.
+  - The white-light residual screen has a limit of 7 (decided; it was 10). The WASP-39b event scored 36.8 and
+    22.7 with the step left out of the model (measured with one integration removed). With the step fitted, the
+    largest score left is 3.5 and 3.9; the healthy G395 visits read 3.2 to 5.3. At 7 it stops most 800 ppm steps
+    and 2 of 3,200 step-free surrogates; at 10 it stopped none under 600 ppm. The false-stop rate is measured on
+    G395 only and is measured again on each new mode before its runs.
+  - The field's method, which this follows: a tilt event is found by looking at the white light curve and the
+    trace position and width, and a step is fitted only where one shows (Alderson et al. 2023 search a running
+    median of the trace width; Ahrer et al. 2025 fit a step for a KELT-7b event that the width and position did
+    not show). No paper uses a numeric limit. Ours stops a visit for a look; it never fits a step by itself.
   - The screens do not see the first and last 30 integrations, a step under about 800 ppm, or a listed
     integration that is a few integrations off
     [M, `notes.md` "Outside reviews"].
@@ -941,14 +962,15 @@ measured; the HAT-P-30b file has 10).
 
 - Each of our spectra is compared with a published spectrum of the same visit, after one constant per group is
   fitted.
-- It passes when all three of these hold:
+- It passes when all four of these hold:
   1. the median absolute difference is under 0.5 sigma;
   2. under 5 % of bins lie beyond 2 sigma;
-  3. the error ratio is between 0.7 and 1.4.
+  3. the error ratio is between 0.7 and 1.4;
+  4. the slope of the difference against wavelength is within 3 of its error, scaled by the scatter about the
+     line (`SLOPE_SIGMA_LIMIT`; at least 4 bins).
 - How it is computed [M, `extensive_methods.md` "Reduction settings and their sources" "Survey reductions"; `compare.py`]:
   - sigma is the quadrature sum of both errors, and the error ratio is the median of ours over published;
   - the offset is one weighted constant per detector;
-  - the slope of the difference against wavelength is reported, with no limit;
   - Stages 4-5 run a second time on the published spectrum's own bin edges, and a bin less than half covered is
     dropped;
   - a failed group makes `compare.py` exit non-zero, so the visit is marked failed.
@@ -956,6 +978,10 @@ measured; the HAT-P-30b file has 10).
 - A failed comparison stops the planet with an explicit error.
   - The cause is found with a test that reproduces the difference or shows which reduction is wrong.
   - The maintainer then decides which spectrum the planet uses.
+  - A visit that fails only the slope check, with its slope assigned by tests to stated choices, is used
+    (decided): WASP-166b (+22.3 +- 3.9 ppm/um: 15.6 the published limb darkening and its estimator, 6.8 three
+    small choices) and HAT-P-30b NRS2 (-37.2 +- 8.4 ppm/um: -28.7 predicted from the stellar model, MPS-ATLAS
+    against the published Stagger) [M, `notes.md` "Refit with the MPS-ATLAS limb darkening"].
   - Until then the planet keeps an interim spec, which is a retrieval set-up on published data.
 - A visit with no published spectrum is accepted when all three of these hold, after a literature search. Its
   result is marked "no published comparison".

@@ -6,8 +6,13 @@
 
 ## Sample
 
-- The sample is 13 transiting planets with measured masses from 0.05 to 2 MJ and equilibrium temperatures from
-  700 to 2000 K, around stars hotter than 4000 K.
+- The sample is 15 transiting planets: 13 that pass every cut below, with measured masses from 0.05 to 2 MJ and
+  equilibrium temperatures from 700 to 2000 K around stars hotter than 4000 K, and 2 added by the sulfur rule.
+- Sulfur rule: a planet with a published JWST detection of SO2 is in the sample, whatever cut it breaks, and
+  each broken cut is stated as a limitation. It adds WASP-107b (fails the spot rule at 5.2 sigma) and GJ 3470b
+  (host 3650 K, 0.035 MJ, 600 K). The four clear SO2 detections (Crossfield et al. 2025: WASP-39b, WASP-107b,
+  HAT-P-26b, GJ 3470b) and TOI-1130b (3.6 sigma) are then all in. A claim of H2S alone does not count
+  (TOI-5205b, Kepler-12b). Every result is given with and without these two planets.
 - It is centred on public JWST NIRSpec (G395H, G395M) and NIRCam transit spectra that cover 3.9-4.6 um, where
   SO2 and CO2 absorb.
 - Published NIRISS SOSS and MIRI LRS spectra are included where they exist.
@@ -25,10 +30,11 @@
 - The mass is a measurement, so an upper limit does not count. There is no cut on mass precision.
 - Stars below 4000 K are left out, because M dwarfs have a different UV field and stronger spots.
 - The planet's 4 um transit has a paper by its own team. Data that nobody has published are not used.
-- The sample was fixed before any sulfur result was seen. A planet with only an S/O limit stays in. The
-  two planets with limb asymmetry were removed later, by a rule that uses no sulfur result.
+- The sample was fixed before any of our sulfur results was seen. A planet with only an S/O limit stays in.
+  The two planets with limb asymmetry were removed later, by a rule that uses no sulfur result. The sulfur rule
+  uses published detections only, and was added before any final fit.
 
-### The 13 planets
+### The 13 planets that pass the cuts
 
 - **Wavelengths** is the range of the spectra now in the fit [M, the bin centres of the fit inputs]. HAT-P-1b
   and WASP-80b have no fit inputs yet, so theirs are the nominal ranges of their modes [E]. G395H has a gap
@@ -56,6 +62,14 @@
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | 2.78-5.18 | G395H 3838/3 |  | **SOSS 5924/5 (email Sing)** |
 | HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | about 2.8-5.2 | G395H 5924/8 |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
 | WASP-80b | 0.538 | 1.00 | 824 | 4143 | about 2.4-10.0 | F322W2 1185/2; F444W 1185/103 | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
+
+### Added by the sulfur rule
+
+- WASP-107b (0.104 MJ, 734 K, host 4425 K). Public visits: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and
+  F444W 1185/9, NIRSpec G395M 1201/502, and MIRI LRS (Dyrek et al. 2024). Which of them are published, and are
+  transits, is proved in `data/inhouse_reductions/manifest.csv` before any download.
+- GJ 3470b (0.035 MJ, 600 K, host 3650 K; Beatty et al. 2024, NIRCam). Its NIRSpec G395H visit 4536/1 is used
+  only if a paper on it is found.
 
 ### Planets that could still be added
 
@@ -91,19 +105,20 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 
 ### Planets left out
 
-- WASP-107b, WASP-52b and HAT-P-18b fail the spot rule (5.2, 3.8 and 5.8 sigma).
+- WASP-52b and HAT-P-18b fail the spot rule (3.8 and 5.8 sigma). WASP-107b fails it too (5.2 sigma) but is
+  in by the sulfur rule.
 - TrES-4b's published masses differ by a factor of 1.85.
 - WASP-17b needs H-, which the model does not have.
 - DS Tuc Ab has only a mass upper limit.
 - WASP-94Ab and Kepler-12b have a strong limb asymmetry in their own JWST papers (449 +- 83 K and 650 K
-  between the limbs). They were in the sample of 15 and were removed on an outside reviewer's advice,
+  between the limbs). They were in the earlier sample and were removed on an outside reviewer's advice,
   before any final fit. WASP-94Ab's G395H visit is still reduced, as a known-answer check of the pipeline.
   Kepler-12b's two PRISM visits are not reduced.
 
 ## Data
 
-- We reduce every published JWST transit of the 13 planets ourselves, with Eureka!, at R = 100: NIRSpec G395H and
-  G395M, NIRCam, NIRISS SOSS and MIRI LRS, 26 visits in all.
+- We reduce every published JWST transit of the sample planets ourselves, with Eureka!, at R = 100: NIRSpec G395H and
+  G395M, NIRCam, NIRISS SOSS and MIRI LRS: 26 visits of the 13, and those of the two sulfur-rule planets.
 - **NIRSpec PRISM is not used.** Its one visit in the sample is WASP-39b 1366/4. SOSS, F322W2 and G395H cover
   its band at higher resolution, and its saturated columns need a rule that no other mode needs.
 - A mode's spectra enter a fit only after its known-answer visit passes. Until then the fit uses the published
@@ -162,7 +177,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   (WASP-80b MIRI), it is set from the residuals of our own white-light fit, by one rule written before that
   visit is run.
 - A mirror tilt gets a constant flux offset, and the affected integrations are removed, only where a paper
-  identified the event.
+  identified the event. As in the papers, each visit's white-light residuals and trace width are looked at; a
+  screen of the residuals stops a visit for inspection above 7 (white_fit.py), and no step is fitted that a paper
+  does not name.
 
 ### Accepting a spectrum
 
@@ -173,7 +190,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   3. the error ratio is between 0.7 and 1.4;
   4. the slope of the difference against wavelength is within 3 of its error. That error is taken from the
      scatter of the difference about the line, because the two reductions share their photons.
-- A failed comparison stops the planet. The cause is found with a test, and the maintainer decides.
+- A failed comparison stops the planet. The cause is found with a test, and the maintainer decides. WASP-166b
+  and HAT-P-30b NRS2 fail only the slope check, each slope is assigned by tests to stated choices, and both are
+  used (decided).
 - MIRI LRS is compared inside 5.0 to 10.0 um only, the range that enters a fit. Its stage-by-stage match uses the
   WASP-39b record of Powell et al. 2024, the reduction with the drop past 10 um. MIRI is accepted on that
   match of the light curves; the three numbers above are reported beside it, since the published reductions
@@ -231,7 +250,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - Every planet also gets a sensitivity test: its fit is repeated with a spot term, and the change in each
   result is reported. The main result stays the fit with no spot term.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
-- No paper on the 13 planets shows such a preference, but 8 of them never tested for it.
+- No paper on the 13 planets that pass the cuts shows such a preference, but 8 of them never tested for it.
+  WASP-107b is in by the sulfur rule despite one: its spot test is its main limitation.
 
 ## Reporting
 
@@ -254,7 +274,12 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - The 700 K floor is above the cool edge of SO2, which models put near 600 K (Crossfield et al. 2025). The
   sample does not test where SO2 disappears with temperature. On the warm side the predicted edge is a
   metallicity limit, about 7 x solar at 800-1000 K and about 21 x at 1650 K [E, read from their figure].
-- The UV proxies are matched in Teff and ignore activity.
+- The UV proxies are matched in Teff and ignore activity. GJ 3470 is an M dwarf, whose UV is the least like any
+  proxy, and WASP-107 is active.
+- WASP-107b fails the spot rule and GJ 3470b breaks the host, mass and temperature cuts; both are in by the
+  sulfur rule, and every result is given with and without them.
+- TOI-1130b's three exposures are the baseline before, the transit and the baseline after. An offset between
+  them of up to about 30 ppm (60 ppm on NRS1) cannot be told from depth; no step is fitted (decided).
 - HSO has no line list. CS2 is in every fit, because WASP-80b's paper detects it. Its table is built from HITRAN
   lines and has no hot bands, so a CS2 abundance is less certain than the others.
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's. Host sulfur is measured for

@@ -319,7 +319,7 @@ issue trackers"; not re-read].
 - **Saturation flags can be overwritten by DO_NOT_USE flags** (Eureka! issue 724, open) [I, as the search read it].
   Bears on the PRISM saturation rule only.
 - **stcal 1.22.1** "fixed logic that could turn sigma clipping off" in the jump step; the survey runs 1.22.0 [I,
-  the change log as the search read it]. Whether it touches our runs is not checked. Open: `todo.md` item 15.
+  the change log as the search read it]. Whether it touches our runs is not checked. Open: `todo.md` item 16.
 
 ## 15. exoTEDRF and a public converter
 

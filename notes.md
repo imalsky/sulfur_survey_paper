@@ -7,14 +7,16 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Current state
 
-- Sample: 13 planets and 26 visits: 17 NIRSpec and NIRCam visits reduced in house, 9 NIRISS SOSS and MIRI LRS
-  visits used as published until their mode passes (`methods.md` "The 13 planets"). WASP-94Ab and Kepler-12b
-  left the sample for limb asymmetry ("Sample selection").
+- Sample: 15 planets. The 13 that pass the cuts have 26 visits: 17 NIRSpec and NIRCam visits reduced in house,
+  9 NIRISS SOSS and MIRI LRS visits used as published until their mode passes (`methods.md` "The 13 planets that
+  pass the cuts"). WASP-107b and GJ 3470b are in by the sulfur rule; their visits are not yet proved or reduced.
+  WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
 - Reductions: only G395H and G395M have run. At Stage 3 revision 4, with the MPS-ATLAS limb darkening and the
   four-check bar ("Refit with the MPS-ATLAS limb darkening"): WASP-15b, HAT-P-12b, WASP-39b, HAT-P-26b,
   TOI-1130b, WASP-96b (offsets of +64 and +120 ppm not explained) and NGTS-2b pass. WASP-166b and HAT-P-30b
-  NRS2 fail the slope check and are held; each slope is assigned to stated choices. WASP-94Ab (a known-answer
-  check, not in the sample) stopped at its chain floor. NIRCam, MIRI, SOSS: no
+  NRS2 fail only the slope check; each slope is assigned to stated choices, and both are used (decided).
+  WASP-94Ab (a known-answer check, not in the sample) stopped at its chain floor; every visit gets a longer
+  chain at the next refit (decided). NIRCam, MIRI, SOSS: no
   visit reduced by the driver. One pilot from raw data each for NIRCam F322W2 and MIRI (WASP-39b) matches
   its baseline record ("NIRCam pilot", "MIRI pilot"); the SOSS baseline record is reproduced with its first
   pass replaced by ours ("SOSS replica", "SOSS, both passes from raw data").
@@ -27,7 +29,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   defects of our own work are under "Defects found in our own work".
 - Retrieval: interim specs on published spectra. The HD 189733b fit finished; the WASP-39b fit stopped unfinished and
   failed its cold check. On that saved WASP-39b posterior the full-batch cold check passes its shift limit and
-  fails its lost-rows limit (19-21 % against 15 %), so a final WASP-39b run would stop on it; open in `todo.md`.
+  fails its lost-rows limit (19-21 % against 15 %), so a final WASP-39b run would stop on it. The second cold
+  solve of the lost rows is built and its GPU batch is owed (`todo.md`); each job now has the time for it
+  (VR notes "Warm starts"). The Kzz prior stays 1e7-1e12 (decided).
   The final runs wait for the in-house spectra.
 
 ## Sample selection
@@ -49,6 +53,16 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   et al. 2025's index would remove WASP-39b (`extensive_methods.md` "Cuts"). WASP-94Ab's G395H visit stays as a
   reduction check; Kepler-12b's PRISM visits are not reduced; PRISM was then one visit and was dropped. Record:
   `methods.md` "Cuts", `extensive_methods.md` "Cuts".
+- **A sulfur rule: every planet with a published JWST SO2 detection is in.** Asked by an outside review, since
+  the cuts removed two of the four clear SO2 detections of Crossfield et al. 2025. Decided by the maintainer:
+  such a planet is in whatever cut it breaks, each broken cut is stated as a limitation, and every result is
+  given with and without these planets. The threshold is a published SO2 detection: it adds WASP-107b (spot
+  rule failed at 5.2 sigma) and GJ 3470b (host 3650 K, 0.035 MJ, 600 K; Beatty et al. 2024); WASP-39b,
+  HAT-P-26b, TOI-1130b and WASP-15b are already in. A claim of H2S alone does not count, so TOI-5205b and
+  Kepler-12b stay out (my choice of threshold, not clear cut; "Kzz prior range, sulfur detections and
+  unpublished MIRI visits"). The sample is 15. Owed: each new visit proved in the manifest (public, a transit,
+  published), then the reductions, system numbers, UV files and specs (`todo.md`). Record: `methods.md`
+  "Cuts", "Added by the sulfur rule".
 - **Lowering the 700 K floor to bracket the SO2 shoreline.** Asked by an outside review. Crossfield et al. 2025
   put the temperature edge of SO2 near 600 K; the sample starts at 824 K. Not adopted (decided by the
   maintainer): the limit is stated in the paper. Which planets a lower floor would add was not searched (the
@@ -172,8 +186,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     white light curve's correlated noise. No step is fitted (the rule: a step only where a paper identifies
     an event). Stated limit: an offset between this visit's exposures of up to about 30 ppm (60 ppm on NRS1)
     cannot be told from depth. Its constant part goes into the detector's fitted offset in the retrieval; a
-    part that changes with wavelength would tilt the NRS1 spectrum (the trend above is 2.0 sigma). Not clear
-    cut: `todo.md`, decisions.
+    part that changes with wavelength would tilt the NRS1 spectrum (the trend above is 2.0 sigma). Decided by
+    the maintainer: no step, and the limit is stated (`methods.md` "Limitations").
 - **Removing one integration of the WASP-39b tilt event.** The first six reductions removed only 270. Changed to
   three (270-272), as Alderson et al. 2023; the bin scatter against the shared-orbit run rose from 0.10 to 0.19
   sigma [M]. Commit `7ed5379`. Record: `notes.md` "Reduction checks: results" (WASP-39b).
@@ -431,15 +445,15 @@ For the retrieval method. The settled choices are in `extensive_methods.md` "Dec
     empty-bin guard rounded edges differently from Eureka!; a Stage 3 record without `masked_columns` passed. Fixed
     in `bb85740`. Revision 2 had spanned two recipes (`52e4f29`, `bbabd0e`); overtaken by revisions 3 and 4.
 - **Our driver: defects found by reviews and still open**
-  The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 14).
+  The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 15).
 
   - **Stage 5 does not repeat with the same seed:** the seed sets the walkers' start positions, not emcee's moves.
     A repeat of WASP-15b differs by up to 4.2 ppm (NRS1) and 5.6 ppm (NRS2), 0.08 of a bin error [M, `notes.md`
-    "WASP-15b through the driver again, at Stage 1-3 revision 4"]. `todo.md` item 14.
+    "WASP-15b through the driver again, at Stage 1-3 revision 4"]. `todo.md` item 15.
   - **A NaN chain statistic passes the floor:** `ratio < MIN_CHAIN_OVER_TAU` is false for NaN
-    (`code/reduction_pipeline/white_fit.py:154`, `compare.py:57`) [M, code read]. `todo.md` item 14.
+    (`code/reduction_pipeline/white_fit.py:154`, `compare.py:57`) [M, code read]. `todo.md` item 15.
   - **A failed detector lookup reaches the raw-file delete; a `.done` marker skips the revision check.**
-    `todo.md` item 14. (The edge-join test that passed with the join removed is fixed.)
+    `todo.md` item 15. (The edge-join test that passed with the join removed is fixed.)
   - **`.downloaded` is touched before `.staged`** where Stage 3 is kept (`queue.sh:135`, one `touch` of both), so
     in that short window a lane could start Stage 1 without raw files [M, code read]. No `todo.md` item.
   - **`step_sigma` had no check that the point-to-point scatter is above 0**, so a flat series gave NaN or inf.
@@ -1111,7 +1125,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     fresh start per channel, or the ramp time scale held at its white-light value). The maintainer then dropped
     the mode: it was one visit, WASP-39b 1366/4, whose band SOSS, F322W2 and G395H cover (`methods.md`
     "Data"). No full 293-channel run was made. The per-channel question is not PRISM's alone: the ramp rule is
-    for every mode, so it stays open for MIRI and NIRCam (`todo.md` item 2).
+    for every mode, so it stays open for MIRI and NIRCam (`todo.md` item 3).
 - **NIRCam pilot: WASP-39b F322W2 (1366/2) from raw data against the ERS record (Zenodo 10161743)** [M,
   `records/reduction_checks/baseline_nircam/pilot_f322w2/`: `scripts/`, `logs/`, `results/`]. Eureka! 1.4 with the
   ERS control files, Stages 1-4 from the uncal files; depths by least squares on the record's 49 bins with the
@@ -1532,17 +1546,18 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     under 0.002 on the seven visits where it was read.
   - **WASP-166b fails the slope check** (+22.3 +- 3.9 ppm/um, 5.8 scaled errors; +21.9 before the refit). The
     slope is assigned in "WASP-166b red excess": 15.6 ppm/um is the limb-darkening rule and the published
-    estimator, 6.8 ppm/um three small stated choices. Held for the maintainer.
+    estimator, 6.8 ppm/um three small stated choices. Decided: used, the difference being assigned.
   - **HAT-P-30b NRS2 fails the slope check** (-37.2 +- 8.4 ppm/um, 4.4 scaled errors; -9.0 +- 8, 1.1, with the
     earlier model). The change is the stellar model: the published Eureka! reduction uses Stagger
     (`exotic_ld_grid 3D` in its Stage 4 control files) [M]. On the science bins the gate predicts -28.7
-    ppm/um and -26.3 is measured; against the published spectrum the slope moved by -28.2. Held for the
-    maintainer.
+    ppm/um and -26.3 is measured; against the published spectrum the slope moved by -28.2. Decided: used, the
+    difference being assigned to the stellar model.
   - **WASP-94Ab did not finish**: its NRS2 white-light chain is 15 autocorrelation times long, under the
     floor of 20 (it was 20.9 with the earlier model; the white-light chains of the other nine visits are
     27.5 to 34.2). The fit refused it and
     the earlier products were moved to `superseded_20261217_005337/`. The planet is not in the sample. The
-    chain length (`nsteps` 3000, one value for every visit) is open in `todo.md`.
+    chain length (`nsteps` 3000, one value for every visit) is to be raised for every visit at the next refit
+    (decided; `todo.md`).
   - The `.done` markers of WASP-166b and HAT-P-30b stay, so the queue does not fit them again; their
     `compare.json` holds `pass_all` false and the spec builder refuses both.
 - **Injection into the raw ramps: the tool, its Stage 1 proof and the first full run** [M,
@@ -1857,7 +1872,7 @@ Contents from each record's page or description only [I].
   a decision in todo.md; no contact exclusion, no todo item.
   - Where the nine reduced visits stand (16 detector spectra, each `orbit.json`) [M]: the trace-width
     screen reads 2.6 to 5.7 sigma away from listed events (limit 8; largest WASP-166b), and the residual
-    screen 3.2 to 5.3 sigma (limit 10; largest TOI-1130b NRS1). No healthy visit is within a factor 1.4 of a
+    screen 3.2 to 5.3 sigma (limit 10 then, 7 now; largest TOI-1130b NRS1). No healthy visit is within a factor 1.4 of a
     limit. The one listed event (WASP-39b) reads 11.6 sigma in the NRS1 width and 3.5 in the NRS2 width: on
     NRS2 alone the width screen would not find it.
   - Steps injected into the 16 white light curves [M, `records/reduction_checks/screens/step_injection.py`,
@@ -1868,7 +1883,8 @@ Contents from each record's page or description only [I].
     ppm (up to 235) for 400 ppm. At a limit of 7 the screen would stop 0 to 32 % at 400 ppm, 3 to 92 % at 600
     ppm, 50 to 100 % at 800 ppm and 98 to 100 % at 1200 ppm. Verdict: the screen guards against events of
     about 1000 ppm and more (the WASP-39b event is 2900 ppm), not against small ones; a smaller event is
-    found only by a paper or by the trace width. The limit is a decision for the maintainer (`todo.md`).
+    found only by a paper or by the trace width. Decided: limit 7, from `white_fit.py` at the next fit; no
+    current visit reads above 5.3, so no product changes. The null run is repeated on each new mode first.
     - The refit is linear with the orbit fixed, so the shares stopped are upper limits: a full fit absorbs
       more of a step.
     - The depth change is the white one. A step common to a detector moves all its bins together, and the
@@ -1906,7 +1922,7 @@ Contents from each record's page or description only [I].
 - WASP-39b spectra without the tilt step are 379/347 ppm shallower [I]: evidence that the step matters.
 - Zero point-to-point MAD gives NaN or inf. REAL and fixed: `step_sigma` refuses a series with no
   point-to-point scatter, with a test.
-- The seed sets only emcee's start positions, not its moves [I]. REAL and open: todo.md item 14; a repeat of
+- The seed sets only emcee's start positions, not its moves [I]. REAL and open: todo.md item 15; a repeat of
   WASP-15b Stage 5 differs by up to 4.2/5.6 ppm, 0.08 bin errors [M, commit `89779f5`].
 
 #### G395H and G395M recipe (commits `52e4f29`, `bbabd0e`, `966e480`; review saved `a4b6f01`)
@@ -1917,7 +1933,7 @@ Contents from each record's page or description only [I].
   REAL and open, no todo item: extensive_methods.md "Two repairs" still says none ran it.
 - Clip can reject real profile structure; keep `p7thresh` 60; the two WASP-166b extractions differ by at most
   0.044 bin errors [I]. SETTLED for G395; other modes: open register rows
-  (records/reduction_recipe_notes/register/outside_choices.csv), todo.md item 2.
+  (records/reduction_recipe_notes/register/outside_choices.csv), todo.md item 3.
 - Column test 15/20 is not the HAT-P-30b paper's count test (Eureka! raises box 20 to 21); proposed 7/21 plus
   static flags within 1 row, expanded 1 column. REAL and fixed: methods.md "Light curves", driver `11e61d2`;
   WASP-166b bin 2861 +- 49 ppm [M, records/reduction_checks/outlier_bins/column_rule.log].
@@ -1934,14 +1950,14 @@ Contents from each record's page or description only [I].
   the baseline rule (extensive_methods.md "Published control files").
 - `lsq_first` comes from Kirk et al. 2025 section 3.2.2, not the HAT-P-30b paper. Not recorded.
 - Revision 2 spanned two recipes (`52e4f29`, `bbabd0e`). Overtaken by revisions 3 and 4; no settings fingerprint.
-- Old `.done` markers skip the revision check. REAL and open: todo.md item 14.
+- Old `.done` markers skip the revision check. REAL and open: todo.md item 15.
 - A raw rerun left old Stage 5 output. REAL and fixed: `bb85740` (set-aside on every pass; confirmed by the
   review of the fix commits).
 - "Every published file agrees" is too strong: one window ends at 2042 [I]. REAL and open, no todo item.
 - Detector offsets and slope carry no limit (Claringbold et al. 2026 report a 100 ppm slope difference). REAL and
-  open: todo.md item 9 covers the pass bar; a slope limit is not recorded.
+  open: todo.md item 10 covers the pass bar; a slope limit is not recorded.
 - Fixed white-light geometry: separate against shared moved WASP-39b 0.36 sigma median, 0.72 max [M]. REAL and
-  open: todo.md item 9 (orbit and limb-darkening errors).
+  open: todo.md item 10 (orbit and limb-darkening errors).
 - Trace position and width baseline moved one WASP-166b channel 0.46 sigma [I]. SETTLED: not adopted (notes.md).
 - Limb darkening on non-contiguous grids (TOI-1130b edge gaps up to 0.002845 um) [I]. REAL: a science grid with a
   gap is refused (`bfaaf9d`); comparison grids, see "Four fix commits".
@@ -1967,7 +1983,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   the fit range ends at 10 um. The driver now refuses a bin with no model row within 0.025 um of its centre.
 - The nearest node is a knife-edge for WASP-80 and costs up to 40 ppm (0.85 bin errors) there; interpolation
   removes it, and Eureka! 1.4 has no setting for it [M]. REAL: the maintainer decided to interpolate, with
-  ExoTiC-LD's own `trilinear` setting; the driver change is owed (`todo.md` item 2).
+  ExoTiC-LD's own `trilinear` setting; the driver change is owed (`todo.md` item 3).
 - "Removes the largest term measured" holds only against MPS-ATLAS set 1 itself: the spread between stellar
   models at the cool end is as large as the node error [M]. REAL: the entry in "Reduction checks: results" says
   what the measure does not see. For the hosts that Stagger covers well the switch is a 10-20 ppm change of
@@ -1979,7 +1995,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   used in Grant et al. 2023, Ahrer et al. 2025 and Holmberg et al. 2026 [I, the saved texts]. The physical
   difference between the sets was not read from the grid paper. OPEN: read it before the paper states it.
 - Published fits that free the coefficients need offsets from any grid, of differing sign (Holmberg et al.
-  2026, Heinke et al. 2026, Schmidt et al. 2026) [I]. OPEN: `todo.md` item 9 (limb-darkening errors); the rule
+  2026, Heinke et al. 2026, Schmidt et al. 2026) [I]. OPEN: `todo.md` item 10 (limb-darkening errors); the rule
   that a paper's differing choice is run once covers a free-coefficient run per mode.
 - Eureka! compares angstroms with microns at `generate_LD.py:111-112` and `:132-133`, so it always uses its
   extended throughput for F444W and G395H; a G395M bin wholly below 2.87 um raises for any grid [M, code read by
@@ -2095,7 +2111,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Injection through the full pipeline. Inject into the raw ramps, differentially (keep the real transit and
   add a known depth change), on WASP-166b and WASP-15b: a flat +200 ppm, and a slope of 50 ppm/um with features
   of 75 ppm at 4.05 um and 150 ppm at 4.3 um; pass when the mean and the feature contrasts return within 10 ppm
-  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 16.
+  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 17.
 - Slope test. The review reproduced the ten slopes (WASP-166b +21.9 with errors 10.8 independent, 3.9 scaled
   and 3.8 by a heteroscedastic estimate; WASP-15b NRS2 -53.1 with 46.0, 15.5 and 18.4 ppm/um) and recommends
   keeping the bar and adding a 3 sigma scaled-slope trigger that starts an investigation and rejects nothing
@@ -2150,20 +2166,20 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 #### Four fix commits (`bb85740`, `bfaaf9d`, `7139760`, `c671a0e`; review saved `6a1e3e8`)
 
 - `ncpu` sets jump-step row slices: a synthetic row-wide jump flags 0 or 384 pixels at 32 or 18 slices [I];
-  WASP-15b NRS1 identical at both [M]. REAL and open: todo.md item 14; errors_found.md "Not explained yet".
-- A failed detector lookup reaches the raw-file delete. REAL and open: todo.md item 14.
-- `.done` skips the revision check; a second launch clears the first one's claims. REAL and open: todo.md item 14.
+  WASP-15b NRS1 identical at both [M]. REAL and open: todo.md item 15; errors_found.md "Not explained yet".
+- A failed detector lookup reaches the raw-file delete. REAL and open: todo.md item 15.
+- `.done` skips the revision check; a second launch clears the first one's claims. REAL and open: todo.md item 15.
 - `.downloaded` is touched before `.staged`, so a lane can start Stage 1 without raw files. REAL and open, no todo
   item.
 - Provenance: `stage3_is_current` ignores target, detector and inputs; the spectrum file's time is not checked; a
-  swapped bin file relabels depths; compare.py can overwrite CSVs before failing. REAL and open: todo.md item 15.
+  swapped bin file relabels depths; compare.py can overwrite CSVs before failing. REAL and open: todo.md item 16.
 - Limb-darkening band of a comparison bin 7.8 % too wide (TOI-1130b), at most 0.02/0.43 ppm [I]. REAL, changes no
   result: errors_found.md "Not explained yet"; no todo item.
 - Edge join moves an edge by at most 1e-6 um (about 0.0015 pixel) and can hide a gap near 2e-6 um [I]; no column
   moved on WASP-15b at revision 4 [M]. Checking the other wavelength solutions: not recorded.
 - The edge-join test passes with the join removed. REAL and fixed: its grid now misses the shared edge by one
   rounding step, and the test fails with the join removed.
-- A NaN chain statistic passes the floor (reduce.py:443). REAL and open: todo.md item 14.
+- A NaN chain statistic passes the floor (reduce.py:443). REAL and open: todo.md item 15.
 - WASP-94Ab: predicted midpoint 9.7 min early, since the Archive pairs an older period with a newer epoch (that
   epoch's own period is 3.9502001 d); its stellar inputs select log g 4.5 against 4.0 [I]. Not recorded.
 - NGTS-2b: predicted midpoint 35.4 min late; both midpoints pass the start-time guard [I]. Not recorded.
@@ -2194,7 +2210,7 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
   extensive_methods.md "Decided, not reopened"; chi-square by instrument is reported (methods.md "Reporting").
 - The 1.02 um cut needs a reason. Partly recorded: extensive_methods.md "Building the fit input" argues only
   against 1.6 um.
-- Two generations of run files. REAL and open: todo.md item 10 (specs rebuilt for the pilots).
+- Two generations of run files. REAL and open: todo.md item 11 (specs rebuilt for the pilots).
 
 #### The fixed mass after the sensitivity test (no review file saved)
 
@@ -2227,10 +2243,10 @@ transfer, sampled everywhere, or other.
 
 - Recommends no term in the main fit plus a sensitivity fit per planet. SETTLED: methods.md "Starspots".
 - Proposed form: covering fraction per visit, T_spot = 0.418 Teff + 1620 K, half-normal 0.03 cut at 0.20.
-  REAL and open: todo.md item 4 (design owed).
-- Acceptance: injected log S/O bias under 0.3 posterior sd. REAL and open: todo.md item 4.
-- Residual estimate missing for HAT-P-1b and WASP-80b. REAL and open: todo.md item 3.
-- HD 189733b: use the visit monitoring of Fu et al. 2024, no double correction. REAL and open: todo.md item 4.
+  REAL and open: todo.md item 5 (design owed).
+- Acceptance: injected log S/O bias under 0.3 posterior sd. REAL and open: todo.md item 5.
+- Residual estimate missing for HAT-P-1b and WASP-80b. REAL and open: todo.md item 4.
+- HD 189733b: use the visit monitoring of Fu et al. 2024, no double correction. REAL and open: todo.md item 5.
 
 #### Cold spot-check statistic (VR `b222a6c`; acted on in VR `7cca28e`)
 
@@ -2266,20 +2282,21 @@ transfer, sampled everywhere, or other.
 - Fit input read the wrong files and could fall back to published inputs; planets.py visits wrong; WASP-80b MIRI
   (Zenodo 25105532) missing. REAL and fixed: `4854991`, `7aa4ad5`, `bc71006`.
 - Warm starts make the likelihood history-dependent (states 39-69 ppm apart [M]); reweighting cannot find missing
-  modes. REAL and open: todo.md item 7 (cold, higher-cap benchmark of posterior rows and rejected draws).
+  modes. REAL and open: todo.md item 8 (cold, higher-cap benchmark of posterior rows and rejected draws).
 - extensive_methods.md claimed at most 10 ppm bottom error above 300 K against 398-628 ppm. REAL and fixed:
   `24eec2b`; the cold corner at 100 K is unmeasured (notes.md: a cold-corner test decided against).
-- S/O contrast is not recoverability; classes set after the fits. REAL and open: todo.md item 8.
+- S/O contrast is not recoverability; classes set after the fits. REAL and open: todo.md item 9.
 - Driver behind methods.md (column test, ramp, crossing). Column rule fixed (S4.ecf 7/21 [M]); ramp and
   crossings: todo.md item 1.
 - Pass bar ignores shared photons; WASP-166b 38-42 ppm and WASP-96b offsets unexplained. REAL: the WASP-166b
-  offset is now split ("WASP-166b offset ladder"); the rest is open, todo.md item 9 and errors_found.md
+  offset is now split ("WASP-166b offset ladder"); the rest is open, todo.md item 10 and errors_found.md
   "Not explained yet".
 - Orbit, limb-darkening, tilt-interval and covariance errors; S/H up to 30,000 x solar; UV, limb and mass
-  sensitivity. REAL and open: todo.md item 9.
-- "Sample fixed before any sulfur result" conflicts with the pilots and later additions. REAL and open, no todo
-  item (methods.md "Cuts").
-- 3000 effective samples need repeats. todo.md item 9 lists repeats; notes.md lists repeat seeds as decided
+  sensitivity. REAL and open: todo.md item 10.
+- "Sample fixed before any sulfur result" conflicts with the pilots and later additions. REAL: the sulfur rule
+  adds two planets on published detections, before any final fit, with results given with and without them
+  (methods.md "Cuts").
+- 3000 effective samples need repeats. todo.md item 10 lists repeats; notes.md lists repeat seeds as decided
   against.
 - Cosmic rays at 6 (NIRSpec, NIRCam), 7 (MIRI). REAL and fixed for NIRSpec: extensive_methods.md "Reduction";
   across four cuts the SO2 band contrast moves 2.4 ppm at most [M, recut_compare.log].
@@ -2288,7 +2305,7 @@ transfer, sampled everywhere, or other.
 - Mean shift at 0.125 sigma (0.86 % false alarms, 94 % detection) [I]. REAL and fixed: VR `b222a6c`.
 - Keep the four settled choices (MIRI cut: chi-square 47.1/28 to 25.5/20) [I]. SETTLED.
 - Mie on every MIRI planet plus a power-law-only fit. SETTLED: S/O read from Mie-negligible rows
-  (extensive_methods.md "Reporting"); its report line: todo.md item 9.
+  (extensive_methods.md "Reporting"); its report line: todo.md item 10.
 - HSO bands at 4.30, 9.27, 9.91 um (NIST): repeat without them [I]. REAL and open, no todo item.
 
 ### Outside reviews: survey design
@@ -2350,45 +2367,47 @@ readings [I].
   have no precedent and would have to be stated as a convergence choice.
 - JWST-era fits against our 1e7-1e12 prior: none above it. Below it, only three planets of Dubey et al. (WASP-39b
   10^6.15, WASP-15b 10^6.43, WASP-127b 10^6.65), each at that grid's own floor. Two of them are in our sample.
-  REAL, and it argues against raising the floor: OPEN with the maintainer (`todo.md`).
+  REAL, and it argues against raising the floor. Decided: the prior stays 1e7-1e12.
 - Crossfield et al. 2025: SO2 depends weakly on Kzz only above about 600 K; the shoreline needs a metallicity
   of 10 x solar or more as well; four planets have clear SO2 (WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b). REAL.
 - Kzz convergence trouble at low Kzz in Konings et al. 2025: they lowered tolerances for single models. REAL.
 - The MIRI LRS visits of HD 189733b (2001/1), HAT-P-26b (1177/6), HAT-P-1b (2950/1) and WASP-69b (3712/2): no
   published transmission spectrum found on arXiv through December 2026. The HD 189733b transit of Deming et
   al. 2024 is an MRS visit of program 1633, not this one. SETTLED as unpublished; the search is not exhaustive.
+  Decided: no author is asked; the visits stay out.
 - Other published JWST sulfur claims found beyond the review's list: TOI-1130b (SO2, 3.6 sigma; in the sample),
   WASP-15b (SO2 evidence; in the sample), HAT-P-12b (H2S in Heinke et al. 2026; in the sample), TOI-5205b
   (H2S), Kepler-12b (H2S evidence). REAL: a rule "every planet with a published JWST sulfur detection" needs a
-  stated threshold, or it also brings in TOI-5205b and Kepler-12b. OPEN with the maintainer (`todo.md`).
+  stated threshold, or it also brings in TOI-5205b and Kepler-12b. Decided: SO2 detections only ("Sample
+  selection", the sulfur rule).
 - GJ 3470b (Beatty et al. 2024): 11.1 +- 0.9 Earth masses (0.035 MJ), host 3650 K, Teq 600 K. REAL: the review
   had 0.044 MJ and 594 K (the Archive composite values were not checked here).
 
 ### Outside reviews: findings of our own work that are still open
 
-- Durable Stage 3 and fit provenance; `.downloaded` touched before `.staged`: todo.md item 15.
-- Core count in the jump step; delete after a failed lookup; `.done` against revision; one queue: todo.md 14.
-- emcee moves unseeded: todo.md item 14. (A chain statistic that is not finite is an error now, and all 1,609
+- Durable Stage 3 and fit provenance; `.downloaded` touched before `.staged`: todo.md item 16.
+- Core count in the jump step; delete after a failed lookup; `.done` against revision; one queue: todo.md 15.
+- emcee moves unseeded: todo.md item 15. (A chain statistic that is not finite is an error now, and all 1,609
   kept chains of the ten visits are finite; the edge-join test fails with the join removed.)
 - WASP-166b columns 1095-1096 under the new static-flag code; ramp rule and crossing masks: todo.md item 1.
 - Correlated-noise ratio not computed by the driver: closed. It is listed by the record script for every
   fitted bin of the nine reduced visits, and the docs say where it comes from.
-- Screen limits: measured by injection ("Outside reviews: reductions"); the limit is a decision in todo.md.
+- Screen limits: measured by injection ("Outside reviews: reductions"); decided: residual limit 7.
   `listed_event_sigma` is recorded and not tested; no contact exclusion: no todo item.
-- TOI-1130b exposure boundaries: measured, not significant; a decision in todo.md ("Steps at TOI-1130b's
-  exposure boundaries").
-- `p7thresh` 60 against smaller values untested: todo.md item 15.
-- Orbit and limb-darkening errors: todo.md item 9. (The pass-bar slope limit is in the bar now.)
+- TOI-1130b exposure boundaries: measured, not significant; decided: no step, limit stated ("Steps at
+  TOI-1130b's exposure boundaries").
+- `p7thresh` 60 against smaller values untested: todo.md item 16.
+- Orbit and limb-darkening errors: todo.md item 10. (The pass-bar slope limit is in the bar now.)
 - Limb-darkening band on gapped comparison grids: measured, at most 0.43 ppm; edge join elsewhere: not recorded.
-- Mode diagnostics of the two repairs (NIRCam, PRISM, SOSS, MIRI): todo.md item 2, register rows.
+- Mode diagnostics of the two repairs (NIRCam, PRISM, SOSS, MIRI): todo.md item 3, register rows.
 - One column mask for all grids; bins under half their columns flagged: not recorded.
 - Wording: "none ran the outlier test"; "every published file agrees"; `lsq_first` source: no todo item.
 - WASP-94Ab grid point and midpoint; jump-rule injections; `minmu` through the full fit: not recorded.
-- Lost rows solved again, cold benchmark: todo.md item 7. S/O injections, frozen class thresholds: item 8.
-- S/H corner, UV and mass sensitivity, repeats at 3000 samples (conflicts with notes.md), Mie line: todo.md 9.
-- Spot sensitivity design, its injection criterion, HD 189733b first: todo.md item 4; HAT-P-1b, WASP-80b: item 3.
-- S/O without CS2 for WASP-80b; absorber screen with C2H4: todo.md item 5.
-- Final specs rebuilt by the builder: todo.md item 10.
+- Lost rows solved again, cold benchmark: todo.md item 8. S/O injections, frozen class thresholds: item 8.
+- S/H corner, UV and mass sensitivity, repeats at 3000 samples (conflicts with notes.md), Mie line: todo.md 10.
+- Spot sensitivity design, its injection criterion, HD 189733b first: todo.md item 5; HAT-P-1b, WASP-80b: item 3.
+- S/O without CS2 for WASP-80b; absorber screen with C2H4: todo.md item 6.
+- Final specs rebuilt by the builder: todo.md item 11.
 - MIRI edge tolerance 1e-6 um; "same weights" wording of the cold check: no todo item.
 - Sample-freeze claim and Kepler-12b epoch evidence; HSO excluded-band test: no todo item.
 - C/O and Kzz edge pile-up report: closed, the certificate's `conditioning` block holds it. Reason for
@@ -2423,7 +2442,7 @@ readings [I].
   (`methods.md` "Light curves"); `build_survey.py` `_list_outliers` keeps them [M, code read].
 - `p7thresh` 60 is far above published NIRSpec values: 7 and 19 (May & MacDonald, arXiv:2310.10711 sec. 3.1),
   20 and 30 (Bennett et al., arXiv:2508.10579 sec. 3.2), 10 (Mayo et al., arXiv:2501.00609, Table 11 of the
-  saved text) [I]. The audit asked for a 10/20/30/60 test. OPEN: todo.md item 15 (`extensive_methods.md` "Light
+  saved text) [I]. The audit asked for a 10/20/30/60 test. OPEN: todo.md item 16 (`extensive_methods.md` "Light
   curves": 5 against 60 untested).
 - White-light correlated-noise ratios at 10 min: TOI-1130b 1.71 / 1.44, WASP-166b 1.61, WASP-39b 1.18 / 1.17 [I].
   SETTLED: beta is listed, nothing inflated (`extensive_methods.md` "Light curves", "Correlated noise").
