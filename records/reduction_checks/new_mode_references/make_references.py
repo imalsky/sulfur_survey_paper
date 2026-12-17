@@ -1,4 +1,4 @@
-"""Write the pass-bar references of the NIRCam, MIRI and G395H visits from their published spectra.
+"""Write the pass-bar references of the NIRCam, MIRI, G395H and SOSS visits from their published spectra.
 
 usage: make_references.py RAW_DIR OUT_DIR
 
@@ -14,6 +14,8 @@ Three kinds of source table:
 - Text tables of centre, half width, depth (Rp/R*)^2 and error (WASP-80b F444W and MIRI).
 - Tables with no bin widths (WASP-80b F322W2 and HAT-P-12b MIRI): the
   edge between two bins is the midpoint of their centres, the outer edges lie half a spacing outside.
+- CSV tables of centre, half width, depth, depth error and SOSS order (the HAT-P-12b record's transspec.csv, depth
+  as a fraction; the WASP-96b SOSS file, depth in ppm): each order is one reference.
 - HD 209458b MIRI (Chubb et al. 2026, Zenodo 20089901): the 1-leaf spectrum (leaf 3, columns 6-7 of the text
   table). The record's netCDF file holds the same bin centres and `bin_half_width`, half the span of the pixel
   centres in each bin: neighbouring spans are one pixel apart, so each edge is the middle of that gap and every
@@ -33,6 +35,8 @@ import xarray as xr
 
 PERCENT = 1e-2
 EDGE_SNAP_UM = 5e-5  # the archive rounds centres and widths to 5 decimals
+EDGE_SNAP_4DP_UM = 1.5e-4  # a table given to 4 decimals (TOI-1130b SOSS): each edge is good to 0.75e-4 um
+SOSS_ORDER_SPLIT_UM = 0.85  # TOI-1130b order 2: only bins centred below this are order 2 alone
 MAX_GAP_FRACTION = 0.1  # more gaps than this share of the bins means the width kind is wrong
 HD189_F444W_BANDWIDTH = 0.01959  # HD 189733b: the F444W grid's bandwidth where the two grids interleave (3.89-4.00 um)
 HD189_F444W_FIRST_UM = 3.89  # the interleaved rows start here
@@ -41,6 +45,9 @@ HD209_F444W_FIRST_UM = 4.02
 ARCHIVE_PERCENT_ERRORS = ("PL_TRANDEPERR1", "PL_TRANDEPERR2")
 HD209_MIRI = "zenodo_20089901_HD209458b_MIRI_ChubbGrant"
 HD209_MIRI_NC = "transmission_spectrum_and_light_curves_ExoTiC_vtree2_bin0.25_utc20240111_083853.nc"
+PPM = 1e-6
+HATP12_SOSS = "zenodo_19356398/unpacked/Reduction/fit_lcurves/transspec.csv"  # Heinke et al. 2026 standard spectrum
+WASP96_SOSS = "zenodo_17065171/WASP-96b_Zenodo/Transmission_Spectra/WASP-96b_NIRISS_SOSS_transmission_spectrum_PriorLD_Slope_R300.csv"  # noqa: E501
 WASP80_EUREKA = (
     "zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/final_EurekaResults/EurekaSpectra"
 )
@@ -89,6 +96,26 @@ def text_rows(path: Path, columns: tuple[int, int, int, int], skiprows: int) -> 
     return {"centre": c, "bandwidth": 2 * hw, "depth": d, "err": e, "asymmetric": np.zeros(len(c), dtype=bool)}
 
 
+def order_rows(path: Path, order: int, depth_scale: float) -> dict[str, np.ndarray]:
+    """Rows of one SOSS order from a CSV of centre, half width, depth, depth error and order (`#` lines skipped).
+
+    depth_scale turns the file's depth unit into a fraction. A header line of column names is skipped too.
+    """
+    a = np.genfromtxt(path, delimiter=",", comments="#")
+    a = a[np.all(np.isfinite(a), axis=1)]  # the column-name line reads as nan
+    a = a[a[:, 4] == order]
+    if not len(a):
+        raise ValueError(f"{path}: no row of order {order}")
+    a = a[np.argsort(a[:, 0])]
+    return {
+        "centre": a[:, 0],
+        "bandwidth": a[:, 1],
+        "depth": a[:, 2] * depth_scale,
+        "err": a[:, 3] * depth_scale,
+        "asymmetric": np.zeros(len(a), dtype=bool),
+    }
+
+
 def midpoint_edges(centre: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Bin edges from centres alone: shared edges at the midpoints, outer edges half a spacing outside."""
     mid = 0.5 * (centre[1:] + centre[:-1])
@@ -97,7 +124,9 @@ def midpoint_edges(centre: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return lo, hi
 
 
-def snap_edges(lo: np.ndarray, hi: np.ndarray, what: str) -> tuple[np.ndarray, np.ndarray, list[float]]:
+def snap_edges(
+    lo: np.ndarray, hi: np.ndarray, what: str, snap: float = EDGE_SNAP_UM
+) -> tuple[np.ndarray, np.ndarray, list[float]]:
     """Make edges that meet within the source's rounding meet exactly; return the centres of the real gaps.
 
     Refuses an overlap larger than the rounding, and a table whose gaps exceed MAX_GAP_FRACTION of its bins:
@@ -105,9 +134,9 @@ def snap_edges(lo: np.ndarray, hi: np.ndarray, what: str) -> tuple[np.ndarray, n
     """
     lo, hi = lo.copy(), hi.copy()
     mismatch = lo[1:] - hi[:-1]
-    if np.any(mismatch < -EDGE_SNAP_UM):
-        raise ValueError(f"{what}: {int(np.sum(mismatch < -EDGE_SNAP_UM))} bins overlap: check the width kind")
-    touch = np.abs(mismatch) <= EDGE_SNAP_UM
+    if np.any(mismatch < -snap):
+        raise ValueError(f"{what}: {int(np.sum(mismatch < -snap))} bins overlap: check the width kind")
+    touch = np.abs(mismatch) <= snap
     shared = 0.5 * (lo[1:] + hi[:-1])
     lo[1:][touch] = shared[touch]
     hi[:-1][touch] = shared[touch]
@@ -139,7 +168,7 @@ def chubb_rows(folder: Path) -> dict[str, np.ndarray]:
     }
 
 
-def write_reference(rows: dict[str, np.ndarray], width: str, out: Path, what: str) -> None:
+def write_reference(rows: dict[str, np.ndarray], width: str, out: Path, what: str, snap: float = EDGE_SNAP_UM) -> None:
     """Write one reference CSV.
 
     `width` says what `bandwidth` is: full, half, none (edges from centre midpoints), or edges (the rows hold `lo`
@@ -153,7 +182,7 @@ def write_reference(rows: dict[str, np.ndarray], width: str, out: Path, what: st
     else:
         half = rows["bandwidth"] * (0.5 if width == "full" else 1.0)
         lo, hi = centre - half, centre + half
-    lo, hi, gaps = snap_edges(lo, hi, what)
+    lo, hi, gaps = snap_edges(lo, hi, what, snap)
     depth, err = rows["depth"], rows["err"]
     if np.any(depth <= 0) or np.any(err <= 0):
         raise ValueError(f"{what}: non-positive depth or error")
@@ -270,6 +299,41 @@ def main() -> None:
         out / "WASP-107b/MIRI_LRS_Dyrek.csv",
         "WASP-107b MIRI LRS",
     )
+
+    # NIRISS SOSS, one reference per order. HAT-P-12b: the record's standard spectrum (the archive table has the same
+    # centres and depths but no bin widths). WASP-96b: the R=300 file, split by its order column. The archive's
+    # BANDWIDTH is a full width in the WASP-39b, WASP-166b and TOI-1130b tables (it equals the centre spacing);
+    # the WASP-107b tables give none.
+    for order in (1, 2):
+        write_reference(
+            order_rows(raw / HATP12_SOSS, order, 1.0),
+            "half",
+            out / f"HAT-P-12b/SOSS_order{order}_Heinke.csv",
+            f"HAT-P-12b SOSS order {order}",
+        )
+        write_reference(
+            order_rows(raw / WASP96_SOSS, order, PPM),
+            "half",
+            out / f"WASP-96b/SOSS_order{order}_Radica.csv",
+            f"WASP-96b SOSS order {order}",
+        )
+    soss_archive = [
+        ("WASP-39b", "WASP_39_b_3.11466_5502_2.tbl", "full", "order1_Carter"),
+        ("WASP-39b", "WASP_39_b_3.11466_5502_3.tbl", "full", "order2_Carter"),
+        ("WASP-166b", "WASP_166_b_3.12399_5951_2.tbl", "full", "order1_Mayo"),
+        ("WASP-107b", "WASP_107_b_3.12045_6189_2.tbl", "none", "order1_Krishnamurthy"),
+        ("WASP-107b", "WASP_107_b_3.12045_6189_1.tbl", "none", "order2_Krishnamurthy"),
+    ]
+    # TOI-1130b: columns to 4 decimals. Order 2 has two bins; the second (0.83-1.02 um) is mostly order 1 light.
+    toi = tbl("TOI-1130b", "TOI_1130_b_3.12513_6013_1.tbl")
+    write_reference(archive_rows(toi), "full", out / "TOI-1130b/SOSS_order1_Barat.csv", "TOI-1130b SOSS order 1",
+                    EDGE_SNAP_4DP_UM)  # fmt: skip
+    toi2 = archive_rows(tbl("TOI-1130b", "TOI_1130_b_3.12513_6013_2.tbl"), lambda c, _: c < SOSS_ORDER_SPLIT_UM)
+    write_reference(toi2, "full", out / "TOI-1130b/SOSS_order2_Barat.csv", "TOI-1130b SOSS order 2", EDGE_SNAP_4DP_UM)
+    for planet, name, width, tag in soss_archive:
+        write_reference(
+            archive_rows(tbl(planet, name)), width, out / f"{planet}/SOSS_{tag}.csv", f"{planet} SOSS {tag}"
+        )
 
 
 if __name__ == "__main__":
