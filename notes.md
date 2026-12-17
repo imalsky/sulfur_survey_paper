@@ -2069,7 +2069,7 @@ readings [I].
 - Published Kzz grids and priors are as the review listed, with one correction: the WASP-107b study of Konings
   et al. 2025 has a grid of 1e6-1e10 but a retrieval prior of 1e7-1e10. REAL.
   - Sing et al. 2024 (WASP-107b): 10^11.6 +- 0.1, grid 1e11-1e13. Welbanks et al. 2024 (same planet): 10^8.62,
-    prior 1e7-1e10. Tsai et al. 2023: 5e7 (5 bar / P)^0.5, times and divided by 10. Parmentier et al. 2013:
+    grids 1e7-1e9 and 1e7-1e10. Tsai et al. 2023: 5e7 (5 bar / P)^0.5, times and divided by 10. Parmentier et al. 2013:
     5e8 / sqrt(P in bar) cm^2/s. Crossfield et al. 2025: three values, 1e5, 1e7, 1e9. Kawashima and Min 2021:
     prior 1e0-1e15. Bardet et al. 2025: 1e6-1e14. Dubey et al. 2026 (20 planets): grid 1e6-1e10.
 - No chemistry fit found has a floor at 1e8 or above, other than Sing et al. (1e11). REAL: a 1e8 floor would
