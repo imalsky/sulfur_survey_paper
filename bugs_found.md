@@ -140,10 +140,18 @@ The driver is not edited while the queue runs; each product is checked by hand f
 - **Spec builder: the pass-bar-reference guard in `build()` cannot fire**; `EDGE_TOL` (1e-6 um) is tighter than
   the 5-decimal widths of some published tables; the fit window is chosen by bin centre, while the model band
   needs the whole bin [M].
-- **NIRCam Stage 2-4 templates differ from the pilot that passed, with no recorded reason** [M, by diff]: they
-  follow the WASP-80b control files (`bg_method` median, `bg_thresh` 5, `window_len` 13, `xwindow` [15, 1709],
-  `record_ypos`, Stage 2 `skip_srctype` and `skip_bkg_subtract` at their defaults, Stage 4 `box_width` 5,
-  `maxiters` 10), the pilot the ERS files. The WASP-39b F322W2 run is the first test of this set. `todo.md` item 3.
+- **NIRCam Stage 2-4 templates differ from the pilot that passed, with no recorded reason** [M, by diff]: the pilot
+  ran the ERS files; the templates take Stages 1-3 from the WASP-80b files and Stages 4-5 from NIRSpec. Not all of
+  the listed values are WASP-80b ones: those files leave `bg_method` out (mean in Eureka! 1.4) and have
+  `box_width` 20 and `maxiters` 20. Now each setting has its source in `extensive_methods.md` "Reduction settings
+  and their sources" (the NIRCam table), `bg_method` median is decided by the maintainer, and the WASP-39b F322W2
+  known-answer visit passed all four checks with these Stage 1-4 files (its chains 3000 steps, before the doubling)
+  [M, `data/inhouse_reductions/WASP-39b_F322W2/compare.json`]. Still open: no recorded reason for Stage 2
+  `skip_srctype` and `skip_bkg_subtract` (Eureka!'s defaults; the four NIRCam files on disk all skip srctype, and
+  only the WASP-80b F444W file skips the background), Stage 4 `box_width` 5, `maxiters` 10 and `recordDrift`
+  False, or for leaving out the F444W file's `minimum_sigclip_groups` 10; `bg_thresh` [5,5] and `window_len` 13
+  against the pilot's [7,7] and 7, and the dropped trace terms, are unmeasured; F444W has no known-answer pass.
+  `todo.md` item 3.
 - **The MIRI known-answer comparison bins on our wavelength map, not the record's** [M, code read and
   `baseline_miri/pilot_w39/logs/wavelength_shift.log`: 8 of 28 bins share their rows]: `write_bins` takes the
   published bin edges but our Stage 3 wavelengths, so the pass bar compares different detector rows. The MIRI
