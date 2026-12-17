@@ -768,6 +768,12 @@ measured; the HAT-P-30b file has 10).
     darkening, second coefficient free or fixed"]. Published reductions use both rules. The maintainer decided
     that both coefficients stay fixed; an outside review preferred a free u2, with moderate confidence
     (`notes.md` "Outside reviews").
+  - A second outside review preferred normal priors around the model values. Tested on WASP-166b with 200
+    draws a channel: fixed coefficients are unbiased when the model is right; if the star differs by what its
+    white light curve prefers, depths are 10 to 19 ppm high, almost all of it a constant; a prior of width
+    0.10 removes the constant and keeps the same 9 ppm rise to the red, at 7 % more scatter. Coefficients free
+    in 0-1 with a posterior median read 3 to 28 ppm low. Both stay fixed [M, `notes.md` "Limb-darkening rule
+    test"].
   - In the reductions run so far the law is quadratic, with both coefficients fixed, from ExoTiC-LD on the
     Stagger 3D grid, at the nearest grid point with no interpolation. The stellar numbers are from the Archive
     composite table [M, `extensive_methods.md` "Reduction settings and their sources";

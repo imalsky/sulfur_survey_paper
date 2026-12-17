@@ -1091,7 +1091,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     median reads low by 13.9 +- 4.8 ppm; against least squares on the same noise, -13.5 +- 1.0 ppm with a slope
     of -13.3 +- 0.9 ppm/um (quarters -3.9, -7.5, -15.8, -26.9 ppm), the pattern of the real data. So if the
     model's coefficients are right, the published depths are low by about 4 ppm at 3 um and 25 ppm at 5 um, from
-    the prior's edge at zero (`errors_found.md` item 17). One noise draw a channel.
+    the prior's edge at zero (`errors_found.md` item 17). One noise draw a channel; repeated with 200 draws
+    and correlated residuals in "Limb-darkening rule test".
   - So about 29 of the 36 ppm, and 14 of the 23 ppm/um, follow from fitting limb darkening or holding it at the
     model. The white light curve prefers stronger limb darkening than the Stagger node (u1 + u2 0.241 against
     0.194): chi-square falls by 55 of 26,861 for two parameters, which is 18 after the error multiplier and
@@ -1103,7 +1104,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     is not assigned: the difference is +7.0 +- 1.6 ppm below 4.6 um (96 bins) and +27.0 +- 5.4 ppm above (32
     bins). Flux and wavelength are 93 % correlated there, so an additive term such as the background cannot be
     told from a red-end effect. It is not noise: with the published model our errors are 1.02 to 1.03 of the
-    published ones in every quarter of the band. The test needs Stage 1-3 run again from raw data.
+    published ones in every quarter of the band. It is not one bin: red bins with no masked column read
+    +20.9 +- 3.8 ppm against +6.8 +- 1.5 ppm in the blue (`mask_check.log`). The test needs Stages 2-4
+    run again (`todo.md` item 18).
   - Verdict: the constant is explained and changes no result (each retrieval fits one offset a group). The
     slope is two thirds explained; the rest is open (`errors_found.md` "Not explained yet").
 - **Slopes of ours minus published with the scaled error, all six passed visits** [M, from each visit's
@@ -1111,6 +1114,45 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   times larger]: WASP-15b +3 +- 19 and -53 +- 16 ppm/um (NRS2: 3.4 sigma; the published NRS2 spectrum has a false
   slope, `errors_found.md` item 1), HAT-P-30b +6 +- 11 and -9 +- 8, WASP-39b -16 +- 31 and -20 +- 16, HAT-P-26b
   -47 +- 30 and -9 +- 27, HAT-P-12b -8 +- 16, WASP-166b +22 +- 4 (5.7 sigma, split above).
+- **Limb-darkening rule test: fixed, free, or a prior around the model** [M,
+  `records/reduction_checks/baseline_w166/ld_rule_test.py`, `.log`, `.csv`]. A transit of known depth (the
+  published orbit and depth) is put into the real residuals of four WASP-166b channels (3.03, 3.74, 4.46 and
+  5.04 um; residuals of the rung 5 fit, shifted in time by a random amount, so their correlations stay), 200
+  draws a channel, light curves binned by 8. Two truths: the model's coefficients, and the model's plus the
+  shift the white light curve prefers (u1 +0.007, u2 +0.040). Five rules, each fitted with the published
+  orbit: both coefficients fixed at the model; both free in 0-1 by least squares; both free in 0-1 with the
+  posterior median (the published rule); a normal prior of width 0.05 or 0.10 around the model, posterior
+  median, no bounds.
+
+  | Fitted minus injected (ppm), 3.03 / 3.74 / 4.46 / 5.04 um | Truth: model | Truth: shifted |
+  | --- | --- | --- |
+  | Fixed at the model | -0 / -1 / -2 / +2 | +13 / +10 / +14 / +19 |
+  | Free, least squares | +1 / +0 / -3 / +3 | -2 / -2 / +0 / +0 |
+  | Free in 0-1, posterior median | -3 / -9 / -18 / -28 | -5 / -9 / -12 / -25 |
+  | Prior of width 0.05 | +0 / -0 / -3 / +3 | +3 / +3 / +8 / +13 |
+  | Prior of width 0.10 | +0 / -0 / -3 / +3 | -0 / +0 / +3 / +9 |
+
+  - Each mean has a formal error of 1.2 to 4.2 ppm (scatter over the draws over the root of 200). It is a
+    lower limit: the draws of a channel are time shifts of one residual series and are not independent. For a
+    linear fit the shifts average the noise out almost exactly, which is why the fixed rule reads 0.
+  - Scatter over the draws, all channels, model truth: 35.3 ppm fixed, 40.0 free by least squares, 39.7 free
+    median, 36.7 and 37.8 with the priors.
+  - The posterior median with free coefficients reads low under both truths, by 3 ppm at 3 um and 28 ppm at
+    5 um. Least squares with the same free coefficients does not, so the shift is the estimator's
+    (`errors_found.md` item 17).
+  - Fixed coefficients are unbiased when the model is right and have the smallest scatter. If the star
+    differs from the model by the white light curve's shift, every depth is 10 to 19 ppm high: a constant of
+    about 12 ppm and 7 ppm more at the red end. The prior of width 0.10 removes the constant and keeps the
+    same rise to the red (0 to +9 ppm).
+  - The 16-84 % intervals of the three sampled rules hold the truth in 81 to 93 % of the draws, where 68 % is
+    expected; the mean half-interval is 1.4 to 1.8 times the scatter over the draws. The half-intervals (39 ppm
+    at 3.03 um, 95 ppm at 5.04 um) are those of the real fits, so the shifted draws scatter less than
+    independent noise would. Not traced further; no conclusion here rests on it.
+  - Verdict: worked. The rule stays as it is, both coefficients fixed at the model (decided by the maintainer;
+    an outside review preferred the priors, "Outside reviews: reductions"). The wrong-model case costs a
+    constant, which each retrieval's group offset takes, and under 10 ppm of tilt over the band against bin
+    errors of 40 to 55 ppm. Limits: one star and one mode; the shifted truth applies one white-light shift
+    at every wavelength; emcee, not the published nested sampling.
 - **HAT-P-30b (G395H, 3838/5) from raw data at Stage 3 revision 4: pass** against Claringbold et al. 2026
   (Eureka!, R = 100, 30 bins a detector) [M, `data/inhouse_reductions/HAT-P-30b/compare.json`]: offsets +15.4
   and +15.8 ppm, median 0.096 and 0.102 sigma, no bin beyond 2 sigma, error ratios 1.013 and 1.000, slopes
@@ -1434,6 +1476,35 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Measure the SO2 band against its continuum. REAL and fixed: -1.9 ppm, 0.06 sigma [M,
   records/reduction_checks/baseline_w15/limb_step.log].
 - Test `minmu` 0.1 against 0.2 through the full fit; record the nearest Stagger point. Not recorded.
+
+#### Four open points of the reductions (asked after the six passed visits; no review file saved)
+
+- WASP-166b red excess. The review assigns it to neither reduction (low confidence) and suspects an additive
+  residual such as the background. Its three checks, run again here:
+  - the worst red bin (4.966 um, +152 ppm) has 5 of its 10 columns in our static-flag mask; red bins with no
+    masked column still read +20.9 +- 3.8 ppm (28 bins) against +6.8 +- 1.5 ppm in the blue (81 bins) [M,
+    `records/reduction_checks/baseline_w166/mask_check.log`]. REAL: the excess is not one bin;
+  - today's archive rate files are jwst 3.0.0 under jwst_1584.pmap [M, the six file headers]; Mayo et al. 2025
+    used the files of jwst 1.13.3. REAL: the earlier "+4.8 ppm from our Stage 1" compares two present-day
+    calibrations and does not test the published one ("WASP-166b replicas");
+  - a 3 sigma clip in a 5-point box changes the red mean by +0.8 ppm [I, the review's number, not rerun].
+  OPEN: the archive rate files through both recipes with one fit (`todo.md` item 18).
+- Limb darkening. The review recommends normal priors around interpolated model values, with white-light
+  geometry and limb darkening fitted together (medium confidence), and cites Gapp et al. 2025
+  (arXiv:2506.02199), Sing et al. 2026 (arXiv:2609.00263) and Coulombe et al. 2024 (arXiv:2409.03812); the
+  three exist [M, titles read], and what they say is not checked against the review. It also said
+  `errors_found.md` item 17 rested on one noise draw a channel and on a comparison with least squares, not
+  with the truth. REAL and done: the 200-draw test with correlated residuals and both truths ("Limb-darkening
+  rule test"); item 17 now rests on it. SETTLED: the maintainer keeps fixed coefficients; the test shows the
+  prior changes a constant only.
+- Injection through the full pipeline. Inject into the raw ramps, differentially (keep the real transit and
+  add a known depth change), on WASP-166b and WASP-15b: a flat +200 ppm, and a slope of 50 ppm/um with features
+  of 75 ppm at 4.05 um and 150 ppm at 4.3 um; pass when the mean and the feature contrasts return within 10 ppm
+  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 21.
+- Slope test. The review reproduced the ten slopes (WASP-166b +21.9 with errors 10.8 independent, 3.9 scaled
+  and 3.8 by a heteroscedastic estimate; WASP-15b NRS2 -53.1 with 46.0, 15.5 and 18.4 ppm/um) and recommends
+  keeping the bar and adding a 3 sigma scaled-slope trigger that starts an investigation and rejects nothing
+  (high confidence). REAL and open: `todo.md` item 20.
 
 #### Driver brought to the WASP-15b baseline (commits `20c397e`-`cecce67`; acted on in `bb85740`)
 
