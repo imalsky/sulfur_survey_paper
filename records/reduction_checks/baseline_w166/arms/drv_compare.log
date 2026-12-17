@@ -1,0 +1,84 @@
+driver: 128 bins, 54 masked columns
+drv_nf1: 128 bins, 54 masked columns
+drv_nf6: 128 bins, 54 masked columns
+ours_nf6: 128 bins, 54 masked columns
+mast: 128 bins, 10 masked columns
+common bins 128, clean 104, with a masked column in some arm 24
+
+== clean bins: fixed limb darkening, arm minus published
+driver                              all   +36.6 +-  2.9 (104)  blue   +29.7 +-  2.8 ( 77)  red   +56.1 +-  6.4 ( 27)  slope  +22.4 +-  3.6 ppm/um
+drv_nf1                             all   +36.6 +-  2.9 (104)  blue   +29.7 +-  2.8 ( 77)  red   +56.1 +-  6.4 ( 27)  slope  +22.4 +-  3.6 ppm/um
+drv_nf6                             all   +35.1 +-  2.7 (104)  blue   +29.1 +-  2.7 ( 77)  red   +52.1 +-  5.9 ( 27)  slope  +20.2 +-  3.5 ppm/um
+ours_nf6                            all   +28.1 +-  2.7 (104)  blue   +22.7 +-  2.7 ( 77)  red   +43.6 +-  6.0 ( 27)  slope  +18.3 +-  3.5 ppm/um
+mast                                all   +24.5 +-  2.4 (104)  blue   +20.3 +-  2.6 ( 77)  red   +36.4 +-  5.3 ( 27)  slope  +15.6 +-  3.2 ppm/um
+== clean bins: free limb darkening (least squares), arm minus published
+driver                              all   +20.7 +-  2.2 (104)  blue   +12.4 +-  1.7 ( 77)  red   +44.6 +-  4.7 ( 27)  slope  +18.7 +-  2.7 ppm/um
+  by band                           2.8-3.4 um   +7.6 +-  1.8  3.4-4.0 um  +13.1 +-  2.9  4.0-4.6 um  +16.9 +-  3.7  4.6-5.2 um  +44.6 +-  4.7
+drv_nf1                             all   +20.7 +-  2.2 (104)  blue   +12.4 +-  1.7 ( 77)  red   +44.6 +-  4.7 ( 27)  slope  +18.7 +-  2.7 ppm/um
+  by band                           2.8-3.4 um   +7.6 +-  1.8  3.4-4.0 um  +13.1 +-  2.9  4.0-4.6 um  +16.9 +-  3.7  4.6-5.2 um  +44.6 +-  4.7
+drv_nf6                             all   +19.3 +-  2.0 (104)  blue   +11.8 +-  1.6 ( 77)  red   +40.8 +-  4.3 ( 27)  slope  +16.7 +-  2.5 ppm/um
+  by band                           2.8-3.4 um   +7.4 +-  1.8  3.4-4.0 um  +12.6 +-  2.8  4.0-4.6 um  +15.8 +-  3.4  4.6-5.2 um  +40.8 +-  4.3
+ours_nf6                            all   +14.6 +-  2.0 (104)  blue    +7.5 +-  1.5 ( 77)  red   +34.9 +-  4.3 ( 27)  slope  +15.1 +-  2.5 ppm/um
+  by band                           2.8-3.4 um   +4.6 +-  1.7  3.4-4.0 um   +7.0 +-  2.9  4.0-4.6 um  +11.3 +-  3.1  4.6-5.2 um  +34.9 +-  4.3
+mast                                all   +11.9 +-  1.5 (104)  blue    +6.0 +-  0.9 ( 77)  red   +28.9 +-  3.8 ( 27)  slope  +13.8 +-  1.8 ppm/um
+  by band                           2.8-3.4 um   +2.6 +-  0.6  3.4-4.0 um   +6.0 +-  1.4  4.0-4.6 um   +9.9 +-  2.0  4.6-5.2 um  +28.9 +-  3.8
+== clean bins: fixed limb darkening, arm minus arm
+driver - drv_nf1                    all    +0.0 +-  0.0 (104)  blue    +0.0 +-  0.0 ( 77)  red    +0.0 +-  0.0 ( 27)  slope   +0.0 +-  0.0 ppm/um
+  by band                           2.8-3.4 um   +0.0 +-  0.0  3.4-4.0 um   +0.0 +-  0.0  4.0-4.6 um   +0.0 +-  0.0  4.6-5.2 um   +0.0 +-  0.0
+driver - drv_nf6                    all    +1.5 +-  0.4 (104)  blue    +0.6 +-  0.2 ( 77)  red    +4.1 +-  1.2 ( 27)  slope   +2.2 +-  0.5 ppm/um
+  by band                           2.8-3.4 um   +0.1 +-  0.1  3.4-4.0 um   +0.5 +-  0.2  4.0-4.6 um   +1.2 +-  0.5  4.6-5.2 um   +4.1 +-  1.2
+driver - ours_nf6                   all    +8.4 +-  0.8 (104)  blue    +7.0 +-  0.5 ( 77)  red   +12.5 +-  2.6 ( 27)  slope   +4.1 +-  1.1 ppm/um
+  by band                           2.8-3.4 um   +4.7 +-  0.5  3.4-4.0 um   +8.8 +-  0.5  4.0-4.6 um   +7.5 +-  1.2  4.6-5.2 um  +12.5 +-  2.6
+driver - mast                       all   +12.1 +-  1.6 (104)  blue    +9.4 +-  1.3 ( 77)  red   +19.8 +-  4.7 ( 27)  slope   +6.8 +-  2.2 ppm/um
+  by band                           2.8-3.4 um   +6.2 +-  1.4  3.4-4.0 um  +10.5 +-  1.9  4.0-4.6 um  +11.7 +-  3.0  4.6-5.2 um  +19.8 +-  4.7
+drv_nf1 - drv_nf6                   all    +1.5 +-  0.4 (104)  blue    +0.6 +-  0.2 ( 77)  red    +4.1 +-  1.2 ( 27)  slope   +2.2 +-  0.5 ppm/um
+  by band                           2.8-3.4 um   +0.1 +-  0.1  3.4-4.0 um   +0.5 +-  0.2  4.0-4.6 um   +1.2 +-  0.5  4.6-5.2 um   +4.1 +-  1.2
+drv_nf1 - ours_nf6                  all    +8.4 +-  0.8 (104)  blue    +7.0 +-  0.5 ( 77)  red   +12.5 +-  2.6 ( 27)  slope   +4.1 +-  1.1 ppm/um
+  by band                           2.8-3.4 um   +4.7 +-  0.5  3.4-4.0 um   +8.8 +-  0.5  4.0-4.6 um   +7.5 +-  1.2  4.6-5.2 um  +12.5 +-  2.6
+drv_nf1 - mast                      all   +12.1 +-  1.6 (104)  blue    +9.4 +-  1.3 ( 77)  red   +19.8 +-  4.7 ( 27)  slope   +6.8 +-  2.2 ppm/um
+  by band                           2.8-3.4 um   +6.2 +-  1.4  3.4-4.0 um  +10.5 +-  1.9  4.0-4.6 um  +11.7 +-  3.0  4.6-5.2 um  +19.8 +-  4.7
+drv_nf6 - ours_nf6                  all    +6.9 +-  0.5 (104)  blue    +6.4 +-  0.4 ( 77)  red    +8.5 +-  1.6 ( 27)  slope   +1.9 +-  0.7 ppm/um
+  by band                           2.8-3.4 um   +4.6 +-  0.4  3.4-4.0 um   +8.3 +-  0.5  4.0-4.6 um   +6.3 +-  1.0  4.6-5.2 um   +8.5 +-  1.6
+drv_nf6 - mast                      all   +10.6 +-  1.4 (104)  blue    +8.8 +-  1.2 ( 77)  red   +15.7 +-  4.0 ( 27)  slope   +4.6 +-  2.0 ppm/um
+  by band                           2.8-3.4 um   +6.2 +-  1.4  3.4-4.0 um  +10.0 +-  1.8  4.0-4.6 um  +10.5 +-  2.8  4.6-5.2 um  +15.7 +-  4.0
+ours_nf6 - mast                     all    +3.7 +-  1.3 (104)  blue    +2.4 +-  1.1 ( 77)  red    +7.2 +-  3.9 ( 27)  slope   +2.7 +-  1.9 ppm/um
+  by band                           2.8-3.4 um   +1.5 +-  1.3  3.4-4.0 um   +1.7 +-  1.9  4.0-4.6 um   +4.2 +-  2.4  4.6-5.2 um   +7.2 +-  3.9
+
+== all common bins: fixed limb darkening, arm minus published
+driver                              all   +39.8 +-  3.0 (128)  blue   +31.3 +-  2.6 ( 96)  red   +65.4 +-  7.6 ( 32)  slope  +26.7 +-  3.9 ppm/um
+drv_nf1                             all   +39.8 +-  3.0 (128)  blue   +31.3 +-  2.6 ( 96)  red   +65.4 +-  7.6 ( 32)  slope  +26.7 +-  3.9 ppm/um
+drv_nf6                             all   +38.5 +-  2.9 (128)  blue   +30.7 +-  2.6 ( 96)  red   +61.9 +-  7.3 ( 32)  slope  +24.8 +-  3.8 ppm/um
+ours_nf6                            all   +31.6 +-  2.9 (128)  blue   +24.0 +-  2.5 ( 96)  red   +54.3 +-  7.7 ( 32)  slope  +23.3 +-  3.9 ppm/um
+mast                                all   +25.9 +-  2.2 (128)  blue   +21.5 +-  2.2 ( 96)  red   +39.2 +-  5.1 ( 32)  slope  +16.4 +-  3.0 ppm/um
+== all common bins: free limb darkening (least squares), arm minus published
+driver                              all   +22.6 +-  2.5 (128)  blue   +13.2 +-  1.8 ( 96)  red   +51.0 +-  6.4 ( 32)  slope  +23.0 +-  3.2 ppm/um
+  by band                           2.8-3.4 um   +7.4 +-  1.7  3.4-4.0 um  +13.2 +-  3.0  4.0-4.6 um  +18.2 +-  3.7  4.6-5.2 um  +51.0 +-  6.4
+drv_nf1                             all   +22.6 +-  2.5 (128)  blue   +13.2 +-  1.8 ( 96)  red   +51.0 +-  6.4 ( 32)  slope  +23.0 +-  3.2 ppm/um
+  by band                           2.8-3.4 um   +7.4 +-  1.7  3.4-4.0 um  +13.2 +-  3.0  4.0-4.6 um  +18.2 +-  3.7  4.6-5.2 um  +51.0 +-  6.4
+drv_nf6                             all   +21.3 +-  2.4 (128)  blue   +12.6 +-  1.8 ( 96)  red   +47.7 +-  6.0 ( 32)  slope  +21.3 +-  3.1 ppm/um
+  by band                           2.8-3.4 um   +7.1 +-  1.7  3.4-4.0 um  +12.7 +-  3.0  4.0-4.6 um  +17.2 +-  3.6  4.6-5.2 um  +47.7 +-  6.0
+ours_nf6                            all   +16.7 +-  2.4 (128)  blue    +8.1 +-  1.7 ( 96)  red   +42.3 +-  6.0 ( 32)  slope  +19.8 +-  3.1 ppm/um
+  by band                           2.8-3.4 um   +4.5 +-  1.7  3.4-4.0 um   +7.4 +-  3.1  4.0-4.6 um  +12.1 +-  3.5  4.6-5.2 um  +42.3 +-  6.0
+mast                                all   +12.2 +-  1.3 (128)  blue    +6.5 +-  0.8 ( 96)  red   +29.2 +-  3.3 ( 32)  slope  +14.5 +-  1.6 ppm/um
+  by band                           2.8-3.4 um   +2.4 +-  0.6  3.4-4.0 um   +5.6 +-  1.2  4.0-4.6 um  +11.0 +-  1.7  4.6-5.2 um  +29.2 +-  3.3
+== all common bins: fixed limb darkening, arm minus arm
+driver - drv_nf1                    all    +0.0 +-  0.0 (128)  blue    +0.0 +-  0.0 ( 96)  red    +0.0 +-  0.0 ( 32)  slope   +0.0 +-  0.0 ppm/um
+  by band                           2.8-3.4 um   +0.0 +-  0.0  3.4-4.0 um   +0.0 +-  0.0  4.0-4.6 um   +0.0 +-  0.0  4.6-5.2 um   +0.0 +-  0.0
+driver - drv_nf6                    all    +1.3 +-  0.3 (128)  blue    +0.6 +-  0.1 ( 96)  red    +3.5 +-  1.1 ( 32)  slope   +1.9 +-  0.4 ppm/um
+  by band                           2.8-3.4 um   +0.1 +-  0.1  3.4-4.0 um   +0.5 +-  0.1  4.0-4.6 um   +1.2 +-  0.4  4.6-5.2 um   +3.5 +-  1.1
+driver - ours_nf6                   all    +8.2 +-  0.7 (128)  blue    +7.3 +-  0.4 ( 96)  red   +11.0 +-  2.3 ( 32)  slope   +3.4 +-  1.0 ppm/um
+  by band                           2.8-3.4 um   +4.6 +-  0.4  3.4-4.0 um   +8.8 +-  0.4  4.0-4.6 um   +8.2 +-  1.0  4.6-5.2 um  +11.0 +-  2.3
+driver - mast                       all   +13.9 +-  1.9 (128)  blue    +9.9 +-  1.4 ( 96)  red   +26.1 +-  6.0 ( 32)  slope  +10.2 +-  2.7 ppm/um
+  by band                           2.8-3.4 um   +6.8 +-  1.3  3.4-4.0 um  +10.5 +-  2.0  4.0-4.6 um  +11.9 +-  3.3  4.6-5.2 um  +26.1 +-  6.0
+drv_nf1 - drv_nf6                   all    +1.3 +-  0.3 (128)  blue    +0.6 +-  0.1 ( 96)  red    +3.5 +-  1.1 ( 32)  slope   +1.9 +-  0.4 ppm/um
+  by band                           2.8-3.4 um   +0.1 +-  0.1  3.4-4.0 um   +0.5 +-  0.1  4.0-4.6 um   +1.2 +-  0.4  4.6-5.2 um   +3.5 +-  1.1
+drv_nf1 - ours_nf6                  all    +8.2 +-  0.7 (128)  blue    +7.3 +-  0.4 ( 96)  red   +11.0 +-  2.3 ( 32)  slope   +3.4 +-  1.0 ppm/um
+  by band                           2.8-3.4 um   +4.6 +-  0.4  3.4-4.0 um   +8.8 +-  0.4  4.0-4.6 um   +8.2 +-  1.0  4.6-5.2 um  +11.0 +-  2.3
+drv_nf1 - mast                      all   +13.9 +-  1.9 (128)  blue    +9.9 +-  1.4 ( 96)  red   +26.1 +-  6.0 ( 32)  slope  +10.2 +-  2.7 ppm/um
+  by band                           2.8-3.4 um   +6.8 +-  1.3  3.4-4.0 um  +10.5 +-  2.0  4.0-4.6 um  +11.9 +-  3.3  4.6-5.2 um  +26.1 +-  6.0
+drv_nf6 - ours_nf6                  all    +6.9 +-  0.5 (128)  blue    +6.7 +-  0.4 ( 96)  red    +7.5 +-  1.5 ( 32)  slope   +1.5 +-  0.7 ppm/um
+  by band                           2.8-3.4 um   +4.4 +-  0.4  3.4-4.0 um   +8.3 +-  0.5  4.0-4.6 um   +7.0 +-  0.9  4.6-5.2 um   +7.5 +-  1.5
+drv_nf6 - mast                      all   +12.6 +-  1.8 (128)  blue    +9.2 +-  1.4 ( 96)  red   +22.6 +-  5.5 ( 32)  slope   +8.4 +-  2.6 ppm/um
+  by band                           2.8-3.4 um   +6.6 +-  1.3  3.4-4.0 um  +10.0 +-  2.0  4.0-4.6 um  +10.7 +-  3.3  4.6-5.2 um  +22.6 +-  5.5
+ours_nf6 - mast                     all    +5.7 +-  1.8 (128)  blue    +2.6 +-  1.3 ( 96)  red   +15.1 +-  5.7 ( 32)  slope   +6.9 +-  2.7 ppm/um
+  by band                           2.8-3.4 um   +2.2 +-  1.3  3.4-4.0 um   +1.7 +-  2.0  4.0-4.6 um   +3.7 +-  3.2  4.6-5.2 um  +15.1 +-  5.7

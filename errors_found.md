@@ -391,8 +391,9 @@ the commits, `notes.md` "Outside reviews: public code and issue trackers"; not r
 - **WASP-166b:** after the limb-darkening rule and the estimator (item 17) are taken out, our depths are 8 ppm
   above Mayo et al. 2025 with a slope of +8.5 +- 2.4 ppm/um, nearly all past 4.6 um (+27 +- 5 ppm there, +7 below).
   It is not an error of the published reduction: the published recipe on today's archive rate files returns the
-  published spectrum once the estimator's shift is taken out. The rest is on our side (our Stage 1 and the
-  median frame from the first file), not yet separated (`notes.md` "WASP-166b red excess: four arms").
+  published spectrum once the estimator's shift is taken out. The rest, about 10 ppm more in the red than in
+  the blue, is the sum of three stated choices of ours, each under 5 ppm (`notes.md` "WASP-166b red excess:
+  four arms"). Closed; kept here as the record.
 - **Steps at file boundaries:** cutting one visit into files another way changes the summed light curve by
   steps of 6 to 27 ppm at the file boundaries, 3 to 8 times the steps away from them, under every cosmic-ray
   rule (WASP-15b, Eureka! as shipped) [M, `recut_compare.log`]. The mean depth moves by under 2 ppm. The stage

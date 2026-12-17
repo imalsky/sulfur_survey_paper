@@ -21,8 +21,8 @@ planets are deleted.
 
 ## Work
 
-1. **G395H and G395M reruns.** The queue is reducing 10 visits at Stage 1-3 revision 4 (WASP-15b first, then
-   the 7 older visits, WASP-94Ab and NGTS-2b). WASP-94Ab is reduced only as a known-answer check. Then: check
+1. **G395H and G395M.** All 10 visits pass at Stage 1-3 revision 4 (WASP-94Ab only as a known-answer check).
+   Left: limb darkening from MPS-ATLAS, interpolated and fixed, in the driver, with refits; check
    the WASP-166b and HAT-P-12b outlier bins; the ramp rule and the crossing masks in the white-light fit; the
    injection and seed-repeat tests at this recipe; a target for HAT-P-1b (it has no published table to compare
    with); the figure of ours against published.
@@ -95,12 +95,10 @@ planets are deleted.
 17. **Mass test (asked by an outside review):** a Fisher test with forward models of what a 1 sigma mass
     error does to S/O and the other results, WASP-39b first, then HD 189733b, HAT-P-26b and NGTS-2b. If the
     shift is not small against the posterior width, the fixed mass comes back to the maintainer.
-18. **WASP-166b red excess:** the published side is cleared (`notes.md` "WASP-166b red excess: four arms").
-    Left: why our Stage 1 and the archive's respond differently to the first-file median frame.
-19. **`nfiles 1` in the NIRSpec driver:** the median frame comes from the first file of a visit only. On the
-    archive's WASP-166b rate files that is +7 to +32 ppm in depth. Owed: the same pair through our own
-    Stage 1 (running), then one G395H visit; if it moves depths, a setting change with reruns.
-20. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
+18. **`nfiles 1` in the NIRSpec driver:** on WASP-166b (G395M) it moves depths by 0 to 4 ppm and stays
+    (`notes.md` "WASP-166b red excess: four arms"). Owed: the same pair on one G395H visit (WASP-15b, with
+    its injection run).
+19. **A slope trigger in the pass bar** (an outside review): a slope of ours minus published over 3 sigma, with
     the error scaled by the scatter, starts an investigation and does not fail the visit. After the queue.
-21. **Injection into the raw ramps** (an outside review): a flat +200 ppm and a sloped spectrum with two
-    features added to WASP-166b and WASP-15b, recovered within 10 ppm and 5 ppm/um. The tool is being built.
+20. **Injection into the raw ramps** (an outside review): a flat +200 ppm and a sloped spectrum with two
+    features added to WASP-166b and WASP-15b, recovered within 10 ppm and 5 ppm/um. The tool passes its Stage 1 proof; a first full run is going.

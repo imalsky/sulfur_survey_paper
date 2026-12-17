@@ -10,10 +10,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - Sample: 13 planets and 26 visits: 17 NIRSpec and NIRCam visits reduced in house, 9 NIRISS SOSS and MIRI LRS
   visits used as published until their mode passes (`methods.md` "The 13 planets"). WASP-94Ab and Kepler-12b
   left the sample for limb asymmetry ("Sample selection").
-- Reductions: only G395H and G395M have run. At Stage 3 revision 4, eight visits pass their bars: WASP-15b,
-  HAT-P-12b, WASP-166b (offset +36 ppm explained, part of its slope open: "WASP-166b offset ladder"),
-  HAT-P-30b, WASP-39b, HAT-P-26b, TOI-1130b and WASP-96b (offsets of +73 and +123 ppm not explained). The
-  products of the other visits are older and stale until the queue reaches them. NIRCam, MIRI, SOSS: no
+- Reductions: only G395H and G395M have run. At Stage 3 revision 4, all ten visits pass their bars: WASP-15b,
+  HAT-P-12b, WASP-166b (offset +36 ppm explained and its slope split: "WASP-166b offset ladder", "WASP-166b
+  red excess: four arms"), HAT-P-30b, WASP-39b, HAT-P-26b, TOI-1130b, WASP-96b (offsets of +73 and +123 ppm
+  not explained), WASP-94Ab (a known-answer check, not in the sample) and NGTS-2b. NIRCam, MIRI, SOSS: no
   visit reduced by the driver. One pilot from raw data each for NIRCam F322W2 and MIRI (WASP-39b) matches
   its baseline record ("NIRCam pilot", "MIRI pilot"); the SOSS baseline record is reproduced with its first
   pass replaced by ours ("SOSS replica", "SOSS, both passes from raw data").
@@ -1246,14 +1246,27 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     below 4.0 um and 32 ppm at 4.0-4.6 um, in both recipes. Past 4.6 um the first-file arms are twice as
     noisy (band errors 9-11 ppm against 4-6).
   - **The production product does not show that 32 ppm.** It uses the first file too, but on our own Stage 1,
-    and sits 5 to 13 ppm above the all-files arm in every band. Why the two Stage 1 products respond
-    differently to the same setting is not known [open].
-  - **What is left of the tilt:** `mast` minus `driver` is -6.8 +- 2.2 ppm/um, about 10 ppm across the band:
-    2.7 from the recipe and 4.1 from our Stage 1 with the first-file frame, not separated.
-  - Scope: the first-file effect is measured on the archive's Stage 1 only. The same pair from raw data
-    through the driver's own Stage 1 is owed (`todo.md` item 19) before `nfiles` is judged as a setting.
-  - Verdict: WORKED as a test of the published side (no error there beyond `errors_found.md` item 17).
-    INCONCLUSIVE for ours until the driver-path pair is run.
+    and sits 5 to 13 ppm above the all-files arm in every band.
+  - **The same pair from raw data through the driver** (`arms/driver_nfiles.sh`, `drv.log`, `drv_nf1.csv`,
+    `drv_nf6.csv`, `drv_compare.log`): the raw files were downloaded again and run through a copy of the
+    driver, Stages 1-4, with the median frame from the first file (`drv_nf1`) and from all six (`drv_nf6`).
+    - `drv_nf1` equals the production product in every bin (largest difference 0.0 ppm, both fits): Stages
+      1-4 repeat exactly from a new download, on other CPUs.
+    - First file minus all files, on our own Stage 1: +0.1 +- 0.1, +0.5 +- 0.2, +1.2 +- 0.5 and +4.1 +- 1.2
+      ppm in the four bands; slope +2.2 +- 0.5 ppm/um. The bin errors are 30 to 60 ppm. So `nfiles 1` is not
+      a setting that moves this spectrum, and it stays (its source is the HAT-P-30b control files).
+    - Our Stage 1 minus the archive's, same recipe, all files (`drv_nf6` minus `ours`): +4.6 +- 0.4,
+      +8.3 +- 0.5, +6.3 +- 1.0 and +8.5 +- 1.6 ppm; slope +1.9 +- 0.7 ppm/um. A constant near 7 ppm.
+    - Why the archive's rate files respond to the first-file frame by 32 ppm and ours by 1 ppm is not
+      known and is not followed: the archive's Stage 1 is not the production path. The two differ in the
+      jwst release and in the group-level background step, which only ours has.
+  - **What is left of the tilt:** `driver` minus `mast` is +6.8 +- 2.2 ppm/um, about 10 ppm more in the red
+    than in the blue. It is the sum of three small terms: the recipe of Stages 2-4, 54 masked columns
+    against 10 included (2.7 +- 1.9), the first-file frame (2.2 +- 0.5) and our Stage 1 (1.9 +- 0.7).
+  - **The whole slope against the published table** (+22.4 +- 3.6 ppm/um, fixed coefficients): 15.6 is in
+    `mast` already (the limb-darkening rule and the published estimator), 6.8 is the three terms above.
+  - Verdict: WORKED. No error on the published side beyond `errors_found.md` item 17, none found on ours;
+    the red excess is closed as the sum of stated choices. No setting changes.
 - **Slopes of ours minus published with the scaled error, all six passed visits** [M, from each visit's
   `compare.json` inputs; the pass bar's own slope error takes the two reductions as independent and is 2 to 7
   times larger]: WASP-15b +3 +- 19 and -53 +- 16 ppm/um (NRS2: 3.4 sigma; the published NRS2 spectrum has a false
@@ -1332,6 +1345,18 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   not explained: 72 ppm against 48 ppm in NRS1 by reference, and about 123 ppm in NRS2 against both. No tilt
   event is listed and none is fitted; the largest unlisted step is 3.4 and 3.6 sigma in the white-light
   residuals (limit 10) and 2.6 and 5.0 sigma in the trace screen (limit 8).
+- **WASP-94Ab (G395H, 3154/1) from raw data at Stage 3 revision 4: pass** against Ahrer et al. 2025
+  (BOWIE-ALIGN), Eureka! R = 100, 30 bins a detector [M, `data/inhouse_reductions/WASP-94Ab/compare.json`,
+  `orbit.json`]: offsets +5.9 and -3.2 ppm, median 0.264 and 0.192 sigma, 1 of 30 and 0 of 30 bins beyond 2
+  sigma, error ratios 1.035 and 1.013, slopes +9 +- 32 and +10 +- 32 ppm/um, shortest chains 42 and 42
+  autocorrelation times. Largest unlisted step 3.2 and 4.9 sigma in the white-light residuals (limit 10) and
+  5.3 and 4.2 sigma in the trace screen (limit 8). The planet is not in the sample; the visit is a
+  known-answer check of the driver against a published Eureka! reduction.
+- **NGTS-2b (G395H, 3838/3) from raw data at Stage 3 revision 4: pass** against Fairman et al. 2026
+  (BOWIE-ALIGN), Tiberius R = 100, 30 bins a detector [M, `data/inhouse_reductions/NGTS-2b/compare.json`,
+  `orbit.json`]: offsets -2.5 and -14.7 ppm, median 0.185 and 0.267 sigma, no bin beyond 2 sigma, error
+  ratios 0.968 and 0.923, slopes -11 +- 46 and +0 +- 45 ppm/um, shortest chains 45 and 41 autocorrelation
+  times. Largest unlisted step 4.8 and 3.3 sigma in the residuals and 3.8 and 3.3 sigma in the trace screen.
 - **Limb-darkening grid: Stagger at the nearest node against MPS-ATLAS, 15 hosts and 36 visit-modes** [M,
   `records/reduction_checks/ld_grids/`: `coverage.py`, `coeffs.py`, `bias.py`, `survey_setup.py` with their tables and
   logs; an independent recomputation of 5 visit-modes in `review/` agrees to 0.1 ppm].
@@ -1676,7 +1701,8 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
     used the files of jwst 1.13.3. REAL: the earlier "+4.8 ppm from our Stage 1" compares two present-day
     calibrations and does not test the published one ("WASP-166b replicas");
   - a 3 sigma clip in a 5-point box changes the red mean by +0.8 ppm [I, the review's number, not rerun].
-  OPEN: the archive rate files through both recipes with one fit (`todo.md` item 18).
+  SETTLED: the archive rate files went through both recipes with one fit, and the excess is the sum of
+  stated choices ("WASP-166b red excess: four arms").
 - Limb darkening. The review recommends normal priors around interpolated model values, with white-light
   geometry and limb darkening fitted together (medium confidence), and cites Gapp et al. 2025
   (arXiv:2506.02199), Sing et al. 2026 (arXiv:2609.00263) and Coulombe et al. 2024 (arXiv:2409.03812); the
@@ -1688,11 +1714,11 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - Injection through the full pipeline. Inject into the raw ramps, differentially (keep the real transit and
   add a known depth change), on WASP-166b and WASP-15b: a flat +200 ppm, and a slope of 50 ppm/um with features
   of 75 ppm at 4.05 um and 150 ppm at 4.3 um; pass when the mean and the feature contrasts return within 10 ppm
-  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 21.
+  and the slope within 5 ppm/um (high confidence). REAL and open: `todo.md` item 20.
 - Slope test. The review reproduced the ten slopes (WASP-166b +21.9 with errors 10.8 independent, 3.9 scaled
   and 3.8 by a heteroscedastic estimate; WASP-15b NRS2 -53.1 with 46.0, 15.5 and 18.4 ppm/um) and recommends
   keeping the bar and adding a 3 sigma scaled-slope trigger that starts an investigation and rejects nothing
-  (high confidence). REAL and open: `todo.md` item 20.
+  (high confidence). REAL and open: `todo.md` item 19.
 
 #### Driver brought to the WASP-15b baseline (commits `20c397e`-`cecce67`; acted on in `bb85740`)
 
