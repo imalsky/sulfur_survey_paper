@@ -481,7 +481,7 @@ For the retrieval method. The settled choices are in `extensive_methods.md` "Dec
     size against the baseline's tables, so the number measures the record's shifted tables, not the Stagger gap [M,
     `records/reduction_checks/ld_grids/reviewer_tilt.log`]. Corrected in `notes.md`.
   - **`extensive_methods.md` "Light curves" said pipeline errors are photon noise only;** Eureka! 1.4 adds
-    `VAR_RNOISE` to the optimal-extraction variance. Corrected (`extensive_methods.md:627`).
+    `VAR_RNOISE` to the optimal-extraction variance. Corrected (`extensive_methods.md`, the `VAR_RNOISE` sentence).
   - **`extensive_methods.md` claimed at most 10 ppm of error from the model bottom above 300 K;** a review found
     398-628 ppm at the coldest corner of the prior [I, the review's numbers]. Corrected in `24eec2b`, which limits
     the claim (`notes.md` "Referee pass through the methods and the open decisions").
@@ -1877,7 +1877,7 @@ Contents from each record's page or description only [I].
 - Screens blind in the first 30 and last 29 integrations (59 of 465 on WASP-39b), within 30 of a listed event,
   to steps under about 800 ppm (median score 4.3 at 300 ppm) and to a listed integration k off (3.3-7.4 for
   k = 1-7) [I]. SETTLED as a stated limit: extensive_methods.md "Tilt events".
-- `listed_event_sigma` is recorded but never tested. REAL and open, no todo item (white_fit.py:71-81 [M, code]).
+- `listed_event_sigma` is recorded but never tested. REAL and open, no todo item (`white_fit.py` `tilt_screen` [M, code]).
 - Healthy visits can stop: red noise (TOI-1130b NRS2 width 6.2, limit 8), gaps, spots, no contact exclusion
   (HAT-P-12b's 4.3 sits 18 min before first contact) [I]. REAL: the screen limits are measured below and are
   a decision in todo.md; no contact exclusion, no todo item.
@@ -1906,7 +1906,7 @@ Contents from each record's page or description only [I].
       (0.5 % on NGTS-2b NRS1 and WASP-39b NRS1, 0 on the other 14). The 99th percentile of the largest
       statistic is 4.7 to 6.3. The surrogates are Gaussian and stationary. Only G395 is measured.
 - `t_bmjd` lacked `time_offset`; the walker guard could never fire (2000 x k is a multiple of 50); masked points
-  read as 0.0; `source` unchecked; a silent default. REAL and fixed: `7ed5379` (white_fit.py:93-113 [M, code]).
+  read as 0.0; `source` unchecked; a silent default. REAL and fixed: `7ed5379` (`white_fit.py` [M, code]).
 - Tests that cannot fail (trend too small, steptime assert repeats the formula, channel pass with an event, guards
   never driven to fail). Tests rewritten in `7ed5379`; whether each case is covered: not recorded.
 - One integration removed against the three of Alderson et al. 2023; integration 271 +176/+174 ppm [I]. REAL and
@@ -1918,7 +1918,7 @@ Contents from each record's page or description only [I].
 
 - Review verdict: not sound as a survey rule. The search was replaced by listed events (`c34136a`; notes.md).
 - Noise term is that of means: true SD 0.713 sigma, code 0.577; a score of 10 is 8.10 local sigma [I]. SETTLED:
-  the current code calls the score about 1.25 x sigma with empirical limits (white_fit.py:50).
+  the current code calls the score about 1.25 x sigma with empirical limits (`white_fit.py` `WIDTH_SIGMA`, `RESIDUAL_SIGMA`).
 - Red noise: AR(1) rho 0.6 exceeds 10 in 11.71 % of visits, rho 0.7 in 53.93 % [I]. Not recorded for the current
   screens.
 - Exclusions left WASP-96b searchable only at 30-35 of 152; TOI-1130b gaps (891, 1782) excluded [I]. Injected
@@ -2159,7 +2159,7 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 #### Driver brought to the WASP-15b baseline (commits `20c397e`-`cecce67`; acted on in `bb85740`)
 
 - Trace filter `nearest` let an edge pixel vote for itself. REAL and fixed: `bb85740` (`mode="mirror"`,
-  reduce.py:149; a test fails with `nearest`).
+  `reduce.py`; a test fails with `nearest`).
 - Revision check could certify old fits. REAL and fixed: `bb85740` (older light curves or orbit refused;
   revision 4). Remaining gaps: next review.
 - Column experiment used another trace estimator; check WASP-166b columns 1095-1096 under the new code. REAL and
@@ -2168,7 +2168,7 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 - WASP-15b stellar numbers (6300 K, 4.35 against 6371 K, 4.18) select another Stagger point [I]. REAL, measured
   -7 ppm with u2 fixed [M, records/reduction_checks/baseline_w15/stellar_step.log]; Archive values kept.
 - Stage 3 record without `masked_columns` passed. REAL and fixed: `bb85740`.
-- A visit with no integration masked every column. REAL and fixed: `static_dq_columns` raises (reduce.py:144).
+- A visit with no integration masked every column. REAL and fixed: `static_dq_columns` raises (`reduce.py`).
 - RECIPE_USED nits (bin count, 5.205 um edge, `p5thresh`, queue list, "rolling median"). REAL and fixed in the
   settings page and `bb85740`.
 - Stage 3 `p3thresh` acts at `bg_deg` 0 but was tested at -1. SETTLED: both detectors take the NRS1 file's pair
@@ -2283,7 +2283,7 @@ transfer, sampled everywhere, or other.
 - Error per unit wavelength flips the NRS2/MIRI winner (27.18 against 52.85; per bin 121.52 against 105.70 ppm)
   [I]. SETTLED: chosen by the maintainer (extensive_methods.md "Building the fit input").
 - MIRI tolerance admits an edge at 10.0000005 um; no current file affected [I]. REAL and open, no todo item
-  (`EDGE_TOL` 1e-6, build_survey.py:40, 542 [M, code]).
+  (`EDGE_TOL` 1e-6, `build_survey.py` [M, code]).
 - NaN likelihoods pass the cold check. REAL and fixed: VR `cfd1509`.
 - ESS test not isolated; negative tilt too weak (-0.0871 sigma); wrong report caveat. REAL and fixed: VR `cfd1509`.
 

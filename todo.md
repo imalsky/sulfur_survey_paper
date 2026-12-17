@@ -22,71 +22,42 @@ removed planets are deleted.
 
 ## Work
 
-1. **G395H and G395M.** Refitted with the new limb darkening at Stage 1-3 revision 4: nine visits are accepted
-   (two on assigned slopes, recorded in `data/inhouse_reductions/accepted_comparisons.csv`, which the spec builder
-   reads). Left: every white fit reruns once for the ramp choice (old `orbit.json` files have no baseline
-   record); a longer chain at that refit; a target for HAT-P-1b.
-2. **WASP-107b and GJ 3470b (sulfur rule).** Their visits are proved in
-   `records/planet_selection/visit_plan/visits.csv`, and GJ 3470 takes GJ 15A as its UV proxy by the
-   nearest-Teff rule. Left: the screens the 13 went through (eccentricity, limb asymmetry, ephemeris, own team),
-   system numbers, reductions and specs.
-3. **NIRCam (7 visits), MIRI (4), SOSS (6 with WASP-107b).** The driver has the NIRCam and MIRI modes (templates,
-   ramp by white-light BIC, start trim, spot windows, MIRI's static flags along rows and its guard on short
-   files); SOSS (exoTEDRF Stages 1-3) is being wired in. Left per mode: its known-answer visit through the
-   driver, an injection test, and one outside review of its recipe; the settings table in `extensive_methods.md`.
-   Also: MIRI's arm with clipping; a spot-window rule where a paper gives none (WASP-80b MIRI), written before
-   that visit runs; a trace check for SOSS, whose exoTEDRF stages give the width screen nothing to read; an
-   explicit review before accepting HD 189733b F322W2 and WASP-80b F444W.
+1. **G395H and G395M.** Nine of ten visits accepted at revision 4 (two on assigned slopes,
+   `data/inhouse_reductions/accepted_comparisons.csv`). Left: every white fit reruns once for the ramp choice,
+   with a longer chain; a target for HAT-P-1b.
+2. **WASP-107b and GJ 3470b (sulfur rule).** Visits proved (`records/planet_selection/visit_plan/visits.csv`);
+   GJ 3470 takes GJ 15A as UV proxy. Left: the screens the 13 went through, system numbers, reductions, specs.
+3. **NIRCam (7 visits), MIRI (4), SOSS (6).** NIRCam and MIRI are in the driver; SOSS is being wired in. Left per
+   mode: known-answer visit through the driver, raw-ramp injection test, one outside review, its settings table;
+   MIRI's clipping arm; a WASP-80b MIRI spot-window rule; a SOSS trace check (`notes.md` "Current state").
 4. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
 5. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
-6. **Absorber screen** on every planet over its full band, with C2H4, on the final spectra. CS2 is now in every
-   fit; the change in S/O without it is owed for WASP-80b.
-7. **Before the first final run:** the NAS pins are 51 and 16 commits old; the final code path runs once end to
-   end (about 1 h). The spec builder is fixed and reviewed. The cold check on two full batches of the saved
-   WASP-39b posterior passes its shift limit and fails its lost-rows limit (item 8).
+6. **Absorber screen** on every planet over its full band, with C2H4, on the final spectra; the change in S/O
+   without CS2 for WASP-80b.
+7. **Before the first final run:** update the NAS pins; run the final code path once end to end (about 1 h).
    Detail: `records/retrieval_method_checks/pre_final_review/findings.txt`.
-8. **Cold check: a second solve of the lost rows** (decided; built and reviewed in vulcan-retrieval). A row
-    counts as lost only after a second cold solve at three times the step cap; the 15 % limit is unchanged.
-    Owed: one GPU batch of the 601 rows the two saved WASP-39b cold batches lost (`scratch/cold_check/
-    second_cap.pbs` in vulcan-retrieval, about 2 hours), to see how many are still lost before any rule
-    changes. Evidence: vulcan-retrieval notes "Warm starts".
-9. **Injection tests of S/O** (three truths on WASP-39b, then a hot G395H-only and a cool methane-rich case),
-    after the in-house spectra pass. One NAS job of about 46 h each.
-    They also fix the thresholds of the S/O classes, before any final run.
-10. **The review's should-fix list:** orbit and limb-darkening errors, the S/H corner, UV and mass sensitivity, the
-    report line for S/O without the Mie cloud; a pass bar that knows the two reductions share photons, with the
-    audits' absolute, shape, band (SO2, CO2), science-grid and column, group and amplifier checks.
-    Detail: `notes.md` "Outside reviews".
-11. **Three pilots, then every planet.** WASP-39b, WASP-80b and WASP-15b go through the whole final path
-    first (own spectra, rebuilt spec, NAS run, cold check, report). Then the other 10. Hard planets need a
-    chained resume job.
+8. **Cold check, second solve of lost rows** (decided, built): one GPU batch of the 601 rows lost on WASP-39b
+   (vulcan-retrieval `scratch/cold_check/second_cap.pbs`, about 2 h) before any rule changes.
+9. **Injection tests of S/O** (three truths on WASP-39b, a hot G395H-only and a cool methane-rich case), after
+   the in-house spectra pass; one NAS job of about 46 h each. They fix the S/O class thresholds first.
+10. **The review's should-fix list** (`notes.md` "Outside reviews"): orbit and limb-darkening errors, the S/H
+    corner, UV and mass sensitivity, S/O without the Mie cloud, the audits' extra pass-bar checks.
+11. **Three pilots, then every planet.** WASP-39b, WASP-80b and WASP-15b through the whole final path first
+    (own spectra, rebuilt spec, NAS run, cold check, report), then the rest; hard planets need a chained job.
 12. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case.
 13. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
-14. **Code cleanup: the reduction driver.** The spec builder and the record scripts pass the configured linters: the
-    builder with 10 `Any` and loosely typed public arguments, the records with the rules whose fix would change
-    code switched off (1,247 findings with every rule on). The driver has 116 lint findings; the queue has
-    ended, so it can be cleaned now, in one pass of its own. Proof
-    owed with it: the tests, and a Stage 4 rerun on kept Stage 3 output with identical light curves. Then install
-    the pre-commit hooks. The shell scripts in `records/` are left as they ran.
-15. **Driver hardening from the review of the fix commits** (`notes.md` "Outside reviews"), after the
-    queue ends: a fixed core count for the cosmic-ray step; no raw-file delete after a failed detector lookup; a
-    `.done` marker that is checked against the revision; one queue at a time; a seed that also covers emcee's
-    moves, so a fit repeats; a test of the Stage 4 limb-darkening step end to end, and the model file's origin
-    saved with each reduction.
-    Until then each product is checked by hand first.
-16. **Review findings, sorted** (`notes.md` "Outside reviews: findings of our own work that are still open").
-    With the next Stage 1-3 change, since they need raw data again: the `p7thresh` 60 test against smaller
-    values; whether the jump-step fix of stcal 1.22.1 touches our runs; the one-row background asymmetry, on
-    each mode's replica (`errors_found.md` item 14). With item 15, since they change no number: durable
-    Stage 3 and fit provenance; `.downloaded` set before `.staged`.
-17. **Injection into the raw ramps** (an outside review): done for G395M (WASP-166b) and G395H (WASP-15b,
-    both detectors). Every injected change returns within 2 ppm, 4 ppm in a feature and 2.5 ppm/um, also with
-    the unchanged orbit (`notes.md` "Injection into the raw ramps"). Owed: the same test for each new mode.
-18. **The planet mass as a sampled parameter** (decided): the code and the spec builder are done and reviewed,
-    and six specs are rebuilt with it. Owed: the specs of WASP-39b, HD 209458b, HD 189733b, HAT-P-30b and
-    WASP-166b still fix the mass (they also keep the old 200 K floor and sample target) and are rebuilt when their
-    spectra are accepted, before any run; WASP-80b and HAT-P-1b are built new (item 4); paired fits that show the
-    cost.
+14. **Code cleanup of the reduction driver** (lint findings), in one pass of its own, proved by the tests and a
+    Stage 4 rerun with identical light curves; then install the pre-commit hooks.
+15. **Driver hardening** (`notes.md` "Outside reviews"): fixed core count for the cosmic-ray step, no raw delete
+    after a failed lookup, `.done` checked against the revision, one queue at a time, seeded emcee moves, an end-to-
+    end limb-darkening test with the model's origin saved. Until then each product is checked by hand.
+16. **Review findings for the next Stage 1-3 change** (`notes.md` "Outside reviews: findings of our own work that
+    are still open"): `p7thresh` 60 against smaller values, the stcal 1.22.1 jump fix, the one-row background
+    asymmetry (`errors_found.md` item 14); with item 15, durable provenance and marker order.
+17. **Injection into the raw ramps:** done for G395M and G395H (`notes.md` "Injection into the raw ramps");
+    owed for each new mode (item 3).
+18. **Sampled planet mass** (decided, coded): rebuild the specs of WASP-39b, HD 209458b, HD 189733b, HAT-P-30b
+    and WASP-166b, which still fix it, when their spectra are accepted; paired fits that show the cost.
 19. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
