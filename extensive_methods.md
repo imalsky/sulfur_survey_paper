@@ -1731,6 +1731,15 @@ Rows with no recorded reason: Stage 2 `skip_srctype` and `skip_bkg_subtract`; St
 and `recordDrift`; not taking W F444W's `minimum_sigclip_groups` 10. Unmeasured: `bg_thresh` [5,5] and
 `window_len` 13 against E's [7,7] and 7, and leaving out W's trace terms in the fit.
 
+#### MIRI LRS (MIRIMAGE)
+
+Templates `templates/miri/`; mode tables `[defaults.MIRI_LRS]` and `[defaults.MIRI_LRS.mirimage]` in `targets.toml`.
+The rows below are the settings MIRI sets apart from the templates; the table of every template setting is owed.
+
+| Stage | Setting | Value | Source |
+|---|---|---|---|
+| 5 | Orbit of a partial transit | `fixed_orbit = true` per target: a/R*, inclination and mid-transit held at the `targets.toml` values (mid-transit `t0_bjd` plus whole periods, or `t0_start_bjd`) in the white-light fit too; Rp/R*, baseline, ramp and error term fitted as usual. `white_fit.py` then needs one contact inside the data, and `manifest.py` takes the visit as a partial transit. Only HD 209458b 2667/51, with our catalogue values (a/R* 8.81, i 86.71 deg, mid-transit 2460140.48253 BJD_TDB) | L (`methods.md` "Data"); published practice in "A visit without a complete transit": Chubb et al. 2026 fix the orbit too, at a/R* 8.78 and mid-transit 2460140.48408 with no source named, so ours are kept |
+
 ### Notes from the published recipes
 
 - (Where a setting comes from) BOWIE-ALIGN's uniform reduction is Tiberius; Eureka! is the

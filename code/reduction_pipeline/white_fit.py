@@ -6,8 +6,10 @@ Each detector is fitted alone, as the BOWIE-ALIGN reductions do. Free: mid-trans
 Rp/R*, a linear baseline and an error multiplier. Each detector is fitted twice, with and without an exponential
 ramp; the ramp is kept where it lowers the BIC by more than RAMP_BIC_MARGIN, with its orbit and its rate, which
 the channels hold fixed. Fixed: the period, a circular orbit and the quadratic limb
-darkening of the Stage 4 white-light ExoTiC-LD values. The fit is Eureka!'s own white-light fit (its
-'white_fixed' parameters), run on the Stage 4 science light curves with every spectroscopic channel skipped.
+darkening of the Stage 4 white-light ExoTiC-LD values. A target with `fixed_orbit` (a visit that holds only part of
+the transit) holds a/R*, inclination and mid-transit at its targets.toml values in white light too. The fit is
+Eureka!'s own white-light fit (its 'white_fixed' parameters), run on the Stage 4 science light curves with every
+spectroscopic channel skipped.
 
 The mirror tilt events of a visit are listed in targets.toml; each is fitted as a flux step at its integration,
 which is removed (Alderson et al. 2023). Two screens stop the target on a step that is not listed: the Stage 3
@@ -143,14 +145,23 @@ def white_start(s: dict, topdir) -> tuple[dict, list]:
     else:
         t0_cat = s["t0_bjd"] - BJD_MINUS_BMJD
         t0_start = t0_cat + round((0.5 * (tmin + tmax) - t0_cat) / s["period"]) * s["period"]
-    if not tmin + 0.5 * t14 < t0_start < tmax - 0.5 * t14:
+    if s["fixed_orbit"]:
+        if not (tmin < t0_start - 0.5 * t14 < tmax or tmin < t0_start + 0.5 * t14 < tmax):
+            raise ValueError(f"{s['target']}: neither contact of the fixed transit at {t0_start:.4f} BMJD (duration "
+                             f"{s['t14_h']} h) is inside the data span {tmin:.4f}-{tmax:.4f}; check the ephemeris")
+    elif not tmin + 0.5 * t14 < t0_start < tmax - 0.5 * t14:
         raise ValueError(f"{s['target']}: start mid-transit {t0_start:.4f} BMJD is not inside the data span "
-                         f"{tmin:.4f}-{tmax:.4f} with half a transit duration to spare; check the ephemeris")
+                         f"{tmin:.4f}-{tmax:.4f} with half a transit duration to spare; check the ephemeris; a "
+                         f"visit that holds only part of the transit needs fixed_orbit in targets.toml")
     w = SCREEN_WINDOW
     sizes = [float(np.nanmedian(flux[e["first_integration"] + e["n_removed"]:
                                      e["first_integration"] + e["n_removed"] + w])
                    / np.nanmedian(flux[e["first_integration"] - w:e["first_integration"]]) - 1.0)
              for e in s["tilt_events"]]
+    if s["fixed_orbit"]:  # the bounds are not read by Eureka! for a fixed parameter
+        return {"orbit_ptype": "'fixed'", "time_offset": time_offset, "t0_rel": t0_start - time_offset,
+                "t0_lo": 0, "t0_hi": 10, "inc_value": s["inc"], "inc_lo": 0, "inc_hi": 90, "a_value": s["a_rs"],
+                "a_lo": 1, "a_hi": 100, "rp_start": s["rp_rs"]}, sizes
     fit = {"orbit_ptype": "'white_fixed'", "time_offset": time_offset, "t0_rel": t0_start - time_offset,
            # Mid-transit prior: the data span less a quarter transit duration at each end.
            "t0_lo": tmin - time_offset + 0.25 * t14, "t0_hi": tmax - time_offset - 0.25 * t14,
@@ -169,16 +180,20 @@ def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
     table = pd.read_csv(run[0]).set_index("Parameter")
     est = {name: {"median": float(r["50th"]), "err_lo": float(r["50th"] - r["16th"]),
                   "err_hi": float(r["84th"] - r["50th"])} for name, r in table.iterrows()}
-    rp, a, t0 = (est[k]["median"] for k in ("rp", "a", "t0"))
+    if s["fixed_orbit"]:  # a/R*, inclination and mid-transit are not fitted: Eureka! lists free parameters only
+        rp, a, t0, inc = est["rp"]["median"], fit["a_value"], fit["t0_rel"], fit["inc_value"]
+    else:
+        rp, a, t0, inc = (est[k]["median"] for k in ("rp", "a", "t0", "inc"))
     ratio = chain_over_tau(run[0].replace("fitparams_white.csv", "samples_white.h5"), s["nwalkers"],
                            s["nsteps"] - s["nburn"])
     bic = white_bic(os.path.dirname(run[0]), len(est))
     return {"time_offset": fit["time_offset"], "t0_bmjd": t0 + fit["time_offset"],
-            "t0_bjd_tdb": t0 + fit["time_offset"] + BJD_MINUS_BMJD, "a_rs": a, "inc": est["inc"]["median"], "rp": rp,
+            "t0_bjd_tdb": t0 + fit["time_offset"] + BJD_MINUS_BMJD, "a_rs": a, "inc": inc, "rp": rp,
             "scatter_mult": est["scatter_mult"]["median"],
             "steps": [est[f"step{i}"]["median"] for i in range(len(s["tilt_events"]))],
             "chain_over_tau": ratio, "bic": bic, "estimates": est,
-            "priors": {"t0_bmjd": [fit["t0_lo"] + fit["time_offset"], fit["t0_hi"] + fit["time_offset"]],
+            "priors": "fixed: targets.toml fixed_orbit" if s["fixed_orbit"] else
+                      {"t0_bmjd": [fit["t0_lo"] + fit["time_offset"], fit["t0_hi"] + fit["time_offset"]],
                        "a_rs": [fit["a_lo"], fit["a_hi"]], "inc": [fit["inc_lo"], fit["inc_hi"]]},
             }, os.path.dirname(run[0])
 
@@ -189,8 +204,10 @@ def check_white(s: dict, fit: dict, out: dict) -> None:
     if abs(out["rp"] / s["rp_rs"] - 1.0) > s["rp_check_frac"]:
         raise ValueError(f"{s['target']} {det}: white-light Rp/R* {out['rp']:.4f} is not within "
                          f"{s['rp_check_frac']:.0%} of the catalogue {s['rp_rs']:.4f}: wrong planet or a failed fit")
-    for name, value, lo, hi in (("a/R*", out["a_rs"], fit["a_lo"], fit["a_hi"]),
-                                ("mid-transit time", out["t0_bmjd"] - fit["time_offset"], fit["t0_lo"], fit["t0_hi"])):
+    bounded = [] if s["fixed_orbit"] else [("a/R*", out["a_rs"], fit["a_lo"], fit["a_hi"]),
+                                            ("mid-transit time", out["t0_bmjd"] - fit["time_offset"], fit["t0_lo"],
+                                             fit["t0_hi"])]
+    for name, value, lo, hi in bounded:
         if min(value - lo, hi - value) < PRIOR_EDGE_FRAC * (hi - lo):
             raise ValueError(f"{s['target']} {det}: {name} {value:.5f} sits at its prior bound [{lo:.5f}, {hi:.5f}]")
     if out["chain_over_tau"] < MIN_CHAIN_OVER_TAU:

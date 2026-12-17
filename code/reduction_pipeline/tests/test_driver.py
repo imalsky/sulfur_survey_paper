@@ -48,7 +48,7 @@ def settings(events: list) -> dict:
             "nwalkers": 50, "nsteps": 3000, "nburn": 1000,
             "t0_bjd": 2460000.6, "t14_h": 2.4, "a_rs": 11.0, "inc": 87.0, "rp_rs": 0.1, "a_lo_frac": 0.6,
             "a_hi_frac": 1.4, "inc_lo": 75.0, "inc_hi": 90.0, "template_set": "nirspec", "stage3_revision": REVISION,
-            "start_trim_s": 0, "spot_windows": []}
+            "start_trim_s": 0, "spot_windows": [], "fixed_orbit": False}
 
 
 def test_step_sigma_scores_a_jump_and_not_a_trend():
@@ -171,7 +171,7 @@ def test_white_bic_prefers_a_ramp_only_where_there_is_one(tmp_path):
 
 
 def test_only_the_kept_white_fit_is_checked(monkeypatch):
-    s = {"target": "T", "detector": "nrs1", "rp_rs": 0.1, "rp_check_frac": 0.1}
+    s = {"target": "T", "detector": "nrs1", "rp_rs": 0.1, "rp_check_frac": 0.1, "fixed_orbit": False}
     fit = {"time_offset": 0.0, "a_lo": 5.0, "a_hi": 15.0, "t0_lo": 0.0, "t0_hi": 1.0}
     est = {"r0": {"median": 1e-3}, "r1": {"median": 30.0}}
     good = {"rp": 0.1, "a_rs": 10.0, "t0_bmjd": 0.5, "chain_over_tau": 40.0, "estimates": est}
@@ -721,3 +721,50 @@ def test_the_miri_start_trim_removes_the_baselines_nine_integrations(tmp_path, m
     ecf = (ecf_dir / f"S5_{s['label']}.ecf").read_text()
     assert "manual_clip     [[0, 9]]" in ecf
     assert "lsq_tol         1e-8" in ecf  # the converged start of the MIRI fits (notes.md "MIRI pilot")
+
+
+def test_a_partial_transit_is_fitted_with_the_orbit_held(tmp_path, monkeypatch):
+    """A fixed-orbit visit (data from before ingress to mid-transit minus 0.03 d) fits only Rp/R* and the baseline."""
+    import manifest
+    s = dict(settings([]), fixed_orbit=True, rp_check_frac=0.3)
+    tc = s["t0_bjd"] - white_fit.BJD_MINUS_BMJD  # 60000.1 BMJD; the ingress is at 60000.05
+    time = 59999.95 + np.arange(N_INT) * (0.12 / N_INT)
+    stage4(tmp_path, "nrs1", "sci", time, np.full(N_INT, 1e6))
+    fit, _ = white_fit.white_start(s, tmp_path)
+    assert fit["t0_rel"] + fit["time_offset"] == pytest.approx(tc)
+    epf = (reduce.render_s5(s, tmp_path, "sci", "white", [0], dict(fit, ramp=None), []) / "S5_fit_par.epf").read_text()
+    assert ptypes(epf) == {"t0": "'fixed'", "inc": "'fixed'", "a": "'fixed'", "rp": "'free'"}
+    assert "a            11.0" in epf and "inc          87.0" in epf
+    with pytest.raises(ValueError, match="needs fixed_orbit"):
+        white_fit.white_start(dict(s, fixed_orbit=False), tmp_path)
+    with pytest.raises(ValueError, match="neither contact"):
+        white_fit.white_start(dict(s, t0_start_bjd=s["t0_bjd"] + 0.2), tmp_path)
+
+    # Eureka! lists free parameters only: the orbit of the result is the one held, and no bound is checked on it
+    run = tmp_path / "nrs1" / "Stage5_white" / "S5_x" / "ap4_bg8"
+    run.mkdir(parents=True)
+    pd.DataFrame({"Parameter": ["rp", "c0", "scatter_mult"], "16th": [0.099, 1.0, 1.0], "50th": [0.1, 1.0, 1.1],
+                  "84th": [0.101, 1.0, 1.2]}).to_csv(run / "S5_emcee_fitparams_white.csv", index=False)
+    monkeypatch.setattr(white_fit, "chain_over_tau", lambda *_: 40.0)
+    monkeypatch.setattr(white_fit, "white_bic", lambda *_: 0.0)
+    out, _ = white_fit.read_white(s, tmp_path, fit, "white")
+    assert (out["a_rs"], out["inc"], out["t0_bjd_tdb"]) == (11.0, 87.0, pytest.approx(s["t0_bjd"]))
+    white_fit.check_white(s, fit, out)
+
+    # the manifest takes the visit as a partial transit only with fixed_orbit
+    mast = tmp_path / "mast.csv"
+    pd.DataFrame([{"obs_id": "jw01234-o001_t1_nirspec_g395h", "filters": "F290LP;G395H", "t_min": time[0],
+                   "t_max": time[-1]}]).to_csv(mast, index=False)
+    target = {"planet": "Test-1b", "program": "1234", "obs": 1, "mode": "G395H", "period": s["period"],
+              "t0_bjd": s["t0_bjd"], "t14_h": s["t14_h"], "fixed_orbit": True, "nrs1": {}}
+    table = {"defaults": {"fixed_orbit": False}, "Test-1b": target}
+    monkeypatch.setattr(manifest, "load_targets", lambda: table)
+    monkeypatch.setattr(manifest, "PRODUCTS", tmp_path)
+    monkeypatch.setattr("sys.argv", ["manifest.py", str(mast)])
+    manifest.main()
+    row = pd.read_csv(tmp_path / "manifest.csv").iloc[0]
+    assert (row["event"], row["reduce"]) == ("partial transit, orbit fixed", "yes")
+    target["fixed_orbit"] = False
+    with pytest.raises(SystemExit, match="not a transit"):
+        manifest.main()
+    assert reduce.load_settings("HD209458b_MIRI_LRS", "mirimage")["fixed_orbit"] is True

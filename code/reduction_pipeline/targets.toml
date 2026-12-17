@@ -30,6 +30,7 @@ rp_check_frac = 0.3          # white-light Rp/R* must be within this fraction of
 fit_band_um = []             # [lowest, highest] um: bins outside are cut from both grids and the pass bar; [] cuts none
 min_file_integrations = 0    # a Stage 1 file with fewer integrations is refused (reduce.py); 0 refuses none
 gain_from_stage1 = false     # Stage 3 names the gain file jwst used in Stage 1 (R_GAIN); false leaves it to Eureka!
+fixed_orbit = false          # true: a/R*, inclination and mid-transit held at this table's values in white light too
 
 # Mode settings: the limb-darkening throughput (ExoTiC-LD mode name), the template folder, the mode's Stage 1-3
 # revision (raise it with every change to the mode's Stages 1-3) and whether the two Eureka! 1.4 repairs run
@@ -646,6 +647,30 @@ pub_label = "Dyrek et al. 2024 (Nature 625, 51; arXiv:2311.12515), Eureka! reduc
 [WASP-107b_MIRI_LRS.mirimage]
 pub_file = "data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek.csv"
 
+# A partial transit: the exposure holds the ingress and 0.87 h of the 3.07 h transit, so the white-light fit holds
+# the orbit (methods.md "Data"; extensive_methods.md "A visit without a complete transit": Chubb et al. 2026 fix it
+# too). The values are ours (records/planet_parameters/reduction_params.csv), not Chubb's unsourced a/R* 8.78 and
+# mid-transit 2460140.48408 (2.2 min after ours).
+[HD209458b_MIRI_LRS]
+planet = "HD209458b"
+program = "2667"
+obs = 51
+mode = "MIRI_LRS"
+period = 3.52474859
+t0_bjd = 2451659.93742
+t14_h = 3.072
+a_rs = 8.81
+inc = 86.71
+rp_rs = 0.12086
+teff = 6091
+logg = 4.45
+feh = 0.01
+fixed_orbit = true
+transit_evidence = "partial transit (0.28 of T1-T4 covered): predicted mid-transit 2460140.48253 BJD_TDB, +4.23 h from the exposure mid; the ingress is inside the exposure"
+pub_label = "Chubb et al. 2026 (arXiv:2606.00177; Zenodo 20089901), ExoTiC-MIRI 1-leaf spectrum"
+[HD209458b_MIRI_LRS.mirimage]
+pub_file = "data/published_spectra/pass_bar_references/HD209458b/MIRI_LRS_Chubb.csv"
+
 # Visits checked and not reduced (manifest.csv lists them with the reason).
 [[excluded]]
 planet = "WASP-39b"
@@ -682,8 +707,3 @@ planet = "GJ3470b"
 program = "4536"
 obs = 1
 reason = "G395H: no published transmission spectrum: no paper found (arXiv search for GJ 3470 b, 17 Dec 2026: only Beatty et al. 2024 and the eclipse paper Flagg et al. 2026 use JWST)"
-[[excluded]]
-planet = "HD209458b"
-program = "2667"
-obs = 51
-reason = "MIRI LRS: partial transit; the catalogue mid-transit lies 4.23 h after the exposure mid, outside the data (the exposure holds the ingress and 0.87 h of a 3.07 h transit)"

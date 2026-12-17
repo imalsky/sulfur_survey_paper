@@ -4,8 +4,10 @@ usage: manifest.py MAST_TIMESERIES_CSV
 
 Visit start and end come from the MAST level-3 rows (t_min, t_max, MJD) of the given metadata table. A
 target row is accepted only if the planet's transit centre falls inside the visit: the catalogue ephemeris
-prediction, or, where targets.toml gives t0_start_bjd (a measured mid-time), that time. A target that fails
-makes the script exit non-zero. Excluded visits are listed with their reason and never reduced.
+prediction, or, where targets.toml gives t0_start_bjd (a measured mid-time), that time. A target with
+`fixed_orbit` (its white-light fit holds the orbit) is accepted as a partial transit when a contact (centre plus or
+minus half of t14_h) falls inside the visit. A target that fails makes the script exit non-zero. Excluded visits
+are listed with their reason and never reduced.
 """
 import csv
 import sys
@@ -48,7 +50,11 @@ def main() -> None:
         epoch = round((mid_bjd - t["t0_bjd"]) / t["period"])
         tc_cat = t["t0_bjd"] + epoch * t["period"]
         tc = t.get("t0_start_bjd") or tc_cat
-        inside = start + BJD_MINUS_MJD < tc < end + BJD_MINUS_MJD
+        lo, hi = start + BJD_MINUS_MJD, end + BJD_MINUS_MJD
+        inside = lo < tc < hi
+        half = 0.5 * t["t14_h"] / HOURS_PER_DAY
+        partial = not inside and t.get("fixed_orbit", table["defaults"]["fixed_orbit"]) and (
+            lo < tc - half < hi or lo < tc + half < hi)
         dets = sorted(k for k, v in t.items() if isinstance(v, dict))
         out.append({"planet": name, "program": t["program"], "obs": t["obs"], "mode": mode,
                      "mast_filters": filters, "detectors": "+".join(dets),
@@ -57,10 +63,12 @@ def main() -> None:
                      "catalogue_phase_at_visit_mid": f"{(mid_bjd - tc_cat) / t['period']:+.3f}",
                      "transit_centre_used_bjd": f"{tc:.5f}",
                      "transit_centre_minus_visit_mid_h": f"{(tc - mid_bjd) * HOURS_PER_DAY:+.2f}",
-                     "event": "transit" if inside else "not a transit of this planet",
+                     "event": "transit" if inside else "partial transit, orbit fixed" if partial else
+                     "not a transit of this planet",
                      "evidence": t.get("transit_evidence", "catalogue ephemeris (pscomppars) puts the transit inside the visit"),
-                     "reduce": "yes" if inside else "no", "reason": "" if inside else "transit centre outside the visit"})
-        if not inside:
+                     "reduce": "yes" if inside or partial else "no",
+                     "reason": "" if inside or partial else "transit centre outside the visit"})
+        if not (inside or partial):
             bad.append(name)
     for x in table.get("excluded", []):
         start, end, filters = visit_window(rows, x["program"], x["obs"])

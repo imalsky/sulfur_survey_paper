@@ -14,6 +14,10 @@ Three kinds of source table:
 - Text tables of centre, half width, depth (Rp/R*)^2 and error (WASP-80b F444W and MIRI).
 - Tables with no bin widths (WASP-80b F322W2 and HAT-P-12b MIRI): the
   edge between two bins is the midpoint of their centres, the outer edges lie half a spacing outside.
+- HD 209458b MIRI (Chubb et al. 2026, Zenodo 20089901): the 1-leaf spectrum (leaf 3, columns 6-7 of the text
+  table). The record's netCDF file holds the same bin centres and `bin_half_width`, half the span of the pixel
+  centres in each bin: neighbouring spans are one pixel apart, so each edge is the middle of that gap and every
+  bin keeps the record's pixels on the record's wavelength map.
 
 A depth error becomes an Rp/R* error as err / (2 Rp/R*). Edges that miss by the rounding of the source (under
 EDGE_SNAP_UM) are set to their mean; a larger gap is a real gap in the published grid and is kept.
@@ -25,6 +29,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import xarray as xr
 
 PERCENT = 1e-2
 EDGE_SNAP_UM = 5e-5  # the archive rounds centres and widths to 5 decimals
@@ -34,6 +39,8 @@ HD189_F444W_FIRST_UM = 3.89  # the interleaved rows start here
 HD209_F322W2_LAST_UM = 3.82  # HD 209458b: F322W2 rows are at or below this centre, F444W at or above F444W_FIRST_UM
 HD209_F444W_FIRST_UM = 4.02
 ARCHIVE_PERCENT_ERRORS = ("PL_TRANDEPERR1", "PL_TRANDEPERR2")
+HD209_MIRI = "zenodo_20089901_HD209458b_MIRI_ChubbGrant"
+HD209_MIRI_NC = "transmission_spectrum_and_light_curves_ExoTiC_vtree2_bin0.25_utc20240111_083853.nc"
 WASP80_EUREKA = (
     "zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/final_EurekaResults/EurekaSpectra"
 )
@@ -110,11 +117,39 @@ def snap_edges(lo: np.ndarray, hi: np.ndarray, what: str) -> tuple[np.ndarray, n
     return lo, hi, gaps
 
 
+def chubb_rows(folder: Path) -> dict[str, np.ndarray]:
+    """HD 209458b MIRI 1-leaf spectrum, with `bandwidth` the full width between the pixel-gap edges."""
+    a = np.loadtxt(folder / "hd209_ExoTiC_tree_four_leaf_spectra.txt", skiprows=1)
+    with xr.open_dataset(folder / HD209_MIRI_NC) as f:
+        centre, span = f["central_wavelength"].to_numpy(), f["bin_half_width"].to_numpy()
+    if not np.array_equal(centre, a[:, 0]):
+        raise ValueError(f"{folder}: the netCDF bin centres are not those of the spectrum table")
+    gap = (centre[1:] - span[1:]) - (centre[:-1] + span[:-1])
+    if np.any(gap <= 0):
+        raise ValueError(f"{folder}: the pixel spans of neighbouring bins overlap")
+    half_gap = 0.5 * np.concatenate([[gap[0]], gap, [gap[-1]]])
+    lo, hi = centre - span - half_gap[:-1], centre + span + half_gap[1:]
+    return {
+        "centre": centre,
+        "lo": lo,
+        "hi": hi,
+        "depth": a[:, 5],
+        "err": a[:, 6],
+        "asymmetric": np.zeros(len(centre), dtype=bool),
+    }
+
+
 def write_reference(rows: dict[str, np.ndarray], width: str, out: Path, what: str) -> None:
-    """Write one reference CSV; `width` says what `bandwidth` is: full, half, or none (edges from centre midpoints)."""
+    """Write one reference CSV.
+
+    `width` says what `bandwidth` is: full, half, none (edges from centre midpoints), or edges (the rows hold `lo`
+    and `hi`).
+    """
     centre = rows["centre"]
     if width == "none":
         lo, hi = midpoint_edges(centre)
+    elif width == "edges":
+        lo, hi = rows["lo"], rows["hi"]
     else:
         half = rows["bandwidth"] * (0.5 if width == "full" else 1.0)
         lo, hi = centre - half, centre + half
@@ -169,6 +204,8 @@ def main() -> None:
         out / "HD209458b/F444W_Xue.csv",
         "HD209458b F444W",
     )
+
+    write_reference(chubb_rows(raw / HD209_MIRI), "edges", out / "HD209458b/MIRI_LRS_Chubb.csv", "HD209458b MIRI LRS")
 
     # HD 189733b NIRCam: one table, two interleaved grids at 3.89-4.00 um told apart by their bandwidth.
     hd189 = tbl("HD189733b", "HD_189733_b_3.11185_5430_1.tbl")
