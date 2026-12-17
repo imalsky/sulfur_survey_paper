@@ -394,7 +394,7 @@
     no step between that version and a newer one is unmeasured. Build:
     `records/reduction_checks/baseline_soss/env_baseline/build.sh`.
   - The start trim is an elapsed time. NIRCam: 30 min for both filters and no end trim (the baseline gives
-    29 min and 42 min and an end trim; cadence runs from 2 s to 81 s over the seven visits) [I]. MIRI: 145 s,
+    29 min and 42 min and an end trim; cadence runs from 2 s to 81 s over the seven visits) [I]. MIRI: 144 s,
     the baseline's 9 integrations, which is 9, 114, 31 and 7 integrations on the four visits [I]. The 9 is the
     record's Stage 5 file (`manual_clip [[None,9]]`, Zenodo 10055845); the paper's text says it trimmed the
     first 10 [M, `records/planet_papers/pdf/powell.txt`]. SOSS: as its baseline record.
