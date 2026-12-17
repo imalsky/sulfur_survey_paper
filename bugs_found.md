@@ -84,6 +84,10 @@ show the named fixes].
 - **`methods.md` said the MIRI 5-12 um spectrum is shown**, while the driver bins only 5-10 um. The maintainer
   chose 5-10 um; `methods.md` and `extensive_methods.md` now say Stage 3 extracts the full range and only 5-10 um
   is fitted and reported.
+- **Queue markers and the compare log** (`2c0f53d`): where Stage 3 is kept, `.staged` is now written before
+  `.downloaded`, so no lane can start Stage 1 without raw files; `.staged` is refused when the raw folder
+  survives its delete; the queue log shows only the current compare run (the log is appended to, and the
+  old grep also missed `nrcalong` and `mirimage`). The verdict was always the exit code of `compare.py`.
 
 ## Driver and spec builder: open
 
@@ -94,16 +98,11 @@ The driver is not edited while the queue runs; each product is checked by hand f
   "WASP-15b through the driver again, at Stage 1-3 revision 4"]. `todo.md` item 15.
 - **A failed detector lookup reaches the raw-file delete; a `.done` marker skips the revision check.**
   `todo.md` item 15. (The edge-join test that passed with the join removed is fixed.)
-- **`.downloaded` is touched before `.staged`** where Stage 3 is kept (`queue.sh:135`, one `touch` of both), so
-  in that short window a lane could start Stage 1 without raw files [M, code read]. No `todo.md` item.
 - **The phase guard adds 2400000.5 to an MJD in UTC and compares it with a BJD in TDB**
   (`code/reduction_pipeline/manifest.py:36-40`) [M, code read]: the scales differ by up to about 10 min [E: the
   barycentric light time, up to 8.3 min, plus 69 s]. It matters only for a transit centre within minutes of a
   visit edge. Left as it is: the closest transit centre of the 11 visits in the manifest is 1.37 h from an
   edge (WASP-96b; the next is 2.26 h) [M, `data/inhouse_reductions/manifest.csv`].
-- **`compare.log` grows across runs** [M, CONFIRMED]: the queue greps the whole log for the verdict, so an old
-  verdict of the same target can be read; the grep also misses the `mirimage` and `nrcalong` detectors. Fix: read
-  only the last run's block, and match any detector name.
 - **A tilt step at integration 0 of a spot window shifts the step's time** [M, CONFIRMED with a synthetic
   run]: the step time is taken from the first integration of the trimmed series. Fix: refuse a spot window that
   starts the visit, or take the step time from the first kept integration.
@@ -156,8 +155,7 @@ The driver is not edited while the queue runs; each product is checked by hand f
 - **`query_mast.py` verifies the files it downloads, but Stage 1 reads every `*_<det>_uncal.fits` in the folder**
   [M, code read]: a leftover file of another visit would enter Stage 1. Fix: record the verified names and
   require Stage 1's set to match.
-- **`queue.sh` writes `.staged` without checking that the raw files were deleted**, and a lane that stops on low
-  quota leaves its target claimed until the queue restarts [M, code read].
+- **A lane that stops on low quota leaves its target claimed until the queue restarts** (`queue.sh`) [M, code read].
 - **The static-flag mask finds the trace over every row**, not only the extraction window (`reduce.py`), so a
   brighter row outside the window can move it [CONFIRMED in memory by a review].
 - **The half-coverage bin check counts wavelength extremes, not usable columns**, so a bin with one usable column
