@@ -1212,6 +1212,28 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     (science, 25 bins) and 50 min (published grid, 56 bins) on 12 CPUs at 6,000 steps [E].
   - Verdict: inconclusive. How to treat a white-light ramp fit whose baseline and ramp do not converge is a
     decision (`todo.md` "Decisions for you").
+- **HD 189733b F444W slope trace** [M, `records/reduction_checks/HD189733b_checks/f444w_slope/`: `fitlib.py`,
+  `s1_baseline.py` to `s9_bg.py`, `s4run.py`, `run_s4.sh`, `logs/`]. The pass bar's only failure against Zhang et
+  al. 2025: slope of ours minus theirs -48.3 +- 8.5 ppm/um with the scaled error (5.7 errors; 1.7 with the unscaled
+  27.9). Least-squares refits of our Stage 4 published-grid light curves reproduce it (-46.4 +- 8.1); each part
+  below is the change of that slope, positive toward passing.
+  - Toggles toward Zhang's fit recipe, in ppm/um: limb darkening as theirs (Stagger u1 fixed, u2 free) +1.4
+    (Stagger with both fixed +11.2; MPS-ATLAS u2 free -11.4; Stagger at mu_min 0, u2 free, +12.9); their orbit
+    (a/R* 8.884, b 0.6665) +6.2; T0 +-3.75 s +1.7 and -1.9; ramp off -0.9, r1 fixed at the white value -7.9, no start
+    trim +1.1 to +2.6; x and y position terms -0.4; their wavelength map (SPARTA 2024) +1.4 (the pre-September-2023
+    map would give +7.6). All of their fit recipe at once: +1.2.
+  - Background: the fitted background at the trace is mostly the star's wings (its in-transit dip is close to the
+    planet's depth); a non-stellar part left in whole by one reduction gives at most about 9 ppm/um [E].
+  - Fu et al. 2024 analysis A of the same visit (Zenodo 11459715), rebinned to Zhang's 50 nm bins: Fu minus Zhang
+    -38.0 +- 13.1 (2.9 errors; about -54 +- 13 with Fu's nightside and spot corrections removed [E]). Ours minus Fu:
+    -9.5 +- 11.4, inside the slope limit (+6.3 +- 11.4 against Fu without its corrections [E]). Per-bin rms: ours-Fu
+    15.9 ppm, ours-Zhang 18.0, Fu-Zhang 21.0.
+  - So the tilt is upstream of Stage 4 and lies between Zhang's reduction and the two that share the default jwst
+    Stage 1 ramp fit (ours and Fu A). Leading candidate: Zhang et al. refit the ramps a second time for residual
+    non-linearity. Not tested: it needs a Stage 1 rerun from the raw files (8.3 GB from MAST); the difference fits
+    a line in column flux as well as in wavelength (chi2/dof 0.094 against 0.093).
+  - Verdict: partly explained; accepted by the maintainer on agreement with Fu et al. 2024
+    (`data/inhouse_reductions/accepted_comparisons.csv`).
 - **MIRI LRS past 10 um: the WASP-39b drop** [M, `records/reduction_checks/baseline_miri/red_drop/`; our Stage 2-3
   products of WASP-39b, HAT-P-12b and WASP-80b and 20 published spectra]. Two effects. Verdict: partly
   explained; the 5-10 um rule stands.
