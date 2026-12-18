@@ -1,0 +1,54 @@
+runs with Stage 3: ['orig_sc', 'orig_tp', 'orig_nj', 'orig_tp10', 'inj3000_sc', 'inj3000_tp', 'inj3000_nj']
+integrations in the injected window: 57 of 120
+production bin depth errors: median 31 ppm, range 25-60
+
+orig_sc against orig_tp:
+  NaN optimal-spectrum points per bin (method, tp): 0, 0
+  white level +1.6 ppm, per-int rms 2.6 ppm, in-minus-out of window +0.0 ppm, slope over the file +1.0 ppm
+  bins: level median +0.0 ppm, range -32.8 to +251.5; per-int rms median 0.0, largest 110.9 ppm; in-minus-out rms 3.2, largest |17.6| ppm
+  largest level bins: 4.918 um +251.5 ppm, 4.539 um -32.8 ppm, 3.465 um +24.2 ppm
+
+orig_nj against orig_tp:
+  NaN optimal-spectrum points per bin (method, tp): 0, 0
+  white level +2.3 ppm, per-int rms 74.0 ppm, in-minus-out of window -7.4 ppm, slope over the file +5.5 ppm
+  bins: level median +0.0 ppm, range -27.6 to +243.6; per-int rms median 15.8, largest 5048.1 ppm; in-minus-out rms 167.0, largest |948.7| ppm
+  largest level bins: 4.918 um +243.6 ppm, 4.539 um -27.6 ppm, 3.465 um +26.3 ppm
+
+orig_tp10 against orig_tp:
+  NaN optimal-spectrum points per bin (method, tp): 0, 0
+  white level -0.1 ppm, per-int rms 0.9 ppm, in-minus-out of window -0.0 ppm, slope over the file +0.2 ppm
+  bins: level median +0.0 ppm, range -2.9 to +0.4; per-int rms median 0.0, largest 39.9 ppm; in-minus-out rms 0.9, largest |3.8| ppm
+  largest level bins: 3.043 um -2.9 ppm, 4.585 um -0.4 ppm, 4.820 um +0.4 ppm
+
+inj3000_sc against inj3000_tp:
+  NaN optimal-spectrum points per bin (method, tp): 0, 0
+  white level +1.6 ppm, per-int rms 2.6 ppm, in-minus-out of window +0.0 ppm, slope over the file +1.0 ppm
+  bins: level median +0.0 ppm, range -32.9 to +252.9; per-int rms median 0.0, largest 110.8 ppm; in-minus-out rms 3.2, largest |17.6| ppm
+  largest level bins: 4.918 um +252.9 ppm, 4.539 um -32.9 ppm, 3.465 um +24.3 ppm
+
+inj3000_nj against inj3000_tp:
+  NaN optimal-spectrum points per bin (method, tp): 0, 0
+  white level +2.2 ppm, per-int rms 74.1 ppm, in-minus-out of window -7.4 ppm, slope over the file +5.5 ppm
+  bins: level median +0.0 ppm, range -29.7 to +246.1; per-int rms median 15.8, largest 5050.4 ppm; in-minus-out rms 167.1, largest |949.1| ppm
+  largest level bins: 4.918 um +246.1 ppm, 4.539 um -29.7 ppm, 3.465 um +26.0 ppm
+
+recovered injected depth (fit of the 3000 ppm shape; truth 3000 for inj3000 minus orig):
+  orig_sc: white -59.6 +- 38.9 ppm; bins median -26.4, median error 250 ppm
+  orig_tp: white -59.6 +- 38.8 ppm; bins median -31.6, median error 250 ppm
+  orig_nj: white -55.5 +- 39.7 ppm; bins median -35.5, median error 251 ppm
+  orig_tp10: white -59.5 +- 38.9 ppm; bins median -31.6, median error 250 ppm
+  inj3000_sc: white +2945.8 +- 38.9 ppm; bins median +2972.4, median error 249 ppm
+  inj3000_tp: white +2945.9 +- 38.8 ppm; bins median +2968.5, median error 249 ppm
+  inj3000_nj: white +2949.9 +- 39.7 ppm; bins median +2965.2, median error 250 ppm
+  sc: inj3000 - orig white +3005.44 ppm (truth 3000); bins mean +3000.66, rms about 3000 4.65 ppm, range +2988.8 to +3017.4
+  tp: inj3000 - orig white +3005.44 ppm (truth 3000); bins mean +3000.66, rms about 3000 4.65 ppm, range +2988.8 to +3017.4
+  nj: inj3000 - orig white +3005.44 ppm (truth 3000); bins mean +3000.65, rms about 3000 4.66 ppm, range +2988.8 to +3017.4
+
+paired depth differences, method minus tp, same input (ppm; units of the production bin error):
+  orig sc-tp: white -0.04 ppm; bins rms 3.33 ppm, largest +18.43 ppm at 3.907 um; in bin errors rms 0.097, largest 0.607
+  orig nj-tp: white +4.04 ppm; bins rms 144.45 ppm, largest -806.86 ppm at 4.678 um; in bin errors rms 3.360, largest 18.016
+  orig tp10-tp: white +0.04 ppm; bins rms 0.92 ppm, largest -3.89 ppm at 5.067 um; in bin errors rms 0.025, largest 0.099
+  inj3000 sc-tp: white -0.04 ppm; bins rms 3.33 ppm, largest +18.38 ppm at 3.907 um; in bin errors rms 0.097, largest 0.605
+  inj3000 nj-tp: white +4.04 ppm; bins rms 143.97 ppm, largest -804.35 ppm at 4.678 um; in bin errors rms 3.349, largest 17.960
+  recovered injection, sc minus tp: white +0.00 ppm; bins rms 0.03, largest +0.19 ppm; in bin errors rms 0.001
+  recovered injection, nj minus tp: white -0.00 ppm; bins rms 0.49, largest +2.50 ppm; in bin errors rms 0.011

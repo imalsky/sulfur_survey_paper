@@ -760,6 +760,13 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The two-point run of cut D, finished later: 0.0057 and 0.0059 of pixels flagged, mean depth within 1.5 ppm
     of cut A, largest bin 1.19 sigma on NRS1 and 0.05 sigma on NRS2 (Eureka! as shipped, 5 sigma clip). It
     changes nothing above.
+- **Jump paths on a 3-group file (WASP-166b G395M, 120 integrations).** The 1.3 % lower rateints aperture sum
+  under the sigma clip, seen in the file-boundary trace, was one bad pixel (OTHER_BAD_PIXEL, not DO_NOT_USE) that the
+  two-point path marks DO_NOT_USE with its neighbours. At Stage 3: white +1.6 ppm; depths -0.04 ppm white and 3.3 ppm
+  rms in R=100 bins (0.10 bin errors); a 3000 ppm injection is recovered the same to 0.03 ppm. 95 % of two-point's
+  extra flags sit on bad pixels and their neighbours; below 11 groups two-point tests absolute differences and missed
+  a -31 sigma drop that the clip caught. Verdict: no effect on the survey; the clip is kept [M,
+  `records/reduction_checks/jump_paths/`].
 - **Setting steps on WASP-15b: each template setting that differs from the baseline, one at a time** [M,
   `baseline_w15/setting_steps_compare.log`, `setting_steps_scatter.log`; scripts `setting_steps.sh`,
   `run_setting_step.py`]. Base: the published control files with the three decided departures (cosmic rays at

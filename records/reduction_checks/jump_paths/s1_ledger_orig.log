@@ -1,0 +1,42 @@
+input orig; methods with Stage 1 output: ['sc', 'tp', 'nj', 'tp10']
+[sc] aperture nansum median 1.67116e+07 DN/s; NaN aperture pixels per int 87.0
+      JUMP flags (fraction of pixel-integrations; total 1566): trace 11-18: g2 8.94e-05, g3 1.28e-04; wings 7-10,19-22: g2 7.15e-05, g3 1.17e-04; bkg 0-5,26-31: g2 1.42e-04, g3 9.15e-05
+      groups with SAT in aperture: g1 0, g2 0, g3 0
+[tp] aperture nansum median 1.69355e+07 DN/s; NaN aperture pixels per int 90.7
+      JUMP flags (fraction of pixel-integrations; total 12074): trace 11-18: g2 4.91e-04, g3 4.94e-04; wings 7-10,19-22: g2 2.16e-04, g3 2.40e-04; bkg 0-5,26-31: g2 9.25e-04, g3 3.86e-04
+      groups with SAT in aperture: g1 0, g2 0, g3 0
+[nj] aperture nansum median 1.67122e+07 DN/s; NaN aperture pixels per int 87.0
+[tp10] aperture nansum median 1.69355e+07 DN/s; NaN aperture pixels per int 90.6
+      JUMP flags (fraction of pixel-integrations; total 10997): trace 11-18: g2 4.83e-04, g3 4.75e-04; wings 7-10,19-22: g2 1.80e-04, g3 2.06e-04; bkg 0-5,26-31: g2 8.20e-04, g3 2.85e-04
+      groups with SAT in aperture: g1 0, g2 0, g3 0
+
+sc vs tp, aperture nansum: sc/tp-1 median -1.317 %, range -1.474 to -1.216 %
+  split per int, % of tp sum (median, min, max): common pixels +0.0000 (-1.3930, +0.0025); finite only in tp -0.0000; finite only in sc -1.3123
+  pixels finite only in tp per int: 0-0; finite only in sc: 0-4
+  pixels NaN in sc in every integration: 87; NaN in tp in every integration: 87
+  pixels NaN in sc but finite in tp, in some integration: 0
+  integrations with the largest common-pixel difference (int: % of tp sum, pixels differing):
+    9: -1.3930 %, 4 pixels
+    34: -1.3715 %, 4 pixels
+    8: -1.3591 %, 4 pixels
+    26: -1.2918 %, 4 pixels
+    63: -1.2854 %, 5 pixels
+    84: -1.2841 %, 4 pixels
+    78: -1.2759 %, 4 pixels
+    73: -1.2361 %, 4 pixels
+    115: +0.0025 %, 5 pixels
+    72: +0.0007 %, 1 pixels
+  trace 11-18: flagged by both 262, tp only 950, sc only 5; |robust z| of the flagged difference (10/50/90 %): both [  0.3   3.4 149.2], tp only [0.1 0.7 1.8], sc only [ 0.3  0.8 19.8]
+      differences with |z| > 10: 94; unflagged by sc 0, unflagged by tp 1
+  wings 7-10,19-22: flagged by both 230, tp only 331, sc only 2; |robust z| of the flagged difference (10/50/90 %): both [  0.4   4.  265.3], tp only [0.2 0.8 2.3], sc only [7.4 7.6 7.7]
+      differences with |z| > 10: 91; unflagged by sc 0, unflagged by tp 0
+  bkg 0-5,26-31: flagged by both 431, tp only 1988, sc only 0; |robust z| of the flagged difference (10/50/90 %): both [  0.4   3.5 121.5], tp only [0.1 0.7 1.8], sc only [nan nan nan]
+      differences with |z| > 10: 163; unflagged by sc 17, unflagged by tp 17
+  trace, tp-only flags: in d1 494, in d2 456; z>0 482, z<0 468; both differences flagged in one ramp 448
+  trace pixels with rate -1-420 DN/s: tp flag rate 1.04e-03, sc flag rate 2.18e-04
+  trace pixels with rate 420-5365 DN/s: tp flag rate 2.27e-04, sc flag rate 2.36e-04
+  trace pixels with rate 5365-12188 DN/s: tp flag rate 1.73e-04, sc flag rate 1.73e-04
+  trace pixels with rate 12188-14404 DN/s: tp flag rate 0.00e+00, sc flag rate 0.00e+00
+  trace pixel-ints flagged by tp only (54): median rate tp/nj-1 -5.452 %, sc/nj-1 +0.000 %; summed (tp-sc) over them per int +874.6 ppm of the aperture
+  other trace pixel-ints: median tp/nj-1 +0.0000 %, sc/nj-1 +0.0000 %
+  aperture nansum: sc/nj-1 median +0.000 %, tp/nj-1 +1.330 %; NaN per int nj 87.0
