@@ -23,6 +23,7 @@ nburn = 2000
 tilt_events = []
 spot_windows = []            # spot-crossing windows to remove, each {start_bmjd, end_bmjd, source} (BMJD_TDB)
 removed_integrations = []    # integrations a paper removed for another reason: {first_integration, n_removed, source}
+not_compared = ""            # a detector's reason to skip the pass bar (its spectrum is still fitted and written)
 a_lo_frac = 0.6
 a_hi_frac = 1.4
 inc_lo = 75.0
@@ -822,7 +823,6 @@ pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order1_Radi
 ["WASP-96b_SOSS".order2]
 pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order2_Radica.csv"
 
-# Not in queue.sh TARGETS: its published order 2 has one bin inside the order-2 fit band, and compare.py needs 4.
 ["TOI-1130b_SOSS"]
 planet = "TOI-1130b"
 mode = "SOSS"
@@ -847,6 +847,7 @@ pub_label = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), exoTEDRF"
 pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order1_Barat.csv"
 ["TOI-1130b_SOSS".order2]
 pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order2_Barat.csv"
+not_compared = "Barat et al. 2026 bin order 2 into two channels, one inside the order-2 fit band; the pass bar needs 4 bins"
 
 ["WASP-107b_SOSS"]
 planet = "WASP-107b"
@@ -884,6 +885,11 @@ planet = "TOI-1130b"
 program = "3385"
 obs = 1
 reason = "transit of TOI-1130 c, not b"
+[[excluded]]
+planet = "TOI-1130b"
+program = "3385"
+obs = 3
+reason = "SOSS: not a transit of TOI-1130 b; 3.54 periods of b after 3385/4 and 25.00 periods of c before 3385/1, so taken as a visit of planet c; no published spectrum"
 [[excluded]]
 planet = "WASP-39b"
 program = "1366"

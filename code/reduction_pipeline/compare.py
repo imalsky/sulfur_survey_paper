@@ -15,6 +15,8 @@ The slope error is the fit's, times sqrt(chi-square per degree of freedom) about
 from the same photons, so sigma overstates the scatter of their difference. It is a screen: it assumes the
 errors of the difference are sigma times one common factor, and a difference that is correlated between
 neighbouring bins makes it too small.
+A detector with a `not_compared` reason (targets.toml) has its science spectrum written and no pass bar; compare.json
+lists it with the reason, and a target must have at least one compared detector.
 Writes TARGET/compare.json and TARGET/compare.png, then exits non-zero if any group fails. compare.json records
 the Stage 1-3 revision of the spectra, which the retrieval spec builder checks against the driver's.
 """
@@ -175,14 +177,23 @@ def main() -> None:
            "error scaled by the scatter about the line; sigma = quadrature sum of both errors",
            "orbit": {d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps")}
                      for d, v in json.loads((topdir / "orbit.json").read_text())["detectors"].items()},
-           "stage3_revision": stage3_revision(topdir, dets, revision_of(target)), "groups": {}, "science_files": []}
-    fig, axes = panels(2, len(dets))
-    axes = np.asarray(axes).reshape(2, len(dets))
-    for col, det in enumerate(dets):
-        s = load_settings(target, det)
+           "stage3_revision": stage3_revision(topdir, dets, revision_of(target)), "groups": {}, "science_files": [],
+           "not_compared": {}}
+    settings = {det: load_settings(target, det) for det in dets}
+    for det, s in settings.items():
         nkept = s["nsteps"] - s["nburn"]
         out["science_files"].append(write_science(target, topdir, det, s["mode"], s["nwalkers"], nkept))
-        g = group_bar(topdir, det, s["pub_file"], s["nwalkers"], nkept, s["fit_band_um"])
+        if s["not_compared"]:
+            out["not_compared"][det] = s["not_compared"]
+    compared = [det for det in dets if not settings[det]["not_compared"]]
+    if not compared:
+        raise SystemExit(f"{target}: every detector has a not_compared reason in targets.toml, so nothing passes the "
+                         'bar; such a visit is accepted only by methods.md "Accepting a spectrum"')
+    fig, axes = panels(2, len(compared))
+    axes = np.asarray(axes).reshape(2, len(compared))
+    for col, det in enumerate(compared):
+        s = settings[det]
+        g = group_bar(topdir, det, s["pub_file"], s["nwalkers"], s["nsteps"] - s["nburn"], s["fit_band_um"])
         wave, d_pub, e_pub, d_ours, e_ours, resid = g.pop("_plot")
         out["groups"][det] = dict(g, published=s["pub_label"], published_file=os.path.relpath(s["pub_file"], PAPER))
         ax = axes[0, col]

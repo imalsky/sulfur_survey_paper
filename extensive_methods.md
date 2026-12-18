@@ -257,7 +257,8 @@
     3385/2 and 3385/4, one period apart.
   - 3385/1 is a transit of planet c [M, `candidates.csv`].
   - 3385/3 falls 3.54 periods of planet b after 3385/4 and 25.00 periods of planet c before 3385/1, so we take
-    it as a planet c visit [I]. Nobody has published it.
+    it as a planet c visit [I]. Nobody has published it. It is listed under `[[excluded]]` in `targets.toml`
+    and `manifest.csv`.
 - **HATS-72b 2594/1** ends before the transit.
   - Its catalogue phase is -0.05, inside the 0.1 screen only because the period is 7.3 d.
   - Its MAST time span (JD 2460263.526-2460263.795) ends 4.5 h before the predicted ingress.
@@ -1660,7 +1661,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Bins, G395H | the HAT-P-30b published R100 edges (30 NRS1, 31 NRS2) for every planet; the last NRS2 bin is dropped by the coverage rule | M |
 | Bins, G395M | constant R = 100 (edge ratio 201/199) from 2.88 um: 58 bins to 5.144 um | M (R = 100), C (range) |
 | Pass-bar grid | Stage 4-5 run a second time on the published spectrum's own bin edges; bins less than half covered are dropped | C (exact bin match) |
-| Pass bar | per detector after one weighted constant depth offset: median abs(diff)/sigma < 0.5, under 5 % of bins beyond 2 sigma, median error ratio (ours/published) in [0.7, 1.4]; sigma = quadrature sum of both errors; the weighted straight-line slope of the residual against wavelength within 3 of its error, that error being the fit's error times sqrt(chi-square per degree of freedom about the line) (numpy `polyfit(cov=True)`), since the two reductions share photons and the quadrature errors overstate the scatter (chi-square per degree of freedom 0.02-0.40 on the ten visits). Fewer than 4 compared bins, a non-finite depth, a non-positive error or a zero scatter is refused. A failed group makes compare.py exit non-zero, so the target is marked failed, not done | M |
+| Pass bar | per detector after one weighted constant depth offset: median abs(diff)/sigma < 0.5, under 5 % of bins beyond 2 sigma, median error ratio (ours/published) in [0.7, 1.4]; sigma = quadrature sum of both errors; the weighted straight-line slope of the residual against wavelength within 3 of its error, that error being the fit's error times sqrt(chi-square per degree of freedom about the line) (numpy `polyfit(cov=True)`), since the two reductions share photons and the quadrature errors overstate the scatter (chi-square per degree of freedom 0.02-0.40 on the ten visits). Fewer than 4 compared bins, a non-finite depth, a non-positive error or a zero scatter is refused. A failed group makes compare.py exit non-zero, so the target is marked failed, not done. A detector with a `not_compared` reason in `targets.toml` is written and not judged (TOI-1130b SOSS order 2); a target needs one compared detector | M |
 | Stage 5 parallel | channels dealt round-robin to 32 single-CPU processes on the lane's CPUs, each a Eureka! run with `skip_channels`, numpy seed 1000 + process | C |
 | Clean-up | uncal, Stage 1 and Stage 2 output deleted once Stage 3 of every detector succeeded | M |
 | Resume at Stage 4 | only when the newest Stage 3 run of every detector holds the `STAGE3_COMPLETE` file reduce.py writes when Stage 3 finishes; Stage 4 also refuses a newest Stage 3 run without it. Earlier Stage 4-5, orbit and compare products move to `superseded_<time>/`; a failed move fails the target. Stage 5 refuses to run over an existing Stage 5 folder, and compare.py refuses Stage 5 files older than orbit.json | C |
@@ -1849,8 +1850,10 @@ WASP-166b 2062/4 is SUBSTRIP96. exoTEDRF's background step scales the whole mode
 columns 5-401), so the 256-row model cannot serve it as it is. It needs a 96-row model: the SUBSTRIP96 rows of the
 256-row model, which start 10 rows up (first full-frame row 1803 against 1793; to be checked on the visit's
 headers). Order 2 does not fall on SUBSTRIP96, so `soss_to_specdata.py` must also write order 1 alone. Until both
-are done the visit is not in `queue.sh` `TARGETS`. Nor is TOI-1130b 3385/4 (its published order 2 has one bin
-inside the order-2 fit band; the pass bar needs 4).
+are done the visit is not in `queue.sh` `TARGETS`. TOI-1130b 3385/4 is: its published order 2 has one bin inside
+the order-2 fit band (Barat et al. 2026 bin order 2 into two channels) and the pass bar needs 4, so order 2 carries
+a `not_compared` reason. Its spectrum is fitted and written; `compare.json` lists it under `not_compared` and
+judges order 1 alone.
 
 ### Notes from the published recipes
 

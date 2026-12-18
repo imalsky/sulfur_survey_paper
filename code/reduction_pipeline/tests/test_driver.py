@@ -364,6 +364,42 @@ def test_compare_refuses_a_short_chain_and_stale_files(tmp_path):
         compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT)
 
 
+def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, monkeypatch):
+    """TOI-1130b SOSS order 2: its science spectrum is written, no pass bar runs on it, and compare.json says why."""
+    reason = "one published bin in the fit band"
+    settings_of = {det: {"mode": "SOSS", "nwalkers": 50, "nsteps": 3000, "nburn": 1000, "pub_file": str(tmp_path / det),
+                         "pub_label": "test", "fit_band_um": [], "not_compared": reason if det == "order2" else ""}
+                   for det in ("order1", "order2")}
+    wave = np.linspace(1.0, 2.0, 10)
+    judged = []
+
+    def group_bar(_topdir, det, *_a):
+        judged.append(det)
+        printed = ("n_bins", "offset_ppm", "median_abs_resid_sigma", "fraction_beyond_2sigma",
+                   "median_error_ratio_ours_over_published", "slope_ppm_per_um", "slope_err_scaled_ppm_per_um",
+                   "slope_over_scaled_err")
+        return dict.fromkeys(printed, 0.0) | {"pass": True, "checks": {}, "_plot": (wave,) * 6}
+
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    monkeypatch.setattr(compare, "topdir_of", lambda _t: tmp_path)
+    monkeypatch.setattr(compare, "detectors", lambda _t: sorted(settings_of))
+    monkeypatch.setattr(compare, "revision_of", lambda _t: REVISION)
+    monkeypatch.setattr(compare, "stage3_revision", lambda _topdir, _dets, revision: revision)
+    monkeypatch.setattr(compare, "load_settings", lambda _t, det: settings_of[det])
+    monkeypatch.setattr(compare, "write_science", lambda _t, _topdir, det, mode, *_a: f"{mode}_{det}.csv")
+    monkeypatch.setattr(compare, "group_bar", group_bar)
+    monkeypatch.setattr("sys.argv", ["compare.py", "Test-1b"])
+    compare.main()
+    out = json.loads((tmp_path / "compare.json").read_text())
+    assert judged == list(out["groups"]) == ["order1"]
+    assert out["not_compared"] == {"order2": reason}
+    assert out["science_files"] == ["SOSS_order1.csv", "SOSS_order2.csv"]
+    assert out["pass_all"] is True
+    settings_of["order1"]["not_compared"] = reason
+    with pytest.raises(SystemExit, match="every detector has a not_compared reason"):
+        compare.main()
+
+
 def test_the_median_frame_clip_flags_a_bad_pixel_in_a_row_that_holds_a_masked_pixel(monkeypatch):
     from types import SimpleNamespace
 
