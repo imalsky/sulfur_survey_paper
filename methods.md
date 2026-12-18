@@ -183,7 +183,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - Binned light curves are clipped at 5 sigma, for every visit.
 - Bad detector columns are masked before binning by one automatic rule, never by hand: Eureka!'s column test
   (7 sigma, box of 21), plus each column that holds a permanently flagged pixel within one row of the trace, and
-  the column on each side of it (SOSS: the column test only, as its baseline record).
+  the column on each side of it (SOSS: the column test only).
 - On NIRSpec the driver repairs two defects of Eureka! 1.4 in the extraction: the gain map is cut where the jwst
   pipeline cuts it, and the outlier test on the median frame runs on every row. NIRCam and MIRI use Eureka! as
   released: there the gain repair changes nothing and the median-frame repair harms a bin.
