@@ -5,20 +5,25 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. **The ramp fits: how emcee starts** (tests in `scratch/ramp_rule/analysis/`). Our least-squares start parks
-   some ramp fits at the 1/day floor (NGTS-2b: ramp BIC 63 worse than the nested linear fit) and stalls HD 189733b
-   F444W (19.75 autocorrelation times). Without it, HD 189733b converges (37.9) but walkers strand 1-1.7 h off in
-   t0 where the start ephemeris is off, which the floor does not catch. 93 of 105 public fit files start emcee at
-   the solution without least squares; that rule is being tested now. Not decided yet.
-2. **WASP-39b MIRI pass bar** (`records/reduction_checks/baseline_miri/driver_trace/`): with the ramp rate free
-   per channel, as the published fit, it passes only with the chain floor relaxed (median 0.483, error ratio
-   0.84); channels 16-17, where the ramp is absent, stay under the floor at 12,000 steps; a 5/day rate floor or a
-   normal prior does not fix it (the normal one fails the bar). How the floor treats a channel with no ramp is
-   yours to decide, after item 1's test.
+1. **The ramp rule** (tests in `scratch/ramp_rule/analysis/`, three rounds). The start was never the problem;
+   the BIC choice reads the medians (`bugs_found.md`) and its rate bound (500/day) has no source. With the
+   field's bound (1-100) and the BIC at the best fit, NGTS-2b NRS2 takes a ramp by 0.37 on a visit with no
+   visible ramp, moving an accepted spectrum by 0.8 errors. Being measured: what each visit's paper does (to list
+   the ramp per visit, as tilt events are) and how many accepted visits a BIC rule would flip.
+2. **The chain floor where a channel has no ramp** (WASP-39b MIRI): with the rate free per channel, as every
+   published file has it, all four pass-bar checks pass, but channels with no ramp miss 20 autocorrelation times
+   at 6,000 steps; their tau keeps growing with chain length, and the depths move at most 0.10 errors from 6,000
+   to 34,000 steps. Question to come, with the numbers: should the floor gate only the depth (and the orbit in the
+   white light), with the ramp parameters reported?
 3. **HAT-P-12b SOSS order 1 fails only the slope check** (+43.7 ppm/um, 4.9 scaled errors; order 2 passes;
    `records/reduction_checks/baseline_soss/known_answer/trace_fit.log`): 38 of the 44 ppm/um come from two stated
    rules, the orbit fitted per order (+22.8) and fixed MPS-ATLAS limb darkening (+15.3). Accept it as the
    WASP-166b and HAT-P-30b slopes were (`accepted_comparisons.csv`)? Recommended: yes.
+4. **HD 209458b NIRCam reference re-placed on our columns** (`92491a2`): Xue et al. 2024 appear to use the
+   pre-2023 NIRCam wavelength map, up to 50 nm off (`errors_found.md` item 21), so `targets.toml` now points at a
+   copy of their spectrum with each bin moved to our columns, as for MIRI. The F444W case rests on inference
+   only. Keep the re-placed copy, or compare with the file as published? Recommended: keep, and run both
+   comparisons when the visit runs.
 
 Decided, and written into `methods.md` or `extensive_methods.md`: 15 planets, 13 that pass the cuts and 2 by the
 sulfur rule (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
