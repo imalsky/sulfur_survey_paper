@@ -35,6 +35,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 24 | MAST product list | The listed size of two reprocessed WASP-80b F322W2 files is one FITS block short | 2880 bytes a file | No |
 | 25 | Published WASP-96b NIRSpec tables (Zenodo 17065171) | The NRS1 tables sit at a constant offset from the paper's figure and from the record's own light curves | 70 ppm | No: the paper fits free offsets |
 | 26 | Eureka! 1.4 (and main), Stage 4 | The column test runs before `mask_columns`, so masked columns still shape it | Up to 0.51 of a bin error in one bin; white light 0.03 | No published result known; ours kept as shipped |
+| 27 | batman 2.5.1 (with numpy 1.26.4) | A big-endian time array (`>f8`, the FITS and HDF5 byte order) gives a wrong light curve, with no error | Up to 0.0227 in flux (22,694 ppm) on a WASP-39b-like test | Ours: no (Eureka! hands batman native float64). Code that reads FITS or HDF5 time straight into batman is exposed |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -549,6 +550,21 @@ issue trackers"; not re-read].
   to +10 ppm, at most 0.51 of a bin error (HD 189733b F322W2, 3.27-3.31 um, least-squares error), white light 0.03.
 - **Changes a result?** No published result known. The survey keeps Eureka!'s order (its established default);
   the cost is the size above.
+
+## 27. batman 2.5.1: a big-endian time array gives a wrong light curve
+
+- **Who:** batman 2.5.1 (`batman.TransitModel`), with numpy 1.26.4.
+- **What:** given a time array of big-endian float64 (`>f8`, the byte order of FITS and HDF5 files), batman
+  returns a wrong light curve and raises no error. The same times in native order give the right one. Arithmetic
+  with a float returns native order, but `np.ma.masked_array` and `np.ma.masked_where` keep `>f8` [M].
+- **How big:** on a WASP-39b-like transit (Rp/R* 0.1457, a/R* 11.39, i 87.32 deg, quadratic 0.2, 0.2), the
+  largest difference between the two light curves is 0.0227 in flux (22,694 ppm) [M,
+  `records/reduction_checks/batman_byte_order/` (`repro.py`, `repro.log`)].
+- **Changes a result?** Ours: no. Eureka! 1.4 loads the Stage 4 files through astraeus `readXR` (xarray,
+  h5netcdf), which returns native float64; printed at `batman.TransitModel` during a real Eureka! Stage 5 fit of
+  WASP-39b NRS1, the time array is native float64 [M, `trace_s5.py`, `trace_s5.log`]. `white_fit.py` never calls
+  batman. No published result is known to be affected; any code that reads FITS or HDF5 time directly into
+  batman is exposed.
 
 ## Not explained yet (not known to be errors)
 
