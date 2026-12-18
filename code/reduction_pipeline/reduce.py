@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 import numpy as np
+from ld_repairs import LD_MAX_ROW_DISTANCE_UM, repair_ld_bands, repair_ld_integration
 
 DRIVER = Path(__file__).resolve().parent
 TEMPLATES = DRIVER / "templates"
@@ -36,11 +37,6 @@ LD_PREFETCH_TIMEOUT_S = 900
 # Eureka! as its custom model (templates/S4.ecf). MPS-ATLAS set 1 (notes.md "Limb-darkening grid").
 LD_GRID = "mps1"
 LD_MODEL_FILE = f"S4_{LD_GRID}_interpolated_intensity.txt"  # written beside the Stage 4 control file
-# A limb-darkening band must have a model row this close to its centre, in um. ExoTiC-LD takes the row nearest the
-# centre of a band that holds fewer than two rows, however far away it is; the grid's intervals are 0.002 um below
-# 1 um, 0.005 um to 1.6 um and 0.01 to 0.04 um beyond, up to 10.02 um, and it has no row from there to 20 um
-# (notes.md "Limb darkening: model rows per band").
-LD_MAX_ROW_DISTANCE_UM = 0.025
 DISK_POLL_S = 20
 MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must cover to keep the bin
 BIN_EDGE_DECIMALS = 6  # decimals of the bin edges, in um, as written for Eureka!
@@ -503,38 +499,6 @@ def repair_median_frame_clip() -> None:
     optspex.sigma_clip = nan_aware_clip
 
 
-def repair_ld_bands() -> None:
-    """Integrate each bin's limb darkening over the bin itself.
-
-    Eureka! 1.4's `generate_LD.exotic_ld` runs a bin's band from its lower edge to the next bin's lower edge
-    (generate_LD.py lines 69-74), so a bin before a gap gets the gap too and a bin that overlaps the next gets less
-    than itself. Each bin is computed here as a grid of its own; on a contiguous grid the bands, and so the
-    coefficients, are the shipped ones.
-    """
-    from eureka.S4_generate_lightcurves import generate_LD  # noqa: PLC0415  (as the other repairs: Eureka! loads late)
-
-    require_repaired_eureka()
-    shipped = generate_LD.exotic_ld
-    if getattr(shipped, "own_bands", False):
-        return
-
-    def exotic_ld(meta, spec, log, white=False):
-        if white:
-            return shipped(meta, spec, log, white=True)
-        low, high, n = meta.wave_low, meta.wave_hi, meta.nspecchan
-        try:
-            parts = []
-            for a, b in zip(low, high, strict=True):
-                meta.wave_low, meta.wave_hi, meta.nspecchan = [a], [b], 1
-                parts.append(shipped(meta, spec, log))
-        finally:
-            meta.wave_low, meta.wave_hi, meta.nspecchan = low, high, n
-        return tuple(np.concatenate(c) for c in zip(*parts, strict=True))
-
-    exotic_ld.own_bands = True
-    generate_LD.exotic_ld = exotic_ld
-
-
 def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     require_repaired_eureka()
     s = load_settings(target, det)
@@ -563,6 +527,7 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
         repair_median_frame_clip()
     if stage == 4:
         repair_ld_bands()
+        repair_ld_integration()
     rec = {"target": target, "detector": det, "stage": stage, "variant": variant}
     before = set(glob.glob(str(topdir / det / f"Stage{stage}" / "S*_*")))
     run_with_disk_poll(topdir, lambda: fn(s["label"], ecf_path=str(ecf_dir) + "/"), rec)

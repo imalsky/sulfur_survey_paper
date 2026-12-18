@@ -11,8 +11,7 @@ None open.
 
 1. Download check: a raw file whose size differs from MAST's listing by at most one FITS block is kept when it is
    structurally whole (uncal files carry no checksums, so the earlier checksum test refused every one) (c02a19f).
-2. Limb-darkening repair held back: the first version read the model rows as points, the treatment rejected for G395;
-   it is being redone with each row held over its interval, and is measured on SOSS, G395 and MIRI before it lands.
+2. The limb-darkening integration is repaired for every mode: each band whole, rows held over their intervals.
 3. The four register rows left open for NIRSpec PRISM are marked not used: PRISM is not in the survey.
 
 ## Work

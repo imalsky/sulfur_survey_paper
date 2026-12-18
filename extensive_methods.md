@@ -929,7 +929,7 @@ measured; the HAT-P-30b file has 10).
     nearest node costs WASP-80b up to 40 ppm (0.85 bin errors) and changes the other hosts by a median of
     1.2 ppm [M, `notes.md` "Limb-darkening grid"].
   - The step refuses a bin whose centre has no model row within 0.025 um (`LD_MAX_ROW_DISTANCE_UM` in
-    `reduce.py`): the grid has no row between 10.02 and 20 um, and its rows are at most 0.04 um apart below
+    `ld_repairs.py`): the grid has no row between 10.02 and 20 um, and its rows are at most 0.04 um apart below
     that. It also refuses a host that the grid does not bracket: ExoTiC-LD would fall back to the nearest
     node [M, `records/reduction_checks/ld_grids/coverage.py`; driver tests].
   - The model has few wavelength rows per bin. Each row is the mean intensity of one opacity interval, 0.02 um
@@ -941,19 +941,28 @@ measured; the HAT-P-30b file has 10).
       The largest bin is 19.6 ppm: HAT-P-30b at 3.29 um, one row on a hydrogen line, a grazing orbit; 0.4
       of that bin's error.
     - Two other integrations were tested: rows interpolated in wavelength, and each row held over its own
-      interval. They lower the largest bin to 8 ppm, but no published reduction uses them, and the first is
-      worse in the SO2 band (6.0 ppm).
-    - ExoTiC-LD's integration is kept as it is, as in every published reduction that uses it. An outside
-      review first preferred the interpolated rows and agreed with this choice after the test. The test is
-      repeated on the narrow NIRCam bins before NIRCam runs [M, `notes.md` "Limb darkening: model rows per
-      band"].
-    - SOSS and MIRI LRS, with the truth integrated over each exact bin: MIRI LRS passes, at most 1.4 ppm and
-      0.02 of a bin error on the science grid (settled). SOSS does not: up to +49.9 ppm, 0.82 of a bin error
-      [E], on WASP-107b at 0.854 um, and 49 of 859 science bins over 0.1. Two terms add: ExoTiC-LD integrates
-      each band only between its first and last throughput sample (`errors_found.md` item 23), and the
-      model's rows are coarse (0.002 um apart below 1.0 um, 0.005 um to 1.6 um, 0.01 um to 3.2 um). The SOSS choice is
-      open for the maintainer [M, `notes.md` "Limb darkening: model rows per band on the SOSS and MIRI LRS
-      bins"].
+      interval. They lower the largest bin to 8 ppm, and the first is worse in the SO2 band (6.0 ppm).
+    - ExoTiC-LD's integration was first kept as it is, as in every published reduction that uses it; an outside
+      review first preferred the interpolated rows and agreed with that choice after the test. Superseded below.
+    - ExoTiC-LD 3.2.1 also cuts each band to its first and last throughput sample and model row inside it
+      (`errors_found.md` item 23): the 0.850-0.859 um SOSS science bin keeps 37.4 % of its width. Against the
+      host's own model integrated exactly, that costs up to 86.7 ppm, 1.42 bin errors [E], on SOSS (WASP-107b,
+      0.854 um, Ca II), and at most 0.036 on MIRI LRS.
+    - The driver integrates every band whole, in every mode (`ld_repairs.py` `repair_ld_integration`). Each row
+      is held over its own interval, since each is the mean intensity of one Kurucz interval (Kostogryz et al.
+      2022, 2023); the throughput is linear on its whole file and zero outside it, as in ExoTiC-LD; the integral
+      is then exact. The edges are built from one known edge, 9000 A, each row the centre of its interval, so they
+      fall where the spacing changes (1.0, 1.455, 1.459, 1.465, 1.6, 3.2 and 6.4 um); midpoints between rows would
+      miss them by up to 50 A. Source: ours, chosen by the known-answer tests that follow.
+    - Against a Stagger node averaged to the model's intervals, the worst science bin is 5.5 ppm on G395 (20.0
+      shipped) and 1.66 ppm in the SO2 band (2.54 shipped, 5.52 with the rows interpolated linearly); 17.0 ppm on
+      SOSS, 0.48 of a bin error [E], with 35 of 859 bins over 0.1 (61 ppm and 63 shipped); 0.8 ppm on MIRI LRS
+      (1.5 shipped). It moves production bins by up to -80 ppm (WASP-107b SOSS order 1, 0.854 um) and -61 ppm
+      (HAT-P-12b SOSS order 1), 18 ppm on G395H and 11 ppm on NIRCam F322W2; white light 1.25 ppm or less [M,
+      `notes.md` "Limb darkening: model rows per band on the SOSS and MIRI LRS bins"].
+    - Limitation, stated and kept: the coarse rows themselves (0.002 um apart below 1.0 um, 0.005 um to 1.6 um).
+      The SOSS remainder of about 17 ppm against Stagger is what a model on those rows can carry, and no
+      integration of them removes it.
   - On WASP-15b a free second coefficient moves NRS1 by a constant 18 ppm and changes neither the slope nor the
     SO2 band (-1.9 ppm), and it raises the depth error by 6 % [M, `notes.md` "Reduction checks: results" "Limb
     darkening, second coefficient free or fixed"]. Published reductions use both rules. The maintainer decided
@@ -1715,7 +1724,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | Teff, logg, [Fe/H] | 6304 K, 4.36, 0.13 | P (pscomppars; equals paper Table 1) |
 | minmu | 0.1 | B (its files leave the key out; the code default). With 0.1 the HAT-P-30b spectrum sits +1 and +6 ppm from the published one |
 | ExoTiC-LD grid point | interpolated to the host's Teff, logg and [M/H] (ExoTiC-LD `trilinear`) | T, decided: `notes.md` "Limb-darkening grid". Eureka! 1.4 alone takes the nearest node |
-| Band integration | ExoTiC-LD's own, over each bin's own band: `reduce.py` `repair_ld_bands` computes each bin as a one-bin grid, because Eureka! 1.4 runs a band to the next bin's lower edge (`notes.md` "Eureka! 1.4's limb-darkening bands, repaired"); on a contiguous grid this gives the shipped coefficients bit for bit, and a gapped grid is allowed. A bin with no model row within 0.025 um of its centre is refused (`LD_MAX_ROW_DISTANCE_UM`) | T: `notes.md` "Limb darkening: model rows per band"; `notes.md` "Eureka! 1.4's limb-darkening bands, repaired" |
+| Band integration | Each bin's own band, integrated whole: `ld_repairs.py` `repair_ld_bands` computes each bin as a one-bin grid, because Eureka! 1.4 runs a band to the next bin's lower edge (`notes.md` "Eureka! 1.4's limb-darkening bands, repaired"); on a contiguous grid this gives the shipped bands, and a gapped grid is allowed. `repair_ld_integration` then integrates each band whole, each model row held over its own interval (edges built from 9000 A) and the throughput linear on its whole file, because ExoTiC-LD 3.2.1 cuts a band to its first and last throughput sample and model row (`errors_found.md` item 23). Every mode. A bin with no model row within 0.025 um of its centre is refused (`LD_MAX_ROW_DISTANCE_UM`). Limitation: the model's coarse rows leave up to 17 ppm (0.48 bin errors) on SOSS against Stagger | T: `notes.md` "Limb darkening: model rows per band on the SOSS and MIRI LRS bins"; `notes.md` "Eureka! 1.4's limb-darkening bands, repaired"; Kostogryz et al. 2022, 2023 (the rows are interval means) |
 
 ### Stage 5
 

@@ -38,10 +38,12 @@ def _driver_module(name: str) -> ModuleType:
     if spec is None or spec.loader is None:
         raise ImportError(f"no driver module {name}")
     module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module  # reduce.py imports ld_repairs by name
     spec.loader.exec_module(module)
     return module
 
 
+_driver_module("ld_repairs")
 reduce = _driver_module("reduce")
 prefetch_ld = _driver_module("prefetch_ld")
 

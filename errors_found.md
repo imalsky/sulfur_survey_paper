@@ -27,11 +27,11 @@ numbers have gaps, since `notes.md` cites items by number.
 | 15 | exoTEDRF and a public converter | Code defects that break or mislabel a run; one integration per file left unmasked; a 96-row background model 10 rows off | Not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
 | 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | No: the spec builder detects both |
 | 17 | Published WASP-166b spectrum (Eureka!, Mayo et al. 2025) | Posterior median with limb darkening free in 0-1 reads low where the coefficients are near zero | About 3 ppm at 3 um to 28 ppm at 5 um | Theirs: a tilt of about -13 ppm/um, under half a bin error at 5 um. Ours: no |
-| 18 | ExoTiC-LD 3.2.1 with the MPS-ATLAS grids | Coarse model rows are treated as points, and a narrow bin takes one row | Up to 20 ppm in one G395 bin, 14 ppm in one NIRCam science bin | Ours: not in the SO2 band |
+| 18 | ExoTiC-LD 3.2.1 with the MPS-ATLAS grids | Coarse model rows are treated as points, and a narrow bin takes one row | Up to 20 ppm in one G395 bin, 14 ppm in one NIRCam science bin | Ours: repaired by the driver with item 23 (`ld_repairs.py`). Theirs: not measured |
 | 19 | Eureka! 1.4 (`generate_LD.py`) | Band edges in angstroms are compared with the throughput edge in um, so the G395H and F444W throughput is always extended | 0 inside the shipped range | No |
 | 20 | Eureka! 1.4 (Stage 4 column outlier test) | A column with any masked integration gets a NaN scatter and escapes both column tests | 0 on HAT-P-12b NRS1: no usable column is partly masked | No, while columns are masked whole |
 | 21 | CRDS NIRCam grism wavelength maps before 2023-09-08 (specwcs 0060, 0059) | Off by up to 47.5 nm in F322W2 and 26.4 nm in F444W | Xue et al. 2024 (HD 209458b): up to 89 ppm, 2.1 errors, in one F322W2 bin [I] | Ours: no (we use Eureka!'s polynomial). Theirs: not measured |
-| 23 | ExoTiC-LD 3.2.1 (`_integrate_I_mu`) | A band is integrated only between the first and last throughput sample inside it | Up to 42 ppm, 0.70 of a bin error, in a SOSS science bin; MIRI LRS at most 3 ppm | Ours: SOSS yes (open, a decision); G395 and NIRCam not measured |
+| 23 | ExoTiC-LD 3.2.1 (`_integrate_I_mu`) | A band is integrated only between the first and last throughput sample and model row inside it | Against the same model integrated exactly: up to 86.7 ppm, 1.42 bin errors [E], in a SOSS science bin; MIRI LRS at most 0.036 | Ours: repaired by the driver (`ld_repairs.py`). Theirs: any SOSS spectrum with fixed ExoTiC-LD coefficients; not measured |
 | 25 | Published WASP-96b NIRSpec tables (Zenodo 17065171) | The NRS1 tables sit at a constant offset from the paper's figure and from the record's own light curves | 70 ppm | No: the paper fits free offsets |
 | 26 | Eureka! 1.4 (and main), Stage 4 | The column test runs before `mask_columns`, so masked columns still shape it | Up to 0.51 of a bin error in one bin; white light 0.03 | No published result known; ours kept as shipped |
 | 27 | batman 2.5.1 (with numpy 1.26.4) | A big-endian time array (`>f8`, the FITS and HDF5 byte order) gives a wrong light curve, with no error | Up to 0.0227 in flux (22,694 ppm) on a WASP-39b-like test | Ours: no (Eureka! hands batman native float64). Code that reads FITS or HDF5 time straight into batman is exposed |
@@ -438,16 +438,19 @@ issue trackers"; not re-read].
 - **Limits:** the truth is a model, not a star, and the orbit is held fixed. Two other integrations lower the
   largest bin to 8 ppm, but one is worse in the SO2 band, so this is a limit of a coarse grid more than a
   wrong formula.
-- **Changes a result?** Ours: not in the SO2 band (3.1 ppm at most). One bin of HAT-P-30b carries up to 20 ppm,
-  0.4 of its error. The survey keeps ExoTiC-LD's integration and refuses a bin far from every row. Any
-  published spectrum fitted with fixed ExoTiC-LD coefficients from MPS-ATLAS at R = 100 or finer has the
-  same term; it is not measured on any.
+- **Changes a result?** Ours: no longer. The driver integrates each band whole with each row held over its own
+  interval (item 23's repair, `ld_repairs.py`); against the same kind of known answer the largest G395 science
+  bin is then 5.5 ppm, and 1.66 ppm in the SO2 band (`notes.md` "Limb darkening: model rows per band on the SOSS
+  and MIRI LRS bins"). It still refuses a bin far from every row. Any published spectrum fitted with fixed
+  ExoTiC-LD coefficients from MPS-ATLAS at R = 100 or finer has the term; it is not measured on any.
 - **NIRCam:** the same test on the 7 NIRCam visits gives at most 13.9 ppm on a science bin (WASP-80b F444W,
   0.28 of its error) and 28.3 ppm on a 0.015 um published bin [M,
   `records/reduction_checks/ld_grids/band_rows_nircam/`].
 - **SOSS and MIRI LRS:** this term alone (the driver against ExoTiC-LD's own integration of the Stagger node)
   reaches 0.55 of a bin error on the SOSS science bins [E] and 0.74 on the published SOSS bins, and 0.04 on MIRI
-  LRS [M, `records/reduction_checks/ld_band_soss_miri/`]. SOSS also carries item 23.
+  LRS [M, `records/reduction_checks/ld_band_soss_miri/`]. SOSS also carries item 23. With both repaired, up to
+  0.48 of a SOSS bin error is left against Stagger: what the coarse rows themselves lose [M,
+  `records/reduction_checks/ld_band_soss_miri/step_repair/`].
 
 ## 19. Eureka! 1.4: the throughput extension for limb darkening is always on
 
@@ -491,24 +494,28 @@ issue trackers"; not re-read].
   measured. We compare against a copy re-placed on our columns (`notes.md` "NIRCam wavelength solutions of the
   comparison references").
 
-## 23. ExoTiC-LD integrates a band only between its first and last throughput samples
+## 23. ExoTiC-LD integrates a band only between its first and last throughput samples and model rows
 
-- **Who:** ExoTiC-LD 3.2.1 (`exotic_ld/ld_computation.py`, `_integrate_I_mu`, lines 620-653), the
+- **Who:** ExoTiC-LD 3.2.1 (`exotic_ld/ld_computation.py`, `_integrate_I_mu`, lines 600-694), the
   limb-darkening code that Eureka! 1.4 calls.
-- **What:** the throughput is interpolated from the samples strictly inside the band, with zero outside them
-  (`interp1d(..., fill_value=0.)`), so the band beyond its first and last sample is left out, with no warning.
-  With fewer than two samples inside, the sample nearest the band's centre is used over the whole band [M, code
-  read]. The shipped JWST throughput files have 500 samples each, 12.6 A apart (SOSS order 2) to 177.6 A (MIRI
-  LRS) [M]; a SOSS order-1 bin of 85 A at 0.85 um holds two samples 39.7 A apart, so about half of it is integrated.
-- **Proof:** on a finely sampled model (a Stagger node), ExoTiC-LD's coefficients against an integral over the
-  exact bin, turned into a depth error on each visit's orbit: up to +42.4 ppm, 0.70 of the bin's error, in a SOSS
-  science bin (WASP-107b) [M, `records/reduction_checks/ld_band_soss_miri/`; `notes.md` "Limb darkening: model
-  rows per band on the SOSS and MIRI LRS bins"]. Resampling the throughput to 1 A moves the depths on the hosts'
-  own MPS-ATLAS models by up to 43.9 ppm on SOSS and 0.7 ppm on MIRI LRS [M, same].
-- **Changes a result?** Ours: SOSS, yes; the choice is open for the maintainer, and a driver repair is written and
-  not applied. MIRI LRS: no. G395 and NIRCam: not measured, since their known-answer tests took ExoTiC-LD's own
-  integration as the truth. Any published SOSS spectrum with fixed ExoTiC-LD coefficients carries the term; it is
-  not measured on any.
+- **What:** the throughput and the stellar model are each interpolated from their samples strictly inside the
+  band, with zero outside them (`interp1d(..., fill_value=0.)`, lines 647 and 671), so the band beyond the first
+  and last throughput sample, and beyond the first and last model row, is left out, with no warning. With fewer
+  than two inside, the one nearest the band's centre is used over the whole band [M, code read]. The shipped JWST
+  throughput files have 500 samples each, 12.6 A apart (SOSS order 2) to 177.6 A (MIRI LRS) [M], and the
+  MPS-ATLAS rows are 20 A apart below 1.0 um. The 0.850-0.859 um SOSS order-1 science bin holds two throughput
+  samples, and only 37.4 % of it is integrated; the least on a SOSS science bin is 19 %, on a published SOSS bin
+  13 % [M, `records/reduction_checks/ld_band_soss_miri/step_repair/logs/soss_ld_check.csv`, `frac_used`].
+- **Proof:** against the same MPS-ATLAS model integrated exactly over each bin (each row held over its own
+  interval, the throughput linear on its whole file), turned into a depth error on each visit's window: up to
+  +86.7 ppm, 1.42 bin errors [E, a published error scaled to the bin], in the SOSS science bin at 0.854 um
+  (WASP-107b, Ca II); 43 of 859 SOSS science bins and 53 of 1051 published SOSS bins over 0.1 of their error.
+  MIRI LRS: at most 0.036 of a bin error [M, `records/reduction_checks/ld_band_soss_miri/step_repair/`;
+  `notes.md` "Limb darkening: model rows per band on the SOSS and MIRI LRS bins"].
+- **Changes a result?** Ours: repaired by the driver (`ld_repairs.py` `repair_ld_integration`, every Stage 4,
+  every mode), which integrates each band whole; it moves our SOSS science bins by up to 80 ppm. Theirs: any
+  published SOSS spectrum fitted with fixed ExoTiC-LD coefficients on narrow bins carries the term; it is not
+  measured on any.
 
 ## 25. Published WASP-96b NRS1 tables: a constant offset
 

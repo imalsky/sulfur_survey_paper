@@ -787,6 +787,71 @@ def test_limb_darkening_of_a_bin_before_a_gap_is_its_own(tmp_path, monkeypatch):
         np.testing.assert_array_equal(a, b)
 
 
+def test_limb_darkening_band_is_integrated_whole(tmp_path, monkeypatch):
+    """ExoTiC-LD 3.2.1 integrates a band only between its first and last throughput sample; repaired, all of it.
+
+    The model star has the MPS-ATLAS rows around 1 um: 20 A apart up to 9990 A, then 50 A apart from 10025 A, each
+    the mean of its interval (edges 9980, 10000, 10050, ... A: the rows are not centred on the midpoints between
+    them), with linear-law u alternating 0.2 and 0.6 from row to row. The throughput rises linearly and is sampled
+    every 39.68 A, as the SOSS order-1 file is. The band 9985-10070 A starts and ends inside an interval. Its exact u
+    is each row's u weighted by the throughput integrated over the row's part of the band. As shipped, only
+    10006.2-10045.9 A, between the two throughput samples in the band, is used.
+    """
+    band_um = ([0.9985], [1.007])
+    wave_aa = np.concatenate([np.arange(8010.0, 10000.0, 20.0), np.arange(10025.0, 11000.0, 50.0)])
+    half_aa = np.where(wave_aa < 10000.0, 10.0, 25.0)
+    mus = np.array([1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.05, 0.01])
+    u = 0.4 + 0.2 * (-1.0) ** np.arange(wave_aa.size)
+    model = tmp_path / reduce.LD_MODEL_FILE
+    prefetch_ld.write_intensity_file(model, wave_aa, mus, 1.0 - u[:, None] * (1.0 - mus), "test")
+    (tmp_path / "Sensitivity_files").mkdir()
+    tp_aa = 8300.0 + 39.68 * np.arange(70)
+
+    def tp(x):
+        return 1.0 + (x - 8300.0) / 1000.0
+
+    np.savetxt(tmp_path / "Sensitivity_files" / "JWST_NIRISS_SOSSo1_throughput.csv",
+               np.column_stack([tp_aa, tp(tp_aa)]), delimiter=",", header="wave,tp", comments="")
+    meta = SimpleNamespace(exotic_ld_file=None, inst="niriss", s4_order=1, exotic_ld_grid="custom",
+                           custom_si_grid=str(model), exotic_ld_direc=str(tmp_path), minmu=0.1, isplots_S4=0,
+                           verbose=False, wave_low=np.array(band_um[0]), wave_hi=np.array(band_um[1]), nspecchan=1)
+    spec = SimpleNamespace(wave_1d=SimpleNamespace(attrs={"wave_units": "microns"}))
+    log = SimpleNamespace(writelog=lambda *_a, **_k: None)
+    a, b = band_um[0][0] * 1e4, band_um[1][0] * 1e4
+    lo, hi = np.clip(wave_aa - half_aa, a, b), np.clip(wave_aa + half_aa, a, b)
+    weight = (hi - lo) * tp(0.5 * (lo + hi))  # exact for a linear throughput
+    exact = np.sum(u * weight) / np.sum(weight)
+    monkeypatch.setattr(StellarLimbDarkening, "_integrate_I_mu", StellarLimbDarkening._integrate_I_mu)  # restored
+    assert generate_LD.exotic_ld(meta, spec, log)[0][0, 0] - exact > 0.05  # as shipped: 0.4941 against 0.4351
+    reduce.repair_ld_integration()
+    assert generate_LD.exotic_ld(meta, spec, log)[0][0, 0] == pytest.approx(exact, abs=1e-9)
+
+
+def test_stage4_runs_eureka_with_both_limb_darkening_repairs(tmp_path, monkeypatch):
+    """Eureka!'s Stage 4, called by run_stage, finds both limb-darkening repairs installed."""
+    from eureka.S4_generate_lightcurves import s4_genLC  # noqa: PLC0415  (Stage 4 itself, imported by run_stage)
+
+    monkeypatch.setattr(generate_LD, "exotic_ld", generate_LD.exotic_ld)  # both restored after the test
+    monkeypatch.setattr(StellarLimbDarkening, "_integrate_I_mu", StellarLimbDarkening._integrate_I_mu)
+
+    def installed():
+        return (getattr(generate_LD.exotic_ld, "own_bands", False),
+                getattr(StellarLimbDarkening._integrate_I_mu, "whole_band", False))
+
+    assert installed() == (False, False)
+    seen = []
+    s = {"mode": "SOSS", "not_compared": "", "exotic_ld_direc": str(tmp_path), "feh": 0.0, "teff": 5000,
+         "logg": 4.5, "ld_mode": "JWST_NIRISS_SOSSo1", "label": "test_order1", "eureka_repairs": False}
+    monkeypatch.setattr(s4_genLC, "genlc", lambda *_a, **_k: seen.append(installed()))
+    monkeypatch.setattr(reduce, "load_settings", lambda _t, _det: s)
+    monkeypatch.setattr(reduce, "topdir_of", lambda _t: tmp_path)
+    monkeypatch.setattr(reduce.subprocess, "run", lambda *_a, **_k: None)  # the model prefetch
+    monkeypatch.setattr(reduce, "render", lambda *_a: None)
+    monkeypatch.setattr(reduce, "check_ld_rows", lambda *_a: None)
+    reduce.run_stage("Test-1b", "order1", 4, "sci")
+    assert seen == [(True, True)]
+
+
 def test_a_bin_far_from_every_model_row_is_refused(tmp_path):
     """MPS-ATLAS has no row between 10.02 and 20 um: a bin there would take the 10.02 um limb darkening."""
     rows_um = np.concatenate([np.arange(2.8, 10.03, 0.02), [20.0]])

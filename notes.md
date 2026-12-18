@@ -242,8 +242,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     100 ppm. Other grids with bands off by more than rounding: TOI-1130b G395H (0.95-1.08 times; an outside
     review measured at most 0.43 ppm), WASP-107b G395H (up to 2.0 times, 4 bins), WASP-107b MIRI (1 bin),
     WASP-127b (overlaps, down to 0.65). No published result is known to be affected.
-  - Worked: `reduce.py` `repair_ld_bands` (every Stage 4; commit `cf32f25`) computes each bin as its own grid;
-    an outside review found the six coefficient arrays bit-identical on sampled contiguous SOSS and G395H grids.
+  - Worked: `repair_ld_bands` (now in `ld_repairs.py`; every Stage 4; commit `cf32f25`) computes each bin as its
+    own grid; an outside review found the six coefficient arrays bit-identical on sampled contiguous SOSS and
+    G395H grids.
     Science grids were contiguous before (the driver refused a gap), so no science spectrum changes; the
     comparison spectra of the grids above move by a few ppm when rerun. Test: `test_driver.py`
     `test_limb_darkening_of_a_bin_before_a_gap_is_its_own`.
@@ -1843,8 +1844,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     The written model equals ExoTiC-LD's public trilinear interpolation (a driver test); its coefficients
     equal the grid study's to 1e-8; all 13 hosts are written and a star off the grid is refused. A band with
     no row within 0.025 um of its centre is refused; the largest distance in the current bins is 0.01 um.
-  - Verdict: WORKED. A is kept for G395: it is what every reduction with ExoTiC-LD does, and B and C have no
-    published use. Known cost: up to 20 ppm in HAT-P-30b's 3.29 um bin.
+  - Superseded verdict: WORKED; A was kept for G395, as what every reduction with ExoTiC-LD does (B and C had no
+    published use), with a known cost of up to 20 ppm in HAT-P-30b's 3.29 um bin. Every band is now integrated
+    whole with each row held over its interval, C done exactly ("Limb darkening: model rows per band on the SOSS
+    and MIRI LRS bins", the adopted verdict).
 - **Limb darkening: model rows per band on the NIRCam bins** [M,
   `records/reduction_checks/ld_grids/band_rows_nircam/`: `stagger_truth_nircam.py` (a copy of the G395 test with
   Eureka!'s F444W throughput extension, the driver's row-distance guard and a per-band table), `make_bins.py`,
@@ -1864,8 +1867,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     WASP-80b (Stagger has no dwarf node below 4500 K). Against the 5000 K node WASP-80b's errors are 15 to 29 %
     smaller, so its real errors are likely larger than measured: about 17 ppm on the science bins [E, two
     nodes].
-  - Verdict: WORKED. A is kept for NIRCam, as for G395: one method for every planet. Known cost: WASP-80b
-    F444W, about 0.3 of a bin error in its worst science bin.
+  - Superseded verdict: WORKED; A was kept for NIRCam, as for G395, with a known cost of about 0.3 of a bin error
+    in WASP-80b F444W's worst science bin. Every band is now integrated whole ("Limb darkening: model rows per band
+    on the SOSS and MIRI LRS bins"); it moves the NIRCam science bins by up to 11.1 ppm (F322W2) and 5.5 ppm
+    (F444W), both WASP-80b. This test was not rerun on the repaired integration.
 - **Limb darkening: model rows per band on the SOSS and MIRI LRS bins** [M,
   `records/reduction_checks/ld_band_soss_miri/`: `ld_band_test.py`, `ld_band_test.log`, `ld_band_test.csv`]. The
   known-answer test for the 6 SOSS visits (both orders; WASP-166b order 1 only) and the 5 MIRI LRS visits of
@@ -1899,10 +1904,60 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     NIRCam test found WASP-80b's errors 15 to 29 % smaller against a hotter node). The G395 and NIRCam numbers
     leave out the throughput term, since their truth carried it too [I]; their science bins span 6 to 20
     throughput samples, against 2 for the bluest SOSS bins.
-  - Verdict: MIRI LRS WORKED, every bin under 0.1 of its error: settled. SOSS FAILED the 0.1 bar, and no tested
-    integration of the MPS-ATLAS rows passes it. Decided (the recommendation): keep ExoTiC-LD's own integration,
-    the field's tool, as for G395 and NIRCam, with the cost stated (up to 0.82 of a bin error, at Ca II 0.854 um);
-    the throughput repair is not applied.
+  - Superseded verdict: MIRI LRS worked, every bin under 0.1 of its error; SOSS failed the 0.1 bar, and
+    ExoTiC-LD's own integration was kept with its cost stated (up to 0.82 of a bin error, at Ca II 0.854 um), the
+    throughput repair not applied. Replaced by the whole-band integration below.
+  - **Whole-band integration, rows held over their intervals** [M,
+    `records/reduction_checks/ld_band_soss_miri/step_repair/`: `soss_ld_check.py` with `ld_patch.py` (the
+    same-model study, `logs/soss_ld_check.csv`), `soss_miri_step.py`, `g395_step.py`, `g395_tie.py`,
+    `driver_path_step.py`, `driver_path_summary.py`, `edges_compare.py`, `guard_check.py`, `step_vs_mid.py`,
+    `linear_repair.py` (the first, linear version), `review_brute.py`, `review_stagger_spot.py`, `orbits/`,
+    `logs/`]. `ld_repairs.py` `repair_ld_integration`
+    replaces ExoTiC-LD's `_integrate_I_mu`. Each MPS-ATLAS row is the mean over one Kurucz interval, so it is held
+    constant over that interval; the throughput is linear on its whole file and zero outside it, as in ExoTiC-LD;
+    the band is integrated whole, exactly (the trapezoid rule on the union of the band ends, the throughput
+    samples and the interval edges).
+    - Interval edges: built outward from one edge at 9000 A (between the 8990 and 9010 A rows, where the rows are
+      20 A apart and each edge is a midpoint), each row the centre of its interval. They bracket every row from
+      0.365 um up and fall on 1.0, 1.455, 1.459, 1.465, 1.6, 3.2 and 6.4 um, where the spacing changes. Midpoints
+      between rows miss those edges (by 7.5 A at 1.0 um, 12.5 A at 1.6 um, 25 A at 3.2 um, 50 A at 6.4 um) and
+      do not centre the rows there, so the anchored edges are used. A band below 0.37 um or past 10.04 um, or on a
+      model that lacks the rows down to 9000 A, is refused [`logs/edges_compare.log`, `logs/guard_check.log`]. On
+      the survey's bins the two edge choices differ by at most 0.75 ppm (SOSS), 0.15 ppm (G395) and 0.00 ppm
+      (MIRI LRS) [`logs/step_vs_mid.log`].
+    - Same-model test: the truth is the host's own MPS-ATLAS model integrated exactly over each bin, its rows
+      held over these intervals; depth errors on each visit's window, Rp and a line free; bin errors as above
+      [E]. ExoTiC-LD 3.2.1 cuts the model rows as it cuts the throughput (`errors_found.md` item 23): the
+      0.850-0.859 um SOSS science bin keeps 37.4 % of its width (the least on a SOSS science bin 19 %, on a
+      published bin 13 %). Shipped: up to +86.7 ppm, 1.42 bin errors (WASP-107b order 1, 0.854 um); 43 of 859
+      SOSS science bins and 53 of 1051 published bins over 0.1; MIRI LRS at most 0.036 [`logs/soss_ld_check.csv`,
+      `logs/soss_miri_step.log`].
+    - Against Stagger: the truth is the nearest node at full resolution, integrated exactly over each bin; the
+      integrations read that node averaged over the MPS-ATLAS intervals, so what is left is what the coarse rows
+      lose. SOSS science bins: worst 17.0 ppm, 0.48 bin errors (WASP-107b order 1, 1.496 um), 35 of 859 over 0.1,
+      against 61.2 ppm (1.00) and 63 shipped. MIRI LRS: 0.8 against 1.5 ppm. G395 science bins (ten visits):
+      worst 5.5 ppm (HAT-P-12b NRS1, 3.296 um) against 20.0 ppm shipped (HAT-P-30b NRS1, 3.288 um); in the SO2
+      band 1.66 ppm (HAT-P-30b NRS2, 4.039 um) against 2.54 shipped (HAT-P-12b NRS1, 4.067 um) and 5.52 for the
+      rows read as points joined linearly (the first version); rms per detector 0.02-1.81 against 0.05-4.43 ppm
+      [`logs/soss_miri_step.log`, `logs/g395_step.log`; `logs/g395_tie.log` ties this G395 truth to the first
+      test's].
+    - Limitation, stated and kept: the SOSS remainder of about 17 ppm is the limit of the model's coarse rows
+      (0.002 um apart below 1.0 um, 0.005 um to 1.6 um) [I]: the linear version and midpoint edges leave the same
+      (16.98 and 17.02 ppm). Averaging Stagger by integral means in place of sample means gives 16.75 ppm in that
+      bin [`logs/review_stagger_spot.log`].
+    - Moves from shipped, through the driver's Stage 4 path (Eureka! `generate_LD` with both repairs) on every
+      visit of `targets.toml`, a symmetric +-0.15 d fit [`logs/driver_path_step.csv`,
+      `logs/driver_path_summary.log`]: science bins up to -80.4 ppm (WASP-107b SOSS order 1, 0.854 um) and -61.4
+      ppm (HAT-P-12b SOSS order 1, 0.854 um); G395H 17.7 ppm (HAT-P-30b NRS1, 3.29 um); F322W2 11.1 and F444W
+      5.5 ppm (both WASP-80b); G395M 3.0; MIRI LRS 2.6; white light 1.25 ppm or less. Published grids: SOSS up to
+      57.1 ppm (WASP-96b order 2, 0.658 um), F322W2 31.1 ppm. The first band of two published G395M grids
+      (HAT-P-12b and WASP-166b NRS1) lies below the throughput file and is refused, as shipped.
+    - Tests: `test_limb_darkening_band_is_integrated_whole` (a known answer across the 1.0 um spacing change; as
+      shipped 0.494 against 0.435) and `test_stage4_runs_eureka_with_both_limb_darkening_repairs` (fails with
+      either call removed from `run_stage`).
+  - Verdict: WORKED, adopted for every mode (one method): `ld_repairs.py` `repair_ld_integration`, every Stage 4.
+    Limb darkening stays fixed at MPS-ATLAS set 1. Limitation stated: the coarse rows leave up to 0.48 of a SOSS
+    bin error against Stagger. Stage 4-5 products made before this change predate the repair.
 - **MAST product sizes of reprocessed files** [M, `records/reduction_checks/mast_size_mismatch/`]. The MAST product
   list gives 1284603840 bytes for `jw01185002001_04103_00001-seg006_nrcalong_uncal.fits` and `-seg007_` (WASP-80b
   F322W2); MAST's server sends 1284606720 (its Content-Length and ETag), one FITS block (2880 bytes) more, in 9
@@ -2278,7 +2333,9 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   [M]. It first recommended interpolating the rows in wavelength before any refit. REAL as an issue; that fix
   was tested against a known answer and NOT ADOPTED: it is worse in the SO2 band ("Limb darkening: model rows
   per band"). After the test the review recommended ExoTiC-LD's integration unchanged for G395, with a
-  coverage guard (medium-high confidence). Done: the guard is `check_ld_rows` in `reduce.py`.
+  coverage guard (medium-high confidence). Done: the guard is `check_ld_rows` in `reduce.py`. Superseded later:
+  every band is integrated whole, each row held over its interval ("Limb darkening: model rows per band on the
+  SOSS and MIRI LRS bins").
 - The review reran the test with wavelength-weighted averages, corrected interval edges, the throughput
   extension and a fitted baseline, over 596 channels: rms 1.63 (A), 1.02 (B), 0.88 ppm (C); largest 19.0,
   8.4, 8.7; largest in the SO2 band 3.48, 5.81, 2.45 [I, the review's numbers]. SETTLED: same ranking.
@@ -2292,7 +2349,20 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   answer A's largest error there is 20.6 ppm and B's 15.0 ("Limb darkening: model rows per band on the NIRCam
   bins"). A is kept.
 - If held intervals (C) were ever used: widths 100 A below 3.2 um, 200 A to 6.4 um, 400 A to 10.02 um, and
-  no interpolation across 10.02 to 20 um [I]. Not used.
+  no interpolation across 10.02 to 20 um [I]. Used since, in the whole-band integration, with no row used past
+  10.04 um.
+
+#### Whole-band limb-darkening integration (independent review of the change; scripts in the record)
+
+- The integration is right: on eight real bins (SOSS, G395H and MIRI LRS, across the 1.0 and 6.4 um spacing
+  changes) the driver's I(mu) equals a 10^6-point brute-force integral of the rows held over the same intervals
+  to 7e-9, and its coefficients to 7e-8 (1.7e-6 and 2e-6 when the brute force takes midpoint edges) [M,
+  `records/reduction_checks/ld_band_soss_miri/step_repair/review_brute.py`, `logs/review_brute.log`]. SETTLED.
+- The SOSS remainder against Stagger depends on how Stagger is averaged to the rows: 17.02 ppm with sample means
+  (the record's), 16.75 ppm with integral means [M, `review_stagger_spot.py`]. REAL, small: the limitation is
+  stated as about 17 ppm.
+- No test showed that Stage 4 applies the repair: deleting the call passed every test. REAL; fixed by
+  `test_stage4_runs_eureka_with_both_limb_darkening_repairs`.
 
 #### Raw-ramp injection tool and test design (no review file saved)
 
