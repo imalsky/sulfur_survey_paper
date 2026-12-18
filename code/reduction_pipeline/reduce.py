@@ -57,8 +57,8 @@ CHAIN_GATED = {"white": ("rp", "t0", "a", "inc"), "white_fixed_orbit": ("rp",), 
 S5_NCHUNK = 32  # fixed, so the channel-to-seed mapping does not depend on which CPUs the queue gives a target
 STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once that run has finished
 # Each mode's Stage 1-3 revision is `stage3_revision` in targets.toml [defaults.<mode>]: raise it with every change
-# to that mode's Stages 1-3 (a setting or a repair). Kept Stage 3 output of another revision is refused, so no
-# spectrum is built on it. Settings given as paths are relative to the paper folder (PATH_KEYS).
+# that alters that mode's Stage 3 products (a setting or a repair). Kept Stage 3 output of another revision is
+# refused, so no spectrum is built on it. Settings given as paths are relative to the paper folder (PATH_KEYS).
 PATH_KEYS = ("exotic_ld_direc", "sci_bins", "pub_file")
 # A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column and of
 # the column on each side (notes.md "Our first six reductions: two outlier bins").

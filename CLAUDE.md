@@ -87,8 +87,9 @@ Logs, saved control files and JSON results written before this layout name the o
   deleted), `.done`, `.failed`. The queue clears every marker except `.done` at startup. To redo a target, delete
   its markers. A target whose Stage 3 output is kept, and was made at its mode's `stage3_revision`, resumes at
   Stage 4; older Stage 3 output is refused and the target starts from raw data. Raise a mode's `stage3_revision`
-  (targets.toml `[defaults.<mode>]`) with every change that alters a visit's Stage 1-3 output; a change that leaves
-  every existing visit's Stage 1-3 inputs byte-identical (a new subarray path, say) does not raise it.
+  (targets.toml `[defaults.<mode>]`) with every change that alters a visit's Stage 3 products (spectra, errors,
+  masks, positions); a change shown to leave them identical (a new subarray path, a header-only keyword) does not
+  raise it.
 - Never edit `queue.sh` or another script while a unit runs it (bash reads a script as it runs). Runs outside the
   queue use a frozen copy of the code: `git archive <commit> code | tar -x -C scratch/frozen/<commit>`, with `data`
   and `records` links to this folder, so the code can be edited, tested and committed while they run. Run work in

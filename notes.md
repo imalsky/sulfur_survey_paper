@@ -1135,14 +1135,17 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     released in v0.10). On the record's Stage 3 spectra the two recipes give 3635.69 and 4092.77 ppm [M]. A
     summary MAD from a log older than v0.10 is not comparable with a 1.4 one; the per-channel values are.
 - **NIRCam settings against the published baseline** [M, frozen driver copy whose Stage 4 matches production bit
-  for bit on WASP-39b, HD 209458b and HD 189733b]. Verdict: `maxiters` 20 and `skip_srctype` True adopted (no
-  change); `box_width` 5, `lsq_tol` 1e-6 and `bg_thresh` [5,5] / `window_len` 13 kept.
+  for bit on HD 209458b (`h209_clip.log`; no such check is logged for WASP-39b or HD 189733b)]. Verdict:
+  `maxiters` 20 and `skip_srctype` True adopted (no change); `box_width` 5, `lsq_tol` 1e-6 and `bg_thresh`
+  [5,5] / `window_len` 13 kept.
   - `maxiters` 20 (from 10): light curves and clip masks identical on WASP-39b and HD 209458b; no NIRCam Stage 4
     log reached 10 passes, so F444W is unchanged by that log check [I].
   - `box_width` 20 (from 5): moves three WASP-39b bins by -51, +22 and +17 ppm (-0.55, +0.27, +0.17 of an error)
     and the pass bar still passes. Box 5 clips the largest residual of each (4.2-5.7 sigma); a 20-point box spans
-    27 min at 80.8 s and smears the contacts. On HD 189733b box 5 keeps one +4.7e3 ppm point (about 0.17 of an
-    error [E]). Kept at 5 for one rule across NIRSpec and NIRCam.
+    27 min at 80.8 s and smears the contacts. On HD 189733b (2-3 s cadence) box 5 keeps one point at mid-ingress whose
+    excess over the transit is about 4e3 ppm: about 1.6 ppm in depth, 0.06 of an error [E, review]. Box 5 is
+    less sensitive at fast cadence (a lone spike must reach about 5.6 sigma against 5.1 at box 20, since the box
+    mean holds the point). Kept at 5 for one rule across NIRSpec and NIRCam; the effect is small either way.
   - `skip_srctype` True: Stage 2 arrays and Stage 3 output identical on one HD 189733b segment; only header entries
     change, so `stage3_revision` is not raised. `skip_bkg_subtract` is inert (jwst skips the step with no
     background exposures).
@@ -1973,6 +1976,19 @@ Contents from each record's page or description only [I].
 - VR is the vulcan-retrieval repository. A number here is [I] unless a tracked log is named.
 
 ### Outside reviews: reductions
+
+#### NIRCam settings `skip_srctype` and `maxiters` 20 (commit `33f94db`; one Claude reviewer, Codex out of credits)
+
+- `skip_srctype` is inert while photom and extract_1d stay skipped (jwst `calwebb_spec2.py` runs flat and extract_2d
+  before srctype; only photom reads the type; Eureka! never reads it). REAL: holds only with `skip_photom True`.
+- Not raising the Stage 3 revision: the code comments said "every change to Stages 1-3", CLAUDE.md "a change that
+  alters the output"; Stage 2 headers change. REAL wording conflict: the rule now names the Stage 3 products.
+- `maxiters` also sets the inner astropy clip and the column search; the column search finds the same 28 columns
+  on HD 189733b F444W at 10, 20 and 1000, and the 8 NIRCam light curves take no further clip. REAL, no change.
+- `box_width` 5 is argued from WASP-39b (80.8 s) only; at 2-3 s cadence box 20 smears nothing and box 5 is less
+  sensitive. REAL, kept (small either way). A box set as a fixed time is an idea, not adopted (no precedent seen).
+- The HD 189733b size (0.17 of an error) took the point's ingress position as its excess. REAL: about 0.06,
+  corrected. The bit-for-bit claim held for HD 209458b only. REAL: corrected.
 
 #### Spot windows of WASP-80b and WASP-107b (Codex, sol, high; acted on in this commit)
 
