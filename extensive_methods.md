@@ -654,8 +654,11 @@
   every MIRI visit.
   - What our own products show (`notes.md` "MIRI LRS past 10 um: the WASP-39b drop"): the background's early
     ramp turns at detector row 218 (10.55 um, the shadowed region) in all three in-house visits; the WASP-39b step
-    starts at row 242 (10.0 um) and is in all three published reductions and ours; 10.0-10.5 um sits within 1.5 %
-    of the depth in five other planets' published spectra. The cause of the WASP-39b step is not known.
+    starts at row 242 (10.0 um) and is in all three published reductions and ours; 10.0-10.5 um sits within 1.5 % of
+    the depth in five other planets' published spectra. The cause of the WASP-39b step is not known. Ruled out so far:
+    Eureka! Stage 3 and the fit (an injected step is recovered), one half of the visit; no sign of a count-level cause
+    or of a feature in the Stage 1 reference files; WASP-80b shows a smaller step at the same row. Group trimming is
+    not tested.
   - Passing means, by the audit: injected smooth and stepped spectra come back with no step made by the
     reduction; the spectrum agrees with the published ones after one overall offset; the bins past 10 um stay
     stable under the changes the tests make; their residual noise matches the quoted errors. A poor fit of an

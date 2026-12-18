@@ -1218,8 +1218,30 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     +- 419 ppm). Ruled out: odd-even rows, low flux (HAT-P-12b crosses the same ratio with no drop), the
     shadowed region (23 rows redder), circumstellar emission (would need 4.7 % extra flux; +0.1 % seen), the
     wavelength map and flux calibration. Five other planets' spectra stay within 1.5 % of the depth at
-    10.0-10.5 um; WASP-17b -3.1 % (1.8 errors). Not tested: the glow artifact, an injected step, the
-    brighter-fatter linearity file. Cause unknown.
+    10.0-10.5 um; WASP-17b -3.1 % (1.8 errors).
+  - Second trace [M, the same folder: `scripts/inject.py`, `inj_analysis.py`, `s3_splits.py`, `blocks.py`,
+    `counts.py`; `logs/inj_recovery.log`, `s3_splits.log`, `blocks.log`, `counts.log`, `refscan.csv`]:
+    - Eureka! Stage 3 and our fit make no step. Spectra injected into our calints and run through Stage 3 come
+      back with 10-11 minus 9-10 um of +282.7 ppm against +280.2 injected (smooth) and -994.4 against -978.0
+      (a step at 10.0 um); per bin, recovered minus expected is 25-28 ppm rms, at most 49 ppm (bin errors
+      73-973 ppm). The test cannot see dilution by a background residual or anything made in Stage 1.
+    - The step is in both halves of the visit (-1237 +- 581, -1370 +- 595 ppm) and in odd and even integrations
+      (-800 +- 286, -1169 +- 291 ppm).
+    - No count-level explanation: the counts and the background per pixel rise smoothly across row 242. Across
+      row 242 (24 rows each side, % of the depth), WASP-39b gives -3.8 +- 1.3, WASP-80b -1.16 +- 0.36 (a smaller
+      step at the same row, 3 sigma), HAT-P-12b -0.7 +- 1.4. HAT-P-12b and WASP-80b at the rows that match
+      WASP-39b's counts per integration or per group lie 1.6 to 4.1 sigma from WASP-39b.
+    - No brighter-fatter sign: the per-column step is negative in the core and every wing, with no aperture
+      dependence. No Stage 1 reference file has a feature at row 242 (CRDS context 1535): linearity 0032 is the
+      same in every pixel, reset 0080 is all zeros, dark 0102 changes the trace slope by about 0.2 % of the
+      aperture flux (4.6 % needed), gain 0042 is flat. CRDS has no brighter-fatter MIRI linearity file.
+    - Group trimming was not rerun (the uncal files are deleted). The three published reductions trim groups
+      differently (Eureka! drops the last group, Tiberius keeps all, SPARTA drops the first 5 and the last) and
+      all show the step.
+    - Literature since 2024: no explanation found (Calamari et al. 2026, arXiv:2603.12479: "remains
+      unexplained").
+  - Verdict on the step at 10.0 um: unexplained. Not tested: group trimming, a brighter-fatter correction, a
+    background residual diluting the star, the glow artifact.
 - **MIRI pilot: WASP-39b LRS (2783/1) from raw data against the record of Powell et al. 2024 (Zenodo
   10055845)** [M, `records/reduction_checks/baseline_miri/pilot_w39/`: `scripts/`, `logs/`; the fit tables
   stay in the work folder].

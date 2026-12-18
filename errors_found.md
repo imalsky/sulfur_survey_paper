@@ -569,8 +569,12 @@ issue trackers"; not re-read].
 ## Not explained yet (not known to be errors)
 
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
-  reductions and in ours (-978 +- 205 ppm in ours), not in five other planets; cause unknown (`notes.md` "MIRI
-  LRS past 10 um: the WASP-39b drop"). The survey fits MIRI from 5.0 to 10.0 um only.
+  reductions and in ours (-978 +- 205 ppm in ours), not in five other planets. Ruled out: Eureka! Stage 3 and our fit
+  (an injected step comes back at -994 against -978 ppm), one half of the visit or one parity of integrations. No sign
+  of a count-level or brighter-fatter cause, or of a feature in the Stage 1 reference files. WASP-80b shows a smaller
+  step at the same row (-1.16 +- 0.36 % of the depth, against -3.8 +- 1.3 % for WASP-39b). Not tested: group trimming
+  (the three published reductions trim differently and all show it). Cause unknown (`notes.md` "MIRI LRS past 10 um:
+  the WASP-39b drop"). The survey fits MIRI from 5.0 to 10.0 um only.
 - **WASP-96b:** the paper's own two reductions differ by more than our pass bar allows (error ratios 1.45 and
   1.60). Our offsets against its table are traced in `notes.md` "WASP-96b G395H offsets" (item 25 is part).
 - **Steps at file boundaries:** cutting one visit into files another way changes the summed light curve by
