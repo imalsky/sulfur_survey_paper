@@ -1,0 +1,40 @@
+== WASP-15b nrs1 sci: asis vs production max abs diff 0
+white: rms change 3.67 ppm; depth change -0.16 ppm = -0.013 sigma (white rp error 6.51e-05)
+ch 7 2.9620-2.9916 um: rp 0.092759 -> 0.092737; depth change -4.1 ppm; bin rp error 2.48e-04 (Stage 5; lsq 2.50e-04) (depth error 46 ppm); change -0.088 sigma; masked points 0 -> 0
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/mad_before_mask/compare_ab.py", line 118, in <module>
+    main(*sys.argv[1:4])
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/mad_before_mask/compare_ab.py", line 85, in main
+    orb = white_orbit(a["time"], a["flux_white"], a["err_white"], a["mask_white"], toml[target],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/mad_before_mask/compare_ab.py", line 68, in white_orbit
+    r = least_squares(resid, [t0, s["a_rs"], s["inc"], s["rp_rs"], np.median(f), 0.0],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/scipy/_lib/_util.py", line 717, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/scipy/optimize/_lsq/least_squares.py", line 901, in least_squares
+    raise ValueError("Initial guess is outside of provided bounds")
+ValueError: Initial guess is outside of provided bounds
+== HD189733b_F444W nrcalong sci: asis vs production max abs diff 0
+white: rms change 3.66 ppm; depth change -0.17 ppm = -0.008 sigma (white rp error 6.85e-05)
+ch 13 4.4300-4.4746 um: rp 0.156514 -> 0.156511; depth change -1.0 ppm; bin rp error 8.88e-05 (Stage 5; lsq 7.86e-05) (depth error 28 ppm); change -0.037 sigma; masked points 0 -> 0
+== WASP-39b_F322W2 nrcalong pub: asis vs production max abs diff 0
+white: rms change 1.29 ppm; depth change -0.04 ppm = -0.001 sigma (white rp error 1.61e-04)
+ch 48 3.9520-4.0246 um: rp 0.144620 -> 0.144609; depth change -3.3 ppm; bin rp error 3.49e-04 (lsq, residual-scaled; lsq 3.49e-04) (depth error 101 ppm); change -0.033 sigma; masked points 1 -> 1
+no orbit.json: white-light lsq orbit {'time_offset': 59820.0, 't0_bmjd': 59820.937720855814, 'a_rs': 8.923408870910587, 'inc': 85.76811355360587, 'rp': 0.1556077781910686}
+== HD189733b_F322W2 nrcalong sci: asis vs production max abs diff 0
+white: rms change 3.59 ppm; depth change +0.34 ppm = +0.025 sigma (white rp error 4.38e-05)
+ch 2 2.4995-2.5246 um: rp 0.155622 -> 0.155635; depth change +4.1 ppm; bin rp error 8.59e-05 (lsq, residual-scaled; lsq 8.59e-05) (depth error 27 ppm); change +0.154 sigma; masked points 0 -> 0
+ch 29 3.2743-3.3072 um: rp 0.155427 -> 0.155460; depth change +10.1 ppm; bin rp error 6.36e-05 (lsq, residual-scaled; lsq 6.36e-05) (depth error 20 ppm); change +0.513 sigma; masked points 0 -> 0
+== WASP-15b nrs1 pub: asis vs production max abs diff 0
+white: rms change 3.67 ppm; depth change -0.16 ppm = -0.013 sigma (white rp error 6.51e-05)
+ch 7 2.9620-2.9916 um: rp 0.092759 -> 0.092737; depth change -4.1 ppm; bin rp error 2.48e-04 (Stage 5; lsq 2.50e-04) (depth error 46 ppm); change -0.088 sigma; masked points 0 -> 0
+no orbit.json: white-light lsq orbit {'time_offset': 59820.0, 't0_bmjd': 59820.93772115033, 'a_rs': 8.924285984127375, 'inc': 85.76911144423539, 'rp': 0.15559667023441273}
+== HD189733b_F322W2 nrcalong pub: asis vs production max abs diff 0
+white: rms change 4.44 ppm; depth change +0.29 ppm = +0.021 sigma (white rp error 4.39e-05)
+ch 2 2.5000-2.5500 um: rp 0.155746 -> 0.155756; depth change +3.0 ppm; bin rp error 7.11e-05 (lsq, residual-scaled; lsq 7.11e-05) (depth error 22 ppm); change +0.135 sigma; masked points 0 -> 0
+ch 13 3.0500-3.1000 um: rp 0.155969 -> 0.155973; depth change +1.5 ppm; bin rp error 5.94e-05 (lsq, residual-scaled; lsq 5.94e-05) (depth error 19 ppm); change +0.081 sigma; masked points 0 -> 0
+ch 17 3.2500-3.3000 um: rp 0.155424 -> 0.155446; depth change +6.8 ppm; bin rp error 5.86e-05 (lsq, residual-scaled; lsq 5.86e-05) (depth error 18 ppm); change +0.374 sigma; masked points 0 -> 0
+== WASP-39b_SOSS order1 sci: asis vs production max abs diff 0
+white: rms change 0.00 ppm; depth change +0.00 ppm = +0.000 sigma (white rp error 5.18e-05)
