@@ -76,9 +76,11 @@ removed planets are deleted.
     and WASP-166b, which still fix it, when their spectra are accepted; paired fits that show the cost.
 19. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
-20. **Visit-audit driver edits, what is left:** Stage 4-5 reruns of the changed visits (reviewed); [decision]
-    the provisional TOI-1130b SOSS step (217 on BMJD_TDB, 240 on UTC; white-light peak 3.1 at 237); WASP-96b SOSS field-star dilution
-    (a per-wavelength subtraction, Radica et al. 2023 Section 2.2.4) left uncorrected; SUBSTRIP96 for WASP-166b SOSS.
+20. **Visit-audit driver edits, what is left:** Stage 4-5 reruns of the changed visits (reviewed); WASP-96b SOSS
+    field-star dilution (a per-wavelength subtraction, Radica et al. 2023 Section 2.2.4; check whether exoTEDRF
+    has it) left uncorrected; SUBSTRIP96 for WASP-166b SOSS. The TOI-1130b SOSS step stays at integration 217:
+    the paper's MJD read as BMJD_TDB, as JWST light-curve times are; the white-light statistic there (3.1, peak
+    at 237) is below the screen's 7 and cannot place it.
 21. **NIRCam wavelength solution:** Zhang et al. 2025 report a 30 nm error in solutions before Sept 2023, which the
     Fu, Xue and Bell references predate; measure the shift of their bins against ours before those comparisons.
 22. **WASP-80b:** a spot-window rule for F444W and MIRI (inputs on disk: Zenodo 24953069, 25105532) and the
