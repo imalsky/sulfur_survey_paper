@@ -77,14 +77,9 @@ removed planets are deleted.
     and WASP-166b, which still fix it, when their spectra are accepted; paired fits that show the cost.
 19. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
-20. **Driver edits waiting for the HAT-P-12b SOSS test to end** (visit audits, `scratch/visit_audit/`): MIRI
-    `pub_file` to the four `*_pinned.csv`; HD 189733b to `F322W2_Zhang.csv`/`F444W_Zhang.csv`; HAT-P-1b target and
-    manifest row; a tilt step allowed with a start trim (TOI-1130b SOSS kink); no WASP-96b SOSS step, its two
-    field-star dilutions; TOI-1130b 3385/3 excluded; SUBSTRIP96 for WASP-166b SOSS; WASP-107b F444W cut at 4.998 um
-    and integrations 475-490 masked; HD 189733b F322W2 spot window at Fu et al.'s integrations 6500-7200; GJ 3470b
-    label (Pegasus); WASP-127b off `reduce=yes`; WASP-80b F322W2 to `F322W2_Triantafillides.csv`;
-    GJ 3470b F322W2 rows 130-140 masked (a background star, Beatty et al. 2024); WASP-107b G395H spot window BMJD
-    60118.457274-60118.466711 (`records/reduction_checks/wasp107b_spot_window/`, the 1.5x window).
+20. **Visit-audit driver edits, what is left:** a review of the batch, then reruns of the changed visits; [decision]
+    the provisional TOI-1130b SOSS step (integration 217 on BMJD_TDB, 240 on UTC); WASP-96b SOSS field-star dilution
+    (a per-wavelength subtraction, Radica et al. 2023 Section 2.2.4) left uncorrected; SUBSTRIP96 for WASP-166b SOSS.
 21. **NIRCam wavelength solution:** Zhang et al. 2025 report a 30 nm error in solutions before Sept 2023, which the
     Fu, Xue and Bell references predate; measure the shift of their bins against ours before those comparisons.
 22. **WASP-80b:** a spot-window rule for F444W and MIRI (inputs on disk: Zenodo 24953069, 25105532) and the

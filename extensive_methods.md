@@ -309,7 +309,13 @@
     visits are NIRCam and MIRI, and Triantafillides et al. 2026 mask a background star's trace (sec. 3.2.1).
   - WASP-94A: outside; a bright binary companion at 15 arcsec (Neveu-VanMalle et al., arXiv:1409.7566, sec. 2).
   - WASP-96: two field spectra cross the SOSS trace and Radica et al. 2026 correct them (arXiv:2604.05049);
-    none is known for G395H.
+    none is known for G395H. The correction is that of Radica et al. 2023 (arXiv:2305.17001, sec. 2.2.4): a
+    zeroth order near column 790 (about 2.04 um, about 15 columns, about 750 ppm of dilution) is measured by
+    interpolating the trace profile across it; a first-order contaminant (Gaia DR3 4990044874536787328, Teff
+    3900 K) is modelled with a PHOENIX spectrum and dilutes up to about 100 ppm over a wide range. Both are
+    subtracted from every integration's spectrum as a function of wavelength: no single dilution factor, and
+    Zenodo 17065171 holds only the corrected light curves. Our SOSS reduction does not correct it, while the
+    pass-bar reference is corrected.
   - WASP-166: outside; the nearest Gaia DR2 source is 8 arcsec away and 9 mag fainter (Hellier et al.,
     arXiv:1811.05292, sec. 3).
 
