@@ -1133,9 +1133,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
 - **HD 189733b F444W (1633/5) through the driver: stopped at the white-light chain floor** [M,
   `data/inhouse_reductions/HD189733b_F444W/`: `stage_log.jsonl`, `ecf/`; `records/reduction_checks/HD189733b_checks/`:
   `white_chain.py` and `.log` (the fits), `channel_chain.log`, `trial_fit.py` (renders the trials as the driver
-  does), `reference_match.py` and `.log`; the Stage 5 folders are not kept in git]. Known-answer target against Fu
-  et al. 2024 analysis A (`pass_bar_references/HD189733b/F444W_Fu.csv`, 56 bins; it equals their Zenodo record
-  11459715 to 0.05 ppm in depth and error, 4e-6 um in the edges). No spot window: the paper sees no starspot
+  does), `reference_match.py` and `.log`; the Stage 5 folders are not kept in git]. The run below was compared
+  against Fu et al. 2024 analysis A (`pass_bar_references/HD189733b/F444W_Fu.csv`, 56 bins; it equals their Zenodo
+  record 11459715 to 0.05 ppm in depth and error, 4e-6 um in the edges); the reference is now the uncorrected Zhang
+  et al. 2025 spectrum (`F444W_Zhang.csv`, 22 bins of 50 nm, 21 inside the fit band; `extensive_methods.md`
+  "Accepting a spectrum"). No spot window: the paper sees no starspot
   crossing in this visit. Stage 1 at `f9dad58`, the rest at `7feae1e`; nothing between them touches the NIRCam
   path.
   - Stages 1-4 ran on 12 CPUs (`maximum_cores` 12): Stage 1 51.4 min, Stage 2 1.8 min, Stage 3 6.2 min, Stage 4
@@ -2732,7 +2734,8 @@ MIRI LRS (OPEN under todo item 2 unless marked):
   jump 15, background columns 12-22 and 50-68, box of 9; leaf L3 masks both groups, drops 2,000, line plus
   exponential. Zenodo 20089901 `hd209_ExoTiC_tree_four_leaf_spectra.txt`: columns 1, 6, 7, depths as fractions [I].
 - Public timing controls on WASP-39b and HAT-P-12b MIRI (arXiv:2610.19328, repository TTV_JWST_paper): last group
-  masked, RSCD, dark and flat run (`skip_dark_current False`, `skip_flat_field False` in their files [M]), jump 8,
+  masked, dark and flat run, RSCD skipped (`skip_dark_current False`, `skip_flat_field False`, `skip_rscd True` in
+  their files [M]), jump 8,
   `bg_hw` 11, `spec_hw` 5, `p7thresh` 10, trim 50, 4 sigma 20-point
   clip, line plus exponential plus position and width [I]. HAT-P-12b's MIRI reduction is unpublished (Bouwman).
 - Groups: the audit starts with first and last masked, reset on, RSCD off; with 7 groups HD 209458b cannot lose 5.
@@ -2776,7 +2779,8 @@ is named. Each finding is OPEN until the mode is built; the full reviews are not
   in mean and -102 ppm in tilt on F322W2. MEASURED: "Reduction checks: results", "Limb-darkening grid". Xue et
   al. 2024 report a mismatch of 3D-model coefficients on HD 209458b, with no size.
 - `minimum_sigclip_groups 10` (the baseline's value) changes the cosmic-ray method for all of WASP-39b F322W2:
-  its four files hold 91-92 integrations; every other NIRCam visit has 106 or more per file.
+  its four files hold 91-92 integrations; every other NIRCam visit of the first seven has 106 or more per file;
+  WASP-107b F444W (added later) averages 89.
 - WASP-80b F444W: the baseline's three fixed spots overlap the planet from about 0.04 h to 0.93 h after
   mid-transit, in a 2.13 h transit. A mask in time removes most of the egress and weakens that filter's orbit.
 - HD 189733b F322W2 spot crossing: phases -0.0005947 to +0.0068871 (Fu et al. 2024, analyses A and B).
@@ -2812,7 +2816,8 @@ is named. Each finding is OPEN until the mode is built; the full reviews are not
   114, 31 and 7 integrations on the four visits. The settling time constant is about 30 minutes.
 - The pass bar sits inside the published spread: on WASP-39b from 5 to 10 um the published pairs give 0.46
   (Eureka!-SPARTA), 0.59 (Eureka!-Tiberius) and 0.48 (SPARTA-Tiberius); the four published HD 209458b spectra
-  give 0.26 to 0.57. The light-curve match has to carry acceptance.
+  give 0.26 to 0.57. The light-curve match has to carry acceptance. Superseded: MIRI is accepted on the four
+  checks of `compare.py`, as every mode (`extensive_methods.md` "Where a setting comes from").
 - Jump threshold 6 in jwst 2.0.1 is a different algorithm from the baseline's 7: with 100 or more
   integrations in a segment file the step clips across integrations. Segments hold about 198, 2500, 640 and
   116-118 integrations (the last is HAT-P-12b), so the branch must be guarded.
@@ -2882,6 +2887,61 @@ is named. Each finding is OPEN until the mode is built; the full reviews are not
 - The sampler settings in the draft are the record's (20 walkers, 5000 steps); the driver's are 50, 3000.
 - `nfiles 10` depends on machine memory; the driver should refuse a batch smaller than the number of segments.
 - The automatic column rule at 7 sigma misses 2 of the record's 5 hand-listed columns (noisier bins, no bias).
+
+#### NIRCam and MIRI recipes after the first runs
+
+Two independent reviews read the shipped NIRCam grism and MIRI LRS recipes against the code, the records and the
+papers once the first visits had run. A later pass checked each finding against the files. Verdicts: REAL (a defect
+or misstatement not yet recorded), RECORDED (real, already written down as open or unmeasured), SETTLED (the docs
+hold a decision with its reason), WRONG. The full reviews are not kept.
+
+- NIRCam, F444W has no known-answer pass. RECORDED: the HD 189733b F444W run stopped at the white-light chain floor
+  (commit `7ef2df3` changed what the floor gates). The stale "against Fu et al." line in "HD 189733b F444W (1633/5)
+  through the driver" is corrected (the reference is the Zhang et al. 2025 spectrum). OPEN: the rerun.
+- NIRCam, the F322W2 reference is the Carter et al. R = 100 spectrum and not Ahrer et al. REAL (wording); the known
+  answers in "Reduction" are corrected, and the stage-by-stage match stays on the Ahrer et al. control files.
+- NIRCam, "reproduced first, each setting a measured step away" overstates. REAL (wording); "Where a setting comes
+  from" is reworded.
+- NIRCam, the 1/f steps of the visit papers, the 30 min start trim, and the trace-position, width and quadratic
+  terms are not used. SETTLED ("Data", "Light curves"); sizes are measured on the pilot only.
+- NIRCam, the jump threshold depends on the branch. Partly REAL: WASP-107b F444W averages 89 integrations a file, so
+  the two-point method applies on at least one of its files; the notes entry and the table row are corrected. Fu et
+  al.'s jump-off setting on HD 189733b is RECORDED, unmeasured.
+- NIRCam, aperture, clipping and hand masks. SETTLED. OPEN: the reconciliation with the records' hand masks for
+  WASP-80b NIRCam, WASP-107b and Xue et al.'s five channels.
+- NIRCam, the WASP-80b F444W spot mask removes 58.4 min of the transit (46 %). The choice is SETTLED; the wording
+  was REAL and now states the sizes. OPEN: the effect on the orbit, and a mask against the paper's spot model.
+- NIRCam, fixed limb darkening, and a band-integration test that covers seven visits. SETTLED and RECORDED; the gap
+  is REAL. OPEN: the band test on WASP-107b and GJ 3470b.
+- NIRCam, the release guard did not cover NIRCam, and `nfiles` is a ceiling. REAL: the guard is patched in commit
+  `1d02cd8` (every Eureka! step of every mode refuses another release, with a test); the two `nfiles` table rows
+  are reworded.
+- NIRCam, `poly_wavelength` "in every public file". REAL: the ERS WASP-39b file leaves the key out; the F444W
+  stellar-line check was both owed and done. Both corrected; the stellar-line check is owed. The HD 209458b "1 bin
+  cut" was stale (the re-placed grid keeps all 25): corrected.
+- NIRCam, the inferred column correspondence of the comparison references. RECORDED; no change.
+- NIRCam, GJ 3470b `_R100` file names hold 0.015 um bins. REAL (naming): stated in "What the papers on each planet
+  did". The rename is the maintainer's call.
+- MIRI, the rule in `methods.md` ("accepted on the light-curve match") against the four-check bar that `compare.py`
+  applies. REAL: both docs now describe the four checks, and WASP-39b MIRI passes them.
+- MIRI, the pass-bar grid on the same detector rows of a new map. SETTLED; one sentence was unclear and is reworded.
+- MIRI, the start-trim counts. REAL: corrected (9, 114, 6, 31 and 23 integrations). Longer published trims: SETTLED.
+- MIRI, "reference pixels run" and RSCD "run" (the public timing controls). REAL: jwst skips the reference-pixel
+  step on this subarray, and the public controls skip RSCD; both corrected.
+- MIRI, the first group kept, the jump branch, the 390 Hz and group-level background steps, and the extraction
+  against other visits. SETTLED or RECORDED; no change.
+- MIRI, the static-flag trace runs over every row. REAL in the code, with no effect on MIRI (the trace is at column
+  36 either way on WASP-39b and WASP-80b); restricting it needs a `stage3_revision` raise in every mode. Not
+  changed; the maintainer decides.
+- MIRI, the WASP-80b hand mask. The review's three retained rows are WRONG: 193 and 352 are in the static-flag rows
+  and 389 is outside 5-10 um (reconciliation in the `mask_columns` row). Rows 351-353 are half of one native bin
+  (RECORDED); OPEN: the neighbour-row test, with the 6.75-7.0 um bin as its target.
+- MIRI, the r0 prior bound is unsourced. REAL (doc): the row now says it is ours and gives the two papers' priors. The
+  r1 bound 5-500, a Gaussian process and a quadratic term: RECORDED or SETTLED.
+- MIRI, "free limb darkening is not in Eureka! 1.4". Half REAL: free limb darkening is possible, starry was dropped.
+  Corrected.
+- MIRI, the WASP-80b mask against the fleck model (47.6 min, 37 % of the transit), and HD 209458b's fixed
+  geometry. SETTLED; the sizes of the mask are stated, the size of the geometry is not recorded.
 
 ### Outside reviews: public code and issue trackers
 
