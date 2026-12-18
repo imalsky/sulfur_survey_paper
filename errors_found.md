@@ -326,7 +326,7 @@ issue trackers"; not re-read].
 - **Saturation flags can be overwritten by DO_NOT_USE flags** (Eureka! issue 724, open) [I, as the search read it].
   Bears on the PRISM saturation rule only.
 - **stcal 1.22.1** "fixed logic that could turn sigma clipping off" in the jump step; the survey runs 1.22.0 [I,
-  the change log as the search read it]. Whether it touches our runs is not checked. Open: `todo.md` item 16.
+  the change log as the search read it]. Whether it touches our runs is not checked. Open: `todo.md` item 18.
 
 ## 15. exoTEDRF and a public converter
 
@@ -566,8 +566,9 @@ issue trackers"; not re-read].
 - **Cosmic-ray flags can depend on the CPU count:** the jwst jump step cuts the detector into one row slice per
   core, and two rules act within a slice only (read in stcal 1.22.0 by an outside review, which made a synthetic
   ramp flag 0 or 384 pixels at 32 or 18 slices). On real data it has made no difference so far: all 14 arrays of
-  WASP-15b NRS1's Stage 3 spectra are identical at 32 and 18 cores [M]. The core count of each run is in its
-  saved control files. Until the count is fixed in the driver, each visit's count is stated with its result.
+  WASP-15b NRS1's Stage 3 spectra are identical at 32 and 18 cores [M]. The jump flags are bit-identical at 1
+  against 2-64 processes on NIRSpec and NIRCam segments of up to 742 integrations (`notes.md` "Four fix commits")
+  [M]; MIRI LRS is not measured. The core count of each run is in its saved control files.
 - **WASP-96b SOSS order 1 with Eureka! 1.4 alone:** +163 +- 32 ppm at 1.7-2.8 um after the offset, and a slope of
   +212 +- 34 ppm/um; refitting with the published orbit leaves it [M, `records/reduction_checks/soss_pilot/`;
   `notes.md` "NIRISS SOSS with Eureka! 1.4 alone"]. The pilot pipeline is not the survey's for SOSS.

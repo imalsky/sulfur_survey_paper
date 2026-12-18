@@ -2065,7 +2065,7 @@ code]).
 - WASP-39b spectra without the tilt step are 379/347 ppm shallower [I]: evidence that the step matters.
 - Zero point-to-point MAD gives NaN or inf. REAL and fixed: `step_sigma` refuses a series with no
   point-to-point scatter, with a test.
-- The seed sets only emcee's start positions, not its moves [I]. REAL and open: todo.md item 15; a repeat of
+- The seed sets only emcee's start positions, not its moves [I]. REAL and open: todo.md item 17; a repeat of
   WASP-15b Stage 5 differs by up to 4.2/5.6 ppm, 0.08 bin errors [M, commit `89779f5`].
 
 #### G395H and G395M recipe (commits `52e4f29`, `bbabd0e`, `966e480`; review saved `a4b6f01`)
@@ -2093,7 +2093,7 @@ code]).
   the baseline rule (extensive_methods.md "Published control files").
 - `lsq_first` comes from Kirk et al. 2025 section 3.2.2, not the HAT-P-30b paper. Not recorded.
 - Revision 2 spanned two recipes (`52e4f29`, `bbabd0e`). Overtaken by revisions 3 and 4; no settings fingerprint.
-- Old `.done` markers skip the revision check. REAL and open: todo.md item 15.
+- Old `.done` markers skip the revision check. REAL and open: todo.md item 17.
 - A raw rerun left old Stage 5 output. REAL and fixed: `bb85740` (set-aside on every pass; confirmed by the
   review of the fix commits).
 - "Every published file agrees" is too strong: one window ends at 2042 [I]. REAL and open, no todo item.
@@ -2310,13 +2310,17 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 #### Four fix commits (`bb85740`, `bfaaf9d`, `7139760`, `c671a0e`; review saved `6a1e3e8`)
 
 - `ncpu` sets jump-step row slices: a synthetic row-wide jump flags 0 or 384 pixels at 32 or 18 slices [I];
-  WASP-15b NRS1 identical at both [M]. REAL and open: todo.md item 15; errors_found.md "Not explained yet".
-- A failed detector lookup reaches the raw-file delete. REAL and open: todo.md item 15.
-- `.done` skips the revision check; a second launch clears the first one's claims. REAL and open: todo.md item 15.
+  WASP-15b NRS1 identical at both [M]. REAL in stcal 1.22.0, no effect on NIRSpec or NIRCam: JUMP flags
+  bit-identical at 1 against 2-64 processes on WASP-166b NRS1 seg004 (120 and 76 integrations) and HD 189733b
+  F322W2 seg004 (742 and 76), rateints identical at 1 against 18 [M, `records/reduction_checks/jump_core_count/`].
+  The slice-wide rule needs a row all JUMP or DO_NOT_USE; the reference columns have gain 0 in the jump step and
+  are never flagged (peak row fraction 0.053). MIRI LRS not measured (no uncal on disk): todo.md item 17.
+- A failed detector lookup reaches the raw-file delete. REAL and open: todo.md item 17.
+- `.done` skips the revision check; a second launch clears the first one's claims. REAL and open: todo.md item 17.
 - `.downloaded` is touched before `.staged`, so a lane can start Stage 1 without raw files. REAL and open, no todo
   item.
 - Provenance: `stage3_is_current` ignores target, detector and inputs; the spectrum file's time is not checked; a
-  swapped bin file relabels depths; compare.py can overwrite CSVs before failing. REAL and open: todo.md item 16.
+  swapped bin file relabels depths; compare.py can overwrite CSVs before failing. REAL and open: todo.md item 18.
 - Limb-darkening band of a comparison bin 7.8 % too wide (TOI-1130b), at most 0.02/0.43 ppm [I]. REAL and fixed:
   errors_found.md item 22.
 - Edge join moves an edge by at most 1e-6 um (about 0.0015 pixel) and can hide a gap near 2e-6 um [I]; no column
@@ -2561,9 +2565,9 @@ readings [I].
 
 ### Outside reviews: findings of our own work that are still open
 
-- Durable Stage 3 and fit provenance; `.downloaded` touched before `.staged`: todo.md item 16.
+- Durable Stage 3 and fit provenance; `.downloaded` touched before `.staged`: todo.md item 18.
 - Core count in the jump step; delete after a failed lookup; `.done` against revision; one queue: todo.md 15.
-- emcee moves unseeded: todo.md item 15. (A chain statistic that is not finite is an error now, and all 1,609
+- emcee moves unseeded: todo.md item 17. (A chain statistic that is not finite is an error now, and all 1,609
   kept chains of the ten visits are finite; the edge-join test fails with the join removed.)
 - WASP-166b columns 1095-1096 under the new static-flag code: done ("Outlier bins: the column rule"); ramp rule
   and crossing masks: coded.
@@ -2573,7 +2577,7 @@ readings [I].
   `listed_event_sigma` is recorded and not tested; no contact exclusion: no todo item.
 - TOI-1130b exposure boundaries: measured, not significant; decided: no step, limit stated ("Steps at
   TOI-1130b's exposure boundaries").
-- `p7thresh` 60 against smaller values untested: todo.md item 16.
+- `p7thresh` 60 against smaller values untested: todo.md item 18.
 - Orbit and limb-darkening errors: todo.md item 10. (The pass-bar slope limit is in the bar now.)
 - Limb-darkening band on gapped comparison grids: fixed (errors_found.md item 22); edge join elsewhere: not
   recorded.
@@ -2621,7 +2625,7 @@ readings [I].
   (`methods.md` "Light curves"); `build_survey.py` `_list_outliers` keeps them [M, code read].
 - `p7thresh` 60 is far above published NIRSpec values: 7 and 19 (May & MacDonald, arXiv:2310.10711 sec. 3.1),
   20 and 30 (Bennett et al., arXiv:2508.10579 sec. 3.2), 10 (Mayo et al., arXiv:2501.00609, Table 11 of the
-  saved text) [I]. The audit asked for a 10/20/30/60 test. OPEN: todo.md item 16 (`extensive_methods.md` "Light
+  saved text) [I]. The audit asked for a 10/20/30/60 test. OPEN: todo.md item 18 (`extensive_methods.md` "Light
   curves": 5 against 60 untested).
 - White-light correlated-noise ratios at 10 min: TOI-1130b 1.71 / 1.44, WASP-166b 1.61, WASP-39b 1.18 / 1.17 [I].
   SETTLED: beta is listed, nothing inflated (`extensive_methods.md` "Light curves", "Correlated noise").
