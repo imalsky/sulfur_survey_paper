@@ -37,8 +37,9 @@ LD_PREFETCH_TIMEOUT_S = 900
 LD_GRID = "mps1"
 LD_MODEL_FILE = f"S4_{LD_GRID}_interpolated_intensity.txt"  # written beside the Stage 4 control file
 # A limb-darkening band must have a model row this close to its centre, in um. ExoTiC-LD takes the row nearest the
-# centre of a band that holds fewer than two rows, however far away it is; the grid's intervals are 0.01 to 0.04 um
-# wide up to 10.02 um, and it has no row from there to 20 um (notes.md "Limb darkening: model rows per band").
+# centre of a band that holds fewer than two rows, however far away it is; the grid's intervals are 0.002 um below
+# 1 um, 0.005 um to 1.6 um and 0.01 to 0.04 um beyond, up to 10.02 um, and it has no row from there to 20 um
+# (notes.md "Limb darkening: model rows per band").
 LD_MAX_ROW_DISTANCE_UM = 0.025
 DISK_POLL_S = 20
 MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must cover to keep the bin

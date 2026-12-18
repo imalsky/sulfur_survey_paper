@@ -1762,7 +1762,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     leave out the throughput term, since their truth carried it too [I]; their science bins span 6 to 20
     throughput samples, against 2 for the bluest SOSS bins.
   - Verdict: MIRI LRS WORKED, every bin under 0.1 of its error: settled. SOSS FAILED the 0.1 bar, and no tested
-    integration of the MPS-ATLAS rows passes it: open, a decision for the maintainer (`todo.md`).
+    integration of the MPS-ATLAS rows passes it. Decided (the recommendation): keep ExoTiC-LD's own integration,
+    the field's tool, as for G395 and NIRCam, with the cost stated (up to 0.82 of a bin error, at Ca II 0.854 um);
+    the throughput repair is not applied.
 - **The visits of the other modes are all public** [M, `records/planet_selection/new_mode_visits/`: `query.py`,
   `visits.csv`, `query.log`; MAST, 20 visits: 7 NIRCam, 3 PRISM, 4 MIRI, 6 SOSS]. 19 hold a full transit.
   **HD 209458b MIRI 2667/51 is partial**: the exposure runs from BJD 2460140.15757 to 2460140.45492, with first
@@ -1770,7 +1772,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   0.87 h of a 3.07 h transit, with no egress and no baseline after it. TOI-1130b SOSS 3385/4 holds a full
   transit only with the measured mid-time. Raw sizes are 2.8 to 13.3 GB a visit (144.6 GB in all; the NIRCam
   short-wave and NRS2 companion files add 138.6 GB). Four SOSS visits have a short second science exposure.
-- The driver handles G395H, G395M, F322W2, F444W and MIRI_LRS; SOSS (exoTEDRF Stages 1-3) is being wired in.
+- The driver handles G395H, G395M, F322W2, F444W, MIRI_LRS and SOSS (exoTEDRF Stages 1-3).
   The ramp is listed per visit from its paper, with r0 and r1 free in every channel ("The ramp choice: three
   test rounds, then one rule").
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
