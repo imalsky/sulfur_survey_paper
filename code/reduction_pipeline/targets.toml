@@ -798,8 +798,9 @@ pub_label = "Mayo et al. 2025 (AJ 170, 50; arXiv:2501.00609), Ahsoka + Eureka!"
 ["WASP-166b_SOSS".order1]
 pub_file = "data/published_spectra/pass_bar_references/WASP-166b/SOSS_order1_Mayo.csv"
 
-# Not runnable as it stands: render_s5 refuses a start trim (SOSS 87 s) together with a tilt event; a decision
-# on one of the two is owed. Not in queue.sh TARGETS.
+# No tilt step: Radica et al. 2023 (Sec. 3.1) see the tilt event about integration 200 in the trace width but no
+# discontinuity in their 25-pixel box, and a jump term is disfavoured (Delta ln Z 9.2); Radica et al. 2026 remove
+# it by PCA, which this recipe does not run. So no paper fits a step (methods.md: a step only where a paper does).
 ["WASP-96b_SOSS"]
 planet = "WASP-96b"
 mode = "SOSS"
@@ -815,7 +816,6 @@ teff = 5540
 logg = 4.42
 feh = 0.14
 transit_evidence = "transit (full): predicted mid-transit 2459751.82750 BJD_TDB, +0.49 h from the exposure mid (2459751.67342-2459751.94057); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid"
-tilt_events = [{first_integration = 200, n_removed = 1, source = "Radica et al. 2026 (arXiv:2604.05049), exoTEDRF SOSS R=300: provisional integration: Radica et al. 2023 (Sec. 3.1) write 'approximately 1.4 hr after mid-transit (integration ~200)' and elsewhere '~1 hr after the transit midpoint'; integration 200 is about 0.9 h after the predicted tc. The papers fit no step: no discontinuity in their 25-pixel box, a jump term was disfavoured; Radica et al. 2026 remove it by PCA"}]
 pub_label = "Radica et al. 2026 (arXiv:2604.05049), exoTEDRF SOSS R=300"
 ["WASP-96b_SOSS".order1]
 pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order1_Radica.csv"
@@ -838,6 +838,9 @@ teff = 4360
 logg = 4.55
 feh = 0.11
 t0_start_bjd = 2460547.14015
+# Kink: integration 217 is nearest 60546.56 read as BMJD_TDB on the MAST integration times (240 if UTC); provisional
+# (records/reduction_checks/TOI-1130b_checks/soss_kink.log). Check it against this reduction's white light curve.
+tilt_events = [{first_integration = 217, n_removed = 1, source = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), Sec. 3 and App. B.2: a 'kink' in the pre-transit baseline of both orders around 60546.56 MJD, likely a mirror tilt or high-gain antenna move; they trim the integrations before it, or detrend with a common-mode model (their published spectrum). Provisional integration: the paper gives a time to 0.01 d and no time system; 217 is the integration nearest 60546.56 BMJD_TDB (exoTEDRF's time column), 240 if UTC, and the MAST order-1 white light shows no clear step within 0.01 d (largest statistic 3.1)"}]
 transit_evidence = "transit (full): predicted mid-transit 2460547.14015 BJD_TDB, -0.10 h from the exposure mid (2460547.01830-2460547.27040); ephemeris measured from 3385/2 (code/reduction_pipeline/targets.toml); published PL_TRANMID 2460546.50000 (inside the visit: no)"
 pub_label = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), exoTEDRF"
 ["TOI-1130b_SOSS".order1]
