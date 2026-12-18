@@ -20,12 +20,16 @@ table, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 t = Table.read(table, format="ascii.cds")
 depth = np.asarray(t["EurTD"], dtype=np.float64) * PPM
 rp = np.sqrt(depth)
-frame = pd.DataFrame({
-    "wave": t["lambda"], "wave_low": t["lambda"] - t["dlambda"], "wave_hig": t["lambda"] + t["dlambda"],
-    "rp/rs": rp,
-    "rp/rs_err_low": np.asarray(t["e_EurTD"], dtype=np.float64) * PPM / (2 * rp),
-    "rp/rs_err_hih": np.asarray(t["E_EurTD"], dtype=np.float64) * PPM / (2 * rp),
-})
+frame = pd.DataFrame(
+    {
+        "wave": t["lambda"],
+        "wave_low": t["lambda"] - t["dlambda"],
+        "wave_hig": t["lambda"] + t["dlambda"],
+        "rp/rs": rp,
+        "rp/rs_err_low": np.asarray(t["e_EurTD"], dtype=np.float64) * PPM / (2 * rp),
+        "rp/rs_err_hih": np.asarray(t["E_EurTD"], dtype=np.float64) * PPM / (2 * rp),
+    }
+)
 for name, part in (("NRS1", frame[frame.wave < GAP_UM]), ("NRS2", frame[frame.wave > GAP_UM])):
     part.reset_index(drop=True).to_csv(out / f"G395H_{name}_Ashtari.csv")
     print(f"{name}: {len(part)} bins, {part.wave_low.min():.3f}-{part.wave_hig.max():.3f} um")

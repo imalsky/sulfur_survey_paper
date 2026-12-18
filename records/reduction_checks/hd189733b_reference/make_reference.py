@@ -22,11 +22,16 @@ wave = np.asarray(t["CENTRALWAVELNG"], dtype=np.float64)
 width = np.asarray(t["BANDWIDTH"], dtype=np.float64)
 depth = np.asarray(t["PL_TRANDEP"], dtype=np.float64) * PERCENT
 rp = np.sqrt(depth)
-frame = pd.DataFrame({
-    "wave": wave, "wave_low": wave - width / 2, "wave_hig": wave + width / 2, "rp/rs": rp,
-    "rp/rs_err_low": -np.asarray(t["PL_TRANDEPERR2"], dtype=np.float64) * PERCENT / (2 * rp),
-    "rp/rs_err_hih": np.asarray(t["PL_TRANDEPERR1"], dtype=np.float64) * PERCENT / (2 * rp),
-})
+frame = pd.DataFrame(
+    {
+        "wave": wave,
+        "wave_low": wave - width / 2,
+        "wave_hig": wave + width / 2,
+        "rp/rs": rp,
+        "rp/rs_err_low": -np.asarray(t["PL_TRANDEPERR2"], dtype=np.float64) * PERCENT / (2 * rp),
+        "rp/rs_err_hih": np.asarray(t["PL_TRANDEPERR1"], dtype=np.float64) * PERCENT / (2 * rp),
+    }
+)
 restart = int(np.flatnonzero(np.diff(wave) <= 0)[0]) + 1  # the F444W list starts where the wavelength steps back
 for name, part in (("F322W2", frame.iloc[:restart]), ("F444W", frame.iloc[restart:])):
     part.reset_index(drop=True).to_csv(out / f"{name}_Zhang.csv")
