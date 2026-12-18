@@ -15,8 +15,9 @@ The slope error is the fit's, times sqrt(chi-square per degree of freedom) about
 from the same photons, so sigma overstates the scatter of their difference. It is a screen: it assumes the
 errors of the difference are sigma times one common factor, and a difference that is correlated between
 neighbouring bins makes it too small.
-A detector with a `not_compared` reason (targets.toml) has its science spectrum written and no pass bar; compare.json
-lists it with the reason, and a target must have at least one compared detector.
+A detector with a `not_compared` reason (targets.toml) has its science spectrum written and no published grid or
+pass bar; compare.json lists it with the reason and its file, which the spec builder refuses, and a target must
+have at least one compared detector.
 Writes TARGET/compare.json and TARGET/compare.png, then exits non-zero if any group fails. compare.json records
 the Stage 1-3 revision of the spectra, which the retrieval spec builder checks against the driver's.
 """
@@ -146,7 +147,7 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int, band: 
             "_plot": (wave, d_pub, e_pub, d_ours - offset, e_ours, resid)}
 
 
-def stage3_revision(topdir, dets: list[str], revision: int) -> int:
+def stage3_revision(topdir, dets: list[str], compared: list[str], revision: int) -> int:
     """The Stage 1-3 revision of the fitted spectra.
 
     Raises when Stage 3 output is of another revision, or when a light curve or the orbit is older than the
@@ -156,7 +157,7 @@ def stage3_revision(topdir, dets: list[str], revision: int) -> int:
     orbit_time = os.path.getmtime(topdir / "orbit.json")
     for det in dets:
         extracted = os.path.getmtime(topdir / newest_dir(topdir, det, "Stage3", revision) / STAGE3_COMPLETE)
-        for variant in ("sci", "pub"):
+        for variant in ("sci", "pub") if det in compared else ("sci",):
             binned = os.path.getmtime(lc_file(topdir, det, variant))
             if binned < extracted:
                 raise ValueError(f"{det} {variant}: the Stage 4 light curves are older than the newest Stage 3 run, "
@@ -172,23 +173,24 @@ def main() -> None:
     topdir = topdir_of(target)
     dets = detectors(target)
     (topdir / "compare.json").unlink(missing_ok=True)  # an earlier verdict must not stand beside new science files
+    settings = {det: load_settings(target, det) for det in dets}
+    compared = [det for det in dets if not settings[det]["not_compared"]]
+    if not compared:
+        raise SystemExit(f"{target}: every detector has a not_compared reason in targets.toml, so nothing passes the "
+                         'bar; such a visit is accepted only by methods.md "Accepting a spectrum"')
     out = {"target": target, "criterion": "per group after one constant offset: median |resid| < 0.5, fraction "
            "|resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its "
            "error scaled by the scatter about the line; sigma = quadrature sum of both errors",
            "orbit": {d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps")}
                      for d, v in json.loads((topdir / "orbit.json").read_text())["detectors"].items()},
-           "stage3_revision": stage3_revision(topdir, dets, revision_of(target)), "groups": {}, "science_files": [],
-           "not_compared": {}}
-    settings = {det: load_settings(target, det) for det in dets}
+           "stage3_revision": stage3_revision(topdir, dets, compared, revision_of(target)), "groups": {},
+           "science_files": [], "not_compared": {}}
     for det, s in settings.items():
         nkept = s["nsteps"] - s["nburn"]
-        out["science_files"].append(write_science(target, topdir, det, s["mode"], s["nwalkers"], nkept))
+        name = write_science(target, topdir, det, s["mode"], s["nwalkers"], nkept)
+        out["science_files"].append(name)
         if s["not_compared"]:
-            out["not_compared"][det] = s["not_compared"]
-    compared = [det for det in dets if not settings[det]["not_compared"]]
-    if not compared:
-        raise SystemExit(f"{target}: every detector has a not_compared reason in targets.toml, so nothing passes the "
-                         'bar; such a visit is accepted only by methods.md "Accepting a spectrum"')
+            out["not_compared"][det] = {"reason": s["not_compared"], "science_file": name}
     fig, axes = panels(2, len(compared))
     axes = np.asarray(axes).reshape(2, len(compared))
     for col, det in enumerate(compared):

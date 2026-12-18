@@ -181,7 +181,7 @@ def _check_accepted(target: str, record: Path, failed: set[tuple[str, str]]) -> 
 
 
 def _inhouse_path(target: str, stem: str) -> Path:
-    """Return the accepted in-house spectrum of one product; raise NotAcceptedError if missing, failed or stale."""
+    """Return the accepted in-house spectrum of one product; raise NotAcceptedError otherwise."""
     name = f"{stem}_R100.csv"
     path = REDUCED / target / "spectrum" / name
     record = REDUCED / target / "compare.json"
@@ -190,6 +190,8 @@ def _inhouse_path(target: str, stem: str) -> Path:
     rec = json.loads(record.read_text())
     if name not in rec.get("science_files", []):
         raise NotAcceptedError(f"{target} {name}: not in the science files of {record}")
+    if name in {d["science_file"] for d in rec.get("not_compared", {}).values()}:
+        raise NotAcceptedError(f"{target} {name}: its detector is not compared with a published spectrum ({record})")
     groups = rec.get("groups") or {}
     unjudged = sorted({check for group in groups.values() for check in PASS_BAR_CHECKS - set(group.get("checks", {}))})
     if not groups or unjudged:

@@ -465,6 +465,9 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     s = load_settings(target, det)
     if stage <= 3 and s["mode"] == "SOSS":
         raise ValueError(f"{target}: SOSS Stages 1-3 run in soss_stage123.py (exoTEDRF), not in Eureka!")
+    if variant == "pub" and s["not_compared"]:
+        print(f"{target} {det}: not compared ({s['not_compared']}), so no published grid")
+        return
     topdir = topdir_of(target)
     ecf_dir = topdir / "ecf" / det / (f"s{stage}_{variant}" if variant else f"s{stage}")
     if stage == 4:
@@ -537,6 +540,10 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
         if inside.size == 0:
             raise ValueError(f"{det}: spot window {w} holds no integration of the light curve; check its BMJD_TDB")
         clips.append([int(inside[0]), int(inside[-1]) + 1])
+    beyond = [c for c in clips if c[1] > t.size]
+    if beyond:
+        raise ValueError(f"{det}: removed integrations {beyond} run past the light curve's {t.size} integrations; "
+                         "check first_integration and n_removed in targets.toml")
     kept = np.ones(t.size, dtype=bool)
     for a, b in clips:
         kept[a:b] = False
@@ -606,15 +613,18 @@ def chain_over_tau(samples_file: str, nwalkers: int, nkept: int) -> float:
 
 
 def run_s5(target: str, variant: str) -> None:
-    """Fit every spectroscopic channel of every detector, one process per CPU, channels dealt round-robin."""
+    """Fit every spectroscopic channel of every detector, one process per CPU, channels dealt round-robin.
+
+    The published grid is fitted only for the detectors that are compared with it.
+    """
     topdir = topdir_of(target)
     orbit = json.loads((topdir / "orbit.json").read_text())
-    old = [str(topdir / det / f"Stage5_{variant}") for det in detectors(target)
-           if (topdir / det / f"Stage5_{variant}").exists()]
+    dets = [d for d in detectors(target) if variant == "sci" or not load_settings(target, d)["not_compared"]]
+    old = [str(topdir / det / f"Stage5_{variant}") for det in dets if (topdir / det / f"Stage5_{variant}").exists()]
     if old:
         raise FileExistsError(f"earlier Stage 5 output {old} would mix with this run's; move it aside first")
     jobs = []  # (settings, channel)
-    for det in detectors(target):
+    for det in dets:
         nch = len(np.atleast_2d(np.loadtxt(topdir / det / f"bins_{variant}.txt")))
         s = load_settings(target, det)
         jobs += [(s, ch, nch) for ch in range(nch)]
@@ -641,7 +651,7 @@ def run_s5(target: str, variant: str) -> None:
     failed = [k for k, p in procs if p.wait() != 0]
     if failed:
         raise RuntimeError(f"Stage 5 {variant}: chunks {failed} failed; see {topdir / 'logs'}")
-    for det in detectors(target):
+    for det in dets:
         nch = len(np.atleast_2d(np.loadtxt(topdir / det / f"bins_{variant}.txt")))
         found = glob.glob(str(topdir / det / f"Stage5_{variant}" / "chunk*" / "S5_*" / "*" / "S5_emcee_fitparams_ch*.csv"))
         if len(found) != nch:

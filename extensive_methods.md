@@ -136,7 +136,7 @@
 | WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2 (Ahrer et al. 2023); G395H 1366/3 (Alderson et al. 2023; Carter et al. 2024) | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
 | HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024) | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
 | HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 (Gressier et al. 2025) |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
-| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Fu et al. 2024; Zhang et al. 2025) |  | **MIRI 2001/1 (email Min)** |
+| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Zhang et al. 2025) |  | **MIRI 2001/1 (email Min)** |
 | HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 (Crouzet et al. 2025) | SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |
 | WASP-15b | 0.540 | 1.41 | 1650 | 6300 | G395H 3838/4 (Kirk et al. 2025) |  |  |
 | HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 (Claringbold et al. 2026) |  | **SOSS 5924/6 (email Sing)** |
@@ -145,7 +145,7 @@
 | TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026) | SOSS 3385/4 (Barat et al. 2026) |  |
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (email Sing)** |
 | HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (Ashtari et al. 2026) |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Bell et al. 2023); F444W 1185/103 (Triantafillides et al. 2026) | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Triantafillides et al. 2026); F444W 1185/103 (Triantafillides et al. 2026) | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
 
 ### Added by the sulfur rule
 
@@ -949,23 +949,25 @@ measured; the HAT-P-30b file has 10).
   after the event, and the affected integrations are removed.
 - Events are listed by hand in `code/reduction_pipeline/targets.toml`, each with its source. No guide-star tool
   is used.
-- WASP-39b 1366/3 has the one event so far. We remove three integrations, 270-272.
+- WASP-39b 1366/3 has the first event. We remove three integrations, 270-272.
   - The paper says the event affects about 3 integrations. Two of its fits, one of them with Eureka!, remove
     "the three integrations during the tilt event". Another of its Eureka! fits removes only the first.
   - The paper gives no integration number. Our white light curve drops at integration 270.
   - Integrations 271 and 272 are within the noise. The first six reductions removed only 270.
 - TOI-1130b SOSS 3385/4 has the second, provisional: Barat et al. 2026 date a 'kink' in the pre-transit baseline
   of both orders to about 60546.56 MJD, likely a mirror tilt or antenna move, and either trim the integrations
-  before it or detrend by common mode (their published spectrum). We fit a step at integration 217 and remove it.
+  before it or detrend by common mode (their published spectrum). We fit a step at integration 217 and remove that one integration; the count of
+  one is our choice, as the paper removes no integration at the kink.
   - The paper gives no integration and no time system. 217 is the integration nearest 60546.56 BMJD_TDB, the time
     exoTEDRF writes; it would be 240 in UTC. The MAST order-1 white light shows no clear step within 0.01 d
     (largest score 3.1) [M, `records/reduction_checks/TOI-1130b_checks/soss_kink.log`]. The integration is
     checked against our own white light curve once the visit is reduced.
 - WASP-96b SOSS 2734/2 has no step. Radica et al. 2023 see a tilt event about integration 200 in the trace width
   but no discontinuity in their 25-pixel box, and a jump term is disfavoured (Delta ln Z 9.2); Radica et al. 2026
-  remove it with their PCA reconstruction, which our recipe does not run [I]. No paper fits a step.
-- The step time is fixed at the first removed integration, counted from the first integration kept after the
-  start trim, as Eureka!'s step model counts it.
+  remove it with their PCA reconstruction, which our recipe does not run [I]. The event is identified, but no paper
+  finds a step in the light curve, so none is fitted.
+- The step time is fixed at the first removed integration, counted from the first integration kept after every
+  removal (start trim, removed integrations, spot windows), as Eureka!'s step model counts it.
   - With those integrations gone, any step time inside them gives the same model.
   - The KELT-7b paper (BOWIE-ALIGN, Eureka!) fits the step time and removes nothing.
 - Two screens stop a visit that has a step nobody listed. Neither fits anything
@@ -1667,7 +1669,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Bins, G395H | the HAT-P-30b published R100 edges (30 NRS1, 31 NRS2) for every planet; the last NRS2 bin is dropped by the coverage rule | M |
 | Bins, G395M | constant R = 100 (edge ratio 201/199) from 2.88 um: 58 bins to 5.144 um | M (R = 100), C (range) |
 | Pass-bar grid | Stage 4-5 run a second time on the published spectrum's own bin edges; bins less than half covered are dropped | C (exact bin match) |
-| Pass bar | per detector after one weighted constant depth offset: median abs(diff)/sigma < 0.5, under 5 % of bins beyond 2 sigma, median error ratio (ours/published) in [0.7, 1.4]; sigma = quadrature sum of both errors; the weighted straight-line slope of the residual against wavelength within 3 of its error, that error being the fit's error times sqrt(chi-square per degree of freedom about the line) (numpy `polyfit(cov=True)`), since the two reductions share photons and the quadrature errors overstate the scatter (chi-square per degree of freedom 0.02-0.40 on the ten visits). Fewer than 4 compared bins, a non-finite depth, a non-positive error or a zero scatter is refused. A failed group makes compare.py exit non-zero, so the target is marked failed, not done. A detector with a `not_compared` reason in `targets.toml` is written and not judged (TOI-1130b SOSS order 2); a target needs one compared detector | M |
+| Pass bar | per detector after one weighted constant depth offset: median abs(diff)/sigma < 0.5, under 5 % of bins beyond 2 sigma, median error ratio (ours/published) in [0.7, 1.4]; sigma = quadrature sum of both errors; the weighted straight-line slope of the residual against wavelength within 3 of its error, that error being the fit's error times sqrt(chi-square per degree of freedom about the line) (numpy `polyfit(cov=True)`), since the two reductions share photons and the quadrature errors overstate the scatter (chi-square per degree of freedom 0.02-0.40 on the ten visits). Fewer than 4 compared bins, a non-finite depth, a non-positive error or a zero scatter is refused. A failed group makes compare.py exit non-zero, so the target is marked failed, not done. A detector with a `not_compared` reason in `targets.toml` gets no published-grid Stage 4-5, is written and not judged, and the spec builder refuses its file (TOI-1130b SOSS order 2); a target needs one compared detector | M |
 | Stage 5 parallel | channels dealt round-robin to 32 single-CPU processes on the lane's CPUs, each a Eureka! run with `skip_channels`, numpy seed 1000 + process | C |
 | Clean-up | uncal, Stage 1 and Stage 2 output deleted once Stage 3 of every detector succeeded | M |
 | Resume at Stage 4 | only when the newest Stage 3 run of every detector holds the `STAGE3_COMPLETE` file reduce.py writes when Stage 3 finishes; Stage 4 also refuses a newest Stage 3 run without it. Earlier Stage 4-5, orbit and compare products move to `superseded_<time>/`; a failed move fails the target. Stage 5 refuses to run over an existing Stage 5 folder, and compare.py refuses Stage 5 files older than orbit.json | C |
@@ -1743,7 +1745,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 3 | Gain map | Eureka! 1.4's own CRDS lookup and cut, one row and one column off (no repair) | decided ("Where a setting comes from"): the gain-map repair changes nothing on the pilot (0.0; the gain file is uniform on this detector). G395H repairs it (U). `bugs_found.md`: its size elsewhere is not measured |
 | 3 | Median-frame outlier test | as Eureka! 1.4 ships it (no pixel changed in a row that holds a masked pixel) | decided ("Where a setting comes from"): both repairs together give -1.9, 11.6, -81.1 (-1.03 sigma at 3.206 um, one unflagged pixel). G395H repairs it (C) |
 | 4 | Bins | constant R = 100 (`sci_bins`): 2.45-3.920 um, 47 bins; 3.89-4.995 um, 25 bins. Fit band (`fit_band_um`): none on F322W2; F444W [3.89, 4.998], so a published bin past the last throughput row is neither fitted nor compared (WASP-80b and WASP-107b references run to 5.045 um, 4 bins cut; HD 189733b and HD 209458b to 5.000 um, 1 bin cut) | L (R = 100); ranges of the W paper (section 3.2.1, its Pegasus reduction: 2.45-3.95 and 3.89-5.06 um), F444W cut at 4.998 um, the last row of the ExoTiC-LD F444 throughput file. W's own files: 100 bins over 2.45-3.95 um and 77 over 3.89-5.045 um |
-| 4 | White-light band | the outer edges of the kept bins: 2.45-3.920 um; 3.89-4.995 um | C, as G395H. W 2.45-3.95 and 3.89-5.045 um |
+| 4 | White-light band | the outer edges of each grid's kept bins (science grid 2.45-3.920 um; 3.89-4.995 um) | C, as G395H. W 2.45-3.95 and 3.89-5.045 um |
 | 4 | clip_binned, sigma | True, 5 | L ("Light curves": 5 sigma for every visit); W 4, E 5 |
 | 4 | nspecchan, compute_white, s4_order, allapers | None (the bins come from `wave_input`), True, None, False | as G395H. W: 100 and 77 channels (its bins), True, -, False; E: 3, False, -, True |
 | 4 | box_width, maxiters | 5, 10 | B, as G395H (the Stage 4 template is the NIRSpec one; an established value, accepted). W 20 and 20, E 10 and 5 |
@@ -1844,7 +1846,7 @@ Stage 3 flux differs by a median fraction of 4.3e-5 (order 1) and 2.5e-4 (order 
 | planet_letter | the last letter of the target's `planet` | H |
 | Stage 3 to Eureka! | per order: columns with no wavelength, or zero flux in every integration, are dropped; sorted by wavelength, `x` the detector column; flux and error in DN/s; time BMJD_TDB (exoTEDRF's column named BJD holds BMJD); mask = not finite or exactly 0. No `data_format`, so Eureka! reads the file as custom (aperture folder `ap0_bg0`); `inst niriss` | C; flux, error, wavelength and time bitwise those of exoTEDRF [M, the HAT-P-12b check] |
 | Static-flag columns; trace-width screen | none: `masked_columns` is empty (exoTEDRF's own bad-pixel and outlier steps run); exoTEDRF writes no trace width, so `white_fit.py` runs only the residual screen | C |
-| Bins | constant R = 100: order 1 0.85-2.81 um, order 2 0.63-0.85 um; `fit_band_um` per order the same, so on the published grid only bins wholly inside are fitted and compared | L (R = 100); ranges of the H paper section 3.1 (0.85-2.83 and 0.6-0.85 um), cut to the ExoTiC-LD throughput files (SOSSo1 0.83-2.81 um, SOSSo2 0.63-1.26 um) |
+| Bins | constant R = 100: order 1 0.85-2.81 um, order 2 0.63-0.85 um; `fit_band_um` per order the same, so on the published grid only bins wholly inside are fitted and compared (no published grid for a `not_compared` order: TOI-1130b order 2) | L (R = 100); ranges of the H paper section 3.1 (0.85-2.83 and 0.6-0.85 um), cut to the ExoTiC-LD throughput files (SOSSo1 0.83-2.81 um, SOSSo2 0.63-1.26 um) |
 | Limb darkening | ExoTiC-LD, MPS-ATLAS set 1, quadratic, throughput JWST_NIRISS_SOSSo1 and JWST_NIRISS_SOSSo2 (`ld_mode` per order) | L, as G395H. H fits it free |
 | Other Stage 4 keys | the NIRSpec template unchanged, `mask_columns` [] | as G395H |
 | Start trim | 87 s: integration 0 at the 87.9 s cadence of 1281/3 | H (`fit_lcurves.py` line 17 masks integration 0) |
@@ -1858,8 +1860,9 @@ columns 5-401), so the 256-row model cannot serve it as it is. It needs a 96-row
 headers). Order 2 does not fall on SUBSTRIP96, so `soss_to_specdata.py` must also write order 1 alone. Until both
 are done the visit is not in `queue.sh` `TARGETS`. TOI-1130b 3385/4 is: its published order 2 has one bin inside
 the order-2 fit band (Barat et al. 2026 bin order 2 into two channels) and the pass bar needs 4, so order 2 carries
-a `not_compared` reason. Its spectrum is fitted and written; `compare.json` lists it under `not_compared` and
-judges order 1 alone.
+a `not_compared` reason. Its science spectrum is fitted and written; its published grid is not run (Eureka!'s
+bin reader fails on a one-bin file), `compare.json` lists it under `not_compared` with its file, which the spec
+builder refuses, and judges order 1 alone.
 
 ### Notes from the published recipes
 

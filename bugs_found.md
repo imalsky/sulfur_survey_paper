@@ -100,7 +100,19 @@ show the named fixes].
   are made on the specwcs_0006 map (`records/reduction_checks/baseline_miri/specwcs_0006_map.fits`,
   `pin_<planet>.log`), and `targets.toml` now names them as each visit's `pub_file`. HAT-P-12b's pin rests on an
   assumption: its MIRI reduction (Bouwman, in prep.) states no map, and 0006 is inferred from the group's other
-  contexts; its table is cut to 4.95-12.0 um. Fixed with the `targets.toml` change that names the four files.
+  contexts; its table is cut to 4.95-12.0 um. Fixed in c905526, the `targets.toml` change that names the four files.
+
+- **A tilt step after removed leading integrations got the wrong time** [M, CONFIRMED with a synthetic run]:
+  Eureka!'s step model counts time from the first integration kept, and the driver counted from integration 0
+  (a spot window at the start), or refused a start trim. `render_s5` now counts from the first integration kept
+  after every removal and refuses an event before it; the test runs Eureka!'s own clip and step model. Fixed in
+  d098b5b.
+
+- **A detector marked `not_compared` still ran its published grid, and the spec builder accepted its file**
+  [M, CONFIRMED by an outside review: Eureka!'s `wave_input` reader fails on TOI-1130b order 2's one-bin
+  grid]: the queued target would have stopped at Stage 4. Such a detector now skips the published-grid Stage 4-5,
+  `compare.json` names its science file under `not_compared`, and the builder refuses that file. No product used
+  either: the visit had not run. Fixed in the commit after 4383f7e.
 
 ## Driver and spec builder: open
 
@@ -116,9 +128,6 @@ The driver is not edited while the queue runs; each product is checked by hand f
   barycentric light time, up to 8.3 min, plus 69 s]. It matters only for a transit centre within minutes of a
   visit edge. Left as it is: the closest transit centre of the 11 visits in the manifest is 1.37 h from an
   edge (WASP-96b; the next is 2.26 h) [M, `data/inhouse_reductions/manifest.csv`].
-- **A tilt step at integration 0 of a spot window shifts the step's time** [M, CONFIRMED with a synthetic
-  run]: the step time is taken from the first integration of the trimmed series. Fix: refuse a spot window that
-  starts the visit, or take the step time from the first kept integration.
 - **The Eureka! version guard runs only where the repairs are on** (`reduce.py`) [M]: the NIRCam and MIRI
   paths, with the repairs off, would run any Eureka! release. Fix: call it in `run_stage` and `run_s5_chunk`.
 - **An empty `pub_file` is not supported** [M]: `write_bins` and `compare.py` assume a reference, so a visit with
@@ -147,7 +156,7 @@ The driver is not edited while the queue runs; each product is checked by hand f
   (`notes.md`). Fix: measure it, or set `minimum_sigclip_groups` with a source.
 - **The `targets.toml` header names the wrong source for the system numbers**
   (vulcan-retrieval scratch); the values match `records/planet_parameters/reduction_params.csv`.
-- **Test gaps** [M]: no test covers `manifest.py` or `query_mast.py`, none loops over every target, none renders
+- **Test gaps** [M]: no test covers `query_mast.py`, none loops over every target, none renders
   the NIRSpec Stage 1-3 templates, and two limb-darkening tests skip silently where
   `data/reduction_reference_files/` is absent.
 - **Spec builder: the pass-bar-reference guard in `build()` cannot fire**; `EDGE_TOL` (1e-6 um) is tighter than

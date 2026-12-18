@@ -823,7 +823,7 @@ pub_file = "data/published_spectra/pass_bar_references/WASP-166b/SOSS_order1_May
 
 # No tilt step: Radica et al. 2023 (Sec. 3.1) see the tilt event about integration 200 in the trace width but no
 # discontinuity in their 25-pixel box, and a jump term is disfavoured (Delta ln Z 9.2); Radica et al. 2026 remove
-# it by PCA, which this recipe does not run. So no paper fits a step (methods.md: a step only where a paper does).
+# it by PCA, which this recipe does not run. The event is identified, but no paper finds a step in the light curve.
 ["WASP-96b_SOSS"]
 planet = "WASP-96b"
 mode = "SOSS"
@@ -862,7 +862,7 @@ feh = 0.11
 t0_start_bjd = 2460547.14015
 # Kink: integration 217 is nearest 60546.56 read as BMJD_TDB on the MAST integration times (240 if UTC); provisional
 # (records/reduction_checks/TOI-1130b_checks/soss_kink.log). Check it against this reduction's white light curve.
-tilt_events = [{first_integration = 217, n_removed = 1, source = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), Sec. 3 and App. B.2: a 'kink' in the pre-transit baseline of both orders around 60546.56 MJD, likely a mirror tilt or high-gain antenna move; they trim the integrations before it, or detrend with a common-mode model (their published spectrum). Provisional integration: the paper gives a time to 0.01 d and no time system; 217 is the integration nearest 60546.56 BMJD_TDB (exoTEDRF's time column), 240 if UTC, and the MAST order-1 white light shows no clear step within 0.01 d (largest statistic 3.1)"}]
+tilt_events = [{first_integration = 217, n_removed = 1, source = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), Sec. 3 and App. B.2: a 'kink' in the pre-transit baseline of both orders around 60546.56 MJD, likely a mirror tilt or high-gain antenna move; they trim the integrations before it, or detrend with a common-mode model (their published spectrum). Provisional integration: the paper gives a time to 0.01 d and no time system; 217 is the integration nearest 60546.56 BMJD_TDB (exoTEDRF's time column), 240 if UTC, and the MAST order-1 white light shows no clear step within 0.01 d (largest statistic 3.1). n_removed 1 is our choice: the paper removes no integration at the kink"}]
 transit_evidence = "transit (full): predicted mid-transit 2460547.14015 BJD_TDB, -0.10 h from the exposure mid (2460547.01830-2460547.27040); ephemeris measured from 3385/2 (code/reduction_pipeline/targets.toml); published PL_TRANMID 2460546.50000 (inside the visit: no)"
 pub_label = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), exoTEDRF"
 ["TOI-1130b_SOSS".order1]

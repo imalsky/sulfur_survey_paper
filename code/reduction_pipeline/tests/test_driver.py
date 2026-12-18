@@ -149,15 +149,19 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
         reduce.channel_fit(s, orbit)
 
 
-@pytest.mark.parametrize("trim_integrations", [0, 10])
-def test_a_tilt_step_falls_on_its_integration_after_the_start_trim(tmp_path, trim_integrations):
+@pytest.mark.parametrize(("trim_integrations", "removed", "first_kept"),
+                         [(0, [], 0), (10, [], 10),
+                          (10, [{"first_integration": 10, "n_removed": 10, "source": "t"}], 20)])
+def test_a_tilt_step_falls_on_its_integration_after_the_start_trim(tmp_path, trim_integrations, removed, first_kept):
     """Through Eureka!'s own clip and step model, the step starts at the first kept integration after the event.
 
-    Eureka! removes the clipped integrations and counts the step time from the first one kept.
+    Eureka! removes the clipped integrations and counts the step time from the first one kept, which a removed
+    range that meets the start trim moves on.
     """
     time = 60000.0 + np.arange(N_INT) * 0.00074
     stage4(tmp_path, "nrs1", "sci", time, np.ones(N_INT))
-    s = dict(settings(LISTED), start_trim_s=(trim_integrations - 0.5) * 0.00074 * reduce.SECONDS_PER_DAY)
+    s = dict(settings(LISTED), start_trim_s=(trim_integrations - 0.5) * 0.00074 * reduce.SECONDS_PER_DAY,
+             removed_integrations=removed)
     fit = {"orbit_ptype": "'fixed'", "time_offset": 60000.0, "t0_rel": 0.17, "t0_lo": 0, "t0_hi": 10, "inc_value": 87.0,
            "inc_lo": 0, "inc_hi": 90, "a_value": 11.0, "a_lo": 1, "a_hi": 100, "rp_start": 0.1, "ramp": None}
     ecf_dir = reduce.render_s5(s, tmp_path, "sci", "white", [0], fit, [-0.003])
@@ -166,11 +170,14 @@ def test_a_tilt_step_falls_on_its_integration_after_the_start_trim(tmp_path, tri
     _, lc, _ = manual_clip(xr.Dataset({"data": ("time", np.ones(N_INT))}, coords={"time": time}), meta, log)
     model = StepModel(parameters=Parameters(str(ecf_dir), "S5_fit_par.epf"), time=lc.time.values).eval()
     kept = np.flatnonzero(np.isin(time, lc.time.values))
-    assert kept[0] == trim_integrations
+    assert kept[0] == first_kept
     assert kept[int(np.argmax(model != 1.0))] == EVENT + N_REMOVED  # the first kept integration after the event
     with pytest.raises(ValueError, match="before the first kept integration"):
         reduce.render_s5(dict(s, start_trim_s=(EVENT + 0.5) * 0.00074 * reduce.SECONDS_PER_DAY), tmp_path, "sci",
                          "white", [0], fit, [-0.003])
+    past_end = [{"first_integration": N_INT - 5, "n_removed": 10, "source": "t"}]
+    with pytest.raises(ValueError, match="run past the light curve"):
+        reduce.render_s5(dict(s, removed_integrations=past_end), tmp_path, "sci", "white", [0], fit, [-0.003])
 
 
 def test_white_bic_prefers_a_ramp_only_where_there_is_one(tmp_path):
@@ -365,13 +372,13 @@ def test_compare_refuses_a_short_chain_and_stale_files(tmp_path):
 
 
 def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, monkeypatch):
-    """TOI-1130b SOSS order 2: its science spectrum is written, no pass bar runs on it, and compare.json says why."""
+    """TOI-1130b SOSS order 2: its spectrum is written, with no published grid or pass bar, and listed."""
     reason = "one published bin in the fit band"
     settings_of = {det: {"mode": "SOSS", "nwalkers": 50, "nsteps": 3000, "nburn": 1000, "pub_file": str(tmp_path / det),
                          "pub_label": "test", "fit_band_um": [], "not_compared": reason if det == "order2" else ""}
                    for det in ("order1", "order2")}
     wave = np.linspace(1.0, 2.0, 10)
-    judged = []
+    judged, compared = [], []
 
     def group_bar(_topdir, det, *_a):
         judged.append(det)
@@ -384,17 +391,21 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
     monkeypatch.setattr(compare, "topdir_of", lambda _t: tmp_path)
     monkeypatch.setattr(compare, "detectors", lambda _t: sorted(settings_of))
     monkeypatch.setattr(compare, "revision_of", lambda _t: REVISION)
-    monkeypatch.setattr(compare, "stage3_revision", lambda _topdir, _dets, revision: revision)
+    monkeypatch.setattr(compare, "stage3_revision",
+                        lambda _topdir, _dets, cmp, revision: compared.extend(cmp) or revision)
     monkeypatch.setattr(compare, "load_settings", lambda _t, det: settings_of[det])
     monkeypatch.setattr(compare, "write_science", lambda _t, _topdir, det, mode, *_a: f"{mode}_{det}.csv")
     monkeypatch.setattr(compare, "group_bar", group_bar)
     monkeypatch.setattr("sys.argv", ["compare.py", "Test-1b"])
     compare.main()
     out = json.loads((tmp_path / "compare.json").read_text())
-    assert judged == list(out["groups"]) == ["order1"]
-    assert out["not_compared"] == {"order2": reason}
+    assert judged == list(out["groups"]) == compared == ["order1"]  # order 2's published-grid fits are not read
+    assert out["not_compared"] == {"order2": {"reason": reason, "science_file": "SOSS_order2.csv"}}
     assert out["science_files"] == ["SOSS_order1.csv", "SOSS_order2.csv"]
     assert out["pass_all"] is True
+    monkeypatch.setattr(reduce, "load_settings", lambda _t, det: settings_of[det])
+    monkeypatch.setattr(reduce, "render", lambda *_a: pytest.fail("a published grid was made for order 2"))
+    reduce.run_stage("Test-1b", "order2", 4, "pub")  # Eureka!'s grid reader fails on one bin, so none is made
     settings_of["order1"]["not_compared"] = reason
     with pytest.raises(SystemExit, match="every detector has a not_compared reason"):
         compare.main()
@@ -461,15 +472,15 @@ def test_a_stage3_run_of_an_older_recipe_is_refused(tmp_path):
     for path, age in ((lc["sci"], 10.0), (lc["pub"], 10.0), (tmp_path / "orbit.json", 20.0)):
         os.utime(path, (done + age, done + age))
     assert reduce.newest_dir(tmp_path, "nrs1", "Stage3", REVISION) == "nrs1/Stage3/S3_test_run1/"
-    assert compare.stage3_revision(tmp_path, ["nrs1"], REVISION) == REVISION
+    assert compare.stage3_revision(tmp_path, ["nrs1"], ["nrs1"], REVISION) == REVISION
 
     # Stage 3 run again alone: the light curves and fits on disk are of the earlier run
     os.utime(lc["pub"], (done - 10.0, done - 10.0))
     with pytest.raises(ValueError, match="older than the newest Stage 3 run"):
-        compare.stage3_revision(tmp_path, ["nrs1"], REVISION)
+        compare.stage3_revision(tmp_path, ["nrs1"], ["nrs1"], REVISION)
     os.utime(lc["pub"], (done + 30.0, done + 30.0))
     with pytest.raises(ValueError, match="orbit.json is older"):
-        compare.stage3_revision(tmp_path, ["nrs1"], REVISION)
+        compare.stage3_revision(tmp_path, ["nrs1"], ["nrs1"], REVISION)
     os.utime(lc["pub"], (done + 10.0, done + 10.0))
 
     # a record of this revision without the column list
@@ -483,7 +494,7 @@ def test_a_stage3_run_of_an_older_recipe_is_refused(tmp_path):
     with pytest.raises(RuntimeError, match="older Stage 1-3 recipe"):
         reduce.newest_dir(tmp_path, "nrs1", "Stage3", REVISION)
     with pytest.raises(RuntimeError, match="older Stage 1-3 recipe"):
-        compare.stage3_revision(tmp_path, ["nrs1"], REVISION)
+        compare.stage3_revision(tmp_path, ["nrs1"], ["nrs1"], REVISION)
 
 
 def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours(tmp_path):

@@ -155,6 +155,9 @@ REFUSALS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "older Stage 1-3 recipe": lambda rec: rec | {"stage3_revision": 6},
     "no revision recorded": lambda rec: {k: v for k, v in rec.items() if k != "stage3_revision"},
     "not a science file": lambda rec: rec | {"science_files": []},
+    "detector not compared": lambda rec: (
+        rec | {"not_compared": {"nrs1": {"reason": "t", "science_file": "G395M_NRS1_R100.csv"}}}
+    ),
     "judged before the slope check": lambda rec: (
         rec
         | {"groups": {"nrs1": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS - {"slope_within_3_scaled_errors"}, True)}}}
