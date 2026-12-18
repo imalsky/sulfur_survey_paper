@@ -392,6 +392,9 @@ rp_rs = 0.1462
 teff = 4425
 logg = 4.633
 feh = 0.02
+# Spot window: integrations 800-843 of the Sing et al. record (the 1.5x window of
+# records/reduction_checks/wasp107b_spot_window/report.txt), with its edges halfway between integrations.
+spot_windows = [{start_bmjd = 60118.457165, end_bmjd = 60118.466821, source = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), Methods 'Stellar Spot Crossing': a spot crossing shortly after mid-transit in both NRS1 and NRS2, masked in their transit fits (their window is not given); window set here from their white-light record (Zenodo 10891400) as the stretch after the fitted mid-transit where the Gaussian-smoothed residual of both detectors exceeds 1.5x the scatter: integrations 800-843, 0.20-0.43 h after mid-transit (records/reduction_checks/wasp107b_spot_window)"}]
 pub_label = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), FIREFLy"
 [WASP-107b_G395H.nrs1]
 pub_file = "data/published_spectra/pass_bar_references/WASP-107b/G395H_NRS1_Sing.csv"

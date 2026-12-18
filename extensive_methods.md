@@ -889,6 +889,11 @@ measured; the HAT-P-30b file has 10).
 - Where the planet crosses a spot, the affected times are masked.
   - This cleans the light curve. It is not a spot model, and no starspot correction is applied anywhere.
   - HD 189733b F322W2 is masked as in Fu et al. 2024 and Zhang et al. 2025.
+  - WASP-107b G395H (1224/3): Sing et al. 2024 mask a crossing shortly after mid-transit in both detectors and
+    give no window. It is set from their white-light record (Zenodo 10891400) as the stretch where the smoothed
+    residual of both detectors exceeds 1.5 times its scatter: integrations 800-843, 0.20-0.43 h after their
+    fitted mid-transit, BMJD_TDB 60118.457165-60118.466821 with the edges halfway between integrations [M,
+    `records/reduction_checks/wasp107b_spot_window/report.txt`].
   - WASP-80b F444W is masked in the white-light and the spectral fits, with the window set from the white-light
     residuals and stated.
   - The paper (arXiv:2604.13168, Sec. 3.5) reports occulted spots just before egress. It masks them in its
@@ -1631,7 +1636,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Spectroscopic fits | a/R*, i, t0 `fixed` to that detector's white-light medians (`orbit.json`); rp, c0, c1, scatter_mult free; LD fixed | R |
 | Ramp | each detector's white light curve fitted with and without `expramp` (1 + r0 exp(-r1 t)); the ramp is kept where the BIC drops by more than 10; r0 uniform +-0.05, r1 uniform 1-500 per day (start 30); in the channels r1 is fixed at the white-light median and r0 free. BIC from the saved white-light table, whose lcerr already carries the fitted scatter_mult; the chain, radius and prior-edge checks apply to the kept fit only | ours (the threshold); the form as Eureka!'s `expramp` |
 | Start trim | `start_trim_s` per mode, elapsed time from the first integration: G395 0, NIRCam 1800 s, MIRI 144 s (see "Where a setting comes from"); refused together with a tilt event | C, B |
-| Spot-crossing windows | `spot_windows` per visit in `targets.toml` (BMJD_TDB start and end, with the source), removed with `manual_clip` | ours |
+| Spot-crossing windows | `spot_windows` per visit in `targets.toml` (BMJD_TDB start and end, with the source), removed with `manual_clip`; WASP-107b 1224/3: 60118.457165-60118.466821, integrations 800-843 of the Sing et al. 2024 record ("Light curves") | ours; the WASP-107b window from Sing et al.'s record |
 | Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |
 | t0 start | catalogue ephemeris; TOI-1130b from its MAST x1dints (2460543.0656 BJD_TDB; `ephem_check/`), because the catalogue ephemeris misses this visit by 44 h | C |
 | Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chain at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: about 30 for white-light fits, 37-45 for channels). `compare.py` applies the chain floor to every channel | C |
