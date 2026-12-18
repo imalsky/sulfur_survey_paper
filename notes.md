@@ -1425,6 +1425,13 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     ppm (largest bin 1.7 ppm, slope -0.7 +- 0.3 ppm/um); NRS2 +0.7 +- 0.2 ppm (largest bin 4.8 ppm, slope
     +1.1 +- 0.6 ppm/um). The first-file arm equals the production light curves in every bin (0.0 ppm), a
     second exact repeat from a new download.
+  - Red-end checks on the production Stage 3 [M, `records/reduction_checks/baseline_w166/red_end_checks/`]
+    (sigma: the published red-bin error, median 91 ppm). Production minus published, 4.6-5.2 um band minus
+    2.8-4.6 um: +34 +- 8 ppm (0.37 sigma); of it the published free-LD estimator +22.7 +- 3.4 (item 17), our fixed
+    LD -5 +- 6, light curves +16.2 +- 6.2 (masks 5.8, recipe 4.8, first-file frame 3.5, Stage 1 2.0), left 4 +- 8.
+    Background at the trace -0.013 % of the red flux; no background moves the red band -7.9 +- 7.2; box minus
+    optimal +1.3 +- 4.6; per-column normalisation under 0.6; a flat +1000 ppm injection returns -0.8 +- 0.7 red
+    minus blue, so an additive term of ours is under about 4 ppm. The published light curves are not in the record.
   - Verdict: WORKED for the red excess of this visit: no error on the published side beyond
     `errors_found.md` item 17, none found on ours; it is the sum of stated choices. For `nfiles` as a
     setting: on the driver's own Stage 1 the first-file frame moves depths by under 5 ppm in every bin
