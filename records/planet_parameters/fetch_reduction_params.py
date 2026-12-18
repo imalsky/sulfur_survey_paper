@@ -1,4 +1,4 @@
-"""Fetch the start values the light-curve fits need for the 20 survey planets.
+"""Fetch the start values the light-curve fits need for the 22 survey planets.
 
 Source: NASA Exoplanet Archive composite table (pscomppars). These are start values and prior
 centres only: every fitted orbit comes from the data. Writes reduction_params.csv beside this file.
@@ -32,6 +32,8 @@ PLANETS = [
     "WASP-63 b",
     "HATS-72 b",
     "WASP-6 b",
+    "WASP-107 b",
+    "GJ 3470 b",
 ]
 COLUMNS = [
     "pl_name",

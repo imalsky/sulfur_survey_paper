@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import xarray as xr
+import yaml
 from astropy.io import fits
 from astropy.table import Table
 from eureka.lib.readECF import MetaClass
@@ -18,10 +19,12 @@ from eureka.S2_calibrations.s2_meta import S2MetaClass
 from eureka.S4_generate_lightcurves import generate_LD
 from eureka.S5_lightcurve_fitting.models import StepModel
 from exotic_ld import StellarLimbDarkening
+from exotic_ld.ld_grids import StellarGrids
 
 import compare
 import prefetch_ld
 import reduce
+import soss_stage123
 import white_fit
 
 N_INT = 465
@@ -878,3 +881,100 @@ def test_a_partial_transit_is_fitted_with_the_orbit_held(tmp_path, monkeypatch):
     assert len(rows) == 1
     assert (rows.iloc[0]["reduce"], rows.iloc[0]["reason"]) == ("no", "a reserve")
     assert reduce.load_settings("HD209458b_MIRI_LRS", "mirimage")["fixed_orbit"] is True
+
+
+# The first integration (BMJD_TDB), cadence (s) and integration count of each visit of the planets added by the
+# sulfur rule (WASP-107b, GJ 3470b) and of HAT-P-1b: records/planet_selection/visit_plan/visits.csv columns
+# exp_start_bjd_tdb less 2400000.5, cadence_s and nints. HAT-P-1b, which that table does not list: manifest.csv's
+# visit start (MJD UTC, minutes from BMJD_TDB, close enough here) and Ashtari et al. 2026 Sec. 2.1 (1336
+# integrations over 6.7 h).
+NEW_PLANET_VISITS = {
+    "HAT-P-1b": (60632.53654, 18.05, 1336),
+    "WASP-107b_G395H": (60118.28090, 18.962, 1230),
+    "WASP-107b_F322W2": (59958.08215, 20.221, 1293),
+    "WASP-107b_F444W": (60129.73617, 41.768, 625),
+    "WASP-107b_MIRI_LRS": (59963.76971, 6.521, 4546),
+    "WASP-107b_SOSS": (60106.84498, 32.984, 678),
+    "GJ3470b_F322W2": (59883.61985, 12.141, 1681),
+    "GJ3470b_F444W": (59886.95924, 20.221, 1009),
+}
+
+
+def test_every_visit_of_the_new_planets_is_rendered_below():
+    table = reduce.load_targets()
+    found = {k for k, v in table.items() if k not in ("defaults", "excluded")
+             and v.get("planet", k) in ("HAT-P-1b", "WASP-107b", "GJ3470b")}
+    assert found == set(NEW_PLANET_VISITS)
+
+
+@pytest.mark.parametrize("target", sorted(NEW_PLANET_VISITS))
+def test_a_new_planet_visit_loads_and_renders_stages_1_to_5(tmp_path, monkeypatch, target):
+    """Every setting of the visit is present and fills its mode's templates; its events fall inside the visit."""
+    start, cadence_s, nints = NEW_PLANET_VISITS[target]
+    time = start + np.arange(nints) * cadence_s / reduce.SECONDS_PER_DAY
+    lc = tmp_path / "lc.h5"
+    with h5py.File(lc, "w") as f:
+        f["time"], f["flux_white"] = time, np.ones(nints)
+    monkeypatch.setenv("CRDS_PATH", str(tmp_path / "crds"))
+    monkeypatch.setattr(reduce, "lc_file", lambda *_a: str(lc))
+    monkeypatch.setattr(white_fit, "lc_file", lambda *_a: str(lc))
+    monkeypatch.setattr(reduce, "newest_dir", lambda _topdir, det, folder, *_a: f"{det}/{folder}/run/")
+    monkeypatch.setattr(reduce, "stage3_record", lambda _run: {"masked_columns": []})
+    monkeypatch.setattr(reduce, "stage1_gain_file", lambda _dir: str(tmp_path / "gain.fits"))
+    monkeypatch.setattr(reduce, "write_bins", lambda *_a: ("bins.txt", 3.0, 4.0))
+    table = reduce.load_targets()
+    missing = []
+    if table[target]["mode"] == "SOSS":  # Stages 1-3 of both orders: exoTEDRF's first-pass configuration
+        v = soss_stage123.visit_settings(table, target)
+        baseline = soss_stage123.baseline_integrations(v, time, time + cadence_s / reduce.SECONDS_PER_DAY)
+        products = {"soss_timeseries": None, "outlier_maps": None, "centroids": None}
+        text = soss_stage123.render_yaml(soss_stage123.yaml_values(v, tmp_path / "uncal", baseline, products),
+                                         tmp_path / "run_DMS.yaml").read_text()
+        assert "$" not in text
+        assert yaml.safe_load(text)["st_teff"] == v["teff"]
+    for det in reduce.detectors(target):
+        s = reduce.load_settings(target, det)
+        # the limb-darkening grid brackets the host, checked as prefetch_ld.py does, from the grid's index alone
+        star = StellarGrids(s["feh"], int(s["teff"]), s["logg"], reduce.LD_GRID, str(tmp_path), prefetch_ld.REMOTE,
+                            prefetch_ld.DATA_VERSION, prefetch_ld.INTERPOLATION, 0)
+        assert star._get_surrounding_grid_cuboid() is not None
+        grids = [s["sci_bins"]] + ([] if s["not_compared"] else [s["pub_file"]])
+        for grid in grids:  # each grid keeps enough bins inside the fit band for the pass bar
+            if "published_spectra/raw/" in grid and not Path(grid).exists():  # raw/ is not in git
+                missing.append(grid)
+                continue
+            lo, hi = reduce.bin_edges(grid)
+            assert reduce.in_fit_band(s["fit_band_um"], lo, hi).sum() >= compare.MIN_BINS_FOR_SLOPE
+        stages = [4] if s["mode"] == "SOSS" else [1, 2, 3, 4]
+        for stage in stages:
+            ecf_dir = tmp_path / det / f"s{stage}"
+            reduce.render(s, stage, tmp_path, ecf_dir, "sci" if stage == 4 else "")
+            assert "$" not in (ecf_dir / f"S{stage}_{s['label']}.ecf").read_text()
+            MetaClass(str(ecf_dir), f"S{stage}_{s['label']}.ecf")
+        fit, sizes = white_fit.white_start(s, tmp_path)
+        ramp = {"r1": reduce.RAMP_RATE_START} if s["ramp"] else None
+        white = reduce.render_s5(s, tmp_path, "sci", "white", [0], dict(fit, ramp=ramp), sizes)
+        baseline_rec = {"ramp": s["ramp"], "source": s["ramp_source"]}
+        if s["ramp"]:
+            baseline_rec.update(r0=1e-3, r1=30.0)
+        orbit = {"detectors": {det: {"time_offset": fit["time_offset"], "t0_bmjd": fit["t0_rel"] + fit["time_offset"],
+                                     "a_rs": s["a_rs"], "inc": s["inc"], "rp": s["rp_rs"], "steps": sizes,
+                                     "baseline": baseline_rec}}}
+        channel = reduce.render_s5(s, tmp_path, "sci", "sci/chunk00", [], reduce.channel_fit(s, orbit), sizes)
+        for ecf_dir in (white, channel):
+            ecf = (ecf_dir / f"S5_{s['label']}.ecf").read_text()
+            assert "$" not in ecf
+            assert "$" not in (ecf_dir / "S5_fit_par.epf").read_text()
+            meta = MetaClass(str(ecf_dir), f"S5_{s['label']}.ecf")
+            assert ("expramp" in meta.run_myfuncs) == s["ramp"]
+            Parameters(str(ecf_dir), "S5_fit_par.epf")
+            n_trim = int(np.count_nonzero(time - time[0] < s["start_trim_s"] / reduce.SECONDS_PER_DAY))
+            clips = [[0, n_trim]] if n_trim else []
+            clips += [[e["first_integration"], e["first_integration"] + e["n_removed"]]
+                      for e in s["removed_integrations"]]
+            for w in s["spot_windows"]:
+                inside = np.flatnonzero((time >= w["start_bmjd"]) & (time <= w["end_bmjd"]))
+                clips.append([int(inside[0]), int(inside[-1]) + 1])
+            assert (meta.manual_clip or []) == clips
+    if missing:  # everything else above was still checked
+        pytest.skip(f"bin grids under data/published_spectra/raw/ not on this machine: {missing}")
