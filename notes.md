@@ -2755,8 +2755,8 @@ is named. Each finding is OPEN until the mode is built; the full reviews are not
 - The wavelength solution changed (the baseline used the October 2022 one; the slitless calibration was
   updated in 2024), and the blue bins hold only 3 to 4 detector rows. Measure the shift before the comparison.
 - Stagger has no dwarf node for WASP-80 (settled: the driver now uses MPS-ATLAS set 1, which brackets the host;
-  `records/reduction_checks/wasp80b_spot_window/ld_check.log`). HD 209458b (7 groups) may reach saturation at 5.0-5.5 um: count the
-  saturation flags.
+  `records/reduction_checks/wasp80b_spot_window/ld_check.log`). HD 209458b (7 groups) may reach saturation at
+  5.0-5.5 um: count the saturation flags.
 - Kept as the baseline, pending one test each: first group kept; 390 Hz removal and group-level background
   off; flat field on; decorrelation against trace position and width (15 of 16 public files use it).
 - Thermal dilution: no correction; the worst case is WASP-80b (about 14 ppm at 5 um to 52 ppm at 10 um).
