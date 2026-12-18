@@ -640,7 +640,10 @@ logg = 4.61
 feh = -0.29
 pub_label = "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), CASCADe reduction (Bouwman et al. in prep.)"
 [HAT-P-12b_MIRI_LRS.mirimage]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke.csv"
+# The published edges carried to the same detector rows on the specwcs_0006 map
+# (records/reduction_checks/baseline_miri/pin_HAT-P-12b.log): the table cut to 4.95-12.0 um; the map is inferred,
+# as the reduction states none.
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
 
 [WASP-80b_MIRI_LRS]
 planet = "WASP-80b"
@@ -658,7 +661,9 @@ logg = 4.663
 feh = -0.13
 pub_label = "Triantafillides et al. 2026 (arXiv:2604.13168), Eureka! reduction"
 [WASP-80b_MIRI_LRS.mirimage]
-pub_file = "data/published_spectra/pass_bar_references/WASP-80b/MIRI_LRS_Triantafillides.csv"
+# The published edges carried to the same detector rows on the specwcs_0006 map
+# (records/reduction_checks/baseline_miri/pin_WASP-80b.log).
+pub_file = "data/published_spectra/pass_bar_references/WASP-80b/MIRI_LRS_Triantafillides_pinned.csv"
 
 [WASP-107b_MIRI_LRS]
 planet = "WASP-107b"
@@ -676,7 +681,9 @@ logg = 4.633
 feh = 0.02
 pub_label = "Dyrek et al. 2024 (Nature 625, 51; arXiv:2311.12515), Eureka! reduction"
 [WASP-107b_MIRI_LRS.mirimage]
-pub_file = "data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek.csv"
+# The published edges carried to the same detector rows on the specwcs_0006 map
+# (records/reduction_checks/baseline_miri/pin_WASP-107b.log).
+pub_file = "data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv"
 
 # A partial transit: the exposure holds the ingress and 0.87 h of the 3.07 h transit, so the white-light fit holds
 # the orbit (methods.md "Data"; extensive_methods.md "A visit without a complete transit": Chubb et al. 2026 fix it
@@ -700,7 +707,9 @@ fixed_orbit = true
 transit_evidence = "partial transit (0.28 of T1-T4 covered): predicted mid-transit 2460140.48253 BJD_TDB, +4.23 h from the exposure mid; the ingress is inside the exposure"
 pub_label = "Chubb et al. 2026 (arXiv:2606.00177; Zenodo 20089901), ExoTiC-MIRI 1-leaf spectrum"
 [HD209458b_MIRI_LRS.mirimage]
-pub_file = "data/published_spectra/pass_bar_references/HD209458b/MIRI_LRS_Chubb.csv"
+# The published edges carried to the same detector rows on the specwcs_0006 map
+# (records/reduction_checks/baseline_miri/pin_HD209458b.log).
+pub_file = "data/published_spectra/pass_bar_references/HD209458b/MIRI_LRS_Chubb_pinned.csv"
 
 # Visits checked and not reduced (manifest.csv lists them with the reason).
 ["HAT-P-12b_SOSS"]

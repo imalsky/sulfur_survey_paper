@@ -94,6 +94,14 @@ show the named fixes].
   `targets.toml`, SOSS Stages 1-3 come from `run_DMS.yaml`, and `choice_register.csv` now has rows for G395H,
   G395M, F322W2, F444W, MIRI_LRS and SOSS. PRISM, which the driver does not handle, has no generated rows.
 
+- **Only WASP-39b's MIRI pass-bar reference was pinned to the detector-row map** [M, file read]: the HD 209458b,
+  HAT-P-12b, WASP-80b and WASP-107b MIRI references kept their published wavelengths, so their pass bars would
+  have compared shifted rows. No product used them: none of the four visits had reached Stage 4. The `*_pinned.csv` references
+  are made on the specwcs_0006 map (`records/reduction_checks/baseline_miri/specwcs_0006_map.fits`,
+  `pin_<planet>.log`), and `targets.toml` now names them as each visit's `pub_file`. HAT-P-12b's pin rests on an
+  assumption: its MIRI reduction (Bouwman, in prep.) states no map, and 0006 is inferred from the group's other
+  contexts; its table is cut to 4.95-12.0 um. Fixed with the `targets.toml` change that names the four files.
+
 ## Driver and spec builder: open
 
 The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 15).
@@ -156,12 +164,6 @@ The driver is not edited while the queue runs; each product is checked by hand f
   `baseline_miri/pilot_w39/logs/wavelength_shift.log`: 8 of 28 bins share their rows]: `write_bins` takes the
   published bin edges but our Stage 3 wavelengths, so the pass bar compares different detector rows. The MIRI
   builder is told.
-- **Only WASP-39b's MIRI pass-bar reference is pinned to the detector-row map** [M, file read]: the HD 209458b,
-  HAT-P-12b, WASP-80b and WASP-107b MIRI references keep their published wavelengths, so their pass bars would
-  compare shifted rows. The four `*_pinned.csv` references are now made, on the specwcs_0006 map
-  (`records/reduction_checks/baseline_miri/specwcs_0006_map.fits`, `pin_<planet>.log`); left: point their
-  `pub_file` in `targets.toml` at them. HAT-P-12b's pin rests on an assumption: its MIRI reduction (Bouwman, in
-  prep.) states no map, and 0006 is inferred from the group's other contexts; its table is cut to 4.95-12.0 um.
 - **The MIRI driver fits with emcee after least squares at tolerance 1e-6**; the pilot passed on least squares at
   1e-8, and 1e-6 stopped up to 110 ppm short there [M, `notes.md` "MIRI pilot"].
 - **NIRCam's jump-step method depends on file length and is not logged**: F322W2 files of about 92 integrations
