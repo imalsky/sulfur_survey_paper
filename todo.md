@@ -5,7 +5,10 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-None open.
+1. **SOSS limb-darkening band integration** (`notes.md` "Limb darkening: model rows per band on the SOSS and MIRI
+   LRS bins"): up to 0.82 of a bin error against the known answer, and no tested integration passes 0.1. Accept the
+   cost as for G395 and NIRCam, resample the throughput in every mode (0.74 left; a repair is written, not applied),
+   or a finer-sampled stellar model.
 
 ## Work
 

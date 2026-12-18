@@ -938,6 +938,13 @@ measured; the HAT-P-30b file has 10).
       review first preferred the interpolated rows and agreed with this choice after the test. The test is
       repeated on the narrow NIRCam bins before NIRCam runs [M, `notes.md` "Limb darkening: model rows per
       band"].
+    - SOSS and MIRI LRS, with the truth integrated over each exact bin: MIRI LRS passes, at most 1.4 ppm and
+      0.02 of a bin error on the science grid (settled). SOSS does not: up to +49.9 ppm, 0.82 of a bin error
+      [E], on WASP-107b at 0.854 um, and 49 of 859 science bins over 0.1. Two terms add: ExoTiC-LD integrates
+      each band only between its first and last throughput sample (`errors_found.md` item 23), and the
+      model's rows are coarse (0.002 um apart below 1.0 um, 0.005 um to 1.6 um, 0.01 um to 3.2 um). The SOSS choice is
+      open for the maintainer [M, `notes.md` "Limb darkening: model rows per band on the SOSS and MIRI LRS
+      bins"].
   - On WASP-15b a free second coefficient moves NRS1 by a constant 18 ppm and changes neither the slope nor the
     SO2 band (-1.9 ppm), and it raises the depth error by 6 % [M, `notes.md` "Reduction checks: results" "Limb
     darkening, second coefficient free or fixed"]. Published reductions use both rules. The maintainer decided

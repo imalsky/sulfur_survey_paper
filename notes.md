@@ -1674,8 +1674,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   `stagger_truth.py`, `depth_response.py`, `run.sh`, `hosts.txt`, `logs/`].
   - MPS-ATLAS set 1, as ExoTiC-LD ships it, has 1221 wavelength rows. Each is the mean intensity of one opacity
     interval (Kostogryz et al. 2023, arXiv 2303.02685; Kostogryz et al. 2022, arXiv 2206.06641, Appendix A;
-    both read, texts in `records/planet_papers/pdf/kostogryz2*`). Row spacing: 0.01 um below 3.2 um, 0.02 um
-    to 6.4 um, 0.04 um to 10.02 um, then no row to 20 um.
+    both read, texts in `records/planet_papers/pdf/kostogryz2*`). Row spacing: 0.002 um from 0.365 to 1.0 um,
+    0.005 um to 1.6 um, 0.01 um to 3.2 um, 0.02 um to 6.4 um, 0.04 um to 10.02 um, then no row to 20 um [M,
+    the grid's wavelength column].
   - ExoTiC-LD 3.2.1 (`_integrate_I_mu`) keeps the rows strictly inside a band. With two or more it integrates
     linearly between them and leaves out the band outside the first and last row. With fewer it takes the row
     nearest the band's centre.
@@ -1727,6 +1728,40 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     nodes].
   - Verdict: WORKED. A is kept for NIRCam, as for G395: one method for every planet. Known cost: WASP-80b
     F444W, about 0.3 of a bin error in its worst science bin.
+- **Limb darkening: model rows per band on the SOSS and MIRI LRS bins** [M,
+  `records/reduction_checks/ld_band_soss_miri/`: `ld_band_test.py`, `ld_band_test.log`, `ld_band_test.csv`]. The
+  known-answer test for the 6 SOSS visits (both orders) and the 5 MIRI LRS visits of `targets.toml`, on the
+  science grid and the published grid, each cut to the mode's fit band. Two changes from the G395 and NIRCam test:
+  the coefficients come through Eureka! 1.4 `generate_LD` with `repair_ld_bands` (checked equal to ExoTiC-LD on
+  each bin's own band), and the truth integrates the Stagger node at every one of its rows over the exact bin,
+  where the earlier tests took ExoTiC-LD's own integration of the node. Bin errors: published on the published
+  grids; on the science grid the published noise scaled to the bin width [E].
+  - Rows per bin: a SOSS science bin holds 1 to 5 MPS-ATLAS rows (rows 0.002 um apart below 1.0 um), a MIRI
+    science bin 6 to 13 (a published bin 3 or more). No bin breaks the 0.025 um guard. The nearest-row fallback
+    is not what fails.
+  - MIRI LRS: largest science bin 1.4 ppm (WASP-80b, 9.375 um); in bin errors at most 0.020 (HD 209458b,
+    7.375 um, fitted on its partial window). Published grids: at most 2.3 ppm, 0.034 of the bin's error.
+  - SOSS, science grid, largest bin per host in ppm (bin errors [E]): WASP-107b +49.9 (0.82), HAT-P-12b +43.4
+    (0.52), WASP-39b +16.0 (0.22), WASP-96b -15.3 (0.13), WASP-166b +3.0 (0.08), TOI-1130b -0.6 (0.02). All but
+    TOI-1130b's sit in the 0.850-0.859 um bin, on the Ca II line at 0.854 um [I]. 49 of 859 bins are over 0.1 of their
+    error, 46 of them on the two cool hosts with deep transits (HAT-P-12b, WASP-107b).
+  - SOSS, published grids: largest -111.4 ppm (WASP-96b order 2 at 0.658 um, H alpha, one row, 0.55 of its
+    error); largest in bin errors 0.61 (WASP-107b order 1 at 0.855 um, +35.1 ppm).
+  - Two terms. ExoTiC-LD 3.2.1 integrates a band only between its first and last throughput sample
+    (`errors_found.md` item 23); the SOSS files have a sample every 39.7 A (order 1) and 12.6 A (order 2), so an
+    85 A bin at 0.85 um keeps about half its width. On the full Stagger node this term alone reaches +42.4 ppm
+    (0.70). The rows' term, the one the G395 and NIRCam tests measured, reaches 0.55 of a bin error.
+  - Changes tested: the throughput resampled to 1 A leaves the largest science bin at 0.74 of its error (37 bins
+    over 0.1); with each row also held over its own interval, 0.39 (30 bins over). No row-count or distance guard
+    separates the failing bins (1 to 5 rows, within 0.0023 um of a row) from the rest. On the hosts' own
+    MPS-ATLAS models the resampled throughput moves SOSS depths by up to 43.9 ppm (WASP-107b, 0.72 of an
+    error) and MIRI depths by 0.7 ppm.
+  - Limits: the truth is a Stagger node at [M/H] 0, the 4500 K node for HAT-P-12b, TOI-1130b and WASP-107b (the
+    NIRCam test found WASP-80b's errors 15 to 29 % smaller against a hotter node). The G395 and NIRCam numbers
+    leave out the throughput term, since their truth carried it too [I]; their science bins span 6 to 20
+    throughput samples, against 2 for the bluest SOSS bins.
+  - Verdict: MIRI LRS WORKED, every bin under 0.1 of its error: settled. SOSS FAILED the 0.1 bar, and no tested
+    integration of the MPS-ATLAS rows passes it: open, a decision for the maintainer (`todo.md`).
 - **The visits of the other modes are all public** [M, `records/planet_selection/new_mode_visits/`: `query.py`,
   `visits.csv`, `query.log`; MAST, 20 visits: 7 NIRCam, 3 PRISM, 4 MIRI, 6 SOSS]. 19 hold a full transit.
   **HD 209458b MIRI 2667/51 is partial**: the exposure runs from BJD 2460140.15757 to 2460140.45492, with first
