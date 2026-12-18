@@ -847,15 +847,15 @@ def test_nircam_control_files_carry_the_decided_recipe(tmp_path, monkeypatch, mo
         meta[stage] = MetaClass(str(tmp_path / f"s{stage}"), f"S{stage}_{s['label']}.ecf")
     assert (meta[1].grouplevel_bg, meta[1].suffix) == (False, "nrcalong_uncal")
     m2 = S2MetaClass(str(tmp_path / "s2"), f"S2_{s['label']}.ecf")
-    m2.set_defaults()  # skip_srctype and skip_bkg_subtract are left to Eureka!'s defaults
-    assert (m2.skip_flat_field, m2.skip_photom, m2.skip_srctype, m2.skip_bkg_subtract) == (False, True, False, True)
+    m2.set_defaults()  # skip_bkg_subtract is left to Eureka!'s default
+    assert (m2.skip_flat_field, m2.skip_photom, m2.skip_srctype, m2.skip_bkg_subtract) == (False, True, True, True)
     m3 = meta[3]
     assert (m3.poly_wavelength, m3.bg_row_by_row, m3.record_ypos) == (True, False, True)
     assert (m3.spec_hw, m3.bg_hw, m3.xwindow, m3.ywindow) == (spec_hw, bg_hw, s["xwindow"], s["ywindow"])
     assert (m3.bg_method, m3.bg_thresh, m3.window_len) == ("median", [5, 5], 13)
     assert m3.nfiles >= 1000  # the median frame is made from every file of a visit
     m4 = meta[4]
-    assert (m4.exotic_ld_grid, m4.sigma, m4.box_width, m4.maxiters) == ("custom", 5, 5, 10)
+    assert (m4.exotic_ld_grid, m4.sigma, m4.box_width, m4.maxiters) == ("custom", 5, 5, 20)
 
 
 @pytest.mark.parametrize("mode", ["F322W2", "F444W"])

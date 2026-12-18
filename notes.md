@@ -1122,6 +1122,24 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     wavelength in each integration; 1.4 takes it along time in each column (Eureka! commit 7340e885, first
     released in v0.10). On the record's Stage 3 spectra the two recipes give 3635.69 and 4092.77 ppm [M]. A
     summary MAD from a log older than v0.10 is not comparable with a 1.4 one; the per-channel values are.
+- **NIRCam settings against the published baseline** [M, frozen driver copy whose Stage 4 matches production bit
+  for bit on WASP-39b, HD 209458b and HD 189733b]. Verdict: `maxiters` 20 and `skip_srctype` True adopted (no
+  change); `box_width` 5, `lsq_tol` 1e-6 and `bg_thresh` [5,5] / `window_len` 13 kept.
+  - `maxiters` 20 (from 10): light curves and clip masks identical on WASP-39b and HD 209458b; no NIRCam Stage 4
+    log reached 10 passes, so F444W is unchanged by that log check [I].
+  - `box_width` 20 (from 5): moves three WASP-39b bins by -51, +22 and +17 ppm (-0.55, +0.27, +0.17 of an error)
+    and the pass bar still passes. Box 5 clips the largest residual of each (4.2-5.7 sigma); a 20-point box spans
+    27 min at 80.8 s and smears the contacts. On HD 189733b box 5 keeps one +4.7e3 ppm point (about 0.17 of an
+    error [E]). Kept at 5 for one rule across NIRSpec and NIRCam.
+  - `skip_srctype` True: Stage 2 arrays and Stage 3 output identical on one HD 189733b segment; only header entries
+    change, so `stage3_revision` is not raised. `skip_bkg_subtract` is inert (jwst skips the step with no
+    background exposures).
+  - `lsq_tol` 1e-8 against 1e-6: starting depths within 0.25 ppm; emcee at 1e-7 moves 3 bins by 0.02-0.03 of an
+    error with no common sign.
+  - `bg_thresh` [5,5] / `window_len` 13 (the WASP-80b files; ERS [7,7] / 7): not measured, stopped at the disk
+    floor; it needs about 15-30 GB on an HD visit whose raw files are on disk.
+  - Same seeds gave identical emcee output on 3 bins, which disagrees with "Seed repeat" (moves not seeded):
+    to check under todo item 17 (seeded emcee moves).
 - **NIRCam wavelength solutions of the comparison references** [M unless tagged,
   `records/reduction_checks/nircam_wavelength/`: `nircam_wavelength.log`, `pin_references.log`,
   `crds_specwcs_history.log`, `cross_reduction_test.log`].

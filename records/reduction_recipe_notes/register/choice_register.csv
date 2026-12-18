@@ -968,7 +968,7 @@ F322W2,S2,skip_photom,True,True,True x2,True x9,settled: equals every recipe fil
 F322W2,S2,skip_pixel_replace,True,,,,settled: Eureka! default,,,
 F322W2,S2,skip_resample,True,,True x2,True x9,settled: equals every recipe file,,,
 F322W2,S2,skip_residual_fringe,True,,,,settled: Eureka! default,,,
-F322W2,S2,skip_srctype,False,,True x2,True x9,settled: Eureka! default,"Eureka! 1.4 default False, an established default, accepted; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The baseline files of both filters and the ERS file skip the step. It sets the source type, which photom and extract_1d read; both are skipped here [I]."
+F322W2,S2,skip_srctype,False,True,True x2,True x9,settled: control files,"the WASP-80b F322W2 and F444W files (Zenodo 25105532) and the ERS file: True; Stage 2 arrays and Stage 3 output identical either way [M]; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The baseline files of both filters and the ERS file skip the step. It sets the source type, which photom and extract_1d read; both are skipped here [I]."
 F322W2,S2,skip_straylight,True,,True x2,True x9,settled: equals every recipe file,,,
 F322W2,S2,skip_wavecorr,True,,True x2,False x9,settled: equals every recipe file,,,
 F322W2,S2,skip_wfss_contam,True,,,,settled: Eureka! default,,,
@@ -1042,7 +1042,7 @@ F322W2,S4,allapers,False,False,True x1; False x1,False x9,settled: baseline,the 
 F322W2,S4,bg_hw,0,,,,settled: Eureka! default,,,
 F322W2,S4,bg_hw_range,[self.spec_hw],,,,settled: Eureka! default,,,
 F322W2,S4,boundary,fill,fill,fill x2,fill x9,settled: equals every recipe file,,,
-F322W2,S4,box_width,,5,10 x1; 50 x1,20 x7; 8 x1; 10 x1,settled: control files,"the NIRSpec baseline (WASP-15b, Zenodo 14779026): 5; the NIRCam Stage 4 template is the NIRSpec one, an established value, accepted; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The NIRCam baseline files have 20, the ERS file 10; unmeasured on NIRCam."
+F322W2,S4,box_width,,5,10 x1; 50 x1,20 x7; 8 x1; 10 x1,settled: control files,"the NIRSpec baseline (WASP-15b, Zenodo 14779026): 5, kept against the NIRCam files' 20: a 20-point box spans 27 min on WASP-39b, smears the contacts and keeps 4-6 sigma outliers; box 20 moves bins up to 0.55 of an error and still passes [M]; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The NIRCam baseline files have 20, the ERS file 10; unmeasured on NIRCam."
 F322W2,S4,clip_binned,True,True,True x2,True x9,settled: equals every recipe file,,,
 F322W2,S4,clip_unbinned,False,False,False x2,False x9,settled: equals every recipe file,,,
 F322W2,S4,compute_ld,False,exotic-ld,False x2,False x9,settled: maintainer,methods.md Light curves: fixed quadratic coefficients from MPS-ATLAS set 1 through ExoTiC-LD,,"The baseline takes Kipping (2013) coefficients from its own tables (compute_ld False). Pilot, MPS-ATLAS against the coefficients of Carter et al. 2024: -22.9 ppm mean."
@@ -1071,7 +1071,7 @@ F322W2,S4,logg,,,4.47 x1,,settled: per visit,"NASA Exoplanet Archive composite t
 F322W2,S4,mad_box_width,21,21,,,settled: Eureka! default,,,
 F322W2,S4,mad_sigma,7,7,,,settled: Eureka! default,,,
 F322W2,S4,mask_columns,[],$mask_columns,,,settled: maintainer,"the column rule: each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side; listed by reduce.py (on MIRI, detector rows)",records/reduction_checks/outlier_bins/column_rule.log,"No column is masked by hand. The WASP-80b NIRCam and MIRI records mask by hand, which methods.md Data never copies."
-F322W2,S4,maxiters,20,10,5 x2,20 x8; 10 x1,settled: control files,"the NIRSpec baseline (WASP-15b, Zenodo 14779026): 10; the NIRCam Stage 4 template is the NIRSpec one, an established value, accepted; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The NIRCam baseline files have 20, the ERS file 5; unmeasured on NIRCam."
+F322W2,S4,maxiters,20,20,5 x2,20 x8; 10 x1,settled: control files,"the WASP-80b files (Zenodo 25105532) and the Eureka! 1.4 default: 20; WASP-39b light curves identical to 10 passes [M]; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The NIRCam baseline files have 20, the ERS file 5; unmeasured on NIRCam."
 F322W2,S4,metallicity,,,0.0 x1,,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 F322W2,S4,minmu,0.1,0.1,,,settled: Eureka! default,,,
 F322W2,S4,npixelbins,None,,,,settled: Eureka! default,,,
@@ -1264,7 +1264,7 @@ F444W,S2,skip_photom,True,True,True x2,True x9,settled: equals every recipe file
 F444W,S2,skip_pixel_replace,True,,,,settled: Eureka! default,,,
 F444W,S2,skip_resample,True,,True x2,True x9,settled: equals every recipe file,,,
 F444W,S2,skip_residual_fringe,True,,,,settled: Eureka! default,,,
-F444W,S2,skip_srctype,False,,True x2,True x9,settled: Eureka! default,"Eureka! 1.4 default False, an established default, accepted; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The baseline files of both filters and the ERS file skip the step. It sets the source type, which photom and extract_1d read; both are skipped here [I]."
+F444W,S2,skip_srctype,False,True,True x2,True x9,settled: control files,"the WASP-80b F322W2 and F444W files (Zenodo 25105532) and the ERS file: True; Stage 2 arrays and Stage 3 output identical either way [M]; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The baseline files of both filters and the ERS file skip the step. It sets the source type, which photom and extract_1d read; both are skipped here [I]."
 F444W,S2,skip_straylight,True,,True x2,True x9,settled: equals every recipe file,,,
 F444W,S2,skip_wavecorr,True,,True x2,False x9,settled: equals every recipe file,,,
 F444W,S2,skip_wfss_contam,True,,,,settled: Eureka! default,,,
@@ -1338,7 +1338,7 @@ F444W,S4,allapers,False,False,True x1; False x1,False x9,settled: baseline,the W
 F444W,S4,bg_hw,0,,,,settled: Eureka! default,,,
 F444W,S4,bg_hw_range,[self.spec_hw],,,,settled: Eureka! default,,,
 F444W,S4,boundary,fill,fill,fill x2,fill x9,settled: equals every recipe file,,,
-F444W,S4,box_width,,5,10 x1; 50 x1,20 x7; 8 x1; 10 x1,settled: control files,"the NIRSpec baseline (WASP-15b, Zenodo 14779026): 5; the NIRCam Stage 4 template is the NIRSpec one, an established value, accepted; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The NIRCam baseline files have 20, the ERS file 10; unmeasured on NIRCam."
+F444W,S4,box_width,,5,10 x1; 50 x1,20 x7; 8 x1; 10 x1,settled: control files,"the NIRSpec baseline (WASP-15b, Zenodo 14779026): 5, kept against the NIRCam files' 20: a 20-point box spans 27 min on WASP-39b, smears the contacts and keeps 4-6 sigma outliers; box 20 moves bins up to 0.55 of an error and still passes [M]; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The NIRCam baseline files have 20, the ERS file 10; unmeasured on NIRCam."
 F444W,S4,clip_binned,True,True,True x2,True x9,settled: equals every recipe file,,,
 F444W,S4,clip_unbinned,False,False,False x2,False x9,settled: equals every recipe file,,,
 F444W,S4,compute_ld,False,exotic-ld,False x2,False x9,settled: maintainer,methods.md Light curves: fixed quadratic coefficients from MPS-ATLAS set 1 through ExoTiC-LD,,"The baseline takes Kipping (2013) coefficients from its own tables (compute_ld False). Pilot, MPS-ATLAS against the coefficients of Carter et al. 2024: -22.9 ppm mean."
@@ -1367,7 +1367,7 @@ F444W,S4,logg,,,4.47 x1,,settled: per visit,"NASA Exoplanet Archive composite ta
 F444W,S4,mad_box_width,21,21,,,settled: Eureka! default,,,
 F444W,S4,mad_sigma,7,7,,,settled: Eureka! default,,,
 F444W,S4,mask_columns,[],$mask_columns,,,settled: maintainer,"the column rule: each column with a pixel flagged DO_NOT_USE in every integration within one row of the trace, and the column on each side; listed by reduce.py (on MIRI, detector rows)",records/reduction_checks/outlier_bins/column_rule.log,"No column is masked by hand. The WASP-80b NIRCam and MIRI records mask by hand, which methods.md Data never copies."
-F444W,S4,maxiters,20,10,5 x2,20 x8; 10 x1,settled: control files,"the NIRSpec baseline (WASP-15b, Zenodo 14779026): 10; the NIRCam Stage 4 template is the NIRSpec one, an established value, accepted; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The NIRCam baseline files have 20, the ERS file 5; unmeasured on NIRCam."
+F444W,S4,maxiters,20,20,5 x2,20 x8; 10 x1,settled: control files,"the WASP-80b files (Zenodo 25105532) and the Eureka! 1.4 default: 20; WASP-39b light curves identical to 10 passes [M]; extensive_methods.md (Reduction settings and their sources, NIRCam F322W2 and F444W)",,"The NIRCam baseline files have 20, the ERS file 5; unmeasured on NIRCam."
 F444W,S4,metallicity,,,0.0 x1,,settled: per visit,"NASA Exoplanet Archive composite table (targets.toml); passed to prefetch_ld.py, not to Eureka!",,
 F444W,S4,minmu,0.1,0.1,,,settled: Eureka! default,,,
 F444W,S4,npixelbins,None,,,,settled: Eureka! default,,,

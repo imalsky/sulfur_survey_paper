@@ -1825,7 +1825,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 1 | min_file_integrations | 0: no short-file guard | `[defaults]`; MIRI LRS has 100. The two-point method on short files is the `minimum_sigclip_groups` row |
 | 2 | skip_flat_field | False | W, E; the 1.4 default and G395H skip the flat (D). Pilot, no flat: +2.9, 4.0, +14.2 |
 | 2 | skip_photom, skip_extract_1d | True, True | W, E; as G395H |
-| 2 | skip_srctype, skip_bkg_subtract (left out) | False, True | 1.4 default (an established default, accepted). W: True, False (F322W2) and True, True (F444W); E: True, False |
+| 2 | skip_srctype; skip_bkg_subtract (left out) | True; True | W and E for `skip_srctype` (all three files; Stage 2 arrays and Stage 3 output are identical either way, only header entries change [M]); 1.4 default for `skip_bkg_subtract` (jwst skips the step with no background exposures, so it is inert [M]). W: True, False (F322W2) and True, True (F444W); E: True, False |
 | 2 | tsgrism_extract_height; extract_2d run; wavecorr, straylight, fringe, pathloss, barshadow, resample, cube_build and the other NIRSpec and MIRI steps skipped | None | 1.4 defaults for NIRCam; W and E set the same steps |
 | 3 | xwindow, ywindow | [15, 1709], [5, 64]; [738, 2000], [5, 64] | W, under the baseline rule (`methods.md` "Data": the baseline supplies the windows). E: [4, 1704], [4, 64]; the pilot ran columns [4, 1724], the record's spectra |
 | 3 | spec_hw | 9; 5 | W, decided ("Where a setting comes from"); E's file has 9 but its record ran 5 (`errors_found.md` item 11). Pilot, 5 against 9: -2.9, 15.2, +34.3. G395H 4 (R) |
@@ -1848,7 +1848,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 4 | White-light band | the outer edges of each grid's kept bins (science grid 2.45-3.920 um; 3.89-4.995 um) | C, as G395H. W 2.45-3.95 and 3.89-5.045 um |
 | 4 | clip_binned, sigma | True, 5 | L ("Light curves": 5 sigma for every visit); W 4, E 5 |
 | 4 | nspecchan, compute_white, s4_order, allapers | None (the bins come from `wave_input`), True, None, False | as G395H. W: 100 and 77 channels (its bins), True, -, False; E: 3, False, -, True |
-| 4 | box_width, maxiters | 5, 10 | B, as G395H (the Stage 4 template is the NIRSpec one; an established value, accepted). W 20 and 20, E 10 and 5 |
+| 4 | box_width, maxiters | 5, 20 | `maxiters`: W and the 1.4 default (no NIRCam log reached 10 passes; WASP-39b light curves identical [M]). `box_width`: B, as G395H, kept against W's 20: on WASP-39b (80.8 s cadence) a 20-point box spans 27 min, smears ingress and egress and keeps the largest residual of three light curves (4.2-5.7 sigma); box 20 moves those bins by up to -51 ppm (-0.55 of an error) and still passes the bar. On HD 189733b box 5 keeps one 4.7e3 ppm point that box 20 masks (about 0.17 of an error [E]) |
 | 4 | clip_unbinned, boundary, fill_value | False, fill, mask | W, E; as G395H |
 | 4 | mad_sigma, mad_box_width, mask_columns | 7, 21, the static-flag columns (`static_dq_columns`) | T, the column rule (L); W masks columns by hand, which `methods.md` "Data" never copies; E `mad_sigma None` |
 | 4 | recordDrift, correctDrift | False, False | `correctDrift`: W, E. `recordDrift`: the Eureka! default (W True, E False); it only records the drift and changes no flux (`s4_genLC.py`) |
