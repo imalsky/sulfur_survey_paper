@@ -1121,10 +1121,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     0259, 0242) differ from it by at most 3.0 nm.
   - The CRDS maps before 2023-09-08 (specwcs 0060, 0059) were off by -47.5 to +4.6 nm (F322W2, largest at the
     blue end) and -0.1 to +26.4 nm (F444W, largest at the red end), the error Zhang et al. 2025 report.
-  - On the polynomial, or within 3 nm of it: the WASP-39b reference (its ERS Stage 3 file leaves the
-    key out; its archived wavelengths equal Eureka!'s polynomial to 2e-4 nm), the WASP-80b and WASP-107b
-    references (their Stage 3 files set `poly_wavelength True`), Zhang et al. 2025 [I, SPARTA's 2024 map], and Beatty et al. 2024 [I, Pegasus
-    bins the WASP-107b columns as the polynomial does]. Largest effect 3 ppm, 0.1 of an error.
+  - On the polynomial, or within 3 nm of it: the WASP-39b reference (its ERS Stage 3 file leaves the key out; its
+    archived wavelengths equal Eureka!'s polynomial to 2e-4 nm), the WASP-80b and WASP-107b references (their Stage 3
+    files set `poly_wavelength True`), Zhang et al. 2025 [I, SPARTA's 2024 map], and Beatty et al. 2024 [I, Pegasus bins
+    the WASP-107b columns as the polynomial does]. Largest effect 3 ppm, 0.1 of an error.
   - On the old map: Xue et al. 2024 (HD 209458b) [I: its first F322W2 bin starts below the polynomial's range;
     a cross-reduction scan gives 0.65-0.70 of the old map's shift, with about 0.3-0.5 of systematic error].
     The shift reaches 49.6 nm (1.24 bin widths, up to 89 ppm or 2.1 errors at 2.38 um) in F322W2 and -28.5 nm
