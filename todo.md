@@ -15,6 +15,10 @@ results and review findings in `notes.md`.
    0.84); channels 16-17, where the ramp is absent, stay under the floor at 12,000 steps; a 5/day rate floor or a
    normal prior does not fix it (the normal one fails the bar). How the floor treats a channel with no ramp is
    yours to decide, after item 1's test.
+3. **HAT-P-12b SOSS order 1 fails only the slope check** (+43.7 ppm/um, 4.9 scaled errors; order 2 passes;
+   `records/reduction_checks/baseline_soss/known_answer/trace_fit.log`): 38 of the 44 ppm/um come from two stated
+   rules, the orbit fitted per order (+22.8) and fixed MPS-ATLAS limb darkening (+15.3). Accept it as the
+   WASP-166b and HAT-P-30b slopes were (`accepted_comparisons.csv`)? Recommended: yes.
 
 Decided, and written into `methods.md` or `extensive_methods.md`: 15 planets, 13 that pass the cuts and 2 by the
 sulfur rule (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
