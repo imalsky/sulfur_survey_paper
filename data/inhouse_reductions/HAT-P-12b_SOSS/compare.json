@@ -1,0 +1,128 @@
+{
+ "target": "HAT-P-12b_SOSS",
+ "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its error scaled by the scatter about the line; sigma = quadrature sum of both errors",
+ "orbit": {
+  "order1": {
+   "t0_bjd_tdb": 2460115.947953152,
+   "a_rs": 11.693391643252776,
+   "inc": 88.85280517805197,
+   "rp": 0.1373667689954008,
+   "scatter_mult": 2.64337293982041,
+   "steps": []
+  },
+  "order2": {
+   "t0_bjd_tdb": 2460115.94798335,
+   "a_rs": 11.69767742552452,
+   "inc": 88.89874895498303,
+   "rp": 0.1373406024932139,
+   "scatter_mult": 1.6759821931042311,
+   "steps": []
+  }
+ },
+ "stage3_revision": 1,
+ "groups": {
+  "order1": {
+   "n_bins": 149,
+   "fit_band_um": [
+    0.85,
+    2.81
+   ],
+   "published_bins_not_compared_um": [
+    [
+     2.79192853,
+     2.815111637
+    ],
+    [
+     2.815111637,
+     2.829253197
+    ]
+   ],
+   "offset_ppm": 30.390680933969197,
+   "median_abs_resid_sigma": 0.2939558010274813,
+   "fraction_beyond_2sigma": 0.0,
+   "median_error_ratio_ours_over_published": 1.0674543321209202,
+   "slope_ppm_per_um": 43.67354819646756,
+   "slope_err_ppm_per_um": 22.984330478818933,
+   "slope_err_scaled_ppm_per_um": 8.883311480928102,
+   "slope_over_scaled_err": 4.916358982822099,
+   "chi2_per_dof_about_line": 0.1493778022819851,
+   "median_scatter_mult": 1.1840457368961474,
+   "shortest_chain_over_tau": 78.70385537707018,
+   "checks": {
+    "median_abs_resid_below_0.5": true,
+    "fraction_beyond_2sigma_below_0.05": true,
+    "error_ratio_in_0.7_1.4": true,
+    "slope_within_3_scaled_errors": false
+   },
+   "pass": false,
+   "published": "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), exoTEDRF",
+   "published_file": "data/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order1_Heinke.csv"
+  },
+  "order2": {
+   "n_bins": 36,
+   "fit_band_um": [
+    0.63,
+    0.85
+   ],
+   "published_bins_not_compared_um": [
+    [
+     0.6004290581,
+     0.6028861403
+    ],
+    [
+     0.6028861403,
+     0.6078130007
+    ],
+    [
+     0.6078130007,
+     0.6127616167
+    ],
+    [
+     0.6127616167,
+     0.6177281141
+    ],
+    [
+     0.6177281141,
+     0.6227137446
+    ],
+    [
+     0.6227137446,
+     0.6277207136
+    ],
+    [
+     0.6277207136,
+     0.632745564
+    ],
+    [
+     0.8437020183,
+     0.8502251506
+    ]
+   ],
+   "offset_ppm": 7.623128568753467,
+   "median_abs_resid_sigma": 0.26440114729923264,
+   "fraction_beyond_2sigma": 0.0,
+   "median_error_ratio_ours_over_published": 1.0553156726565562,
+   "slope_ppm_per_um": -388.7680100319197,
+   "slope_err_ppm_per_um": 487.7693946642818,
+   "slope_err_scaled_ppm_per_um": 182.2497448800803,
+   "slope_over_scaled_err": 2.133160791460793,
+   "chi2_per_dof_about_line": 0.1396062187969438,
+   "median_scatter_mult": 1.4101722568651962,
+   "shortest_chain_over_tau": 81.8041110662529,
+   "checks": {
+    "median_abs_resid_below_0.5": true,
+    "fraction_beyond_2sigma_below_0.05": true,
+    "error_ratio_in_0.7_1.4": true,
+    "slope_within_3_scaled_errors": true
+   },
+   "pass": true,
+   "published": "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), exoTEDRF",
+   "published_file": "data/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order2_Heinke.csv"
+  }
+ },
+ "science_files": [
+  "SOSS_ORDER1_R100.csv",
+  "SOSS_ORDER2_R100.csv"
+ ],
+ "pass_all": false
+}
