@@ -447,8 +447,9 @@
   - A spot crossing with no published window (WASP-80b MIRI: its paper fits three spots and gives no times):
     the window is set from the residuals of our own white-light fit. The rule is written and reviewed
     before that visit is run (owed); no published reduction does this.
-  - Open, to be measured before the visits they touch: fixed limb darkening for WASP-80b (the Stagger grid
-    has no model below 4500 K; an outside reviewer computes 87 to 217 ppm with a tilt [I]).
+  - Fixed limb darkening for WASP-80b: closed. The driver uses MPS-ATLAS set 1 interpolated to the host, and
+    the grid brackets WASP-80 (Teff 4100-4200 K, log g 4.6-4.7, [M/H] -0.15 to -0.10; all eight nodes on disk,
+    the nearest 43 K away) [M, `records/reduction_checks/wasp80b_spot_window/ld_check.log`].
   - NGTS-2b (G395H) is compared with the record's Tiberius spectrum, since the record holds no Eureka! spectrum.
     A failed bar there can be a difference between pipelines and goes to the maintainer.
   - The draft recipe of each mode, with its sources, is made from the records listed in
