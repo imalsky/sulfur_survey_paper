@@ -232,8 +232,7 @@ The driver is not edited while the queue runs; each product is checked by hand f
   `records/reduction_checks/HD189733b_checks/white_chain.py` imports `white_fit.white_bic`, which is removed, and
   `records/reduction_checks/baseline_miri/driver_trace/reffit_driver.py` now writes r1 bounds of 5-100, not the
   1-500 its log was made with; `records/reduction_checks/HD189733b_checks/trial_fit.py` imports the removed
-  `white_fit.FITS`. They run against the driver before this change (`git show <commit>^:code/reduction_pipeline/`
-  with the commit that brings the per-visit ramp). No result changes: their logs record the rule they ran under. Left as written.
+  `white_fit.FITS`. They run against the driver before this change (`git show cf255f7^:code/reduction_pipeline/`). No result changes: their logs record the rule they ran under. Left as written.
 - **The spot-window scripts used two versions of the rule, and a threshold the spot inflates** [M, outside
   review]: WASP-107b seeded at 2x with a free orbit, WASP-80b at 1.5x with a fixed orbit, both with the
   in-transit scatter, and the WASP-80b overlap code could report a run seen in one curve only. Fixed: one rule
