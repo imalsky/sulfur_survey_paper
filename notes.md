@@ -2606,7 +2606,8 @@ the instrument forces):
 - Kepler-12b settling ramp: exponential over linear at ln B = 13.2, timescales 5.6 and 6.1 h, stronger in the blue
   [I]. `methods.md` "Light curves" then applied the line plus a BIC-10 ramp to every mode (since replaced by
   the per-visit list, "The ramp choice: three test rounds, then one rule"), while the register row
-  "Baseline" for PRISM, NIRCam, SOSS and MIRI is still open (needs an outside review). OPEN: todo item 2. Its
+  "Baseline" is settled for NIRCam and MIRI (review "NIRCam and MIRI recipes after the first runs") and for SOSS from
+  the rule; a SOSS review is still owed (todo, the new modes). Its
   empirical LD offsets (+0.046, -0.093) [I]: SETTLED, fixed LD (register "Fixed limb darkening in this mode").
 - Visit-long slopes -130 ppm/h on WASP-39b, strongest near 1.6 and 3.2 um (Alam et al. 2026 Table 1) [I]. A
   pre/post-transit slope diagnostic: OPEN, no todo item.

@@ -1844,7 +1844,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 4 | box_width, maxiters | 5, 10 | B, as G395H (the Stage 4 template is the NIRSpec one; an established value, accepted). W 20 and 20, E 10 and 5 |
 | 4 | clip_unbinned, boundary, fill_value | False, fill, mask | W, E; as G395H |
 | 4 | mad_sigma, mad_box_width, mask_columns | 7, 21, the static-flag columns (`static_dq_columns`) | T, the column rule (L); W masks columns by hand, which `methods.md` "Data" never copies; E `mad_sigma None` |
-| 4 | recordDrift, correctDrift | False, False | `correctDrift`: W, E. `recordDrift`: the Eureka! default (W and E True); it only records the drift and changes no flux (`s4_genLC.py`) |
+| 4 | recordDrift, correctDrift | False, False | `correctDrift`: W, E. `recordDrift`: the Eureka! default (W True, E False); it only records the drift and changes no flux (`s4_genLC.py`) |
 | 4 | Limb darkening | `compute_ld exotic-ld`: ExoTiC-LD, MPS-ATLAS set 1 interpolated to the host, quadratic, `exotic_ld_grid custom`, minmu 0.1; throughput `ld_mode` JWST_NIRCam_F322W2; JWST_NIRCam_F444 | L, as G395H; minmu B. W takes Kipping (2013) coefficients from its own tables (`ld_file`, `compute_ld False`). Pilot, MPS-ATLAS against the coefficients of Carter et al. 2024: -22.9, 3.4, -39.0 |
 | 4 | Teff, logg, [Fe/H] | per target | P |
 | 5 | Fitter and chain | `fit_method [emcee]` with `lsq_first True` (`lsq_method` Powell, `lsq_tol` 1e-6, `lsq_maxiter None`); `run_nwalkers`, `run_nsteps`, `run_nburn` from `nwalkers`, `nsteps`, `nburn` of `[defaults]`: 50, 6000, 2000; one process per fit | as G395H (R, F, M; "Stage 5", "Survey reductions"). W: dynamic dynesty, 121 live points |
