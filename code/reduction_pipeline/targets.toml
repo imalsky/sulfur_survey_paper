@@ -471,7 +471,9 @@ rp_rs = 0.15534
 teff = 5052
 logg = 4.49
 feh = -0.02
-spot_windows = [{start_bmjd = 59820.9383, end_bmjd = 59820.9549, source = "Fu et al. 2024 (Nature 632, 752; arXiv:2407.06163), analysis A: spot crossing of about 30 min, masked in the white-light fit (analysis A; analysis B quotes the phase range); analysis C uses -0.000519 to +0.00695, analysis D integrations 6500-7200. The phases are anchored here on the catalogue-predicted tc: the paper gives no fitted mid-time for this visit (its analysis B phases with the Baluev et al. 2019 ephemeris), so the offset from their anchor is not measured (phase -0.0005947 to +0.0068871 about the predicted tc)"}]
+# Spot window: Fu et al.'s analysis D integrations 6500-7200, converted with the visit's integration times
+# (records/reduction_checks/hd189733b_spot_window), edges halfway between integrations.
+spot_windows = [{start_bmjd = 59820.936584, end_bmjd = 59820.953207, source = "Fu et al. 2024 (Nature 632, 752; arXiv:2407.06163), Methods, analysis D: mask-out integrations 6500-7200 where a spot crossing occurs (about 30 min in analysis A; analysis C uses phases -0.000519 to +0.00695). Integrations counted from 0, converted to BMJD_TDB with the MAST white-light table of 1633/4 (records/reduction_checks/hd189733b_spot_window/window.log)"}]
 pub_label = "Zhang et al. 2025 (AJ 169, 38; arXiv:2410.22398), uncorrected"
 [HD189733b_F322W2.nrcalong]
 # The archive table of Zhang et al., split by filter (records/reduction_checks/hd189733b_reference):

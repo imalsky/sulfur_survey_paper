@@ -888,7 +888,12 @@ measured; the HAT-P-30b file has 10).
     back, with its saturation rule written and reviewed first.
 - Where the planet crosses a spot, the affected times are masked.
   - This cleans the light curve. It is not a spot model, and no starspot correction is applied anywhere.
-  - HD 189733b F322W2 is masked as in Fu et al. 2024 and Zhang et al. 2025.
+  - HD 189733b F322W2 (1633/4) is masked as in Fu et al. 2024 and Zhang et al. 2025, at the integrations of Fu et
+    al.'s analysis D, 6500-7200 counted from 0: BMJD_TDB 59820.936584-59820.953207 (23.9 min) from the MAST
+    white-light table of the visit, edges halfway between integrations. Fu et al.'s Zenodo white-light curve has
+    the same 10,437 integrations at the same 2.0488 s cadence [M,
+    `records/reduction_checks/hd189733b_spot_window/window.log`]. The window it replaces carried analysis B's
+    phases to the catalogue mid-time and held integrations 6572-7271, 72 integrations (2.5 min) late.
   - WASP-107b G395H (1224/3): Sing et al. 2024 mask a crossing shortly after mid-transit in both detectors and
     give no window. It is set from their white-light record (Zenodo 10891400) as the stretch where the smoothed
     residual of both detectors exceeds 1.5 times its scatter: integrations 800-843, 0.20-0.43 h after their
@@ -1735,7 +1740,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 5 | Limb darkening in the fit | `limb_dark` quadratic, u1 and u2 fixed at the Stage 4 values (`use_generate_ld exotic-ld`) | L, as G395H. W: Kipping parameters, fixed |
 | 5 | Other Stage 5 keys | `multwhite`, `allapers`, `compute_ltt`, `force_positivity` False; `ld_file`, `ld_file_white`, `spotcon_file`, `spotcon_file_white`, `old_fitparams`, `old_chain`, `nbin_plot` None; `recenter_ld_prior`, `recenter_spotcon_prior` True; `interp` False; the dynesty (`run_nlive` to `run_pfrac`, `dynesty_*`), NUTS (`exoplanet_first`, `tune`, `draws`, `chains`, `target_accept`) and GP (`kernel_inputs`, `kernel_class`, `GP_package`) keys | the Eureka! demo values, as G395H: off, or not read by an emcee fit with fixed limb darkening and no spot model |
 | 5 | Start trim | 1800 s from the first integration (23 integrations on WASP-39b F322W2), no end trim | decided ("Where a setting comes from"). W removes the first 100 integrations (F322W2) and 75 at each end (F444W). Pilot, a 30 min trim: +6.3, 10.0, +36.5 |
-| 5 | Spot crossings | masked in time from each visit's `spot_windows` (so far HD 189733b F322W2, from Fu et al. 2024) | L ("Light curves"), which also names WASP-80b F444W, whose window is not yet in `targets.toml`; W F444W fits three spots (`fleck_tr`) |
+| 5 | Spot crossings | masked in time from each visit's `spot_windows` (so far HD 189733b F322W2: Fu et al. 2024 analysis D's integrations 6500-7200, BMJD_TDB 59820.936584-59820.953207, "Light curves") | L ("Light curves"), which also names WASP-80b F444W, whose window is not yet in `targets.toml`; W F444W fits three spots (`fleck_tr`) |
 
 A setting that follows an established default (Eureka!'s, or a published control file's) is accepted as it is.
 Unmeasured: `bg_thresh` [5,5] and `window_len` 13 against E's [7,7] and 7, and leaving out W's trace terms.
