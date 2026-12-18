@@ -23,7 +23,8 @@ None open.
    the two accepted rows get the new commit (delete the `.done` markers first: the queue skips a target that has
    one); HAT-P-1b (new) runs once.
 4. **WASP-107b and GJ 3470b (sulfur rule).** Visits proved (`records/planet_selection/visit_plan/visits.csv`);
-   GJ 3470 takes GJ 15A as UV proxy. Screens done (WASP-107b breaks the spot rule; GJ 3470b mass, Teq, host); start values in
+   GJ 3470 takes GJ 15A as UV proxy. Screens done (WASP-107b breaks the spot rule; GJ 3470b mass, Teq,
+   host); start values in
    `reduction_params.csv`. Left: reductions, specs (GJ 3470b needs a mass row).
 5. **NIRCam (11 visits), MIRI (5), SOSS (6).** NIRCam and MIRI are in the driver; SOSS is being wired in. Left per
    mode: known-answer visit through the driver (NIRCam F322W2 passed), raw-ramp injection test, one outside review,
