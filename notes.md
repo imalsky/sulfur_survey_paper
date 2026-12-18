@@ -12,15 +12,15 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   pass the cuts"). WASP-107b and GJ 3470b are in by the sulfur rule; their visits are proved in
   `records/planet_selection/visit_plan/visits.csv` and not yet reduced.
   WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
-- Reductions: only G395H and G395M have run. At Stage 3 revision 4, with the MPS-ATLAS limb darkening and the
+- Reductions, G395H and G395M: at Stage 3 revision 4, with the MPS-ATLAS limb darkening and the
   four-check bar ("Refit with the MPS-ATLAS limb darkening"): WASP-15b, HAT-P-12b, WASP-39b, HAT-P-26b,
   TOI-1130b, WASP-96b (offsets of +64 and +120 ppm not explained) and NGTS-2b pass. WASP-166b and HAT-P-30b
   NRS2 fail only the slope check; each slope is assigned to stated choices, and both are used (decided).
   WASP-94Ab (a known-answer check, not in the sample) stopped at its chain floor; every visit gets a longer
-  chain at the next refit (decided). NIRCam, MIRI, SOSS: no
-  visit reduced by the driver. One pilot from raw data each for NIRCam F322W2 and MIRI (WASP-39b) matches
-  its baseline record ("NIRCam pilot", "MIRI pilot"); the SOSS baseline record is reproduced with its first
-  pass replaced by ours ("SOSS replica", "SOSS, both passes from raw data").
+  chain at the next refit (decided).
+- Reductions, other modes, through the driver: WASP-39b NIRCam F322W2 and MIRI LRS pass the bar (MIRI under
+  the per-visit ramp rule and the chain floor on depth and orbit); HAT-P-12b SOSS order 1 is accepted on its
+  assigned slope. The other test visits are running ("NIRCam pilot", "MIRI pilot", "SOSS replica").
   PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
@@ -1121,8 +1121,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     0259, 0242) differ from it by at most 3.0 nm.
   - The CRDS maps before 2023-09-08 (specwcs 0060, 0059) were off by -47.5 to +4.6 nm (F322W2, largest at the
     blue end) and -0.1 to +26.4 nm (F444W, largest at the red end), the error Zhang et al. 2025 report.
-  - On the polynomial, or within 3 nm of it: the WASP-39b, WASP-80b and WASP-107b references (their Stage 3 files
-    set `poly_wavelength True`), Zhang et al. 2025 [I, SPARTA's 2024 map], and Beatty et al. 2024 [I, Pegasus
+  - On the polynomial, or within 3 nm of it: the WASP-39b reference (its ERS Stage 3 file leaves the key
+    out; its archived wavelength array equals Eureka!'s polynomial to 2e-4 nm), the WASP-80b and WASP-107b
+    references (their Stage 3 files set `poly_wavelength True`), Zhang et al. 2025 [I, SPARTA's 2024 map], and Beatty et al. 2024 [I, Pegasus
     bins the WASP-107b columns as the polynomial does]. Largest effect 3 ppm, 0.1 of an error.
   - On the old map: Xue et al. 2024 (HD 209458b) [I: its first F322W2 bin starts below the polynomial's range;
     a cross-reduction scan gives 0.65-0.70 of the old map's shift, with about 0.3-0.5 of systematic error].

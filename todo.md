@@ -9,10 +9,8 @@ None open.
 
 ## Work
 
-1. **Chain floor on the depth and orbit only** (decided by the maintainer: the recommendation): the floor gates
-   Rp/R* in each channel and Rp/R*, t0, a/R* and i in the white light; the ramp and baseline chains are reported,
-   not gated. Code it when no reduction unit runs (`reduce.py` `chain_over_tau` callers, `white_fit.check_white`,
-   `compare.py`), with a test and one review; then WASP-80b MIRI at 5-100 and at its paper's 5-500.
+1. **WASP-80b MIRI at two ramp bounds:** fit at 5-100 and at its paper's 5-500 per day (the chain floor on depth
+   and orbit is coded, 7ef2df3); report the r1 posterior and the depth shift.
 2. **Decided by the maintainer, to apply:** HAT-P-12b SOSS order 1 accepted on its assigned slope
    (`accepted_comparisons.csv`; its row gets the new commit after the rerun); HD 209458b NIRCam is compared with
    Xue et al.'s spectrum re-placed on our columns, and the comparison with the file as published is reported beside
@@ -27,7 +25,8 @@ None open.
    host); start values in
    `reduction_params.csv`. Left: reductions, specs (GJ 3470b needs a mass row).
 5. **NIRCam (11 visits), MIRI (5), SOSS (6).** NIRCam and MIRI are in the driver; SOSS is being wired in. Left per
-   mode: known-answer visit through the driver (NIRCam F322W2 passed), raw-ramp injection test, one outside review,
+   mode: known-answer visit through the driver (NIRCam F322W2 and MIRI
+   passed on WASP-39b), raw-ramp injection test, one outside review,
    its settings table (NIRCam written); MIRI's clipping arm; a SOSS trace check
    (`notes.md` "Current state"); for each MIRI planet, one retrieval with the cut at 9 um to show the result holds.
 6. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
