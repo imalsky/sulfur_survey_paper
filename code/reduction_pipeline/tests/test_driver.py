@@ -5,6 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import emcee
+import eureka
 import h5py
 import numpy as np
 import pandas as pd
@@ -1078,3 +1079,15 @@ def test_a_new_planet_visit_loads_and_renders_stages_1_to_5(tmp_path, monkeypatc
             assert (meta.manual_clip or []) == clips
     if missing:  # everything else above was still checked
         pytest.skip(f"bin grids under data/published_spectra/raw/ not on this machine: {missing}")
+
+
+def test_every_eureka_step_refuses_another_release(tmp_path, monkeypatch):
+    monkeypatch.setattr(eureka, "__version__", "1.5")
+    # the guard comes before the settings are read: no target is touched, and NIRCam and MIRI (no repairs) meet it
+    for stage, variant in ((1, ""), (3, ""), (4, "sci")):
+        with pytest.raises(RuntimeError, match=r"Eureka! 1\.5 is installed"):
+            reduce.run_stage("No-such-target", "mirimage", stage, variant)
+    with pytest.raises(RuntimeError, match=r"Eureka! 1\.5 is installed"):
+        reduce.run_s5("No-such-target", "sci")
+    with pytest.raises(RuntimeError, match=r"Eureka! 1\.5 is installed"):
+        reduce.run_s5_chunk(str(tmp_path), "test_nrs1", "1000")

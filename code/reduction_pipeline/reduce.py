@@ -75,7 +75,9 @@ SECONDS_PER_DAY = 86400.0
 RAMP_AMP_BOUND = 0.05
 RAMP_RATE_MIN, RAMP_RATE_MAX = 5.0, 100.0
 RAMP_AMP_START, RAMP_RATE_START = 1e-4, 30.0
-EUREKA_VERSION_REPAIRED = "1.4"  # the release the two Stage 3 repairs were checked against
+# The release every setting, template and the two Stage 3 repairs were checked against; every Eureka! step refuses
+# another (`require_repaired_eureka`).
+EUREKA_VERSION_REPAIRED = "1.4"
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
 CONSTANT_R_RATIO = 201.0 / 199.0  # edge ratio that makes mid/width = 100 exactly for arithmetic-mean mids
 STAGE_FUNCS = {
@@ -403,8 +405,10 @@ def require_repaired_eureka() -> None:
     import eureka
 
     if eureka.__version__ != EUREKA_VERSION_REPAIRED:
-        raise RuntimeError(f"Eureka! {eureka.__version__} is installed, and the two Stage 3 repairs in reduce.py are "
-                           f"written against {EUREKA_VERSION_REPAIRED}: check both against the new release")
+        raise RuntimeError(f"Eureka! {eureka.__version__} is installed, and the templates, settings and the two "
+                           f"Stage 3 repairs in reduce.py are checked against {EUREKA_VERSION_REPAIRED}: run with the "
+                           f"Eureka! {EUREKA_VERSION_REPAIRED} Python of queue.sh, or check them against the new "
+                           "release")
 
 
 def repair_gain_map_cut() -> None:
@@ -473,6 +477,7 @@ def repair_median_frame_clip() -> None:
 
 
 def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
+    require_repaired_eureka()
     s = load_settings(target, det)
     if stage <= 3 and s["mode"] == "SOSS":
         raise ValueError(f"{target}: SOSS Stages 1-3 run in soss_stage123.py (exoTEDRF), not in Eureka!")
@@ -670,6 +675,7 @@ def run_s5(target: str, variant: str) -> None:
 
     The published grid is fitted only for the detectors that are compared with it.
     """
+    require_repaired_eureka()  # before any control file is written; each chunk checks again
     topdir = topdir_of(target)
     orbit = json.loads((topdir / "orbit.json").read_text())
     dets = [d for d in detectors(target) if variant == "sci" or not load_settings(target, d)["not_compared"]]
@@ -714,6 +720,7 @@ def run_s5(target: str, variant: str) -> None:
 
 
 def run_s5_chunk(ecf_dir: str, label: str, seed: str) -> None:
+    require_repaired_eureka()
     np.random.seed(int(seed))  # Eureka! draws its walker start positions from numpy's global generator
     from eureka.S5_lightcurve_fitting.s5_fit import fitlc
 
