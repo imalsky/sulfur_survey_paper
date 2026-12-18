@@ -1730,8 +1730,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     F444W, about 0.3 of a bin error in its worst science bin.
 - **Limb darkening: model rows per band on the SOSS and MIRI LRS bins** [M,
   `records/reduction_checks/ld_band_soss_miri/`: `ld_band_test.py`, `ld_band_test.log`, `ld_band_test.csv`]. The
-  known-answer test for the 6 SOSS visits (both orders) and the 5 MIRI LRS visits of `targets.toml`, on the
-  science grid and the published grid, each cut to the mode's fit band. Two changes from the G395 and NIRCam test:
+  known-answer test for the 6 SOSS visits (both orders; WASP-166b order 1 only) and the 5 MIRI LRS visits of
+  `targets.toml`, on the science grid and the published grid, each cut to the mode's fit band. Two changes from the
+  G395 and NIRCam test:
   the coefficients come through Eureka! 1.4 `generate_LD` with `repair_ld_bands` (checked equal to ExoTiC-LD on
   each bin's own band), and the truth integrates the Stagger node at every one of its rows over the exact bin,
   where the earlier tests took ExoTiC-LD's own integration of the node. Bin errors: published on the published
@@ -1745,8 +1746,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     (0.52), WASP-39b +16.0 (0.22), WASP-96b -15.3 (0.13), WASP-166b +3.0 (0.08), TOI-1130b -0.6 (0.02). All but
     TOI-1130b's sit in the 0.850-0.859 um bin, on the Ca II line at 0.854 um [I]. 49 of 859 bins are over 0.1 of their
     error, 46 of them on the two cool hosts with deep transits (HAT-P-12b, WASP-107b).
-  - SOSS, published grids: largest -111.4 ppm (WASP-96b order 2 at 0.658 um, H alpha, one row, 0.55 of its
-    error); largest in bin errors 0.61 (WASP-107b order 1 at 0.855 um, +35.1 ppm).
+  - SOSS, published grids: largest -111.4 ppm (WASP-96b order 2 at 0.658 um, on H alpha [I], one
+    row, 0.55 of its error); largest in bin errors 0.61 (WASP-107b order 1 at 0.855 um, +35.1 ppm).
   - Two terms. ExoTiC-LD 3.2.1 integrates a band only between its first and last throughput sample
     (`errors_found.md` item 23); the SOSS files have a sample every 39.7 A (order 1) and 12.6 A (order 2), so an
     85 A bin at 0.85 um keeps about half its width. On the full Stagger node this term alone reaches +42.4 ppm
