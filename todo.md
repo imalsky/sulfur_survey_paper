@@ -38,8 +38,7 @@ removed planets are deleted.
 1. **G395H and G395M.** Nine of ten visits accepted at revision 4 (two on assigned slopes,
    `data/inhouse_reductions/accepted_comparisons.csv`). Left: every visit reruns Stages 4-5 once for the ramp
    choice and the 6000-step chain (WASP-94Ab's refusal included), then the two accepted rows get the new
-   commit (delete the `.done` markers first: the queue skips a target that has one); a target for HAT-P-1b;
-   WASP-127b (a reserve) still has `reduce=yes` in the manifest and a target table.
+   commit (delete the `.done` markers first: the queue skips a target that has one); HAT-P-1b (new) runs once.
 2. **WASP-107b and GJ 3470b (sulfur rule).** Visits proved (`records/planet_selection/visit_plan/visits.csv`);
    GJ 3470 takes GJ 15A as UV proxy. Left: the screens the 13 went through, system numbers, reductions, specs.
 3. **NIRCam (11 visits), MIRI (5), SOSS (6).** NIRCam and MIRI are in the driver; SOSS is being wired in. Left per
