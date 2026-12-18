@@ -1,0 +1,28 @@
+nrs1 theirs_pub        - table, table bins: n 78, mean -61.9, rms 139.2 ppm, median -68.0, mean/err -0.42
+nrs1 theirs_pub_prior  - table, table bins: n 78, mean -78.7, rms 152.8 ppm, median -86.4, mean/err -0.53
+nrs1 ours_ours - Stage5_pub: mean -0.2, rms 7.2 ppm (median bin error 209)
+nrs1 ladder on 75 bins_pub bins (median our error 209 ppm):
+   ours final - table                                                      +2.2 ppm  (+0.01 bin errors)  rms 128.3
+     fitter: Stage5_pub - ours_ours                                        +0.2 ppm  (+0.00 bin errors)  rms   7.2
+     orbit: ours_ours - ours_orbit (our LD)                               -44.2 ppm  (-0.21 bin errors)  rms   5.3
+     LD: ours_orbit - ours_pub (pub orbit)                                 -3.3 ppm  (-0.02 bin errors)  rms   3.6
+     light curves: ours_pub - theirs_pub                                 +112.8 ppm  (+0.54 bin errors)  rms 109.7
+     their LCs refit vs table: theirs_pub - table                         -63.4 ppm  (-0.30 bin errors)  rms 124.0
+     (alt) light curves under our setup: ours_ours - theirs_ours         +112.8 ppm  (+0.54 bin errors)  rms 109.2
+     (alt) orbit on their LCs: theirs_ours - theirs_ld                     -4.3 ppm  (-0.02 bin errors)  rms   3.5
+     (alt) PriorLD vs fixed on their LCs: theirs_pub_prior - theirs_pub   -15.8 ppm  (-0.08 bin errors)  rms  43.6
+     (alt) PriorLD vs fixed on our LCs: ours_pub_prior - ours_pub         -25.3 ppm  (-0.12 bin errors)  rms  42.2
+nrs2 theirs_pub        - table, table bins: n 91, mean +3.2, rms 240.4 ppm, median -10.8, mean/err +0.00
+nrs2 theirs_pub_prior  - table, table bins: n 91, mean +7.4, rms 241.0 ppm, median -19.4, mean/err +0.03
+nrs2 ours_ours - Stage5_pub: mean +4.0, rms 20.0 ppm (median bin error 303)
+nrs2 ladder on 90 bins_pub bins (median our error 303 ppm):
+   ours final - table                                                    +114.8 ppm  (+0.38 bin errors)  rms 333.3
+     fitter: Stage5_pub - ours_ours                                        -4.0 ppm  (-0.01 bin errors)  rms  20.0
+     orbit: ours_ours - ours_orbit (our LD)                               -10.3 ppm  (-0.03 bin errors)  rms   2.5
+     LD: ours_orbit - ours_pub (pub orbit)                                 +2.4 ppm  (+0.01 bin errors)  rms   3.2
+     light curves: ours_pub - theirs_pub                                 +123.4 ppm  (+0.41 bin errors)  rms 173.5
+     their LCs refit vs table: theirs_pub - table                          +3.3 ppm  (+0.01 bin errors)  rms 338.7
+     (alt) light curves under our setup: ours_ours - theirs_ours         +123.6 ppm  (+0.41 bin errors)  rms 173.4
+     (alt) orbit on their LCs: theirs_ours - theirs_ld                     +2.0 ppm  (+0.01 bin errors)  rms   3.1
+     (alt) PriorLD vs fixed on their LCs: theirs_pub_prior - theirs_pub    +5.0 ppm  (+0.02 bin errors)  rms  49.6
+     (alt) PriorLD vs fixed on our LCs: ours_pub_prior - ours_pub          -1.7 ppm  (-0.01 bin errors)  rms  47.4
