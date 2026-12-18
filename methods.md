@@ -133,8 +133,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - NIRISS SOSS: exoTEDRF does Stages 1 to 3 for every SOSS visit, with the same light-curve fits. Eureka! alone
   did not pass the bar on the WASP-39b and WASP-96b pilot. The version is the one of the SOSS baseline record
   (exoTEDRF 2.0.0 with jwst 1.12.5), for every visit.
-  - SOSS only, and the one case where a paper's column list is used: a column range that a visit's paper or record
-    leaves out is masked, listed per detector with its source (`masked_wavelengths_um`). The columns are masked in
+  - SOSS only: a column range that a visit's paper or record leaves out for light from another star is masked
+    (see "Light curves" on hand-made masks), listed per detector with its source (`masked_wavelengths_um`). The columns are masked in
     every grid and the white light curve, a partly masked bin keeps its other columns, and a bin with no other
     column is dropped. The pass bar refuses a published bin the mask removed unless the visit lists it with a
     source (`pass_bar_excluded_um`); WASP-96b's two such bins are listed.
@@ -157,8 +157,10 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   - Integrations trimmed at the start: one elapsed time per mode, from the mode's baseline (not a count of
     integrations: cadence differs by visit). The ramp is left to the
     baseline rule under "Light curves".
-  - A published hand-made mask or column list is never copied. It is used as a test: the automatic rule must
-    catch what it holds, or the difference is measured.
+  - A published hand-made mask of bad pixels or columns is never copied. It is used as a test: the automatic rule
+    must catch what it holds, or the difference is measured. Columns a paper or its record masks for light from
+    another star (a field star or its zeroth order) are copied, with their source: our data cannot locate that
+    light (SOSS masks under "Data").
 
 ### Light curves
 
