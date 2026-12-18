@@ -20,6 +20,9 @@ None open.
    per-visit ramp rule (no G395 visit takes a ramp) and the 6000-step chain (WASP-94Ab's refusal included), then
    the two accepted rows get the new commit (delete the `.done` markers first: the queue skips a target that has
    one); HAT-P-1b (new) runs once.
+3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H
+   offsets"): rerun Stage 1-2 from raw data with the paper's settings one at a time (jump threshold 10, weighted-
+   mean group background), when disk allows.
 4. **WASP-107b and GJ 3470b (sulfur rule).** Visits proved (`records/planet_selection/visit_plan/visits.csv`);
    GJ 3470 takes GJ 15A as UV proxy. Screens done (WASP-107b breaks the spot rule; GJ 3470b mass, Teq,
    host); start values in

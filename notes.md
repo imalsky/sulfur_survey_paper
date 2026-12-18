@@ -248,9 +248,21 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **TOI-1130b against the tabulated errors.** Failed the error ratio (1.40 and 1.49). The tabulated errors carry no
   inflation; with the paper's own factor (about 1.38) it passes, 0.46 and 0.44 sigma [M]. The common-mode method and
   native-then-bin fitting are ruled out as causes [M]. Record: `records/reduction_checks/TOI-1130b_checks/`.
+- **WASP-96b G395H offsets** [M, `records/reduction_checks/WASP-96b_checks/offsets_trace/`; the record's own
+  exoTEDRF light curves (Zenodo 17065171) and ours refitted with one model; bin errors 209 and 303 ppm]. Our
+  depths sit +63.5 (NRS1) and +119.9 ppm (NRS2) above the published table. Verdict: partly explained.
+  - Our light curves give deeper transits under one fit: +112.8 +- 12.7 and +123.4 +- 18.3 ppm (0.80 and 0.87 %
+    of the depth, 0.54 and 0.41 of an error), transit-shaped and achromatic. Not the file-boundary step (+1 +- 48
+    ppm fitted jointly), an additive term (no 1/flux trend), nonlinearity (no trend with peak counts 7.5k-66k
+    e-), extraction (box minus optimal +1.8 and -18 ppm) or the baseline. The paper's Eureka! and exoTEDRF agree
+    (+8, +4 ppm), so it is ours against both. Left: Stage 1-2 (jump threshold 6 against their 10 on 128-group
+    ramps, median against weighted-mean group background, jwst and CRDS versions); needs a rerun from raw data.
+  - Our per-detector orbit against the paper's: -44.2 and -10.3 ppm; limb darkening -3.3 and +2.4 ppm.
+  - The Zenodo NRS1 tables sit 70.0 ppm above the paper's figure and 62 +- 16 ppm above the record's own NRS1
+    light curves (`errors_found.md` item 25); NRS2 agrees.
 - **WASP-96b against the exoTEDRF table.** Failed (error ratios 1.48 and 1.59). Against the paper's Eureka! spectrum
   it passes, 0.08 and 0.39 sigma [M]. The paper's own two reductions fail against each other. An offset of 48 and 124
-  ppm remains; orbit and limb darkening explain about -27 and +14 ppm [M]. Inconclusive for the offset. Record:
+  ppm remained with the earlier limb darkening; traced in "WASP-96b G395H offsets". Record:
   `records/reduction_checks/WASP-96b_checks/`.
 - **WASP-166b against Mayo et al. 2025.** Passes the three checks on single bins (0.26 sigma, offset +29 ppm)
   and fails the slope check (+22.3 +- 3.9 ppm/um) [M]. Offset and slope are the limb-darkening rule, the
@@ -461,7 +473,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The paper (arXiv:2604.05049) used exoTEDRF and Eureka!. The first reference was the exoTEDRF table (Zenodo
     17065171).
   - The Eureka! spectrum is public only as a vector figure, which we read. The same reading reproduces the
-    exoTEDRF table to 0.0 ppm.
+    exoTEDRF table to 0.0 ppm rms; the NRS1 mean is 70.0 ppm (`errors_found.md` item 25).
   - Against their Eureka! spectrum the differences are 0.08 and 0.39 sigma, and the error ratios 1.03 and 1.01.
     The NRS2 figure is approximate, because the bins sit a quarter of a bin apart.
   - Their own two reductions fail our comparison against each other (error ratios 1.45 and 1.60, and 0.55 sigma
@@ -1189,6 +1201,22 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     (science, 25 bins) and 50 min (published grid, 56 bins) on 12 CPUs at 6,000 steps [E].
   - Verdict: inconclusive. How to treat a white-light ramp fit whose baseline and ramp do not converge is a
     decision (`todo.md` "Decisions for you").
+- **MIRI LRS past 10 um: the WASP-39b drop** [M, `records/reduction_checks/baseline_miri/red_drop/`; our Stage 2-3
+  products of WASP-39b, HAT-P-12b and WASP-80b and 20 published spectra]. Two effects. Verdict: partly
+  explained; the 5-10 um rule stands.
+  - Rows 156-220 (10.55-11.8 um) are the shadowed region (Bell et al. 2023, arXiv:2301.06350): the background's
+    early ramp turns at row 218 in all three visits. With the ramp timescale fixed, WASP-80b gets a -1498 ppm
+    step (4.9 errors) at row 218; the survey's free timescale removes most of it (10-11 minus 9-10 um -247 +- 98
+    ppm). WASP-39b 11-12 um moves by over 1000 ppm with the baseline model. Powell et al. report no shadowed
+    region in this visit: true of the star's light curves, not of our background.
+  - From row 242 (10.0 um), WASP-39b alone: 10-11 minus 9-10 um is -978 +- 205 ppm (4.8 errors), transit-shaped,
+    -864 to -1252 over aperture, background-region and baseline arms; -740 +- 220 after a +0.6 % background
+    residual. The three published reductions show it (Eureka! -1192 +- 331, SPARTA -1029 +- 295, Tiberius -1211
+    +- 419 ppm). Ruled out: odd-even rows, low flux (HAT-P-12b crosses the same ratio with no drop), the
+    shadowed region (23 rows redder), circumstellar emission (would need 4.7 % extra flux; +0.1 % seen), the
+    wavelength map and flux calibration. Five other planets' spectra stay within 1.5 % of the depth at
+    10.0-10.5 um; WASP-17b -3.1 % (1.8 errors). Not tested: the glow artifact, an injected step, the
+    brighter-fatter linearity file. Cause unknown.
 - **MIRI pilot: WASP-39b LRS (2783/1) from raw data against the record of Powell et al. 2024 (Zenodo
   10055845)** [M, `records/reduction_checks/baseline_miri/pilot_w39/`: `scripts/`, `logs/`; the fit tables
   stay in the work folder].
@@ -1208,12 +1236,16 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       (`logs/fit_reffit2_vs_record.log`), so most of that is the fit (the record used NUTS and starry with
       free limb darkening), not the reduction;
     - against SPARTA and Tiberius: median 0.60 and 0.65 err.
-  - Not explained: 5.125, 5.625, 5.875, 6.125 and 6.625 um are 0.37 to 0.67 err shallower than the record's
-    light curves fitted the same way. Ruled out by a run each: reference files, Stage 3 gain, both repairs,
-    background rows, the column test, the trim, the trace terms, the wavelength column, the fit. Left: the
-    Stage 1 code (jwst 1.8.3 against 2.0.1) and Eureka! 0.9 against 1.4 in Stages 3-4; the second needs the
-    record's Stage 2 images, published for one segment only. The jump branch and the first group move the
-    same bins by +50 to +137 ppm.
+  - Blue bins, explained [M, `records/reduction_checks/baseline_miri/blue_bins/`, least-squares steps in the
+    driver's model family; err: the published Eureka! bin error, after the pass bar's -35 ppm offset]. The
+    pilot's reduction-level gap at 5.1-6.6 um is gone under the jump step adopted since. In the current product
+    the published-grid bins at 5.51-6.20 um read -0.34 to -0.72 err below the published spectrum. Split: our
+    light curves against the record's, same fit, mean -0.02 err; fixed against the record's free limb darkening
+    -0.37 (up to -0.62 at 6.2 um); our MCMC against least squares about -0.15; orbit -0.05; the rest of the
+    record's fit (sampler, starry, trace terms, not separable) 0.00. The published Eureka! spectrum sits +0.42 err
+    above its own light curves through our fit; SPARTA and Tiberius sit with ours (medians 0.20 and 0.36 err).
+    The ramp setup moves both sets of light curves alike (ours minus the record's at most 25 ppm). Verdict:
+    stated choices (the limb-darkening rule). Not chased: +98 ppm at 6.43 um and -240 ppm at 6.91 um (masked rows).
   - Stage 1-2 on the one segment the record publishes (`logs/compare_calints_seg2.log`): with today's
     reference files the science images differ by +0.13 % on the trace and the Poisson variance by +24 %, all
     from the reference files. With the record's gain, dark and mask files they match to 0.025 % and 96 % of

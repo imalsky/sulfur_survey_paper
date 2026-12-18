@@ -457,7 +457,9 @@
     1.5 of its scaled error [M, `data/inhouse_reductions/WASP-39b_MIRI_LRS/compare.json`]. For scale, from 5 to
     10 um the published WASP-39b reductions differ pairwise by a median of 0.46 (Eureka!, SPARTA), 0.59 (Eureka!,
     Tiberius) and 0.48 sigma (SPARTA, Tiberius), and the four published HD 209458b spectra by 0.26 to 0.57 [I, an
-    outside review of the draft recipe].
+    outside review of the draft recipe]. Its published-grid bins at 5.5-6.2 um read 0.3 to 0.7 of an error below
+    the published Eureka! spectrum: that is the record's free limb darkening against the survey's fixed values
+    (`notes.md` "MIRI pilot").
   - MIRI decorrelation against trace position and width: none, for every MIRI visit. The baseline and 15
     of 16 public MIRI files use it and the NIRSpec recipe has none; the run on WASP-39b decided it. Without
     the terms the 5-10 um depths move by 7 ppm rms (at most 0.08 sigma), and BIC prefers the fit without
@@ -650,6 +652,10 @@
   every planet. Stage 3 still extracts the full range, but only 5-10 um is binned, fitted and reported (decided
   by the maintainer). The range is extended only for every planet at once, after the audit's ten tests pass on
   every MIRI visit.
+  - What our own products show (`notes.md` "MIRI LRS past 10 um: the WASP-39b drop"): the background's early
+    ramp turns at detector row 218 (10.55 um, the shadowed region) in all three in-house visits; the WASP-39b step
+    starts at row 242 (10.0 um) and is in all three published reductions and ours; 10.0-10.5 um sits within 1.5 %
+    of the depth in five other planets' published spectra. The cause of the WASP-39b step is not known.
   - Passing means, by the audit: injected smooth and stepped spectra come back with no step made by the
     reduction; the spectrum agrees with the published ones after one overall offset; the bins past 10 um stay
     stable under the changes the tests make; their residual noise matches the quoted errors. A poor fit of an

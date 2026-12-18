@@ -33,6 +33,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 22 | Eureka! 1.4 (`generate_LD.py`) | A limb-darkening band runs from a bin's lower edge to the next bin's lower edge | On the WASP-39b SOSS Carter grid 10 order-1 bins move by -2.8 to +4.7 ppm; at most 0.43 ppm on TOI-1130b G395H | Ours: no (repaired in the driver; comparison grids move by a few ppm when rerun) |
 | 23 | ExoTiC-LD 3.2.1 (`_integrate_I_mu`) | A band is integrated only between the first and last throughput sample inside it | Up to 42 ppm, 0.70 of a bin error, in a SOSS science bin; MIRI LRS at most 3 ppm | Ours: SOSS yes (open, a decision); G395 and NIRCam not measured |
 | 24 | MAST product list | The listed size of two reprocessed WASP-80b F322W2 files is one FITS block short | 2880 bytes a file | No |
+| 25 | Published WASP-96b NIRSpec tables (Zenodo 17065171) | The NRS1 tables sit at a constant offset from the paper's figure and from the record's own light curves | 70 ppm | No: the paper fits free offsets |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -527,14 +528,22 @@ issue trackers"; not re-read].
   in it verifies (`query_mast.py` `checksums_verify`), and deletes it otherwise.
 - Changes no result: the check stopped the visit before any reduction.
 
+## 25. Published WASP-96b NRS1 tables: a constant offset
+
+- **Who:** the paper of arXiv:2604.05049, the exoTEDRF reduction, Zenodo 17065171.
+- **What:** the NRS1 R300 table (and its R100) sits 70.02 ppm above the paper's R300 comparison figure, constant to
+  0.015 ppm, and 62 +- 16 ppm above the record's own NRS1 light curves refitted with the paper's orbit and limb
+  darkening [M, `records/reduction_checks/WASP-96b_checks/offsets_trace/`]. NRS2 agrees with both.
+- **Changes a result?** Not the paper's retrievals, which fit free offsets between detectors. Against it as a
+  reference, our NRS1 offset moves by 70 ppm.
+
 ## Not explained yet (not known to be errors)
 
-- **WASP-39b MIRI past 10 um** (Powell et al. 2024): the published Eureka! spectrum drops there. The paper's own
-  model fits its Tiberius spectrum (26 bins) at chi-square 14.7 and the Eureka! one (28 bins) at 45.4. The survey fits
-  MIRI from 5.0 to 10.0 um only.
-- **WASP-96b:** with the earlier limb darkening, our depths were 48 ppm (NRS1) and 124 ppm (NRS2) above the
-  published exoTEDRF table; not measured again since the MPS-ATLAS refit. The paper's
-  own two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60).
+- **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
+  reductions and in ours (-978 +- 205 ppm in ours), not in five other planets; cause unknown (`notes.md` "MIRI
+  LRS past 10 um: the WASP-39b drop"). The survey fits MIRI from 5.0 to 10.0 um only.
+- **WASP-96b:** the paper's own two reductions differ by more than our pass bar allows (error ratios 1.45 and
+  1.60). Our offsets against its table are traced in `notes.md` "WASP-96b G395H offsets" (item 25 is part).
 - **Steps at file boundaries:** cutting one visit into files another way changes the summed light curve by
   steps of 4 to 31 ppm at the file boundaries, under every cosmic-ray rule (WASP-15b, Eureka! as shipped) [M,
   `recut_compare.log`]. In 30 of its 32 rows the boundary step is larger than the 95th percentile of the steps
