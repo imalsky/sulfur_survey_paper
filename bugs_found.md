@@ -118,6 +118,16 @@ show the named fixes].
 
 The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 15).
 
+- **The ramp choice reads a BIC at the posterior medians, not at the best fit** (`white_fit.py`, `white_bic`)
+  [M, code read: Eureka! 1.4 `fitters.py` sets the saved model to the marginal medians before `save_fit`]. On
+  NGTS-2b the median-based value is up to 51 above the maximum-likelihood value for a ramp fit and 6.4 for a
+  linear fit, and on NRS2 it flips the choice: 7.7 for the ramp at the medians, 17.7 at the maximum likelihood,
+  against the margin of 10 [M, `scratch/ramp_rule/analysis/bic_ml.log`]. The accepted G395 visits predate the
+  ramp choice, so no accepted spectrum used it. Open: fixed before any rerun (`todo.md` decisions 1 and 2).
+- **The ramp rate's prior reaches 500 per day** (`reduce.py`, `RAMP_RATE_MAX`), with no source; the public
+  control files bound it at 50 to 150 (100 in most). On NGTS-2b NRS2 the best fit sits on the 500 edge, a time
+  scale under 3 min [M, `scratch/ramp_rule/analysis/bic_ml.log`]. Open, with the item above.
+
 - **Stage 5 does not repeat with the same seed:** the seed sets the walkers' start positions, not emcee's moves.
   A repeat of WASP-15b differs by up to 4.2 ppm (NRS1) and 5.6 ppm (NRS2), 0.08 of a bin error [M, `notes.md`
   "WASP-15b through the driver again, at Stage 1-3 revision 4"]. `todo.md` item 15.
