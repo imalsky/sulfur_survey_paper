@@ -2,8 +2,10 @@
 
 usage: query_mast.py PROGRAM OBS OUTDIR {list,download} DETECTORS   (DETECTORS e.g. nrs1+nrs2, mirimage)
 The observation and the detector names in the file names select the files, whatever the instrument.
-A downloaded file whose size differs from the MAST product size is kept only when every FITS checksum in it
-verifies (MAST's size can be stale for a reprocessed product); otherwise it is an error and is deleted.
+A downloaded file whose size differs from the MAST product size is kept only when it is at most one FITS block
+off and is structurally whole: its last HDU is the ASDF extension and ends exactly at the end of the file (MAST's
+listed size can be one block short of the served file; uncal files carry no FITS checksums to verify instead).
+Otherwise it is an error and the file is deleted.
 A download that writes nothing for STALL_LIMIT_S ends with exit code 3, so the caller's retry can run.
 """
 import os
@@ -11,6 +13,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 from astropy.io import fits
@@ -21,6 +24,7 @@ MIN_SCIENCE_BYTES = 10**8  # science uncal files are about 1 GB, TA files under 
 N_PARALLEL = 12  # files at once: one MAST connection gives about 0.7 MB/s; WASP-80b MIRI (7 files) ran at 5.5 MB/s
 STALL_LIMIT_S = 600  # MAST sends data without pause: no new byte for this long is a hung connection
 STALL_POLL_S = 30
+FITS_BLOCK_BYTES = 2880  # FITS files grow in whole blocks of this size
 
 
 def exit_on_stall(folder: str, limit_s: float, poll_s: float) -> None:
@@ -37,17 +41,14 @@ def exit_on_stall(folder: str, limit_s: float, poll_s: float) -> None:
             os._exit(3)
 
 
-def checksums_verify(path: str) -> bool:
-    """Return True when every HDU's CHECKSUM and DATASUM verify and at least one HDU carries them."""
-    n = 0
-    with fits.open(path, checksum=True, memmap=True) as hdul:
-        for hdu in hdul:
-            if "CHECKSUM" not in hdu.header or "DATASUM" not in hdu.header:
-                continue
-            n += 1
-            if hdu.verify_checksum() != 1 or hdu.verify_datasum() != 1:
-                return False
-    return n > 0
+def fits_complete(path: str) -> bool:
+    """Return True when the file's last HDU is the ASDF extension and ends exactly at the end of the file."""
+    with fits.open(path, memmap=True) as hdul:
+        hdul.readall()
+        info = hdul[-1].fileinfo()
+        end = info["datLoc"] + info["datSpan"]
+        name = hdul[-1].name
+    return name == "ASDF" and end == Path(path).stat().st_size
 
 
 def main() -> None:
@@ -84,8 +85,8 @@ def main() -> None:
             path = os.path.join(outdir, str(r["productFilename"]))
             size = os.path.getsize(path) if os.path.exists(path) else -1
             if size != int(r["size"]):
-                if size >= 0 and checksums_verify(path):
-                    print(f"SIZE_DIFFERS_CHECKSUMS_OK {r['productFilename']}: {size} bytes on disk, MAST says "
+                if size >= 0 and abs(size - int(r["size"])) <= FITS_BLOCK_BYTES and fits_complete(path):
+                    print(f"SIZE_DIFFERS_FILE_COMPLETE {r['productFilename']}: {size} bytes on disk, MAST says "
                           f"{int(r['size'])}", flush=True)
                     continue
                 wrong.append(f"{r['productFilename']}: {size} bytes on disk, MAST says {int(r['size'])}")
