@@ -157,7 +157,19 @@
 - GJ 3470b: SO2 near 4.1 um from NIRCam (Beatty et al. 2024). 11.1 +- 0.9 Earth masses (0.035 MJ), host 3650
   K, Teq 600 K: it breaks the host, mass and temperature cuts. Visits used: NIRCam F322W2 1185/16 and F444W
   1185/17. Not used: G395H 1201/10 (an eclipse) and G395H 4536/1 (no published spectrum).
-- Neither has been through the screens of the other cuts (own team, limb asymmetry) yet. The visit list is
+- Both have been through the screens of the 13. WASP-107b breaks only the spot rule. GJ 3470b breaks the
+  mass floor (0.044 MJ), the Teq floor (681 K) and the host cut (3600 K). Each passes the rest:
+  - its 4 um transit has a paper by its own team, since the program PI is an author (Sing et al. 2024, GTO 1224;
+    Welbanks et al. 2024 and Beatty et al. 2024, GTO 1185);
+  - neither has a limb temperature difference above 300 K. WASP-107b has 180 +- 36 K on F322W2 (Murphy et al.
+    2024; 68 and 137 K in their other two reductions). GJ 3470b has no measurement;
+  - neither paper claims H-;
+  - the published masses agree: WASP-107b max/min 1.25 over seven rows; GJ 3470b 13.9 Earth masses (Archive)
+    against 11.1 +- 0.9 (Beatty et al.).
+  GJ 3470b's paper fits stellar heterogeneity in its grid retrieval and the spot fraction goes to zero
+  (no statistic) [M, the saved paper texts]. Murphy et al. 2025 suspect further spot crossings on WASP-107b
+  (G395H near third contact; SOSS near second and third) but give no times and are not the paper on those visits,
+  so under the spot-window rule they stay unmasked. The visit list is
   `records/planet_selection/visit_plan/visits.csv`.
 
 ### Planets that could still be added
@@ -221,8 +233,9 @@
 - The table in "The 13 planets that pass the cuts" gives the data of each planet, by instrument.
 - Six planets have no published NIRISS or MIRI spectrum in the fit: HAT-P-26b, HD 189733b, WASP-15b,
   HAT-P-30b, NGTS-2b and HAT-P-1b.
-- The two added planets, HAT-P-1b and WASP-80b, do not yet have system numbers, UV files, fit inputs or specs;
-  nor do the two sulfur-rule planets, WASP-107b and GJ 3470b.
+- The reductions' start values (ephemeris, orbit, host) of every sample planet, the two sulfur-rule planets
+  included, are in `records/planet_parameters/reduction_params.csv`. HAT-P-1b, WASP-80b, WASP-107b and
+  GJ 3470b do not yet have UV files, fit inputs or specs. GJ 3470b has no row in `mass_most_precise.csv`.
 - The visits of every mode, the two sulfur-rule planets included, are listed with their transit test, reference
   file, trims, tilt and spot settings in `records/planet_selection/visit_plan/visits.csv`.
 
@@ -1363,6 +1376,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - WASP-131b, WASP-63b and HATS-72b: no JWST paper. Not tested.
   - WASP-6b: no paper on the spectrum. The host is active (log R'HK = -4.741, arXiv:2609.00263). Not tested;
     flagged.
+  - GJ 3470b (sulfur rule): Beatty et al. 2024 fit stellar heterogeneity in their grid retrieval and the
+    spot-covering fraction goes to the lower prior bound of zero. No statistic is given. Passed.
 
 ### Residual estimate
 

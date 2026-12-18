@@ -62,8 +62,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   WASP-39b,
   HAT-P-26b, TOI-1130b and WASP-15b are already in. A claim of H2S alone does not count, so TOI-5205b and
   Kepler-12b stay out (my choice of threshold, not clear cut; "Kzz prior range, sulfur detections and
-  unpublished MIRI visits"). The sample is 15. Owed: each new visit proved in the manifest (public, a transit,
-  published), then the reductions, system numbers, UV files and specs (`todo.md`). Record: `methods.md`
+  unpublished MIRI visits"). The sample is 15. Each new visit is proved in the manifest (public, a transit,
+  published), and both planets went through the screens of the 13 (`extensive_methods.md` "Added by the sulfur
+  rule"). Owed: the reductions, UV files and specs (`todo.md`). Record: `methods.md`
   "Cuts", "Added by the sulfur rule".
 - **Lowering the 700 K floor to bracket the SO2 shoreline.** Asked by an outside review. Crossfield et al. 2025
   put the temperature edge of SO2 near 600 K; the sample starts at 824 K. Not adopted (decided by the
