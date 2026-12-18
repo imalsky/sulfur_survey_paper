@@ -32,7 +32,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 21 | CRDS NIRCam grism wavelength maps before 2023-09-08 (specwcs 0060, 0059) | Off by up to 47.5 nm in F322W2 and 26.4 nm in F444W | Xue et al. 2024 (HD 209458b): up to 89 ppm, 2.1 errors, in one F322W2 bin [I] | Ours: no (we use Eureka!'s polynomial). Theirs: not measured |
 | 22 | Eureka! 1.4 (`generate_LD.py`) | A limb-darkening band runs from a bin's lower edge to the next bin's lower edge | On the WASP-39b SOSS Carter grid 10 order-1 bins move by -2.8 to +4.7 ppm; at most 0.43 ppm on TOI-1130b G395H | Ours: no (repaired in the driver; comparison grids move by a few ppm when rerun) |
 | 23 | ExoTiC-LD 3.2.1 (`_integrate_I_mu`) | A band is integrated only between the first and last throughput sample inside it | Up to 42 ppm, 0.70 of a bin error, in a SOSS science bin; MIRI LRS at most 3 ppm | Ours: SOSS yes (open, a decision); G395 and NIRCam not measured |
-| 24 | MAST product list | The listed size of two reprocessed WASP-80b F322W2 files is one FITS block short | 2880 bytes a file | No |
+| 24 | MAST product list | The listed size of two reprocessed WASP-80b F322W2 files is one FITS block less than MAST serves | 2880 bytes a file | No |
 | 25 | Published WASP-96b NIRSpec tables (Zenodo 17065171) | The NRS1 tables sit at a constant offset from the paper's figure and from the record's own light curves | 70 ppm | No: the paper fits free offsets |
 | 26 | Eureka! 1.4 (and main), Stage 4 | The column test runs before `mask_columns`, so masked columns still shape it | Up to 0.51 of a bin error in one bin; white light 0.03 | No published result known; ours kept as shipped |
 | 27 | batman 2.5.1 (with numpy 1.26.4) | A big-endian time array (`>f8`, the FITS and HDF5 byte order) gives a wrong light curve, with no error | Up to 0.0227 in flux (22,694 ppm) on a WASP-39b-like test | Ours: no (Eureka! hands batman native float64). Code that reads FITS or HDF5 time straight into batman is exposed |
@@ -526,10 +526,13 @@ issue trackers"; not re-read].
 ## 24. MAST: a stale product size for reprocessed files
 
 - The MAST product list gives 1284603840 bytes for `jw01185002001_04103_00001-seg006_nrcalong_uncal.fits` and
-  `-seg007_`; four downloads gave 1284606720 bytes each, one FITS block (2880 bytes) more [M]. The listed size is
-  stale, not the files: the downloader now keeps a file of another size only when every FITS CHECKSUM and DATASUM
-  in it verifies (`query_mast.py` `checksums_verify`), and deletes it otherwise.
-- Changes no result: the check stopped the visit before any reduction.
+  `-seg007_`; MAST's server sends 1284606720 (its Content-Length and ETag), one FITS block (2880 bytes) more, in 9
+  downloads [M]. The extra block is the ASDF extension: 8641 bytes in seg006 against 8640 in seg005, because its
+  `integration_end` has four digits [M]. seg006 opens and reads cleanly [M,
+  `records/reduction_checks/mast_size_mismatch/`]. That the listed size is left from an earlier processing is
+  inferred [I].
+- Changes no result: the driver's size check stopped the visit before any reduction (`bugs_found.md`, "The
+  download check's checksum fallback could never pass").
 
 ## 25. Published WASP-96b NRS1 tables: a constant offset
 

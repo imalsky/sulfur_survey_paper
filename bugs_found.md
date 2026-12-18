@@ -149,6 +149,16 @@ show the named fixes].
 - **A mask could drop a published bin from the pass bar unnoticed** [M, CONFIRMED by a code read]: found in review
   before any masked run; compare.py now refuses it unless `pass_bar_excluded_um` lists it with a source. Changes no
   result. Fixed: `cf32f25`.
+- **The download check's checksum fallback could never pass** [M, CONFIRMED by a run and a code read]:
+  `query_mast.py` `checksums_verify` (added in `1df68d8`) kept a file whose size differs from the MAST product
+  list only when its FITS CHECKSUM and DATASUM keywords verify, but JWST uncal files carry none (0 of 14 files from
+  7 visits, NIRSpec, NIRCam and SOSS), so it always refused. Its test wrote a checksummed file that no MAST
+  product resembles. It refused WASP-80b F322W2 seg006 and seg007 on every attempt: each is one FITS block longer
+  than listed, from a four-digit `integration_end` in the ASDF extension (8641 bytes against 8640 in seg005), and
+  seg006 opens and reads cleanly (`errors_found.md` item 24) [M, `records/reduction_checks/mast_size_mismatch/`].
+  Changes no result (the visit stopped before any reduction). Fixed: `c02a19f`, `fits_complete`: a file whose
+  size differs from the listed one by at most one FITS block is kept only when its last HDU is the ASDF extension
+  and ends at the end of the file.
 
 ## Driver and spec builder: open
 
