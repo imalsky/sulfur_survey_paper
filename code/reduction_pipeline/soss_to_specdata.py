@@ -2,7 +2,7 @@
 
 usage: soss_to_specdata.py SPECTRA TOPDIR TARGET REVISION
 
-SPECTRA is exoTEDRF 2.0.0's *_box_spectra_fullres.fits. Each order is written to
+SPECTRA is exoTEDRF 2.0.0's *_box_spectra_fullres.fits. Each order the target lists in targets.toml is written to
 TOPDIR/order<N>/Stage3/S3_<date>_<label>_run<k>/ap0_bg0/S3_<label>_ap0_bg0_SpecData.h5, with the driver's
 STAGE3_COMPLETE file beside it, so Eureka! 1.4 Stage 4 and white_fit.py read it as they read the other modes'.
 Eureka! takes a file with no data_format attribute as another pipeline's, with aperture and background
@@ -19,9 +19,9 @@ import numpy as np
 import xarray as xr
 from astraeus import xarrayIO
 from astropy.io import fits
-from reduce import STAGE3_COMPLETE
+from reduce import STAGE3_COMPLETE, detectors
 
-ORDERS = (1, 2)
+ORDERS = {"order1": 1, "order2": 2}  # a detector sub-table of a SOSS target, and the order it holds
 FLUX_UNITS = "DN/s"  # exoTEDRF stage3.py format_soss_spectra
 WAVE_UNITS = "microns"  # the exact string Eureka!'s limb darkening tests before converting to Angstrom
 TIME_UNITS = "BMJD_TDB"  # exoTEDRF's Time is jwst's int_mid_BJD_TDB, BJD_TDB - 2400000.5, though labelled BJD
@@ -90,14 +90,17 @@ def to_dataset(o: OrderSpectra, order: int) -> xr.Dataset:
     return ds
 
 
-def convert_visit(spectra: Path, topdir: Path, target: str, revision: int) -> list[Path]:
-    """Write each order's Eureka!-format Stage 3 run and its STAGE3_COMPLETE file; return the SpecData files.
+def convert_visit(spectra: Path, topdir: Path, target: str, revision: int, dets: list[str]) -> list[Path]:
+    """Write the Eureka!-format Stage 3 run and STAGE3_COMPLETE file of each listed order; return the SpecData files.
 
     revision is the SOSS stage3_revision of targets.toml, which the driver checks before it reads the run.
+    dets are the target's order sub-tables: SUBSTRIP96 holds no order 2, which exoTEDRF writes as zeros.
     """
+    if not dets or not set(dets) <= set(ORDERS):
+        raise ValueError(f"{target}: SOSS detectors {dets} must be among {sorted(ORDERS)}")
     written = []
-    for order in ORDERS:
-        det = f"order{order}"
+    for det in dets:
+        order = ORDERS[det]
         label = f"{target.lower().replace('-', '')}_{det}"  # reduce.py load_settings names a detector's runs so
         stage3 = topdir / det / "Stage3"
         k = 1
@@ -122,7 +125,7 @@ def main() -> None:
     p.add_argument("target")
     p.add_argument("revision", type=int)
     a = p.parse_args()
-    for out in convert_visit(a.spectra, a.topdir, a.target, a.revision):
+    for out in convert_visit(a.spectra, a.topdir, a.target, a.revision, detectors(a.target)):
         print(out)
 
 

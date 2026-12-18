@@ -54,6 +54,9 @@ GROUPS = {
 FIRST_PASS_1B = [["RampFitStep"], ["GainScaleStep"]]  # the first pass writes its pixel flags between the two
 SAVED_TAG = {"1a": "jump.fits", "1b": "gainscalestep.fits", "2": "badpixstep.fits"}
 RESET_LAST_INT = 256  # exoTEDRF stage1.py line 1040: the reset artefact affects only the first 256 integrations
+# Full-frame row (1-based) of the background model's first row: the model covers SUBSTRIP256, whose corner is row 1793
+# (JDox "NIRISS Detector Subarrays" Table 1; the CRDS SUBSTRIP256 superbias SUBSTRT2). SUBSTRIP96 starts at 1803.
+MODEL_FIRST_ROW = 1793
 
 log = logging.getLogger("soss_stage123")
 
@@ -102,6 +105,45 @@ def uncal_times(uncal_dir: Path) -> tuple[Any, Any]:
     return start, end
 
 
+def subarray_rows(uncal_dir: Path) -> tuple[int, int]:
+    """Return the first full-frame row (1-based, SUBSTRT2) and the row count (SUBSIZE2) of the CLEAR exposure."""
+    from astropy.io import fits  # noqa: PLC0415  (not needed by the part form)
+
+    rows = set()
+    for f in sorted(uncal_dir.glob("*_nis_uncal.fits")):
+        h = fits.getheader(f)
+        if h["FILTER"] == CLEAR:
+            rows.add((int(h["SUBSTRT2"]), int(h["SUBSIZE2"])))
+    if len(rows) != 1:
+        raise ValueError(f"{uncal_dir}: the {CLEAR} uncal files give subarray rows (SUBSTRT2, SUBSIZE2) "
+                         f"{sorted(rows)}; one subarray is expected")
+    return rows.pop()
+
+
+def background_for(s: dict[str, Any], uncal_dir: Path, out_dir: Path) -> Path:
+    """Return the background model of the visit's subarray: the rows of soss_background_file the subarray reads.
+
+    A SUBSTRIP256 visit gets the model file itself. A SUBSTRIP96 visit gets the model's rows 10-105 (full-frame rows
+    1803-1898), saved in out_dir: the CRDS SUBSTRIP96 trace (spectrace_0022) lies 10 rows lower than the SUBSTRIP256
+    one (spectrace_0023), as Mayo et al. 2025 App. B.3 find on this visit.
+    """
+    import numpy as np  # noqa: PLC0415  (not needed by the part form)
+
+    model_file = PAPER / s["soss_background_file"]
+    model = np.load(model_file, allow_pickle=False)
+    start, size = subarray_rows(uncal_dir)
+    first = start - MODEL_FIRST_ROW
+    if first < 0 or first + size > model.shape[0]:
+        raise ValueError(f"{s['target']}: subarray rows {start}-{start + size - 1} lie outside the background model "
+                         f"{model_file} (full-frame rows {MODEL_FIRST_ROW}-{MODEL_FIRST_ROW + model.shape[0] - 1})")
+    if size == model.shape[0]:
+        return model_file
+    out = out_dir / f"background_rows{first}-{first + size - 1}.npy"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    np.save(out, model[first : first + size])
+    return out
+
+
 def baseline_integrations(s: dict[str, Any], start: Any, end: Any) -> list[int]:
     """Return exoTEDRF's baseline_ints, [n before, -n after], from the target's ephemeris.
 
@@ -126,8 +168,12 @@ def baseline_integrations(s: dict[str, Any], start: Any, end: Any) -> list[int]:
     return [n_before, -n_after]
 
 
-def yaml_values(s: dict[str, Any], uncal_dir: Path, baseline: list[int], products: dict[str, Any]) -> dict[str, str]:
-    """Return the template's placeholder values for one pass; products holds the three first-pass inputs or None."""
+def yaml_values(s: dict[str, Any], uncal_dir: Path, baseline: list[int], products: dict[str, Any],
+                background: Path) -> dict[str, str]:  # fmt: skip
+    """Return the template's placeholder values for one pass; products holds the three first-pass inputs or None.
+
+    background is the model of the visit's subarray (background_for).
+    """
     crds = os.environ.get("CRDS_PATH")
     if not crds:
         raise OSError("CRDS_PATH is not set: launch through queue.sh, which sets the CRDS cache")
@@ -137,7 +183,7 @@ def yaml_values(s: dict[str, Any], uncal_dir: Path, baseline: list[int], product
 
     flags = products["outlier_maps"]
     return {"crds_cache_path": quoted(crds), "input_dir": quoted(f"{uncal_dir}/"),
-            "soss_background_file": quoted(PAPER / s["soss_background_file"]),
+            "soss_background_file": quoted(background),
             "soss_timeseries": quoted(products["soss_timeseries"]), "centroids": quoted(products["centroids"]),
             "outlier_maps": "None" if flags is None else json.dumps([str(f) for f in flags]),
             "baseline_ints": json.dumps(baseline), "st_teff": str(s["teff"]), "st_logg": str(s["logg"]),
@@ -229,6 +275,7 @@ def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python:
     if work.exists():
         raise FileExistsError(f"earlier exoTEDRF output in {work} would mix with this run's; move it aside first")
     baseline = baseline_integrations(s, *uncal_times(uncal_dir))
+    background = background_for(s, uncal_dir, ecf)
     logs.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, **ONE_THREAD, CRDS_CONTEXT=s["crds_context"], CRDS_SERVER_URL=CRDS_SERVER_URL,
                MPLBACKEND="Agg")  # fmt: skip
@@ -236,7 +283,7 @@ def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python:
     products: dict[str, Any] = {"soss_timeseries": None, "outlier_maps": None, "centroids": None}
     for name in PASSES:
         t0 = time.time()
-        yaml = render_yaml(yaml_values(s, uncal_dir, baseline, products), ecf / f"{name}.yaml")
+        yaml = render_yaml(yaml_values(s, uncal_dir, baseline, products, background), ecf / f"{name}.yaml")
         spectra = run_pass(name, yaml, work / name, name == "firstpass", part_cmd, env, logs)
         log.info("%s done in %.0f s: %s", name, time.time() - t0, spectra)
         if name == "firstpass":
@@ -248,7 +295,8 @@ def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python:
                         "centroids": one("*_centroids.csv", out / OUT / "Stage2")}  # fmt: skip
     from soss_to_specdata import convert_visit  # noqa: PLC0415  (the driver's Python only)
 
-    convert_visit(spectra, topdir, target, s["stage3_revision"])
+    convert_visit(spectra, topdir, target, s["stage3_revision"], sorted(k for k, v in table[target].items()
+                                                                        if isinstance(v, dict)))
 
 
 # ---- one part: exoTEDRF Python ----

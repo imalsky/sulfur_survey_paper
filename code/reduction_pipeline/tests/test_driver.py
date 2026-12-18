@@ -497,7 +497,8 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
                    "median_error_ratio_ours_over_published", "slope_ppm_per_um", "slope_err_scaled_ppm_per_um",
                    "slope_over_scaled_err", "shortest_chain_over_tau", "slowest_ungated",
                    "shortest_ungated_chain_over_tau")
-        return dict.fromkeys(printed, 0.0) | {"pass": True, "checks": {}, "_plot": (wave,) * 6}
+        return dict.fromkeys(printed, 0.0) | {"pass": True, "checks": {}, "_plot": (wave,) * 6,
+                                              "published_bins_not_compared_um": []}
 
     fitted = dict.fromkeys(("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps"), 0.0)
     orbit = {det: fitted | {"baseline": {"ramp": False, "source": ""}} for det in settings_of}
@@ -664,7 +665,8 @@ def test_a_bin_with_every_column_masked_is_refused(tmp_path):
     spec = tmp_path / "nrs1" / "Stage3" / "S3_test_run1" / "ap4_bg8" / "S3_test_SpecData.h5"
     with h5py.File(spec, "a") as f:
         f["x"], f["wave_1d"] = np.arange(600, 700), np.linspace(3.0, 3.99, 100)
-    s = {"detector": "nrs1", "sci_bins": "R100:3.2:3.6", "stage3_revision": REVISION, "fit_band_um": []}
+    s = {"detector": "nrs1", "sci_bins": "R100:3.2:3.6", "stage3_revision": REVISION, "fit_band_um": [],
+         "masked_wavelengths_um": []}
     path, lo, hi = reduce.write_bins(s, tmp_path, "sci", [640, 641])
     assert (lo, hi) == pytest.approx((3.2, 3.2 * reduce.CONSTANT_R_RATIO**11))
     inside_first_bin = [int(x) for x in 600 + np.flatnonzero((np.linspace(3.0, 3.99, 100) >= 3.2)
@@ -672,11 +674,22 @@ def test_a_bin_with_every_column_masked_is_refused(tmp_path):
     with pytest.raises(ValueError, match="masks every column"):
         reduce.write_bins(s, tmp_path, "sci", inside_first_bin)
 
-    # a science grid with a gap: Eureka! would stretch the limb-darkening band of the bin before it
+    # a published mask drops a bin it covers whole and keeps one it covers in part, on either grid
+    in_first = np.linspace(3.0, 3.99, 100)[np.array(inside_first_bin) - 600]
+    one_and_a_half = [[float(in_first.min()), float(in_first.max()) + 0.015]]
+    masked_settings = dict(s, masked_wavelengths_um=one_and_a_half)
+    path, lo, hi = reduce.write_bins(masked_settings, tmp_path, "sci", [])
+    assert lo == pytest.approx(3.2 * reduce.CONSTANT_R_RATIO)
+    assert len(np.loadtxt(path)) == 10
+    # Eureka! 1.4 cannot read a grid of one bin, and a grid of none has no white-light band
+    for keep, mask_top in ((1, float(np.loadtxt(path)[-1, 0]) - 1e-4), (0, 9.0)):
+        with pytest.raises(ValueError, match=f"{keep} bins remain"):
+            reduce.write_bins(dict(s, masked_wavelengths_um=[[3.0, mask_top]]), tmp_path, "sci", [])
+    # a science grid with a gap is written as it is: each bin's limb darkening is its own (repair_ld_bands)
     gapped = tmp_path / "gapped.txt"
     np.savetxt(gapped, [[3.25, 0.1], [3.35, 0.1], [3.55, 0.1]])
-    with pytest.raises(ValueError, match="leave a gap"):
-        reduce.write_bins(dict(s, sci_bins=str(gapped)), tmp_path, "sci", [])
+    path, _, _ = reduce.write_bins(dict(s, sci_bins=str(gapped)), tmp_path, "sci", [])
+    assert np.allclose(np.loadtxt(path), [[3.2, 3.3], [3.3, 3.4], [3.5, 3.6]])
     # centres and widths that miss a shared edge by one rounding step are one contiguous grid: the first bin ends at
     # 3.2999996 um (written 3.300000) and the second starts at 3.3000006 um (written 3.300001)
     touching = tmp_path / "touching.txt"
@@ -684,6 +697,17 @@ def test_a_bin_with_every_column_masked_is_refused(tmp_path):
     path, _, _ = reduce.write_bins(dict(s, sci_bins=str(touching)), tmp_path, "sci", [])
     written = np.loadtxt(path)
     assert np.array_equal(written[1:, 0], written[:-1, 1])
+
+
+def test_a_published_bin_the_mask_removed_is_refused_unless_excluded():
+    """The pass bar refuses a published bin in the fit band that the mask left without a fit, unless it is listed."""
+    s = {"detector": "order1", "fit_band_um": [1.0, 2.0], "masked_wavelengths_um": [[1.50, 1.52]],
+         "pass_bar_excluded_um": []}
+    removed, elsewhere, outside = [1.505, 1.515], [1.70, 1.71], [2.10, 2.11]
+    compare.check_masked_bins("T", s, [elsewhere, outside])  # missing for other reasons: reported, not refused
+    with pytest.raises(ValueError, match=r"published bins \[\[1\.505, 1\.515\]\]"):
+        compare.check_masked_bins("T", s, [removed, elsewhere])
+    compare.check_masked_bins("T", dict(s, pass_bar_excluded_um=[[1.50, 1.52]]), [removed, elsewhere])
 
 
 def test_stage4_limb_darkening_comes_from_the_driver_model(tmp_path):
@@ -719,6 +743,48 @@ def test_stage4_limb_darkening_comes_from_the_driver_model(tmp_path):
     assert min(blue.sum(), red.sum()) > 5
     assert np.allclose(quad[blue], [u1_blue, u2], rtol=0, atol=1e-8)
     assert np.allclose(quad[red], [u1_red, u2], rtol=0, atol=1e-8)
+
+
+def test_limb_darkening_of_a_bin_before_a_gap_is_its_own(tmp_path, monkeypatch):
+    """Eureka! 1.4 runs a band to the next bin's lower edge; repaired, a bin before a gap stops at its own edge.
+
+    The model star follows the quadratic law with u1 stepping at 4 um. The first bin ends at 3.9 um and the next
+    starts at 4.1 um, so as shipped its band crosses the step and mixes the two u1; repaired it is u1_blue exactly.
+    On a contiguous grid the repaired coefficients equal the shipped ones.
+    """
+    u1_blue, u1_red, u2 = 0.08, 0.12, 0.18
+    wave_aa = np.arange(27000.0, 53000.0, 100.0)
+    mus = np.array([1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.05, 0.01])
+    u1 = np.where(wave_aa < 40000.0, u1_blue, u1_red)[:, None]
+    intensity = (1.0 + wave_aa / 1e5)[:, None] * (1.0 - u1 * (1.0 - mus) - u2 * (1.0 - mus) ** 2)
+    model = tmp_path / reduce.LD_MODEL_FILE
+    prefetch_ld.write_intensity_file(model, wave_aa, mus, intensity, "test")
+    (tmp_path / "Sensitivity_files").mkdir()
+    np.savetxt(tmp_path / "Sensitivity_files" / "JWST_NIRSpec_G395M_throughput.csv",
+               np.column_stack([wave_aa, np.ones_like(wave_aa)]), delimiter=",", header="wave,tp", comments="")
+
+    def meta(lo, hi):
+        return SimpleNamespace(exotic_ld_file=None, inst="nirspec", filter="G395M", exotic_ld_grid="custom",
+                               custom_si_grid=str(model), exotic_ld_direc=str(tmp_path), minmu=0.1, isplots_S4=0,
+                               verbose=False, wave_low=np.array(lo), wave_hi=np.array(hi), nspecchan=len(lo))
+
+    spec = SimpleNamespace(wave_1d=SimpleNamespace(attrs={"wave_units": "microns"}))
+    log = SimpleNamespace(writelog=lambda *_a, **_k: None)
+    gapped = ([3.8, 4.1], [3.9, 4.2])
+    contiguous = ([3.6, 3.7, 3.8], [3.7, 3.8, 3.9])
+    monkeypatch.setattr(generate_LD, "exotic_ld", generate_LD.exotic_ld)  # restored after the test
+    shipped_gapped = generate_LD.exotic_ld(meta(*gapped), spec, log)[1]
+    shipped_contiguous = generate_LD.exotic_ld(meta(*contiguous), spec, log)
+    assert not np.allclose(shipped_gapped[0], [u1_blue, u2], rtol=0, atol=1e-3)  # the band crossed the step
+    reduce.repair_ld_bands()
+    m = meta(*gapped)
+    repaired = generate_LD.exotic_ld(m, spec, log)
+    assert np.allclose(repaired[1], [[u1_blue, u2], [u1_red, u2]], rtol=0, atol=1e-8)
+    assert m.nspecchan == 2  # the meta is handed back as it came
+    assert list(m.wave_low) == gapped[0]
+    assert [c.shape[0] for c in repaired] == [2] * 6
+    for a, b in zip(generate_LD.exotic_ld(meta(*contiguous), spec, log), shipped_contiguous, strict=True):
+        np.testing.assert_array_equal(a, b)
 
 
 def test_a_bin_far_from_every_model_row_is_refused(tmp_path):
@@ -886,7 +952,7 @@ def test_the_fit_band_cuts_both_grids_and_the_pass_bar(tmp_path):
     grid = tmp_path / "grid.csv"
     pd.DataFrame({"wave_low": lo, "wave_hig": hi}).to_csv(grid)
     s = {"detector": "nrs1", "sci_bins": str(grid), "pub_file": str(grid), "stage3_revision": REVISION,
-         "fit_band_um": band}
+         "fit_band_um": band, "masked_wavelengths_um": []}
     for variant in ("sci", "pub"):
         path, wave_min, wave_max = reduce.write_bins(s, tmp_path, variant, [])
         assert (len(np.loadtxt(path)), wave_min, wave_max) == (20, 5.0, 10.0)
@@ -1023,14 +1089,17 @@ def test_a_new_planet_visit_loads_and_renders_stages_1_to_5(tmp_path, monkeypatc
     monkeypatch.setattr(reduce, "stage3_record", lambda _run: {"masked_columns": []})
     monkeypatch.setattr(reduce, "stage1_gain_file", lambda _dir: str(tmp_path / "gain.fits"))
     monkeypatch.setattr(reduce, "write_bins", lambda *_a: ("bins.txt", 3.0, 4.0))
+    columns = np.arange(2048)  # a published mask is matched to the Stage 3 columns' wavelengths
+    monkeypatch.setattr(reduce, "stage3_columns", lambda *_a: (columns, np.linspace(0.6, 2.9, columns.size)))
     table = reduce.load_targets()
     missing = []
     if table[target]["mode"] == "SOSS":  # Stages 1-3 of both orders: exoTEDRF's first-pass configuration
         v = soss_stage123.visit_settings(table, target)
         baseline = soss_stage123.baseline_integrations(v, time, time + cadence_s / reduce.SECONDS_PER_DAY)
         products = {"soss_timeseries": None, "outlier_maps": None, "centroids": None}
-        text = soss_stage123.render_yaml(soss_stage123.yaml_values(v, tmp_path / "uncal", baseline, products),
-                                         tmp_path / "run_DMS.yaml").read_text()
+        values = soss_stage123.yaml_values(v, tmp_path / "uncal", baseline, products,
+                                           soss_stage123.PAPER / v["soss_background_file"])
+        text = soss_stage123.render_yaml(values, tmp_path / "run_DMS.yaml").read_text()
         assert "$" not in text
         assert yaml.safe_load(text)["st_teff"] == v["teff"]
     for det in reduce.detectors(target):

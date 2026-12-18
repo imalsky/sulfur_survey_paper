@@ -1,6 +1,7 @@
 """Tests of the SOSS path: the conversion of exoTEDRF spectra to Eureka! Stage 3 and the filled configuration."""
 
 import json
+import re
 
 import numpy as np
 import pytest
@@ -41,9 +42,9 @@ def exotedrf_file(path, time):
 def test_conversion_round_trip(tmp_path):
     """Kept columns, values, units, detector columns, increasing wavelength and the completion file."""
     spectra = exotedrf_file(tmp_path / "x_box_spectra_fullres.fits", T0_BMJD + 0.001 * np.arange(N_INT))
-    files = soss_to_specdata.convert_visit(spectra, tmp_path / "top", "HAT-P-12b_SOSS", 1)
+    files = soss_to_specdata.convert_visit(spectra, tmp_path / "top", "HAT-P-12b_SOSS", 1, ["order1", "order2"])
     with fits.open(spectra) as h:
-        for order, out in zip(soss_to_specdata.ORDERS, files, strict=True):
+        for order, out in zip((1, 2), files, strict=True):
             ds = xarrayIO.readXR(str(out), verbose=False).sel(order=order)
             wave = 0.5 * (h[f"Wave Low O{order}"].data[0] + h[f"Wave Up O{order}"].data[0])
             dropped = ZERO_COLS + (NAN_COLS if order == 2 else [])
@@ -71,22 +72,28 @@ def test_conversion_round_trip(tmp_path):
 def test_rendered_yaml_is_complete(tmp_path, monkeypatch):
     """Both passes fill every placeholder, and the first-pass products reach the second pass's keys."""
     monkeypatch.setenv("CRDS_PATH", str(tmp_path / "crds"))
-    table = {"defaults": {"uncal_dir": "uncal", "SOSS": {"soss_background_file": "bg.npy", "stage3_revision": 1}},
+    monkeypatch.setattr(soss_stage123, "PAPER", tmp_path)  # the background path is relative to the paper folder
+    (tmp_path / "data").mkdir()
+    np.save(tmp_path / "data" / "bg.npy", np.ones((256, 8)))
+    (tmp_path / "uncal").mkdir()
+    uncal_header(tmp_path / "uncal" / "a-seg001_nis_uncal.fits", 1793, 256)
+    table = {"defaults": {"uncal_dir": "uncal", "SOSS": {"soss_background_file": "data/bg.npy", "stage3_revision": 1}},
              "V": {"mode": "SOSS", "planet": "HAT-P-12b", "teff": 4665, "logg": 4.614, "feh": -0.2}}  # fmt: skip
     s = soss_stage123.visit_settings(table, "V")
+    background = soss_stage123.background_for(s, tmp_path / "uncal", tmp_path / "ecf")
     flags = [tmp_path / f"seg00{i}_pixelflags.fits" for i in (1, 2)]
     passes = {"firstpass": {"soss_timeseries": None, "outlier_maps": None, "centroids": None},
               "secondpass": {"soss_timeseries": tmp_path / "lc.npy", "outlier_maps": flags,
                              "centroids": tmp_path / "c.csv"}}  # fmt: skip
     for name, products in passes.items():
-        values = soss_stage123.yaml_values(s, tmp_path / "uncal", [95, -52], products)
+        values = soss_stage123.yaml_values(s, tmp_path / "uncal", [95, -52], products, background)
         out = soss_stage123.render_yaml(values, tmp_path / name)
         text = out.read_text()
         assert "$" not in text
         c = yaml.safe_load(text)
         assert (c["baseline_ints"], c["st_teff"], c["planet_letter"]) == ([95, -52], 4665, "b")
         assert (c["crds_cache_path"], c["input_dir"]) == (str(tmp_path / "crds"), f"{tmp_path / 'uncal'}/")
-        assert c["soss_background_file"] == str(soss_stage123.PAPER / "bg.npy")
+        assert c["soss_background_file"] == str(tmp_path / "data" / "bg.npy")  # SUBSTRIP256: the file itself
         if name == "firstpass":
             assert (c["soss_timeseries"], c["outlier_maps"], c["centroids"]) == ("None", "None", "None")
         else:
@@ -107,3 +114,123 @@ def test_baseline_rule():
     assert soss_stage123.baseline_integrations(shifted, start, end) == [171, -130]
     with pytest.raises(ValueError, match="ephemeris"):
         soss_stage123.baseline_integrations({**s, "t14_h": 7.0}, start, end)
+
+
+def uncal_header(path, substrt2: int, subsize2: int) -> None:
+    """Write an uncal file holding only the primary keywords soss_stage123.py reads for the subarray."""
+    fits.PrimaryHDU(header=fits.Header({"FILTER": "CLEAR", "SUBSTRT2": substrt2, "SUBSIZE2": subsize2})).writeto(path)
+
+
+def test_a_substrip96_visit_gets_its_background_rows_and_order_1_alone(tmp_path, monkeypatch):
+    """WASP-166b SOSS (SUBSTRIP96): background rows, order 1 alone, and the order-1 Stage 4 file.
+
+    The background model is cut to the subarray's rows, exoTEDRF's empty order 2 is not converted, and the driver
+    renders the order-1 Stage 4 control file from the real targets.toml.
+    """
+    target = "WASP-166b_SOSS"
+    model = np.random.default_rng(2).uniform(1.0, 2.0, (256, 2048))
+    np.save(tmp_path / "bg256.npy", model)
+    s = soss_stage123.visit_settings(reduce.load_targets(), target)
+    s["soss_background_file"] = str(tmp_path / "bg256.npy")
+    uncal = tmp_path / "uncal"
+    uncal.mkdir()
+    uncal_header(uncal / "a-seg001_nis_uncal.fits", 1803, 96)  # JDox: SUBSTRIP96 starts at full-frame row 1803
+    background = soss_stage123.background_for(s, uncal, tmp_path / "ecf")
+    np.testing.assert_array_equal(np.load(background), model[10:106])
+    monkeypatch.setenv("CRDS_PATH", str(tmp_path / "crds"))
+    products = {"soss_timeseries": None, "outlier_maps": None, "centroids": None}
+    out = soss_stage123.render_yaml(soss_stage123.yaml_values(s, uncal, [90, -90], products, background),
+                                    tmp_path / "firstpass.yaml")
+    assert yaml.safe_load(out.read_text())["soss_background_file"] == str(background)
+
+    other = tmp_path / "uncal256"
+    other.mkdir()
+    uncal_header(other / "b-seg001_nis_uncal.fits", 1793, 256)
+    assert soss_stage123.background_for(s, other, tmp_path / "ecf") == tmp_path / "bg256.npy"  # the file as it is
+    uncal_header(other / "b-seg002_nis_uncal.fits", 1803, 96)
+    with pytest.raises(ValueError, match="one subarray"):
+        soss_stage123.background_for(s, other, tmp_path / "ecf")
+    low = tmp_path / "uncal_low"
+    low.mkdir()
+    uncal_header(low / "c-seg001_nis_uncal.fits", 1700, 96)
+    with pytest.raises(ValueError, match="outside the background model"):
+        soss_stage123.background_for(s, low, tmp_path / "ecf")
+
+    # exoTEDRF's Stage 3 of a SUBSTRIP96 visit: order 1 over the detector, order 2 all zero (no trace on the subarray)
+    n_int, n_col = 4, 2048
+    hdus = [fits.PrimaryHDU()]
+    for order, (blue, red) in ((1, (0.84, 2.83)), (2, (0.6, 1.4))):
+        centre = np.linspace(red, blue, n_col)
+        half = 0.5 * np.abs(np.gradient(centre))
+        flux = np.full((n_int, n_col), 150.0 if order == 1 else 0.0)
+        for name, data in (("Wave Low", centre - half), ("Wave Up", centre + half), ("Flux", flux),
+                           ("Flux Err", np.sqrt(flux))):  # fmt: skip
+            arr = np.repeat(data[None], n_int, axis=0) if data.ndim == 1 else data
+            hdus.append(fits.ImageHDU(arr, name=f"{name} O{order}"))
+    hdus.append(fits.ImageHDU(T0_BMJD + 0.001 * np.arange(n_int), name="Time"))
+    spectra = tmp_path / "w166_box_spectra_fullres.fits"
+    fits.HDUList(hdus).writeto(spectra)
+    top = tmp_path / "top"
+    with pytest.raises(ValueError, match="no column with a wavelength and flux"):
+        soss_to_specdata.convert_visit(spectra, top / "both", target, 1, ["order1", "order2"])
+    files = soss_to_specdata.convert_visit(spectra, top, target, s["stage3_revision"], reduce.detectors(target))
+    assert [f.parents[2].parent.name for f in files] == ["order1"]
+    assert not (top / "order2").exists()
+
+    settings = reduce.load_settings(target, "order1")
+    reduce.render(settings, 4, top, tmp_path / "ecf4", "sci")
+    ecf = (tmp_path / "ecf4" / f"S4_{settings['label']}.ecf").read_text()
+    assert re.search(r"^s4_order +1 ", ecf, re.MULTILINE)
+    assert re.search(r"^mask_columns +\[\]", ecf, re.MULTILINE)
+    lo, hi = np.loadtxt(top / "order1" / "bins_sci.txt", unpack=True)
+    assert lo.size > 100
+    assert lo.min() >= 0.85
+    assert hi.max() <= 2.81 + 1e-6
+
+
+def test_a_published_mask_keeps_its_columns_out_of_both_grids_and_the_white_light(tmp_path, monkeypatch):
+    """WASP-39b SOSS order 1 through Eureka! Stage 4: no masked column reaches a channel or the white light curve.
+
+    The masked columns carry a flux 10^4 times the others, so one that reached any light curve would show at once.
+    """
+    import crds  # noqa: PLC0415  (the driver's Python only)
+    from eureka.S4_generate_lightcurves import s4_genLC  # noqa: PLC0415  (the driver's Python only)
+
+    monkeypatch.setenv("CRDS_PATH", str(tmp_path / "crds"))
+    # Eureka! asks the CRDS server for the context when it loads the Stage 3 meta file; the test stays offline
+    monkeypatch.setenv("CRDS_SERVER_URL", "https://jwst-crds.stsci.edu")
+    monkeypatch.setattr(crds, "get_context_name", lambda _observatory: "jwst_1293.pmap")
+    target, n_int, n_col = "WASP-39b_SOSS", 40, 2048
+    s = reduce.load_settings(target, "order1")
+    centre = np.linspace(2.83, 0.84, n_col)
+    half = 0.5 * np.abs(np.gradient(centre))
+    flux = 150.0 * (1.0 + 1e-3 * np.random.default_rng(3).standard_normal((n_int, n_col)))
+    hit = reduce.in_published_mask(s, centre)
+    flux[:, hit] = 1e6
+    hdus = [fits.PrimaryHDU()]
+    for order in (1, 2):
+        for name, data in (("Wave Low", centre - half), ("Wave Up", centre + half), ("Flux", flux),
+                           ("Flux Err", np.sqrt(flux))):  # fmt: skip
+            arr = np.repeat(data[None], n_int, axis=0) if data.ndim == 1 else data
+            hdus.append(fits.ImageHDU(arr if order == 1 else np.zeros_like(arr), name=f"{name} O{order}"))
+    hdus.append(fits.ImageHDU(T0_BMJD + 0.001 * np.arange(n_int), name="Time"))
+    spectra = tmp_path / "w39_box_spectra_fullres.fits"
+    fits.HDUList(hdus).writeto(spectra)
+    top = tmp_path / "top"
+    soss_to_specdata.convert_visit(spectra, top, target, s["stage3_revision"], ["order1"])
+    for variant in ("sci", "pub"):
+        ecf_dir = tmp_path / f"ecf_{variant}"
+        reduce.render(s, 4, top, ecf_dir, variant)
+        ecf = ecf_dir / f"S4_{s['label']}.ecf"
+        text = ecf.read_text()
+        assert re.search(r"^mask_columns +\[(.*)\]", text, re.MULTILINE).group(1) == ", ".join(
+            str(x) for x in np.flatnonzero(hit))
+        for key, value in (("compute_ld", "False"), ("isplots_S4", "0"), ("verbose", "False")):  # no model, no plots
+            text = re.sub(rf"^{key} .*$", f"{key} {value}", text, flags=re.MULTILINE)
+        ecf.write_text(text)
+        s4_genLC.genlc(s["label"], ecf_path=f"{ecf_dir}/")
+        (lc,) = (top / "order1" / f"Stage4_{variant}").glob("S4_*/ap0_bg0/*_LCData.h5")
+        ds = xarrayIO.readXR(str(lc), verbose=False)
+        assert ds.data.shape[0] == len(np.loadtxt(top / "order1" / f"bins_{variant}.txt"))
+        assert float(np.nanmax(ds.data.values)) < 200.0
+        assert float(np.nanmax(ds.flux_white.values)) < 200.0

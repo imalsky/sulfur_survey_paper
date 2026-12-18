@@ -75,7 +75,7 @@ SECONDS_PER_DAY = 86400.0
 RAMP_AMP_BOUND = 0.05
 RAMP_RATE_MIN, RAMP_RATE_MAX = 5.0, 100.0
 RAMP_AMP_START, RAMP_RATE_START = 1e-4, 30.0
-# The release every setting, template and the two Stage 3 repairs were checked against; every Eureka! step refuses
+# The release every setting, template and repair (`repair_*`) was checked against; every Eureka! step refuses
 # another (`require_repaired_eureka`).
 EUREKA_VERSION_REPAIRED = "1.4"
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
@@ -129,6 +129,12 @@ def load_settings(target: str, detector: str) -> dict:
         if set(e) != TILT_EVENT_KEYS or e["first_integration"] < 0 or e["n_removed"] < 1 or not e["source"].strip():
             raise ValueError(f"{target}: removed integrations {e} need first_integration (0 or more), n_removed "
                              f"(1 or more) and a source, and nothing else")
+    for key in ("masked_wavelengths", "pass_bar_excluded"):
+        if any(len(r) != 2 or not r[0] < r[1] for r in s[f"{key}_um"]):
+            raise ValueError(f"{target} {detector}: {key}_um {s[f'{key}_um']} must be [lowest, highest] pairs in um")
+        if s[f"{key}_um"] and not s[f"{key}_source"].strip():
+            raise ValueError(f"{target} {detector}: {key}_um needs a {key}_source: the paper or record behind "
+                             f"these wavelengths on this visit")
     if s["ramp"] and not s["ramp_source"].strip():
         raise ValueError(f"{target}: ramp = true needs a ramp_source: the paper, section or control-file line that "
                          f"fits the ramp on this visit")
@@ -252,26 +258,38 @@ def in_fit_band(band: list[float], lo: np.ndarray, hi: np.ndarray) -> np.ndarray
     return (lo >= band[0] - tol) & (hi <= band[1] + tol)
 
 
+def stage3_columns(topdir: Path, stage3: str, detector: str) -> tuple[np.ndarray, np.ndarray]:
+    """Detector column and wavelength (um) of each spectrum point of a Stage 3 run's one SpecData file."""
+    import h5py
+
+    spec = glob.glob(str(topdir / stage3 / "*" / "S3_*_SpecData.h5"))
+    if len(spec) != 1:
+        raise FileNotFoundError(f"expected one Stage 3 SpecData file for {detector}, found {spec}")
+    with h5py.File(spec[0], "r") as f:
+        return np.asarray(f["x"][:]), np.asarray(f["wave_1d"][:], dtype=np.float64)
+
+
+def in_published_mask(s: dict, wave: np.ndarray) -> np.ndarray:
+    """Which wavelengths (um) lie in the visit's `masked_wavelengths_um`, the ranges its paper or record masks."""
+    ranges = np.asarray(s["masked_wavelengths_um"], dtype=np.float64).reshape(-1, 2)
+    return ((wave[:, None] >= ranges[:, 0]) & (wave[:, None] <= ranges[:, 1])).any(axis=1)
+
+
 def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[str, float, float]:
     """Write the Eureka! `wave_input` file for one grid; drop bins the extracted spectrum barely covers.
 
     A bin covered for less than MIN_BIN_COVERAGE of its width is dropped (printed): its depth would be labelled
     at a wavelength it does not sample. So is a bin outside the mode's `fit_band_um` (MIRI LRS: methods.md "Data").
-    A kept bin whose columns are all in `masked` is an error. Overlapping bins are allowed only on the published grid, whose edges
-    for some papers come from rounded archive bandwidths.
+    A bin whose every column lies in the visit's published mask (`masked_wavelengths_um`) is dropped (printed); a
+    kept bin whose columns are all in `masked` is an error. Overlapping bins are allowed only on the published grid,
+    whose edges for some papers come from rounded archive bandwidths.
     """
-    import h5py
-
     lo, hi = bin_edges(s["sci_bins"] if variant == "sci" else s["pub_file"])
     if variant == "sci" and np.any(lo[1:] < hi[:-1] - 1e-6):
         raise ValueError(f"science bins {s['sci_bins']} overlap")
-    stage3 = newest_dir(topdir, s["detector"], "Stage3", s["stage3_revision"])
-    spec = glob.glob(str(topdir / stage3 / "*" / "S3_*_SpecData.h5"))
-    if len(spec) != 1:
-        raise FileNotFoundError(f"expected one Stage 3 SpecData file for {s['detector']}, found {spec}")
-    with h5py.File(spec[0], "r") as f:
-        wave_x = np.asarray(f["wave_1d"][:], dtype=np.float64)
-        used = np.logical_not(np.isin(np.asarray(f["x"][:]), masked))
+    x, wave_x = stage3_columns(topdir, newest_dir(topdir, s["detector"], "Stage3", s["stage3_revision"]),
+                               s["detector"])
+    used = np.logical_not(np.isin(x, masked))
     wave = np.sort(wave_x)
     half_pix = 0.5 * np.median(np.diff(wave))
     covered = np.clip(np.minimum(hi, wave[-1] + half_pix) - np.maximum(lo, wave[0] - half_pix), 0.0, None) / (hi - lo)
@@ -290,14 +308,19 @@ def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[
         # a grid read as centre and width can miss a shared edge by one rounding step: the next lower edge is taken
         step = 10.0**-BIN_EDGE_DECIMALS
         hi[:-1] = np.where(np.abs(lo[1:] - hi[:-1]) < 1.5 * step, lo[1:], hi[:-1])
-    # Eureka! 1.4 takes the limb-darkening band of a bin from its lower edge to the next bin's lower edge
-    if variant == "sci" and np.any(lo[1:] != hi[:-1]):
-        raise ValueError(f"{s['detector']}: the science bins {s['sci_bins']} leave a gap after the coverage cut, "
-                         "and the limb darkening of the bin before a gap would cover the gap; use contiguous bins")
+    in_bin = (wave_x >= lo[:, None]) & (wave_x < hi[:, None])
+    published = in_bin.any(axis=1) & np.logical_not((in_bin & np.logical_not(in_published_mask(s, wave_x))).any(axis=1))
+    for a, b in zip(lo[published], hi[published], strict=True):
+        print(f"{s['detector']} {variant}: dropped bin {a:.4f}-{b:.4f} um, every column in the published mask "
+              f"{s['masked_wavelengths_um']}")
+    lo, hi = lo[np.logical_not(published)], hi[np.logical_not(published)]
     empty = [(a, b) for a, b in zip(lo, hi) if not np.any(used & (wave_x >= a) & (wave_x < b))]
     if empty:
         raise ValueError(f"{s['detector']} {variant}: the static-flag rule masks every column of the bins {empty} "
                          f"(um); widen those bins or review the rule")
+    if lo.size < 2:  # Eureka! 1.4 reads a one-row wave_input as scalars, then fails (s4_genLC.py lines 212-214)
+        raise ValueError(f"{s['detector']} {variant}: {lo.size} bins remain after the cuts above and Eureka! needs 2 "
+                         f"or more; review masked_wavelengths_um {s['masked_wavelengths_um']} or the grid")
     path = topdir / s["detector"] / f"bins_{variant}.txt"
     np.savetxt(path, np.column_stack([lo, hi]), fmt=f"%.{BIN_EDGE_DECIMALS}f")
     return str(path), float(lo.min()), float(hi.max())
@@ -353,6 +376,9 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") 
     else:
         stage3 = newest_dir(topdir, det, "Stage3", s["stage3_revision"])
         masked = stage3_record(str(topdir / stage3))["masked_columns"]
+        if s["masked_wavelengths_um"]:
+            x, wave = stage3_columns(topdir, stage3, det)
+            masked = sorted(set(masked) | set(x[in_published_mask(s, wave)].tolist()))
         values.update(inputdir=stage3, outputdir=f"{det}/Stage4_{variant}/", mask_columns=str(masked),
                       custom_si_grid=str(ecf_dir / LD_MODEL_FILE))
         values["wave_input"], values["white_wave_min"], values["white_wave_max"] = write_bins(s, topdir, variant,
@@ -366,7 +392,7 @@ def check_ld_rows(model: Path, bins: Path) -> None:
     """Refuse a limb-darkening band whose centre has no row of the stellar model within LD_MAX_ROW_DISTANCE_UM."""
     rows = np.loadtxt(model, skiprows=2, usecols=0)
     lo, hi = np.loadtxt(bins, unpack=True, ndmin=2)
-    mid = 0.5 * (lo + np.append(lo[1:], hi[-1]))  # Eureka! 1.4: a band runs to the next bin's lower edge
+    mid = 0.5 * (lo + hi)  # each bin's own band (repair_ld_bands)
     distance = np.abs(rows[:, None] - mid).min(axis=0)
     far = distance > LD_MAX_ROW_DISTANCE_UM
     if far.any():
@@ -405,8 +431,8 @@ def require_repaired_eureka() -> None:
     import eureka
 
     if eureka.__version__ != EUREKA_VERSION_REPAIRED:
-        raise RuntimeError(f"Eureka! {eureka.__version__} is installed, and the templates, settings and the two "
-                           f"Stage 3 repairs in reduce.py are checked against {EUREKA_VERSION_REPAIRED}: run with the "
+        raise RuntimeError(f"Eureka! {eureka.__version__} is installed, and the templates, settings and the "
+                           f"repairs in reduce.py are checked against {EUREKA_VERSION_REPAIRED}: run with the "
                            f"Eureka! {EUREKA_VERSION_REPAIRED} Python of queue.sh, or check them against the new "
                            "release")
 
@@ -476,6 +502,38 @@ def repair_median_frame_clip() -> None:
     optspex.sigma_clip = nan_aware_clip
 
 
+def repair_ld_bands() -> None:
+    """Integrate each bin's limb darkening over the bin itself.
+
+    Eureka! 1.4's `generate_LD.exotic_ld` runs a bin's band from its lower edge to the next bin's lower edge
+    (generate_LD.py lines 69-74), so a bin before a gap gets the gap too and a bin that overlaps the next gets less
+    than itself. Each bin is computed here as a grid of its own; on a contiguous grid the bands, and so the
+    coefficients, are the shipped ones.
+    """
+    from eureka.S4_generate_lightcurves import generate_LD  # noqa: PLC0415  (as the other repairs: Eureka! loads late)
+
+    require_repaired_eureka()
+    shipped = generate_LD.exotic_ld
+    if getattr(shipped, "own_bands", False):
+        return
+
+    def exotic_ld(meta, spec, log, white=False):
+        if white:
+            return shipped(meta, spec, log, white=True)
+        low, high, n = meta.wave_low, meta.wave_hi, meta.nspecchan
+        try:
+            parts = []
+            for a, b in zip(low, high, strict=True):
+                meta.wave_low, meta.wave_hi, meta.nspecchan = [a], [b], 1
+                parts.append(shipped(meta, spec, log))
+        finally:
+            meta.wave_low, meta.wave_hi, meta.nspecchan = low, high, n
+        return tuple(np.concatenate(c) for c in zip(*parts, strict=True))
+
+    exotic_ld.own_bands = True
+    generate_LD.exotic_ld = exotic_ld
+
+
 def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     require_repaired_eureka()
     s = load_settings(target, det)
@@ -502,6 +560,8 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     if stage == 3 and s["eureka_repairs"]:  # the two repairs are proven on NIRSpec only (extensive_methods.md)
         repair_gain_map_cut()
         repair_median_frame_clip()
+    if stage == 4:
+        repair_ld_bands()
     rec = {"target": target, "detector": det, "stage": stage, "variant": variant}
     before = set(glob.glob(str(topdir / det / f"Stage{stage}" / "S*_*")))
     run_with_disk_poll(topdir, lambda: fn(s["label"], ecf_path=str(ecf_dir) + "/"), rec)

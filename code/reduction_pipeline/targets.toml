@@ -24,6 +24,14 @@ tilt_events = []
 spot_windows = []            # spot-crossing windows to remove, each {start_bmjd, end_bmjd, source} (BMJD_TDB)
 removed_integrations = []    # integrations a paper removed for another reason: {first_integration, n_removed, source}
 not_compared = ""            # a detector's reason to skip the pass bar (its spectrum is still fitted and written)
+# Wavelengths a visit's paper or record masks ([lowest, highest] um pairs, per detector, with the source): their
+# columns are masked at Stage 4 and a bin that holds no other column is dropped, on both grids.
+masked_wavelengths_um = []
+masked_wavelengths_source = ""
+# Published bins the pass bar may lack because the mask above removed them ([lowest, highest] um, with the source):
+# compare.py refuses any other such bin.
+pass_bar_excluded_um = []
+pass_bar_excluded_source = ""
 a_lo_frac = 0.6
 a_hi_frac = 1.4
 inc_lo = 75.0
@@ -141,15 +149,15 @@ spec_hw = 5
 ignore_low = -1
 sci_bins = "R100:3.89:4.998"
 
-# NIRISS SOSS (SUBSTRIP256, both orders). Stages 1-3 run in soss_stage123.py: exoTEDRF 2.0.0 with jwst 1.12.5 and
-# the SOSS baseline record's configuration (Heinke et al. 2026, Zenodo 19356398; templates/SOSS/run_DMS.yaml), a
-# first pass then the standard pass. The out-of-transit integrations exoTEDRF normalises by are set in code from
-# the ephemeris (soss_stage123.py); they also set the background scale and the 1/f median frame. Every setting
-# and its source: extensive_methods.md "Reduction settings and their sources", NIRISS SOSS. Start trim 87 s: the
+# NIRISS SOSS (SUBSTRIP256: both orders; SUBSTRIP96: order 1). Stages 1-3 run in soss_stage123.py: exoTEDRF 2.0.0
+# with jwst 1.12.5 and the SOSS baseline record's configuration (Heinke et al. 2026, Zenodo 19356398;
+# templates/SOSS/run_DMS.yaml), a first pass then the standard pass. The out-of-transit integrations exoTEDRF
+# normalises by are set in code from the ephemeris (soss_stage123.py); they also set the background scale and the
+# 1/f median frame. Every setting and its source: extensive_methods.md "Reduction settings and their sources", NIRISS SOSS. Start trim 87 s: the
 # record's fit_lcurves.py drops integration 0 (cadence 87.9 s).
 [defaults.SOSS]
 template_set = "SOSS"
-stage3_revision = 1
+stage3_revision = 1  # kept at 1 through the SUBSTRIP96 change: a SUBSTRIP256 visit renders byte-identical files
 eureka_repairs = false
 start_trim_s = 87
 crds_context = "jwst_1293.pmap"  # the record's run_DMS.py
@@ -680,6 +688,7 @@ ramp_source = "Powell et al. 2024 (arXiv:2407.07965) Methods, Eureka!: expramp i
 pub_file = "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv"
 
 [HAT-P-12b_MIRI_LRS]
+nsteps = 9000  # the white-light depth chain reached 17 autocorrelation times at 6000
 planet = "HAT-P-12b"
 program = "1281"
 obs = 1
@@ -815,13 +824,19 @@ logg = 4.453
 feh = 0.01
 transit_evidence = "transit (full): predicted mid-transit 2459787.57146 BJD_TDB, +0.84 h from the exposure mid (2459787.36581-2459787.70737); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid"
 pub_label = "Carter et al. 2024 (Nat. Astron. 8, 1008), SOSS R=100"
+# Grid exclusions, not contaminant masks: the columns left out of every light-curve grid of Carter et al.'s record.
 ["WASP-39b_SOSS".order1]
 pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order1_Carter.csv"
+masked_wavelengths_um = [[1.2538, 1.2556], [2.0015, 2.0200], [2.2375, 2.2394], [2.2966, 2.3112], [2.4306, 2.4325],
+                         [2.4830, 2.4838], [2.4938, 2.5086], [2.5334, 2.5531], [2.7045, 2.7064], [2.7998, 2.8018]]
+masked_wavelengths_source = "the columns left out of every light-curve grid of Carter et al. 2024's record (Nat. Astron. 8, 1008; arXiv:2407.13893; Zenodo 10161743), whose Methods exclude about 100 SOSS columns for zeroth-order contamination without listing them. The record's time-series spectra keep every column; each range is a gap of its finest grid (bins_scale1, the same gaps as this pub_file) rounded inward to 0.1 nm: 80 order-1 columns. The four wide ones hold 66 columns flagged in Feinstein et al. 2023's supreme-SPOON pixel spectrum; the six of one or two columns are not flagged there and their reason is not stated"
 ["WASP-39b_SOSS".order2]
 pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order2_Carter.csv"
+masked_wavelengths_um = [[0.7198, 0.7304]]
+masked_wavelengths_source = "as order 1: the columns left out of every order-2 light-curve grid of Carter et al.'s record (one gap, 24 columns, 22 of them flagged by Feinstein et al. 2023)"
 
-# SUBSTRIP96: not runnable yet. It needs a 96-row background model and an order-1-only Stage 3 conversion
-# (extensive_methods.md "Reduction settings and their sources", NIRISS SOSS); not in queue.sh TARGETS.
+# SUBSTRIP96 (Mayo et al. 2025 Sec. 2, App. B): order 1 only. soss_stage123.py cuts the background model to the
+# subarray's rows and converts only the orders listed here.
 ["WASP-166b_SOSS"]
 planet = "WASP-166b"
 mode = "SOSS"
@@ -861,7 +876,11 @@ feh = 0.14
 transit_evidence = "transit (full): predicted mid-transit 2459751.82750 BJD_TDB, +0.49 h from the exposure mid (2459751.67342-2459751.94057); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid"
 pub_label = "Radica et al. 2026 (arXiv:2604.05049), exoTEDRF SOSS R=300"
 ["WASP-96b_SOSS".order1]
+pass_bar_excluded_um = [[2.0451, 2.0589]]
+pass_bar_excluded_source = "Radica et al. 2023 sec. 2.2.4: the reference corrects these bins for a ~750 ppm zeroth-order dilution that we mask instead"
 pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order1_Radica.csv"
+masked_wavelengths_um = [[2.0437, 2.0584]]
+masked_wavelengths_source = "Radica et al. 2023 (MNRAS; arXiv:2305.17001), sec. 2.2.4: a field-star zeroth order centred at column ~790 dilutes ~15 columns by ~750 ppm, which they subtract and we mask. The paper gives no exact columns: the range is columns 783-797 (790 -+ 7) on exoTEDRF 2.0.0's default order-1 solution (column mean of the CRDS jwst_1293 SUBSTRIP256 wavemap jwst_niriss_wavemap_0022.fits, 20-pixel padding removed), pixel edges rounded inward. The first-order field star (up to ~100 ppm) is not corrected"
 ["WASP-96b_SOSS".order2]
 pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order2_Radica.csv"
 
@@ -909,6 +928,8 @@ transit_evidence = "transit (full): predicted mid-transit 2460107.50589 BJD_TDB,
 pub_label = "Krishnamurthy et al. 2026 (Nat. Astron. 10, 258; arXiv:2505.20588), exoTEDRF"
 ["WASP-107b_SOSS".order1]
 pub_file = "data/published_spectra/pass_bar_references/WASP-107b/SOSS_order1_Krishnamurthy.csv"
+masked_wavelengths_um = [[0.935, 0.945], [1.098, 1.112], [1.775, 1.785], [1.834, 1.844]]
+masked_wavelengths_source = "Krishnamurthy et al. 2026 (Nat. Astron. 10, 258; arXiv:2505.20588), Sec. 2.2: four zeroth-order contaminants on the target trace, masked in the rest of their analysis"
 ["WASP-107b_SOSS".order2]
 pub_file = "data/published_spectra/pass_bar_references/WASP-107b/SOSS_order2_Krishnamurthy.csv"
 

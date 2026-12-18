@@ -15,6 +15,8 @@ The slope error is the fit's, times sqrt(chi-square per degree of freedom) about
 from the same photons, so sigma overstates the scatter of their difference. It is a screen: it assumes the
 errors of the difference are sigma times one common factor, and a difference that is correlated between
 neighbouring bins makes it too small.
+A published bin inside the fit band that the visit's mask (`masked_wavelengths_um`) left without a fit is refused,
+unless the visit's `pass_bar_excluded_um` lists it with a source.
 A detector with a `not_compared` reason (targets.toml) has its science spectrum written and no published grid or
 pass bar; compare.json lists it with the reason and its file, which the spec builder refuses, and a target must
 have at least one compared detector.
@@ -159,6 +161,26 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int, band: 
             "_plot": (wave, d_pub, e_pub, d_ours - offset, e_ours, resid)}
 
 
+def check_masked_bins(target: str, s: dict, not_compared: list[list[float]]) -> None:
+    """Refuse a published bin inside the fit band that has no fit and meets the visit's mask (`masked_wavelengths_um`).
+
+    The mask drops a bin it covers, which would leave the bin out of every check of the pass bar unnoticed; only a
+    bin inside a `pass_bar_excluded_um` range (targets.toml, with its source) may be missing.
+    """
+    if not not_compared or not s["masked_wavelengths_um"]:
+        return
+    lo, hi = np.asarray(not_compared, dtype=np.float64).T
+    mask = np.asarray(s["masked_wavelengths_um"], dtype=np.float64).reshape(-1, 2)
+    excl = np.asarray(s["pass_bar_excluded_um"], dtype=np.float64).reshape(-1, 2)
+    meets = ((lo[:, None] < mask[:, 1]) & (hi[:, None] > mask[:, 0])).any(axis=1)
+    excluded = ((lo[:, None] >= excl[:, 0] - EDGE_TOL_UM) & (hi[:, None] <= excl[:, 1] + EDGE_TOL_UM)).any(axis=1)
+    bad = in_fit_band(s["fit_band_um"], lo, hi) & meets & np.logical_not(excluded)
+    if bad.any():
+        raise ValueError(f"{target} {s['detector']}: published bins {np.column_stack([lo, hi])[bad].tolist()} (um) "
+                         f"have no fit because masked_wavelengths_um {s['masked_wavelengths_um']} removed them; list "
+                         "them under pass_bar_excluded_um with a source, or narrow the mask")
+
+
 def stage3_revision(topdir, dets: list[str], compared: list[str], revision: int) -> int:
     """The Stage 1-3 revision of the fitted spectra.
 
@@ -212,6 +234,7 @@ def main() -> None:
     for col, det in enumerate(compared):
         s = settings[det]
         g = group_bar(topdir, det, s["pub_file"], s["nwalkers"], s["nsteps"] - s["nburn"], s["fit_band_um"])
+        check_masked_bins(target, s, g["published_bins_not_compared_um"])
         wave, d_pub, e_pub, d_ours, e_ours, resid = g.pop("_plot")
         out["groups"][det] = dict(g, published=s["pub_label"], published_file=os.path.relpath(s["pub_file"], PAPER))
         ax = axes[0, col]
