@@ -525,8 +525,6 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     events = s["tilt_events"]
     if len(step_sizes) != len(events):
         raise ValueError(f"{det}: {len(step_sizes)} step sizes for {len(events)} tilt events in targets.toml")
-    if events and s["start_trim_s"] > 0:  # Eureka!'s step time counts from the first kept integration
-        raise ValueError(f"{det}: a start trim with tilt events would move every step time; set one of them to none")
     with h5py.File(lc_file(topdir, det, variant), "r") as f:
         t = np.asarray(f["time"][:], dtype=np.float64)
     clips = [[e["first_integration"], e["first_integration"] + e["n_removed"]] for e in events]
@@ -539,6 +537,16 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
         if inside.size == 0:
             raise ValueError(f"{det}: spot window {w} holds no integration of the light curve; check its BMJD_TDB")
         clips.append([int(inside[0]), int(inside[-1]) + 1])
+    kept = np.ones(t.size, dtype=bool)
+    for a, b in clips:
+        kept[a:b] = False
+    if not kept.any():
+        raise ValueError(f"{det}: the trims, tilt events and windows of targets.toml remove every integration")
+    first_kept = int(np.argmax(kept))  # Eureka!'s step time counts from here (StepModel, after manual_clip)
+    early = [e for e in events if e["first_integration"] < first_kept]
+    if early:
+        raise ValueError(f"{det}: tilt events {early} start before the first kept integration {first_kept}, so all the "
+                         "data fitted lie after the step; drop the event or the trim")
     ramp = fit["ramp"]
     funcs = ["batman_tr", "polynomial"] + (["expramp"] if ramp else []) + (["step"] if events else [])
     values = dict(s, **fit, topdir=str(topdir) + "/", ncpu_fit=1, fit_par="./S5_fit_par.epf",
@@ -556,10 +564,10 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     if events:
         epf += "\n# Tilt events (targets.toml): a flux step from the first listed integration on, its size free.\n"
         for i, (e, size) in enumerate(zip(events, step_sizes)):
-            # Eureka!'s step time counts from the light curve's first integration. The event's integrations are
-            # removed, so any step time inside them gives the same model: fitting it would change nothing.
+            # The event's integrations are removed, so any step time inside them gives the same model: fitting it
+            # would change nothing.
             epf += (f"step{i}        {size:.6e}   'free'   {-STEP_PRIOR}   {STEP_PRIOR}   U\n"
-                    f"steptime{i}    {t[e['first_integration']] - t[0]:.8f}   'fixed'   0   10   U\n")
+                    f"steptime{i}    {t[e['first_integration']] - t[first_kept]:.8f}   'fixed'   0   10   U\n")
     (ecf_dir / "S5_fit_par.epf").write_text(epf)
     return ecf_dir
 

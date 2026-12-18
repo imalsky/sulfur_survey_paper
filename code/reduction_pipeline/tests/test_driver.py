@@ -8,11 +8,15 @@ import h5py
 import numpy as np
 import pandas as pd
 import pytest
+import xarray as xr
 from astropy.io import fits
 from astropy.table import Table
 from eureka.lib.readECF import MetaClass
+from eureka.lib.readEPF import Parameters
+from eureka.lib.util import manual_clip
 from eureka.S2_calibrations.s2_meta import S2MetaClass
 from eureka.S4_generate_lightcurves import generate_LD
+from eureka.S5_lightcurve_fitting.models import StepModel
 from exotic_ld import StellarLimbDarkening
 
 import compare
@@ -140,12 +144,33 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     assert "r1           4.200000e+01   'fixed'" in epf and "r0           0.0001   'free'" in epf
     # the removed integrations add no step to the model
     assert "[batman_tr,polynomial,expramp]" in ecf and "manual_clip     [[0, 10], [200, 215], [100, 120]]" in ecf
-    with pytest.raises(ValueError, match="start trim with tilt events"):
-        reduce.render_s5(dict(s, start_trim_s=60.0), tmp_path, "sci", "sci/chunk03", [1], reduce.channel_fit(s, orbit),
-                         [step])
     del orbit["detectors"]["nrs1"]["baseline"]
     with pytest.raises(KeyError, match="no baseline choice"):
         reduce.channel_fit(s, orbit)
+
+
+@pytest.mark.parametrize("trim_integrations", [0, 10])
+def test_a_tilt_step_falls_on_its_integration_after_the_start_trim(tmp_path, trim_integrations):
+    """Through Eureka!'s own clip and step model, the step starts at the first kept integration after the event.
+
+    Eureka! removes the clipped integrations and counts the step time from the first one kept.
+    """
+    time = 60000.0 + np.arange(N_INT) * 0.00074
+    stage4(tmp_path, "nrs1", "sci", time, np.ones(N_INT))
+    s = dict(settings(LISTED), start_trim_s=(trim_integrations - 0.5) * 0.00074 * reduce.SECONDS_PER_DAY)
+    fit = {"orbit_ptype": "'fixed'", "time_offset": 60000.0, "t0_rel": 0.17, "t0_lo": 0, "t0_hi": 10, "inc_value": 87.0,
+           "inc_lo": 0, "inc_hi": 90, "a_value": 11.0, "a_lo": 1, "a_hi": 100, "rp_start": 0.1, "ramp": None}
+    ecf_dir = reduce.render_s5(s, tmp_path, "sci", "white", [0], fit, [-0.003])
+    meta = MetaClass(str(ecf_dir), "S5_test_nrs1.ecf")
+    log = SimpleNamespace(writelog=lambda *_a, **_k: None)
+    _, lc, _ = manual_clip(xr.Dataset({"data": ("time", np.ones(N_INT))}, coords={"time": time}), meta, log)
+    model = StepModel(parameters=Parameters(str(ecf_dir), "S5_fit_par.epf"), time=lc.time.values).eval()
+    kept = np.flatnonzero(np.isin(time, lc.time.values))
+    assert kept[0] == trim_integrations
+    assert kept[int(np.argmax(model != 1.0))] == EVENT + N_REMOVED  # the first kept integration after the event
+    with pytest.raises(ValueError, match="before the first kept integration"):
+        reduce.render_s5(dict(s, start_trim_s=(EVENT + 0.5) * 0.00074 * reduce.SECONDS_PER_DAY), tmp_path, "sci",
+                         "white", [0], fit, [-0.003])
 
 
 def test_white_bic_prefers_a_ramp_only_where_there_is_one(tmp_path):
