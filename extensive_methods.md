@@ -1954,6 +1954,13 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
     Table 2) [I].
   - Mie material: MgSiO3 by default, the paper fitting a grey cloud only [M, `planets.py`]; extensive_methods.md
     "Clouds" omits WASP-80b.
+- **GJ 3470b**
+  - Beatty et al. 2024: the published tables are the Pegasus reduction, their fiducial; their Eureka! and tshirt
+    spectra agree with it (chi-square per degree of freedom 0.13 and 0.21) and are not tabulated [I].
+  - Pegasus fits a 2D background to the whole 256 x 2048 image with rows 5-75 masked, and rows 130-140 masked in
+    F322W2 for a background star [I]. Our Stage 3 crops to `ywindow` [5, 64] before its column-by-column
+    background, so those rows are never read and need no exclusion [M, `s3_reduce.py` trims before
+    `BGsubtraction`; `bg_row_by_row` and `grouplevel_bg` are False].
 - **WASP-17b (left out)**: Louie et al. 2025 prefer H- at 5.1 sigma (nested), 3.1 sigma against a grey cloud;
   Teq 1755 K, the coolest JWST H- claim. No H- claim below about 1500 K was found [I].
 

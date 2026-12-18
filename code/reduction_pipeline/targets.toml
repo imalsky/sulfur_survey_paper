@@ -591,7 +591,10 @@ rp_rs = 0.07642
 teff = 3600
 logg = 4.695
 feh = 0.2
-pub_label = "Beatty et al. 2024 (arXiv:2406.04450)"
+# Beatty et al. mask rows 130-140 of the 256-row images in their Pegasus background fit, for a background
+# star. Our Stage 3 crops to ywindow [5, 64] before its column-by-column background (no row-by-row or
+# group-level background), so those rows are never read: no exclusion is needed.
+pub_label = "Beatty et al. 2024 (arXiv:2406.04450), Pegasus reduction (their fiducial)"
 [GJ3470b_F322W2.nrcalong]
 pub_file = "data/published_spectra/pass_bar_references/GJ3470b/F322W2_R100.csv"
 
@@ -609,7 +612,7 @@ rp_rs = 0.07642
 teff = 3600
 logg = 4.695
 feh = 0.2
-pub_label = "Beatty et al. 2024 (arXiv:2406.04450)"
+pub_label = "Beatty et al. 2024 (arXiv:2406.04450), Pegasus reduction (their fiducial)"
 [GJ3470b_F444W.nrcalong]
 pub_file = "data/published_spectra/pass_bar_references/GJ3470b/F444W_R100.csv"
 
