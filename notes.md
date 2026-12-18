@@ -1102,6 +1102,23 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     published spectra, not stage by stage.
   - Not run: any Stage 5 fit. Not explained: the summary "Stage 4 MAD" line differs (4093 ppm ours, 3636 ppm
     published) although the 49 per-channel values agree exactly.
+- **NIRCam wavelength solutions of the comparison references** [M unless tagged,
+  `records/reduction_checks/nircam_wavelength/`: `nircam_wavelength.log`, `pin_references.log`,
+  `crds_specwcs_history.log`, `cross_reduction_test.log`].
+  - Our bins sit on Eureka!'s built-in polynomial (`poly_wavelength True`), unchanged since October 2022: our
+    Stage 3 `wave_1d` equals it to 0 nm on WASP-39b F322W2 and HD 189733b F444W. The current CRDS maps (specwcs
+    0259, 0242) differ from it by at most 3.0 nm.
+  - The CRDS maps before 2023-09-08 (specwcs 0060, 0059) were off by -47.5 to +4.6 nm (F322W2, largest at the
+    blue end) and -0.1 to +26.4 nm (F444W, largest at the red end), the error Zhang et al. 2025 report.
+  - On the polynomial, or within 3 nm of it: the WASP-39b, WASP-80b and WASP-107b references (their Stage 3 files
+    set `poly_wavelength True`), Zhang et al. 2025 [I, SPARTA's 2024 map], and Beatty et al. 2024 [I, Pegasus
+    bins the WASP-107b columns as the polynomial does]. Largest effect 3 ppm, 0.1 of an error.
+  - On the old map: Xue et al. 2024 (HD 209458b) [I: its first F322W2 bin starts below the polynomial's range;
+    a cross-reduction scan gives 0.65-0.70 of the old map's shift, with about 0.3-0.5 of systematic error].
+    The shift reaches 49.6 nm (1.24 bin widths, up to 89 ppm or 2.1 errors at 2.38 um) in F322W2 and -28.5 nm
+    in F444W (F444W by inference from the same run only).
+  - Verdict: the two Xue references are re-placed on our columns as the MIRI ones are, and `targets.toml` points
+    at `F322W2_Xue_pinned.csv` and `F444W_Xue_pinned.csv`. The Zhang references are left as published.
 - **HD 189733b F444W (1633/5) through the driver: stopped at the white-light chain floor** [M,
   `data/inhouse_reductions/HD189733b_F444W/`: `stage_log.jsonl`, `ecf/`; `records/reduction_checks/HD189733b_checks/`:
   `white_chain.py` and `.log` (the fits), `channel_chain.log`, `trial_fit.py` (renders the trials as the driver

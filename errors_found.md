@@ -29,6 +29,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 18 | ExoTiC-LD 3.2.1 with the MPS-ATLAS grids | Coarse model rows are treated as points, and a narrow bin takes one row | Up to 20 ppm in one G395 bin, 14 ppm in one NIRCam science bin | Ours: not in the SO2 band |
 | 19 | Eureka! 1.4 (`generate_LD.py`) | Band edges in angstroms are compared with the throughput edge in um, so the G395H and F444W throughput is always extended | 0 inside the shipped range | No |
 | 20 | Eureka! 1.4 (Stage 4 column outlier test) | A column with any masked integration gets a NaN scatter and escapes both column tests | 0 on HAT-P-12b NRS1: no usable column is partly masked | No, while columns are masked whole |
+| 21 | CRDS NIRCam grism wavelength maps before 2023-09-08 (specwcs 0060, 0059) | Off by up to 47.5 nm in F322W2 and 26.4 nm in F444W | Xue et al. 2024 (HD 209458b): up to 89 ppm, 2.1 errors, in one F322W2 bin [I] | Ours: no (we use Eureka!'s polynomial). Theirs: not measured |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -453,6 +454,21 @@ issue trackers"; not re-read].
   whole, 0 of 1274 and 0 of 1276 [M].
 - **Changes a result?** No, while Stage 3 masks columns whole. A mode or visit whose Stage 3 masks single
   integrations of a column would lose the column test there; each new mode's first visit is checked for it.
+
+## 21. CRDS NIRCam grism wavelength maps before September 2023
+
+- **Who:** the NIRCam grism `specwcs` reference files operational until 2023-08-24 (0060 for F322W2, 0059 for
+  F444W), ground-based linear maps; replaced by 0176 and 0190 on 2023-09-08 (jwst_1123) [M, CRDS history].
+- **What:** at the same detector column, old minus new is -47.5 to +4.6 nm in F322W2 (largest at the blue end)
+  and -0.1 to +26.4 nm in F444W (largest at the red end) [M]. Zhang et al. 2025 report the error (about 30 nm,
+  from the JWST Help Desk); Ahrer et al. 2023 report about 50 nm at the blue end.
+- **Proof:** `records/reduction_checks/nircam_wavelength/` (`crds_specwcs_history.log`, `nircam_wavelength.log`);
+  SPARTA's two hard-coded maps match the old and new files to 0.4 and 0.15 nm [M].
+- **Changes a result?** Ours: no. Our bins sit on Eureka!'s built-in polynomial, within 3 nm of the current
+  maps. Theirs: the Xue et al. 2024 HD 209458b spectrum appears to be on the old map [I], which moves its bins by
+  up to 1.24 bin widths, up to 89 ppm (2.1 errors) in one F322W2 bin; its effect on their conclusions is not
+  measured. We compare against a copy re-placed on our columns (`notes.md` "NIRCam wavelength solutions of the
+  comparison references").
 
 ## Not explained yet (not known to be errors)
 

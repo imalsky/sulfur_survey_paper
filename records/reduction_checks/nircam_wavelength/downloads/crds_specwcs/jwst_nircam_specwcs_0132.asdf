@@ -1,0 +1,231 @@
+#ASDF 1.0.0
+#ASDF_STANDARD 1.5.0
+%YAML 1.1
+%TAG ! tag:stsci.edu:asdf/
+--- !core/asdf-1.1.0
+asdf_library: !core/software-1.0.0 {author: The ASDF Developers, homepage: 'http://github.com/asdf-format/asdf',
+  name: asdf, version: 2.15.0}
+history:
+  entries:
+  - !core/history_entry-1.0.0
+    description: Calibration was done using NRC-32 PID 01076 observations of PN58
+      for wavelength calibration and P330-E for both trace and absolute flux calibration.
+      Data were processed by the Pipeline Stage 1 as well as part of Stage 2 (Flat
+      fielding, gain, and WCS steps). Module A,B and grism R,C in filters F322W2 and
+      F444W were fully calibrated. For the trace, a 3rd order 2D polynomial was fit
+      following the method described in HST/WFC3 ISR 2016-15. Residuals of the trace
+      calibration are within 0.1-0.2 pixels over the bandpass of both F322W2 and F444W.
+      Wavelength calibration was done by matching measured emission line position
+      in extracted spectra to their fiducial wavelength. A 3rd order 2D polynomial
+      was used. Residuals of the wavelength calibration are approximately 1-2 Angstrom.
+      Flux calibration was performed using the STScI Calspec P330-E reference spectrum.
+      Configurations are such that a range of 0<s<1 covers approximately the entire
+      bandpass of a given filter/grism combination. For combinations not using either
+      the F322W2 or F444W, filter thoughtputs of F322W2 or F444W were backed out and
+      the appropriate filter throuhgput was then applied. Configuration files for
+      F250M,F277W,F300M,F335M,F356W,F360M were derived using the configuration of
+      F322W2. Configuration files for F410M,F430M,F444W,F460M,F480M were derived using
+      the configuration of F444W. No filter wedge offsets were applied when recomputing
+      the trace and wavelength for combinations not using the F322W2 or F444W filters.
+      These reference files were created from the NIRCam V8 data in Pirzkals grismconf
+      repository. This version modifies the wavelength calibration by using the NIRSpec
+      observation of the LMC PN58 target as a fiducial reference spectrum.
+    software: !core/software-1.0.0 {author: STScI, homepage: 'https://github.com/spacetelescope/jwreftools',
+      name: nircam_grism_reffiles.py, version: 0.7.1}
+    time: 2023-07-05 20:04:16.639010
+  extensions:
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension.BuiltinExtension
+    software: !core/software-1.0.0 {name: asdf, version: 2.15.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf_astropy._manifest.CompoundManifestExtension
+    extension_uri: asdf://asdf-format.org/core/extensions/core-1.5.0
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.4.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/transform/extensions/transform-1.5.0
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.4.0}
+displ:
+- - !transform/polynomial-1.2.0
+    coefficients: !core/ndarray-1.0.0
+      source: 0
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.2.0
+    coefficients: !core/ndarray-1.0.0
+      source: 1
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.2.0
+    coefficients: !core/ndarray-1.0.0
+      source: 2
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+- - !transform/polynomial-1.2.0
+    coefficients: !core/ndarray-1.0.0
+      source: 3
+      datatype: float64
+      byteorder: little
+      shape: [2]
+    domain: [-1, 1]
+    inputs: [x]
+    outputs: [y]
+    window: [-1, 1]
+dispx:
+- - !transform/polynomial-1.2.0
+    coefficients: !core/ndarray-1.0.0
+      source: 4
+      datatype: float64
+      byteorder: little
+      shape: [2]
+    domain: [-1, 1]
+    inputs: [x]
+    outputs: [y]
+    window: [-1, 1]
+- - !transform/polynomial-1.2.0
+    coefficients: !core/ndarray-1.0.0
+      source: 5
+      datatype: float64
+      byteorder: little
+      shape: [2]
+    domain: [-1, 1]
+    inputs: [x]
+    outputs: [y]
+    window: [-1, 1]
+dispy:
+- - !transform/polynomial-1.2.0
+    coefficients: !core/ndarray-1.0.0
+      source: 6
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.2.0
+    coefficients: !core/ndarray-1.0.0
+      source: 7
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.2.0
+    coefficients: !core/ndarray-1.0.0
+      source: 8
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+- - !transform/polynomial-1.2.0
+    coefficients: !core/ndarray-1.0.0
+      source: 9
+      datatype: float64
+      byteorder: little
+      shape: [2]
+    domain: [-1, 1]
+    inputs: [x]
+    outputs: [y]
+    window: [-1, 1]
+invdispl: []
+meta:
+  author: N. Pirzkal, Fengwu Sun, Eiichi Egami, B. Hilbert
+  date: '2023-07-05T20:04:16.647'
+  description: Dispersion parameters from cycle 1 data, from Pirzkals V8
+  exposure: {p_exptype: NRC_WFSS|NRC_TSGRISM, type: NRC_WFSS}
+  filename: nircam_GRISMR_F322W2_modA_specwcs.asdf
+  filtername: F322W2
+  history: Calibration was done using NRC-32 PID 01076 observations of PN58 for wavelength
+    calibration and P330-E for both trace and absolute flux calibration. Data were
+    processed by the Pipeline Stage 1 as well as part of Stage 2 (Flat fielding, gain,
+    and WCS steps). Module A,B and grism R,C in filters F322W2 and F444W were fully
+    calibrated. For the trace, a 3rd order 2D polynomial was fit following the method
+    described in HST/WFC3 ISR 2016-15. Residuals of the trace calibration are within
+    0.1-0.2 pixels over the bandpass of both F322W2 and F444W. Wavelength calibration
+    was done by matching measured emission line position in extracted spectra to their
+    fiducial wavelength. A 3rd order 2D polynomial was used. Residuals of the wavelength
+    calibration are approximately 1-2 Angstrom. Flux calibration was performed using
+    the STScI Calspec P330-E reference spectrum. Configurations are such that a range
+    of 0<s<1 covers approximately the entire bandpass of a given filter/grism combination.
+    For combinations not using either the F322W2 or F444W, filter thoughtputs of F322W2
+    or F444W were backed out and the appropriate filter throuhgput was then applied.
+    Configuration files for F250M,F277W,F300M,F335M,F356W,F360M were derived using
+    the configuration of F322W2. Configuration files for F410M,F430M,F444W,F460M,F480M
+    were derived using the configuration of F444W. No filter wedge offsets were applied
+    when recomputing the trace and wavelength for combinations not using the F322W2
+    or F444W filters. These reference files were created from the NIRCam V8 data in
+    Pirzkals grismconf repository. This version modifies the wavelength calibration
+    by using the NIRSpec observation of the LMC PN58 target as a fiducial reference
+    spectrum.
+  input_units: !unit/unit-1.0.0 um
+  instrument: {filter: F322W2, module: A, name: NIRCAM, pupil: GRISMR}
+  model_type: NIRCAMGrismModel
+  output_units: !unit/unit-1.0.0 um
+  pedigree: INFLIGHT 2022-04-29 2022-04-30
+  reftype: specwcs
+  telescope: JWST
+  useafter: '2014-01-01T00:00:00'
+orders: [1, 2]
+...
+”BLK 0               Ä       Ä       Ä¿ü!‰+JEá;ˆø˚ß5_V@V-Ø“>1æ/◊^g%>        ìÙˆÂº‰>+ê˙/ôÄ6æ                Îˆ¬è"›)æ                                                        ”BLK 0               Ä       Ä       Ä6CÅ•∏˛4ƒDL€2tœﬁãRÄ¸?£«8ÁÂYø ‰äãGŒ8>        ‘[4xøsI–Z‰†[>                ·m”±V>                                                        ”BLK 0               Ä       Ä       Ä™W„.≥˜ˇ1,{–x©ò"sí®øoÚ™ø!•‚?©±?:5∞éÈ>9æ        æ†≠œ|?VQ“!)Tæ                Ò∞Y◊ôPæ                                                        ”BLK 0                             (÷¸%Æ7+ËHÎ¢›ëK¯ø3+>
+@•çã
+#ÖÛ?”BLK 0                             º•Yæ∫˝…8@W“yiP¿@øÔ/;ò¿Zõ∆ˆ ãõ@”BLK 0                             Å∆ÒDô¥ä3,Àë◊∆|ˇ¸$wÿƒùâ@√6‚…é¸¢@”BLK 0               Ä       Ä       ÄgQæxÓÄ’€l˝ã$¶ƒ´á∂ƒ˛yD¿\ccﬁ#y?\§∫vÚ/ﬁ>uÁÚ6%æÛ¯órΩ≠°?Æ‹çµÔÓæÁq4•Œ◊ˇ=        !è5+jŸÚæ›˜dôÀ0>                ÉÏÁ‹0+>                        ”BLK 0               Ä       Ä       ÄU≠d¨iRåk”,Áˆ™%êˇÃ˛B@ôgª:¡YwøﬂZgîjáÚæµr∂Ø
+5>{éáKΩ∞øÀ6ºYˆ>Æº—ƒ„>        !I'yˇ¶?¨ÌÙy=æ                ;?ç"¶7æ                        ”BLK 0               Ä       Ä       Ä(æ.Sï∞ıÖ£ß÷·å¸XQ¶4¿˝ÒshÙcøÜz˜ëàœÎ>›2ÓªA£-æ¸?\å —†?[tv·]}‡æUBÈ0"æ         º=ÚŒgÒæßØôàÜ.>                i–$>                        ”BLK 0                             DRBMW¯cÂmZC7âmµèobU5¿ﬁSêÂŒ›@#ASDF BLOCK INDEX
+%YAML 1.1
+---
+- 8000
+- 8182
+- 8364
+- 8546
+- 8616
+- 8686
+- 8756
+- 8938
+- 9120
+- 9302
+...

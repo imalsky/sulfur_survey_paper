@@ -1,0 +1,301 @@
+#ASDF 1.0.0
+#ASDF_STANDARD 1.6.0
+%YAML 1.1
+%TAG ! tag:stsci.edu:asdf/
+--- !core/asdf-1.1.0
+asdf_library: !core/software-1.0.0 {author: The ASDF Developers, homepage: 'http://github.com/asdf-format/asdf',
+  name: asdf, version: 5.3.1}
+history:
+  entries:
+  - !core/history_entry-1.0.0
+    description: 'This file comes from V14 of the sensitivity curves and conf files
+      derived for the WFSS grisms and filters. The changes in V14 relative to V13
+      include tweaks of the t0 and t1 values, and revisions to the 2nd order coefficients.
+      These changes fix the issue described in JP-4393. Repeating the history info
+      from V13: Data were processed using Stage 1 as well as part of Stage 2 (Flat
+      fielding, gain, and WCS steps) of the calibration pipeline. Module A,B and grism
+      R,C in filters F322W2 and F444W were fully calibrated. Residuals of the trace
+      calibration are within 0.1-0.2 pixels over the bandpass of both F322W2 and F444W.
+      Residuals to the wavelength calibration have an RMS of approximately 1-2 Angstrom.
+      Flux calibration was performed using the STScI Calspec P330-E reference spectrum.
+      Configurations are such that a range of 0<s<1 covers approximately the entire
+      bandpass of a given filter/grism combination. For combinations not using either
+      the F322W2 or F444W, filter thoughtputs of F322W2 or F444W were backed out and
+      the appropriate filter throuhgput was then applied. Final flux calibration was
+      computed from the available observations of this source from program PID 01076,
+      using the up to date trace and wavelength calibrations. Flux calibration is
+      estimated to be within 2% and to not vary by more over the whole modules field
+      of view. Configuration files for F250M,F277W,F300M,F335M,F356W,F360M were derived
+      using the configuration of F322W2. Configuration files for F410M,F430M,F444W,F460M,F480M
+      were derived using the configuration of F444W. No filter wedge offsets were
+      applied when recomputing the trace and wavelength for combinations not using
+      the F322W2 or F444W filters.'
+    software: !core/software-1.0.0 {author: STScI, homepage: 'https://github.com/spacetelescope/jwreftools',
+      name: nircam_grism_reffiles.py, version: 0.7.1}
+    time: 2026-08-03 16:08:45.538559
+  extensions:
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/core/extensions/core-1.6.0
+    manifest_software: !core/software-1.0.0 {name: asdf_standard, version: 1.5.0}
+    software: !core/software-1.0.0 {name: asdf, version: 5.3.1}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://astropy.org/astropy/extensions/units-1.3.0
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.11.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/transform/extensions/transform-1.7.0
+    manifest_software: !core/software-1.0.0 {name: asdf_transform_schemas, version: 0.6.0}
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.11.0}
+displ:
+- - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 0
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 1
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 2
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+- - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 3
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 4
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 5
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+dispx:
+- - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 6
+      datatype: float64
+      byteorder: little
+      shape: [2]
+    domain: [-1, 1]
+    inputs: [x]
+    outputs: [y]
+    window: [-1, 1]
+- - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 7
+      datatype: float64
+      byteorder: little
+      shape: [2]
+    domain: [-1, 1]
+    inputs: [x]
+    outputs: [y]
+    window: [-1, 1]
+dispy:
+- - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 8
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 9
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 10
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+- - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 11
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 12
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+  - !transform/polynomial-1.3.0
+    coefficients: !core/ndarray-1.1.0
+      source: 13
+      datatype: float64
+      byteorder: little
+      shape: [4, 4]
+    domain:
+    - [-1, 1]
+    - [-1, 1]
+    inputs: [x, y]
+    outputs: [z]
+    window:
+    - [-1, 1]
+    - [-1, 1]
+invdispl: []
+meta:
+  author: N. Pirzkal, B. Hilbert
+  date: '2026-08-03T16:08:45.539'
+  description: Dispersion parameters from cycles 1-3 data, from grismconf V14
+  exposure: {p_exptype: NRC_WFSS|NRC_TSGRISM, type: NRC_WFSS}
+  filename: nircam_GRISMR_F322W2_modA_specwcs.asdf
+  history: 'This file comes from V14 of the sensitivity curves and conf files derived
+    for the WFSS grisms and filters. The changes in V14 relative to V13 include tweaks
+    of the t0 and t1 values, and revisions to the 2nd order coefficients. These changes
+    fix the issue described in JP-4393. Repeating the history info from V13: Data
+    were processed using Stage 1 as well as part of Stage 2 (Flat fielding, gain,
+    and WCS steps) of the calibration pipeline. Module A,B and grism R,C in filters
+    F322W2 and F444W were fully calibrated. Residuals of the trace calibration are
+    within 0.1-0.2 pixels over the bandpass of both F322W2 and F444W. Residuals to
+    the wavelength calibration have an RMS of approximately 1-2 Angstrom. Flux calibration
+    was performed using the STScI Calspec P330-E reference spectrum. Configurations
+    are such that a range of 0<s<1 covers approximately the entire bandpass of a given
+    filter/grism combination. For combinations not using either the F322W2 or F444W,
+    filter thoughtputs of F322W2 or F444W were backed out and the appropriate filter
+    throuhgput was then applied. Final flux calibration was computed from the available
+    observations of this source from program PID 01076, using the up to date trace
+    and wavelength calibrations. Flux calibration is estimated to be within 2% and
+    to not vary by more over the whole modules field of view. Configuration files
+    for F250M,F277W,F300M,F335M,F356W,F360M were derived using the configuration of
+    F322W2. Configuration files for F410M,F430M,F444W,F460M,F480M were derived using
+    the configuration of F444W. No filter wedge offsets were applied when recomputing
+    the trace and wavelength for combinations not using the F322W2 or F444W filters.'
+  input_units: !unit/unit-1.0.0 um
+  instrument: {detector: NRCALONG, filter: F322W2, module: A, name: NIRCAM, pupil: GRISMR}
+  model_type: NIRCAMGrismModel
+  output_units: !unit/unit-1.0.0 um
+  pedigree: INFLIGHT 2022-04-29 2024-11-01
+  reftype: specwcs
+  telescope: JWST
+  useafter: '2014-01-01T00:00:00'
+orders: [1, 2]
+...
+ÓBLK 0               €       €       €6«›­ ¿S†H~M?'..]@Í‡¸õ^¿›Ã·x9ıR>òÃC S½‡L­ˆ­¿9o‰İhk>tSÜ¸±Ÿ½        ÃêâÅf>,/û^ı¥½                ïN9³t–½                        ÓBLK 0               €       €       €Ê€çş“ÊŸÄ¹Ş©ªß
+˜ÏŒ±_vğü?¤åA …Ñ%?ìşİ|Pk¾¤µ:îc‘=ìZ‹}ã/?Ì—c¶H¾ôz0É¯¶=        ’¥“$¤x¾‘Oq†Š¹=                …FÆÁ@¯=                        ÓBLK 0               €       €       €Ñ£«Ú¿_3f	\Av‰áè×øÂ?ÍºùÀ¿l}Ã‚izb>²|†A‰½ÚÇØ$\ ¿¨DÍpZu>9õk$\“¯½        nã-Á½ªj>¦Ç®ƒ’­½                Ûœu5
+£½                        ÓBLK 0               €       €       €`8Ü{h¿Z:\–£\óéÉŒc,¨,ª\@÷Kœ]Æ¾Á™"›ûa>J= ¡‡a¼Ñ[òyº¾­´v†èT>q`™[‰qB<        »@_”'³.>8Õ£èuc¼                  €¨5‡%¼                        ÓBLK 0               €       €       €ÔRKDª V B¤‘bZed'!ª›ö?üQÏğiìÑ>Zÿä)¾° ¯~ìr<û9ILòû>a½…ør.¾æ6ã8.€¼        ®L‘²ûqZ¾ˆÈµ„h<                ±5½&ßİ~<                        ÓBLK 0               €       €       €K±ëCRVÜW®wmÃq5{*” E¾Mùæ«ùÅ=s]½´C½ô]ÊhX’`¼¦.G±Ä=bßÉ:ö5½–èG©ˆ<        ë
+/!x³0½Ÿ°µßK”8<                c^ üëw<                        ÓBLK 0                             äÍúÊ¥%o-‹Ô’^ŞRG‹"SH	œÀ,_u	Š @ÓBLK 0                             &¸@…ØÈe µq 8£¤´6ÅÎêƒ@*L%ëü®¦@ÓBLK 0               €       €       €	ŠSâ ^&7äN¬ı…A‰J¤:À¤= C|?Yn™+¾‰ßöŠ€½À(‰ßÇec?ä¼ïåïÏ¾Ñ~A¢¼Û½        D¼TòÍÒ³>’8à=                hæ€ÌÈö½                        ÓBLK 0               €       €       €ÿo$¼«ËfJ÷Ûtæ®M~­ñÂP@‡ÄC™v^‹¿Q<ñô¦_§>$PÈÇıï½¤K¾ñJ W¿[‚Ò26Ö>ùrÆ>ªŸÜ=        À	»íÍÄ¾¤¸Å;‰¾                }“à‘ƒš
+>                        ÓBLK 0               €       €       €“Ø¶7Lß=äçÊø‘ŸS†“EQÀâ¿¼¼¹v?Œ8G J¨¾Õ£ŞN!7í=©GI® [¿sÌâ=†"©¾r:·@“OÆ½        b¡ÌÖÉ¹>õI’³Áı=                š|¾                        ÓBLK 0               €       €       €lñàmZÃÆŒ3ÉÑCÒ=æÚÓ^º7ÀñÈô*˜k¿—£ Í¿¾>r—ğ†–¾ºiõ)‹?Ö¿g;4Zê¾ïï½dö3>        -”½´i¹ş¾œãùJô4@>                ³S î•L>                        ÓBLK 0               €       €       €´Ú`ÜêÏ2¼fAU‚çQ¡h±|ù/À¢”'aè,?"È:<¡â¾Ù<†üê#>VÚ¬ÈFÚ ¿eLIõG ?²¹ï}NĞG¾        .ÖD:–?Ã‹øPQ¾                _j5U”g¾                        ÓBLK 0               €       €       €Ú É&ß÷ä9 "FEÜ‚®‹.‚,…¦>ÔŞmJ0‹¾GåçÃ°‹{=MóğbV^À¼9ú^¦Åö=ŞÄ%–72g=ÚÂã6áúš¼        ¾9¹èÒBu½L"È­¼                EÜĞ/»<                        #ASDF BLOCK INDEX
+%YAML 1.1
+---
+- 9331
+- 9513
+- 9695
+- 9877
+- 10059
+- 10241
+- 10423
+- 10493
+- 10563
+- 10745
+- 10927
+- 11109
+- 11291
+- 11473
+...

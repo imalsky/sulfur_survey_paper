@@ -81,7 +81,5 @@ removed planets are deleted.
     has it) left uncorrected; SUBSTRIP96 for WASP-166b SOSS. The TOI-1130b SOSS step stays at integration 217:
     the paper's MJD read as BMJD_TDB, as JWST light-curve times are; the white-light statistic there (3.1, peak
     at 237) is below the screen's 7 and cannot place it.
-21. **NIRCam wavelength solution:** Zhang et al. 2025 report a 30 nm error in solutions before Sept 2023, which the
-    Fu, Xue and Bell references predate; measure the shift of their bins against ours before those comparisons.
-22. **WASP-80b spot windows:** set from the paper's white-light records (`records/reduction_checks/
+21. **WASP-80b spot windows:** set from the paper's white-light records (`records/reduction_checks/
     wasp80b_spot_window/`); the MIRI window under the WASP-107b rule leaves one spot unmasked. Under review.

@@ -1,0 +1,153 @@
+0. Which map our spectra and the WASP-39b record are on: wave_1d minus the polynomial at the same column
+   ours F322W2 S3_wasp39b_f322w2_nrcalong_ap9_bg14_SpecData.h5: columns 15-1708, largest |difference| 0.00e+00 nm
+   ours F444W S3_hd189733b_f444w_nrcalong_ap5_bg15_SpecData.h5: columns 738-1999, largest |difference| 0.00e+00 nm
+   ERS record (Zenodo 10161743, NIRCam_F322W2_Spectra.h5, float32): columns 4-1723, largest |difference| 2.32e-04 nm
+
+1. Known-answer test: specwcs_0259 evaluated here (VELOSYS 28691.7 m/s, visit_headers.csv) minus
+   Eureka!'s cubic, against the jwst 2.0.1 calints of the pilot
+   (baseline_nircam/pilot_f322w2/logs/wave_check.log)
+   x    4: here  -0.31 nm, calints  -0.31 nm, difference -0.00
+   x  100: here  -0.82 nm, calints  -0.82 nm, difference +0.00
+   x  300: here  -1.66 nm, calints  -1.66 nm, difference +0.00
+   x  500: here  -2.24 nm, calints  -2.24 nm, difference -0.00
+   x  700: here  -2.61 nm, calints  -2.61 nm, difference -0.00
+   x  900: here  -2.81 nm, calints  -2.81 nm, difference -0.00
+   x 1100: here  -2.88 nm, calints  -2.88 nm, difference +0.00
+   x 1300: here  -2.85 nm, calints  -2.85 nm, difference -0.00
+   x 1500: here  -2.77 nm, calints  -2.77 nm, difference -0.00
+   x 1700: here  -2.69 nm, calints  -2.69 nm, difference -0.00
+   x 1723: here  -2.68 nm, calints  -2.68 nm, difference -0.00
+   largest difference 0.005 nm (the log prints 2 decimals)
+
+2. Each map minus ours (Eureka! polynomial) at the same detector column, nm. dlam/dx: our dispersion.
+   F322W2, columns 15-1708 (2.4151-4.0614 um), dlam/dx 0.955-0.981 nm per column
+        x   ours um      0060      0132      0176      0228      0259      0284   9948838   207d2a2
+       15  2.4151    -50.37     -4.65     -2.87     -0.14     -0.14     -1.25    -50.60     -2.95
+      115  2.5108    -45.63     -3.62     -2.31     -0.65     -0.65     -1.13    -45.87     -2.39
+      215  2.6067    -41.17     -2.77     -1.89     -1.09     -1.09     -1.12    -41.42     -1.98
+      315  2.7029    -36.98     -2.10     -1.61     -1.45     -1.45     -1.20    -37.24     -1.70
+      415  2.7994    -33.04     -1.58     -1.43     -1.76     -1.76     -1.34    -33.31     -1.53
+      515  2.8961    -29.34     -1.20     -1.35     -2.00     -2.00     -1.54    -29.61     -1.45
+      615  2.9930    -25.84     -0.94     -1.35     -2.19     -2.19     -1.77    -26.12     -1.45
+      715  3.0901    -22.55     -0.78     -1.41     -2.34     -2.34     -2.02    -22.84     -1.51
+      815  3.1874    -19.44     -0.71     -1.51     -2.44     -2.44     -2.28    -19.74     -1.61
+      915  3.2848    -16.49     -0.71     -1.63     -2.51     -2.51     -2.51    -16.80     -1.74
+     1015  3.3824    -13.68     -0.76     -1.77     -2.54     -2.54     -2.72    -14.01     -1.88
+     1115  3.4801    -11.01     -0.85     -1.89     -2.54     -2.54     -2.87    -11.34     -2.01
+     1215  3.5780     -8.45     -0.95     -1.99     -2.53     -2.53     -2.96     -8.79     -2.11
+     1315  3.6759     -5.98     -1.05     -2.04     -2.49     -2.49     -2.96     -6.33     -2.17
+     1415  3.7739     -3.59     -1.14     -2.04     -2.45     -2.45     -2.85     -3.95     -2.17
+     1515  3.8720     -1.26     -1.19     -1.95     -2.40     -2.40     -2.63     -1.63     -2.09
+     1615  3.9701     +1.02     -1.18     -1.78     -2.35     -2.35     -2.28     +0.64     -1.91
+     1708  4.0614     +3.13     -1.12     -1.51     -2.30     -2.30     -1.80     +2.74     -1.65
+     CRDS specwcs_0060 (to 2023-08-24): -50.37 to +3.13 nm over the band, -52.74 to +3.19 columns
+     CRDS specwcs_0132 (2023-08-24 to 09-08): -4.65 to -0.70 nm over the band, -4.87 to -0.72 columns
+     CRDS specwcs_0176 (2023-09-08 to 2025-12-22): -2.87 to -1.34 nm over the band, -3.00 to -1.38 columns
+     CRDS specwcs_0228 (2025-12-22 to 2026-02-19): -2.54 to -0.14 nm over the band, -2.60 to -0.15 columns
+     CRDS specwcs_0259 (2026-02-19 to 08-04, jwst_1535): -2.54 to -0.14 nm over the band, -2.60 to -0.15 columns
+     CRDS specwcs_0284 (from 2026-08-04): -2.97 to -1.11 nm over the band, -3.03 to -1.16 columns
+     SPARTA 2023-02-01: -50.60 to +2.74 nm over the band, -52.98 to +2.79 columns
+     SPARTA 2024-05-14: -2.95 to -1.44 nm over the band, -3.09 to -1.49 columns
+
+   F444W, columns 738-1999 (3.8163-5.0516 um), dlam/dx 0.980-0.980 nm per column
+        x   ours um      0059      0136      0190      0242      0298   9948838   207d2a2
+      738  3.8163     +0.23     +3.66     +0.34     -0.14     -0.14     +0.58     +0.22
+      838  3.9143     +2.67     +3.01     +0.09     -0.44     -0.44     +3.02     -0.02
+      938  4.0122     +5.10     +2.33     -0.05     -0.62     -0.62     +5.47     -0.17
+     1038  4.1102     +7.54     +1.61     -0.10     -0.71     -0.71     +7.91     -0.22
+     1138  4.2081     +9.97     +0.85     -0.05     -0.74     -0.74    +10.35     -0.17
+     1238  4.3061    +12.41     +0.06     +0.11     -0.74     -0.74    +12.80     -0.02
+     1338  4.4041    +14.84     -0.77     +0.36     -0.75     -0.75    +15.24     +0.23
+     1438  4.5020    +17.28     -1.64     +0.71     -0.79     -0.79    +17.69     +0.58
+     1538  4.6000    +19.71     -2.55     +1.17     -0.89     -0.89    +20.13     +1.03
+     1638  4.6980    +22.15     -3.49     +1.72     -1.08     -1.08    +22.58     +1.58
+     1738  4.7959    +24.59     -4.47     +2.37     -1.40     -1.40    +25.02     +2.23
+     1838  4.8939    +27.02     -5.49     +3.12     -1.87     -1.87    +27.46     +2.98
+     1938  4.9919    +29.46     -6.54     +3.98     -2.52     -2.52    +29.91     +3.83
+     1999  5.0516    +30.94     -7.20     +4.55     -3.02     -3.02    +31.40     +4.40
+     CRDS specwcs_0059 (to 2023-08-24): +0.23 to +30.94 nm over the band, +0.24 to +31.58 columns
+     CRDS specwcs_0136 (2023-08-24 to 09-08): -7.20 to +3.66 nm over the band, -7.35 to +3.73 columns
+     CRDS specwcs_0190 (2023-09-08 to 2025-12-22): -0.10 to +4.55 nm over the band, -0.10 to +4.64 columns
+     CRDS specwcs_0242 (2025-12-22 to 2026-08-04, jwst_1535): -3.02 to -0.14 nm over the band, -3.09 to -0.15 columns
+     CRDS specwcs_0298 (from 2026-08-04): -3.02 to -0.14 nm over the band, -3.09 to -0.15 columns
+     SPARTA 2023-02-01: +0.58 to +31.40 nm over the band, +0.59 to +32.05 columns
+     SPARTA 2024-05-14: -0.22 to +4.40 nm over the band, -0.23 to +4.49 columns
+
+3. The pre- and post-September-2023 maps against each other, over the columns we extract, nm
+   F322W2 crds_0060 minus crds_0176: -47.50 to +4.64 nm (rms 23.62)
+   F444W crds_0059 minus crds_0190: -0.10 to +26.40 nm (rms 16.38)
+   F322W2 sparta_994883815b minus sparta_207d2a24b7: -47.65 to +4.38 nm (rms 23.75)
+   F444W sparta_994883815b minus sparta_207d2a24b7: +0.35 to +27.00 nm (rms 16.87)
+   F322W2 sparta_994883815b minus crds_0060: -0.39 to -0.23 nm (rms 0.31)
+   F444W sparta_994883815b minus crds_0059: +0.34 to +0.46 nm (rms 0.40)
+   F322W2 sparta_207d2a24b7 minus crds_0176: -0.14 to -0.08 nm (rms 0.11)
+   F444W sparta_207d2a24b7 minus crds_0190: -0.15 to -0.11 nm (rms 0.13)
+   F322W2 sparta_207d2a24b7 minus crds_0132: -1.17 to +1.70 nm (rms 0.91)
+   F444W sparta_207d2a24b7 minus crds_0136: -3.43 to +11.60 nm (rms 4.97)
+
+4. Columns 0-2047 inside the outermost bins of each reference, by map (0: that map cannot fill the bin)
+   WASP-39b_F322W2   bin 2.4204-2.4452: eureka 26, 0060 25, 0132 25, 0176 26, 0228 26, 0259 26, 0284 26, 9948838 25, 207d2a2 26
+   WASP-39b_F322W2   bin 3.9520-4.0246: eureka 74, 0060 73, 0132 74, 0176 74, 0228 74, 0259 74, 0284 74, 9948838 72, 207d2a2 74
+   HD209458b_F322W2  bin 2.3600-2.4000: eureka 0, 0060 40, 0132 5, 0176 3, 0228 0, 0259 0, 0284 1, 9948838 40, 207d2a2 3
+   HD209458b_F322W2  bin 3.8000-3.8400: eureka 41, 0060 40, 0132 41, 0176 41, 0228 40, 0259 40, 0284 41, 9948838 40, 207d2a2 41
+   HD209458b_F444W   bin 4.0000-4.0400: eureka 41, 0059 40, 0136 41, 0190 41, 0242 41, 0298 41, 9948838 40, 207d2a2 41
+   HD209458b_F444W   bin 4.9600-5.0000: eureka 41, 0059 40, 0136 42, 0190 41, 0242 41, 0298 41, 9948838 40, 207d2a2 41
+   HD189733b_F322W2  bin 2.4000-2.4500: eureka 52, 0060 49, 0132 51, 0176 52, 0228 52, 0259 52, 0284 52, 9948838 50, 207d2a2 52
+   HD189733b_F322W2  bin 3.9000-3.9500: eureka 51, 0060 49, 0132 51, 0176 51, 0228 51, 0259 51, 0284 50, 9948838 50, 207d2a2 51
+   HD189733b_F444W   bin 3.9000-3.9500: eureka 51, 0059 49, 0136 51, 0190 51, 0242 52, 0298 52, 9948838 50, 207d2a2 51
+   HD189733b_F444W   bin 4.9500-5.0000: eureka 51, 0059 50, 0136 52, 0190 51, 0242 51, 0298 51, 9948838 50, 207d2a2 51
+   WASP-80b_F322W2   bin 2.4500-2.4650: eureka 16, 0060 15, 0132 16, 0176 15, 0228 16, 0259 16, 0284 16, 9948838 15, 207d2a2 15
+   WASP-80b_F322W2   bin 3.9350-3.9500: eureka 15, 0060 14, 0132 15, 0176 15, 0228 15, 0259 15, 0284 15, 9948838 15, 207d2a2 15
+   WASP-80b_F444W    bin 3.8900-3.9050: eureka 15, 0059 15, 0136 16, 0190 15, 0242 15, 0298 15, 9948838 15, 207d2a2 15
+   WASP-80b_F444W    bin 5.0300-5.0450: eureka 16, 0059 15, 0136 15, 0190 15, 0242 16, 0298 16, 9948838 15, 207d2a2 15
+   WASP-107b_F322W2  bin 2.4500-2.4650: eureka 16, 0060 15, 0132 16, 0176 15, 0228 16, 0259 16, 0284 16, 9948838 15, 207d2a2 15
+   WASP-107b_F322W2  bin 3.9350-3.9500: eureka 15, 0060 14, 0132 15, 0176 15, 0228 15, 0259 15, 0284 15, 9948838 15, 207d2a2 15
+   WASP-107b_F444W   bin 3.8900-3.9050: eureka 15, 0059 15, 0136 16, 0190 15, 0242 15, 0298 15, 9948838 15, 207d2a2 15
+   WASP-107b_F444W   bin 5.0300-5.0450: eureka 16, 0059 15, 0136 15, 0190 15, 0242 16, 0298 16, 9948838 15, 207d2a2 15
+   GJ3470b_F322W2    bin 2.4500-2.4650: eureka 16, 0060 15, 0132 16, 0176 15, 0228 16, 0259 16, 0284 16, 9948838 15, 207d2a2 15
+   GJ3470b_F322W2    bin 3.9350-3.9500: eureka 15, 0060 14, 0132 15, 0176 15, 0228 15, 0259 15, 0284 15, 9948838 15, 207d2a2 15
+   GJ3470b_F444W     bin 3.8900-3.9050: eureka 15, 0059 15, 0136 16, 0190 15, 0242 15, 0298 15, 9948838 15, 207d2a2 15
+   GJ3470b_F444W     bin 4.9550-4.9700: eureka 15, 0059 15, 0136 16, 0190 15, 0242 16, 0298 16, 9948838 15, 207d2a2 16
+
+5. Each reference: the map it was binned on, the shift of its bins (our wavelength at the same column minus
+   the published one), the depth change a shift that size gives on the spectrum's own slope (central
+   difference of the published depths, so noise inflates it: an upper estimate), and the share of each
+   reference bin's columns that our bin with the same edges also holds
+   WASP-39b_F322W2 (WASP-39b/F322W2_R100.csv): map eureka; M: the ERS record's wave_1d (Zenodo 10161743, NIRCam_F322W2_Spectra.h5) equals Eureka!'s cubic to 2e-4 nm
+      eureka: 49 bins of 32.1 nm; shift -0.00 to -0.00 nm (0.00 bin widths at most); depth change at most 0 ppm = 0.00 sigma, median 0.00 sigma (median depth error 85 ppm); shared columns 1.00-1.00, median 1.00
+         largest at 2.4328 um: slope +12.27 ppm/nm, shift -0.00 nm
+   HD209458b_F322W2 (HD209458b/F322W2_Xue.csv): map crds_0060; I: bin 2.36-2.40 um is filled, which the polynomial cannot fill (section 4); cross_reduction_test.log: a = 0.70 against SPARTA, 0.65 against Maguire et al. (old map a = 1; calibrations 1.10 and -0.25), so not the polynomial; old map within the test's systematic error (blue-end edges uncertain by about 15 nm)
+      crds_0060: 37 bins of 40.0 nm; shift +2.43 to +49.63 nm (1.24 bin widths at most); depth change at most 89 ppm = 2.12 sigma, median 0.17 sigma (median depth error 28 ppm); shared columns 0.00-0.95, median 0.45
+         largest at 2.3800 um: slope +1.80 ppm/nm, shift +49.63 nm
+   HD209458b_F444W (HD209458b/F444W_Xue.csv): map crds_0059; I, inferred only: the same Eureka! run as F322W2 (Xue et al. 2024 state no map); no F444W test discriminates (coverage equal, the cross test fails its calibration)
+      crds_0059: 25 bins of 40.0 nm; shift -28.45 to -5.17 nm (0.71 bin widths at most); depth change at most 21 ppm = 0.51 sigma, median 0.11 sigma (median depth error 41 ppm); shared columns 0.28-0.88, median 0.57
+         largest at 4.5800 um: slope -1.10 ppm/nm, shift -18.75 nm
+   HD189733b_F322W2 (HD189733b/F322W2_Zhang.csv): map sparta_207d2a24b7; I: Zhang et al. 2025 (SPARTA) corrected the pre-Sept-2023 map; SPARTA's only update is 207d2a24b7
+      sparta_207d2a24b7: 31 bins of 50.0 nm; shift +1.45 to +2.87 nm (0.06 bin widths at most); depth change at most 3 ppm = 0.10 sigma, median 0.04 sigma (median depth error 24 ppm); shared columns 0.94-0.98, median 0.96
+         largest at 2.4750 um: slope +1.13 ppm/nm, shift +2.57 nm
+   HD189733b_F444W (HD189733b/F444W_Zhang.csv): map sparta_207d2a24b7; I: as F322W2
+      sparta_207d2a24b7: 22 bins of 50.0 nm; shift -3.64 to +0.22 nm (0.07 bin widths at most); depth change at most 2 ppm = 0.04 sigma, median 0.01 sigma (median depth error 29 ppm); shared columns 0.92-1.00, median 1.00
+         largest at 4.9750 um: slope -0.60 ppm/nm, shift -3.64 nm
+   WASP-80b_F322W2 (WASP-80b/F322W2_Triantafillides.csv): map eureka; M: Zenodo 25105532 S3_WASP80b_transit_F322W2.ecf, poly_wavelength True
+      eureka: 100 bins of 15.0 nm; shift -0.00 to -0.00 nm (0.00 bin widths at most); depth change at most 0 ppm = 0.00 sigma, median 0.00 sigma (median depth error 69 ppm); shared columns 1.00-1.00, median 1.00
+         largest at 2.5775 um: slope +6.43 ppm/nm, shift -0.00 nm
+   WASP-80b_F444W (WASP-80b/F444W_Triantafillides.csv): map eureka; M: Zenodo 25105532 S3_WASP80b_transit_LW_F444W.ecf, poly_wavelength True
+      eureka: 77 bins of 15.0 nm; shift -0.00 to +0.00 nm (0.00 bin widths at most); depth change at most 0 ppm = 0.00 sigma, median 0.00 sigma (median depth error 97 ppm); shared columns 1.00-1.00, median 1.00
+         largest at 4.4225 um: slope -9.63 ppm/nm, shift +0.00 nm
+   WASP-107b_F322W2 (WASP-107b/F322W2_Welbanks.csv): map eureka; M: Zenodo 10780449 S3_WASP107b_transit_F322W2.ecf, poly_wavelength True (Eureka! 0.9)
+      eureka: 100 bins of 15.0 nm; shift -0.00 to -0.00 nm (0.00 bin widths at most); depth change at most 0 ppm = 0.00 sigma, median 0.00 sigma (median depth error 81 ppm); shared columns 1.00-1.00, median 1.00
+         largest at 2.4575 um: slope -11.13 ppm/nm, shift -0.00 nm
+   WASP-107b_F444W (WASP-107b/F444W_Welbanks.csv): map eureka; M: Zenodo 10780449 S3_WASP107b_transit_F444W.ecf, poly_wavelength True (Eureka! 0.9)
+      eureka: 77 bins of 15.0 nm; shift -0.00 to +0.00 nm (0.00 bin widths at most); depth change at most 0 ppm = 0.00 sigma, median 0.00 sigma (median depth error 106 ppm); shared columns 1.00-1.00, median 1.00
+         largest at 4.9775 um: slope -6.73 ppm/nm, shift -0.00 nm
+   GJ3470b_F322W2 (GJ3470b/F322W2_R100.csv): map eureka; I: Pegasus (fiducial; code not public, paper states no map, starts from rateints, which carry no wavelength array) bins the same columns as Eureka!'s polynomial for WASP-107b (cross_reduction_test.log)
+      eureka: 100 bins of 15.0 nm; shift -0.00 to -0.00 nm (0.00 bin widths at most); depth change at most 0 ppm = 0.00 sigma, median 0.00 sigma (median depth error 54 ppm); shared columns 1.00-1.00, median 1.00
+         largest at 2.5025 um: slope +4.00 ppm/nm, shift -0.00 nm
+      bound if the transfer fails, crds_0060: 100 bins of 15.0 nm; shift -0.38 to +45.98 nm (3.07 bin widths at most); depth change at most 204 ppm = 3.14 sigma, median 0.55 sigma (median depth error 54 ppm); shared columns 0.00-1.00, median 0.00
+         largest at 2.4725 um: slope -4.50 ppm/nm, shift +45.29 nm
+   GJ3470b_F444W (GJ3470b/F444W_R100.csv): map eureka; I: as F322W2
+      eureka: 72 bins of 15.0 nm; shift +0.00 to +0.00 nm (0.00 bin widths at most); depth change at most 0 ppm = 0.00 sigma, median 0.00 sigma (median depth error 68 ppm); shared columns 1.00-1.00, median 1.00
+      bound if the transfer fails, crds_0059: 72 bins of 15.0 nm; shift -28.03 to -2.20 nm (1.87 bin widths at most); depth change at most 207 ppm = 2.02 sigma, median 0.38 sigma (median depth error 68 ppm); shared columns 0.00-0.87, median 0.00
+         largest at 4.9625 um: slope -7.40 ppm/nm, shift -28.03 nm
+
+   per-bin table: reference_shifts.csv
