@@ -255,6 +255,12 @@ def main() -> None:
         "WASP-80b F322W2",
     )
     eureka = raw / WASP80_EUREKA
+    write_reference(  # the pass-bar reference: one Eureka! reduction, as ours; F322W2_Bell.csv averages two
+        text_rows(eureka / "Bell_WASP80b_F322W2_dl015_Bell_v2.dat", (0, 1, 2, 3), 1),
+        "full",
+        out / "WASP-80b/F322W2_Triantafillides.csv",
+        "WASP-80b F322W2",
+    )
     write_reference(
         text_rows(eureka / "Bell_WASP80b_F444W_dl015_Bell_v2.dat", (0, 1, 2, 3), 1),
         "full",

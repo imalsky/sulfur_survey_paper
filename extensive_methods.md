@@ -145,7 +145,7 @@
 | TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026) | SOSS 3385/4 (Barat et al. 2026) |  |
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (email Sing)** |
 | HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (Ashtari et al. 2026) |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Bell et al. 2023); F444W 1185/103 (a figure only, Triantafillides et al. 2026) | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Bell et al. 2023); F444W 1185/103 (Triantafillides et al. 2026) | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
 
 ### Added by the sulfur rule
 
@@ -1001,6 +1001,9 @@ measured; the HAT-P-30b file has 10).
     dropped;
   - a failed group makes `compare.py` exit non-zero, so the visit is marked failed.
 - HD 189733b is compared with the uncorrected spectrum of Zhang et al. 2025.
+- WASP-80b F322W2 is compared with the Eureka! spectrum of Triantafillides et al. 2026 (Zenodo 25105532), one
+  reduction like ours. Bell et al. 2023's published spectrum averages Eureka! and tshirt (tshirt moved by 161 ppm)
+  with errors inflated by their difference; the two references differ by +58 ppm on average, 77 ppm rms.
 - A failed comparison stops the planet with an explicit error.
   - The cause is found with a test that reproduces the difference or shows which reduction is wrong.
   - The maintainer then decides which spectrum the planet uses.
