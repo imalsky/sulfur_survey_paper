@@ -17,7 +17,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 3 | Published WASP-15b files | The control files are not the ones that made the products | 21 to 27 ppm, only through error 1 | No |
 | 4 | Published TOI-1130b table | Errors carry no inflation | Errors 1.38 times too small | Theirs: no (their fit inflates them). A reader of the table: yes |
 | 5 | Eureka! 1.4 and earlier | Gain map cut one pixel off | Up to 450 ppm in one bin | Ours: yes, before the repair (NIRSpec; NIRCam and MIRI not repaired). Theirs: not measured |
-| 6 | Eureka! 1.4 | Outlier test on the median frame does nothing | Up to 630 ppm in one bin | Ours: yes, before the repair. Theirs: the two WASP-15b bins of error 2 |
+| 6 | Eureka! 1.4 | Outlier test on the median frame does nothing | Up to 630 ppm in one bin | Ours: yes, before the repair. Theirs: probably the two WASP-15b bins of error 2 [I] |
 | 7 | Eureka! 1.4 | Whole-frame background option returns NaN | The run cannot be used | No: the survey does not use the option |
 | 8 | The jwst cosmic-ray step at a high threshold | How many hits it flags depends on the length of each archive file; at threshold 15 it flags few or none | Cause of error 1; 6 ppm in ours at threshold 15 | Theirs: yes (error 1). Ours: no, the survey takes threshold 6 |
 | 11 | Six published records | Text and files disagree, or a setting does nothing | Not measured; none moves a published result found | No |
@@ -137,8 +137,9 @@ numbers have gaps, since `notes.md` cites items by number.
   about 19,500 ppm around it, and its bin was 628 ppm too shallow (3.8 sigma) [M]. Error 2 is the same effect.
 - **Changes a result?** Ours: yes, in the first reductions. The driver repairs it. The repair is only safe with
   error 5 repaired too: alone, it made three columns 23 to 39 % noisier [M]. Theirs: the published WASP-15b files
-  set `median_thresh 5`, which did nothing, and two bins of the spectrum are about 70 ppm low (error 2) [M,
-  `records/reduction_checks/baseline_w15/repair_bins_nrs1.log`].
+  set `median_thresh 5` [M], and on our data the repaired test removes the two hot pixels of error 2 and raises
+  their bins by 73 and 64 ppm [M, `records/reduction_checks/baseline_w15/repair_bins_nrs1.log`]; that the test
+  did nothing in the Eureka! build the paper ran is not checked [I].
 
 ## 7. Eureka! 1.4: the whole-frame background option returns NaN
 
