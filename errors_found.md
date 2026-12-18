@@ -6,7 +6,8 @@ wrong, how big it is, whether it changes a result, and its state. Numbers are ta
 or [I] inferred. The evidence is in `notes.md` "Reduction checks: results" under the heading named, or in the
 file each entry names.
 
-Defects of our own work are not listed here: they are in `bugs_found.md`. The item
+Defects of our own work are not listed here: they are in `bugs_found.md`. An error whose only known effect was on
+our own reductions or downloads, and which the driver repairs or avoids, is in `notes.md` under its repair. The item
 numbers have gaps, since `notes.md` cites items by number.
 
 | # | Where | Error | Size | Changes a result? |
@@ -15,8 +16,8 @@ numbers have gaps, since `notes.md` cites items by number.
 | 2 | Published WASP-15b spectrum (Eureka!) | Two hot pixels not removed | Two bins about 70 ppm low | Theirs: two bins. Ours: no |
 | 3 | Published WASP-15b files | The control files are not the ones that made the products | 21 to 27 ppm, only through error 1 | No |
 | 4 | Published TOI-1130b table | Errors carry no inflation | Errors 1.38 times too small | Theirs: no (their fit inflates them). A reader of the table: yes |
-| 5 | Eureka! 1.4 and earlier | Gain map cut one pixel off | Up to 450 ppm in one bin | Ours: yes, before the repair |
-| 6 | Eureka! 1.4 | Outlier test on the median frame does nothing | Up to 630 ppm in one bin | Ours: yes, before the repair |
+| 5 | Eureka! 1.4 and earlier | Gain map cut one pixel off | Up to 450 ppm in one bin | Ours: yes, before the repair (NIRSpec; NIRCam and MIRI not repaired). Theirs: not measured |
+| 6 | Eureka! 1.4 | Outlier test on the median frame does nothing | Up to 630 ppm in one bin | Ours: yes, before the repair. Theirs: the two WASP-15b bins of error 2 |
 | 7 | Eureka! 1.4 | Whole-frame background option returns NaN | The run cannot be used | No: the survey does not use the option |
 | 8 | The jwst cosmic-ray step at a high threshold | How many hits it flags depends on the length of each archive file; at threshold 15 it flags few or none | Cause of error 1; 6 ppm in ours at threshold 15 | Theirs: yes (error 1). Ours: no, the survey takes threshold 6 |
 | 11 | Six published records | Text and files disagree, or a setting does nothing | Not measured; none moves a published result found | No |
@@ -30,9 +31,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 19 | Eureka! 1.4 (`generate_LD.py`) | Band edges in angstroms are compared with the throughput edge in um, so the G395H and F444W throughput is always extended | 0 inside the shipped range | No |
 | 20 | Eureka! 1.4 (Stage 4 column outlier test) | A column with any masked integration gets a NaN scatter and escapes both column tests | 0 on HAT-P-12b NRS1: no usable column is partly masked | No, while columns are masked whole |
 | 21 | CRDS NIRCam grism wavelength maps before 2023-09-08 (specwcs 0060, 0059) | Off by up to 47.5 nm in F322W2 and 26.4 nm in F444W | Xue et al. 2024 (HD 209458b): up to 89 ppm, 2.1 errors, in one F322W2 bin [I] | Ours: no (we use Eureka!'s polynomial). Theirs: not measured |
-| 22 | Eureka! 1.4 (`generate_LD.py`) | A limb-darkening band runs from a bin's lower edge to the next bin's lower edge | On the WASP-39b SOSS Carter grid 10 order-1 bins move by -2.8 to +4.7 ppm; at most 0.43 ppm on TOI-1130b G395H | Ours: no (repaired in the driver; comparison grids move by a few ppm when rerun) |
 | 23 | ExoTiC-LD 3.2.1 (`_integrate_I_mu`) | A band is integrated only between the first and last throughput sample inside it | Up to 42 ppm, 0.70 of a bin error, in a SOSS science bin; MIRI LRS at most 3 ppm | Ours: SOSS yes (open, a decision); G395 and NIRCam not measured |
-| 24 | MAST product list | The listed size of two reprocessed WASP-80b F322W2 files is one FITS block less than MAST serves | 2880 bytes a file | No |
 | 25 | Published WASP-96b NIRSpec tables (Zenodo 17065171) | The NRS1 tables sit at a constant offset from the paper's figure and from the record's own light curves | 70 ppm | No: the paper fits free offsets |
 | 26 | Eureka! 1.4 (and main), Stage 4 | The column test runs before `mask_columns`, so masked columns still shape it | Up to 0.51 of a bin error in one bin; white light 0.03 | No published result known; ours kept as shipped |
 | 27 | batman 2.5.1 (with numpy 1.26.4) | A big-endian time array (`>f8`, the FITS and HDF5 byte order) gives a wrong light curve, with no error | Up to 0.0227 in flux (22,694 ppm) on a WASP-39b-like test | Ours: no (Eureka! hands batman native float64). Code that reads FITS or HDF5 time straight into batman is exposed |
@@ -125,7 +124,8 @@ numbers have gaps, since `notes.md` cites items by number.
   trackers"; not re-read].
 - **How big:** it matters where the neighbour is a bad pixel. On WASP-166b two pixels on the trace peak read
   563 and 591 electrons against about 37,000 around them, in a bin that was 447 ppm too deep (5.8 sigma) [M].
-- **Changes a result?** Ours: yes, in the first reductions. The driver now hands Eureka! the map cut correctly.
+- **Changes a result?** Ours: yes, in the first reductions. The driver now hands Eureka! the map cut correctly on
+  NIRSpec; NIRCam and MIRI run the shipped cut (`bugs_found.md`). Theirs: not measured on any published spectrum.
 
 ## 6. Eureka! 1.4: the outlier test on the median frame does nothing
 
@@ -136,7 +136,9 @@ numbers have gaps, since `notes.md` cites items by number.
 - **How big:** an unflagged hot pixel stays in the extraction. On HAT-P-12b one column read 14,729 ppm against
   about 19,500 ppm around it, and its bin was 628 ppm too shallow (3.8 sigma) [M]. Error 2 is the same effect.
 - **Changes a result?** Ours: yes, in the first reductions. The driver repairs it. The repair is only safe with
-  error 5 repaired too: alone, it made three columns 23 to 39 % noisier [M].
+  error 5 repaired too: alone, it made three columns 23 to 39 % noisier [M]. Theirs: the published WASP-15b files
+  set `median_thresh 5`, which did nothing, and two bins of the spectrum are about 70 ppm low (error 2) [M,
+  `records/reduction_checks/baseline_w15/repair_bins_nrs1.log`].
 
 ## 7. Eureka! 1.4: the whole-frame background option returns NaN
 
@@ -488,22 +490,6 @@ issue trackers"; not re-read].
   measured. We compare against a copy re-placed on our columns (`notes.md` "NIRCam wavelength solutions of the
   comparison references").
 
-## 22. Eureka! 1.4: a limb-darkening band runs to the next bin's lower edge
-
-- `generate_LD.exotic_ld` builds each bin's band from its lower edge to the next bin's lower edge, and only the last
-  bin to its own upper edge (`generate_LD.py` lines 69-74) [M, code read; a synthetic test with a u1 step crossed
-  by the band]. A bin before a gap gets coefficients for the bin and the gap; a bin that overlaps the next gets a
-  band narrower than itself.
-- Size on the published comparison grids [M, a noiseless transit fitted with the shipped coefficients, WASP-39
-  MPS-ATLAS model, SOSS order-1 throughput]: on the WASP-39b SOSS Carter grid 10 order-1 bins have the wrong band
-  (1.04 to 2.50 times the bin) and move by -2.8 to +4.7 ppm, against depth errors of about 100 ppm. Other grids
-  with bands off by more than rounding: TOI-1130b G395H (0.95-1.08 times; an outside review measured at most
-  0.43 ppm), WASP-107b G395H (up to 2.0 times, 4 bins), WASP-107b MIRI (1 bin), WASP-127b (overlaps, down to 0.65).
-- State: repaired in the driver (`reduce.py` `repair_ld_bands`, every Stage 4): each bin is computed as its own
-  grid; an outside review found the six coefficient arrays bit-identical on sampled contiguous SOSS and G395H grids.
-  Science grids were contiguous before (the driver refused a gap), so no science spectrum changes; the comparison
-  spectra of the grids above move by a few ppm when rerun.
-
 ## 23. ExoTiC-LD integrates a band only between its first and last throughput samples
 
 - **Who:** ExoTiC-LD 3.2.1 (`exotic_ld/ld_computation.py`, `_integrate_I_mu`, lines 620-653), the
@@ -522,17 +508,6 @@ issue trackers"; not re-read].
   not applied. MIRI LRS: no. G395 and NIRCam: not measured, since their known-answer tests took ExoTiC-LD's own
   integration as the truth. Any published SOSS spectrum with fixed ExoTiC-LD coefficients carries the term; it is
   not measured on any.
-
-## 24. MAST: a stale product size for reprocessed files
-
-- The MAST product list gives 1284603840 bytes for `jw01185002001_04103_00001-seg006_nrcalong_uncal.fits` and
-  `-seg007_`; MAST's server sends 1284606720 (its Content-Length and ETag), one FITS block (2880 bytes) more, in 9
-  downloads [M]. The extra block is the ASDF extension: 8641 bytes in seg006 against 8640 in seg005, because its
-  `integration_end` has four digits [M]. seg006 opens and reads cleanly [M,
-  `records/reduction_checks/mast_size_mismatch/`]. That the listed size is left from an earlier processing is
-  inferred [I].
-- Changes no result: the driver's size check stopped the visit before any reduction (`bugs_found.md`, "The
-  download check's checksum fallback could never pass").
 
 ## 25. Published WASP-96b NRS1 tables: a constant offset
 

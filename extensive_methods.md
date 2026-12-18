@@ -1715,7 +1715,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | Teff, logg, [Fe/H] | 6304 K, 4.36, 0.13 | P (pscomppars; equals paper Table 1) |
 | minmu | 0.1 | B (its files leave the key out; the code default). With 0.1 the HAT-P-30b spectrum sits +1 and +6 ppm from the published one |
 | ExoTiC-LD grid point | interpolated to the host's Teff, logg and [M/H] (ExoTiC-LD `trilinear`) | T, decided: `notes.md` "Limb-darkening grid". Eureka! 1.4 alone takes the nearest node |
-| Band integration | ExoTiC-LD's own, over each bin's own band: `reduce.py` `repair_ld_bands` computes each bin as a one-bin grid, because Eureka! 1.4 runs a band to the next bin's lower edge (`errors_found.md` item 22); on a contiguous grid this gives the shipped coefficients bit for bit, and a gapped grid is allowed. A bin with no model row within 0.025 um of its centre is refused (`LD_MAX_ROW_DISTANCE_UM`) | T: `notes.md` "Limb darkening: model rows per band"; `errors_found.md` item 22 |
+| Band integration | ExoTiC-LD's own, over each bin's own band: `reduce.py` `repair_ld_bands` computes each bin as a one-bin grid, because Eureka! 1.4 runs a band to the next bin's lower edge (`notes.md` "Eureka! 1.4's limb-darkening bands, repaired"); on a contiguous grid this gives the shipped coefficients bit for bit, and a gapped grid is allowed. A bin with no model row within 0.025 um of its centre is refused (`LD_MAX_ROW_DISTANCE_UM`) | T: `notes.md` "Limb darkening: model rows per band"; `notes.md` "Eureka! 1.4's limb-darkening bands, repaired" |
 
 ### Stage 5
 

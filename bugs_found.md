@@ -155,7 +155,8 @@ show the named fixes].
   7 visits, NIRSpec, NIRCam and SOSS), so it always refused. Its test wrote a checksummed file that no MAST
   product resembles. It refused WASP-80b F322W2 seg006 and seg007 on every attempt: each is one FITS block longer
   than listed, from a four-digit `integration_end` in the ASDF extension (8641 bytes against 8640 in seg005), and
-  seg006 opens and reads cleanly (`errors_found.md` item 24) [M, `records/reduction_checks/mast_size_mismatch/`].
+  seg006 opens and reads cleanly (`notes.md` "MAST product sizes of reprocessed files") [M,
+  `records/reduction_checks/mast_size_mismatch/`].
   Changes no result (the visit stopped before any reduction). Fixed: `c02a19f`, `fits_complete`: a file whose
   size differs from the listed one by at most one FITS block is kept only when its last HDU is the ASDF extension
   and ends at the end of the file.

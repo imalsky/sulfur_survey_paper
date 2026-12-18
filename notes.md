@@ -232,6 +232,21 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   reaches 2.4 bin errors (WASP-80b NIRCam) and 1.8 (HAT-P-12b SOSS order 2) [M]. Failed for the cool and
   metal-rich hosts: MPS-ATLAS set 1 for every planet. Record: "Reduction checks: results", "Limb-darkening
   grid"; `records/reduction_checks/ld_grids/`.
+- **Eureka! 1.4's limb-darkening bands, repaired.** `generate_LD.exotic_ld` builds each bin's band from
+  its lower edge to the next bin's lower edge, and only the last bin to its own upper edge (`generate_LD.py` lines
+  69-74) [M, code read; a synthetic test with a u1 step crossed by the band]. A bin before a gap gets coefficients
+  for the bin and the gap; a bin that overlaps the next gets a band narrower than itself.
+  - Size on the published comparison grids [M, a noiseless transit fitted with the shipped coefficients, WASP-39
+    MPS-ATLAS model, SOSS order-1 throughput]: on the WASP-39b SOSS grid of Carter et al. 10 order-1 bins have
+    the wrong band (1.04 to 2.50 times the bin) and move by -2.8 to +4.7 ppm, against depth errors of about
+    100 ppm. Other grids with bands off by more than rounding: TOI-1130b G395H (0.95-1.08 times; an outside
+    review measured at most 0.43 ppm), WASP-107b G395H (up to 2.0 times, 4 bins), WASP-107b MIRI (1 bin),
+    WASP-127b (overlaps, down to 0.65). No published result is known to be affected.
+  - Worked: `reduce.py` `repair_ld_bands` (every Stage 4; commit `cf32f25`) computes each bin as its own grid;
+    an outside review found the six coefficient arrays bit-identical on sampled contiguous SOSS and G395H grids.
+    Science grids were contiguous before (the driver refused a gap), so no science spectrum changes; the
+    comparison spectra of the grids above move by a few ppm when rerun. Test: `test_driver.py`
+    `test_limb_darkening_of_a_bin_before_a_gap_is_its_own`.
 
 ## Reduction: comparison with published spectra
 
@@ -1881,6 +1896,15 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     integration of the MPS-ATLAS rows passes it. Decided (the recommendation): keep ExoTiC-LD's own integration,
     the field's tool, as for G395 and NIRCam, with the cost stated (up to 0.82 of a bin error, at Ca II 0.854 um);
     the throughput repair is not applied.
+- **MAST product sizes of reprocessed files** [M, `records/reduction_checks/mast_size_mismatch/`]. The MAST product
+  list gives 1284603840 bytes for `jw01185002001_04103_00001-seg006_nrcalong_uncal.fits` and `-seg007_` (WASP-80b
+  F322W2); MAST's server sends 1284606720 (its Content-Length and ETag), one FITS block (2880 bytes) more, in 9
+  downloads. The extra block is the ASDF extension: 8641 bytes in seg006 against 8640 in seg005, because its
+  `integration_end` has four digits. seg006 opens and reads cleanly. That the listed size is left from an earlier
+  processing is inferred [I]. The download check refused both files on every attempt (`bugs_found.md` "The
+  download check's checksum fallback could never pass"). Worked: `query_mast.py` `fits_complete` (commit
+  `c02a19f`) keeps a file whose size differs from the listed one by at most one FITS block only when its last HDU
+  is the ASDF extension and ends at the end of the file. No result changed: the visit stopped before any reduction.
 - **The visits of the other modes are all public** [M, `records/planet_selection/new_mode_visits/`: `query.py`,
   `visits.csv`, `query.log`; MAST, 20 visits: 7 NIRCam, 3 PRISM, 4 MIRI, 6 SOSS]. 19 hold a full transit.
   **HD 209458b MIRI 2667/51 is partial**: the exposure runs from BJD 2460140.15757 to 2460140.45492, with first
@@ -2155,8 +2179,8 @@ code]).
   open: todo.md item 10 (orbit and limb-darkening errors).
 - Trace position and width baseline moved one WASP-166b channel 0.46 sigma [I]. SETTLED: not adopted (notes.md).
 - Limb darkening on non-contiguous grids (TOI-1130b edge gaps up to 0.002845 um) [I]. REAL and fixed: every bin's
-  band is its own (`repair_ld_bands`; errors_found.md item 22); up to 4.7 ppm on the WASP-39b SOSS comparison
-  grid [M].
+  band is its own (`repair_ld_bands`; "Eureka! 1.4's limb-darkening bands, repaired"); up to 4.7 ppm on the
+  WASP-39b SOSS comparison grid [M].
 
 #### Cosmic-ray step and one rule for the survey (review saved `1c87d47`)
 
@@ -2322,7 +2346,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   comparisons exceed 3; with a correlation of 0.3 between neighbouring bins 3.6 %; with 0.5, 10 %. The 17
   detector fits have lag-one correlations of -0.21 to +0.17. It also names the limb-darkening bands that
   Eureka! builds from successive lower edges where published bins have gaps (TOI-1130b NRS2, up to 0.0028
-  um): SETTLED, already measured at 0.43 ppm at most (`errors_found.md`, the Eureka! band item).
+  um): SETTLED, already measured at 0.43 ppm at most ("Eureka! 1.4's limb-darkening bands, repaired").
 
 #### Bin-width test at the detector's own resolution (script of `56b3fbd`; no review file saved)
 
@@ -2374,7 +2398,7 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 - Provenance: `stage3_is_current` ignores target, detector and inputs; the spectrum file's time is not checked; a
   swapped bin file relabels depths; compare.py can overwrite CSVs before failing. REAL and open: todo.md item 18.
 - Limb-darkening band of a comparison bin 7.8 % too wide (TOI-1130b), at most 0.02/0.43 ppm [I]. REAL and fixed:
-  errors_found.md item 22.
+  "Eureka! 1.4's limb-darkening bands, repaired".
 - Edge join moves an edge by at most 1e-6 um (about 0.0015 pixel) and can hide a gap near 2e-6 um [I]; no column
   moved on WASP-15b at revision 4 [M]. Checking the other wavelength solutions: not recorded.
 - The edge-join test passes with the join removed. REAL and fixed: its grid now misses the shared edge by one
@@ -2631,8 +2655,8 @@ readings [I].
   TOI-1130b's exposure boundaries").
 - `p7thresh` 60 against smaller values untested: todo.md item 18.
 - Orbit and limb-darkening errors: todo.md item 10. (The pass-bar slope limit is in the bar now.)
-- Limb-darkening band on gapped comparison grids: fixed (errors_found.md item 22); edge join elsewhere: not
-  recorded.
+- Limb-darkening band on gapped comparison grids: fixed ("Eureka! 1.4's limb-darkening bands, repaired"); edge
+  join elsewhere: not recorded.
 - Mode diagnostics of the two repairs (NIRCam, PRISM, SOSS, MIRI): todo.md item 3, register rows.
 - One column mask for all grids; bins under half their columns flagged: not recorded.
 - Wording: "none ran the outlier test"; "every published file agrees"; `lsq_first` source: no todo item.
