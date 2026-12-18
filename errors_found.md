@@ -31,7 +31,8 @@ numbers have gaps, since `notes.md` cites items by number.
 | 20 | Eureka! 1.4 (Stage 4 column outlier test) | A column with any masked integration gets a NaN scatter and escapes both column tests | 0 on HAT-P-12b NRS1: no usable column is partly masked | No, while columns are masked whole |
 | 21 | CRDS NIRCam grism wavelength maps before 2023-09-08 (specwcs 0060, 0059) | Off by up to 47.5 nm in F322W2 and 26.4 nm in F444W | Xue et al. 2024 (HD 209458b): up to 89 ppm, 2.1 errors, in one F322W2 bin [I] | Ours: no (we use Eureka!'s polynomial). Theirs: not measured |
 | 22 | Eureka! 1.4 (`generate_LD.py`) | A limb-darkening band runs from a bin's lower edge to the next bin's lower edge | On the WASP-39b SOSS Carter grid 10 order-1 bins move by -2.8 to +4.7 ppm; at most 0.43 ppm on TOI-1130b G395H | Ours: no (repaired in the driver; comparison grids move by a few ppm when rerun) |
-| 23 | ExoTiC-LD 3.2.1 (`_integrate_I_mu`) | A band is integrated only between the first and last throughput sample inside it | Up to 42 ppm, 0.70 of a bin error, in a SOSS science bin; MIRI LRS under 1 ppm | Ours: SOSS yes (open, a decision); G395 and NIRCam not measured |
+| 23 | ExoTiC-LD 3.2.1 (`_integrate_I_mu`) | A band is integrated only between the first and last throughput sample inside it | Up to 42 ppm, 0.70 of a bin error, in a SOSS science bin; MIRI LRS at most 3 ppm | Ours: SOSS yes (open, a decision); G395 and NIRCam not measured |
+| 24 | MAST product list | The listed size of two reprocessed WASP-80b F322W2 files is one FITS block short | 2880 bytes a file | No |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -437,6 +438,9 @@ issue trackers"; not re-read].
 - **NIRCam:** the same test on the 7 NIRCam visits gives at most 13.9 ppm on a science bin (WASP-80b F444W,
   0.28 of its error) and 28.3 ppm on a 0.015 um published bin [M,
   `records/reduction_checks/ld_grids/band_rows_nircam/`].
+- **SOSS and MIRI LRS:** this term alone (the driver against ExoTiC-LD's own integration of the Stagger node)
+  reaches 0.55 of a bin error on the SOSS science bins [E] and 0.74 on the published SOSS bins, and 0.04 on MIRI
+  LRS [M, `records/reduction_checks/ld_band_soss_miri/`]. SOSS also carries item 23.
 
 ## 19. Eureka! 1.4: the throughput extension for limb darkening is always on
 
@@ -514,6 +518,14 @@ issue trackers"; not re-read].
   not applied. MIRI LRS: no. G395 and NIRCam: not measured, since their known-answer tests took ExoTiC-LD's own
   integration as the truth. Any published SOSS spectrum with fixed ExoTiC-LD coefficients carries the term; it is
   not measured on any.
+
+## 24. MAST: a stale product size for reprocessed files
+
+- The MAST product list gives 1284603840 bytes for `jw01185002001_04103_00001-seg006_nrcalong_uncal.fits` and
+  `-seg007_`; four downloads gave 1284606720 bytes each, one FITS block (2880 bytes) more [M]. The listed size is
+  stale, not the files: the downloader now keeps a file of another size only when every FITS CHECKSUM and DATASUM
+  in it verifies (`query_mast.py` `checksums_verify`), and deletes it otherwise.
+- Changes no result: the check stopped the visit before any reduction.
 
 ## Not explained yet (not known to be errors)
 
