@@ -1784,6 +1784,24 @@ detectors `order1` and `order2`). Templates `templates/SOSS/` (`run_DMS.yaml`; `
 and `[defaults.SOSS.order2]` in `targets.toml`. H below is the baseline record (Heinke et al. 2026, HAT-P-12b
 1281/3, Zenodo 19356398, `Reduction/`: `run_DMS.yaml`, `run_DMS.py`, `create_lcurves.py`, `fit_lcurves.py`).
 
+The HAT-P-12b known-answer visit (1281/3) does not pass yet: order 2 passes all four checks, order 1 fails the slope
+[M, `data/inhouse_reductions/HAT-P-12b_SOSS/compare.json`]. Order 1 (149 bins): offset +30.4 ppm, median 0.29 sigma,
+no bin beyond 2 sigma, error ratio 1.07, slope +43.7 ppm/um, 4.9 scaled errors (bar 3). Order 2 (36 bins): +7.6 ppm,
+0.26 sigma, none beyond 2 sigma, 1.06, -389 ppm/um, 2.1 scaled errors. The slope is traced with the replica's
+least-squares copy of the record's own fit, switching on our choices one at a time [M,
+`records/reduction_checks/baseline_soss/known_answer/trace_fit.log`; order-1 slope in ppm/um, the published
+spectrum as reference]. The record's fit on the record's Stage 3 gives -0.5 (the least-squares stand-in for its
+dynesty fit); on our Stage 3, -2.0. So our Stages 1-3 (the baseline rule and the stellar values included) move it
+by -1.5. Against that, our choices, each alone: the orbit fitted per order (+22.8; our order-1 white fit has
+b = 0.234 and a/R* 11.69, H's joint fit of both orders with priors on a/R* and b has 0.259 and 11.69), limb darkening
+fixed at MPS-ATLAS values (+15.3; H fixes stagger-grid values in its bins), the spot window (+4.4) and the linear
+baseline term (-1.0). All four together give +40.9, +40.7 on Eureka!'s own light curves, and Eureka!'s emcee fit
+gives +43.7. So the failure is a stated difference of choice, not an error in either reduction: the orbit per
+detector and the limb-darkening grid are rules of `methods.md` "Light curves", and together they account for
+38 of the 44 ppm/um. Against the phase-1 run of the same code with H's [95, -52] and H's stellar values, our
+Stage 3 flux differs by a median fraction of 4.3e-5 (order 1) and 2.5e-4 (order 2), with identical wavelengths
+[M, `compare_stage3.py`].
+
 | Setting | Value | Source |
 |---|---|---|
 | Software, Stages 1-3 | exoTEDRF 2.0.0 with jwst 1.12.5; CRDS context jwst_1293.pmap (`crds_context`), server jwst-crds.stsci.edu | M (`methods.md` "Data"); H (`run_DMS.py`) |
