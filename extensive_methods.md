@@ -444,9 +444,10 @@
     well moves the 5-10 um depths by +42 ppm in the mean and 63 ppm rms under two-point; under clipping it
     is not measured. Two papers on sample visits drop both [I, same review]; the maintainer decided to keep
     the first group.
-  - A spot crossing with no published window (WASP-80b MIRI: its paper fits three spots and gives no times):
-    the window is set from the residuals of our own white-light fit. The rule is written and reviewed
-    before that visit is run (owed); no published reduction does this.
+  - A spot crossing with no published window and no published record: none at present. The three windows set
+    from records (WASP-107b G395H, WASP-80b F444W and MIRI) use one rule ("Light curves"); an outside review
+    found that the scatter measured in transit is inflated by the spot itself, so the threshold uses the
+    out-of-transit scatter (`notes.md` "Outside reviews").
   - Fixed limb darkening for WASP-80b: closed. The driver uses MPS-ATLAS set 1 interpolated to the host, and
     the grid brackets WASP-80 (Teff 4100-4200 K, log g 4.6-4.7, [M/H] -0.15 to -0.10; all eight nodes on disk,
     the nearest 43 K away) [M, `records/reduction_checks/wasp80b_spot_window/ld_check.log`].
@@ -903,18 +904,26 @@ measured; the HAT-P-30b file has 10).
     `records/reduction_checks/hd189733b_spot_window/window.log`]. The window it replaces carried analysis B's
     phases to the catalogue mid-time and held integrations 6572-7271, 72 integrations (2.5 min) late.
   - WASP-107b G395H (1224/3): Sing et al. 2024 mask a crossing shortly after mid-transit in both detectors and
-    give no window. It is set from their white-light record (Zenodo 10891400) as the stretch where the smoothed
-    residual of both detectors exceeds 1.5 times its scatter: integrations 800-843, 0.20-0.43 h after their
-    fitted mid-transit, BMJD_TDB 60118.457165-60118.466821 with the edges halfway between integrations [M,
-    `records/reduction_checks/wasp107b_spot_window/report.txt`].
-  - WASP-80b F444W is masked in the white-light and the spectral fits, with the window set from the white-light
-    residuals and stated.
+    give no window. It is set from their white-light record (Zenodo 10891400) by the rule in `methods.md`
+    (190 s smoothing, 1.5 times the out-of-transit scatter, one refit, free orbit) where both detectors are
+    above it: integrations 800-836, 0.20-0.39 h after mid-transit, BMJD_TDB 60118.457165-60118.465285 [M,
+    `records/reduction_checks/wasp107b_spot_window/run.log`]. Under the earlier in-transit scatter it was
+    800-843.
+  - WASP-80b F444W (1185/103), from the paper's simultaneous F210M white light curve (Zenodo 24953069; same 639
+    integrations as the grism, times within 0.2 s), by the same rule: integrations 321-330 (-0.35 to -0.26 h)
+    and 357-450 (-0.02 to +0.86 h), BMJD_TDB 60223.553942-60223.557841 and 60223.567978-60223.604626 [M,
+    `records/reduction_checks/wasp80b_spot_window/window.log`]. The second runs into egress (from +0.74 h); the
+    first is 5.6 min at 38 ppm and appears with the free orbit only. The grism's own runs (391-425) sit inside.
+  - WASP-80b MIRI (1177/1), from the paper's MIRI white light curve (same record), by the same rule:
+    integrations 2232-2326 (-0.50 to -0.37 h) and 2690-3193 (+0.11 to +0.78 h), BMJD_TDB 59846.202213-59846.207459
+    and 59846.227504-59846.255334 [M, same log]. The first matches the paper's spot near -25 deg longitude.
   - The paper (arXiv:2604.13168, Sec. 3.5) reports occulted spots just before egress. It masks them in its
     broadband fit. In its spectral fits it fits a Gaussian spot, or three spots with the fleck model in its
     Eureka! fits. It gives no times.
   - The paper says the spot's effect on the NIRCam spectrum is "a wavelength-independent offset". Our free
     offset per group absorbs such an offset, so masking loses nothing the fit uses.
-  - The paper finds the spot times from the F210M short-wave photometry, which we do not download.
+  - The paper finds the spot times from the F210M short-wave photometry, whose white light curve is in Zenodo
+    24953069.
   - Bell et al. 2023 report no crossing in the WASP-80b F322W2 visit.
   - A crossing is an occulted spot, so it does not make a planet fail the spot rule in "Starspots".
 
@@ -1662,7 +1671,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Spectroscopic fits | a/R*, i, t0 `fixed` to that detector's white-light medians (`orbit.json`); rp, c0, c1, scatter_mult free; LD fixed | R |
 | Ramp | each detector's white light curve fitted with and without `expramp` (1 + r0 exp(-r1 t)); the ramp is kept where the BIC drops by more than 10; r0 uniform +-0.05, r1 uniform 1-500 per day (start 30); in the channels r1 is fixed at the white-light median and r0 free. BIC from the saved white-light table, whose lcerr already carries the fitted scatter_mult; the chain, radius and prior-edge checks apply to the kept fit only | ours (the threshold); the form as Eureka!'s `expramp` |
 | Start trim | `start_trim_s` per mode, elapsed time from the first integration: G395 0, NIRCam 1800 s, MIRI 144 s (see "Where a setting comes from"). With a tilt event as well, the step time counts from the first kept integration, as Eureka!'s `StepModel` does after `manual_clip`; an event that starts before it is refused | C, B |
-| Spot-crossing windows | `spot_windows` per visit in `targets.toml` (BMJD_TDB start and end, with the source), removed with `manual_clip`; WASP-107b 1224/3: 60118.457165-60118.466821, integrations 800-843 of the Sing et al. 2024 record ("Light curves") | ours; the WASP-107b window from Sing et al.'s record |
+| Spot-crossing windows | `spot_windows` per visit in `targets.toml` (BMJD_TDB start and end, with the source), removed with `manual_clip`; WASP-107b 1224/3: 60118.457165-60118.465285, integrations 800-836 of the Sing et al. 2024 record; WASP-80b F444W and MIRI from the Triantafillides et al. records ("Light curves") | ours; the windows from the papers' records |
 | Integrations a paper removed for another reason | `removed_integrations` per visit in `targets.toml` (first integration counted from 0, number removed, source), removed with `manual_clip`, no step fitted. WASP-107b F444W 1185/9: 475-489, the noise spike Welbanks et al. 2024 remove (their Stage 5 file clips [[475,490]]) | the visit's paper |
 | Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |
 | t0 start | catalogue ephemeris; TOI-1130b from its MAST x1dints (2460543.0656 BJD_TDB; `ephem_check/`), because the catalogue ephemeris misses this visit by 44 h | C |
@@ -1762,7 +1771,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 5 | Limb darkening in the fit | `limb_dark` quadratic, u1 and u2 fixed at the Stage 4 values (`use_generate_ld exotic-ld`) | L, as G395H. W: Kipping parameters, fixed |
 | 5 | Other Stage 5 keys | `multwhite`, `allapers`, `compute_ltt`, `force_positivity` False; `ld_file`, `ld_file_white`, `spotcon_file`, `spotcon_file_white`, `old_fitparams`, `old_chain`, `nbin_plot` None; `recenter_ld_prior`, `recenter_spotcon_prior` True; `interp` False; the dynesty (`run_nlive` to `run_pfrac`, `dynesty_*`), NUTS (`exoplanet_first`, `tune`, `draws`, `chains`, `target_accept`) and GP (`kernel_inputs`, `kernel_class`, `GP_package`) keys | the Eureka! demo values, as G395H: off, or not read by an emcee fit with fixed limb darkening and no spot model |
 | 5 | Start trim | 1800 s from the first integration (23 integrations on WASP-39b F322W2), no end trim | decided ("Where a setting comes from"). W removes the first 100 integrations (F322W2) and 75 at each end (F444W). Pilot, a 30 min trim: +6.3, 10.0, +36.5 |
-| 5 | Spot crossings | masked in time from each visit's `spot_windows` (so far HD 189733b F322W2: Fu et al. 2024 analysis D's integrations 6500-7200, BMJD_TDB 59820.936584-59820.953207, "Light curves") | L ("Light curves"), which also names WASP-80b F444W, whose window is not yet in `targets.toml`; W F444W fits three spots (`fleck_tr`) |
+| 5 | Spot crossings | masked in time from each visit's `spot_windows` (so far HD 189733b F322W2: Fu et al. 2024 analysis D's integrations 6500-7200, BMJD_TDB 59820.936584-59820.953207, "Light curves") | L ("Light curves"), which also gives the WASP-80b F444W windows; W F444W fits three spots (`fleck_tr`) |
 
 A setting that follows an established default (Eureka!'s, or a published control file's) is accepted as it is.
 Unmeasured: `bg_thresh` [5,5] and `window_len` 13 against E's [7,7] and 7, and leaving out W's trace terms.

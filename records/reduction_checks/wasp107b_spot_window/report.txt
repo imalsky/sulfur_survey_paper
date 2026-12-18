@@ -1,44 +1,50 @@
 WASP-107b G395H (program 1224 obs 3) spot-crossing window from the Sing et al. 2024 white-light record
-Files: spot_window.py (script), run.log (its output), results.csv (every detector x filter width x threshold).
+Files: spot_window.py (script), run.log (its output), results.csv (every detector x orbit x filter width x threshold).
 Data: data/published_spectra/raw/zenodo_10891400/Sing_2024_Fig1_WASP107b_white_light_curve_data.csv
   1227 integrations (paper: 1230), cadence 18.961 s, 6.457 h, no gaps; time stamps are the integration times (BJD_TDB).
 
-METHOD (each detector separately)
-  batman quadratic-LD transit, period fixed 5.7214875 d (targets.toml; the period does not matter for one transit),
-  free t0, rp/rs, a/rs, inc, q1, q2, linear baseline. Fit 0: all points. Gaussian filter (sigma 10 integrations = 190 s) on the
-  residual; scatter = std of the smoothed residual over in-transit points (T14 2.739 h); window = contiguous stretch around the
-  maximum of the smoothed residual in 0-1.4 h after mid-transit above 2x scatter. Fit 1 (the one iteration): refit with that
-  window +-5 integrations masked and left out of the scatter; the window from fit 1 is final.
-  Combined window = overlap of the NRS1 and NRS2 stretches (both detectors above threshold).
+METHOD: the survey's spot-window rule, the same for every visit (records/reduction_checks/wasp80b_spot_window applies it
+to WASP-80b). Each detector separately:
+  1. batman quadratic-LD transit, period fixed 5.7214875 d, rp/rs, q1, q2 and a linear baseline free;
+  2. residual smoothed by a Gaussian filter, sigma 190 s;
+  3. threshold 1.5 x the std of the smoothed residual out of transit (more than 0.01 d beyond first and fourth contact of
+     the fit), in the seed pass and the final pass alike;
+  4. every run above threshold inside the transit;
+  5. one refit with those runs +-95 s (5 integrations) masked, then the final runs at the same threshold;
+  6. edges halfway between integrations.
+  The visit's window is where both detectors are above threshold, overlap by overlap (they share the time stamps).
+  Orbit run both ways: free (tm, a/rs, inc), and fixed to the catalogue orbit of targets.toml (tc from its t0 and period,
+  a/rs 18.164, inc 89.57). Sing et al.'s own fit (their Extended Data Table 1) is not on disk as text, so the fixed orbit is
+  the catalogue's, not a paper fit as for WASP-80b.
 
-FIT RESULTS (fit 1)  NRS1: tm 2460118.948903, rp 0.1435, a/rs 18.12, inc 89.70, rms 125 ppm
-                     NRS2: tm 2460118.948885, rp 0.1438, a/rs 18.16, inc 89.76, rms 173 ppm
-  Fitted tm agree to 1.5 s; catalogue-predicted tc 2460118.94886 (tm - tc = +3 s).
-  Smoothed scatter 54 ppm (NRS1), 25.5 ppm (NRS2); peak smoothed residual +143 ppm (NRS1), +113 ppm (NRS2): 2.6 and 4.4 x scatter.
-  Mean raw residual in the final per-detector windows: +143 ppm (NRS1, 30 int), +94 ppm (NRS2, 47 int), positive (brightening).
+FIT RESULTS (final pass)
+  free:  NRS1 tm 60118.448895 BMJD_TDB, a/rs 18.05, inc 89.55, rms 122 ppm; NRS2 tm 60118.448884, a/rs 18.13, inc 89.68,
+         rms 173 ppm. Out-of-transit smoothed scatter 38.0 ppm (NRS1), 46.0 ppm (NRS2).
+  fixed: rms 127 ppm (NRS1), 176 ppm (NRS2); out-of-transit scatter 39.1, 46.9 ppm.
 
-WINDOW, filter sigma 10 integrations (BMJD = BJD_TDB - 2400000.5; times are integration stamps, first/last integration kept)
-  threshold  NRS1 integ.  NRS2 integ.  combined overlap (integ.)  BMJD_TDB                  min   h after tm       union (min)
-  1.5x       800-856      784-843      800-843 (44)               60118.457274-60118.466711 13.6  +0.20 to +0.43   22.8
-  2x         820-849      794-840      820-840 (21)               60118.461664-60118.466053  6.3  +0.31 to +0.41   17.4
-  3x         none         802-834      none in NRS1               -                          -    -                -
-  BJD_TDB at 2x: 2460118.961664 - 2460118.966053. Peak of the smoothed residual: NRS1 143 ppm, NRS2 113 ppm (sigma 10).
-  Sensitivity to the filter width at 2x (results.csv): sigma 5 -> NRS1 25 int, NRS2 33 int; sigma 20 -> NRS1 44, NRS2 63.
-  At 3x only NRS2 crosses (33 int, 10 min); NRS1 (peak 2.6 x scatter) does not. The 6-minute 2x window is a lower bound.
+WINDOW, 190 s filter, 1.5x (BMJD = BJD_TDB - 2400000.5; edges halfway between integrations)
+  orbit  NRS1 runs                 NRS2 runs                 overlap (integ.)  BMJD_TDB                 h after mean tm
+  free   784-866, 939-976          800-836                   800-836 (37)      60118.457165-60118.465285  +0.199 to +0.393
+  fixed  535-592, 778-858, 928-980 540-597, 780-834, 925-977 540-592 (53)      60118.400107-60118.411738  -1.170 to -0.891
+                                                             780-834 (55)      60118.452776-60118.464846  +0.094 to +0.384
+                                                             928-977 (50)      60118.485255-60118.496228  +0.873 to +1.137
+  The orbits differ by more than one integration. The fixed (catalogue) orbit leaves a matched pair of runs near -1.0 h
+  and +1.0 h in both detectors (peaks 280-370 ppm), near second and third contact: a mismatch of the transit shape, not a
+  spot. The free orbit fits both detectors better (rms 122 against 127 ppm, 173 against 176 ppm) and leaves one
+  crossing, the one Sing et al. describe.
+  The window this replaces (integrations 800-843, BMJD_TDB 60118.457165-60118.466821) came from a single stretch around the
+  maximum with a 2x seed and the scatter taken in transit. NRS2 now sets the end (836).
 
 CHECKS
-  Sing et al.: "shortly after mid-transit" -> window at +0.2 to +0.4 h (12-26 min) after the fitted mid-transit, inside
+  Sing et al.: "shortly after mid-transit" -> window at +0.20 to +0.39 h after the fitted mid-transit, inside
   T14/2 = 1.37 h: consistent. Their residual in the spotted region (Extended Data Fig. 2) is not tabulated, so only the
-  words were compared. Cadence 18.96 s: 2x window = 21 integrations (20 intervals, 6.3 min), 1.5x = 44.
-  Caveat: the crossing is weak (about 100-150 ppm, rms of one integration is 125-173 ppm). Red noise of +-50-80 ppm at other
-  times (e.g. +70 ppm near -2.5 h in NRS1, before transit) is comparable, so the edges move by 10-20 min with the
-  threshold or filter width; the centre stays at +0.3 to +0.4 h. The paper reports masking and spot-fitting agree, so the
-  spectrum is insensitive to the exact edges.
+  words were compared. The crossing is weak (peak smoothed residual 166 ppm NRS1, 112 ppm NRS2); the paper reports that
+  masking and spot-fitting agree, so the spectrum is insensitive to the exact edges.
   Citation (Nature 630, 831; arXiv:2405.11027): the paper text carries no journal volume; volume, page and arXiv number are
   confirmed by the references of ahrer26.txt, calamari26.txt, krishnamurthy.txt and so2_shoreline.txt in records/planet_papers/pdf.
 
 SOSS visit 1201/8: this record is the NIRSpec G395H visit (program 1224) only and says nothing about it; the SOSS crossing
   comes from Murphy et al.
 
-TARGETS.TOML LINE (2x overlap, as specified; for a wider mask replace start/end by 60118.457274 / 60118.466711, the 1.5x window)
-spot_windows = [{start_bmjd = 60118.461664, end_bmjd = 60118.466053, source = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), Methods 'Stellar Spot Crossing': a spot crossing shortly after mid-transit in both NRS1 and NRS2, masked in their transit fits (their window is not given); window set here from their white-light record (Zenodo 10891400) as the stretch after the fitted mid-transit where the Gaussian-smoothed residual of both detectors exceeds 2x the scatter, records/reduction_checks/wasp107b_spot_window"}]
+TARGETS.TOML LINE (free orbit)
+spot_windows = [{start_bmjd = 60118.457165, end_bmjd = 60118.465285, source = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), Methods 'Stellar Spot Crossing': a spot crossing shortly after mid-transit in both NRS1 and NRS2, masked in their transit fits (their window is not given); window set here from their white-light record (Zenodo 10891400) by the survey's spot-window rule (190 s smoothed residual above 1.5x its out-of-transit scatter, one refit, free orbit) where both detectors are above threshold: integrations 800-836, +0.20 to +0.39 h after mid-transit (records/reduction_checks/wasp107b_spot_window)"}]

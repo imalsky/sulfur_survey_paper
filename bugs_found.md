@@ -224,6 +224,10 @@ The driver is not edited while the queue runs; each product is checked by hand f
 
 ## Records
 
+- **The spot-window scripts used two versions of the rule, and a threshold the spot inflates** [M, outside
+  review]: WASP-107b seeded at 2x with a free orbit, WASP-80b at 1.5x with a fixed orbit, both with the
+  in-transit scatter, and the WASP-80b overlap code could report a run seen in one curve only. Fixed: one rule
+  for both scripts, out-of-transit scatter; WASP-107b's window ends 2.2 min earlier (800-836, not 800-843).
   - **`notes.md` "Outside reviews: field audits" "NIRISS SOSS and MIRI LRS audit"** says the public timing
     controls on WASP-39b and HAT-P-12b MIRI skip dark and flat. Their files run both: `skip_dark_current False`
     and `skip_flat_field False` (in `records/reduction_recipe_notes/public_control_files/TTV_JWST_paper/LC/data/`:

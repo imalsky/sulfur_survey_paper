@@ -1832,6 +1832,18 @@ Contents from each record's page or description only [I].
 
 ### Outside reviews: reductions
 
+#### Spot windows of WASP-80b and WASP-107b (Codex, sol, high; acted on in this commit)
+
+- The threshold's scatter measured in transit is raised by the spot itself (WASP-80b MIRI 71 against 28 ppm out
+  of transit), so one spot was missed. REAL: the rule now uses the out-of-transit scatter in both passes.
+- The WASP-80b F444W grism window held only the core of the crossing; the paper locates the spot with F210M.
+  REAL: the window now comes from the F210M record.
+- WASP-107b and WASP-80b used different seeds and orbits; the overlap code could report a run seen in one curve
+  only, or bridge a gap. REAL: one rule, free orbit, true overlaps only (`records/reduction_checks/
+  wasp107b_spot_window/`, `wasp80b_spot_window/`).
+- The MIRI fleck footprint used the control file's starting contrast. REAL, cross-check only: it now uses the
+  paper's 0.970, and the plain footprint (independent of contrast) is the cross-check.
+
 #### Driver with per-detector white-light fits and listed tilt events (code of `c34136a`; acted on in `7ed5379`)
 
 - Screens blind in the first 30 and last 29 integrations (59 of 465 on WASP-39b), within 30 of a listed event,
@@ -2587,8 +2599,8 @@ NIRCam (all OPEN under todo item 2 unless marked):
   -0.0005947 to +0.0068871; Fu Analysis D integrations 6500-7200 [I]. Rule SETTLED (`methods.md` "Light curves");
   which window is used is not recorded, and `targets.toml` has no entry yet. No crossing is published for F444W.
 - WASP-80b F444W crossing: no numerical window is published; the Eureka! fit has three spots at 18.3, 38.5 and
-  60.1 deg longitude [I]. The audit proposed a window from F210M. SETTLED otherwise: the window comes from the
-  white-light residuals (`extensive_methods.md` "Light curves").
+  60.1 deg longitude [I]. The audit proposed a window from F210M. SETTLED: the window comes from the paper's
+  F210M white-light record, the paper's own source of the spot times (`extensive_methods.md` "Light curves").
 - The audit warned that its driver's own white fitter ignored `manual_clip`. Now the white fit is Eureka!'s
   (`extensive_methods.md` "Orbit") and `reduce.py` sets `manual_clip` for tilt events; no start trim is coded yet,
   so whether a trim reaches the white fit is untested: OPEN, todo item 2.

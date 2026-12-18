@@ -7,14 +7,18 @@ Writes OUT_DIR/results.csv (residual windows, every light curve x filter width x
 OUT_DIR/footprint.csv (fleck footprint of each fixed spot); prints the log.
 
 Two derivations, each from the published record only:
-A. Residual window (the WASP-107b rule, records/reduction_checks/wasp107b_spot_window): batman fit of the published
-   white light curve, Gaussian-smoothed residual, every contiguous in-transit run above K x scatter (scatter = std of
-   the smoothed residual in transit outside the runs +- PAD), one refit with the fit-0 runs masked. Filter width in
-   seconds (190 s, the WASP-107b width), so that it does not depend on the cadence. The orbit is fitted free, as for
-   WASP-107b, and fixed to the record's joint-fit ephemeris (Triantafillides et al. Sec. 3.6, with the spots masked).
-B. Fleck footprint: the record's fixed spots (the maximum-probability values of their broadband fits, held fixed in
-   their spectral fits), evaluated as Eureka! 1.4 does (fleck fast mode, rotation period 3650000 d, time_ref 0, stellar
-   inclination 90 deg, real BMJD_TDB time stamps): the window is where the spotted model differs from the spotless one.
+A. Residual window, the survey's rule (the same for every visit; records/reduction_checks/wasp107b_spot_window applies
+   it to WASP-107b): batman fit of the published white light curve (transit and the record's own baseline);
+   Gaussian-smoothed residual, sigma 190 s; threshold 1.5 x the std of the smoothed residual out of transit (more than
+   0.01 d beyond first and fourth contact of the fit), in the seed pass and the final pass alike; every in-transit run
+   above it; one refit with those runs (+- 95 s) masked, then the final runs at the same threshold; edges halfway
+   between integrations. Orbit free, and fixed to the record's joint-fit ephemeris (Triantafillides et al. Sec. 3.6,
+   with the spots masked). F444W takes its window from the simultaneous F210M photometry, as the paper does
+   (Sec. 3.5); the grism curve is a cross-check only. MIRI uses its own white light curve.
+B. Fleck footprint (a cross-check): the record's fixed spots (the maximum-probability values of their broadband fits,
+   held fixed in their spectral fits), evaluated as Eureka! 1.4 does (fleck fast mode, rotation period 3650000 d,
+   time_ref 0, stellar inclination 90 deg, real BMJD_TDB time stamps): the window is where the spotted model differs
+   from the spotless one.
 """
 
 import sys
@@ -34,12 +38,14 @@ REC, ECF, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 PER, T0, INC, A_RS = 3.06785192079346, 56486.92500202, 88.985, 12.65
 SIG_S = [95.0, 190.0, 380.0]  # Gaussian filter sigma in seconds; 190 s is the WASP-107b width (10 x 18.96 s)
 SIG_MAIN = 190.0
-KS = [1.5, 2.0, 3.0]  # thresholds, x scatter; targets.toml adopted 1.5 for WASP-107b
+KS = [1.5, 2.0, 3.0]  # thresholds, x the out-of-transit scatter; 1.5 is the rule's
+K_MAIN = 1.5
 PAD_S = 95.0  # seconds added each side of a run when masking for the refit (WASP-107b: 5 x 18.96 s)
+OOT_D = 0.01  # out of transit: more than this (days) beyond first and fourth contact
 SPOT_ROT_D = 3650000.0  # Eureka! 1.4 AstroModel default when spotrot is not given (fleck fast mode)
 FINE_S = 1.0  # time step of the footprint grid, seconds
 
-# Fixed spots and contrasts of the record's spectral fits (25105532 epf files), (rad, lat, lon)
+# Fixed spots of the record's spectral fits (25105532 epf files), (rad, lat, lon), and the contrast used here
 SPOTS = {
     "F444W": dict(
         epf="F444W_ECFs/S5_WASP80b_transit_F444W_Arnold_withSpots_fitpar.epf",
@@ -50,6 +56,7 @@ SPOTS = {
         ],
         rp=0.1708,
         con=0.9803233412690399,
+        con_src="the epf's starting value (the paper's fitted broadband value is 0.9798, Sec. 3.7.2)",
         u_white=[0.14, 0.23],  # F444W_ECFs/broadband/S5_WASP80b_transit_LW+SW_F444W_fitpar_LUpriors.epf, quadratic
     ),
     "MIRI": dict(
@@ -60,7 +67,8 @@ SPOTS = {
             (0.04694262811415624, -13.470782054260514, 43.488320462179345),
         ],
         rp=0.17114,
-        con=0.7657588507122237,
+        con=0.970,
+        con_src="the paper's fitted value (Sec. 3.8.1), not the epf's starting value 0.76576",
         u_white=[0.042, 0.149],  # the same epf, quadratic
     ),
 }
@@ -172,6 +180,11 @@ def edges(t, i0, i1):
     return lo, hi
 
 
+def fmt(t, rr, tm):
+    """Runs as 'i0-i1 (+h..+h)' relative to tm."""
+    return ", ".join(f"{a}-{b} ({(t[a] - tm) * 24:+.3f}..{(t[b] - tm) * 24:+.3f} h)" for a, b in rr) or "none"
+
+
 rows = []
 lcs = load()
 final = {}
@@ -189,44 +202,30 @@ for name, visit, t, f, e, ks, base in lcs:
         orbit = "free" if free else "fixed"
         rr = []
         pv = None
-        # Fit 0 and fit 1 are the rule (as for WASP-107b); fits 2-3 repeat the refit only to show whether the edges
-        # settle.
-        for it in range(4):  # each refit starts from the previous fit
+        for it in range(
+            2
+        ):  # fit 0: the seed; fit 1: the seed runs (+pad) masked, the final runs; refit starts at fit 0
             keep = keep0 & ~runmask(len(t), rr, pad)
             par, mod, pv = fit(t, f, e, keep, tc, base, free, pv)
             res = f - mod
             T14 = t14_h(par["rp"], par["a"], par["inc"]) / 24
             inside = keep0 & (np.abs(t - par["tm"]) < T14 / 2)
-            oot = keep0 & (np.abs(t - par["tm"]) > T14 / 2 + 0.01)
+            oot = keep0 & (np.abs(t - par["tm"]) > T14 / 2 + OOT_D)
             s = gaussian_filter1d(res, SIG_MAIN / cad)
-            clean = inside & ~runmask(len(t), rr, pad)
-            sg = np.std(s[clean])
+            so = np.std(s[oot])
+            si = np.std(s[inside & ~runmask(len(t), rr, pad)])  # the old rule's scatter, printed for comparison only
             white = np.std(res[keep]) / np.sqrt(2 * np.sqrt(np.pi) * SIG_MAIN / cad)  # white noise after the filter
-            new = runs(s, inside, 1.5 * sg)
-            tag = "rule" if it < 2 else "sensitivity only"
+            rr = runs(s, inside, K_MAIN * so)
             print(
-                f"  {orbit} orbit, fit {it} ({tag}): tm {par['tm']:.6f} ({(par['tm'] - tc) * 86400:+.0f} s from tc) "
+                f"  {orbit} orbit, fit {it}: tm {par['tm']:.6f} ({(par['tm'] - tc) * 86400:+.0f} s from tc) "
                 f"a {par['a']:.2f} inc {par['inc']:.2f} rp {par['rp']:.4f}; rms {np.std(res[keep]) * 1e6:.0f} ppm; "
-                f"smoothed scatter in transit {sg * 1e6:.1f}, out of transit {np.std(s[oot]) * 1e6:.1f}, white "
-                f"{white * 1e6:.1f} ppm; 1.5x runs (h after tm) "
-                + ", ".join(f"{(t[a] - par['tm']) * 24:+.3f}..{(t[b] - par['tm']) * 24:+.3f}" for a, b in new)
+                f"smoothed scatter out of transit {so * 1e6:.1f} ({oot.sum()} pts; in transit {si * 1e6:.1f}, white "
+                f"{white * 1e6:.1f}) ppm; runs above {K_MAIN * so * 1e6:.0f} ppm: {fmt(t, rr, par['tm'])}"
             )
-            if it == 1:
-                adopted = dict(res=res, par=par, T14=T14, inside=inside, rr=rr, sg=sg)
-                so = np.std(s[oot])  # sensitivity: the cut from the out-of-transit scatter, which no spot can inflate
-                print(
-                    f"    fit 1 with the cut at 1.5 x the out-of-transit scatter ({1.5 * so * 1e6:.0f} ppm): runs "
-                    + ", ".join(
-                        f"{a}-{b} ({(t[a] - par['tm']) * 24:+.3f}..{(t[b] - par['tm']) * 24:+.3f} h)"
-                        for a, b in runs(s, inside, 1.5 * so)
-                    )
-                )
-            rr = new
-        res, par, T14, inside, rr = (adopted[k] for k in ("res", "par", "T14", "inside", "rr"))
-        final[(name, orbit)] = dict(t=t, res=res, tm=par["tm"], T14=T14, inside=inside, sg=adopted["sg"], cad=cad)
+        final[(name, orbit)] = dict(t=t, tm=par["tm"], T14=T14, inside=inside, so=so, cad=cad, rr=rr)
         for sig in SIG_S:
             ss = gaussian_filter1d(res, sig / cad)
-            sgs = np.std(ss[inside & ~runmask(len(t), rr, pad)])
+            sgs = np.std(ss[oot])
             for k in KS:
                 for i0, i1 in runs(ss, inside, k * sgs):
                     lo, hi = edges(t, i0, i1)
@@ -237,7 +236,7 @@ for name, visit, t, f, e, ks, base in lcs:
                             orbit=orbit,
                             sigma_s=sig,
                             k=k,
-                            scatter_ppm=sgs * 1e6,
+                            scatter_oot_ppm=sgs * 1e6,
                             i0=i0,
                             i1=i1,
                             n_int=i1 - i0 + 1,
@@ -265,7 +264,7 @@ print(
             "orbit",
             "sigma_s",
             "k",
-            "scatter_ppm",
+            "scatter_oot_ppm",
             "i0",
             "i1",
             "n_int",
@@ -294,7 +293,7 @@ for visit, (name, _, t, *_rest) in zip(["F444W", "MIRI"], [lcs[0], lcs[2]]):
     rot_deg = 360 * (tc / SPOT_ROT_D % 1)
     print(
         f"{visit}: tc {tc:.6f}; Eureka!'s 3650000 d rotation turns the spots {rot_deg:.2f} deg at this epoch; "
-        f"T14 {t14_h(S['rp'], A_RS, INC):.4f} h (rp {S['rp']})"
+        f"T14 {t14_h(S['rp'], A_RS, INC):.4f} h (rp {S['rp']}); spot contrast {S['con']:.4f}, {S['con_src']}"
     )
 
     def lc(sp):
@@ -346,47 +345,62 @@ for visit, (name, _, t, *_rest) in zip(["F444W", "MIRI"], [lcs[0], lcs[2]]):
         f"+{t23_h(S['rp'], A_RS, INC) / 2:.3f} h"
     )
     # Like for like with the residual rule: the noise-free fleck signal on the light curve's own time stamps, with the
-    # record's white-light limb darkening, smoothed by the same 190 s filter and cut at the same 1.5 x scatter.
-    Fr = final[(name, "fixed")]
+    # record's white-light limb darkening, smoothed by the same 190 s filter and cut at the same 1.5 x the light curve's
+    # out-of-transit scatter (each orbit's).
     pl.u = S["u_white"]
     star_w = fleck.Star(spot_contrast=S["con"], u_ld=pl.u, rotation_period=SPOT_ROT_D)
     sp = np.array(S["spots"])
-    Lr = star_w.light_curve(
-        sp[:, 2:3] * u.deg, sp[:, 1:2] * u.deg, sp[:, 0:1], 90 * u.deg, planet=pl, times=Fr["t"], fast=True
-    ).flatten()
-    dr = Lr - (batman.TransitModel(pl, Fr["t"]).light_curve(pl) - (1 - Lr[0]))
-    sm = gaussian_filter1d(dr, SIG_MAIN / Fr["cad"])
-    thr = 1.5 * Fr["sg"]
-    print(
-        f"  thresholded footprint ({name} time stamps, limb darkening {S['u_white']}, 190 s filter, cut "
-        f"{thr * 1e6:.0f} ppm = 1.5 x the adopted fixed-orbit scatter; smoothed peak {sm.max() * 1e6:.0f} ppm):"
-    )
-    for a, b in runs(sm, Fr["inside"], thr):
-        lo, hi = edges(Fr["t"], a, b)
+    for orbit in ("free", "fixed"):
+        Fr = final[(name, orbit)]
+        Lr = star_w.light_curve(
+            sp[:, 2:3] * u.deg, sp[:, 1:2] * u.deg, sp[:, 0:1], 90 * u.deg, planet=pl, times=Fr["t"], fast=True
+        ).flatten()
+        dr = Lr - (batman.TransitModel(pl, Fr["t"]).light_curve(pl) - (1 - Lr[0]))
+        sm = gaussian_filter1d(dr, SIG_MAIN / Fr["cad"])
+        thr = K_MAIN * Fr["so"]
         print(
-            f"    integrations {a}-{b}, {(lo - tc) * 24:+.3f} to {(hi - tc) * 24:+.3f} h after tc, BMJD_TDB "
-            f"{lo:.6f}-{hi:.6f}, {(hi - lo) * 1440:.1f} min"
+            f"  thresholded footprint ({name} time stamps, limb darkening {S['u_white']}, 190 s filter, cut "
+            f"{thr * 1e6:.0f} ppm = 1.5 x the {orbit}-orbit out-of-transit scatter; smoothed peak "
+            f"{sm.max() * 1e6:.0f} ppm): "
+            + (
+                "; ".join(
+                    f"integrations {a}-{b}, {(edges(Fr['t'], a, b)[0] - tc) * 24:+.3f} to "
+                    f"{(edges(Fr['t'], a, b)[1] - tc) * 24:+.3f} h after tc"
+                    for a, b in runs(sm, Fr["inside"], thr)
+                )
+                or "none"
+            )
         )
 pd.DataFrame(fp_rows).to_csv(OUT + "/footprint.csv", index=False)
 
-# Summary at the main width and threshold (190 s, 1.5x), orbit fixed to the record's ephemeris. F444W: the overlap of
-# the grism and F210M runs (both above, as NRS1 and NRS2 for WASP-107b); MIRI: its one light curve.
-print("\n== Windows at 190 s, 1.5x, orbit fixed to the record ephemeris (edges halfway between integrations) ==")
-for visit, names, rp in (("F444W", ["F444W_grism", "F210M_phot"], 0.1708), ("MIRI", ["MIRI_white"], 0.17114)):
-    sel = df[(df.sigma_s == SIG_MAIN) & (df.k == 1.5) & (df.orbit == "fixed") & df.lc.isin(names)]
-    F = final[(names[0], "fixed")]
-    t, tm, T14 = F["t"], F["tm"], F["T14"] * 24
-    for _, a in sel[sel.lc == names[0]].iterrows():
-        i0, i1 = int(a.i0), int(a.i1)
-        for nm in names[1:]:
-            b = sel[(sel.lc == nm) & (sel.i1 >= i0) & (sel.i0 <= i1)]
-            if b.empty:
-                print(f"{visit}: run {i0}-{i1} has no counterpart in {nm}")
-                continue
-            i0, i1 = max(i0, int(b.i0.min())), min(i1, int(b.i1.max()))
-        lo, hi = edges(t, i0, i1)
-        print(
-            f"{visit}: integrations {i0}-{i1} ({i1 - i0 + 1}), BMJD_TDB {lo:.6f}-{hi:.6f}, "
-            f"{(lo - tm) * 24:+.3f} to {(hi - tm) * 24:+.3f} h after tm, {(hi - lo) * 1440:.1f} min = "
-            f"{(hi - lo) * 24 / T14 * 100:.0f} % of T14 {T14:.3f} h; egress starts at +{t23_h(rp, A_RS, INC) / 2:.3f} h"
-        )
+# The windows at the rule's width and threshold (190 s, 1.5x). F444W: the F210M runs, as the paper does (Sec. 3.5); the
+# grism runs are printed as a cross-check (the two share their integrations: same count, time stamps within 0.2 s).
+# MIRI: its own light curve.
+print(f"\n== Windows at {SIG_MAIN:.0f} s, {K_MAIN}x (edges halfway between integrations) ==")
+for visit, name, check, rp in (("F444W", "F210M_phot", "F444W_grism", 0.1708), ("MIRI", "MIRI_white", None, 0.17114)):
+    win = {}
+    for orbit in ("free", "fixed"):
+        F = final[(name, orbit)]
+        t, tm, T14 = F["t"], F["tm"], F["T14"] * 24
+        win[orbit] = F["rr"]
+        print(f"{visit} from {name}, {orbit} orbit (tm {tm:.6f} BMJD_TDB):")
+        for i0, i1 in F["rr"]:
+            lo, hi = edges(t, i0, i1)
+            print(
+                f"  integrations {i0}-{i1} ({i1 - i0 + 1}), BMJD_TDB {lo:.6f}-{hi:.6f}, "
+                f"{(lo - tm) * 24:+.3f} to {(hi - tm) * 24:+.3f} h after tm, {(hi - lo) * 1440:.1f} min = "
+                f"{(hi - lo) * 24 / T14 * 100:.0f} % of T14 {T14:.3f} h; egress starts at "
+                f"+{t23_h(rp, A_RS, INC) / 2:.3f} h"
+            )
+        if not F["rr"]:
+            print("  none")
+        if check is not None:
+            C = final[(check, orbit)]
+            print(f"  cross-check, {check} runs: {fmt(C['t'], C['rr'], tm)} (h after the {name} tm)")
+    same = len(win["free"]) == len(win["fixed"]) and all(
+        abs(p[0] - q[0]) <= 1 and abs(p[1] - q[1]) <= 1 for p, q in zip(win["free"], win["fixed"])
+    )
+    print(
+        f"{visit} free and fixed orbit: "
+        + ("every edge within one integration" if same else "differ by more than one integration (or a run)")
+    )

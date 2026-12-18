@@ -180,9 +180,10 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - An outlier bin is listed but never dropped, in the reduction and in the fit.
 - A spot crossing is masked in time, never modelled: HD 189733b F322W2, HAT-P-12b SOSS, WASP-107b G395H,
   WASP-80b F444W and WASP-80b MIRI. The window comes from the paper on that visit and is listed with its source.
-  Where the paper names a crossing but gives no window, it is set from the published white-light record
-  (WASP-107b G395H) or, with no record (WASP-80b MIRI), from the residuals of our own white-light fit, by one rule
-  written before that visit is run.
+  Where the paper names a crossing but gives no window, it is set from the paper's published white-light record
+  (WASP-107b G395H; WASP-80b F444W from its simultaneous F210M photometry; WASP-80b MIRI) by one rule: the
+  residual smoothed over 190 s above 1.5 times its out-of-transit scatter, one refit with those runs masked,
+  free orbit, every run inside the transit kept.
 - A mirror tilt gets a constant flux offset, and the affected integrations are removed, only where a paper
   identified the event. As in the papers, each visit's white-light residuals and trace width are looked at; a
   screen of the residuals stops a visit for inspection above 7 (white_fit.py), and no step is fitted that a paper

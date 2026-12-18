@@ -419,9 +419,9 @@ rp_rs = 0.1462
 teff = 4425
 logg = 4.633
 feh = 0.02
-# Spot window: integrations 800-843 of the Sing et al. record (the 1.5x window of
-# records/reduction_checks/wasp107b_spot_window/report.txt), with its edges halfway between integrations.
-spot_windows = [{start_bmjd = 60118.457165, end_bmjd = 60118.466821, source = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), Methods 'Stellar Spot Crossing': a spot crossing shortly after mid-transit in both NRS1 and NRS2, masked in their transit fits (their window is not given); window set here from their white-light record (Zenodo 10891400) as the stretch after the fitted mid-transit where the Gaussian-smoothed residual of both detectors exceeds 1.5x the scatter: integrations 800-843, 0.20-0.43 h after mid-transit (records/reduction_checks/wasp107b_spot_window)"}]
+# Spot window: integrations 800-836 of the Sing et al. record (records/reduction_checks/wasp107b_spot_window/run.log),
+# by the survey's spot-window rule, edges halfway between integrations.
+spot_windows = [{start_bmjd = 60118.457165, end_bmjd = 60118.465285, source = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), Methods 'Stellar Spot Crossing': a spot crossing shortly after mid-transit in both NRS1 and NRS2, masked in their transit fits (their window is not given); window set here from their white-light record (Zenodo 10891400) by the survey's spot-window rule (190 s smoothed residual above 1.5x its out-of-transit scatter, one refit, free orbit) where both detectors are above threshold: integrations 800-836, +0.20 to +0.39 h after mid-transit (records/reduction_checks/wasp107b_spot_window)"}]
 pub_label = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), FIREFLy"
 [WASP-107b_G395H.nrs1]
 pub_file = "data/published_spectra/pass_bar_references/WASP-107b/G395H_NRS1_Sing.csv"
@@ -554,6 +554,7 @@ pub_file = "data/published_spectra/pass_bar_references/WASP-80b/F322W2_Triantafi
 planet = "WASP-80b"
 program = "1185"
 obs = 103
+spot_windows = [{start_bmjd = 60223.553942, end_bmjd = 60223.557841, source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.5: occulted spot before egress, located with the simultaneous F210M photometry (no times given); window set here from their F210M white-light record (Zenodo 24953069) by the survey's spot-window rule (190 s smoothed residual above 1.5x its out-of-transit scatter, one refit, free orbit): integrations 321-330, -0.35 to -0.26 h after mid-transit (records/reduction_checks/wasp80b_spot_window)"}, {start_bmjd = 60223.567978, end_bmjd = 60223.604626, source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.5: as above, integrations 357-450, -0.02 to +0.86 h after mid-transit (records/reduction_checks/wasp80b_spot_window)"}]
 mode = "F444W"
 period = 3.06785234
 t0_bjd = 2456487.425006
@@ -693,6 +694,7 @@ pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke
 planet = "WASP-80b"
 program = "1177"
 obs = 1
+spot_windows = [{start_bmjd = 59846.202213, end_bmjd = 59846.207459, source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.5 and 3.8.1: three occulted spots in the MIRI LRS broadband light curve (no times given); window set here from their MIRI white-light record (Zenodo 24953069) by the survey's spot-window rule (190 s smoothed residual above 1.5x its out-of-transit scatter, one refit, free orbit): integrations 2232-2326, -0.50 to -0.37 h after mid-transit (records/reduction_checks/wasp80b_spot_window)"}, {start_bmjd = 59846.227504, end_bmjd = 59846.255334, source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.5 and 3.8.1: as above, integrations 2690-3193, +0.11 to +0.78 h after mid-transit (records/reduction_checks/wasp80b_spot_window)"}]
 mode = "MIRI_LRS"
 period = 3.06785234
 t0_bjd = 2456487.425006
