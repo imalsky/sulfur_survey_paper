@@ -112,7 +112,7 @@ show the named fixes].
   [M, CONFIRMED by an outside review: Eureka!'s `wave_input` reader fails on TOI-1130b order 2's one-bin
   grid]: the queued target would have stopped at Stage 4. Such a detector now skips the published-grid Stage 4-5,
   `compare.json` names its science file under `not_compared`, and the builder refuses that file. No product used
-  either: the visit had not run. Fixed in the commit after 4383f7e.
+  either: the visit had not run. Fixed in c503669.
 
 ## Driver and spec builder: open
 

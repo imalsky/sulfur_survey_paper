@@ -2145,6 +2145,25 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
   pipeline offsets of tens of ppm; no case for a looser bar. SETTLED: NGTS-2b is compared with the Tiberius
   spectrum (`extensive_methods.md` "Where a setting comes from").
 
+#### Visit-audit settings batch (`d642ff6..4383f7e`; no review file saved)
+
+- TOI-1130b SOSS order 2 (one published bin) would stop at Stage 4: Eureka!'s `wave_input` reader fails on a
+  one-row file. REAL and fixed in `c503669`: a `not_compared` detector runs no published-grid Stage 4-5.
+- The spec builder accepted an uncompared detector's file. REAL and fixed in `c503669`: `compare.json` names the
+  file under `not_compared` and the builder refuses it.
+- `removed_integrations` past the light curve's end clipped fewer integrations, silently. REAL and fixed in
+  `c503669`: refused in `render_s5`.
+- TOI-1130b: one removed integration at the kink is our choice, not the paper's; the white-light statistic peaks
+  (3.1) at integration 237, near the UTC reading (240). REAL, documented; the step's integration is an open
+  decision (todo.md item 20).
+- The tilt test passed with the step origin taken from the start trim alone. REAL and fixed: a removed range
+  that meets the trim is now a test case, and fails under that change.
+- Stale docs (visit-table references of HD 189733b and WASP-80b F322W2, white-light band and SOSS bins rows,
+  tilt-origin wording, a fixed bug still listed open, todo item 1). REAL and fixed in `c503669` and `ef41ae0`.
+- Verified by the review: tilt timing through Eureka!'s clip and step model, both spot windows and the Welbanks
+  clip against their records, HAT-P-1b's values, the four MIRI pins, GJ 3470b's rows 130-140 outside the Stage 3
+  crop, and the F444W band cut.
+
 ### Outside reviews: retrieval
 
 #### Referee report on the survey priors, with its evidence ledger (on the specs of that time)
