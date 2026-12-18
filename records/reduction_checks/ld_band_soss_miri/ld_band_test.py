@@ -6,7 +6,7 @@ https_proxy, so a Stagger or MPS-ATLAS file missing from the data folder fails i
 The G395 and NIRCam test (records/reduction_checks/ld_grids/band_rows*/) on the science and published grids of every
 SOSS and MIRI LRS visit of targets.toml, cut to the mode's fit band. Truth: the nearest Stagger node integrated at full
 resolution over the exact bin (trapezoid, times the throughput). A, the driver: the node averaged over the host's
-MPS-ATLAS row intervals, run through Eureka! 1.4 generate_LD with reduce.py repair_ld_bands. ExoTiC-LD 3.2.1 drops a
+MPS-ATLAS row intervals, run through Eureka! 1.4 generate_LD with ld_repairs.py repair_ld_bands. ExoTiC-LD 3.2.1 drops a
 band outside its first and last throughput sample, so "tp" (ExoTiC-LD on the full node) isolates that term; C holds
 each row over its interval; A_tp and C_tp use the throughput resampled to TP_STEP_AA. Each set gives a depth bias:
 Rp/R* alone fitted to a noise-free batman curve made with the true coefficients, on the targets.toml orbit. Bin error:
@@ -38,12 +38,11 @@ def _driver_module(name: str) -> ModuleType:
     if spec is None or spec.loader is None:
         raise ImportError(f"no driver module {name}")
     module = importlib.util.module_from_spec(spec)
-    sys.modules[name] = module  # reduce.py imports ld_repairs by name
     spec.loader.exec_module(module)
     return module
 
 
-_driver_module("ld_repairs")
+ld_repairs = _driver_module("ld_repairs")
 reduce = _driver_module("reduce")
 prefetch_ld = _driver_module("prefetch_ld")
 
@@ -112,10 +111,10 @@ def coeffs(direc: str, model: tuple, lo: np.ndarray, hi: np.ndarray, mode: str, 
 
 
 def driver_coeffs(model: Path, lo_um: np.ndarray, hi_um: np.ndarray, s: dict) -> np.ndarray:
-    """Quadratic coefficients as Stage 4 computes them: Eureka! 1.4 generate_LD with reduce.py repair_ld_bands."""
+    """Quadratic coefficients as Stage 4 computes them: Eureka! 1.4 generate_LD with ld_repairs.py repair_ld_bands."""
     from eureka.S4_generate_lightcurves import generate_LD  # noqa: PLC0415
 
-    reduce.repair_ld_bands()
+    ld_repairs.repair_ld_bands()
     if s["mode"] == "MIRI_LRS":  # Eureka! 1.4 S3 miri.py sets filter 'LRS'; generate_LD.py builds the mode name
         inst, mode, extra = "miri", "JWST_MIRI_LRS", {"filter": "LRS"}
     else:
@@ -243,7 +242,7 @@ def run_case(case: tuple[str, str, str, str]) -> tuple[str, list[str]]:  # size-
         f"{s['mode']} {target} {det} {grid}: {lo.size} bins {lo[0]:.4f}-{hi[-1]:.4f} um; Stagger node "
         f"{stagger_node(direc, star)}; rows inside 0: {np.sum(n_rows == 0)}, 1: {np.sum(n_rows == 1)}, "
         f"2+: {np.sum(n_rows >= 2)}; largest row distance {guard.max():.4f} um (over the guard: "
-        f"{np.sum(guard > reduce.LD_MAX_ROW_DISTANCE_UM)}); depth {s['rp_rs'] ** 2 * PPM:.0f} ppm\n"
+        f"{np.sum(guard > ld_repairs.LD_MAX_ROW_DISTANCE_UM)}); depth {s['rp_rs'] ** 2 * PPM:.0f} ppm\n"
         f"  A (driver): rms {np.sqrt(np.mean(err_a**2)):.2f} ppm, largest {err_a[j]:+.2f} ppm at "
         f"{0.5 * (lo[j] + hi[j]):.4f} um ({n_rows[j]} rows); largest/error {ratio[i]:+.3f} at "
         f"{0.5 * (lo[i] + hi[i]):.4f} um ({err_a[i]:+.2f} of {sig[i]:.0f} ppm, {n_rows[i]} rows); bins over "

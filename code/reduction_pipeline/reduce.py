@@ -26,7 +26,6 @@ from pathlib import Path
 from typing import NamedTuple
 
 import numpy as np
-from ld_repairs import LD_MAX_ROW_DISTANCE_UM, repair_ld_bands, repair_ld_integration
 
 DRIVER = Path(__file__).resolve().parent
 TEMPLATES = DRIVER / "templates"
@@ -387,6 +386,8 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") 
 
 def check_ld_rows(model: Path, bins: Path) -> None:
     """Refuse a limb-darkening band whose centre has no row of the stellar model within LD_MAX_ROW_DISTANCE_UM."""
+    from ld_repairs import LD_MAX_ROW_DISTANCE_UM  # noqa: PLC0415  (Stage 4 only: see run_stage)
+
     rows = np.loadtxt(model, skiprows=2, usecols=0)
     lo, hi = np.loadtxt(bins, unpack=True, ndmin=2)
     mid = 0.5 * (lo + hi)  # each bin's own band (repair_ld_bands)
@@ -526,6 +527,10 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
         repair_gain_map_cut()
         repair_median_frame_clip()
     if stage == 4:
+        # Imported here, not at the top: the Stage 5 chunks run this file with -I, which leaves its folder off
+        # sys.path.
+        from ld_repairs import repair_ld_bands, repair_ld_integration  # noqa: PLC0415  (see above)
+
         repair_ld_bands()
         repair_ld_integration()
     rec = {"target": target, "detector": det, "stage": stage, "variant": variant}

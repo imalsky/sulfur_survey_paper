@@ -1,6 +1,8 @@
 """Tests of the reduction driver's own arithmetic: the tilt screen, the control files, the chain check, the bar."""
 import json
 import os
+import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -24,6 +26,7 @@ from exotic_ld import StellarLimbDarkening
 from exotic_ld.ld_grids import StellarGrids
 
 import compare
+import ld_repairs
 import prefetch_ld
 import reduce
 import soss_stage123
@@ -776,7 +779,7 @@ def test_limb_darkening_of_a_bin_before_a_gap_is_its_own(tmp_path, monkeypatch):
     shipped_gapped = generate_LD.exotic_ld(meta(*gapped), spec, log)[1]
     shipped_contiguous = generate_LD.exotic_ld(meta(*contiguous), spec, log)
     assert not np.allclose(shipped_gapped[0], [u1_blue, u2], rtol=0, atol=1e-3)  # the band crossed the step
-    reduce.repair_ld_bands()
+    ld_repairs.repair_ld_bands()
     m = meta(*gapped)
     repaired = generate_LD.exotic_ld(m, spec, log)
     assert np.allclose(repaired[1], [[u1_blue, u2], [u1_red, u2]], rtol=0, atol=1e-8)
@@ -823,7 +826,7 @@ def test_limb_darkening_band_is_integrated_whole(tmp_path, monkeypatch):
     exact = np.sum(u * weight) / np.sum(weight)
     monkeypatch.setattr(StellarLimbDarkening, "_integrate_I_mu", StellarLimbDarkening._integrate_I_mu)  # restored
     assert generate_LD.exotic_ld(meta, spec, log)[0][0, 0] - exact > 0.05  # as shipped: 0.4941 against 0.4351
-    reduce.repair_ld_integration()
+    ld_repairs.repair_ld_integration()
     assert generate_LD.exotic_ld(meta, spec, log)[0][0, 0] == pytest.approx(exact, abs=1e-9)
 
 
@@ -1225,3 +1228,10 @@ def test_every_eureka_step_refuses_another_release(tmp_path, monkeypatch):
         reduce.run_s5("No-such-target", "sci")
     with pytest.raises(RuntimeError, match=r"Eureka! 1\.5 is installed"):
         reduce.run_s5_chunk(str(tmp_path), "test_nrs1", "1000")
+
+
+def test_reduce_loads_as_the_stage5_chunks_run_it():
+    """run_s5 starts each chunk as `python -I reduce.py`, with the driver's folder off sys.path."""
+    load = f"import runpy; runpy.run_path({str(reduce.DRIVER / 'reduce.py')!r}, run_name='chunk')"
+    done = subprocess.run([sys.executable, "-I", "-c", load], capture_output=True, text=True, check=False)
+    assert done.returncode == 0, done.stderr

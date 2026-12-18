@@ -40,7 +40,6 @@ PAPER = Path(__file__).resolve().parents[4]
 def _driver_module(name):
     spec = importlib.util.spec_from_file_location(name, PAPER / "code" / "reduction_pipeline" / f"{name}.py")
     m = importlib.util.module_from_spec(spec)
-    sys.modules[name] = m  # reduce.py imports ld_repairs by name
     spec.loader.exec_module(m)
     return m
 

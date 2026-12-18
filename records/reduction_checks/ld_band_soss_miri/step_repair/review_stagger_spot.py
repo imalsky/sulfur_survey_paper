@@ -16,6 +16,7 @@ from exotic_ld.ld_laws import quadratic_ld_law
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[3] / "code" / "reduction_pipeline")]
+import ld_repairs  # noqa: E402
 import prefetch_ld  # noqa: E402
 import reduce  # noqa: E402
 import soss_ld_check as chk  # noqa: E402  (settings and the batman bias)
@@ -33,7 +34,7 @@ tw, tp = st._read_sensitivity_data(mode)
 print("stagger spacing near bin (A):", np.unique(np.round(np.diff(sw[(sw > a - 500) & (sw < b + 500)]), 3))[:8])
 k = np.flatnonzero((w > 8000) & (w < 17000))
 rows = w[k]
-reduce.repair_ld_integration()
+ld_repairs.repair_ld_integration()
 
 
 def fitq(i_mu, m):

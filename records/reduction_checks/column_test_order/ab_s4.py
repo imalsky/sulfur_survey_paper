@@ -19,7 +19,8 @@ import numpy as np
 
 PAPER = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(PAPER / "code/reduction_pipeline"))
-import reduce  # noqa: E402  (the driver's repairs)
+import ld_repairs  # noqa: E402  (the driver's repairs)
+import reduce  # noqa: E402
 from eureka.S4_generate_lightcurves import outliers as outl  # noqa: E402
 from eureka.S4_generate_lightcurves import s4_genLC  # noqa: E402
 
@@ -90,7 +91,7 @@ def clip_stats(pp):
 def census(work, out_path, items):
     """Run both arms of the column test for each TARGET:DET:VARIANT and append one record each to OUT_PATH."""
     reduce.require_repaired_eureka()
-    reduce.repair_ld_bands()
+    ld_repairs.repair_ld_bands()
     for item in items:
         target, det, variant = item.split(":")
         label, ecf_dir = setup(work, target, det, variant, "census")
@@ -138,7 +139,7 @@ def census(work, out_path, items):
 def run(work, arm, target, det, variant):
     """Run full Stage 4 of one visit with the column test applied as shipped (asis) or after masking (premask)."""
     reduce.require_repaired_eureka()
-    reduce.repair_ld_bands()
+    ld_repairs.repair_ld_bands()
     label, ecf_dir = setup(work, target, det, variant, arm)
     if arm == "premask":
         s4_genLC.get_outliers = lambda meta, spec: SHIPPED(meta, premasked(meta, spec))

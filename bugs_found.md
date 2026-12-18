@@ -47,6 +47,14 @@
     parameter file with Eureka!'s own `Parameters` and applies Eureka!'s test. With the fix, the same WASP-96b
     run (1500 steps, 500 burn-in) fits the white light with the orbit held: Rp/R* 0.1209, chain 30.4
     autocorrelation times on Rp/R* (c0 27.5), `check_white` passes. Status: fixed in this commit.
+- **Stage 5 chunks could not load `reduce.py` at commit `91a095b`** [M, CONFIRMED by a run]
+  - **What:** that commit moved the limb-darkening repairs to `ld_repairs.py` and imported it at the top of
+    `reduce.py`. `run_s5` starts each chunk as `python -I reduce.py s5chunk ...`, and `-I` leaves the script's
+    folder off `sys.path`, so the import fails (`No module named 'ld_repairs'`). No test started a chunk.
+  - **Changes a result?** No: no run used that commit (the runs use frozen copies of earlier commits).
+  - **Fix:** `reduce.py` imports `ld_repairs` only in the Stage 4 branch of `run_stage` and in `check_ld_rows`,
+    which run with the folder on the path. `test_reduce_loads_as_the_stage5_chunks_run_it` loads `reduce.py` under
+    `-I` and fails with the top-level import. Status: fixed in the commit after `91a095b`.
 
 Each was fixed before a final result used it [I, as `notes.md` "Outside reviews" records it, the subsection
 named; the commit subjects were checked, and the diffs of `7ed5379`, `bb85740` and vulcan-retrieval `cfd1509`

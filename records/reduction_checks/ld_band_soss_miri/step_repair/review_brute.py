@@ -14,6 +14,7 @@ import numpy as np
 
 P = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(P / "code" / "reduction_pipeline"))
+import ld_repairs  # noqa: E402
 import reduce  # noqa: E402
 from eureka.S4_generate_lightcurves import generate_LD  # noqa: E402
 from exotic_ld import StellarLimbDarkening  # noqa: E402
@@ -84,8 +85,8 @@ cases = [
      None),
     ("MIRI LRS near 7.5", "WASP-39b_MIRI_LRS/mirimage", "pub", 7.5, "miri", {"filter": "LRS"}, "MIRI", None),
 ]
-reduce.repair_ld_bands()
-reduce.repair_ld_integration()
+ld_repairs.repair_ld_bands()
+ld_repairs.repair_ld_integration()
 for name, tgt, var, near, inst, extra, sens, special in cases:
     t, det = tgt.split("/")
     model = IR / t / "ecf" / det / f"s4_{var}" / reduce.LD_MODEL_FILE

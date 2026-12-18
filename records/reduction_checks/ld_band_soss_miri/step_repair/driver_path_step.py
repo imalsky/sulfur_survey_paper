@@ -20,6 +20,7 @@ import pandas as pd
 from scipy.optimize import least_squares
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "code" / "reduction_pipeline"))
+import ld_repairs  # noqa: E402
 import prefetch_ld  # noqa: E402
 import reduce  # noqa: E402
 
@@ -70,7 +71,7 @@ def run(case):
     model = Path(models) / f"{target}_{det}_all.txt"
     host = prefetch_ld.interpolated_model(s["exotic_ld_direc"], reduce.LD_GRID, *star)
     prefetch_ld.write_intensity_file(model, *host, "host")
-    reduce.repair_ld_bands()
+    ld_repairs.repair_ld_bands()
     spec = SimpleNamespace(wave_1d=SimpleNamespace(attrs={"wave_units": "microns"}))
     log = SimpleNamespace(writelog=lambda *_a, **_k: None)
     grids = ["sci"] + (["pub"] if s["pub_file"] and not s["not_compared"] else [])
@@ -84,7 +85,7 @@ def run(case):
         for name in ("N", "FIX"):
             StellarLimbDarkening._integrate_I_mu = shipped
             if name == "FIX":
-                reduce.repair_ld_integration()
+                ld_repairs.repair_ld_integration()
             try:
                 out[name] = generate_LD.exotic_ld(meta, spec, log, white=(grid == "white"))[1]
             except ValueError as e:
