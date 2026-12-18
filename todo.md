@@ -75,7 +75,9 @@ removed planets are deleted.
     manifest row; a tilt step allowed with a start trim (TOI-1130b SOSS kink); no WASP-96b SOSS step, its two
     field-star dilutions; TOI-1130b 3385/3 excluded; SUBSTRIP96 for WASP-166b SOSS; WASP-107b F444W cut at 4.998 um
     and integrations 475-490 masked; HD 189733b F322W2 spot window at Fu et al.'s integrations 6500-7200; GJ 3470b
-    label (Pegasus); WASP-127b off `reduce=yes`; WASP-80b F322W2 to `F322W2_Triantafillides.csv`.
+    label (Pegasus); WASP-127b off `reduce=yes`; WASP-80b F322W2 to `F322W2_Triantafillides.csv`;
+    GJ 3470b F322W2 rows 130-140 masked (a background star, Beatty et al. 2024); WASP-107b G395H spot window from
+    the Sing et al. record (being measured).
 21. **NIRCam wavelength solution:** Zhang et al. 2025 report a 30 nm error in solutions before Sept 2023, which the
     Fu, Xue and Bell references predate; measure the shift of their bins against ours before those comparisons.
 22. **WASP-80b:** a spot-window rule for F444W and MIRI (inputs on disk: Zenodo 24953069, 25105532) and the
