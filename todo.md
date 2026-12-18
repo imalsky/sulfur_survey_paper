@@ -5,13 +5,16 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. **HD 189733b F444W (1633/5) white-light ramp fit.** At 6000 steps its chain is 19.75 autocorrelation times
-   (floor 20); at 14,000 it is 27.3, but the baseline and ramp terms are not converged at either length; the orbit
-   is the same. Choose: a longer chain (this visit, NIRCam, or every visit), or another rule for such fits
-   (`notes.md` "HD 189733b F444W (1633/5) through the driver").
-2. **WASP-39b MIRI pass bar fails on one fit choice** (traced; `records/reduction_checks/baseline_miri/driver_trace/`):
-   our channels hold the ramp rate at the white-light value, the published fit frees it per channel. With it
-   free our spectrum passes (median 0.47), but its chains are 11-12 autocorrelation times. Choose with item 1.
+1. **The ramp fits: how emcee starts** (tests in `scratch/ramp_rule/analysis/`). Our least-squares start parks
+   some ramp fits at the 1/day floor (NGTS-2b: ramp BIC 63 worse than the nested linear fit) and stalls HD 189733b
+   F444W (19.75 autocorrelation times). Without it, HD 189733b converges (37.9) but walkers strand 1-1.7 h off in
+   t0 where the start ephemeris is off, which the floor does not catch. 93 of 105 public fit files start emcee at
+   the solution without least squares; that rule is being tested now. Not decided yet.
+2. **WASP-39b MIRI pass bar** (`records/reduction_checks/baseline_miri/driver_trace/`): with the ramp rate free
+   per channel, as the published fit, it passes only with the chain floor relaxed (median 0.483, error ratio
+   0.84); channels 16-17, where the ramp is absent, stay under the floor at 12,000 steps; a 5/day rate floor or a
+   normal prior does not fix it (the normal one fails the bar). How the floor treats a channel with no ramp is
+   yours to decide, after item 1's test.
 
 Decided, and written into `methods.md` or `extensive_methods.md`: 15 planets, 13 that pass the cuts and 2 by the
 sulfur rule (WASP-94Ab and Kepler-12b out; the limb cut may be looked at
