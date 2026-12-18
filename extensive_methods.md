@@ -1793,7 +1793,7 @@ least-squares copy of the record's own fit, switching on our choices one at a ti
 spectrum as reference]. The record's fit on the record's Stage 3 gives -0.5 (the least-squares stand-in for its
 dynesty fit); on our Stage 3, -2.0. So our Stages 1-3 (the baseline rule and the stellar values included) move it
 by -1.5. Against that, our choices, each alone: the orbit fitted per order (+22.8; our order-1 white fit has
-b = 0.234 and a/R* 11.69, H's joint fit of both orders with priors on a/R* and b has 0.259 and 11.69), limb darkening
+b = 0.234 and a/R* 11.69, H's joint fit of both orders with priors on a/R* and b has 0.258 and 11.69, Table A.1), limb darkening
 fixed at MPS-ATLAS values (+15.3; H fixes stagger-grid values in its bins), the spot window (+4.4) and the linear
 baseline term (-1.0). All four together give +40.9, +40.7 on Eureka!'s own light curves, and Eureka!'s emcee fit
 gives +43.7. So the failure is a stated difference of choice, not an error in either reduction: the orbit per
