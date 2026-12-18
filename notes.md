@@ -1116,8 +1116,12 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     files (the ERS control file has `xwindow [4, 1704]`, the file spans columns 4 to 1723); the WASP-80b record
     (Zenodo 25105532) holds control files and spectra only. So the NIRCam recipe is tested from raw data against
     published spectra, not stage by stage.
-  - Not run: any Stage 5 fit. Not explained: the summary "Stage 4 MAD" line differs (4093 ppm ours, 3636 ppm
-    published) although the 49 per-channel values agree exactly.
+  - Not run: any Stage 5 fit.
+  - The summary "Stage 4 MAD" line (4093 ppm here, 3636 ppm in the record's log) measures two different things,
+    and changes no light curve or depth. The record's Eureka! (run 2023-05-09) took the point-to-point MAD along
+    wavelength in each integration; 1.4 takes it along time in each column (Eureka! commit 7340e885, first
+    released in v0.10). On the record's Stage 3 spectra the two recipes give 3635.69 and 4092.77 ppm [M]. A
+    summary MAD from a log older than v0.10 is not comparable with a 1.4 one; the per-channel values are.
 - **NIRCam wavelength solutions of the comparison references** [M unless tagged,
   `records/reduction_checks/nircam_wavelength/`: `nircam_wavelength.log`, `pin_references.log`,
   `crds_specwcs_history.log`, `cross_reduction_test.log`].

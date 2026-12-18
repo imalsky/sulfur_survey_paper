@@ -565,8 +565,6 @@ issue trackers"; not re-read].
   [M, `records/reduction_checks/baseline_prism/s5_short_chunk03.log`, `s5_lsq_chunk03.log`].
   The cause given, that Eureka! hands one channel's parameters to the next, is not traced in the code [I,
   `notes.md` "PRISM replica"]. The survey's driver deals channels to fixed chunks, so its order repeats.
-- **NIRCam replica, Stage 4:** the summary "Stage 4 MAD" line reads 4093 ppm ours against 3636 ppm published,
-  while the 49 per-channel values agree exactly [M, `records/reduction_checks/baseline_nircam/`].
 - **MIRI replica, light-curve fits (WASP-39b):** the single setting steps leave 56 ppm of the full change
   unassigned; past 10 um every setup with a ramp is 520 to 650 ppm above the published Eureka! spectrum on its own
   light curves [M, `records/reduction_checks/baseline_miri/`]. These bins enter no fit.
