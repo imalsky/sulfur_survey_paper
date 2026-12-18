@@ -133,11 +133,11 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - NIRISS SOSS: exoTEDRF does Stages 1 to 3 for every SOSS visit, with the same light-curve fits. Eureka! alone
   did not pass the bar on the WASP-39b and WASP-96b pilot. The version is the one of the SOSS baseline record
   (exoTEDRF 2.0.0 with jwst 1.12.5), for every visit.
-  - SOSS only: a column range that a visit's paper or record leaves out for light from another star is masked
-    (see "Light curves" on hand-made masks), listed per detector with its source (`masked_wavelengths_um`). The columns are masked in
-    every grid and the white light curve, a partly masked bin keeps its other columns, and a bin with no other
-    column is dropped. The pass bar refuses a published bin the mask removed unless the visit lists it with a
-    source (`pass_bar_excluded_um`); WASP-96b's two such bins are listed.
+  - SOSS only: a column range that a visit's paper or record leaves out for light from another star is masked (see
+    "Light curves" on hand-made masks), listed per detector with its source (`masked_wavelengths_um`). The columns are
+    masked in every grid and the white light curve, a partly masked bin keeps its other columns, and a bin with no other
+    column is dropped. The pass bar refuses a published bin the mask removed unless the visit lists it with a source
+    (`pass_bar_excluded_um`); WASP-96b's two such bins are listed.
 - **MIRI LRS enters the fit from 5.0 to 10.0 um only, for every planet.** The published WASP-39b spectrum drops
   abruptly at 10 um in all three of its reductions. Powell et al. 2024 call the drop unexplained, and no model
   fits it, ours included.
