@@ -77,7 +77,7 @@ removed planets are deleted.
 19. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
 20. **Visit-audit driver edits, what is left:** Stage 4-5 reruns of the changed visits (reviewed); [decision]
-    the provisional TOI-1130b SOSS step (integration 217 on BMJD_TDB, 240 on UTC); WASP-96b SOSS field-star dilution
+    the provisional TOI-1130b SOSS step (217 on BMJD_TDB, 240 on UTC; white-light peak 3.1 at 237); WASP-96b SOSS field-star dilution
     (a per-wavelength subtraction, Radica et al. 2023 Section 2.2.4) left uncorrected; SUBSTRIP96 for WASP-166b SOSS.
 21. **NIRCam wavelength solution:** Zhang et al. 2025 report a 30 nm error in solutions before Sept 2023, which the
     Fu, Xue and Bell references predate; measure the shift of their bins against ours before those comparisons.
