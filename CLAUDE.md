@@ -87,8 +87,12 @@ Logs, saved control files and JSON results written before this layout name the o
   deleted), `.done`, `.failed`. The queue clears every marker except `.done` at startup. To redo a target, delete
   its markers. A target whose Stage 3 output is kept, and was made at its mode's `stage3_revision`, resumes at
   Stage 4; older Stage 3 output is refused and the target starts from raw data. Raise a mode's `stage3_revision`
-  (targets.toml `[defaults.<mode>]`) with every change to that mode's Stages 1-3.
-- Never edit a file in `code/reduction_pipeline/` while the unit runs: stop the unit first.
+  (targets.toml `[defaults.<mode>]`) with every change that alters a visit's Stage 1-3 output; a change that leaves
+  every existing visit's Stage 1-3 inputs byte-identical (a new subarray path, say) does not raise it.
+- Never edit `queue.sh` or another script while a unit runs it (bash reads a script as it runs). Runs outside the
+  queue use a frozen copy of the code: `git archive <commit> code | tar -x -C scratch/frozen/<commit>`, with `data`
+  and `records` links to this folder, so the code can be edited, tested and committed while they run. Run work in
+  parallel up to the CPU cap and the disk floor; do not hold a run back for an unrelated edit or review.
 - The queue uses three lanes. Before a start, check what else runs and set the lanes inside the free CPUs:
   `LANES`, `DL_CPUS` and the thread counts in `queue.sh`, and `ncpu` in `targets.toml` (the CPUs of one lane).
 - The queue downloads nothing below 40 GB of free home quota, and one G395M visit of a bright star peaks at 27 GB.
@@ -99,7 +103,8 @@ Logs, saved control files and JSON results written before this layout name the o
   files or record) or to a stated difference of choice, with the size of each part. Bring the traced cause, or
   what is still unexplained. Never loosen the bar or swap the reference unasked.
 - A change to a reduction setting is a numerics change: its source goes in `extensive_methods.md` "Reduction settings
-  and their sources", it gets one independent review, and the affected visits are rerun.
+  and their sources", it gets one independent review, and the affected visits are rerun (the review may run beside
+  the reruns).
 - Untrusted downloads (archives, papers) are unpacked in their own folder and read with `python -I`.
 
 ## Code
