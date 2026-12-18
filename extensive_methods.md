@@ -537,7 +537,7 @@
   each setting.
 - **Choices that are ours.** No paper is behind these:
 
-  1. a BIC difference of 10 to add the ramp;
+  1. the ramp on HAT-P-12b MIRI, whose paper gives no answer, taken from the compared paper of every other MIRI visit;
   2. two screens that stop a visit with an unlisted step (trace width over 8, white-light residual over 7);
      locating an event from the trace width has a paper (Alderson et al. 2023, "Tilt events"), stopping a visit
      on it has none;
@@ -786,11 +786,28 @@ measured; the HAT-P-30b file has 10).
 
 ### Light curves
 
-- The baseline is a line in time, with an exponential ramp added where the white light curve prefers it by a BIC
-  difference above 10.
-  - The ramp is nested in the line, and the threshold is the same for every visit.
-  - The Kepler-12b and HD 189733b papers fit a ramp, and the public control files use one on 24 of 84 fits.
-  - The threshold of 10 is ours.
+- The baseline is a line in time. An exponential ramp (Eureka! `expramp`, 1 + r0 exp(-r1 t)) is added only on a
+  visit whose paper fits one, listed per visit in `targets.toml` (`ramp`, `ramp_source`), as tilt events are. It is
+  never chosen from our data: a BIC choice proved fragile in three test rounds (`notes.md` "Reduction checks:
+  results", the ramp entry).
+  - The paper of each visit, read for this (`records/planet_selection/ramp_by_paper/ramp_by_paper.csv`), states
+    an answer on 31 of the 34 visits. The compared papers fit an exponential ramp on six: HD 189733b F322W2 and
+    F444W (Zhang et al. 2025), WASP-39b MIRI (Powell et al. 2024), WASP-80b MIRI (Triantafillides et al. 2026),
+    WASP-107b MIRI (Dyrek et al. 2024) and HD 209458b MIRI (Chubb et al. 2026, the 1-leaf spectrum). Each fits
+    it in every channel, with its time scale free (stated in the files of Powell and Triantafillides; [I] for
+    the other three, which give no prior). Other reductions hold the channel time scale at the white-light value
+    (Alderson et al. 2023, WASP-39b G395H, fitting pipeline 6), so a free time scale per channel is the practice
+    of the compared reductions, not of every one.
+  - The three visits with no stated answer: HAT-P-1b takes no ramp (the paper's other reductions fit none);
+    WASP-107b G395H takes none (the paper's TEATRO reduction fits none); HAT-P-12b MIRI takes one, the mode's
+    practice: nothing is published, and the compared paper of every other MIRI visit fits one (a choice that is ours,
+    "Where a setting comes from").
+  - Where it is fitted, r0 and r1 are free in the white light and in every channel; the channels start r1 at the
+    white-light median. r1 is uniform over 5-100 per day, the prior of Powell et al. 2024's WASP-39b MIRI fit file
+    (Zenodo 10055845, `S5_wasp39b_transit_lrs_fitpar.epf`), the compared paper. Its upper end, 100, is also the
+    most common in the public files: 5 of the 11 r1 priors in the table (Powell; Welbanks et al. 2024, WASP-107b
+    MIRI 15-100; three Wu et al. files), against 150 (3), 50, 300 and 500 (Triantafillides et al. 2026, WASP-80b
+    MIRI, whose 5-500 is replaced by 5-100 here).
 - Each light curve has a fitted error multiplier.
   - Pipeline errors hold photon and read noise (Eureka! 1.4 adds `VAR_RNOISE` to the optimal-extraction
     variance) [M, code read], and real light curves are about 1.3 times noisier.
@@ -888,8 +905,8 @@ measured; the HAT-P-30b file has 10).
   - It needed a rule that no other mode needs, for the partly saturated 0.63-2.06 um range (Carter, May et al.
     2024).
   - The baseline-form test on its light curves also found that a ramp left free in every channel is not
-    pinned down by least squares (`notes.md` "PRISM baseline form"). That is a question for the survey's
-    ramp rule in every mode, not for PRISM alone, and it stays open (`todo.md` item 3).
+    pinned down by least squares (`notes.md` "PRISM baseline form"). The survey's rule now fits a listed ramp
+    free in every channel, as the compared reductions that fit one do ("Light curves").
   - The replica of the published PRISM reduction and the baseline-form test stay as records
     (`records/reduction_checks/baseline_prism/`). The test script's counted fallback for a batman failure is
     part of that record and runs in no survey reduction.
@@ -1669,7 +1686,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Tilt events | listed per visit in `targets.toml` (`tilt_events`: the first affected integration, the number of integrations removed, and the source). So far WASP-39b 1366/3: Alderson et al. 2023 report the event and their Eureka! fit removes "the three integrations during the tilt event"; they give no integration number, and 270 is where this reduction's white light curve drops, so integrations 270-272 are removed (`manual_clip`); and TOI-1130b SOSS 3385/4, integration 217, provisional (Barat et al. 2026 date a kink to about 60546.56 MJD; "Tilt events"). Each event is a flux step from its first integration on (`step`, free, uniform +-0.1). `steptime` is fixed there: with the event's integrations removed, any step time inside them gives the same model, so fitting it (as the KELT-7b paper does, without a clip) would change nothing. Before the fit, the Stage 3 trace width (`centroid_sy`) of each detector is screened: with M_k the median of the k-th block of 15 integrations from a candidate (M_-1 ends there), step = 1.5 (M_0 - M_-1) - 0.5 (M_1 - M_-2), significance = abs(step) / (sigma_pt sqrt(5/15)). A step above 8 that is not listed stops the target (WASP-39b NRS1: 11.6; largest on the eight visits with no reported event: 5.7, WASP-166b) [M, each `orbit.json` `tilt_screen`]. The width does not see every event: the listed WASP-39b event scores 3.5 on NRS2. So after the fit the same statistic is run on the white-light residuals (data less model), and a step above 7 stops the target for a look (WASP-39b with its step fitted: 4.2 and 5.1 on the current products; with the step left out of the model: 36.8 and 22.7)  The screens only stop a visit and do not show that it has no event: they do not see the first and last 30 integrations, a step under about 800 ppm, or a listed integration that is a few integrations off (`notes.md` "Outside reviews"). Eureka!'s white-light figures of every visit are looked at as well | M (follow the paper); C (the two screens, their limits, the +-0.1 step prior) |
 | Tilt events in spectroscopic fits | `run_myfuncs [batman_tr,polynomial,step]`, `steptimeN` fixed at the first listed integration, `stepN` free per channel, uniform +-0.1, the same integrations removed | M |
 | Spectroscopic fits | a/R*, i, t0 `fixed` to that detector's white-light medians (`orbit.json`); rp, c0, c1, scatter_mult free; LD fixed | R |
-| Ramp | each detector's white light curve fitted with and without `expramp` (1 + r0 exp(-r1 t)); the ramp is kept where the BIC drops by more than 10; r0 uniform +-0.05, r1 uniform 1-500 per day (start 30); in the channels r1 is fixed at the white-light median and r0 free. BIC from the saved white-light table, whose lcerr already carries the fitted scatter_mult; the chain, radius and prior-edge checks apply to the kept fit only | ours (the threshold); the form as Eureka!'s `expramp` |
+| Ramp | `expramp` (1 + r0 exp(-r1 t)) only on the visits listed with `ramp = true` and a `ramp_source` in `targets.toml` (`load_settings` refuses a ramp with no source): HD 189733b F322W2 and F444W, and WASP-39b, WASP-80b, WASP-107b, HD 209458b and HAT-P-12b MIRI ("Light curves"). One white-light fit per detector, with the ramp where listed; r0 uniform +-0.05 (start 1e-4), r1 uniform 5-100 per day (start 30), both free in the white light and in every channel, the channels starting r1 at the white-light median. The chain, radius and prior-edge checks apply to the white-light fit, with r1 refused within 1 % of the prior width from either bound, as a/R* is | the visit's paper; the r1 bound Powell et al. 2024's WASP-39b MIRI file; HAT-P-12b MIRI ours (no published answer); the form as Eureka!'s `expramp` |
 | Start trim | `start_trim_s` per mode, elapsed time from the first integration: G395 0, NIRCam 1800 s, MIRI 144 s (see "Where a setting comes from"). With a tilt event as well, the step time counts from the first kept integration, as Eureka!'s `StepModel` does after `manual_clip`; an event that starts before it is refused | C, B |
 | Spot-crossing windows | `spot_windows` per visit in `targets.toml` (BMJD_TDB start and end, with the source), removed with `manual_clip`; WASP-107b 1224/3: 60118.457165-60118.465285, integrations 800-836 of the Sing et al. 2024 record; WASP-80b F444W and MIRI from the Triantafillides et al. records ("Light curves") | ours; the windows from the papers' records |
 | Integrations a paper removed for another reason | `removed_integrations` per visit in `targets.toml` (first integration counted from 0, number removed, source), removed with `manual_clip`, no step fitted. WASP-107b F444W 1185/9: 475-489, the noise spike Welbanks et al. 2024 remove (their Stage 5 file clips [[475,490]]) | the visit's paper |
@@ -1765,7 +1782,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 4 | Limb darkening | `compute_ld exotic-ld`: ExoTiC-LD, MPS-ATLAS set 1 interpolated to the host, quadratic, `exotic_ld_grid custom`, minmu 0.1; throughput `ld_mode` JWST_NIRCam_F322W2; JWST_NIRCam_F444 | L, as G395H; minmu B. W takes Kipping (2013) coefficients from its own tables (`ld_file`, `compute_ld False`). Pilot, MPS-ATLAS against the coefficients of Carter et al. 2024: -22.9, 3.4, -39.0 |
 | 4 | Teff, logg, [Fe/H] | per target | P |
 | 5 | Fitter and chain | `fit_method [emcee]` with `lsq_first True` (`lsq_method` Powell, `lsq_tol` 1e-6, `lsq_maxiter None`); `run_nwalkers`, `run_nsteps`, `run_nburn` from `nwalkers`, `nsteps`, `nburn` of `[defaults]`: 50, 6000, 2000; one process per fit | as G395H (R, F, M; "Stage 5", "Survey reductions"). W: dynamic dynesty, 121 live points |
-| 5 | Systematics | `run_myfuncs`: `batman_tr` + `polynomial` (c0 N(1, 0.05), c1 N(0, 0.01)); `expramp` where the white-light BIC drops by more than 10; a step per listed `tilt_events` entry (no NIRCam visit lists one), its integrations removed by `manual_clip`; no trace-position or width terms | L ("Light curves"), as G395H. W adds `ypos` and `ywidth` in both filters, with c0 N(1.01, 0.01); leaving them out is unmeasured on NIRCam. WASP-39b F322W2 keeps no ramp (BIC drop 3.2) |
+| 5 | Systematics | `run_myfuncs`: `batman_tr` + `polynomial` (c0 N(1, 0.05), c1 N(0, 0.01)); `expramp` on the visits whose paper fits it (HD 189733b F322W2 and F444W, Zhang et al. 2025; "Survey reductions", Ramp); a step per listed `tilt_events` entry (no NIRCam visit lists one), its integrations removed by `manual_clip`; no trace-position or width terms | L ("Light curves"), as G395H. W adds `ypos` and `ywidth` in both filters, with c0 N(1.01, 0.01); leaving them out is unmeasured on NIRCam. WASP-39b F322W2 has no ramp (Carter, May et al. 2024 fit none) |
 | 5 | Error term | `scatter_mult` free, N(1.1, 1), start 1.1 | M, as G395H. W: uniform 0.5-10 (F322W2) and 0.8-10 (F444W) |
 | 5 | Orbit and radius | `t0`, `a` (a/R*), `inc` (`time_offset` subtracted) fitted per detector in white light (uniform priors), then fixed per bin; period fixed, `ecc` 0, `w` 90 deg; rp N(catalogue, 0.01); prior bounds and guards from `[defaults]` (`a_lo_frac`, `a_hi_frac`, `inc_lo`, `inc_hi`, `rp_check_frac`) | as G395H (R, C, F, P; "Survey reductions"). W fixes the orbit at its own values; same rp prior width |
 | 5 | Limb darkening in the fit | `limb_dark` quadratic, u1 and u2 fixed at the Stage 4 values (`use_generate_ld exotic-ld`) | L, as G395H. W: Kipping parameters, fixed |
@@ -1880,7 +1897,8 @@ builder refuses, and judges order 1 alone.
   independent check, tuned per target (Kirk et al. 2026 A.2: "small changes that improved the precision") [I]. The
   NIRSpec baseline is therefore one tuned reduction, not a team-wide recipe.
 - (Light curves) No BOWIE-ALIGN Eureka! paper fits a ramp, x/y terms or a spot crossing,
-  and none states trimmed integrations [I]. The ramp rule is ours, as extensive_methods.md says.
+  and none states trimmed integrations [I]. The ramp is listed per visit from its paper ("Light curves"), so no
+  G395 visit has one.
 - (Light curves) Limb darkening by paper [I]: WASP-15b u1 fixed, u2 free (r2 both fixed);
   WASP-94Ab one free; TrES-4b and KELT-7b both free; HAT-P-30b both fixed; WASP-17b u1 free, u2 fixed. Carter, May
   et al. 2024: fixing them to models is needed for consistency across resolutions [I].

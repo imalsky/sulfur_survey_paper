@@ -114,19 +114,23 @@ show the named fixes].
   `compare.json` names its science file under `not_compared`, and the builder refuses that file. No product used
   either: the visit had not run. Fixed in c503669.
 
+- **The ramp choice read a BIC at the posterior medians, not at the best fit** (`white_fit.py`, `white_bic`)
+  [M, code read: Eureka! 1.4 `fitters.py` sets the saved model to the marginal medians before `save_fit`]. On
+  NGTS-2b the median-based value was up to 51 above the maximum-likelihood value for a ramp fit and 6.4 for a
+  linear fit, and on NRS2 it flipped the choice: 7.7 for the ramp at the medians, 17.7 at the maximum likelihood,
+  against the margin of 10 [M, `records/reduction_checks/ramp_rule/bic_ml.log`]. The accepted G395 visits
+  predate the ramp choice, so no accepted spectrum used it. Fixed in this commit: the BIC choice is gone, and the
+  ramp is listed per visit from its paper (`targets.toml` `ramp`, `ramp_source`).
+- **The ramp rate's prior reached 500 per day** (`reduce.py`, `RAMP_RATE_MAX`), with no source; the public
+  files bound it at 50 to 500, 100 the most common (5 of 11,
+  `records/planet_selection/ramp_by_paper/ramp_by_paper.csv`).
+  On NGTS-2b NRS2 the best fit sat on the 500 edge, a time scale under 3 min [M,
+  `records/reduction_checks/ramp_rule/bic_ml.log`]. Fixed in this commit: 5-100 per day, the prior of Powell et
+  al. 2024's WASP-39b MIRI file, and `white_fit.py` refuses a white-light r1 at either bound.
+
 ## Driver and spec builder: open
 
 The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 15).
-
-- **The ramp choice reads a BIC at the posterior medians, not at the best fit** (`white_fit.py`, `white_bic`)
-  [M, code read: Eureka! 1.4 `fitters.py` sets the saved model to the marginal medians before `save_fit`]. On
-  NGTS-2b the median-based value is up to 51 above the maximum-likelihood value for a ramp fit and 6.4 for a
-  linear fit, and on NRS2 it flips the choice: 7.7 for the ramp at the medians, 17.7 at the maximum likelihood,
-  against the margin of 10 [M, `scratch/ramp_rule/analysis/bic_ml.log`]. The accepted G395 visits predate the
-  ramp choice, so no accepted spectrum used it. Open: fixed before any rerun (`todo.md` decisions 1 and 2).
-- **The ramp rate's prior reaches 500 per day** (`reduce.py`, `RAMP_RATE_MAX`), with no source; the public
-  control files bound it at 50 to 150 (100 in most). On NGTS-2b NRS2 the best fit sits on the 500 edge, a time
-  scale under 3 min [M, `scratch/ramp_rule/analysis/bic_ml.log`]. Open, with the item above.
 
 - **Stage 5 does not repeat with the same seed:** the seed sets the walkers' start positions, not emcee's moves.
   A repeat of WASP-15b differs by up to 4.2 ppm (NRS1) and 5.6 ppm (NRS2), 0.08 of a bin error [M, `notes.md`
@@ -224,6 +228,12 @@ The driver is not edited while the queue runs; each product is checked by hand f
 
 ## Records
 
+- **Two record scripts no longer run against the driver after the per-visit ramp rule** [M, read]:
+  `records/reduction_checks/HD189733b_checks/white_chain.py` imports `white_fit.white_bic`, which is removed, and
+  `records/reduction_checks/baseline_miri/driver_trace/reffit_driver.py` now writes r1 bounds of 5-100, not the
+  1-500 its log was made with; `records/reduction_checks/HD189733b_checks/trial_fit.py` imports the removed
+  `white_fit.FITS`. They run against the driver before this change (`git show <commit>^:code/reduction_pipeline/`
+  with the commit that brings the per-visit ramp). No result changes: their logs record the rule they ran under. Left as written.
 - **The spot-window scripts used two versions of the rule, and a threshold the spot inflates** [M, outside
   review]: WASP-107b seeded at 2x with a free orbit, WASP-80b at 1.5x with a fixed orbit, both with the
   in-transit scatter, and the WASP-80b overlap code could report a run seen in one curve only. Fixed: one rule

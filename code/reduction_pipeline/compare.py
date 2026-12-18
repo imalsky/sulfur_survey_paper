@@ -32,8 +32,8 @@ import pandas as pd
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
 from sciplot import INK, MS, RED, legend, panels  # noqa: E402
 
-from reduce import (MIN_CHAIN_OVER_TAU, PAPER, STAGE3_COMPLETE, chain_over_tau, revision_of,  # noqa: E402
-                    detectors, in_fit_band, lc_file, load_settings, newest_dir, topdir_of)
+from reduce import (MIN_CHAIN_OVER_TAU, PAPER, STAGE3_COMPLETE, chain_over_tau, check_baseline,  # noqa: E402
+                    revision_of, detectors, in_fit_band, lc_file, load_settings, newest_dir, topdir_of)
 
 PPM = 1e6
 MEDIAN_ABS_LIMIT = 0.5
@@ -178,11 +178,14 @@ def main() -> None:
     if not compared:
         raise SystemExit(f"{target}: every detector has a not_compared reason in targets.toml, so nothing passes the "
                          'bar; such a visit is accepted only by methods.md "Accepting a spectrum"')
+    orbit = json.loads((topdir / "orbit.json").read_text())["detectors"]
+    for det in dets:  # fits made under an earlier ramp rule are refused, as Stage 5 refuses them
+        check_baseline(settings[det], orbit[det])
     out = {"target": target, "criterion": "per group after one constant offset: median |resid| < 0.5, fraction "
            "|resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its "
            "error scaled by the scatter about the line; sigma = quadrature sum of both errors",
            "orbit": {d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps")}
-                     for d, v in json.loads((topdir / "orbit.json").read_text())["detectors"].items()},
+                     for d, v in orbit.items()},
            "stage3_revision": stage3_revision(topdir, dets, compared, revision_of(target)), "groups": {},
            "science_files": [], "not_compared": {}}
     for det, s in settings.items():

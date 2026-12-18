@@ -1,0 +1,82 @@
+{
+ "target": "WASP-39b_MIRI_LRS",
+ "criterion": "per group after one constant offset: median |resid| < 0.5, fraction |resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its error scaled by the scatter about the line; sigma = quadrature sum of both errors",
+ "orbit": {
+  "mirimage": {
+   "t0_bjd_tdb": 2459990.3208262715,
+   "a_rs": 11.364495750776992,
+   "inc": 87.7278673219725,
+   "rp": 0.1454013407094118,
+   "scatter_mult": 1.363663922055012,
+   "steps": []
+  }
+ },
+ "stage3_revision": 1,
+ "groups": {
+  "mirimage": {
+   "n_bins": 20,
+   "fit_band_um": [
+    5.0,
+    10.0
+   ],
+   "published_bins_not_compared_um": [
+    [
+     9.983625,
+     10.23558
+    ],
+    [
+     10.23558,
+     10.488144
+    ],
+    [
+     10.488144,
+     10.74121
+    ],
+    [
+     10.74121,
+     10.994636
+    ],
+    [
+     10.994636,
+     11.248321
+    ],
+    [
+     11.248321,
+     11.502263
+    ],
+    [
+     11.502263,
+     11.756461
+    ],
+    [
+     11.756461,
+     12.010915
+    ]
+   ],
+   "offset_ppm": -49.393490221957904,
+   "median_abs_resid_sigma": 1.087014502432209,
+   "fraction_beyond_2sigma": 0.05,
+   "median_error_ratio_ours_over_published": 0.6811163966922623,
+   "slope_ppm_per_um": 130.28046571938194,
+   "slope_err_ppm_per_um": 38.30644399808362,
+   "slope_err_scaled_ppm_per_um": 33.611906813177,
+   "slope_over_scaled_err": 3.8760212695909178,
+   "chi2_per_dof_about_line": 0.7699147242430716,
+   "median_scatter_mult": 1.2972043063839116,
+   "shortest_chain_over_tau": 70.52344514040166,
+   "checks": {
+    "median_abs_resid_below_0.5": false,
+    "fraction_beyond_2sigma_below_0.05": false,
+    "error_ratio_in_0.7_1.4": false,
+    "slope_within_3_scaled_errors": false
+   },
+   "pass": false,
+   "published": "Powell et al. 2024 (Zenodo 10055845), Eureka! 0.25 um",
+   "published_file": "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv"
+  }
+ },
+ "science_files": [
+  "MIRI_LRS_MIRIMAGE_R100.csv"
+ ],
+ "pass_all": false
+}

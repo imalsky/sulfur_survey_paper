@@ -5,21 +5,18 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. **The ramp rule** (tests in `scratch/ramp_rule/analysis/`, three rounds). The start was never the problem;
-   the BIC choice reads the medians (`bugs_found.md`) and its rate bound (500/day) has no source. With the
-   field's bound (1-100) and the BIC at the best fit, NGTS-2b NRS2 takes a ramp by 0.37 on a visit with no
-   visible ramp, moving an accepted spectrum by 0.8 errors. Being measured: what each visit's paper does (to list
-   the ramp per visit, as tilt events are) and how many accepted visits a BIC rule would flip.
-2. **The chain floor where a channel has no ramp** (WASP-39b MIRI): with the rate free per channel, as every
-   published file has it, all four pass-bar checks pass, but channels with no ramp miss 20 autocorrelation times
-   at 6,000 steps; their tau keeps growing with chain length, and the depths move at most 0.10 errors from 6,000
-   to 34,000 steps. Question to come, with the numbers: should the floor gate only the depth (and the orbit in the
-   white light), with the ramp parameters reported?
-3. **HAT-P-12b SOSS order 1 fails only the slope check** (+43.7 ppm/um, 4.9 scaled errors; order 2 passes;
+1. **The chain floor where a channel has no ramp** (WASP-39b MIRI): with the rate free per channel, as the
+   compared reductions have it, all four pass-bar checks pass, but channels with no ramp miss 20 autocorrelation
+   times at 6,000 steps (12.5 and 13.9 at r1 1-100); their tau keeps growing with chain length, and the depths move
+   at most 0.10 errors from 6,000 to 34,000 steps. Should the floor gate only the depth (and the orbit in the white
+   light), with the ramp parameters reported (recommended), or every parameter, with longer chains? The exact
+   5-100 prior is then run with that gate on WASP-39b MIRI and HD 189733b F444W before any batch rerun, and
+   WASP-80b MIRI is fitted with 5-100 and its paper's 5-500 to report the rate posterior and the depth shift.
+2. **HAT-P-12b SOSS order 1 fails only the slope check** (+43.7 ppm/um, 4.9 scaled errors; order 2 passes;
    `records/reduction_checks/baseline_soss/known_answer/trace_fit.log`): 38 of the 44 ppm/um come from two stated
    rules, the orbit fitted per order (+22.8) and fixed MPS-ATLAS limb darkening (+15.3). Accept it as the
    WASP-166b and HAT-P-30b slopes were (`accepted_comparisons.csv`)? Recommended: yes.
-4. **HD 209458b NIRCam reference re-placed on our columns** (`92491a2`): Xue et al. 2024 appear to use the
+3. **HD 209458b NIRCam reference re-placed on our columns** (`92491a2`): Xue et al. 2024 appear to use the
    pre-2023 NIRCam wavelength map, up to 50 nm off (`errors_found.md` item 21), so `targets.toml` now points at a
    copy of their spectrum with each bin moved to our columns, as for MIRI. The F444W case rests on inference
    only. Keep the re-placed copy, or compare with the file as published? Recommended: keep, and run both
@@ -35,15 +32,17 @@ change to Stages 1-3 on; the planet mass is sampled with a normal prior (item 18
 pass bar; WASP-107b and GJ 3470b join by the sulfur rule (published SO2 detections; results with and without
 them); the Kzz prior stays 1e7-1e12; no author is emailed; each job has the time for the cold check; WASP-166b
 and HAT-P-30b NRS2 are used, their slopes assigned; a longer chain for every visit at the next refit; the
-white-light residual screen stops at 7; TOI-1130b gets no step, its limit stated. The retrieval files of the
+white-light residual screen stops at 7; TOI-1130b gets no step, its limit stated; the ramp is listed per visit
+from its paper, r1 5-100 per day. The retrieval files of the
 removed planets are deleted.
 
 ## Work
 
 1. **G395H and G395M.** Nine of ten visits accepted at revision 4 (two on assigned slopes,
-   `data/inhouse_reductions/accepted_comparisons.csv`). Left: every visit reruns Stages 4-5 once for the ramp
-   choice and the 6000-step chain (WASP-94Ab's refusal included), then the two accepted rows get the new
-   commit (delete the `.done` markers first: the queue skips a target that has one); HAT-P-1b (new) runs once.
+   `data/inhouse_reductions/accepted_comparisons.csv`). Left: every visit reruns Stages 4-5 once for the
+   per-visit ramp rule (no G395 visit takes a ramp) and the 6000-step chain (WASP-94Ab's refusal included), then
+   the two accepted rows get the new commit (delete the `.done` markers first: the queue skips a target that has
+   one); HAT-P-1b (new) runs once.
 2. **WASP-107b and GJ 3470b (sulfur rule).** Visits proved (`records/planet_selection/visit_plan/visits.csv`);
    GJ 3470 takes GJ 15A as UV proxy. Left: the screens the 13 went through, system numbers, reductions, specs.
 3. **NIRCam (11 visits), MIRI (5), SOSS (6).** NIRCam and MIRI are in the driver; SOSS is being wired in. Left per

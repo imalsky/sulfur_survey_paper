@@ -1041,8 +1041,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: the rule's white-light test works; how the ramp is then fitted per channel was left open (emcee, a
     fresh start per channel, or the ramp time scale held at its white-light value). The maintainer then dropped
     the mode: it was one visit, WASP-39b 1366/4, whose band SOSS, F322W2 and G395H cover (`methods.md`
-    "Data"). No full 293-channel run was made. The per-channel question is not PRISM's alone: the ramp rule is
-    for every mode, so it stays open for MIRI and NIRCam (`todo.md` item 3).
+    "Data"). No full 293-channel run was made. The per-channel question was not PRISM's alone; the ramp rule
+    now settles it for every mode: a listed ramp is free in every channel ("The ramp choice: three test rounds,
+    then one rule").
 - **NIRCam pilot: WASP-39b F322W2 (1366/2) from raw data against the ERS record (Zenodo 10161743)** [M,
   `records/reduction_checks/baseline_nircam/pilot_f322w2/`: `scripts/`, `logs/`, `results/`]. Eureka! 1.4 with the
   ERS control files, Stages 1-4 from the uncal files; depths by least squares on the record's 49 bins with the
@@ -1224,8 +1225,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     rms 168 ppm, median 0.42 and largest 2.12 of the published error. The 8 bins past 10 um: mean +565 ppm.
   - One change at a time from `record`, mean shift over 5-10 um: limb darkening fixed (quadratic, Stagger)
     -52 ppm; orbit from our own white-light fit +47 ppm; white band of 5-10 um +8 ppm; **no ramp +466 ppm**.
-  - The survey's rule adds the ramp on this visit: BIC(line) - BIC(line + ramp) = 1423 for the white light
-    curve (limit 10; n = 1754).
+  - The BIC rule of the time added the ramp on this visit: BIC(line) - BIC(line + ramp) = 1423 for the white
+    light curve (limit 10; n = 1754). That rule is replaced ("The ramp choice: three test rounds, then one
+    rule"); the visit's paper fits a ramp, so the visit still takes one.
   - The survey's settings with the ramp (`ours_ramp`), 5-10 um, against the three published reductions: Eureka!
     mean -78 ppm, median 0.40, largest 3.07 (the 8.875 um bin); SPARTA -29 ppm, 0.61, 2.06; Tiberius -13 ppm,
     0.47, 1.81. With one constant removed against Eureka!: offset -60.5 ppm, median 0.57, 1 bin of 20 beyond
@@ -1237,6 +1239,28 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     Tiberius. The cause is not known. These bins enter no fit.
   - The 5 sigma clip masks no channel point beyond the record's own 4 sigma masks.
   - Not done: sampling (the errors of our fit are untested), and every stage before the light curves.
+- **The ramp choice: three test rounds, then one rule** [M, `records/reduction_checks/ramp_rule/` (`bic_ml.log`,
+  `ramp_reach.log`, `r1_profile_nrs2.log`, `miri_depth_convergence.log`, `r3_ngts_shift.log`,
+  `depth_effects.log`, the `*_compare_soft.log` runs, `miri_r1_fixed_compare.json`); the per-visit table
+  `records/planet_selection/ramp_by_paper/ramp_by_paper.csv`].
+  Tried: the ramp added where it lowers the white-light BIC by more than 10, r1 uniform 1-500 per day, r1 fixed
+  in the channels at its white-light median.
+  - The BIC read the model at the posterior medians: on NGTS-2b up to 51 above the maximum-likelihood value for a
+    ramp fit, and on NRS2 the choice flips (7.7 at the medians, 17.7 at the maximum likelihood).
+  - The rate bound decides it. Profiled over r1, 6 of the 16 G395 detectors take a ramp by the margin with r1
+    up to 500, 5 of them with r1 on the 500 edge (a time scale under 3 min), where the ramp takes up the first
+    integration (its residual reads -6.0 to -7.4 sigma on all five) [I]; with r1 up to 100, 2 of 16 (NGTS-2b
+    NRS2 and TOI-1130b NRS1, both at r1 = 1). The papers
+    on these visits fit no ramp. On NGTS-2b NRS2 the ramp moves an accepted spectrum by +0.80 errors on average,
+    2.97 at most (`r3_ngts_shift.log`).
+  - With r1 fixed in the channels, WASP-39b MIRI fails all four pass-bar checks (median 1.09 sigma, error ratio
+    0.68, slope 3.9 scaled errors; `miri_r1_fixed_compare.json`); with r1 free in
+    every channel, as Powell et al. 2024's file has it, it passes all four with r1 uniform over 1-500, 5-500 or
+    1-100 (5-100 itself was not run; a normal prior on r1 failed), and the depths move by up to 3.3 errors
+    (`depth_effects.log`). Those passes are with the chain floor relaxed (the `*_compare_soft.log` runs): the
+    channels with no ramp miss 20 autocorrelation times, down to 10.6 (`todo.md`).
+  - Verdict: FAILED, replaced. The ramp is listed per visit from that visit's paper, as tilt events are, with r0
+    and r1 free everywhere and r1 uniform 5-100 per day (`extensive_methods.md` "Light curves").
 - **HAT-P-12b (G395M, 1281/2) from raw data at Stage 3 revision 4, earlier limb darkening: pass** [M,
   `data/inhouse_reductions/HAT-P-12b/compare.json` at `fb124ad`, Stage 3 revision 4] against Crouzet et al. 2025
   (CASCADe), 114 bins of 0.02 um: offset -1.2 ppm, median 0.38 sigma, no bin beyond 2 sigma, error ratio 0.86, slope
@@ -1693,7 +1717,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   transit only with the measured mid-time. Raw sizes are 2.8 to 13.3 GB a visit (144.6 GB in all; the NIRCam
   short-wave and NRS2 companion files add 138.6 GB). Four SOSS visits have a short second science exposure.
 - The driver handles G395H, G395M, F322W2, F444W and MIRI_LRS; SOSS (exoTEDRF Stages 1-3) is being wired in.
-  The ramp is chosen by the white-light BIC (margin 10) and its rate held fixed in the channels.
+  The ramp is listed per visit from its paper, with r0 and r1 free in every channel ("The ramp choice: three
+  test rounds, then one rule").
 - No published reduction was found for the PRISM visits of HATS-72b and WASP-6b
   [I, `notes.md` "Outside reviews"], or for the G395H visits of WASP-69b,
   WASP-131b and WASP-63b. HAT-P-1b's is a journal table (the journal's data behind Figure 2, AJ 172, 275;
@@ -2546,7 +2571,8 @@ the instrument forces):
   none for PRISM (`extensive_methods.md` "Where a setting comes from"). No rule
   covers an HGA move (the tilt rule names mirror tilts): OPEN, no todo item.
 - Kepler-12b settling ramp: exponential over linear at ln B = 13.2, timescales 5.6 and 6.1 h, stronger in the blue
-  [I]. `methods.md` "Light curves" applies the line plus a BIC-10 ramp to every mode, while the register row
+  [I]. `methods.md` "Light curves" then applied the line plus a BIC-10 ramp to every mode (since replaced by
+  the per-visit list, "The ramp choice: three test rounds, then one rule"), while the register row
   "Baseline" for PRISM, NIRCam, SOSS and MIRI is still open (needs an outside review). OPEN: todo item 2. Its
   empirical LD offsets (+0.046, -0.093) [I]: SETTLED, fixed LD (register "Fixed limb darkening in this mode").
 - Visit-long slopes -130 ppm/h on WASP-39b, strongest near 1.6 and 3.2 um (Alam et al. 2026 Table 1) [I]. A

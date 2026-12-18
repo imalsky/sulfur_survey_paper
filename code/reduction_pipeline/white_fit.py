@@ -3,13 +3,12 @@
 usage: white_fit.py TARGET
 
 Each detector is fitted alone, as the BOWIE-ALIGN reductions do. Free: mid-transit time, a/R*, inclination,
-Rp/R*, a linear baseline and an error multiplier. Each detector is fitted twice, with and without an exponential
-ramp; the ramp is kept where it lowers the BIC by more than RAMP_BIC_MARGIN, with its orbit and its rate, which
-the channels hold fixed. Fixed: the period, a circular orbit and the quadratic limb
-darkening of the Stage 4 white-light ExoTiC-LD values. A target with `fixed_orbit` (a visit that holds only part of
-the transit) holds a/R*, inclination and mid-transit at its targets.toml values in white light too. The fit is
-Eureka!'s own white-light fit (its 'white_fixed' parameters), run on the Stage 4 science light curves with every
-spectroscopic channel skipped.
+Rp/R*, a linear baseline and an error multiplier, plus an exponential ramp (amplitude and rate) on a visit whose
+paper fits one (targets.toml `ramp`, with its source; never chosen from our data). Fixed: the period, a circular
+orbit and the quadratic limb darkening of the Stage 4 white-light ExoTiC-LD values. A target with `fixed_orbit`
+(a visit that holds only part of the transit) holds a/R*, inclination and mid-transit at its targets.toml values in
+white light too. The fit is Eureka!'s own white-light fit (its 'white_fixed' parameters), run on the Stage 4
+science light curves with every spectroscopic channel skipped.
 
 The mirror tilt events of a visit are listed in targets.toml; each is fitted as a flux step at its integration,
 which is removed (Alderson et al. 2023). Two screens stop the target on a step that is not listed: the Stage 3
@@ -28,8 +27,8 @@ import numpy as np
 import pandas as pd
 from astropy.table import Table
 
-from reduce import (DRIVER, MIN_CHAIN_OVER_TAU, ONE_THREAD, RAMP_RATE_START, chain_over_tau, detectors, lc_file,
-                    load_settings, newest_dir, render_s5, topdir_of)
+from reduce import (DRIVER, MIN_CHAIN_OVER_TAU, ONE_THREAD, RAMP_RATE_MAX, RAMP_RATE_MIN, RAMP_RATE_START,
+                    chain_over_tau, detectors, lc_file, load_settings, newest_dir, render_s5, topdir_of)
 
 DAY_PER_HOUR = 1.0 / 24.0
 BJD_MINUS_BMJD = 2400000.5
@@ -47,27 +46,7 @@ WIDTH_SIGMA = 8.0
 # read above 7 (records/reduction_checks/screens/). The papers find events by looking at these same series and fit
 # a step only where they name one, so a stop here is a look, never an automatic step (extensive_methods.md).
 RESIDUAL_SIGMA = 7.0
-RAMP_BIC_MARGIN = 10.0  # BIC drop that adds the ramp, the same for every visit (ours; extensive_methods.md)
-FITS = {"white": None, "white_ramp": {"r1": RAMP_RATE_START, "free": True}}  # Stage 5 tag: the ramp of that fit
-
-
-def white_bic(run_dir: str, nfree: int) -> float:
-    """BIC of one white-light fit from its saved table, masked points out.
-
-    The table's lcerr is Eureka!'s unc_fit: the errors already scaled by the fitted scatter_mult (fitters.py, the
-    savetable_S5 call).
-    """
-    found = glob.glob(os.path.join(run_dir, "S5_*_Table_Save_white.txt"))
-    if len(found) != 1:
-        raise FileNotFoundError(f"expected one white-light table in {run_dir}, found {found}")
-    table = Table.read(found[0], format="ascii.ecsv")
-    resid = np.ma.filled(np.ma.asarray(table["lcdata"] - table["model"], dtype=np.float64), np.nan)
-    err = np.ma.filled(np.ma.asarray(table["lcerr"], dtype=np.float64), np.nan)
-    kept = np.isfinite(resid) & np.isfinite(err)
-    if np.any(err[kept] <= 0):
-        raise ValueError(f"{found[0]}: {int(np.sum(err[kept] <= 0))} unmasked points have an error of 0 or less")
-    chi2 = np.sum((resid[kept] / err[kept]) ** 2 + np.log(2.0 * np.pi * err[kept] ** 2))
-    return float(chi2 + nfree * np.log(np.count_nonzero(kept)))
+WHITE_TAGS = {False: "white", True: "white_ramp"}  # Stage 5 folder tag of a fit without and with the ramp
 
 
 def step_sigma(series: np.ndarray) -> np.ndarray:
@@ -173,7 +152,7 @@ def white_start(s: dict, topdir) -> tuple[dict, list]:
 
 
 def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
-    """One detector's white-light result and its folder, unchecked: check_white runs on the fit that is kept."""
+    """One detector's white-light result and its folder, unchecked (check_white checks it)."""
     det = s["detector"]
     run = glob.glob(str(topdir / det / f"Stage5_{tag}" / "S5_*" / "*" / "S5_emcee_fitparams_white.csv"))
     if len(run) != 1:
@@ -187,12 +166,11 @@ def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
         rp, a, t0, inc = (est[k]["median"] for k in ("rp", "a", "t0", "inc"))
     ratio = chain_over_tau(run[0].replace("fitparams_white.csv", "samples_white.h5"), s["nwalkers"],
                            s["nsteps"] - s["nburn"])
-    bic = white_bic(os.path.dirname(run[0]), len(est))
     return {"time_offset": fit["time_offset"], "t0_bmjd": t0 + fit["time_offset"],
             "t0_bjd_tdb": t0 + fit["time_offset"] + BJD_MINUS_BMJD, "a_rs": a, "inc": inc, "rp": rp,
             "scatter_mult": est["scatter_mult"]["median"],
             "steps": [est[f"step{i}"]["median"] for i in range(len(s["tilt_events"]))],
-            "chain_over_tau": ratio, "bic": bic, "estimates": est,
+            "chain_over_tau": ratio, "estimates": est,
             "priors": "fixed: targets.toml fixed_orbit" if s["fixed_orbit"] else
                       {"t0_bmjd": [fit["t0_lo"] + fit["time_offset"], fit["t0_hi"] + fit["time_offset"]],
                        "a_rs": [fit["a_lo"], fit["a_hi"]], "inc": [fit["inc_lo"], fit["inc_hi"]]},
@@ -200,7 +178,7 @@ def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
 
 
 def check_white(s: dict, fit: dict, out: dict) -> None:
-    """Refuse a kept white-light fit with a wrong radius, a/R* or mid-transit at a prior bound, or a short chain."""
+    """Refuse a white-light fit with a wrong radius, a/R*, mid-transit or ramp rate at a bound, or a short chain."""
     det = s["detector"]
     if abs(out["rp"] / s["rp_rs"] - 1.0) > s["rp_check_frac"]:
         raise ValueError(f"{s['target']} {det}: white-light Rp/R* {out['rp']:.4f} is not within "
@@ -208,26 +186,24 @@ def check_white(s: dict, fit: dict, out: dict) -> None:
     bounded = [] if s["fixed_orbit"] else [("a/R*", out["a_rs"], fit["a_lo"], fit["a_hi"]),
                                             ("mid-transit time", out["t0_bmjd"] - fit["time_offset"], fit["t0_lo"],
                                              fit["t0_hi"])]
+    if s["ramp"]:  # with fixed_orbit too: the ramp is fitted either way
+        bounded.append(("ramp rate r1", out["estimates"]["r1"]["median"], RAMP_RATE_MIN, RAMP_RATE_MAX))
     for name, value, lo, hi in bounded:
-        if min(value - lo, hi - value) < PRIOR_EDGE_FRAC * (hi - lo):
+        if not np.isfinite(value) or min(value - lo, hi - value) < PRIOR_EDGE_FRAC * (hi - lo):
             raise ValueError(f"{s['target']} {det}: {name} {value:.5f} sits at its prior bound [{lo:.5f}, {hi:.5f}]")
     if out["chain_over_tau"] < MIN_CHAIN_OVER_TAU:
         raise ValueError(f"{s['target']} {det}: the white-light chain is {out['chain_over_tau']:.0f} "
                          f"autocorrelation times long, below {MIN_CHAIN_OVER_TAU:.0f}; raise nsteps in targets.toml")
 
 
-def choose_baseline(s: dict, topdir, fit: dict) -> dict:
-    """The white-light result of the fit with the lower BIC, checked and screened for steps, with the choice.
-
-    Only the kept fit is checked: the BIC of the other one is still a fair comparison.
-    """
-    (lin, lin_dir), (ramp, ramp_dir) = (read_white(s, topdir, fit, tag) for tag in FITS)
-    use_ramp = ramp["bic"] < lin["bic"] - RAMP_BIC_MARGIN
-    out, run_dir = (ramp, ramp_dir) if use_ramp else (lin, lin_dir)
+def white_result(s: dict, topdir, fit: dict) -> dict:
+    """One detector's white-light result, checked and screened for steps, with its ramp setting."""
+    out, run_dir = read_white(s, topdir, fit, WHITE_TAGS[s["ramp"]])
     check_white(s, fit, out)
     out["residual_step"] = residual_screen(run_dir, s["detector"], fit["time_offset"])
-    out["baseline"] = {"ramp": use_ramp, "bic_linear": lin["bic"], "bic_ramp": ramp["bic"],
-                       "r0": ramp["estimates"]["r0"]["median"], "r1": ramp["estimates"]["r1"]["median"]}
+    out["baseline"] = {"ramp": s["ramp"], "source": s["ramp_source"]}
+    if s["ramp"]:
+        out["baseline"].update(r0=out["estimates"]["r0"]["median"], r1=out["estimates"]["r1"]["median"])
     return out
 
 
@@ -236,7 +212,8 @@ def main() -> None:
     topdir = topdir_of(target)
     dets = detectors(target)
     settings = {d: load_settings(target, d) for d in dets}
-    old = [str(topdir / d / f"Stage5_{tag}") for d in dets for tag in FITS if (topdir / d / f"Stage5_{tag}").exists()]
+    old = [str(topdir / d / f"Stage5_{tag}") for d in dets for tag in WHITE_TAGS.values()
+           if (topdir / d / f"Stage5_{tag}").exists()]
     if old:
         raise FileExistsError(f"earlier white-light output {old} would mix with this run's; move it aside first")
     # SOSS: exoTEDRF's Stage 3 gives no trace-width series, so only the residual screen runs (extensive_methods.md
@@ -250,19 +227,17 @@ def main() -> None:
         s = settings[d]
         fits[d], sizes = white_start(s, topdir)
         nch = len(np.atleast_2d(np.loadtxt(topdir / d / "bins_sci.txt")))
-        for j, (tag, ramp) in enumerate(FITS.items()):
-            ecf_dir = render_s5(s, topdir, "sci", tag, list(range(nch)), dict(fits[d], ramp=ramp), sizes)
-            with open(topdir / "logs" / f"{tag}_{d}.log", "w") as log:
-                cpu = str(cpus[(len(FITS) * k + j) % len(cpus)])
-                cmd = ["taskset", "-c", cpu, sys.executable, "-I", str(DRIVER / "reduce.py"), "s5chunk", str(ecf_dir),
-                       s["label"], str(SEED)]
-                procs[d, tag] = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT,
-                                                 env=dict(os.environ, **ONE_THREAD))
+        tag, ramp = WHITE_TAGS[s["ramp"]], {"r1": RAMP_RATE_START} if s["ramp"] else None
+        ecf_dir = render_s5(s, topdir, "sci", tag, list(range(nch)), dict(fits[d], ramp=ramp), sizes)
+        with open(topdir / "logs" / f"{tag}_{d}.log", "w") as log:
+            cmd = ["taskset", "-c", str(cpus[k % len(cpus)]), sys.executable, "-I", str(DRIVER / "reduce.py"),
+                   "s5chunk", str(ecf_dir), s["label"], str(SEED)]
+            procs[d] = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, **ONE_THREAD))
     failed = [d for d, p in procs.items() if p.wait() != 0]
     if failed:
         raise RuntimeError(f"white-light fit of {failed} failed; see {topdir / 'logs'}")
     s0 = settings[dets[0]]
-    out = {"target": target, "detectors": {d: choose_baseline(settings[d], topdir, fits[d]) for d in dets},
+    out = {"target": target, "detectors": {d: white_result(settings[d], topdir, fits[d]) for d in dets},
            "tilt_events": s0["tilt_events"], "tilt_screen": screen,
            "sampler": {"nwalkers": s0["nwalkers"], "nsteps": s0["nsteps"], "nburn": s0["nburn"], "seed": SEED}}
     (topdir / "orbit.json").write_text(json.dumps(out, indent=1))

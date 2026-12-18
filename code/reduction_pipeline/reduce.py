@@ -61,11 +61,13 @@ DO_NOT_USE = 1  # the jwst data-quality bit
 TILT_EVENT_KEYS = {"first_integration", "n_removed", "source"}
 STEP_PRIOR = 0.1  # uniform prior bound on the fractional flux step of a tilt event
 SECONDS_PER_DAY = 86400.0
-# Exponential ramp 1 + r0 exp(-r1 t) (Eureka! expramp, t in days from the first kept integration). r0 is a fraction
-# of the flux; r1 a rate in 1/day: 1 to 500/day is a time scale of 1 day down to 3 minutes, which brackets the
-# settling ramps of MIRI LRS (tens of minutes) and the slow NIRSpec settling of hours. The start values are inside.
+# Exponential ramp 1 + r0 exp(-r1 t) (Eureka! expramp, t in days from the first kept integration), fitted on the
+# visits whose paper fits one (targets.toml `ramp`). r0 is a fraction of the flux; r1 a rate in 1/day, uniform over
+# 5-100/day (a time scale of 4.8 h down to 14 min): the prior of Powell et al. 2024's WASP-39b MIRI fit file
+# (Zenodo 10055845, S5_wasp39b_transit_lrs_fitpar.epf), the compared paper. 100 is also the most common upper end
+# in the public files (records/planet_selection/ramp_by_paper/). The start values are inside.
 RAMP_AMP_BOUND = 0.05
-RAMP_RATE_MIN, RAMP_RATE_MAX = 1.0, 500.0
+RAMP_RATE_MIN, RAMP_RATE_MAX = 5.0, 100.0
 RAMP_AMP_START, RAMP_RATE_START = 1e-4, 30.0
 EUREKA_VERSION_REPAIRED = "1.4"  # the release the two Stage 3 repairs were checked against
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
@@ -119,6 +121,9 @@ def load_settings(target: str, detector: str) -> dict:
         if set(e) != TILT_EVENT_KEYS or e["first_integration"] < 0 or e["n_removed"] < 1 or not e["source"].strip():
             raise ValueError(f"{target}: removed integrations {e} need first_integration (0 or more), n_removed "
                              f"(1 or more) and a source, and nothing else")
+    if s["ramp"] and not s["ramp_source"].strip():
+        raise ValueError(f"{target}: ramp = true needs a ramp_source: the paper, section or control-file line that "
+                         f"fits the ramp on this visit")
     return s
 
 
@@ -513,8 +518,8 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     """Write the Stage 5 control files of one detector into ecf/<det>/s5_<tag>/ and return that folder.
 
     fit holds the orbit block of the parameter file (orbit_ptype, t0_rel, inc_value, a_value and their bounds),
-    time_offset, rp_start, and `ramp`: None, or the exponential ramp's rate r1 and whether it is free (the
-    white-light pass) or fixed (the channels, at the white-light value; its amplitude r0 is always free).
+    time_offset, rp_start, and `ramp`: None, or the start of the exponential ramp's rate r1 (RAMP_RATE_START in
+    white light, the white-light median in the channels); r0 and r1 are free in every fit.
     step_sizes are the start values of the flux step of each tilt event in targets.toml: each event is one step
     at its first integration, and its integrations are removed. The start trim (`start_trim_s`, elapsed time from
     the first integration), the spot-crossing windows (`spot_windows`, BMJD_TDB) and the integrations a paper
@@ -564,10 +569,9 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     (ecf_dir / f"S5_{s['label']}.ecf").write_text(text)
     epf = string.Template((TEMPLATES / s["template_set"] / "S5.epf").read_text()).substitute(values)
     if ramp:
-        ptype = "'free'" if ramp["free"] else "'fixed'"
-        epf += ("\n# Exponential ramp, chosen by the white-light BIC (white_fit.py); rate fixed in the channels.\n"
+        epf += ("\n# Exponential ramp, listed per visit with its paper (targets.toml ramp_source); r0 and r1 free.\n"
                 f"r0           {RAMP_AMP_START}   'free'   {-RAMP_AMP_BOUND}   {RAMP_AMP_BOUND}   U\n"
-                f"r1           {ramp['r1']:.6e}   {ptype}   {RAMP_RATE_MIN}   {RAMP_RATE_MAX}   U\n")
+                f"r1           {ramp['r1']:.6e}   'free'   {RAMP_RATE_MIN}   {RAMP_RATE_MAX}   U\n")
     if events:
         epf += "\n# Tilt events (targets.toml): a flux step from the first listed integration on, its size free.\n"
         for i, (e, size) in enumerate(zip(events, step_sizes)):
@@ -579,13 +583,30 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     return ecf_dir
 
 
+def check_baseline(s: dict, o: dict) -> None:
+    """Refuse a detector's orbit.json entry whose ramp setting is not the one targets.toml lists now."""
+    b = o.get("baseline", {})
+    if "source" not in b:
+        raise KeyError(f"{s['target']} {s['detector']}: orbit.json has no ramp setting from targets.toml (made "
+                       "before the ramp was listed per visit); rerun white_fit.py")
+    if b["ramp"] != s["ramp"]:
+        raise ValueError(f"{s['target']} {s['detector']}: orbit.json was fitted with ramp = {b['ramp']}, "
+                         f"targets.toml now says {s['ramp']}; rerun white_fit.py")
+    if s["ramp"] and not (isinstance(b["source"], str) and b["source"].strip()):
+        raise ValueError(f"{s['target']} {s['detector']}: orbit.json has a ramp with no source; rerun white_fit.py")
+    if s["ramp"] and not RAMP_RATE_MIN < b["r1"] < RAMP_RATE_MAX:  # also refuses NaN
+        raise ValueError(f"{s['target']} {s['detector']}: orbit.json ramp rate r1 = {b['r1']} is not inside "
+                         f"({RAMP_RATE_MIN}, {RAMP_RATE_MAX}) per day; rerun white_fit.py")
+
+
 def channel_fit(s: dict, orbit: dict) -> dict:
-    """The parameter-file values of a channel fit: the orbit fixed at this detector's white-light fit."""
+    """The parameter-file values of a channel fit: the orbit fixed at this detector's white-light fit.
+
+    With a ramp, r1 starts at its white-light median and is free, as r0 is.
+    """
     o = orbit["detectors"][s["detector"]]
-    if "baseline" not in o:
-        raise KeyError(f"{s['target']} {s['detector']}: orbit.json has no baseline choice (made before the ramp "
-                       "test); rerun white_fit.py")
-    ramp = {"r1": o["baseline"]["r1"], "free": False} if o["baseline"]["ramp"] else None
+    check_baseline(s, o)
+    ramp = {"r1": o["baseline"]["r1"]} if s["ramp"] else None
     return {"ramp": ramp,
             "orbit_ptype": "'fixed'", "time_offset": o["time_offset"], "t0_rel": o["t0_bmjd"] - o["time_offset"],
             "t0_lo": 0, "t0_hi": 10, "inc_value": o["inc"], "inc_lo": 0, "inc_hi": 90, "a_value": o["a_rs"],

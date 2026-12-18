@@ -162,8 +162,10 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - All orbits are circular. Three planets have a measured eccentricity: TOI-1130b (0.05), WASP-107b (0.05 +- 0.01,
   Welbanks et al. 2024) and GJ 3470b (0.024 +- 0.012, Beatty et al. 2024). A circular fit of TOI-1130b changes a
   depth by under 0.1 ppm [M]; the other two are not measured yet.
-- The baseline is a line in time, with an exponential ramp where it lowers the white-light BIC by more than 10.
-  The ramp's time scale is then fixed in the spectral fits and its amplitude fitted per bin.
+- The baseline is a line in time. An exponential ramp is added only on a visit whose paper fits one, listed per
+  visit with that paper, as tilt events are; it is never chosen from our data. HAT-P-12b MIRI, whose paper leaves
+  the fit to another, takes the ramp that the paper of every other MIRI visit fits. Where it is fitted, its
+  amplitude and time scale are free in the white-light fit and in every spectral bin.
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
 - Bins are at R = 100. Where the instrument's resolution is lower (MIRI LRS), the bins
   are those of the mode's baseline paper. A bin less than half covered is dropped.

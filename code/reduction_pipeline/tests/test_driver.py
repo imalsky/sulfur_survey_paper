@@ -52,7 +52,8 @@ def settings(events: list) -> dict:
             "nwalkers": 50, "nsteps": 3000, "nburn": 1000,
             "t0_bjd": 2460000.6, "t14_h": 2.4, "a_rs": 11.0, "inc": 87.0, "rp_rs": 0.1, "a_lo_frac": 0.6,
             "a_hi_frac": 1.4, "inc_lo": 75.0, "inc_hi": 90.0, "template_set": "nirspec", "stage3_revision": REVISION,
-            "start_trim_s": 0, "spot_windows": [], "removed_integrations": [], "fixed_orbit": False}
+            "start_trim_s": 0, "spot_windows": [], "removed_integrations": [], "fixed_orbit": False, "ramp": False,
+            "ramp_source": ""}
 
 
 def test_step_sigma_scores_a_jump_and_not_a_trend():
@@ -117,7 +118,7 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     assert "run_nsteps          3000" in ecf and "[batman_tr,polynomial,step]" in ecf
 
     orbit = {"detectors": {"nrs1": {"time_offset": 60000.0, "t0_bmjd": 60000.17, "a_rs": 11.4, "inc": 87.8,
-                                    "rp": 0.146, "steps": [step], "baseline": {"ramp": False, "r1": 30.0}}}}
+                                    "rp": 0.146, "steps": [step], "baseline": {"ramp": False, "source": ""}}}}
     ecf_dir = reduce.render_s5(s, tmp_path, "sci", "sci/chunk00", [1], reduce.channel_fit(s, orbit), [step])
     epf = (ecf_dir / "S5_fit_par.epf").read_text()
     ecf = (ecf_dir / "S5_test_nrs1.ecf").read_text()
@@ -131,22 +132,26 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     assert "step0" not in (ecf_dir / "S5_fit_par.epf").read_text()
     assert "manual_clip     None" in (ecf_dir / "S5_test_nrs1.ecf").read_text()
 
-    # a ramp chosen in white light: its rate is fixed in the channels, its amplitude free; a start trim of 10
-    # integrations' worth of time, a paper's removed integrations and one spot window are all removed
-    orbit["detectors"]["nrs1"]["baseline"] = {"ramp": True, "r1": 42.0}
+    # a listed ramp: in the channels r1 is free inside 5-100/day from its white-light median, as r0 is; a start
+    # trim of 10 integrations' worth of time, a paper's removed integrations and one spot window are all removed
+    ramped = dict(s, ramp=True, ramp_source="test")
+    orbit["detectors"]["nrs1"]["baseline"] = {"ramp": True, "source": "test", "r0": 1e-3, "r1": 42.0}
     window = {"start_bmjd": time[100], "end_bmjd": time[119], "source": "test"}
     removed = [{"first_integration": 200, "n_removed": 15, "source": "test"}]
-    plain = dict(s, tilt_events=[], start_trim_s=10 * 0.00074 * reduce.SECONDS_PER_DAY, spot_windows=[window],
+    plain = dict(ramped, tilt_events=[], start_trim_s=10 * 0.00074 * reduce.SECONDS_PER_DAY, spot_windows=[window],
                  removed_integrations=removed)
-    ecf_dir = reduce.render_s5(plain, tmp_path, "sci", "sci/chunk02", [1], reduce.channel_fit(s, orbit), [])
+    ecf_dir = reduce.render_s5(plain, tmp_path, "sci", "sci/chunk02", [1], reduce.channel_fit(ramped, orbit), [])
     epf = (ecf_dir / "S5_fit_par.epf").read_text()
     ecf = (ecf_dir / "S5_test_nrs1.ecf").read_text()
-    assert "r1           4.200000e+01   'fixed'" in epf and "r0           0.0001   'free'" in epf
+    assert "r1           4.200000e+01   'free'   5.0   100.0   U" in epf
+    assert "r0           0.0001   'free'   -0.05   0.05   U" in epf
     # the removed integrations add no step to the model
     assert "[batman_tr,polynomial,expramp]" in ecf and "manual_clip     [[0, 10], [200, 215], [100, 120]]" in ecf
-    del orbit["detectors"]["nrs1"]["baseline"]
-    with pytest.raises(KeyError, match="no baseline choice"):
+    with pytest.raises(ValueError, match=r"targets\.toml now says False"):  # orbit.json of another ramp setting
         reduce.channel_fit(s, orbit)
+    del orbit["detectors"]["nrs1"]["baseline"]["source"]
+    with pytest.raises(KeyError, match="before the ramp was listed per visit"):
+        reduce.channel_fit(ramped, orbit)
 
 
 @pytest.mark.parametrize(("trim_integrations", "removed", "first_kept"),
@@ -180,44 +185,51 @@ def test_a_tilt_step_falls_on_its_integration_after_the_start_trim(tmp_path, tri
         reduce.render_s5(dict(s, removed_integrations=past_end), tmp_path, "sci", "white", [0], fit, [-0.003])
 
 
-def test_white_bic_prefers_a_ramp_only_where_there_is_one(tmp_path):
-    rng = np.random.default_rng(3)
-    t = np.arange(N_INT) * 0.00074
-    err = np.full(N_INT, 2e-4)
-    ramp = 2e-3 * np.exp(-60.0 * t)
-    for name, data, model in (("flat", rng.normal(1.0, 2e-4, N_INT), np.ones(N_INT)),
-                              ("ramped", 1.0 + ramp + rng.normal(0.0, 2e-4, N_INT), 1.0 + ramp)):
-        (tmp_path / name).mkdir()
-        Table({"lcdata": data, "lcerr": err, "model": model}).write(
-            tmp_path / name / "S5_test_Table_Save_white.txt", format="ascii.ecsv")
-    flat_lin = white_fit.white_bic(str(tmp_path / "flat"), 7)
-    assert white_fit.white_bic(str(tmp_path / "flat"), 9) > flat_lin  # two more parameters, same residuals
-    (tmp_path / "ramped_lin").mkdir()
-    table = Table.read(tmp_path / "ramped" / "S5_test_Table_Save_white.txt", format="ascii.ecsv")
-    table["model"] = np.ones(N_INT)
-    table.write(tmp_path / "ramped_lin" / "S5_test_Table_Save_white.txt", format="ascii.ecsv")
-    drop = white_fit.white_bic(str(tmp_path / "ramped_lin"), 7) - white_fit.white_bic(str(tmp_path / "ramped"), 9)
-    assert drop > white_fit.RAMP_BIC_MARGIN
-    table["lcerr"][5] = 0.0
-    table.write(tmp_path / "ramped_lin" / "S5_test_Table_Save_white.txt", format="ascii.ecsv", overwrite=True)
-    with pytest.raises(ValueError, match="error of 0 or less"):
-        white_fit.white_bic(str(tmp_path / "ramped_lin"), 7)
+def test_a_ramp_without_a_source_is_refused(monkeypatch):
+    table = reduce.load_targets()
+    table["WASP-39b_MIRI_LRS"]["ramp_source"] = " "
+    monkeypatch.setattr(reduce, "load_targets", lambda: table)
+    with pytest.raises(ValueError, match="ramp = true needs a ramp_source"):
+        reduce.load_settings("WASP-39b_MIRI_LRS", "mirimage")
 
 
-
-def test_only_the_kept_white_fit_is_checked(monkeypatch):
-    s = {"target": "T", "detector": "nrs1", "rp_rs": 0.1, "rp_check_frac": 0.1, "fixed_orbit": False}
-    fit = {"time_offset": 0.0, "a_lo": 5.0, "a_hi": 15.0, "t0_lo": 0.0, "t0_hi": 1.0}
-    est = {"r0": {"median": 1e-3}, "r1": {"median": 30.0}}
-    good = {"rp": 0.1, "a_rs": 10.0, "t0_bmjd": 0.5, "chain_over_tau": 40.0, "estimates": est}
-    short = dict(good, chain_over_tau=10.0)
+def test_a_white_light_ramp_rate_at_its_bound_is_refused(monkeypatch):
+    """r1 is checked as a/R* is, on a fixed-orbit visit too (HD 209458b MIRI has a ramp and a fixed orbit)."""
+    s = {"target": "T", "detector": "mirimage", "rp_rs": 0.1, "rp_check_frac": 0.1, "fixed_orbit": True,
+         "ramp": True, "ramp_source": "test"}
+    est = {"r0": {"median": 1e-3}, "r1": {"median": 50.0}}
+    result = {"rp": 0.1, "chain_over_tau": 40.0, "estimates": est}
+    tags = []
     monkeypatch.setattr(white_fit, "residual_screen", lambda *_: {})
-    results = {"white": dict(good, bic=0.0), "white_ramp": dict(short, bic=-5.0)}  # the ramp loses: 5 < margin
-    monkeypatch.setattr(white_fit, "read_white", lambda *args: (dict(results[args[3]]), args[3]))
-    assert white_fit.choose_baseline(s, None, fit)["baseline"]["ramp"] is False
-    results["white_ramp"]["bic"] = -50.0  # the ramp wins, and its short chain is refused
+    monkeypatch.setattr(white_fit, "read_white", lambda *args: (tags.append(args[3]), (dict(result), args[3]))[1])
+    out = white_fit.white_result(s, None, {"time_offset": 0.0})
+    assert out["baseline"] == {"ramp": True, "source": "test", "r0": 1e-3, "r1": 50.0}
+    assert tags == ["white_ramp"]
+    off = white_fit.white_result(dict(s, ramp=False, ramp_source=""), None, {"time_offset": 0.0})
+    assert off["baseline"] == {"ramp": False, "source": ""}
+    assert tags == ["white_ramp", "white"]
+    edge = white_fit.PRIOR_EDGE_FRAC * (reduce.RAMP_RATE_MAX - reduce.RAMP_RATE_MIN)
+    for r1 in (reduce.RAMP_RATE_MIN + 0.5 * edge, reduce.RAMP_RATE_MAX - 0.5 * edge, float("nan")):
+        est["r1"]["median"] = r1
+        with pytest.raises(ValueError, match=r"ramp rate r1 .* sits at its prior bound"):
+            white_fit.white_result(s, None, {"time_offset": 0.0})
+    est["r1"]["median"], result["chain_over_tau"] = 50.0, 10.0  # the chain floor holds as before
     with pytest.raises(ValueError, match="autocorrelation times"):
-        white_fit.choose_baseline(s, None, fit)
+        white_fit.white_result(s, None, {"time_offset": 0.0})
+
+
+def test_an_orbit_from_another_ramp_setting_is_refused():
+    """Stage 5 and the pass bar both refuse fits made under an earlier ramp rule."""
+    s = {"target": "T", "detector": "nrs1", "ramp": True}
+    good = {"baseline": {"ramp": True, "source": "paper", "r0": 1e-3, "r1": 50.0}}
+    reduce.check_baseline(s, good)
+    bad = [({}, "no ramp setting"), ({"baseline": {"ramp": False, "source": ""}}, "fitted with ramp = False"),
+           ({"baseline": dict(good["baseline"], source=" ")}, "ramp with no source"),
+           ({"baseline": dict(good["baseline"], r1=float("nan"))}, "ramp rate r1"),
+           ({"baseline": dict(good["baseline"], r1=500.0)}, "ramp rate r1")]
+    for o, message in bad:
+        with pytest.raises((KeyError, ValueError), match=message):
+            reduce.check_baseline(s, o)
 
 
 def test_every_target_and_default_mode_is_known_to_the_manifest():
@@ -374,7 +386,8 @@ def test_compare_refuses_a_short_chain_and_stale_files(tmp_path):
 def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, monkeypatch):
     """TOI-1130b SOSS order 2: its spectrum is written, with no published grid or pass bar, and listed."""
     reason = "one published bin in the fit band"
-    settings_of = {det: {"mode": "SOSS", "nwalkers": 50, "nsteps": 3000, "nburn": 1000, "pub_file": str(tmp_path / det),
+    settings_of = {det: {"target": "T", "detector": det, "ramp": False, "mode": "SOSS", "nwalkers": 50,
+                         "nsteps": 3000, "nburn": 1000, "pub_file": str(tmp_path / det),
                          "pub_label": "test", "fit_band_um": [], "not_compared": reason if det == "order2" else ""}
                    for det in ("order1", "order2")}
     wave = np.linspace(1.0, 2.0, 10)
@@ -387,7 +400,9 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
                    "slope_over_scaled_err")
         return dict.fromkeys(printed, 0.0) | {"pass": True, "checks": {}, "_plot": (wave,) * 6}
 
-    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    fitted = dict.fromkeys(("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps"), 0.0)
+    orbit = {det: fitted | {"baseline": {"ramp": False, "source": ""}} for det in settings_of}
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": orbit}))
     monkeypatch.setattr(compare, "topdir_of", lambda _t: tmp_path)
     monkeypatch.setattr(compare, "detectors", lambda _t: sorted(settings_of))
     monkeypatch.setattr(compare, "revision_of", lambda _t: REVISION)
@@ -835,7 +850,6 @@ def test_a_partial_transit_is_fitted_with_the_orbit_held(tmp_path, monkeypatch):
     pd.DataFrame({"Parameter": ["rp", "c0", "scatter_mult"], "16th": [0.099, 1.0, 1.0], "50th": [0.1, 1.0, 1.1],
                   "84th": [0.101, 1.0, 1.2]}).to_csv(run / "S5_emcee_fitparams_white.csv", index=False)
     monkeypatch.setattr(white_fit, "chain_over_tau", lambda *_: 40.0)
-    monkeypatch.setattr(white_fit, "white_bic", lambda *_: 0.0)
     out, _ = white_fit.read_white(s, tmp_path, fit, "white")
     assert (out["a_rs"], out["inc"], out["t0_bjd_tdb"]) == (11.0, 87.0, pytest.approx(s["t0_bjd"]))
     white_fit.check_white(s, fit, out)
