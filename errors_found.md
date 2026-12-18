@@ -36,6 +36,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 25 | Published WASP-96b NIRSpec tables (Zenodo 17065171) | The NRS1 tables sit at a constant offset from the paper's figure and from the record's own light curves | 70 ppm | No: the paper fits free offsets |
 | 26 | Eureka! 1.4 (and main), Stage 4 | The column test runs before `mask_columns`, so masked columns still shape it | Up to 0.51 of a bin error in one bin; white light 0.03 | No published result known; ours kept as shipped |
 | 27 | batman 2.5.1 (with numpy 1.26.4) | A big-endian time array (`>f8`, the FITS and HDF5 byte order) gives a wrong light curve, with no error | Up to 0.0227 in flux (22,694 ppm) on a WASP-39b-like test | Ours: no (Eureka! hands batman native float64). Code that reads FITS or HDF5 time straight into batman is exposed |
+| 28 | Eureka! 1.4, Stage 1 (`bias_correction smooth`) | The bias scale factor is smoothed inside each raw file, so the integrations near a file edge depend on where the archive cut the visit | 12-15 ppm rms in white light, up to +-44 ppm near a cut, on a stand-in file; depths 2 ppm or less | No: white depth 2 ppm or less, bins under 0.1 sigma rms; no excess step at 29 boundaries of 9 finished visits |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -566,6 +567,31 @@ issue trackers"; not re-read].
   batman. No published result is known to be affected; any code that reads FITS or HDF5 time directly into
   batman is exposed.
 
+## 28. Eureka! 1.4: the Stage 1 bias is smoothed inside each raw file
+
+- **Who:** Eureka! 1.4 Stage 1, `bias_correction smooth` (`S1_detector_processing/bias_sub.py` lines 72-75,
+  `lib/smooth.py`), the survey's NIRSpec setting (window 30; NIRCam runs with `None`).
+- **What:** the group-1 bias scale factor of each integration is smoothed with a Hanning window of 30 whose ends
+  are reflected, inside each raw file. About 13 integrations on each side of a file edge therefore carry an
+  extrapolated bias, and their values depend on where the archive cut the visit into files. `smooth()` also
+  shifts a series by half an integration [M, code read and `smooth_edges.log`]. It is the main cause, shown on a
+  stand-in, of the steps at file boundaries of the WASP-15b re-cut test: 4 to 31 ppm, under every cosmic-ray rule,
+  larger than the 95th percentile of the steps away from the boundaries in 30 of 32 rows (`notes.md` "Cosmic-ray
+  rule, re-cut test").
+- **How big** [M, `records/reduction_checks/file_boundaries/` (`scripts/`, `logs/`), on a stand-in: 120
+  WASP-166b G395M NRS1 integrations cut as one file, 60+60 and 40+40+40, jump step held to two-point]: the
+  aperture white light changes by 14.7 ppm rms (halves) and 12.1 ppm rms (thirds), up to +-26 and +-44 ppm,
+  inside 13 integrations of each cut; 3.3 ppm or less elsewhere. With `bias_correction None` it is 1 ppm. On
+  HAT-P-30b's real scale-factor tables, per-file and whole-visit smoothing differ only within 13 integrations of
+  each edge, by 1.0-3.3e-3 against a raw scatter of 4-5e-3. Stage 3 with `nfiles 1` adds per-file white levels
+  of 3 ppm or less while the group-level background is on; with both Stage 1 steps off, optimal extraction per
+  file gives larger levels (up to 73 ppm), from a step not pinned.
+- **Changes a result?** No. A transient of this size moves the white depth by 0.2-0.3 ppm and bins by 1.9-3.0 ppm rms
+  (largest 12.8 ppm); with the per-file levels, the white depth moves by 2 ppm or less, and bins by under 0.1 sigma
+  rms (under 0.4 at worst). On the finished visits, 29 segment boundaries in 9 visits show no excess step (sum z^2
+  37.4 for 29, p 0.14; 95 % limit on an extra step 32-65 ppm rms). The WASP-15b sizes were not measured again (its raw
+  files are deleted), so the cause there is inferred from the stand-in [I].
+
 ## Not explained yet (not known to be errors)
 
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
@@ -577,12 +603,6 @@ issue trackers"; not re-read].
   the WASP-39b drop"). The survey fits MIRI from 5.0 to 10.0 um only.
 - **WASP-96b:** the paper's own two reductions differ by more than our pass bar allows (error ratios 1.45 and
   1.60). Our offsets against its table are traced in `notes.md` "WASP-96b G395H offsets" (item 25 is part).
-- **Steps at file boundaries:** cutting one visit into files another way changes the summed light curve by
-  steps of 4 to 31 ppm at the file boundaries, under every cosmic-ray rule (WASP-15b, Eureka! as shipped) [M,
-  `recut_compare.log`]. In 30 of its 32 rows the boundary step is larger than the 95th percentile of the steps
-  away from the boundaries, by up to 8 times; in two it is smaller (0.6 and 0.9 times). The mean depth moves by
-  under 2 ppm. The stage
-  that makes them is not found.
 - **Cosmic-ray flags can depend on the CPU count:** the jwst jump step cuts the detector into one row slice per
   core, and two rules act within a slice only (read in stcal 1.22.0 by an outside review, which made a synthetic
   ramp flag 0 or 384 pixels at 32 or 18 slices). On real data it has made no difference so far: all 14 arrays of

@@ -732,7 +732,15 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - With both repairs on, those two bins move by -2.2 and -1.5 ppm, and the largest bin change is 0.06 sigma
     [M, `baseline_w15/recut_repair_arm.log`; NRS1, the two cases only].
   - Against the published table the three rules agree: NRS1 -31.1, -30.9, -30.5 ppm; NRS2 -71.4, -72.4, -71.6.
-  - File boundaries leave steps of 4 to 31 ppm in the summed light curve, under every rule (`errors_found.md`).
+  - File boundaries leave steps of 4 to 31 ppm in the summed light curve, under every rule. Cause, reproduced on
+    120 WASP-166b G395M NRS1 integrations cut three ways [M, `records/reduction_checks/file_boundaries/`]:
+    Eureka!'s `bias_correction smooth` smooths the bias scale factor inside each file (window 30, reflected
+    ends), so the 13 integrations on each side of a cut move by up to +-44 ppm (12-15 ppm rms in white light);
+    with it off, 1 ppm. Stage 3 with `nfiles 1` adds per-file levels of 3 ppm or less. WASP-15b not measured
+    again (raw files deleted). Depth: at most 2 ppm white, under 0.1 sigma rms in bins. 29 boundaries of 9
+    finished visits show no excess step (limit 32-65 ppm rms). Verdict: partly explained (the mechanism, on a
+    stand-in); public-software behaviour, `errors_found.md` item 28. Not pinned: the extraction step behind the
+    larger per-file levels with both Stage 1 steps off.
   - Taken: the released step at threshold 6.
   - The two-point run of cut D, finished later: 0.0057 and 0.0059 of pixels flagged, mean depth within 1.5 ppm
     of cut A, largest bin 1.19 sigma on NRS1 and 0.05 sigma on NRS2 (Eureka! as shipped, 5 sigma clip). It
