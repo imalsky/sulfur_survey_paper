@@ -27,8 +27,9 @@ import numpy as np
 import pandas as pd
 from astropy.table import Table
 
-from reduce import (DRIVER, MIN_CHAIN_OVER_TAU, ONE_THREAD, RAMP_RATE_MAX, RAMP_RATE_MIN, RAMP_RATE_START,
-                    chain_over_tau, detectors, lc_file, load_settings, newest_dir, render_s5, topdir_of)
+from reduce import (CHAIN_GATED, DRIVER, MIN_CHAIN_OVER_TAU, ONE_THREAD, RAMP_RATE_MAX, RAMP_RATE_MIN,
+                    RAMP_RATE_START, chain_over_tau, detectors, lc_file, load_settings, newest_dir, render_s5,
+                    topdir_of)
 
 DAY_PER_HOUR = 1.0 / 24.0
 BJD_MINUS_BMJD = 2400000.5
@@ -139,15 +140,17 @@ def white_start(s: dict, topdir) -> tuple[dict, list]:
                    / np.nanmedian(flux[e["first_integration"] - w:e["first_integration"]]) - 1.0)
              for e in s["tilt_events"]]
     if s["fixed_orbit"]:  # the bounds are not read by Eureka! for a fixed parameter
+        # Eureka! 1.4 fits the white light curve only when a parameter is 'white_free' or 'white_fixed'
+        # (s5_fit.py, meta.whitep); with the orbit fixed, Rp/R* is that parameter. In the white fit it is free.
         return {"orbit_ptype": "'fixed'", "time_offset": time_offset, "t0_rel": t0_start - time_offset,
                 "t0_lo": 0, "t0_hi": 10, "inc_value": s["inc"], "inc_lo": 0, "inc_hi": 90, "a_value": s["a_rs"],
-                "a_lo": 1, "a_hi": 100, "rp_start": s["rp_rs"]}, sizes
+                "a_lo": 1, "a_hi": 100, "rp_start": s["rp_rs"], "rp_ptype": "'white_free'"}, sizes
     fit = {"orbit_ptype": "'white_fixed'", "time_offset": time_offset, "t0_rel": t0_start - time_offset,
            # Mid-transit prior: the data span less a quarter transit duration at each end.
            "t0_lo": tmin - time_offset + 0.25 * t14, "t0_hi": tmax - time_offset - 0.25 * t14,
            "inc_value": min(s["inc"], s["inc_hi"] - 1e-3), "inc_lo": s["inc_lo"], "inc_hi": s["inc_hi"],
            "a_value": s["a_rs"], "a_lo": s["a_lo_frac"] * s["a_rs"], "a_hi": s["a_hi_frac"] * s["a_rs"],
-           "rp_start": s["rp_rs"]}
+           "rp_start": s["rp_rs"], "rp_ptype": "'free'"}
     return fit, sizes
 
 
@@ -164,13 +167,13 @@ def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
         rp, a, t0, inc = est["rp"]["median"], fit["a_value"], fit["t0_rel"], fit["inc_value"]
     else:
         rp, a, t0, inc = (est[k]["median"] for k in ("rp", "a", "t0", "inc"))
-    ratio = chain_over_tau(run[0].replace("fitparams_white.csv", "samples_white.h5"), s["nwalkers"],
-                           s["nsteps"] - s["nburn"])
+    chain = chain_over_tau(run[0].replace("fitparams_white.csv", "samples_white.h5"), s["nwalkers"],
+                           s["nsteps"] - s["nburn"], CHAIN_GATED["white_fixed_orbit" if s["fixed_orbit"] else "white"])
     return {"time_offset": fit["time_offset"], "t0_bmjd": t0 + fit["time_offset"],
             "t0_bjd_tdb": t0 + fit["time_offset"] + BJD_MINUS_BMJD, "a_rs": a, "inc": inc, "rp": rp,
             "scatter_mult": est["scatter_mult"]["median"],
             "steps": [est[f"step{i}"]["median"] for i in range(len(s["tilt_events"]))],
-            "chain_over_tau": ratio, "estimates": est,
+            **chain._asdict(), "estimates": est,
             "priors": "fixed: targets.toml fixed_orbit" if s["fixed_orbit"] else
                       {"t0_bmjd": [fit["t0_lo"] + fit["time_offset"], fit["t0_hi"] + fit["time_offset"]],
                        "a_rs": [fit["a_lo"], fit["a_hi"]], "inc": [fit["inc_lo"], fit["inc_hi"]]},
@@ -178,7 +181,10 @@ def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
 
 
 def check_white(s: dict, fit: dict, out: dict) -> None:
-    """Refuse a white-light fit with a wrong radius, a/R*, mid-transit or ramp rate at a bound, or a short chain."""
+    """Refuse a white-light fit with a wrong radius, a/R*, mid-transit or ramp rate at a bound, or a short chain.
+
+    The chain floor reads the Rp/R* and free orbit chains only (reduce.py CHAIN_GATED).
+    """
     det = s["detector"]
     if abs(out["rp"] / s["rp_rs"] - 1.0) > s["rp_check_frac"]:
         raise ValueError(f"{s['target']} {det}: white-light Rp/R* {out['rp']:.4f} is not within "
@@ -192,8 +198,9 @@ def check_white(s: dict, fit: dict, out: dict) -> None:
         if not np.isfinite(value) or min(value - lo, hi - value) < PRIOR_EDGE_FRAC * (hi - lo):
             raise ValueError(f"{s['target']} {det}: {name} {value:.5f} sits at its prior bound [{lo:.5f}, {hi:.5f}]")
     if out["chain_over_tau"] < MIN_CHAIN_OVER_TAU:
-        raise ValueError(f"{s['target']} {det}: the white-light chain is {out['chain_over_tau']:.0f} "
-                         f"autocorrelation times long, below {MIN_CHAIN_OVER_TAU:.0f}; raise nsteps in targets.toml")
+        raise ValueError(f"{s['target']} {det}: the white-light chain is {out['chain_over_tau']:.0f} autocorrelation "
+                         f"times of {out['slowest_gated']} long, below {MIN_CHAIN_OVER_TAU:.0f}; raise nsteps in "
+                         f"targets.toml")
 
 
 def white_result(s: dict, topdir, fit: dict) -> dict:
@@ -241,7 +248,8 @@ def main() -> None:
            "tilt_events": s0["tilt_events"], "tilt_screen": screen,
            "sampler": {"nwalkers": s0["nwalkers"], "nsteps": s0["nsteps"], "nburn": s0["nburn"], "seed": SEED}}
     (topdir / "orbit.json").write_text(json.dumps(out, indent=1))
-    print("WHITE_FIT_DONE", json.dumps({d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp")}
+    print("WHITE_FIT_DONE", json.dumps({d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp", "chain_over_tau",
+                                                              "slowest_ungated", "ungated_chain_over_tau")}
                                         for d, v in out["detectors"].items()}), flush=True)
 
 

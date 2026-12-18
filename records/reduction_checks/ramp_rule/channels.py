@@ -11,8 +11,6 @@ import h5py
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/code/reduction_pipeline")
-from reduce import chain_over_tau  # noqa: E402
 
 top, det, var, nw, nk, out = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
 rows = []
@@ -31,7 +29,7 @@ for fn in glob.glob(f"{top}/{det}/Stage5_{var}/chunk*/S5_*/*/S5_emcee_samples_ch
     seg = np.array_split(np.arange(nk), 8)
     row = {
         "ch": ch_no,
-        "driver_cot": chain_over_tau(fn, nw, nk),
+        "driver_cot": float(nk / np.max(tau)),  # the whole chain, as the driver gated before CHAIN_GATED
         "slowest": base[int(np.argmax(tau))],
         "n_far_walkers": len(far),
     }

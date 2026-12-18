@@ -211,6 +211,15 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **Chain length 50 x 3000.** Kept chains are 26-31 autocorrelation times (white light) and at least 36 (channels)
   [M]. Worked, but to be measured again against the WASP-15b files (50 x 1000). Record: `extensive_methods.md`
   "Light curves".
+- **Chain floor on every parameter, replaced by a floor on the depth and orbit only.** The floor of 20
+  autocorrelation times read the slowest free parameter. On WASP-39b MIRI at 6000 steps it refused 14 of 40
+  channels (whole chain down to 12.5, set by an ungated parameter) whose Rp/R* chains were all at least 20.2;
+  on the 16 channels rerun at 34,000 steps the depths were stable, moving at most 0.10 sigma. Verdict: FAILED as
+  a gate (it stops visits whose depths are stable), replaced (decided): the floor gates Rp/R* per channel and
+  Rp/R*, t0, a/R* and i in white light; every chain's length is recorded. Open limitation: stability is shown
+  on full transits only; on a partial transit a short ramp chain could hide a second depth solution [I].
+  Record: `records/reduction_checks/ramp_rule/` (`miri_depth_convergence.log`, `hd189_ttv_chain.log`); code
+  `reduce.py` `CHAIN_GATED`.
 - **The G395 field audit's other fits** (least squares on the earlier reductions): removing the first five
   HAT-P-12b integrations (as the CASCADe reduction does) moved the median depth +1.9 ppm, spread 3.3 ppm; a model
   integrated over each exposure moved depths about 4 ppm on WASP-96b and under 1 ppm on WASP-39b [M, outside

@@ -33,6 +33,21 @@
 
 ## Driver and spec builder: fixed
 
+- **A fixed-orbit visit had no white-light fit** [M, CONFIRMED by a run]
+  - **What:** Eureka! 1.4 runs the white-light fit only when some parameter of the parameter file is
+    'white_free' or 'white_fixed' (`eureka/S5_lightcurve_fitting/s5_fit.py`, the `meta.whitep` loop). The driver's
+    white pass marks the orbit 'white_fixed' on a full transit, but a `fixed_orbit` visit holds t0, a/R* and i
+    'fixed' and Rp/R* was 'free', so no parameter qualified; with every channel skipped, Eureka! fitted nothing,
+    wrote no white-light product and exited 0. Shown on WASP-96b NRS1's Stage 4 light curve with the orbit
+    held: no `S5_emcee_*_white` file. `white_fit.py` then stops at "expected one white-light result" (a stop,
+    not a wrong result). The existing test wrote the white-light output by hand, so it did not see this.
+  - **Changes a result?** No: the only `fixed_orbit` visit, HD 209458b MIRI, has not reached Stage 5.
+  - **Fix:** Rp/R* is 'white_free' in the white pass of a fixed-orbit visit (`white_fit.white_start`,
+    `rp_ptype`); it is free in that fit as before, and the channel fits keep 'free'. A test reads the rendered
+    parameter file with Eureka!'s own `Parameters` and applies Eureka!'s test. With the fix, the same WASP-96b
+    run (1500 steps, 500 burn-in) fits the white light with the orbit held: Rp/R* 0.1209, chain 30.4
+    autocorrelation times on Rp/R* (c0 27.5), `check_white` passes. Status: fixed in this commit.
+
 Each was fixed before a final result used it [I, as `notes.md` "Outside reviews" records it, the subsection
 named; the commit subjects were checked, and the diffs of `7ed5379`, `bb85740` and vulcan-retrieval `cfd1509`
 show the named fixes].

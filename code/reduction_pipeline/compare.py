@@ -32,8 +32,8 @@ import pandas as pd
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
 from sciplot import INK, MS, RED, legend, panels  # noqa: E402
 
-from reduce import (MIN_CHAIN_OVER_TAU, PAPER, STAGE3_COMPLETE, chain_over_tau, check_baseline,  # noqa: E402
-                    revision_of, detectors, in_fit_band, lc_file, load_settings, newest_dir, topdir_of)
+from reduce import (CHAIN_GATED, MIN_CHAIN_OVER_TAU, PAPER, STAGE3_COMPLETE, chain_over_tau,  # noqa: E402
+                    check_baseline, revision_of, detectors, in_fit_band, lc_file, load_settings, newest_dir, topdir_of)
 
 PPM = 1e6
 MEDIAN_ABS_LIMIT = 0.5
@@ -45,7 +45,7 @@ EDGE_TOL_UM = 1e-5
 
 
 def fitted_rp(topdir, det: str, variant: str, nwalkers: int, nkept: int) -> pd.DataFrame:
-    """Per channel: Rp/R* median and the 16th/84th percentile distances, in channel order."""
+    """Per channel: Rp/R* median and the 16th/84th percentile distances, and the chain lengths, in channel order."""
     files = glob.glob(str(topdir / det / f"Stage5_{variant}" / "chunk*" / "S5_*" / "*" / "S5_emcee_fitparams_ch*.csv"))
     stale = [f for f in files if os.path.getmtime(f) < os.path.getmtime(topdir / "orbit.json")]
     if stale:
@@ -58,8 +58,8 @@ def fitted_rp(topdir, det: str, variant: str, nwalkers: int, nkept: int) -> pd.D
         rows.append({"ch": ch, "rp": t.loc["rp", "50th"], "err_lo": t.loc["rp", "50th"] - t.loc["rp", "16th"],
                      "err_hi": t.loc["rp", "84th"] - t.loc["rp", "50th"],
                      "scatter_mult": t.loc["scatter_mult", "50th"],
-                     "chain_over_tau": chain_over_tau(f.replace("fitparams", "samples").replace(".csv", ".h5"),
-                                                      nwalkers, nkept)})
+                     **chain_over_tau(f.replace("fitparams", "samples").replace(".csv", ".h5"), nwalkers, nkept,
+                                      CHAIN_GATED["channel"])._asdict()})
     out = pd.DataFrame(rows).sort_values("ch").reset_index(drop=True)
     edges = np.atleast_2d(np.loadtxt(topdir / det / f"bins_{variant}.txt"))
     if len(out) != len(edges) or not np.array_equal(out["ch"].to_numpy(), np.arange(len(edges))):
@@ -67,13 +67,25 @@ def fitted_rp(topdir, det: str, variant: str, nwalkers: int, nkept: int) -> pd.D
     short = out[out["chain_over_tau"] < MIN_CHAIN_OVER_TAU]
     if len(short):
         raise ValueError(f"{det} {variant}: the chains of channels {short['ch'].tolist()} are under "
-                         f"{MIN_CHAIN_OVER_TAU:.0f} autocorrelation times long (shortest "
-                         f"{short['chain_over_tau'].min():.0f}); raise nsteps in targets.toml")
+                         f"{MIN_CHAIN_OVER_TAU:.0f} autocorrelation times of {sorted(set(short['slowest_gated']))} "
+                         f"long (shortest {short['chain_over_tau'].min():.0f}); raise nsteps in targets.toml")
     out["wave_low"], out["wave_hig"] = edges[:, 0], edges[:, 1]
     return out
 
 
-def write_science(target: str, topdir, det: str, mode: str, nwalkers: int, nkept: int) -> str:
+def chain_report(fits: pd.DataFrame) -> dict[str, object]:
+    """Return the shortest gated chain over channels, the slowest ungated one with its channel, and every chain."""
+    ungated = fits.dropna(subset=["ungated_chain_over_tau"])
+    slow = None if ungated.empty else ungated.loc[ungated["ungated_chain_over_tau"].astype(float).idxmin()]
+    return {"shortest_chain_over_tau": float(fits["chain_over_tau"].min()),
+            "shortest_ungated_chain_over_tau": None if slow is None else float(slow["ungated_chain_over_tau"]),
+            "slowest_ungated": None if slow is None else f"{slow['slowest_ungated']} (channel {slow['ch']})",
+            "chain_over_tau_per_channel": [{"ch": int(r["ch"]), **r["per_parameter"]} for _, r in fits.iterrows()]}
+
+
+def write_science(target: str, topdir, det: str, mode: str, nwalkers: int,
+                  nkept: int) -> tuple[str, dict[str, object]]:
+    """Write one detector's science spectrum; return its file name and its chain report."""
     f = fitted_rp(topdir, det, "sci", nwalkers, nkept)
     t = pd.DataFrame({"wave": 0.5 * (f["wave_low"] + f["wave_hig"]), "wave_low": f["wave_low"],
                       "wave_hig": f["wave_hig"], "rp/rs": f["rp"], "rp/rs_err_low": f["err_lo"],
@@ -81,7 +93,7 @@ def write_science(target: str, topdir, det: str, mode: str, nwalkers: int, nkept
     (topdir / "spectrum").mkdir(exist_ok=True)
     name = f"{mode}_{det.upper()}_R100.csv"
     t.to_csv(topdir / "spectrum" / name)
-    return name
+    return name, chain_report(f)
 
 
 def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int, band: list[float]) -> dict:
@@ -142,7 +154,7 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int, band: 
             "slope_err_scaled_ppm_per_um": slope_err_scaled * PPM, "slope_over_scaled_err": slope_over_err,
             "chi2_per_dof_about_line": chi2_per_dof,
             "median_scatter_mult": float(np.median(ours["scatter_mult"])),
-            "shortest_chain_over_tau": float(ours["chain_over_tau"].min()), "checks": checks,
+            **chain_report(ours), "checks": checks,
             "pass": bool(all(checks.values())),
             "_plot": (wave, d_pub, e_pub, d_ours - offset, e_ours, resid)}
 
@@ -181,16 +193,17 @@ def main() -> None:
     orbit = json.loads((topdir / "orbit.json").read_text())["detectors"]
     for det in dets:  # fits made under an earlier ramp rule are refused, as Stage 5 refuses them
         check_baseline(settings[det], orbit[det])
+    science_chains: dict[str, dict[str, object]] = {}
     out = {"target": target, "criterion": "per group after one constant offset: median |resid| < 0.5, fraction "
            "|resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its "
            "error scaled by the scatter about the line; sigma = quadrature sum of both errors",
            "orbit": {d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps")}
                      for d, v in orbit.items()},
            "stage3_revision": stage3_revision(topdir, dets, compared, revision_of(target)), "groups": {},
-           "science_files": [], "not_compared": {}}
+           "science_files": [], "science_chains": science_chains, "not_compared": {}}
     for det, s in settings.items():
         nkept = s["nsteps"] - s["nburn"]
-        name = write_science(target, topdir, det, s["mode"], s["nwalkers"], nkept)
+        name, science_chains[det] = write_science(target, topdir, det, s["mode"], s["nwalkers"], nkept)
         out["science_files"].append(name)
         if s["not_compared"]:
             out["not_compared"][det] = {"reason": s["not_compared"], "science_file": name}
@@ -220,7 +233,8 @@ def main() -> None:
     for det, g in out["groups"].items():
         print(det, {k: g[k] for k in ("n_bins", "offset_ppm", "median_abs_resid_sigma", "fraction_beyond_2sigma",
                                       "median_error_ratio_ours_over_published", "slope_ppm_per_um",
-                                      "slope_err_scaled_ppm_per_um", "slope_over_scaled_err", "pass")})
+                                      "slope_err_scaled_ppm_per_um", "slope_over_scaled_err", "shortest_chain_over_tau",
+                                      "slowest_ungated", "shortest_ungated_chain_over_tau", "pass")})
     print("PASS" if out["pass_all"] else "FAIL")
     if not out["pass_all"]:
         raise SystemExit(f"{target}: pass bar failed for {[d for d, g in out['groups'].items() if not g['pass']]}")

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from types import SimpleNamespace
 
+import emcee
 import h5py
 import numpy as np
 import pandas as pd
@@ -114,6 +115,7 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     ecf = (ecf_dir / "S5_test_nrs1.ecf").read_text()
     assert ptypes(epf) == {"t0": "'white_fixed'", "inc": "'white_fixed'", "a": "'white_fixed'", "rp": "'free'"}
     assert "$" not in epf and "$" not in ecf
+    assert eureka_fits_white(ecf_dir)
     # Eureka!'s StepModel applies the step where time - time[0] >= steptime: that must start at the event.
     steptime = float(next(line.split()[1] for line in epf.splitlines() if line.startswith("steptime0")))
     assert int(np.argmax(time - time[0] >= steptime)) == EVENT
@@ -126,6 +128,7 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     epf = (ecf_dir / "S5_fit_par.epf").read_text()
     ecf = (ecf_dir / "S5_test_nrs1.ecf").read_text()
     assert ptypes(epf) == {"t0": "'fixed'", "inc": "'fixed'", "a": "'fixed'", "rp": "'free'"}
+    assert not eureka_fits_white(ecf_dir)  # a channel fit must not take a white-light prior
     assert f"steptime0    {steptime:.8f}   'fixed'" in epf and "step0        -3.000000e-03   'free'" in epf
     assert "a            11.4" in epf and "inc          87.8" in epf and "run_nburn           1000" in ecf
     assert f"manual_clip     [[{EVENT}, {EVENT + N_REMOVED}]]" in ecf and "nrs1/Stage5_sci/chunk00/" in ecf
@@ -171,7 +174,8 @@ def test_a_tilt_step_falls_on_its_integration_after_the_start_trim(tmp_path, tri
     s = dict(settings(LISTED), start_trim_s=(trim_integrations - 0.5) * 0.00074 * reduce.SECONDS_PER_DAY,
              removed_integrations=removed)
     fit = {"orbit_ptype": "'fixed'", "time_offset": 60000.0, "t0_rel": 0.17, "t0_lo": 0, "t0_hi": 10, "inc_value": 87.0,
-           "inc_lo": 0, "inc_hi": 90, "a_value": 11.0, "a_lo": 1, "a_hi": 100, "rp_start": 0.1, "ramp": None}
+           "inc_lo": 0, "inc_hi": 90, "a_value": 11.0, "a_lo": 1, "a_hi": 100, "rp_start": 0.1,
+           "rp_ptype": "'free'", "ramp": None}
     ecf_dir = reduce.render_s5(s, tmp_path, "sci", "white", [0], fit, [-0.003])
     meta = MetaClass(str(ecf_dir), "S5_test_nrs1.ecf")
     log = SimpleNamespace(writelog=lambda *_a, **_k: None)
@@ -201,7 +205,7 @@ def test_a_white_light_ramp_rate_at_its_bound_is_refused(monkeypatch):
     s = {"target": "T", "detector": "mirimage", "rp_rs": 0.1, "rp_check_frac": 0.1, "fixed_orbit": True,
          "ramp": True, "ramp_source": "test"}
     est = {"r0": {"median": 1e-3}, "r1": {"median": 50.0}}
-    result = {"rp": 0.1, "chain_over_tau": 40.0, "estimates": est}
+    result = {"rp": 0.1, "chain_over_tau": 40.0, "slowest_gated": "rp", "estimates": est}
     tags = []
     monkeypatch.setattr(white_fit, "residual_screen", lambda *_: {})
     monkeypatch.setattr(white_fit, "read_white", lambda *args: (tags.append(args[3]), (dict(result), args[3]))[1])
@@ -251,6 +255,12 @@ def test_the_manifest_window_is_the_visit_of_the_named_mode():
     with pytest.raises(ValueError, match="not in that mode"):
         manifest.visit_window(rows, "1234", 1, "F322W2")
 
+def eureka_fits_white(ecf_dir) -> bool:
+    """Whether Eureka! 1.4 runs the white-light fit on these control files: s5_fit.py's own test (meta.whitep)."""
+    params = Parameters(str(ecf_dir), "S5_fit_par.epf")
+    return any("white_free" in v or "white_fixed" in v for v in params.dict.values())
+
+
 def ptypes(epf: str) -> dict:
     rows = [line.split() for line in epf.splitlines() if line and not line.startswith("#")]
     return {r[0]: r[2] for r in rows if r[0] in ("t0", "inc", "a", "rp")}
@@ -263,21 +273,105 @@ def write_chain(path, flat: np.ndarray, names: list) -> None:
             f[name] = flat[:, k]
 
 
-def test_chain_over_tau_of_a_known_chain(tmp_path):
-    rng = np.random.default_rng(3)
-    phi, nsteps, nwalkers = 0.9, 4000, 50  # AR(1): integrated autocorrelation time (1 + phi) / (1 - phi) = 19
-    x = np.zeros((nsteps, nwalkers, 2))
+def ar1(rng, nsteps: int, nwalkers: int, phi: float) -> np.ndarray:
+    """Return an AR(1) chain of one parameter, step by step: integrated autocorrelation time (1 + phi) / (1 - phi)."""
+    x = np.zeros((nsteps, nwalkers))
     for i in range(1, nsteps):
-        x[i] = phi * x[i - 1] + rng.standard_normal((nwalkers, 2))
-    x[:, :, 1] = rng.standard_normal((nsteps, nwalkers))  # the slower parameter sets the result
-    write_chain(tmp_path / "c.h5", x.reshape(-1, 2), ["slow", "fast"])
-    assert reduce.chain_over_tau(str(tmp_path / "c.h5"), nwalkers, nsteps) == pytest.approx(nsteps / 19.0, rel=0.15)
+        x[i] = phi * x[i - 1] + rng.standard_normal(nwalkers)
+    return x
+
+
+def test_chain_over_tau_of_a_known_chain(tmp_path, monkeypatch):
+    rng = np.random.default_rng(3)
+    nsteps, nwalkers = 4000, 50
+    slow, fast = ar1(rng, nsteps, nwalkers, 0.9), rng.standard_normal((nsteps, nwalkers))  # tau 19 and 1
+    write_chain(tmp_path / "c.h5", np.stack([slow, fast], axis=2).reshape(-1, 2), ["rp", "c0"])
+    c = reduce.chain_over_tau(str(tmp_path / "c.h5"), nwalkers, nsteps, ("rp",))
+    assert (c.slowest_gated, c.slowest_ungated) == ("rp", "c0")
+    assert c.chain_over_tau == pytest.approx(nsteps / 19.0, rel=0.15)
+    assert c.ungated_chain_over_tau == pytest.approx(nsteps, rel=0.15)
+    assert c.per_parameter == {"rp": c.chain_over_tau, "c0": c.ungated_chain_over_tau}
     with pytest.raises(ValueError, match="kept steps"):  # the file holds 50 walkers x 4000 steps
-        reduce.chain_over_tau(str(tmp_path / "c.h5"), 40, nsteps)
-    x[:, :, 0] = 1.0  # a parameter that never moved has no autocorrelation time
-    write_chain(tmp_path / "stuck.h5", x.reshape(-1, 2), ["stuck", "fast"])
-    with pytest.raises(ValueError, match="not finite"):
-        reduce.chain_over_tau(str(tmp_path / "stuck.h5"), nwalkers, nsteps)
+        reduce.chain_over_tau(str(tmp_path / "c.h5"), 40, nsteps, ("rp",))
+    with pytest.raises(ValueError, match=r"no chain of the gated \['t0'\]"):  # a gated parameter must be there
+        reduce.chain_over_tau(str(tmp_path / "c.h5"), nwalkers, nsteps, ("rp", "t0"))
+    # a parameter that never moved has no autocorrelation time, and is refused though it is not gated
+    write_chain(tmp_path / "stuck.h5", np.stack([fast, np.ones_like(fast)], axis=2).reshape(-1, 2), ["rp", "r0"])
+    with pytest.raises(ValueError, match=r"\['r0 nan'\] are not finite and positive"):
+        reduce.chain_over_tau(str(tmp_path / "stuck.h5"), nwalkers, nsteps, ("rp",))
+    for tau in (np.inf, 0.0):  # each would give a ratio that is not a chain length (0 or infinity)
+        monkeypatch.setattr(emcee.autocorr, "integrated_time", lambda *_a, t=tau, **_k: np.array([1.0, t]))
+        with pytest.raises(ValueError, match="are not finite and positive"):
+            reduce.chain_over_tau(str(tmp_path / "c.h5"), nwalkers, nsteps, ("rp",))
+
+
+def test_the_chain_floor_gates_the_depth_and_orbit_only(tmp_path):
+    """A slow ramp chain is reported and passes; a slow Rp/R*, t0, a/R* or inclination chain is refused."""
+    rng = np.random.default_rng(7)
+    # AR(1) with an autocorrelation time of 199 steps over 200 kept steps: emcee scores it about 11, under the floor
+    slow = ar1(rng, KEPT, 50, 0.99)
+
+    def write(path, slow_name: str, names: list) -> None:
+        flat = np.stack([slow if n == slow_name else rng.standard_normal((KEPT, 50)) for n in names], axis=2)
+        write_chain(path, flat.reshape(-1, len(names)), names)
+
+    # white light, read and checked as white_fit.py does: the free orbit and Rp/R* are gated, the ramp is not
+    s = dict(settings([]), nsteps=KEPT + 100, nburn=100, rp_check_frac=0.3)
+    fit = {"time_offset": 0.0, "t0_lo": 0.2, "t0_hi": 0.8, "a_lo": 6.6, "a_hi": 15.4, "inc_lo": 75.0, "inc_hi": 90.0}
+    run = tmp_path / "nrs1" / "Stage5_white" / "S5_x" / "ap4_bg8"
+    run.mkdir(parents=True)
+    medians = {"rp": 0.1, "t0": 0.5, "a": 11.0, "inc": 87.0, "c0": 1.0, "c1": 0.0, "scatter_mult": 1.1, "r0": 1e-3,
+               "r1": 50.0}
+    pd.DataFrame({"Parameter": list(medians), "16th": list(medians.values()), "50th": list(medians.values()),
+                  "84th": list(medians.values())}).to_csv(run / "S5_emcee_fitparams_white.csv", index=False)
+    white = list(medians)
+
+    def read_and_check(slow_name: str, names: list, fixed: bool = False) -> dict:
+        write(run / "S5_emcee_samples_white.h5", slow_name, names)
+        out, _ = white_fit.read_white(dict(s, fixed_orbit=fixed), tmp_path, dict(fit, a_value=11.0, t0_rel=0.5,
+                                                                                inc_value=87.0), "white")
+        white_fit.check_white(dict(s, fixed_orbit=fixed), fit, out)
+        return out
+
+    out = read_and_check("r0", white)
+    assert out["chain_over_tau"] >= reduce.MIN_CHAIN_OVER_TAU > out["ungated_chain_over_tau"]
+    assert out["slowest_ungated"] == "r0"
+    assert set(out["per_parameter"]) == set(white)
+    for name in ("rp", "t0", "a", "inc"):  # literal names: a gate on Rp/R* alone fails here
+        with pytest.raises(ValueError, match=f"autocorrelation times of {name} long"):
+            read_and_check(name, white)
+    with pytest.raises(ValueError, match=r"no chain of the gated \['t0'\]"):
+        read_and_check("r0", [n for n in white if n != "t0"])
+    # a fixed-orbit fit has no t0, a or inc chain: Rp/R* alone is gated
+    out = read_and_check("r0", ["rp", "c0", "c1", "scatter_mult", "r0", "r1"], fixed=True)
+    assert (out["slowest_gated"], out["slowest_ungated"]) == ("rp", "r0")
+
+    # channels: the ramp of channel 3 is slow and recorded in the bar; a slow Rp/R* stops the bar
+    n = 6
+    lo = 3.0 + 0.02 * np.arange(n)
+    err = np.full(n, 2e-4)
+    pd.DataFrame({"wave_low": lo, "wave_hig": lo + 0.02, "rp/rs": np.full(n, 0.1), "rp/rs_err_low": err,
+                  "rp/rs_err_hih": err}).to_csv(tmp_path / "pub.csv")
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    fake_stage5(tmp_path, "pub", np.full(n, 0.1) + 1e-5 * rng.standard_normal(n), err, lo, lo + 0.02, rng)
+    ch3 = next((tmp_path / "nrs1" / "Stage5_pub").rglob("S5_emcee_samples_ch03.h5"))
+    write(ch3, "r0", ["rp", "c0", "c1", "r0", "r1"])
+    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+    assert g["slowest_ungated"] == "r0 (channel 3)"
+    every = {r["ch"]: r for r in g["chain_over_tau_per_channel"]}
+    assert sorted(every) == list(range(n))
+    assert set(every[3]) == {"ch", "rp", "c0", "c1", "r0", "r1"}
+    assert g["shortest_ungated_chain_over_tau"] == every[3]["r0"] < reduce.MIN_CHAIN_OVER_TAU
+    assert g["shortest_chain_over_tau"] >= reduce.MIN_CHAIN_OVER_TAU
+    # the science grid, not compared with a paper, reports its chains too
+    fake_stage5(tmp_path, "sci", np.full(n, 0.1), err, lo, lo + 0.02, rng)
+    write(next((tmp_path / "nrs1" / "Stage5_sci").rglob("S5_emcee_samples_ch02.h5")), "r1", ["rp", "c0", "r0", "r1"])
+    report = compare.write_science("T", tmp_path, "nrs1", "G395H", 50, KEPT)[1]
+    assert report["slowest_ungated"] == "r1 (channel 2)"
+    assert len(report["chain_over_tau_per_channel"]) == n
+    write(ch3, "rp", ["rp", "c0", "c1", "r0", "r1"])
+    with pytest.raises(ValueError, match=r"channels \[3\] are under 20 autocorrelation times of \['rp'\]"):
+        compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
 
 
 def test_constant_r_bins():
@@ -298,7 +392,7 @@ def fake_stage5(topdir, variant: str, rp: np.ndarray, err: np.ndarray, lo: np.nd
         pd.DataFrame({"Parameter": ["rp", "scatter_mult"], "16th": [rp[ch] - err[ch], 0.9],
                       "50th": [rp[ch], 1.0], "84th": [rp[ch] + err[ch], 1.1]}
                      ).to_csv(run / f"S5_emcee_fitparams_ch{ch:02d}.csv", index=False)
-        write_chain(run / f"S5_emcee_samples_ch{ch:02d}.h5", rng.standard_normal((KEPT * 50, 1)), ["rp"])
+        write_chain(run / f"S5_emcee_samples_ch{ch:02d}.h5", rng.standard_normal((KEPT * 50, 2)), ["rp", "c0"])
 
 
 @pytest.mark.parametrize(("offset_ppm", "scatter_sigma", "error_scale", "passes"),
@@ -400,7 +494,8 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
         judged.append(det)
         printed = ("n_bins", "offset_ppm", "median_abs_resid_sigma", "fraction_beyond_2sigma",
                    "median_error_ratio_ours_over_published", "slope_ppm_per_um", "slope_err_scaled_ppm_per_um",
-                   "slope_over_scaled_err")
+                   "slope_over_scaled_err", "shortest_chain_over_tau", "slowest_ungated",
+                   "shortest_ungated_chain_over_tau")
         return dict.fromkeys(printed, 0.0) | {"pass": True, "checks": {}, "_plot": (wave,) * 6}
 
     fitted = dict.fromkeys(("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps"), 0.0)
@@ -412,7 +507,7 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
     monkeypatch.setattr(compare, "stage3_revision",
                         lambda _topdir, _dets, cmp, revision: compared.extend(cmp) or revision)
     monkeypatch.setattr(compare, "load_settings", lambda _t, det: settings_of[det])
-    monkeypatch.setattr(compare, "write_science", lambda _t, _topdir, det, mode, *_a: f"{mode}_{det}.csv")
+    monkeypatch.setattr(compare, "write_science", lambda _t, _topdir, det, mode, *_a: (f"{mode}_{det}.csv", {}))
     monkeypatch.setattr(compare, "group_bar", group_bar)
     monkeypatch.setattr("sys.argv", ["compare.py", "Test-1b"])
     compare.main()
@@ -823,7 +918,8 @@ def test_the_miri_start_trim_removes_the_baselines_nine_integrations(tmp_path, m
     monkeypatch.setattr(reduce, "newest_dir", lambda _topdir, det, folder, *_a: f"{det}/{folder}/run/")
     s = reduce.load_settings("WASP-39b_MIRI_LRS", "mirimage")
     fit = {"orbit_ptype": "'fixed'", "time_offset": 60000.0, "t0_rel": 0.5, "t0_lo": 0, "t0_hi": 10, "inc_value": 87.0,
-           "inc_lo": 0, "inc_hi": 90, "a_value": 11.0, "a_lo": 1, "a_hi": 100, "rp_start": 0.146, "ramp": None}
+           "inc_lo": 0, "inc_hi": 90, "a_value": 11.0, "a_lo": 1, "a_hi": 100, "rp_start": 0.146, "rp_ptype": "'free'",
+           "ramp": None}
     ecf_dir = reduce.render_s5(s, tmp_path, "sci", "white", [0], fit, [])
     ecf = (ecf_dir / f"S5_{s['label']}.ecf").read_text()
     assert "manual_clip     [[0, 9]]" in ecf
@@ -839,8 +935,11 @@ def test_a_partial_transit_is_fitted_with_the_orbit_held(tmp_path, monkeypatch):
     stage4(tmp_path, "nrs1", "sci", time, np.full(N_INT, 1e6))
     fit, _ = white_fit.white_start(s, tmp_path)
     assert fit["t0_rel"] + fit["time_offset"] == pytest.approx(tc)
-    epf = (reduce.render_s5(s, tmp_path, "sci", "white", [0], dict(fit, ramp=None), []) / "S5_fit_par.epf").read_text()
-    assert ptypes(epf) == {"t0": "'fixed'", "inc": "'fixed'", "a": "'fixed'", "rp": "'free'"}
+    ecf_dir = reduce.render_s5(s, tmp_path, "sci", "white", [0], dict(fit, ramp=None), [])
+    epf = (ecf_dir / "S5_fit_par.epf").read_text()
+    # Rp/R* 'white_free' (free in the white fit) is what makes Eureka! run a white-light fit with the orbit held
+    assert ptypes(epf) == {"t0": "'fixed'", "inc": "'fixed'", "a": "'fixed'", "rp": "'white_free'"}
+    assert eureka_fits_white(ecf_dir)
     assert "a            11.0" in epf and "inc          87.0" in epf
     with pytest.raises(ValueError, match="needs fixed_orbit"):
         white_fit.white_start(dict(s, fixed_orbit=False), tmp_path)
@@ -852,7 +951,8 @@ def test_a_partial_transit_is_fitted_with_the_orbit_held(tmp_path, monkeypatch):
     run.mkdir(parents=True)
     pd.DataFrame({"Parameter": ["rp", "c0", "scatter_mult"], "16th": [0.099, 1.0, 1.0], "50th": [0.1, 1.0, 1.1],
                   "84th": [0.101, 1.0, 1.2]}).to_csv(run / "S5_emcee_fitparams_white.csv", index=False)
-    monkeypatch.setattr(white_fit, "chain_over_tau", lambda *_: 40.0)
+    monkeypatch.setattr(white_fit, "chain_over_tau",
+                        lambda *_: reduce.ChainLength(40.0, "rp", 40.0, "c0", {"rp": 40.0, "c0": 40.0}))
     out, _ = white_fit.read_white(s, tmp_path, fit, "white")
     assert (out["a_rs"], out["inc"], out["t0_bjd_tdb"]) == (11.0, 87.0, pytest.approx(s["t0_bjd"]))
     white_fit.check_white(s, fit, out)

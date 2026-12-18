@@ -554,7 +554,8 @@
   2. two screens that stop a visit with an unlisted step (trace width over 8, white-light residual over 7);
      locating an event from the trace width has a paper (Alderson et al. 2023, "Tilt events"), stopping a visit
      on it has none;
-  3. a floor of 20 autocorrelation times on a chain, under which a visit stops;
+  3. a floor of 20 autocorrelation times on the Rp/R* chains and the white-light orbit chains, under which a
+     visit stops (the ramp, baseline, step and error-multiplier chains are reported only);
   4. masking the WASP-80b crossing in the spectral fits, where the paper fits a spot.
 - The four settings on which every BOWIE-ALIGN file agrees (the Stage 2 wavelength correction, the Stage 3 window,
   the least-squares tolerance and the prior shape) are adopted from the files of the HAT-P-30b era, so they are
@@ -671,8 +672,9 @@ measured; the HAT-P-30b file has 10).
    TrES-4b files carry the WASP-15b value (0.09 for a planet at 0.105). The pull of this prior on a channel
    depth is a few ppm [E: channel error on Rp/R* about 0.0005, prior width 0.01].
 3. The chains are 50 walkers and 6000 steps with 2000 burn-in, for the white-light and channel fits: twice the
-   3000 and 1000 that the HAT-P-30b paper's text gives, so that every kept chain is over 20 autocorrelation
-   times (WASP-94Ab NRS2 was 15 at 2000 kept). The paper's files have 5000 steps and 100 or 50 walkers; the
+   3000 and 1000 that the HAT-P-30b paper's text gives, so that every kept Rp/R* and orbit chain is over 20
+   autocorrelation times (WASP-94Ab NRS2, then read over all parameters, was 15 at 2000 kept). The paper's files
+   have 5000 steps and 100 or 50 walkers; the
    WASP-15b files have 50 walkers, 1000 steps and 500 burn-in [M, `template_differences.log`]. This is a step
    still to measure.
 4. Where the detector files of a reduction disagree, the templates keep the NRS1 value or the Eureka! default:
@@ -838,7 +840,31 @@ measured; the HAT-P-30b file has 10).
     at least 36 for their channels [M]. The earlier joint fit gave 16-33. emcee advises 50 for a trusted
     estimate.
   - At this length a white-light median carries sampling noise of about 0.05 sigma [E].
-  - The driver refuses a fit under 20 autocorrelation times. A white-light fit under 20 stops its visit.
+  - The driver refuses a fit whose Rp/R* chain, or in white light whose Rp/R*, t0, a/R* or inclination chain, is
+    under 20 autocorrelation times; a fixed-orbit visit holds t0, a/R* and i, so its white light gates Rp/R*
+    alone. Each gated parameter must have a chain in the samples file, or the fit is refused
+    [M, `code/reduction_pipeline/reduce.py` `CHAIN_GATED`].
+  - Where the floor stops a visit: a white-light fit under 20 stops the visit in `white_fit.py`; a channel of the
+    science grid under 20 stops that detector's spectrum before it is written, so before the pass bar; a channel
+    of the published grid under 20 stops the pass bar.
+  - The ramp (r0, r1), baseline (c0, c1), tilt-step and error-multiplier chains are reported, not held to 20:
+    every parameter's length is written to `orbit.json` (`per_parameter`) and to `compare.json` per channel
+    (`chain_over_tau_per_channel`, for each compared group and for each detector of the science grid under
+    `science_chains`), with the slowest ungated one named (`slowest_ungated`) (decided). They are not exempt
+    from the sanity check: a chain whose autocorrelation time is not finite and positive (a parameter that
+    never moved) stops the fit, gated or not.
+  - Evidence: on WASP-39b MIRI at 6000 steps the shortest r0 and r1 chains are 12.7 and 14.5 autocorrelation
+    times and the whole chain 12.5 (14 of 40 channels under 20, 13 of them set by a parameter other than r0
+    and r1), while every Rp/R* chain is at least 20.2. On the 16 channels rerun at 34,000 steps (8 per grid)
+    the depths were stable: they moved by at most 0.10 sigma [M, `records/reduction_checks/ramp_rule/
+    miri_depth_convergence.log`]. On HD 189733b F444W (128 walkers, 40,000 kept steps) the slowest chain is c0
+    (142 against 231-284 for Rp/R*, t0, a/R* and i; four walkers are stranded in c0) [M,
+    `records/reduction_checks/ramp_rule/hd189_ttv_chain.log`].
+  - Limitation: the depth stability is shown on full transits. On a partial transit with little baseline, a
+    slow ramp through ingress can trade off against the depth, and walkers held in one ramp solution can mix well
+    in Rp/R* while missing a second solution with another depth; a short ramp chain there is not shown to be
+    harmless [I]. The check, if wanted, is the depth across independently started ensembles at different ramp
+    rates.
   - The estimate saturates on a short chain: a chain that does not mix at all (a random walk of 200 steps) still
     scores 9.5, so the floor is twice that [M, `code/reduction_pipeline/reduce.py` `MIN_CHAIN_OVER_TAU`].
 - The outlier threshold in the extraction (`p7thresh`) is 60.
@@ -1665,7 +1691,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | Prior on Rp/R*, white and spectroscopic fits | Normal, N(catalogue Rp/R*, 0.01) | F for the form and width; C for the centre (the files hold a rounded catalogue value) |
 | Priors on the orbit in the white-light fit | uniform; bounds in "Survey reductions" | C |
 | Starting values | pscomppars: P, T0, a/R*, inc, Rp/Rs | P |
-| Walkers, steps, burn-in | 50, 6000, 2000, for white and spectroscopic fits: the paper's walkers, twice its steps so every kept chain is over 20 autocorrelation times (WASP-94Ab NRS2 was 15 at 2000 kept); products made before this change used 3000 and 1000 | R (walkers), ours (steps) |
+| Walkers, steps, burn-in | 50, 6000, 2000, for white and spectroscopic fits: the paper's walkers, twice its steps so every kept Rp/R* and orbit chain is over 20 autocorrelation times (WASP-94Ab NRS2 was 15 at 2000 kept); products made before this change used 3000 and 1000 | R (walkers), ours (steps) |
 | ncpu (emcee) | 1 | C (a 32-process pool ran at the same speed, about 30 steps/s) |
 
 ### Wall time and disk
@@ -1707,7 +1733,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Integrations a paper removed for another reason | `removed_integrations` per visit in `targets.toml` (first integration counted from 0, number removed, source), removed with `manual_clip`, no step fitted. WASP-107b F444W 1185/9: 475-489, the noise spike Welbanks et al. 2024 remove (their Stage 5 file clips [[475,490]]) | the visit's paper |
 | Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |
 | t0 start | catalogue ephemeris; TOI-1130b from its MAST x1dints (2460543.0656 BJD_TDB; `ephem_check/`), because the catalogue ephemeris misses this visit by 44 h | C |
-| Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chain at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: about 30 for white-light fits, 37-45 for channels). `compare.py` applies the chain floor to every channel | C |
+| Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chains of Rp/R*, t0, a/R* and i (Rp/R* alone on a fixed orbit) at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: about 30 for white-light fits, 37-45 for channels). `compare.py` applies the floor to the Rp/R* chain of every channel of both grids. Ramp, baseline, step and error-multiplier chains are recorded per parameter in `orbit.json` and `compare.json`, not gated (`reduce.py` `CHAIN_GATED`); any chain with no finite positive autocorrelation time stops the fit | C |
 | Bins, G395H | the HAT-P-30b published R100 edges (30 NRS1, 31 NRS2) for every planet; the last NRS2 bin is dropped by the coverage rule | M |
 | Bins, G395M | constant R = 100 (edge ratio 201/199) from 2.88 um: 58 bins to 5.144 um | M (R = 100), C (range) |
 | Pass-bar grid | Stage 4-5 run a second time on the published spectrum's own bin edges; bins less than half covered are dropped | C (exact bin match) |
@@ -1845,7 +1871,7 @@ rows (dispersion) and `ywindow` is in detector rows, `xwindow` in detector colum
 | 5 | lsq_tol | 1e-8 | T: at 1e-6 Powell stops up to 110 ppm short in 5-10 um; 1e-8 is within 1.2 ppm rms of 1e-10 |
 | 5 | Trace position and width terms | none | decided ("Where a setting comes from"); K uses them. Step +0.2, 7, -16 |
 | 5 | Fitter, error term, ramp, orbit | as G395H ("Survey reductions"); K: NUTS with starry and free limb darkening, neither in Eureka! 1.4 | L |
-| 5 | Orbit of a partial transit | `fixed_orbit = true` per target: a/R*, inclination and mid-transit held at the `targets.toml` values (mid-transit `t0_bjd` plus whole periods, or `t0_start_bjd`) in the white-light fit too; Rp/R*, baseline, ramp and error term fitted as usual. `white_fit.py` then needs one contact inside the data, and `manifest.py` takes the visit as a partial transit. Only HD 209458b 2667/51, with our catalogue values (a/R* 8.81, i 86.71 deg, mid-transit 2460140.48253 BJD_TDB) | L (`methods.md` "Data"); published practice in "A visit without a complete transit": Chubb et al. 2026 fix the orbit too, at a/R* 8.78 and mid-transit 2460140.48408 with no source named, so ours are kept |
+| 5 | Orbit of a partial transit | `fixed_orbit = true` per target: a/R*, inclination and mid-transit held at the `targets.toml` values (mid-transit `t0_bjd` plus whole periods, or `t0_start_bjd`) in the white-light fit too; Rp/R*, baseline, ramp and error term fitted as usual. Rp/R* is 'white_free' in that white-light fit, free as before: Eureka! 1.4 runs a white-light fit only when a parameter is 'white_free' or 'white_fixed' (`s5_fit.py`, `meta.whitep`), and with the orbit fixed none was (`bugs_found.md` "A fixed-orbit visit had no white-light fit"). `white_fit.py` then needs one contact inside the data, and `manifest.py` takes the visit as a partial transit. Only HD 209458b 2667/51, with our catalogue values (a/R* 8.81, i 86.71 deg, mid-transit 2460140.48253 BJD_TDB) | L (`methods.md` "Data"); published practice in "A visit without a complete transit": Chubb et al. 2026 fix the orbit too, at a/R* 8.78 and mid-transit 2460140.48408 with no source named, so ours are kept |
 
 #### NIRISS SOSS (SUBSTRIP256, orders 1 and 2)
 

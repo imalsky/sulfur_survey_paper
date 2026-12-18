@@ -190,6 +190,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   identified the event. As in the papers, each visit's white-light residuals and trace width are looked at; a
   screen of the residuals stops a visit for inspection above 7 (white_fit.py), and no step is fitted that a paper
   does not name.
+- A fit stops when its Rp/R* chain, or in white light its Rp/R* or orbit chain, is under 20 autocorrelation
+  times; the ramp and baseline chains are recorded, not held to that floor (extensive_methods.md "Light curves").
 
 ### Accepting a spectrum
 

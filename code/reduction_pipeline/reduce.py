@@ -23,6 +23,7 @@ import threading
 import time
 import tomllib
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 
@@ -47,6 +48,11 @@ BIN_EDGE_DECIMALS = 6  # decimals of the bin edges, in um, as written for Eureka
 # The published chain length (targets.toml) gives 26-31 for the white-light fits and at least 36 for the channel
 # fits of the driver check.
 MIN_CHAIN_OVER_TAU = 20.0
+# The Eureka! parameters the floor gates, by fit: Rp/R*, plus the orbit where the white light fits it. Every one
+# must be in the samples file. The ramp, baseline, step and error-multiplier chains are reported, not gated: on
+# WASP-39b MIRI, channels whose r0 and r1 chains are down to 12.7 and 14.5 autocorrelation times at 6,000 steps
+# move at most 0.10 sigma in depth at 34,000 (records/reduction_checks/ramp_rule/miri_depth_convergence.log).
+CHAIN_GATED = {"white": ("rp", "t0", "a", "inc"), "white_fixed_orbit": ("rp",), "channel": ("rp",)}
 S5_NCHUNK = 32  # fixed, so the channel-to-seed mapping does not depend on which CPUs the queue gives a target
 STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once that run has finished
 # Each mode's Stage 1-3 revision is `stage3_revision` in targets.toml [defaults.<mode>]: raise it with every change
@@ -518,8 +524,8 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     """Write the Stage 5 control files of one detector into ecf/<det>/s5_<tag>/ and return that folder.
 
     fit holds the orbit block of the parameter file (orbit_ptype, t0_rel, inc_value, a_value and their bounds),
-    time_offset, rp_start, and `ramp`: None, or the start of the exponential ramp's rate r1 (RAMP_RATE_START in
-    white light, the white-light median in the channels); r0 and r1 are free in every fit.
+    time_offset, rp_start and rp_ptype, and `ramp`: None, or the start of the exponential ramp's rate r1
+    (RAMP_RATE_START in white light, the white-light median in the channels); r0 and r1 are free in every fit.
     step_sizes are the start values of the flux step of each tilt event in targets.toml: each event is one step
     at its first integration, and its integrations are removed. The start trim (`start_trim_s`, elapsed time from
     the first integration), the spot-crossing windows (`spot_windows`, BMJD_TDB) and the integrations a paper
@@ -610,27 +616,53 @@ def channel_fit(s: dict, orbit: dict) -> dict:
     return {"ramp": ramp,
             "orbit_ptype": "'fixed'", "time_offset": o["time_offset"], "t0_rel": o["t0_bmjd"] - o["time_offset"],
             "t0_lo": 0, "t0_hi": 10, "inc_value": o["inc"], "inc_lo": 0, "inc_hi": 90, "a_value": o["a_rs"],
-            "a_lo": 1, "a_hi": 100, "rp_start": o["rp"]}
+            "a_lo": 1, "a_hi": 100, "rp_start": o["rp"], "rp_ptype": "'free'"}
 
 
-def chain_over_tau(samples_file: str, nwalkers: int, nkept: int) -> float:
-    """Kept steps per walker of a saved Eureka! emcee chain over its longest integrated autocorrelation time.
+class ChainLength(NamedTuple):
+    """Kept steps per walker over integrated autocorrelation times.
+
+    The gated pair is the shortest over the gated parameters, which MIN_CHAIN_OVER_TAU reads; the ungated pair is
+    the shortest over the others, reported only (None when every parameter is gated); per_parameter holds them all.
+    """
+
+    chain_over_tau: float
+    slowest_gated: str
+    ungated_chain_over_tau: float | None
+    slowest_ungated: str | None
+    per_parameter: dict[str, float]
+
+
+def chain_over_tau(samples_file: str, nwalkers: int, nkept: int, gated: tuple[str, ...]) -> ChainLength:
+    """Chain lengths of a saved Eureka! emcee chain, in integrated autocorrelation times.
 
     nkept is the number of steps kept per walker (steps less burn-in); the file must hold nwalkers * nkept samples.
+    gated is the fit's entry of CHAIN_GATED; each of its parameters must have a chain in the file.
     """
     import emcee
     import h5py
 
     with h5py.File(samples_file, "r") as f:
-        flat = np.stack([np.asarray(f[k][:], dtype=np.float64) for k in f if k != "sample"], axis=1)
+        names = [k for k in f if k != "sample"]
+        flat = np.stack([np.asarray(f[k][:], dtype=np.float64) for k in names], axis=1)
+    missing = [g for g in gated if g not in names]
+    if missing:
+        raise ValueError(f"{samples_file}: no chain of the gated {missing} among {names}; the fit did not free "
+                         f"them, so its parameter file is not the driver's for this fit")
     if flat.shape[0] != nwalkers * nkept:
         raise ValueError(f"{samples_file}: {flat.shape[0]} samples, not {nwalkers} walkers x {nkept} kept steps; "
                          f"Eureka! dropped walkers or the chain settings changed after the fit")
     chain = flat.reshape(-1, nwalkers, flat.shape[1])  # emcee's flat chain: step by step, walkers within a step
-    ratio = chain.shape[0] / float(np.max(emcee.autocorr.integrated_time(chain, tol=0)))
-    if not np.isfinite(ratio):  # a NaN would pass every "ratio < floor" test
-        raise ValueError(f"{samples_file}: the chain's autocorrelation time is not finite; a parameter never moved")
-    return ratio
+    tau = emcee.autocorr.integrated_time(chain, tol=0)
+    bad = [f"{n} {t}" for n, t in zip(names, tau, strict=True) if not (np.isfinite(t) and t > 0)]
+    if bad:  # NaN or infinity would pass every "ratio < floor" test; such a parameter is a failed fit, gated or not
+        raise ValueError(f"{samples_file}: autocorrelation times {bad} are not finite and positive; a parameter "
+                         f"never moved")
+    ratios = {n: float(chain.shape[0] / t) for n, t in zip(names, tau, strict=True)}
+    slow = min((r, n) for n, r in ratios.items() if n in gated)
+    ungated = [(r, n) for n, r in ratios.items() if n not in gated]
+    slow_u = min(ungated) if ungated else (None, None)
+    return ChainLength(slow[0], slow[1], slow_u[0], slow_u[1], ratios)
 
 
 def run_s5(target: str, variant: str) -> None:
