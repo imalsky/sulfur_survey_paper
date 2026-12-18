@@ -1642,6 +1642,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Ramp | each detector's white light curve fitted with and without `expramp` (1 + r0 exp(-r1 t)); the ramp is kept where the BIC drops by more than 10; r0 uniform +-0.05, r1 uniform 1-500 per day (start 30); in the channels r1 is fixed at the white-light median and r0 free. BIC from the saved white-light table, whose lcerr already carries the fitted scatter_mult; the chain, radius and prior-edge checks apply to the kept fit only | ours (the threshold); the form as Eureka!'s `expramp` |
 | Start trim | `start_trim_s` per mode, elapsed time from the first integration: G395 0, NIRCam 1800 s, MIRI 144 s (see "Where a setting comes from"); refused together with a tilt event | C, B |
 | Spot-crossing windows | `spot_windows` per visit in `targets.toml` (BMJD_TDB start and end, with the source), removed with `manual_clip`; WASP-107b 1224/3: 60118.457165-60118.466821, integrations 800-843 of the Sing et al. 2024 record ("Light curves") | ours; the WASP-107b window from Sing et al.'s record |
+| Integrations a paper removed for another reason | `removed_integrations` per visit in `targets.toml` (first integration counted from 0, number removed, source), removed with `manual_clip`, no step fitted. WASP-107b F444W 1185/9: 475-489, the noise spike Welbanks et al. 2024 remove (their Stage 5 file clips [[475,490]]) | the visit's paper |
 | Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |
 | t0 start | catalogue ephemeris; TOI-1130b from its MAST x1dints (2460543.0656 BJD_TDB; `ephem_check/`), because the catalogue ephemeris misses this visit by 44 h | C |
 | Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chain at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: about 30 for white-light fits, 37-45 for channels). `compare.py` applies the chain floor to every channel | C |
@@ -1723,7 +1724,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 3 | ncpu, ff_outlier, expand, max_memory, indep_batches, calibrated_spectra, save_output, save_fluxdata; use_estsig (left out) | `ncpu`, False, 1, 0.5, False, False, True, False; False | W F322W2, or the 1.4 defaults (W F444W saves the flux data); E sets `use_estsig` False |
 | 3 | Gain map | Eureka! 1.4's own CRDS lookup and cut, one row and one column off (no repair) | decided ("Where a setting comes from"): the gain-map repair changes nothing on the pilot (0.0; the gain file is uniform on this detector). G395H repairs it (U). `bugs_found.md`: its size elsewhere is not measured |
 | 3 | Median-frame outlier test | as Eureka! 1.4 ships it (no pixel changed in a row that holds a masked pixel) | decided ("Where a setting comes from"): both repairs together give -1.9, 11.6, -81.1 (-1.03 sigma at 3.206 um, one unflagged pixel). G395H repairs it (C) |
-| 4 | Bins | constant R = 100 (`sci_bins`): 2.45-3.920 um, 47 bins; 3.89-4.995 um, 25 bins; no fit band (`fit_band_um []`) | L (R = 100); ranges of the W paper (section 3.2.1, its Pegasus reduction: 2.45-3.95 and 3.89-5.06 um), F444W cut at 4.998 um, the last row of the ExoTiC-LD F444 throughput file. W's own files: 100 bins over 2.45-3.95 um and 77 over 3.89-5.045 um |
+| 4 | Bins | constant R = 100 (`sci_bins`): 2.45-3.920 um, 47 bins; 3.89-4.995 um, 25 bins. Fit band (`fit_band_um`): none on F322W2; F444W [3.89, 4.998], so a published bin past the last throughput row is neither fitted nor compared (WASP-80b and WASP-107b references run to 5.045 um, 4 bins cut; HD 189733b and HD 209458b to 5.000 um, 1 bin cut) | L (R = 100); ranges of the W paper (section 3.2.1, its Pegasus reduction: 2.45-3.95 and 3.89-5.06 um), F444W cut at 4.998 um, the last row of the ExoTiC-LD F444 throughput file. W's own files: 100 bins over 2.45-3.95 um and 77 over 3.89-5.045 um |
 | 4 | White-light band | the outer edges of the kept bins: 2.45-3.920 um; 3.89-4.995 um | C, as G395H. W 2.45-3.95 and 3.89-5.045 um |
 | 4 | clip_binned, sigma | True, 5 | L ("Light curves": 5 sigma for every visit); W 4, E 5 |
 | 4 | nspecchan, compute_white, s4_order, allapers | None (the bins come from `wave_input`), True, None, False | as G395H. W: 100 and 77 channels (its bins), True, -, False; E: 3, False, -, True |
@@ -1961,6 +1962,11 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
     F322W2 for a background star [I]. Our Stage 3 crops to `ywindow` [5, 64] before its column-by-column
     background, so those rows are never read and need no exclusion [M, `s3_reduce.py` trims before
     `BGsubtraction`; `bg_row_by_row` and `grouplevel_bg` are False].
+- **WASP-107b**
+  - Welbanks et al. 2024 remove integrations 475-490 of the F444W visit (1185/9) for a brief noise spike; their
+    Eureka! Stage 5 file has `manual_clip [[475,490]]`, so 475-489 counted from 0, on a Stage 4 light curve that
+    keeps every integration (Zenodo 10780449). No integration of F322W2 is removed; MIRI loses the first 800 [M,
+    the Stage 5 files read].
 - **WASP-17b (left out)**: Louie et al. 2025 prefer H- at 5.1 sigma (nested), 3.1 sigma against a grey cloud;
   Teq 1755 K, the coolest JWST H- claim. No H- claim below about 1500 K was found [I].
 

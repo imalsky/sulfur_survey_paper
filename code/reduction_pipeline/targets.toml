@@ -22,6 +22,7 @@ nsteps = 6000
 nburn = 2000
 tilt_events = []
 spot_windows = []            # spot-crossing windows to remove, each {start_bmjd, end_bmjd, source} (BMJD_TDB)
+removed_integrations = []    # integrations a paper removed for another reason: {first_integration, n_removed, source}
 a_lo_frac = 0.6
 a_hi_frac = 1.4
 inc_lo = 75.0
@@ -111,6 +112,9 @@ template_set = "nircam"
 stage3_revision = 1
 eureka_repairs = false
 start_trim_s = 1800
+# The science grid's range: the published grid is cut at 4.998 um too, the last row of the ExoTiC-LD F444
+# throughput file (the WASP-80b and WASP-107b references run to 5.045 um, the HD 189733b and HD 209458b ones to 5.0).
+fit_band_um = [3.89, 4.998]
 
 # Windows, bg_hw and spec_hw: the baseline's files of each filter. ignore_low is not read (no group-level
 # background). Bins: constant R = 100 over the baseline paper's wavelength ranges (Triantafillides et al. 2026
@@ -573,6 +577,9 @@ rp_rs = 0.1462
 teff = 4425
 logg = 4.633
 feh = 0.02
+# Welbanks et al.'s Stage 5 control file (Zenodo 10780449, S5_WASP107b_transit_F444W.ecf) has manual_clip
+# [[475,490]]: integrations 475-489, counted from 0 on their Stage 4 light curve, which keeps every integration.
+removed_integrations = [{first_integration = 475, n_removed = 15, source = "Welbanks et al. 2024 (Nature 630, 836; arXiv:2405.11018), Methods: integrations 475-490 removed from the F444W observations, which exhibited a brief spike in noise; their Eureka! Stage 5 file (Zenodo 10780449) clips [[475,490]], integrations 475-489"}]
 pub_label = "Welbanks et al. 2024 (Nature 630, 836; arXiv:2405.11018), fiducial Eureka!"
 [WASP-107b_F444W.nrcalong]
 pub_file = "data/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv"

@@ -48,7 +48,7 @@ def settings(events: list) -> dict:
             "nwalkers": 50, "nsteps": 3000, "nburn": 1000,
             "t0_bjd": 2460000.6, "t14_h": 2.4, "a_rs": 11.0, "inc": 87.0, "rp_rs": 0.1, "a_lo_frac": 0.6,
             "a_hi_frac": 1.4, "inc_lo": 75.0, "inc_hi": 90.0, "template_set": "nirspec", "stage3_revision": REVISION,
-            "start_trim_s": 0, "spot_windows": [], "fixed_orbit": False}
+            "start_trim_s": 0, "spot_windows": [], "removed_integrations": [], "fixed_orbit": False}
 
 
 def test_step_sigma_scores_a_jump_and_not_a_trend():
@@ -127,16 +127,19 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     assert "step0" not in (ecf_dir / "S5_fit_par.epf").read_text()
     assert "manual_clip     None" in (ecf_dir / "S5_test_nrs1.ecf").read_text()
 
-    # a ramp chosen in white light: its rate is fixed in the channels, its amplitude free; with a start trim of
-    # 10 integrations' worth of time and one spot window, both are removed
+    # a ramp chosen in white light: its rate is fixed in the channels, its amplitude free; a start trim of 10
+    # integrations' worth of time, a paper's removed integrations and one spot window are all removed
     orbit["detectors"]["nrs1"]["baseline"] = {"ramp": True, "r1": 42.0}
     window = {"start_bmjd": time[100], "end_bmjd": time[119], "source": "test"}
-    plain = dict(s, tilt_events=[], start_trim_s=10 * 0.00074 * reduce.SECONDS_PER_DAY, spot_windows=[window])
+    removed = [{"first_integration": 200, "n_removed": 15, "source": "test"}]
+    plain = dict(s, tilt_events=[], start_trim_s=10 * 0.00074 * reduce.SECONDS_PER_DAY, spot_windows=[window],
+                 removed_integrations=removed)
     ecf_dir = reduce.render_s5(plain, tmp_path, "sci", "sci/chunk02", [1], reduce.channel_fit(s, orbit), [])
     epf = (ecf_dir / "S5_fit_par.epf").read_text()
     ecf = (ecf_dir / "S5_test_nrs1.ecf").read_text()
     assert "r1           4.200000e+01   'fixed'" in epf and "r0           0.0001   'free'" in epf
-    assert "[batman_tr,polynomial,expramp]" in ecf and "manual_clip     [[0, 10], [100, 120]]" in ecf
+    # the removed integrations add no step to the model
+    assert "[batman_tr,polynomial,expramp]" in ecf and "manual_clip     [[0, 10], [200, 215], [100, 120]]" in ecf
     with pytest.raises(ValueError, match="start trim with tilt events"):
         reduce.render_s5(dict(s, start_trim_s=60.0), tmp_path, "sci", "sci/chunk03", [1], reduce.channel_fit(s, orbit),
                          [step])
@@ -614,6 +617,20 @@ def test_nircam_science_bins_lie_inside_the_limb_darkening_throughput(mode):
     lo, hi = reduce.bin_edges(s["sci_bins"])
     assert wave_um.min() <= lo.min()
     assert hi.max() <= wave_um.max()
+
+
+@pytest.mark.parametrize("target", [k for k, v in reduce.load_targets().items()
+                                    if isinstance(v, dict) and v.get("mode") in ("F322W2", "F444W")])
+def test_nircam_published_bins_past_the_throughput_are_cut(target):
+    """A published bin past the red end of the ExoTiC-LD throughput is cut by the fit band (WASP-107b's runs past)."""
+    s = reduce.load_settings(target, "nrcalong")
+    path = Path(s["exotic_ld_direc"]) / "Sensitivity_files" / f"{s['ld_mode']}_throughput.csv"
+    if not path.exists():
+        pytest.skip(f"{path} is not on this machine, and the test must not download it")
+    red_end_um = np.loadtxt(path, delimiter=",", usecols=0).max() / prefetch_ld.AA_PER_UM
+    lo, hi = reduce.bin_edges(s["pub_file"])
+    kept = reduce.in_fit_band(s["fit_band_um"], lo, hi)
+    assert hi[kept].max() <= red_end_um + 10.0**-reduce.BIN_EDGE_DECIMALS
 
 
 def test_miri_control_files_carry_the_decided_recipe(tmp_path, monkeypatch):

@@ -115,6 +115,10 @@ def load_settings(target: str, detector: str) -> dict:
         if set(e) != TILT_EVENT_KEYS or min(e["first_integration"], e["n_removed"]) < 1 or not e["source"].strip():
             raise ValueError(f"{target}: tilt event {e} needs first_integration and n_removed (both 1 or more) "
                              f"and a source, and nothing else")
+    for e in s["removed_integrations"]:
+        if set(e) != TILT_EVENT_KEYS or e["first_integration"] < 0 or e["n_removed"] < 1 or not e["source"].strip():
+            raise ValueError(f"{target}: removed integrations {e} need first_integration (0 or more), n_removed "
+                             f"(1 or more) and a source, and nothing else")
     return s
 
 
@@ -510,7 +514,8 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     white-light pass) or fixed (the channels, at the white-light value; its amplitude r0 is always free).
     step_sizes are the start values of the flux step of each tilt event in targets.toml: each event is one step
     at its first integration, and its integrations are removed. The start trim (`start_trim_s`, elapsed time from
-    the first integration) and the spot-crossing windows (`spot_windows`, BMJD_TDB) are removed too.
+    the first integration), the spot-crossing windows (`spot_windows`, BMJD_TDB) and the integrations a paper
+    removed for another reason (`removed_integrations`) are removed too.
     """
     import h5py
 
@@ -528,6 +533,7 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     n_trim = int(np.count_nonzero(t - t[0] < s["start_trim_s"] / SECONDS_PER_DAY))
     if s["start_trim_s"] > 0:
         clips.append([0, n_trim])
+    clips += [[e["first_integration"], e["first_integration"] + e["n_removed"]] for e in s["removed_integrations"]]
     for w in s["spot_windows"]:
         inside = np.flatnonzero((t >= w["start_bmjd"]) & (t <= w["end_bmjd"]))
         if inside.size == 0:
