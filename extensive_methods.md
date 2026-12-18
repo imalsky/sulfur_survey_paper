@@ -1966,7 +1966,8 @@ Stage 3 flux differs by a median fraction of 4.3e-5 (order 1) and 2.5e-4 (order 
 
 Eureka! 1.4 finds MAD outlier columns (`mad_sigma`) before it applies `mask_columns` (`s4_genLC.py` lines 345-369), so
 the published-mask columns still enter that test's mean light curve; they reach no channel and no white light curve [M,
-a Stage 4 test]. Setting them earlier would need a change inside Eureka! or to the Stage 3 files, and is not made.
+a Stage 4 test]. Masked first, the published-mask columns change no outlier list; the static-flag columns would
+change one bin by up to 0.51 of an error (`errors_found.md` item 26). Eureka!'s order is kept.
 exoTEDRF's first-pass white light curve (`soss_stage123.py` `white_light_estimate`) also sums every order-1 column. A
 bin the mask covers in part keeps its other columns, and its limb darkening is still integrated over the whole bin.
 

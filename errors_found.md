@@ -34,6 +34,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 23 | ExoTiC-LD 3.2.1 (`_integrate_I_mu`) | A band is integrated only between the first and last throughput sample inside it | Up to 42 ppm, 0.70 of a bin error, in a SOSS science bin; MIRI LRS at most 3 ppm | Ours: SOSS yes (open, a decision); G395 and NIRCam not measured |
 | 24 | MAST product list | The listed size of two reprocessed WASP-80b F322W2 files is one FITS block short | 2880 bytes a file | No |
 | 25 | Published WASP-96b NIRSpec tables (Zenodo 17065171) | The NRS1 tables sit at a constant offset from the paper's figure and from the record's own light curves | 70 ppm | No: the paper fits free offsets |
+| 26 | Eureka! 1.4 (and main), Stage 4 | The column test runs before `mask_columns`, so masked columns still shape it | Up to 0.51 of a bin error in one bin; white light 0.03 | No published result known; ours kept as shipped |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -537,6 +538,18 @@ issue trackers"; not re-read].
 - **Changes a result?** Not the paper's retrievals, which fit free offsets between detectors. Against it as a
   reference, our NRS1 offset moves by 70 ppm.
 
+## 26. Eureka! 1.4: the column test runs before `mask_columns`
+
+- **What:** `s4_genLC.py` lines 345-358 call `get_outliers` on the Stage 3 mask; only then (lines 361-369) are the
+  `mask_columns` columns masked. Masked columns still enter the test's mean light curve, running median and clip
+  width. Eureka! main is the same [I, code read].
+- **How big** [M, all 52 Stage 4 runs on disk with masks, `records/reduction_checks/column_test_order/`]: with the
+  published SOSS masks (WASP-39b, WASP-96b) the flagged columns are the same either way and a full Stage 4 pair is
+  identical. With the driver's static-flag columns masked first, 6 of 46 runs flag 1-3 more columns: bins move -4
+  to +10 ppm, at most 0.51 of a bin error (HD 189733b F322W2, 3.27-3.31 um, least-squares error), white light 0.03.
+- **Changes a result?** No published result known. The survey keeps Eureka!'s order (its established default);
+  the cost is the size above.
+
 ## Not explained yet (not known to be errors)
 
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
@@ -550,10 +563,6 @@ issue trackers"; not re-read].
   away from the boundaries, by up to 8 times; in two it is smaller (0.6 and 0.9 times). The mean depth moves by
   under 2 ppm. The stage
   that makes them is not found.
-- **Eureka! 1.4 finds MAD outlier columns before it applies `mask_columns`:** `s4_genLC.py` lines 345-369 run
-  `get_outliers` on the Stage 3 mask, then mask the listed columns, so a column listed to be masked still enters the
-  mean light curve of the outlier test and can change which other columns it rejects [M, code read]. Size not
-  measured; the listed columns reach no light curve. Changes no published result known to us.
 - **Cosmic-ray flags can depend on the CPU count:** the jwst jump step cuts the detector into one row slice per
   core, and two rules act within a slice only (read in stcal 1.22.0 by an outside review, which made a synthetic
   ramp flag 0 or 384 pixels at 32 or 18 slices). On real data it has made no difference so far: all 14 arrays of

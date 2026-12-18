@@ -2361,7 +2361,7 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 - Settled: SOSS `stage3_revision` stays 1 (a SUBSTRIP256 visit renders byte-identical files). The maintainer decided:
   a partly masked bin keeps its other columns; WASP-39b follows Carter et al.'s record; WASP-166b keeps our recipe
   where Mayo et al. differ; the two WASP-96b R=300 reference bins the zeroth-order mask covers leave its pass bar.
-- Recorded, not changed: the MAD outlier test runs before `mask_columns` (errors_found.md "Not explained yet");
+- Recorded, not changed: the MAD outlier test runs before `mask_columns` (measured: `errors_found.md` item 26);
   exoTEDRF's first-pass white light sums every column; a partly masked bin keeps its whole-bin limb darkening.
 - Open: confirm the masked detector columns on each visit's first rerun.
 
