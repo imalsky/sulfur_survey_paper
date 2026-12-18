@@ -845,4 +845,11 @@ def test_a_partial_transit_is_fitted_with_the_orbit_held(tmp_path, monkeypatch):
     target["fixed_orbit"] = False
     with pytest.raises(SystemExit, match="not a transit"):
         manifest.main()
+
+    # a target table kept for an excluded visit (a reserve) gives one row, the excluded one
+    table["excluded"] = [{"planet": "Test-1b", "program": "1234", "obs": 1, "reason": "a reserve"}]
+    manifest.main()
+    rows = pd.read_csv(tmp_path / "manifest.csv")
+    assert len(rows) == 1
+    assert (rows.iloc[0]["reduce"], rows.iloc[0]["reason"]) == ("no", "a reserve")
     assert reduce.load_settings("HD209458b_MIRI_LRS", "mirimage")["fixed_orbit"] is True

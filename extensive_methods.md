@@ -1643,7 +1643,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 
 | Setting | Value | Source |
 |---|---|---|
-| Visits | one transit each: WASP-39b 1366/3, HAT-P-26b 1312/3, TOI-1130b 3385/2, WASP-96b 4082/1, HAT-P-30b 3838/5, WASP-15b 3838/4, WASP-94Ab 3154/1, NGTS-2b 3838/3 (G395H); HAT-P-12b 1281/2, WASP-166b 2062/3 (G395M, NRS1 only). WASP-107b 1224/3 (G395H). WASP-127b 2437/1 is still a target but is not in the sample or the queue | M; `manifest.csv` holds the phase check and the visits refused |
+| Visits | one transit each: WASP-39b 1366/3, HAT-P-26b 1312/3, TOI-1130b 3385/2, WASP-96b 4082/1, HAT-P-30b 3838/5, WASP-15b 3838/4, WASP-94Ab 3154/1, NGTS-2b 3838/3 (G395H); HAT-P-12b 1281/2, WASP-166b 2062/3 (G395M, NRS1 only). WASP-107b 1224/3 (G395H). WASP-127b 2437/1, a reserve, is listed under `[[excluded]]` (manifest `reduce = no`); its target table is kept for a later addition and gives the excluded row its ephemeris | M; `manifest.csv` holds the phase check and the visits refused |
 | System and stellar parameters | pscomppars (P, T0, a/R*, i, Rp/R*, Teff, log g, [Fe/H]); T14 from the archive pl_trandur | P |
 | CRDS context | pinned to jwst_1535.pmap | C (same as HAT-P-30b) |
 | Error term | `scatter_mult` free per light curve, Normal N(1.1, 1), start 1.1 (F), in the white and every spectroscopic fit | M; as records/reduction_checks/HAT-P-30b_checks/test1_error_multiplier (0.25/0.32 sigma from the published spectrum). The published WASP-15b and TrES-4b fit files also have it free (`records/reduction_recipe_notes/public_control_files/bowie_align_settings.log`) |

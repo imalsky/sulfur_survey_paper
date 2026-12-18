@@ -7,7 +7,8 @@ target row is accepted only if the planet's transit centre falls inside the visi
 prediction, or, where targets.toml gives t0_start_bjd (a measured mid-time), that time. A target with
 `fixed_orbit` (its white-light fit holds the orbit) is accepted as a partial transit when a contact (centre plus or
 minus half of t14_h) falls inside the visit. A target that fails makes the script exit non-zero. Excluded visits
-are listed with their reason and never reduced.
+are listed with their reason and never reduced; a target table kept for an excluded visit (a reserve) gives only its
+ephemeris to the excluded row.
 """
 import csv
 import sys
@@ -39,8 +40,9 @@ def main() -> None:
     rows = list(csv.DictReader(open(sys.argv[1])))
     table = load_targets()
     out, bad = [], []
+    excluded = {(x["program"], x["obs"]) for x in table.get("excluded", [])}
     for name, t in table.items():
-        if name in ("defaults", "excluded"):
+        if name in ("defaults", "excluded") or (t["program"], t["obs"]) in excluded:
             continue
         if t["mode"] not in MODES:
             raise KeyError(f"{name}: mode {t['mode']} has no entry in manifest.py MODES {sorted(MODES)}")

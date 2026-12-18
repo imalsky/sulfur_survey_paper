@@ -230,6 +230,7 @@ pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/G395H_NRS1_erro
 [TOI-1130b.nrs2]
 pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/G395H_NRS2_errors_inflated.csv"
 
+# A reserve, not in the sample: listed under [[excluded]], so the manifest marks it reduce = no and the queue refuses it.
 [WASP-127b]
 program = "2437"
 obs = 1
@@ -890,6 +891,11 @@ planet = "TOI-1130b"
 program = "3385"
 obs = 3
 reason = "SOSS: not a transit of TOI-1130 b; 3.54 periods of b after 3385/4 and 25.00 periods of c before 3385/1, so taken as a visit of planet c; no published spectrum"
+[[excluded]]
+planet = "WASP-127b"
+program = "2437"
+obs = 1
+reason = "G395H: a reserve, not in the sample (methods.md, reserves: about 10 % of the star's flux is in the slit); its target table is kept for a later addition"
 [[excluded]]
 planet = "WASP-39b"
 program = "1366"
