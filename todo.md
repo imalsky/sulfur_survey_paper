@@ -7,6 +7,13 @@ results and review findings in `notes.md`.
 
 None open.
 
+## Small decisions taken, for review
+
+1. Download check: a raw file whose size differs from MAST's listing by at most one FITS block is kept when it is
+   structurally whole (uncal files carry no checksums, so the earlier checksum test refused every one) (c02a19f).
+2. Limb-darkening repair held back: the first version read the model rows as points, the treatment rejected for G395;
+   it is being redone with each row held over its interval, and is measured on SOSS, G395 and MIRI before it lands.
+
 ## Work
 
 1. **WASP-80b MIRI at two ramp bounds:** fit at 5-100 and at its paper's 5-500 per day (the chain floor on depth
