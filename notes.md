@@ -240,6 +240,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   for a reason not found [M]. Eureka! 1.4 has no group-level 1/f correction for SOSS, no scaled background model
   and no order decontamination [I]. Failed as the SOSS pipeline: Stages 1-3 go to exoTEDRF. Record:
   `records/reduction_checks/soss_pilot/`, `notes.md` "Reduction checks: results" "SOSS pilot".
+- **WASP-96b SOSS field-star dilution (Radica et al. 2023 sec. 2.2.4).** Looked for a reproducible form: none in
+  exoTEDRF (2.0.0, 2.5.0, GitHub main) or supreme-SPOON; Zenodo 17065171 has only corrected spectra; the order-0 columns
+  and the contaminant model are not published [M]. Failed to reproduce: the zeroth order is masked (columns 783-797;
+  the two R=300 reference bins it covers leave the pass bar) and the first-order field star is left in (at most about
+  100 ppm, under 0.75 of the errors) [E]. Commit `cf32f25`.
 - **TOI-1130b against the tabulated errors.** Failed the error ratio (1.40 and 1.49). The tabulated errors carry no
   inflation; with the paper's own factor (about 1.38) it passes, 0.46 and 0.44 sigma [M]. The common-mode method and
   native-then-bin fitting are ruled out as causes [M]. Record: `records/reduction_checks/TOI-1130b_checks/`.
@@ -1982,8 +1987,9 @@ code]).
 - Fixed white-light geometry: separate against shared moved WASP-39b 0.36 sigma median, 0.72 max [M]. REAL and
   open: todo.md item 10 (orbit and limb-darkening errors).
 - Trace position and width baseline moved one WASP-166b channel 0.46 sigma [I]. SETTLED: not adopted (notes.md).
-- Limb darkening on non-contiguous grids (TOI-1130b edge gaps up to 0.002845 um) [I]. REAL: a science grid with a
-  gap is refused (`bfaaf9d`); comparison grids, see "Four fix commits".
+- Limb darkening on non-contiguous grids (TOI-1130b edge gaps up to 0.002845 um) [I]. REAL and fixed: every bin's
+  band is its own (`repair_ld_bands`; errors_found.md item 22); up to 4.7 ppm on the WASP-39b SOSS comparison
+  grid [M].
 
 #### Cosmic-ray step and one rule for the survey (review saved `1c87d47`)
 
@@ -2196,8 +2202,8 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
   item.
 - Provenance: `stage3_is_current` ignores target, detector and inputs; the spectrum file's time is not checked; a
   swapped bin file relabels depths; compare.py can overwrite CSVs before failing. REAL and open: todo.md item 16.
-- Limb-darkening band of a comparison bin 7.8 % too wide (TOI-1130b), at most 0.02/0.43 ppm [I]. REAL, changes no
-  result: errors_found.md "Not explained yet"; no todo item.
+- Limb-darkening band of a comparison bin 7.8 % too wide (TOI-1130b), at most 0.02/0.43 ppm [I]. REAL and fixed:
+  errors_found.md item 22.
 - Edge join moves an edge by at most 1e-6 um (about 0.0015 pixel) and can hide a gap near 2e-6 um [I]; no column
   moved on WASP-15b at revision 4 [M]. Checking the other wavelength solutions: not recorded.
 - The edge-join test passes with the join removed. REAL and fixed: its grid now misses the shared edge by one
@@ -2230,6 +2236,19 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 - Verified by the review: tilt timing through Eureka!'s clip and step model, both spot windows and the Welbanks
   clip against their records, HAT-P-1b's values, the four MIRI pins, GJ 3470b's rows 130-140 outside the Stage 3
   crop, and the F444W band cut.
+
+#### SOSS patch (SUBSTRIP96, published masks, limb-darkening bands; `cf32f25`)
+
+- Real and fixed: rebase onto the release guard; a mask could remove a published bin from the pass bar unnoticed
+  (compare.py now refuses it unless `pass_bar_excluded_um` lists it with a source); a grid of 0 or 1 bins after the
+  mask (refused); test coverage of a repo-relative background path and of both grids and the white light through
+  Stage 4.
+- Settled: SOSS `stage3_revision` stays 1 (a SUBSTRIP256 visit renders byte-identical files). The maintainer decided:
+  a partly masked bin keeps its other columns; WASP-39b follows Carter et al.'s record; WASP-166b keeps our recipe
+  where Mayo et al. differ; the two WASP-96b R=300 reference bins the zeroth-order mask covers leave its pass bar.
+- Recorded, not changed: the MAD outlier test runs before `mask_columns` (errors_found.md "Not explained yet");
+  exoTEDRF's first-pass white light sums every column; a partly masked bin keeps its whole-bin limb darkening.
+- Open: confirm the masked detector columns on each visit's first rerun.
 
 ### Outside reviews: retrieval
 
@@ -2441,7 +2460,8 @@ readings [I].
   TOI-1130b's exposure boundaries").
 - `p7thresh` 60 against smaller values untested: todo.md item 16.
 - Orbit and limb-darkening errors: todo.md item 10. (The pass-bar slope limit is in the bar now.)
-- Limb-darkening band on gapped comparison grids: measured, at most 0.43 ppm; edge join elsewhere: not recorded.
+- Limb-darkening band on gapped comparison grids: fixed (errors_found.md item 22); edge join elsewhere: not
+  recorded.
 - Mode diagnostics of the two repairs (NIRCam, PRISM, SOSS, MIRI): todo.md item 3, register rows.
 - One column mask for all grids; bins under half their columns flagged: not recorded.
 - Wording: "none ran the outlier test"; "every published file agrees"; `lsq_first` source: no todo item.
@@ -2688,8 +2708,11 @@ NIRCam (all OPEN under todo item 2 unless marked):
   229 pixels away; products in Zenodo 15085825 [I].
 - TOI-1130b 3385/4 (2 groups, 1,320 integrations): Barat et al. 2026 exoTEDRF, no dark, three PCA components, box
   half-width 17, a kink near MJD 60546.56; 40 order-1 and 2 order-2 points [I].
-- Field stars: up to about 250 ppm near 2.5 um on WASP-39b (Holmberg & Madhusudhan 2023, arXiv:2306.04676) [I]; the
-  audit asks for a Gaia projection, residual images and F277W where it exists. No rule covers them: OPEN, no todo.
+- Field stars: published column exclusions are masked (`masked_wavelengths_um`): WASP-39b the columns left out of
+  every light-curve grid of Carter et al. 2024's record, WASP-107b Krishnamurthy et al. 2026's four ranges, WASP-96b
+  the zeroth order Radica et al. 2023 subtract. Not corrected: dispersed field-star light on WASP-39b (up to about
+  250 ppm near 2.5 um, Holmberg & Madhusudhan 2023, arXiv:2306.04676) [I] and WASP-96b's first-order field star (up
+  to about 100 ppm). The audit also asks for a Gaia projection, residual images and F277W where it exists.
 - Charge migration on bright SOSS targets, 1-1.5 um (Schmidt et al., arXiv:2607.06708 sec. 3.3) [I]: OPEN, no
   todo item. Order 2 (0.60-0.85 um) lies below the 1.02 um blue edge: SETTLED (`extensive_methods.md` "Building
   the fit input"). No common SOSS trim (0, 1, 5, 10 integrations or 15 min) [I]: rule SETTLED (`methods.md`
@@ -2705,7 +2728,7 @@ NIRCam (all OPEN under todo item 2 unless marked):
   [I, code read by the audit]. No survey path meets them: exoTEDRF does SOSS Stages 1-3.
 - Both Eureka! repairs act on the shared NIRISS and MIRI paths (MIRI must cut the gain map before its transpose)
   [I, code read]. OPEN: register rows "Gain map cut on this instrument", "Median-frame outlier test on this mode".
-- REAL: register row "Limb-darkening passband of a bin beside a gap" (G395 refuses a gap; other modes: open test).
+- REAL and fixed: register row "Limb-darkening passband of a bin beside a gap" (every mode: `repair_ld_bands`).
 - HD 209458b 2667/51, partial: REAL, orbit fixed from outside (register "A visit without a complete transit").
 
 MIRI LRS (OPEN under todo item 2 unless marked):
@@ -2844,10 +2867,10 @@ is named. Each finding is OPEN until the mode is built; the full reviews are not
   TOI-1130b, WASP-94Ab), and one of its 1/f options fails with the record's settings.
 - The converter to Eureka! Stage 4 must mask exact-zero columns and NaN wavelengths, write wavelengths in
   microns and un-mirror the column index.
-- WASP-166b uses the SUBSTRIP96 subarray: order 2 has no centroid there and the path is expected to fail.
-  The baseline's background-scaling box (x 350-549, y 230-249) does not exist on its 96 rows; Mayo et al. 2025
-  scaled on x 5-401, y 5-21 [M, `records/reduction_recipe_notes/downloads/2501.00609.txt`; the SOSS and MIRI
-  field audit].
+- WASP-166b uses the SUBSTRIP96 subarray. REAL and fixed in the driver (`cf32f25`): the background model is cut to
+  its rows (10-105 of the 256-row model) and only order 1 is converted; exoTEDRF 2.0.0 writes order 2 as zeros there
+  and scales on rows 5-21, columns 5-401, Mayo et al.'s box [M, `records/reduction_recipe_notes/downloads/
+  2501.00609.txt`; the SOSS and MIRI field audit]. First run pending.
 - Zeroth-order contaminants: the standard ignores them; an F277W exposure exists for some visits only
   (HAT-P-12b and TOI-1130b have none), so one rule for every visit cannot use it.
 - HAT-P-12b: a spot crossing at integrations 164-179 (about +21 ppm if left in).

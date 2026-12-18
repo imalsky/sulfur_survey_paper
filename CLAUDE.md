@@ -117,6 +117,8 @@ Logs, saved control files and JSON results written before this layout name the o
   `[<target>.<det>]`, later winning. A target is one visit of one mode; its paths are relative to this folder.
   `[[excluded]]` lists visits not reduced, with the reason. Templates (`templates/<template_set>/`) hold `$name`
   placeholders; one with no value is an error. Filled control files are saved in `<target>/ecf/`.
+  `masked_wavelengths_um` (per detector, with its source) masks the columns a visit's paper or record leaves out;
+  `pass_bar_excluded_um` lists the published bins the pass bar may then lack.
 - Constants at the top: `reduce.py` (bin coverage, chain floor, static-flag rows, tilt step prior,
   limb-darkening grid and row distance); `white_fit.py` (seed, screen limits and window, prior-edge check);
   `compare.py` (pass bar);

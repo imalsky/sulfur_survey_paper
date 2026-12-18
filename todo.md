@@ -60,8 +60,9 @@ None open.
     and WASP-166b, which still fix it, when their spectra are accepted; paired fits that show the cost.
 21. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
-22. **Visit-audit driver edits, what is left:** Stage 4-5 reruns of the changed visits (reviewed); WASP-96b SOSS
-    field-star dilution (a per-wavelength subtraction, Radica et al. 2023 Section 2.2.4; check whether exoTEDRF
-    has it) left uncorrected; SUBSTRIP96 for WASP-166b SOSS. The TOI-1130b SOSS step stays at integration 217:
+22. **Visit-audit driver edits, what is left:** Stage 4-5 reruns of the changed visits (reviewed), running: the
+    published masks (WASP-39b, WASP-107b, WASP-96b SOSS) and the limb-darkening repair (comparison grids of
+    TOI-1130b, WASP-107b G395H and MIRI, WASP-127b, WASP-39b SOSS), each checking its masked columns; WASP-166b SOSS
+    from raw data (first SUBSTRIP96 run), running. The TOI-1130b SOSS step stays at integration 217:
     the paper's MJD read as BMJD_TDB, as JWST light-curve times are; the white-light statistic there (3.1, peak
     at 237) is below the screen's 7 and cannot place it.

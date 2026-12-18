@@ -142,6 +142,13 @@ show the named fixes].
   On NGTS-2b NRS2 the best fit sat on the 500 edge, a time scale under 3 min [M,
   `records/reduction_checks/ramp_rule/bic_ml.log`]. Fixed in this commit: 5-100 per day, the prior of Powell et
   al. 2024's WASP-39b MIRI file, and `white_fit.py` refuses a white-light r1 at either bound.
+- **SOSS converter required both orders; SOSS background model fixed at 256 rows** [M, CONFIRMED by a code read]: a
+  SUBSTRIP96 visit (WASP-166b 2062/4) could not run: exoTEDRF writes its order 2 as zeros, which the converter
+  refused, and the 256-row background model does not fit 96 rows. Changes no result (the visit was not queued).
+  Fixed: `cf32f25`.
+- **A mask could drop a published bin from the pass bar unnoticed** [M, CONFIRMED by a code read]: found in review
+  before any masked run; compare.py now refuses it unless `pass_bar_excluded_um` lists it with a source. Changes no
+  result. Fixed: `cf32f25`.
 
 ## Driver and spec builder: open
 

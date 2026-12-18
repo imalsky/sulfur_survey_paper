@@ -327,8 +327,17 @@
     interpolating the trace profile across it; a first-order contaminant (Gaia DR3 4990044874536787328, Teff
     3900 K) is modelled with a PHOENIX spectrum and dilutes up to about 100 ppm over a wide range. Both are
     subtracted from every integration's spectrum as a function of wavelength: no single dilution factor, and
-    Zenodo 17065171 holds only the corrected light curves. Our SOSS reduction does not correct it, while the
-    pass-bar reference is corrected.
+    Zenodo 17065171 holds only the corrected light curves. Our SOSS reduction masks the zeroth order (columns
+    783-797, 2.0437-2.0584 um; "Published masks" in "Reduction settings and their sources") and does not correct the
+    first-order field star, while the pass-bar reference is corrected for both. The subtraction cannot be reproduced
+    from published information: exoTEDRF has no such step (2.0.0, 2.5.0, GitHub main), Zenodo 17065171 holds only the
+    corrected spectra (`WASP-96_box_spectra_fullres_contamcorr.fits`), and neither paper gives the order-0 column range
+    and flux or the contaminant's extraction box, PHOENIX normalisation and smoothing. Wang et al. 2026 (sec. 2) repeat
+    the correction on the images (order 0 over about 11 columns, order-1 contaminant mainly 1.3-1.5 um). The
+    first-order field star left in [E, from the papers' numbers on the reference grid]: up to about 100 ppm, at most
+    0.75 of the median error, over 1.27-1.75 um (95 of 361 order-1 bins; range read from Radica et al. 2023 Fig. C3).
+    The mask leaves the two R=300 reference bins 2.0452-2.0589 um without a fit; the pass bar excludes them
+    (`pass_bar_excluded_um`, Radica et al. 2023 sec. 2.2.4) (decided).
   - WASP-166: outside; the nearest Gaia DR2 source is 8 arcsec away and 9 mag fainter (Hellier et al.,
     arXiv:1811.05292, sec. 3).
 
@@ -1690,7 +1699,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | Teff, logg, [Fe/H] | 6304 K, 4.36, 0.13 | P (pscomppars; equals paper Table 1) |
 | minmu | 0.1 | B (its files leave the key out; the code default). With 0.1 the HAT-P-30b spectrum sits +1 and +6 ppm from the published one |
 | ExoTiC-LD grid point | interpolated to the host's Teff, logg and [M/H] (ExoTiC-LD `trilinear`) | T, decided: `notes.md` "Limb-darkening grid". Eureka! 1.4 alone takes the nearest node |
-| Band integration | ExoTiC-LD's own; a bin with no model row within 0.025 um of its centre is refused (`LD_MAX_ROW_DISTANCE_UM`) | T: `notes.md` "Limb darkening: model rows per band" |
+| Band integration | ExoTiC-LD's own, over each bin's own band: `reduce.py` `repair_ld_bands` computes each bin as a one-bin grid, because Eureka! 1.4 runs a band to the next bin's lower edge (`errors_found.md` item 22); on a contiguous grid this gives the shipped coefficients bit for bit, and a gapped grid is allowed. A bin with no model row within 0.025 um of its centre is refused (`LD_MAX_ROW_DISTANCE_UM`) | T: `notes.md` "Limb darkening: model rows per band"; `errors_found.md` item 22 |
 
 ### Stage 5
 
@@ -1885,19 +1894,21 @@ rows (dispersion) and `ywindow` is in detector rows, `xwindow` in detector colum
 | 4 | Limb darkening | ExoTiC-LD, MPS-ATLAS set 1, quadratic, `exotic_ld_grid custom`, minmu 0.1, throughput JWST_MIRI_LRS | L, as G395H. K fits it free (`compute_ld False`). MPS set 1 has no rows from 10.02 to 20 um |
 | 5 | Start trim | 144 s from the first integration: 9 integrations at the 16.065 s cadence of 2783/1 | K (`manual_clip [[None,9]]`); 145 s would remove 10. 10 against 9: -1, 7, -18 |
 | 5 | lsq_tol | 1e-8 | T: at 1e-6 Powell stops up to 110 ppm short in 5-10 um; 1e-8 is within 1.2 ppm rms of 1e-10 |
+| 5 | Steps (HAT-P-12b 1281/1 only) | 9000 (`nsteps` of that target in `targets.toml`; every other MIRI visit 6000, the shared value), burn-in 2000 | T: the visit's white-light depth chain reached 17 autocorrelation times at 6000 [M], below the 20 the driver requires (`CHAIN_GATED`) |
 | 5 | Trace position and width terms | none | decided ("Where a setting comes from"); K uses them. Step +0.2, 7, -16 |
 | 5 | Fitter, error term, ramp, orbit | as G395H ("Survey reductions"); K: NUTS with starry (dropped from Eureka! 1.4, `s5_fit.py`) and free limb darkening (possible in 1.4; the survey fixes it by the rule in "Light curves") | L |
 | 5 | Orbit of a partial transit | `fixed_orbit = true` per target: a/R*, inclination and mid-transit held at the `targets.toml` values (mid-transit `t0_bjd` plus whole periods, or `t0_start_bjd`) in the white-light fit too; Rp/R*, baseline, ramp and error term fitted as usual. Rp/R* is 'white_free' in that white-light fit, free as before: Eureka! 1.4 runs a white-light fit only when a parameter is 'white_free' or 'white_fixed' (`s5_fit.py`, `meta.whitep`), and with the orbit fixed none was (`bugs_found.md` "A fixed-orbit visit had no white-light fit"). `white_fit.py` then needs one contact inside the data, and `manifest.py` takes the visit as a partial transit. Only HD 209458b 2667/51, with our catalogue values (a/R* 8.81, i 86.71 deg, mid-transit 2460140.48253 BJD_TDB) | L (`methods.md` "Data"); published practice in "A visit without a complete transit": Chubb et al. 2026 fix the orbit too, at a/R* 8.78 and mid-transit 2460140.48408 with no source named, so ours are kept |
 
-#### NIRISS SOSS (SUBSTRIP256, orders 1 and 2)
+#### NIRISS SOSS (SUBSTRIP256: orders 1 and 2; SUBSTRIP96: order 1)
 
-Stages 1-3 run in exoTEDRF, not Eureka!: `soss_stage123.py` runs both passes in the exoTEDRF 2.0.0 Python (jwst
-1.12.5, `.exotedrf-env-baseline`) and `soss_to_specdata.py` writes each order as a Eureka! Stage 3 file, which the
-driver's Stage 4, `white_fit.py`, Stage 5 and `compare.py` read like any other detector (the orders are the
-detectors `order1` and `order2`). Templates `templates/SOSS/` (`run_DMS.yaml`; `S4.ecf` is the NIRSpec file with
-`s4_order` set; `S5.ecf` and `S5.epf` are the NIRSpec files); mode tables `[defaults.SOSS]`, `[defaults.SOSS.order1]`
-and `[defaults.SOSS.order2]` in `targets.toml`. H below is the baseline record (Heinke et al. 2026, HAT-P-12b
-1281/3, Zenodo 19356398, `Reduction/`: `run_DMS.yaml`, `run_DMS.py`, `create_lcurves.py`, `fit_lcurves.py`).
+Stages 1-3 run in exoTEDRF, not Eureka!: `soss_stage123.py` runs both passes in the exoTEDRF 2.0.0 Python (jwst 1.12.5,
+`.exotedrf-env-baseline`) and `soss_to_specdata.py` writes each order as a Eureka! Stage 3 file, which the driver's
+Stage 4, `white_fit.py`, Stage 5 and `compare.py` read like any other detector (the orders are the detectors `order1`
+and `order2`; only the orders a target lists in `targets.toml` are written). Templates `templates/SOSS/`
+(`run_DMS.yaml`; `S4.ecf` is the NIRSpec file with `s4_order` set; `S5.ecf` and `S5.epf` are the NIRSpec files); mode
+tables `[defaults.SOSS]`, `[defaults.SOSS.order1]` and `[defaults.SOSS.order2]` in `targets.toml`. H below is the
+baseline record (Heinke et al. 2026, HAT-P-12b 1281/3, Zenodo 19356398, `Reduction/`: `run_DMS.yaml`, `run_DMS.py`,
+`create_lcurves.py`, `fit_lcurves.py`).
 
 The HAT-P-12b known-answer visit (1281/3) does not pass yet: order 2 passes all four checks, order 1 fails the slope
 [M, `data/inhouse_reductions/HAT-P-12b_SOSS/compare.json`]. Order 1 (149 bins): offset +30.4 ppm, median 0.29 sigma,
@@ -1925,28 +1936,37 @@ Stage 3 flux differs by a median fraction of 4.3e-5 (order 1) and 2.5e-4 (order 
 | Passes | a first pass with the three first-pass inputs (`soss_timeseries`, `outlier_maps`, `centroids`) unset, then the standard pass fed its pixel flags (written between the ramp fit and the gain scale), white light curve and trace centroids | M (`methods.md` "Data"); `notes.md` "SOSS, both passes from raw data" |
 | First-pass white light curve | order 1 summed over every column, divided by its mean over the out-of-transit integrations without integration 0 | H (`create_lcurves.py`, `first_run/make_lcurves.ipynb`) |
 | baseline_ints (out-of-transit integrations; they also give the median frames of the background scale and the 1/f correction) | one rule for every visit, set in `soss_stage123.py` from the ephemeris: integrations that end more than 15 min before the predicted first contact, or start more than 15 min after the last; mid-transit `t0_start_bjd` when given, else `t0_bjd` plus whole periods; T14 `t14_h`. The numbers go to the run's log. HAT-P-12b 1281/3: [93, -44], 15.1 and 16.0 min from the predicted contacts. H's [95, -52] stop 12.2 and 4.3 min from the same contacts (8.4 and 8.1 min from its fitted mid-transit, 3.8 min earlier) | M (the rule); ours (the 15 min margin, for ephemeris error); P |
-| Background | H's `model_background256.npy` (`soss_background_file`), one scale for the visit from the median frame of the out-of-transit integrations, in rows 230-250, columns 350-550 (exoTEDRF's default box), not differential | H |
+| Background | H's `model_background256.npy` (`soss_background_file`), cut to the rows the visit's subarray reads (uncal `SUBSTRT2`, `SUBSIZE2`; the model starts at full-frame row 1793): SUBSTRIP256 uses the whole file, SUBSTRIP96 (corner row 1803) its rows 10-105. One scale for the visit from the median frame of the out-of-transit integrations, in exoTEDRF's default box (SUBSTRIP256 rows 230-250, columns 350-550; SUBSTRIP96 rows 5-21, columns 5-401, the box Mayo et al. 2025 App. B used on WASP-166b), not differential | H; the row offset: JDox "NIRISS Detector Subarrays" Table 1, the CRDS SUBSTRIP96 superbias (SUBSTRT2 1803) and trace (10 rows below SUBSTRIP256's), Mayo et al. 2025 App. B.3 [M]; the same cut as the STScI pipeline's SOSS background step (jwst 2.0.1 `background_sub_soss.py`, `SUBSTRIP96_ROWSTART = 10`) |
 | Stellar values (wavelength calibration, `st_teff`, `st_logg`, `st_met`) | the target table's teff, logg, feh: HAT-P-12b 4650, 4.61, -0.29 | M (one source for every planet), P. H used 4665, 4.614, -0.20 (Mancini et al. 2018) |
 | planet_letter | the last letter of the target's `planet` | H |
 | Stage 3 to Eureka! | per order: columns with no wavelength, or zero flux in every integration, are dropped; sorted by wavelength, `x` the detector column; flux and error in DN/s; time BMJD_TDB (exoTEDRF's column named BJD holds BMJD); mask = not finite or exactly 0. No `data_format`, so Eureka! reads the file as custom (aperture folder `ap0_bg0`); `inst niriss` | C; flux, error, wavelength and time bitwise those of exoTEDRF [M, the HAT-P-12b check] |
 | Static-flag columns; trace-width screen | none: `masked_columns` is empty (exoTEDRF's own bad-pixel and outlier steps run); exoTEDRF writes no trace width, so `white_fit.py` runs only the residual screen | C |
+| Published masks | `masked_wavelengths_um` per order with its source: the columns in those ranges join Stage 4 `mask_columns` (both grids and the white light curve), and a bin with no other column is dropped; a grid left with fewer than 2 bins is refused (Eureka! 1.4 cannot read one). A bin the mask covers in part keeps its other columns (decided). `compare.py` refuses a published bin in the fit band that the mask left without a fit unless `pass_bar_excluded_um` lists it with a source; WASP-96b lists the two R=300 reference bins 2.0452-2.0589 um as `[[2.0451, 2.0589]]` (Radica et al. 2023 sec. 2.2.4: the reference corrects them for the zeroth-order dilution that we mask). WASP-39b 1366/1 order 1: 1.2538-1.2556, 2.0015-2.0200, 2.2375-2.2394, 2.2966-2.3112, 2.4306-2.4325, 2.4830-2.4838, 2.4938-2.5086, 2.5334-2.5531, 2.7045-2.7064, 2.7998-2.8018 um; order 2: 0.7198-0.7304 um. WASP-107b 1201/8 order 1: 0.935-0.945, 1.098-1.112, 1.775-1.785, 1.834-1.844 um. WASP-96b 2734/2 order 1: 2.0437-2.0584 um | P. WASP-39b: the columns left out of every light-curve grid of Carter et al. 2024's record (Zenodo 10161743), not a contaminant list: Methods exclude about 100 columns for zeroth-order contamination without listing them; the record's time-series spectra keep every column; each range is a gap of the finest grid (bins_scale1), rounded inward to 0.1 nm, 80 + 24 = 104 columns [M]; the survey follows the record, not Feinstein et al.'s flags (decided). The four wide order-1 gaps and the order-2 gap hold 88 columns flagged in Feinstein et al. 2023's supreme-SPOON pixel spectrum; the six one- or two-column gaps are not flagged there and their reason is not stated. WASP-107b: Krishnamurthy et al. 2026 sec. 2.2. WASP-96b: Radica et al. 2023 sec. 2.2.4 (zeroth order centred at column ~790, ~15 columns, which they subtract): columns 783-797 on exoTEDRF 2.0.0's default order-1 solution (CRDS `jwst_niriss_wavemap_0022.fits`), pixel edges rounded inward [M]. The ranges sit on other wavelength solutions than our exoTEDRF one (which exoTEDRF shifts per visit by up to 0.01 um; 0.0002 um on HAT-P-12b [M]): the first rerun checks the masked columns |
 | Bins | constant R = 100: order 1 0.85-2.81 um, order 2 0.63-0.85 um; `fit_band_um` per order the same, so on the published grid only bins wholly inside are fitted and compared (no published grid for a `not_compared` order: TOI-1130b order 2) | L (R = 100); ranges of the H paper section 3.1 (0.85-2.83 and 0.6-0.85 um), cut to the ExoTiC-LD throughput files (SOSSo1 0.83-2.81 um, SOSSo2 0.63-1.26 um) |
 | Limb darkening | ExoTiC-LD, MPS-ATLAS set 1, quadratic, throughput JWST_NIRISS_SOSSo1 and JWST_NIRISS_SOSSo2 (`ld_mode` per order) | L, as G395H. H fits it free |
-| Other Stage 4 keys | the NIRSpec template unchanged, `mask_columns` [] | as G395H |
+| `stage3_revision` | 1; SOSS stays at 1 through the SUBSTRIP96 change: a SUBSTRIP256 visit renders byte-identical exoTEDRF files (checked on WASP-39b by an outside review) | C |
+| Other Stage 4 keys | the NIRSpec template unchanged; `mask_columns` holds only the columns of the visit's published masks (row above) | as G395H |
 | Start trim | 87 s: integration 0 at the 87.9 s cadence of 1281/3 | H (`fit_lcurves.py` line 17 masks integration 0) |
 | Spot-crossing windows | HAT-P-12b 1281/3: 60115.464605-60115.481271 BMJD_TDB, 0.4-0.8 h after H's fitted mid-transit 60115.447938 (Table A.1): integrations 165-180 of 254 | L ("Light curves"); the H paper section 5.1 names the deviation (integrations 164-179 counted without integration 0) and its record marks this window (`plots.ipynb`, `tweaks/spot_model/`). H's standard spectrum keeps these integrations |
 | Stage 5 | as G395H ("Survey reductions") | L |
 | Pass-bar references | one per order (`records/reduction_checks/new_mode_references/make_references.py`). HAT-P-12b: H's `fit_lcurves/transspec.csv` (centre and half width; the archive table has the same centres and depths and no widths) | C |
 
-WASP-166b 2062/4 is SUBSTRIP96. exoTEDRF's background step scales the whole model, at its 96-row box (rows 5-21,
-columns 5-401), so the 256-row model cannot serve it as it is. It needs a 96-row model: the SUBSTRIP96 rows of the
-256-row model, which start 10 rows up (first full-frame row 1803 against 1793; to be checked on the visit's
-headers). Order 2 does not fall on SUBSTRIP96, so `soss_to_specdata.py` must also write order 1 alone. Until both
-are done the visit is not in `queue.sh` `TARGETS`. TOI-1130b 3385/4 is: its published order 2 has one bin inside
-the order-2 fit band (Barat et al. 2026 bin order 2 into two channels) and the pass bar needs 4, so order 2 carries
-a `not_compared` reason. Its science spectrum is fitted and written; its published grid is not run (Eureka!'s
-bin reader fails on a one-bin file), `compare.json` lists it under `not_compared` with its file, which the spec
-builder refuses, and judges order 1 alone.
+Eureka! 1.4 finds MAD outlier columns (`mad_sigma`) before it applies `mask_columns` (`s4_genLC.py` lines 345-369), so
+the published-mask columns still enter that test's mean light curve; they reach no channel and no white light curve [M,
+a Stage 4 test]. Setting them earlier would need a change inside Eureka! or to the Stage 3 files, and is not made.
+exoTEDRF's first-pass white light curve (`soss_stage123.py` `white_light_estimate`) also sums every order-1 column. A
+bin the mask covers in part keeps its other columns, and its limb darkening is still integrated over the whole bin.
+
+WASP-166b 2062/4 is SUBSTRIP96 (2 groups, 4836 integrations): it gets the 96-row cut of the background model above and
+order 1 alone (exoTEDRF writes order 2 as zeros there). Mayo et al. 2025 (App. B) scaled the background in the same box
+(their factors: 0 at the group level, 0.76582 at Stage 2), extracted a 30-pixel box and ran no jump step at 2 groups;
+this recipe keeps the baseline record's 35-pixel box and exoTEDRF's time-domain jump flagging, which exoTEDRF runs for
+2 groups (decided: our recipe where Mayo et al. differ). Its first run is the check of the SUBSTRIP96 path.
+
+TOI-1130b 3385/4: its published order 2 has one bin inside the order-2 fit band (Barat et al. 2026 bin order 2 into
+two channels) and the pass bar needs 4, so order 2 carries a `not_compared` reason. Its science spectrum is fitted and
+written; its published grid is not run (Eureka!'s bin reader fails on a one-bin file), `compare.json` lists it under
+`not_compared` with its file, which the spec builder refuses, and judges order 1 alone.
 
 ### Notes from the published recipes
 

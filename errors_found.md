@@ -23,13 +23,14 @@ numbers have gaps, since `notes.md` cites items by number.
 | 12 | Eureka! 1.4 with the Stagger grid | Limb darkening always from the nearest grid node, which is far from several hosts | Up to 166 ppm in one bin, a 102 ppm tilt | Ours: yes for WASP-80b and HAT-P-12b SOSS if kept; open |
 | 13 | Old CRDS NIRSpec bad-pixel masks | One hot pixel per detector not flagged | Two bins 130 and 64 ppm | Ours: no (current masks). Theirs: possibly one bin of error 2 [I] |
 | 14 | Eureka! 1.4 and stcal 1.22.0 | Defects the driver does not repair, most fixed upstream since | Two sized: read-noise term, errors up to 17 % too small; MIRI gain, 12 % | Read-noise term: no; the rest not known |
-| 15 | exoTEDRF and a public converter | Code defects that break or mislabel a run; one integration per file left unmasked | Not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
+| 15 | exoTEDRF and a public converter | Code defects that break or mislabel a run; one integration per file left unmasked; a 96-row background model 10 rows off | Not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
 | 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | No: the spec builder detects both |
 | 17 | Published WASP-166b spectrum (Eureka!, Mayo et al. 2025) | Posterior median with limb darkening free in 0-1 reads low where the coefficients are near zero | About 3 ppm at 3 um to 28 ppm at 5 um | Theirs: a tilt of about -13 ppm/um, under half a bin error at 5 um. Ours: no |
 | 18 | ExoTiC-LD 3.2.1 with the MPS-ATLAS grids | Coarse model rows are treated as points, and a narrow bin takes one row | Up to 20 ppm in one G395 bin, 14 ppm in one NIRCam science bin | Ours: not in the SO2 band |
 | 19 | Eureka! 1.4 (`generate_LD.py`) | Band edges in angstroms are compared with the throughput edge in um, so the G395H and F444W throughput is always extended | 0 inside the shipped range | No |
 | 20 | Eureka! 1.4 (Stage 4 column outlier test) | A column with any masked integration gets a NaN scatter and escapes both column tests | 0 on HAT-P-12b NRS1: no usable column is partly masked | No, while columns are masked whole |
 | 21 | CRDS NIRCam grism wavelength maps before 2023-09-08 (specwcs 0060, 0059) | Off by up to 47.5 nm in F322W2 and 26.4 nm in F444W | Xue et al. 2024 (HD 209458b): up to 89 ppm, 2.1 errors, in one F322W2 bin [I] | Ours: no (we use Eureka!'s polynomial). Theirs: not measured |
+| 22 | Eureka! 1.4 (`generate_LD.py`) | A limb-darkening band runs from a bin's lower edge to the next bin's lower edge | On the WASP-39b SOSS Carter grid 10 order-1 bins move by -2.8 to +4.7 ppm; at most 0.43 ppm on TOI-1130b G395H | Ours: no (repaired in the driver; comparison grids move by a few ppm when rerun) |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -370,6 +371,14 @@ issue trackers"; not re-read].
   wavelength extensions, which is wrong for exoTEDRF 2.2.0 and later; labels the flux in electrons where the
   product is in DN/s; and masks nothing [I, as the search read it; `notes.md` "Outside reviews: public code and
   issue trackers"]. Not used by the survey.
+- **exoTEDRF's 96-row background model is 10 rows off:** the repository's `files/model_background96.npy` equals rows
+  0-95 of its `model_background256.npy`, while SUBSTRIP96 reads full-frame rows 1803-1898, rows 10-105 of the
+  256-row model (JDox subarray table; CRDS SUBSTRIP96 superbias SUBSTRT2 1803; its trace lies 10 rows below
+  SUBSTRIP256's) [M, the files compared]. The STScI pipeline cuts rows 10-105 (jwst 2.0.1
+  `background/background_sub_soss.py` `SUBSTRIP96_ROWSTART = 10`). Scaled on the same box, the two cuts differ by
+  about 0.1-0.2 % of the background level, about 0.007 DN/s per pixel at Mayo et al.'s scale [M]: under 0.1 % of
+  the transit depth for any trace brighter than 250 DN/s per column [E]. The survey cuts the 256-row model itself
+  and does not use the file.
 
 ## 16. NASA Exoplanet Archive spectra tables: `BANDWIDTH` has two meanings
 
@@ -470,6 +479,22 @@ issue trackers"; not re-read].
   measured. We compare against a copy re-placed on our columns (`notes.md` "NIRCam wavelength solutions of the
   comparison references").
 
+## 22. Eureka! 1.4: a limb-darkening band runs to the next bin's lower edge
+
+- `generate_LD.exotic_ld` builds each bin's band from its lower edge to the next bin's lower edge, and only the last
+  bin to its own upper edge (`generate_LD.py` lines 69-74) [M, code read; a synthetic test with a u1 step crossed
+  by the band]. A bin before a gap gets coefficients for the bin and the gap; a bin that overlaps the next gets a
+  band narrower than itself.
+- Size on the published comparison grids [M, a noiseless transit fitted with the shipped coefficients, WASP-39
+  MPS-ATLAS model, SOSS order-1 throughput]: on the WASP-39b SOSS Carter grid 10 order-1 bins have the wrong band
+  (1.04 to 2.50 times the bin) and move by -2.8 to +4.7 ppm, against depth errors of about 100 ppm. Other grids
+  with bands off by more than rounding: TOI-1130b G395H (0.95-1.08 times; an outside review measured at most
+  0.43 ppm), WASP-107b G395H (up to 2.0 times, 4 bins), WASP-107b MIRI (1 bin), WASP-127b (overlaps, down to 0.65).
+- State: repaired in the driver (`reduce.py` `repair_ld_bands`, every Stage 4): each bin is computed as its own
+  grid; an outside review found the six coefficient arrays bit-identical on sampled contiguous SOSS and G395H grids.
+  Science grids were contiguous before (the driver refused a gap), so no science spectrum changes; the comparison
+  spectra of the grids above move by a few ppm when rerun.
+
 ## Not explained yet (not known to be errors)
 
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the published Eureka! spectrum drops there. The paper's own
@@ -484,12 +509,10 @@ issue trackers"; not re-read].
   away from the boundaries, by up to 8 times; in two it is smaller (0.6 and 0.9 times). The mean depth moves by
   under 2 ppm. The stage
   that makes them is not found.
-- **Eureka! limb-darkening bands:** on a bin grid with gaps, Eureka! 1.4 takes the band of each bin from its
-  lower edge to the next bin's lower edge (read in `generate_LD.py`), so the bin before a gap gets coefficients
-  for the bin and the gap. The driver refuses a science grid with a gap, so no science spectrum is touched. The
-  comparison pass on published bins can have gaps (WASP-96b: 75 of 86 bins). An outside review measured it on
-  TOI-1130b: one NRS2 bin's band is 7.8 % too wide, and the depth moves by at most 0.02 ppm (NRS1) and 0.43 ppm
-  (NRS2) [`notes.md` "Outside reviews"]. It changes no result.
+- **Eureka! 1.4 finds MAD outlier columns before it applies `mask_columns`:** `s4_genLC.py` lines 345-369 run
+  `get_outliers` on the Stage 3 mask, then mask the listed columns, so a column listed to be masked still enters the
+  mean light curve of the outlier test and can change which other columns it rejects [M, code read]. Size not
+  measured; the listed columns reach no light curve. Changes no published result known to us.
 - **Cosmic-ray flags can depend on the CPU count:** the jwst jump step cuts the detector into one row slice per
   core, and two rules act within a slice only (read in stcal 1.22.0 by an outside review, which made a synthetic
   ramp flag 0 or 384 pixels at 32 or 18 slices). On real data it has made no difference so far: all 14 arrays of
