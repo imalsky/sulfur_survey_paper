@@ -359,8 +359,9 @@
 - The NIRSpec recipe is the BOWIE-ALIGN Eureka! reduction of WASP-15b (Kirk et al. 2025) ("Where a setting comes
   from").
 - The known answers: for G395H the WASP-15b baseline, for G395M WASP-166b (Mayo et al. 2025), for NIRCam
-  WASP-39b F322W2 1366/2 (the Carter et al. 2024 R = 100 spectrum, Zenodo 10161743, which `notes.md` "PRISM
-  and NIRCam audit" calls fixed-LD [I]; the stage-by-stage match uses the Ahrer et al. 2023 ERS control files)
+  WASP-39b F322W2 1366/2 (the Carter et al. 2024 R = 100 spectrum, the fixed-LD table of Zenodo 10161743 [M,
+  byte-identical to `Fixed_LimbDarkening/NIRCam_F322W2/R100.csv` in its archive]; the stage-by-stage match uses the
+  Ahrer et al. 2023 ERS control files)
   and HD 189733b F444W 1633/5, for MIRI LRS
   WASP-39b 2783/1 (Powell et al. 2024) and HAT-P-12b 1281/1, for NIRISS SOSS HAT-P-12b 1281/3, WASP-39b
   1366/1 and WASP-96b 2734/2.

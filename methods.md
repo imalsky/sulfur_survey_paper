@@ -207,9 +207,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   used (decided).
 - MIRI LRS is compared inside 5.0 to 10.0 um only, the range that enters a fit, with the same four checks as
   every mode. Its known answer is the WASP-39b record of Powell et al. 2024, the reduction with the drop past
-  10 um; WASP-39b MIRI passes all four against it (median 0.45 sigma, none beyond 2 sigma, error ratio 0.84)
-  [M, `data/inhouse_reductions/WASP-39b_MIRI_LRS/compare.json`]. The published reductions of one MIRI visit
-  differ from each other by about 0.5 sigma.
+  10 um; WASP-39b MIRI passes all four against it. The published reductions of one MIRI visit differ from each
+  other by about 0.5 sigma.
 - A visit with no published spectrum needs a known-answer test of the same mode on another planet, a recovered
   injection, and its light-curve checks listed.
 

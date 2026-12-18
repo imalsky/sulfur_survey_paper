@@ -2930,9 +2930,8 @@ hold a decision with its reason), WRONG. The full reviews are not kept.
   step on this subarray, and the public controls skip RSCD; both corrected.
 - MIRI, the first group kept, the jump branch, the 390 Hz and group-level background steps, and the extraction
   against other visits. SETTLED or RECORDED; no change.
-- MIRI, the static-flag trace runs over every row. REAL in the code, with no effect on MIRI (the trace is at column
-  36 either way on WASP-39b and WASP-80b); restricting it needs a `stage3_revision` raise in every mode. Not
-  changed; the maintainer decides.
+- MIRI, the static-flag trace runs over every row. REAL in the code; its effect on MIRI is not recorded. Restricting it
+  to the window needs a `stage3_revision` raise in every mode. Not changed; the maintainer decides.
 - MIRI, the WASP-80b hand mask. The review's three retained rows are WRONG: 193 and 352 are in the static-flag rows
   and 389 is outside 5-10 um (reconciliation in the `mask_columns` row). Rows 351-353 are half of one native bin
   (RECORDED); OPEN: the neighbour-row test, with the 6.75-7.0 um bin as its target.
