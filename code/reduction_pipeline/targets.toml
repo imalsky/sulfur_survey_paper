@@ -792,11 +792,9 @@ feh = 0.01
 fixed_orbit = true
 transit_evidence = "partial transit (0.28 of T1-T4 covered): predicted mid-transit 2460140.48253 BJD_TDB, +4.23 h from the exposure mid; the ingress is inside the exposure"
 pub_label = "Chubb et al. 2026 (arXiv:2606.00177; Zenodo 20089901), ExoTiC-MIRI 1-leaf spectrum"
-# No ramp: Chubb et al.'s branch-2 record (Zenodo 20089901, per-channel systematic_coeff_*) fits exponential terms of
-# amplitude r0 2e-4 to 1.7e-3 with r1 unconstrained (0.8 to 170 per day, errors near 60), so their model is linear
-# in effect; their c1 (-9e-4 to 4e-3 per day) matches our linear white fit (8.8e-4). Our free ramp after the 2000
-# cut sits at the 5 per day bound, and with the bound at 1 per day it trades with c1 (0.012 per day) on this partial
-# transit and moves Rp/R* by 0.001 (records/reduction_checks/miri_hd209458b_ramp).
+# No ramp: the compared spectrum is Chubb et al.'s short-baseline branch, fitted with a linear baseline only
+# (errors_found.md item 29). Earlier, after a 2000 cut, a free ramp sat at the 5 per day bound and traded with the
+# slope on this partial transit (records/reduction_checks/miri_hd209458b_ramp).
 ramp = false
 # MIRI settling (methods.md "Data"): the compared reduction's start trim. The compared spectrum (column 3 of the
 # released table, the paper's main result) is the short-baseline branch, a 10,000-integration cut with a linear

@@ -1434,21 +1434,26 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Chubb et al.'s branch 2 ("Linear+exp", the netCDF light curves; first read as leaf 3): r0 2e-4 to 1.7e-3,
     r1 0.8 to 170 per day with errors near 60 (free and
     unconstrained), c1 -9e-4 to 4e-3 per day, by channel. Their model is linear in effect.
-  - Verdict: linear baseline, no ramp (small decision, `todo.md`); the pass bar against Chubb et al. checks it.
+  - Verdict: linear baseline, no ramp (small decision, `todo.md`). The reason is now that the compared branch fits
+    a linear baseline only ("MIRI pass-bar traces: HD 209458b"); the branch-2 coefficients above are not negligible
+    (column 2 is reproduced to 16 ppm rms with them, 40 without).
 - **MIRI pass-bar traces: HD 209458b** [M, `records/reduction_checks/miri_pass_bar_traces/hd209458b/`
   (`lsq.py`, `cut_scan.log`, `bin692.log`, `rows_692.log`); least-squares refits of our Stage 4 light curves, which
   reproduce the production emcee depths to 0.78 ppm rms and errors to 1.002; refit on `4aad63e`].
   - The refit with a 2000-integration cut and no ramp fails: median |r| 0.57, fraction beyond 2 sigma 0.05, error
     ratio 0.79, slope 0.5.
-  - The compared spectrum (column 3 of the released table, the paper's main result, mean error 92 ppm) is a
-    10,000-integration cut with a linear baseline, not the 2000 cut with an exponential the paper's Fig. 3 labels:
-    a cut scan with a linear baseline puts it at 10,000 on our light curves (median 0.557 at 2000, 0.355 at 8000,
-    0.190 at 10,000, 0.369 at 12,000) and on theirs (0.768, 0.478, 0.275, 0.636); their netCDF light curves cut at
-    10,000 reproduce column 4 to 2.8 ppm; column 3 has none of the error spikes the exponential gives columns 1
-    and 2 [I: the branch identity is inferred; their ARCiS `obs001` file would confirm it].
-  - With only the cut changed to 10,000: median 0.251, none beyond 2 sigma, error ratio 0.994, slope 0.84.
-    Their t0, a/R* and limb darkening each move the bins by under 0.08 of the bar's error; their exponential with
-    their r1 gives 0.637.
+  - The compared spectrum (column 3 of the released table, the paper's main result) is the last-group-masked,
+    short-baseline branch with a linear baseline, not the 2000 cut with an exponential the paper's Fig. 3 labels.
+    The evidence is their record (`errors_found.md` item 29): the netCDF light curves start at integration 2000,
+    fit exponential terms and give column 2 exactly; cut at 10,000 and linear they give column 4 to 2.8 ppm; Fig. 11
+    puts L3 on column 3 and 92 ppm is column 3's mean error. The 10,000 count for column 3 is the text's [I].
+  - A cut scan with a linear baseline (`cut_scan.log`, median against column 3: ours 0.557 at 2000, 0.355 at 8000,
+    0.190 at 10,000, 0.226 at 11,000, 0.369 at 12,000) agrees but does not identify a cut on its own: the minimum is
+    shallow, and it was not used to choose the value.
+  - With only the cut changed to 10,000 (least squares): with the fit's own errors median 0.251, none beyond
+    2 sigma, error ratio 0.994, slope 0.84 (`lsq_own_errors.log`); with the production errors 0.286, 0.05 (the
+    6.92 um bin), 0.786 (`lsq.log`). Their t0, a/R* and limb darkening each move the bins by under 0.08 of the
+    bar's error; their exponential with their r1 gives 0.637.
   - The one bin beyond 2 sigma, 6.92 um (-2.36), is half masked by our column rule (rows 351-353 of its 6); at the
     10,000 cut it is -1.91, a 0.09 margin.
   - Our fixed catalogue t0 is 110 s earlier than our white light prefers (Chubb's is 23 s from that fit); it moves

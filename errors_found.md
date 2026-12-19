@@ -602,15 +602,18 @@ issue trackers"; not re-read].
 
 - **Who:** Chubb et al. 2026 (arXiv:2606.00177), HD 209458b MIRI LRS 2667/51, Fig. 3 and Sec. 3.3, against their
   released spectra (Zenodo 20089901).
-- **What:** the paper labels its main spectrum (column 3 of the released table, mean error 92 ppm as quoted) the
-  long-baseline branch, a 2,000-integration cut with a linear-plus-exponential baseline. The released spectrum
-  matches the short-baseline branch, a 10,000 cut with a linear baseline: a cut scan puts it at 10,000 on our
-  light curves and on theirs, their light curves cut at 10,000 reproduce the neighbouring column to 2.8 ppm, and it
-  has none of the error spikes the exponential gives the 2,000-cut columns [I, records/reduction_checks/
-  miri_pass_bar_traces/hd209458b/`cut_scan.log`]. The printed ramp equation also differs from the one their
-  files use (notation only).
-- **How big:** a reduction that follows the text differs from the published spectrum by a median of 0.56 of the
-  pass bar's error (ours), against 0.19 with the 10,000 cut.
+- **What:** Fig. 3 swaps spec2 and spec3 against the numbering of the released table and Figs. 4 and 11. Its
+  caption makes the main spectrum (L3, column 3 of the released table) a 2,000-integration cut with a
+  linear-plus-exponential baseline. The record says otherwise [M]: the netCDF light curves (first and last groups
+  masked) start at integration 2000, fit exponential terms and give column 2 exactly; cut at 10,000 with a linear
+  baseline they give column 4 to 2.8 ppm, and Fig. 11 matches the Eureka! reduction (first and last groups, 10,000,
+  linear) to L4. L3 sits on column 3 in Fig. 11, and the quoted 92 ppm is column 3's mean error (column 2: 98 ppm).
+  So column 3 is the last-group-masked, short-baseline branch with a linear baseline (Fig. 3's spec2); that its cut
+  is 10,000 rests on Sec. 3.3 ("short cutting 10,000") [I: no released file holds those light curves]. The printed
+  ramp equation also differs from the one their files use (notation only). Records:
+  `records/reduction_checks/miri_pass_bar_traces/hd209458b/`.
+- **How big:** on our light curves in least squares with their orbit and limb darkening, the bar's median against
+  column 3 is 0.56 with the 2,000 cut and 0.19 with the 10,000 cut (`cut_scan.log`).
 - **Changes a result?** Their spectrum is as released; only its description is wrong. A reproduction that follows
   the text gets a different spectrum. Ours: we first took the 2,000 cut and failed the bar; the visit now takes
   10,000.
