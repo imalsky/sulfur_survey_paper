@@ -59,8 +59,9 @@ def repair_ld_integration() -> None:
     from their samples strictly inside the band, with zero outside them, so a band only a few samples wide loses its
     edges: a SOSS order-1 bin of 85 A at 0.85 um keeps 37 % of itself (errors_found.md, item 23). Here the band is
     integrated whole. Each model row is the mean intensity of one of Kurucz's 1221 wavelength intervals (Kostogryz et
-    al. 2022, 2023), so it is held constant over its interval; the throughput is interpolated linearly on its full
-    file and is zero outside it, as in ExoTiC-LD (the last G395H NRS2 bin runs past the file's 5.177 um). The
+    al. 2022, 2023), so it is held constant over its interval; the throughput Eureka! passes (for G395H and F444W
+    its polynomial extension of the file, errors_found.md item 19) is interpolated linearly over its samples and is
+    zero outside them, as in ExoTiC-LD (the last G395H NRS2 bin runs past the file's 5.177 um). The
     integrand is then linear between consecutive points of the union of band ends, throughput samples and interval
     edges, and the trapezoid rule on that union is exact (notes.md "Limb darkening: model rows per band").
     """

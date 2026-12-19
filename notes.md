@@ -66,18 +66,17 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   et al. 2025's index would remove WASP-39b (`extensive_methods.md` "Cuts"). WASP-94Ab's G395H visit stays as a
   reduction check; Kepler-12b's PRISM visits are not reduced; PRISM was then one visit and was dropped. Record:
   `methods.md` "Cuts", `extensive_methods.md` "Cuts".
-- **A sulfur rule: every planet with a published JWST SO2 detection is in.** Asked by an outside review, since
-  the cuts removed two of the four clear SO2 detections of Crossfield et al. 2025. Decided by the maintainer:
-  such a planet is in whatever cut it breaks, each broken cut is stated as a limitation, and every result is
-  given with and without these planets. The threshold is a published SO2 detection: it adds WASP-107b (spot
-  rule failed at 5.2 sigma) and GJ 3470b (host 3600 K, 0.044 MJ, 681 K, Archive composite; Beatty et al. 2024);
-  WASP-39b,
-  HAT-P-26b, TOI-1130b and WASP-15b are already in. A claim of H2S alone does not count, so TOI-5205b and
-  Kepler-12b stay out (my choice of threshold, not clear cut; "Kzz prior range, sulfur detections and
-  unpublished MIRI visits"). The sample is 15. Each new visit is proved in the manifest (public, a transit,
-  published), and both planets went through the screens of the 13 (`extensive_methods.md` "Added by the sulfur
-  rule"). Owed: the reductions, UV files and specs (`todo.md`). Record: `methods.md`
-  "Cuts", "Added by the sulfur rule".
+- **A sulfur rule: every planet with a published JWST SO2 detection is in.** Asked by an outside review, since the
+  cuts removed two of the four clear SO2 detections of Crossfield et al. 2025. Decided by the maintainer: such a
+  planet is in whatever cut it breaks, each broken cut is stated as a limitation, and every result is given with and
+  without these planets. The threshold is a published SO2 detection: it adds WASP-107b (spot rule failed at 5.2
+  sigma) and GJ 3470b (host 3600 K, 0.044 MJ, 681 K, Archive composite; Beatty et al. 2024); WASP-39b, HAT-P-26b,
+  TOI-1130b and WASP-15b are already in. A claim of H2S alone does not count, so TOI-5205b and Kepler-12b stay out
+  (my choice of threshold, not clear cut; "Kzz prior range, sulfur detections and unpublished MIRI visits"). The
+  sample is 15. Each new visit is proved a transit in the manifest, is public (`query_mast.py` takes only MAST's
+  public files) and has a published spectrum, and both planets went through the screens of the 13
+  (`extensive_methods.md` "Added by the sulfur rule"). Owed: the reductions, UV files and specs (`todo.md`). Record:
+  `methods.md` "Cuts", "Added by the sulfur rule".
 - **Lowering the 700 K floor to bracket the SO2 shoreline.** Asked by an outside review. Crossfield et al. 2025
   put the temperature edge of SO2 near 600 K; the sample starts at 824 K. Not adopted (decided by the
   maintainer): the limit is stated in the paper. Which planets a lower floor would add was not searched (the
@@ -862,8 +861,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - **Stage 5 does not repeat exactly, with the same seed.** The white-light orbits differ in the fifth digit
     (a/R* 7.54851 against 7.54825 on NRS1), and the science depths by at most 4.2 ppm (NRS1) and 5.6 ppm (NRS2),
     0.08 of a bin error at most; the mean moves by 0.1 and 0.6 ppm. The control files are the same. The seed
-    sets only the walkers' start positions [I: emcee draws its moves from its own generator, which the driver
-    does not seed]. This is the run-to-run repeat of this visit; a seed that covers the moves is in `todo.md`.
+    reaches emcee's moves (emcee 3 copies numpy's global state, which the seed sets), and one channel fitted
+    twice from the same Stage 4 files is bit-identical [M, a review's run], so the difference enters upstream of
+    Stage 5. This is the run-to-run repeat of this visit; its source is open in `todo.md` item 17.
 - **Limb darkening, second coefficient free or fixed (WASP-15b)**
   [M, `records/reduction_checks/baseline_w15/limb_step.py`, `limb_step.log`; least squares on the R = 100 light
   curves of the setting-steps base, fixed minus free, in the published bin errors].
@@ -1205,7 +1205,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - `bg_thresh` [5,5] / `window_len` 13 (the WASP-80b files; ERS [7,7] / 7): not measured, stopped at the disk
     floor; it needs about 15-30 GB on an HD visit whose raw files are on disk.
   - Same seeds gave identical emcee output on 3 bins, which disagrees with "Seed repeat" (moves not seeded):
-    to check under todo item 17 (seeded emcee moves).
+    checked: the moves are seeded, and the repeat's difference enters upstream of Stage 5 (`bugs_found.md`).
 - **NIRCam wavelength solutions of the comparison references** [M unless tagged,
   `records/reduction_checks/nircam_wavelength/`: `nircam_wavelength.log`, `pin_references.log`,
   `crds_specwcs_history.log`, `cross_reduction_test.log`].
@@ -2708,7 +2708,8 @@ code]).
 - WASP-39b spectra without the tilt step are 379/347 ppm shallower [I]: evidence that the step matters.
 - Zero point-to-point MAD gives NaN or inf. REAL and fixed: `step_sigma` refuses a series with no
   point-to-point scatter, with a test.
-- The seed sets only emcee's start positions, not its moves [I]. REAL and open: todo.md item 17; a repeat of
+- The seed sets only emcee's start positions, not its moves [I]. WRONG: the moves are seeded, and one channel
+  repeats bit for bit [M]; the repeat's difference enters upstream (todo.md item 17). A repeat of
   WASP-15b Stage 5 differs by up to 4.2/5.6 ppm, 0.08 bin errors [M, commit `89779f5`].
 
 #### G395H and G395M recipe (commits `52e4f29`, `bbabd0e`, `966e480`; review saved `a4b6f01`)
@@ -3224,9 +3225,10 @@ readings [I].
 ### Outside reviews: findings of our own work that are still open
 
 - Durable Stage 3 and fit provenance; `.downloaded` touched before `.staged`: todo.md item 18.
-- Core count in the jump step; delete after a failed lookup; `.done` against revision; one queue: todo.md 15.
-- emcee moves unseeded: todo.md item 17. (A chain statistic that is not finite is an error now, and all 1,609
-  kept chains of the ten visits are finite; the edge-join test fails with the join removed.)
+- Core count in the jump step; delete after a failed lookup; `.done` against revision; one queue: todo.md 17.
+- emcee moves unseeded: WRONG (they are seeded; the repeat's difference enters upstream, todo.md item 17). (A chain
+  statistic that is not finite is an error now, and all 1,609 kept chains of the ten visits are finite; the
+  edge-join test fails with the join removed.)
 - WASP-166b columns 1095-1096 under the new static-flag code: done ("Outlier bins: the column rule"); ramp rule
   and crossing masks: coded.
 - Correlated-noise ratio not computed by the driver: closed. It is listed by the record script for every

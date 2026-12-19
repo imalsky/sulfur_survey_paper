@@ -3,8 +3,9 @@
 usage: manifest.py MAST_TIMESERIES_CSV
 
 Visit start and end come from the MAST level-3 rows (t_min, t_max, MJD) of the given metadata table. A
-target row is accepted only if the planet's transit centre falls inside the visit: the catalogue ephemeris
-prediction, or, where targets.toml gives t0_start_bjd (a measured mid-time), that time. A target with
+target row is accepted only if the planet's transit centre falls inside the visit: the prediction of the
+targets.toml ephemeris (the catalogue's, or a measured mid-time where its comment says so), or, where
+targets.toml gives t0_start_bjd (a measured mid-time), that time. A target with
 `fixed_orbit` (its white-light fit holds the orbit) is accepted as a partial transit when a contact (centre plus or
 minus half of t14_h) falls inside the visit. A target that fails makes the script exit non-zero. Excluded visits
 are listed with their reason and never reduced; a target table kept for an excluded visit (a reserve) gives only its
@@ -61,8 +62,8 @@ def main() -> None:
         out.append({"planet": name, "program": t["program"], "obs": t["obs"], "mode": mode,
                      "mast_filters": filters, "detectors": "+".join(dets),
                      "visit_start_mjd_utc": f"{start:.5f}", "visit_end_mjd_utc": f"{end:.5f}",
-                     "catalogue_t0_bjd": t["t0_bjd"], "period_d": t["period"], "epoch": epoch,
-                     "catalogue_phase_at_visit_mid": f"{(mid_bjd - tc_cat) / t['period']:+.3f}",
+                     "t0_bjd": t["t0_bjd"], "period_d": t["period"], "epoch": epoch,
+                     "phase_at_visit_mid": f"{(mid_bjd - tc_cat) / t['period']:+.3f}",
                      "transit_centre_used_bjd": f"{tc:.5f}",
                      "transit_centre_minus_visit_mid_h": f"{(tc - mid_bjd) * HOURS_PER_DAY:+.2f}",
                      "event": "transit" if inside else "partial transit, orbit fixed" if partial else
@@ -80,8 +81,8 @@ def main() -> None:
         epoch = round((mid_bjd - t["t0_bjd"]) / t["period"])
         out.append({"planet": x["planet"], "program": x["program"], "obs": x["obs"], "mast_filters": filters,
                     "visit_start_mjd_utc": f"{start:.5f}", "visit_end_mjd_utc": f"{end:.5f}",
-                    "catalogue_t0_bjd": t["t0_bjd"], "period_d": t["period"], "epoch": epoch,
-                    "catalogue_phase_at_visit_mid": f"{(mid_bjd - t['t0_bjd'] - epoch * t['period']) / t['period']:+.3f}",
+                    "t0_bjd": t["t0_bjd"], "period_d": t["period"], "epoch": epoch,
+                    "phase_at_visit_mid": f"{(mid_bjd - t['t0_bjd'] - epoch * t['period']) / t['period']:+.3f}",
                     "event": x["reason"], "reduce": "no", "reason": x["reason"]})
     keys = list(out[0].keys())
     with open(PRODUCTS / "manifest.csv", "w", newline="") as f:

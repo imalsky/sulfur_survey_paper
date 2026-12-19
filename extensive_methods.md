@@ -965,7 +965,9 @@ measured; the HAT-P-30b file has 10).
       0.854 um, Ca II), and at most 0.036 on MIRI LRS.
     - The driver integrates every band whole, in every mode (`ld_repairs.py` `repair_ld_integration`). Each row
       is held over its own interval, since each is the mean intensity of one Kurucz interval (Kostogryz et al.
-      2022, 2023); the throughput is linear on its whole file and zero outside it, as in ExoTiC-LD; the integral
+      2022, 2023); the throughput is linear on its whole curve and zero outside it, as in ExoTiC-LD (for G395H
+      and F444W the curve is Eureka!'s polynomial extension of the file, which gives the four NRS1 bins below
+      2.870 um their throughput: `errors_found.md` item 19); the integral
       is then exact. The edges are built from one known edge, 9000 A, each row the centre of its interval, so they
       fall where the spacing changes (1.0, 1.455, 1.459, 1.465, 1.6, 3.2 and 6.4 um); midpoints between rows would
       miss them by up to 50 A. Source: ours, chosen by the known-answer tests that follow.

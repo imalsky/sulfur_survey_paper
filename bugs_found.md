@@ -33,6 +33,13 @@
 
 ## Driver and spec builder: fixed
 
+- **The queue log lost the per-detector numbers of a failed pass bar** [M, code read]: `queue.sh` returned on
+  compare's exit 1 before copying its lines, so `queue.log` held only the step failure. No result changed. Fixed:
+  the lines are copied first.
+- **`manifest.csv` held HD 209458b MIRI's old mid-transit** [M, rerun of `manifest.py`]: after the mid-transit
+  moved to our NIRCam fits the manifest was not remade (epoch 2406 on the catalogue zero point, centre 94 s
+  early, labelled as the catalogue's). The visit stays a partial transit; no result changed. Fixed: remade; the
+  columns are named `t0_bjd` and `phase_at_visit_mid`, and the evidence text names the new time.
 - **No guard against an integration with a near-zero error** [M, CONFIRMED by a run]
   - **What:** a whole-frame jump in WASP-107b SOSS integration 443 left near-zero errors after exoTEDRF's Stages
     1-3. Eureka! 1.4 Stage 5 gives such a point an enormous weight, and the driver passed it on unchecked.
@@ -195,6 +202,21 @@ show the named fixes].
 
 ## Driver and spec builder: open
 
+- **Guard gaps in the driver, none with an effect on disk** [code reads by two reviews; each checked against the
+  products on disk, where nothing slipped through]:
+  - The CRDS context (`jwst_1535.pmap`) is pinned only in `queue.sh`: a hand run of Stages 1-3 would use the
+    server's live context, and the Stage 3 record stores no context or jwst/exoTEDRF version. Every Stage 3 log
+    on disk names context 1535 (Eureka!) or 1293 (exoTEDRF, its own pin).
+  - The revision stamp covers Stage 3 only: a settings or template change between Stage 1 and Stage 3 would be
+    stamped current. The rendered Stage 1-3 files of every target match today's settings.
+  - `queue.sh` `kept_stage3` reads any Python failure as "stale" and fetches the visit again; the download loop
+    waits silently when home is full, and failed targets keep their raw files; three lanes check the disk floor
+    only when they start.
+  - A setting no template of the mode uses (`gain_from_stage1` on NIRSpec, `spec_hw` on G395 or MIRI) is
+    silently ignored.
+  - A raw segment under the 100 MB floor of `query_mast.py` would be dropped with no count check (the smallest
+    on disk is 343 MB).
+  Open: `todo.md` item 17.
 - **WASP-107b MIRI reference edges were approximate** [M, read of the pin log]: the pinned Dyrek et al. reference
   (`data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv`) took the table's rounded
   centres +- 0.075 um, leaving 0.01 um gaps no real grid has (5.585 to 5.595 um). Changes a result: the pass-bar
@@ -203,14 +225,17 @@ show the named fixes].
   (`records/reduction_checks/baseline_miri/pin_WASP-107b.log`); in the fit band the last two bins change by one
   detector row each.
 
-The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 15).
+The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 17).
 
 - **Stage 5 does not repeat with the same seed:** the cause is not known. An earlier diagnosis (the seed sets only
   the walkers' start, not emcee's moves) is wrong: emcee 3 draws its moves from numpy's global state, which the
-  seed sets [M, code read by a review]. A repeat of WASP-15b differs by up to 4.2 ppm (NRS1) and 5.6 ppm (NRS2), 0.08 of a bin error [M, `notes.md`
-  "WASP-15b through the driver again, at Stage 1-3 revision 4"]. `todo.md` item 15.
+  seed sets [M, code read by a review]. One Stage 5 channel of WASP-96b NRS1 fitted twice from the same Stage 4
+  files with the same seed gives bit-identical samples [M, a review's run], so the difference enters upstream (the
+  white-light fit, Stage 4, or the multiprocessing of Stages 1-3). A repeat of WASP-15b differs by up to 4.2 ppm
+  (NRS1) and 5.6 ppm (NRS2), 0.08 of a bin error [M, `notes.md` "WASP-15b through the driver again, at Stage 1-3
+  revision 4"]. `todo.md` item 17.
 - **A failed detector lookup reaches the raw-file delete; a `.done` marker skips the revision check.**
-  `todo.md` item 15. (The edge-join test that passed with the join removed is fixed.)
+  `todo.md` item 17. (The edge-join test that passed with the join removed is fixed.)
 - **The phase guard adds 2400000.5 to an MJD in UTC and compares it with a BJD in TDB**
   (`code/reduction_pipeline/manifest.py:36-40`) [M, code read]: the scales differ by up to about 10 min [E: the
   barycentric light time, up to 8.3 min, plus 69 s]. It matters only for a transit centre within minutes of a

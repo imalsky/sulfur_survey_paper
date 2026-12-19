@@ -72,9 +72,10 @@ None open.
 15. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
 16. **Code cleanup of the reduction driver** (lint findings), in one pass of its own, proved by the tests and a
     Stage 4 rerun with identical light curves; then install the pre-commit hooks.
-17. **Driver hardening** (`notes.md` "Outside reviews"): core-count test of the cosmic-ray step on MIRI LRS, no raw delete
-    after a failed lookup, `.done` checked against the revision, one queue at a time, seeded emcee moves, an end-to-
-    end limb-darkening test with the model's origin saved. Until then each product is checked by hand.
+17. **Driver hardening** (`notes.md` "Outside reviews"): core-count test of the cosmic-ray step on MIRI LRS, no raw
+    delete after a failed lookup, `.done` checked against the revision, one queue at a time, the source of the Stage
+    5 repeat difference, an end-to- end limb-darkening test with the model's origin saved; the guard gaps in
+    `bugs_found.md`. Until then each product is checked by hand.
 18. **Review findings for the next Stage 1-3 change** (`notes.md` "Outside reviews: findings of our own work that
     are still open"): `p7thresh` 60 against smaller values, the stcal 1.22.1 jump fix, the one-row background
     asymmetry (`errors_found.md` item 14); with item 17, durable provenance.

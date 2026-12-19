@@ -230,9 +230,11 @@ process() {
     done
     local n0=0
     [ -e "$R/$t/logs/compare.log" ] && n0=$(wc -l < "$R/$t/logs/compare.log")
-    step "$t" compare 30m "$PY" -E -s "$D/compare.py" "$t" || return 1
-    # This run's lines only (the log is appended to); one line per detector, then PASS or FAIL
+    local rc=0
+    step "$t" compare 30m "$PY" -E -s "$D/compare.py" "$t" || rc=1
+    # This run's lines only (the log is appended to); one line per detector, then PASS or FAIL, also on a failure
     tail -n +$((n0 + 1)) "$R/$t/logs/compare.log" | grep -E '^([a-z0-9]+ \{|PASS|FAIL)' | sed "s/^/    $t /" >> "$LOG"
+    [ "$rc" -eq 0 ] || return 1
     date '+%F %T' > "$M/$t.done"
 }
 
