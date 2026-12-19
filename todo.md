@@ -5,6 +5,8 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
+None open.
+
 ## Small decisions taken, for review
 
 1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: Chubb et al.'s record fits
