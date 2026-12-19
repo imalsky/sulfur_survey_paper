@@ -1604,11 +1604,29 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Not traced: a curve across the band specific to ours (a quadratic in wavelength improves the residual
     chi-square by 14.5, 8.3 after his choices; 0.2-3.3 between published pairs), and our features at 0.80-0.84 +-
     0.05 of every published amplitude (0.90-0.97 between published pairs), which no fit choice changes. So it is
-    probably upstream of the fit, in Stages 1-3: his two-point cosmic-ray step at 5 sigma, four reset-effect frames,
-    custom linearity file (in the Welbanks record), half-width 4 against our 5, background region.
-  - Our reference edges are approximate (`bugs_found.md`): with the 0.150248 um grid the centres imply, the median
-    becomes 0.545.
-  - Verdict: INCONCLUSIVE; a Stage 1-3 comparison on this visit is running.
+    probably upstream of the fit, in Stages 1-3.
+  - Stage 1-3, one of Dyrek's stated choices at a time [M, `stage13/` (`stats13.py`, `stats13.log`); our Stages 1-4
+    rerun in scratch match production exactly; fit by the trace's emcee copy; b and b_line are the feature
+    amplitude against his Eureka! column without and with a line in wavelength] (median, beyond 2 sigma, ratio,
+    slope in its scaled error, offset ppm, quadratic delta chi-square, b, b_line): production 0.571, 0.059, 0.82,
+    0.62, -141, 14.5, 0.80, 0.74; two-point jump step at 5 sigma 0.745, 0.147, 0.93, 3.47, -314, 2.2, 0.93, 0.74;
+    first four groups flagged (reset effect) 0.721, 0.029, 0.83, 1.98, -95, 16.4, 0.78, 0.75; the record's custom
+    linearity file 0.739, 0.059, 0.82, 3.70, -95, 3.9, 0.96, 0.81; half-width 4 0.542, 0.088, 0.81, 0.42, -135,
+    13.4, 0.81, 0.74; background from the 7 outermost columns each side, median 0.561, 0.029, 0.83, 0.92, -150,
+    14.5, 0.81, 0.76. The three Stage 1 choices together: 0.494, 0, 0.85, offset -60, delta chi-square 3.4, b 0.96;
+    with his fit choices too, offset +3 ppm and delta chi-square 0.8, but the slope fails (+36.6 ppm/um, 3.45),
+    which production passed; his Stage 3 choices do not remove it.
+  - So the curve and the -141 ppm offset come from Stage 1, mostly the linearity file (it moves our 8.4-10 um
+    depths by +114 ppm, 80 ppm rms over the band; Welbanks et al. found "no clear impact"), and the jump and
+    linearity choices each turn the curve into a tilt. With the tilt removed, our features (0.74 +- 0.05) are within
+    one error of CASCADe against his Eureka! (0.79). Not tested: gain 3.1, jwst 1.8.5's dark and flat, his hot-pixel
+    filter, his exact background columns.
+  - None is adopted: the linearity file was fitted to this visit's own ramps, so no other visit has one, and the
+    jump and first-groups choices each make this visit worse alone; adopting any reruns all five MIRI visits from
+    raw data.
+  - Reference grid: the Dyrek reference is rebuilt on the uniform grid its rounded centres allow (step 0.150250 um,
+    `make_references.py`); in the fit band only the last two bins change, by one detector row each.
+  - Verdict: PARTLY EXPLAINED (Stage 1 choices of the paper; a +37 ppm/um tilt open with all of them).
 - **MIRI pass-bar traces: HD 209458b** [M, `records/reduction_checks/miri_pass_bar_traces/hd209458b/`
   (`lsq.py`, `cut_scan.log`, `bin692.log`, `rows_692.log`); least-squares refits of our Stage 4 light curves, which
   reproduce the production emcee depths to 0.78 ppm rms and errors to 1.002; refit on `4aad63e`].

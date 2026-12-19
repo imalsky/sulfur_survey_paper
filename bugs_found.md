@@ -195,12 +195,13 @@ show the named fixes].
 
 ## Driver and spec builder: open
 
-- **WASP-107b MIRI reference edges are approximate** [M, read of the pin log]: the pinned Dyrek et al. reference
-  (`data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv`) takes the table's rounded
-  centres +- 0.075 um, leaving 0.01 um gaps no real grid has (`records/reduction_checks/baseline_miri/
-  pin_WASP-107b.log`, 5.585 to 5.595 um). The centres imply a 0.150248 um grid [I]; on it the last two bins move by
-  one detector row each and the median of the comparison goes from 0.571 to 0.545. Changes a result: the pass-bar
-  statistics only, not our spectrum. Open: rebuild the pinned file on the implied grid.
+- **WASP-107b MIRI reference edges were approximate** [M, read of the pin log]: the pinned Dyrek et al. reference
+  (`data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv`) took the table's rounded
+  centres +- 0.075 um, leaving 0.01 um gaps no real grid has (5.585 to 5.595 um). Changes a result: the pass-bar
+  statistics only, not our spectrum. Fixed: `records/reduction_checks/new_mode_references/make_references.py`
+  builds it on the one uniform grid the centres allow (step 0.150250 um, 0.150244-0.150256 allowed), re-pinned
+  (`records/reduction_checks/baseline_miri/pin_WASP-107b.log`); in the fit band the last two bins change by one
+  detector row each.
 
 The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 15).
 

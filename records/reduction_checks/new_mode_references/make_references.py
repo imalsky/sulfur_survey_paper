@@ -16,6 +16,8 @@ Three kinds of source table:
   edge between two bins is the midpoint of their centres, the outer edges lie half a spacing outside.
 - CSV tables of centre, half width, depth, depth error and SOSS order (the HAT-P-12b record's transspec.csv, depth
   as a fraction; the WASP-96b SOSS file, depth in ppm): each order is one reference.
+- WASP-107b MIRI (Dyrek et al. 2024): centres to 0.01 um and a width of 0.15 um, so centre +- 0.075 um leaves
+  0.01 um gaps no real grid has. The edges are those of the one uniform grid whose centres round to the table's.
 - HD 209458b MIRI (Chubb et al. 2026, Zenodo 20089901): the 1-leaf spectrum (leaf 3, columns 6-7 of the text
   table). The record's netCDF file holds the same bin centres and `bin_half_width`, half the span of the pixel
   centres in each bin: neighbouring spans are one pixel apart, so each edge is the middle of that gap and every
@@ -40,6 +42,7 @@ SOSS_ORDER_SPLIT_UM = 0.85  # TOI-1130b order 2: only bins centred below this, t
 MAX_GAP_FRACTION = 0.1  # more gaps than this share of the bins means the width kind is wrong
 HD189_F444W_BANDWIDTH = 0.01959  # HD 189733b: the F444W grid's bandwidth where the two grids interleave (3.89-4.00 um)
 HD189_F444W_FIRST_UM = 3.89  # the interleaved rows start here
+W107_MIRI_CENTRE_ROUNDING_UM = 0.005  # half the last digit: Dyrek et al. give the MIRI centres to 0.01 um
 HD209_F322W2_LAST_UM = 3.82  # HD 209458b: F322W2 rows are at or below this centre, F444W at or above F444W_FIRST_UM
 HD209_F444W_FIRST_UM = 4.02
 ARCHIVE_PERCENT_ERRORS = ("PL_TRANDEPERR1", "PL_TRANDEPERR2")
@@ -122,6 +125,25 @@ def midpoint_edges(centre: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     lo = np.concatenate([[centre[0] - (mid[0] - centre[0])], mid])
     hi = np.concatenate([mid, [centre[-1] + (centre[-1] - mid[-1])]])
     return lo, hi
+
+
+def uniform_grid_rows(rows: dict[str, np.ndarray], rounding: float, what: str) -> dict[str, np.ndarray]:
+    """Rows with the edges of the uniform grid whose centres round to the table's (within `rounding`, um).
+
+    Every pair of centres bounds the step; the step is the middle of the range all pairs allow, and the start the
+    middle of the range all centres then allow. Refused when no uniform grid fits.
+    """
+    c = rows["centre"]
+    i = np.arange(len(c))
+    di, dc = i[None, :] - i[:, None], c[None, :] - c[:, None]
+    up = di > 0
+    step_lo, step_hi = np.max((dc - 2 * rounding)[up] / di[up]), np.min((dc + 2 * rounding)[up] / di[up])
+    if step_lo > step_hi:
+        raise ValueError(f"{what}: no uniform grid has centres that round to the table's")
+    step = 0.5 * (step_lo + step_hi)
+    start = 0.5 * (np.max(c - rounding - step * i) + np.min(c + rounding - step * i))
+    print(f"{what}: uniform grid, step {step:.6f} um (allowed {step_lo:.6f}-{step_hi:.6f}), first centre {start:.6f}")
+    return {**rows, "lo": start + step * (i - 0.5), "hi": start + step * (i + 0.5)}
 
 
 def snap_edges(
@@ -300,8 +322,11 @@ def main() -> None:
         "WASP-107b F444W",
     )
     write_reference(
-        archive_rows(tbl("WASP-107b", "WASP_107_b_3.12045_5285_1.tbl")),
-        "full",
+        uniform_grid_rows(
+            archive_rows(tbl("WASP-107b", "WASP_107_b_3.12045_5285_1.tbl")), W107_MIRI_CENTRE_ROUNDING_UM,
+            "WASP-107b MIRI LRS"
+        ),
+        "edges",
         out / "WASP-107b/MIRI_LRS_Dyrek.csv",
         "WASP-107b MIRI LRS",
     )
