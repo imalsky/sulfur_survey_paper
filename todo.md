@@ -5,7 +5,12 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-None open.
+1. **WASP-80b MIRI fails the pass bar because the published fit has a Gaussian process and ours does not**
+   (`notes.md` "MIRI pass-bar traces"). Their GP alone closes it. Accept the visit on that traced cause
+   (`accepted_comparisons.csv`), or add a GP to our MIRI fits? Recommended: accept; one method for every planet.
+2. **HAT-P-12b MIRI fails on slope against CASCADe, whose MIRI method is unpublished**; the two published
+   reductions differ from each other by about 100 ppm/um. Hold the visit until that method is published, or
+   compare it with the TEATRO reduction as well? Recommended: compare with both and report both.
 
 ## Small decisions taken, for review
 
@@ -17,8 +22,9 @@ None open.
 
 ## Work
 
-1. **WASP-80b MIRI at two ramp bounds:** fit at 5-100 and at its paper's 5-500 per day (the chain floor on depth
-   and orbit is coded, 7ef2df3); report the r1 posterior and the depth shift.
+1. **MIRI ramp bound in the channels:** on WASP-80b, 9 of 20 channels sit at r1 88-97 against the 100 per day
+   bound (`notes.md` "MIRI pass-bar traces"). Re-check after the per-visit trim refit; extend the prior-edge
+   check from the white-light fit to the channels.
 2. **Decided by the maintainer, to apply:** HAT-P-12b SOSS order 1 accepted on its assigned slope
    (`accepted_comparisons.csv`; its row gets the new commit after the rerun); HD 209458b NIRCam is compared with
    Xue et al.'s spectrum re-placed on our columns, and the comparison with the file as published is reported beside

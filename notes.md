@@ -1382,6 +1382,31 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - An independent review found the rule applied to one visit only. As one rule, every MIRI visit takes its compared
     reduction's trim where longer than 144 s: HD 209458b 2000 integrations (Chubb et al. leaf 3), WASP-80b 800
     (Triantafillides et al.'s record; text 200), WASP-39b and HAT-P-12b unchanged. Their refits are owed.
+- **MIRI pass-bar traces: WASP-80b and HAT-P-12b** [M, `records/reduction_checks/miri_pass_bar_traces/`
+  (`results_*.csv` with per-bin `_bins.csv`, `decompose.log`, `h12_map_alt.log`, the scripts); our Stage 4 `pub`
+  light curves refitted with Eureka! Stage 5, one change at a time, production seeds and walkers, statistics from
+  `compare.group_bar` unchanged; channel 0 with nothing changed reproduces production exactly; driver `cf32f25`,
+  before the per-visit MIRI trims].
+  - WASP-80b (20 bins; median |r|, error ratio): control 0.563, 0.671 (fails); free limb darkening as in their
+    record 0.576, 0.742; r1 bound 5-500 per day 0.453, 0.665; their 800-integration trim in the channels only
+    0.647, 0.772; position and width decorrelation 0.539, 0.656; their Matern-3/2 GP 0.394, 0.893 (passes the four
+    statistics; chain 19.6 autocorrelation times); everything of theirs but the spot model 0.329, 1.140.
+  - The GP is the cause: it raises our errors 39 % and moves depths 26 ppm rms, and only it makes our per-bin errors
+    follow theirs (correlation 0.50 to 0.72). Its depth change alone gives 0.464, its error change alone 0.481.
+    Rescaling our errors to theirs bin by bin gives 0.428, one uniform scale 0.523. Out of transit our white-light
+    scatter equals theirs (332 ppm), so the difference is in the fit, not Stages 1-3. The GP is in their Sec. 3.8.1
+    and record (`run_myfuncs` with GP).
+  - Our r1 bound binds in the channels: 9 of 20 control channels have r1 medians of 88-97 against 100 per day
+    (white-light fit not at the bound). The driver's prior-edge check covers the white-light fit only.
+  - Their LD: the record frees u1 and u2 (U(-1, 2)) while the paper says fixed (`errors_found.md`); free LD alone
+    adds 12 % to the errors and moves depths 69 ppm rms, and does not explain the failure.
+  - HAT-P-12b (25 bins, against CASCADe, whose MIRI method is unpublished): control slope 3.51 scaled errors (+121
+    ppm/um ours minus theirs); no ramp in the channels -130 ppm/um (3.35); r1 fixed 3.18; free LD 1.85; trim 50
+    integrations 4.26. None passes. Each spectrum's own slope over 5.2-10 um: CASCADe -168 +- 24, TEATRO -68 +- 24,
+    ours -29 +- 28 ppm/um. The two published reductions differ by about 100 ppm/um, and our ramp, chosen with no
+    published answer, swings ours by about 125 ppm/um either way.
+  - Verdict: WASP-80b traced to a stated difference of choice (their GP); HAT-P-12b unexplained, since the
+    reference's method is not published. Both wait for the maintainer (`todo.md`).
 - **MIRI: fits of the published light curves** (WASP-39b, 2783/1, Zenodo 10055845, Powell et al. 2024)
   [M, `records/reduction_checks/baseline_miri/`: `run_fit.py`, `compare_spectrum.py`, `bic_white.py`, `steps.log`,
   `compare_spectrum_lsq.log`; least squares only, no sampling]. The record holds its Eureka! light curves as

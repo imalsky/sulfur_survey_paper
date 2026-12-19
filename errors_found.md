@@ -243,6 +243,13 @@ the authors; the replicas follow the files.
   24 September 2023 in one place and UT 2022 September 24 in the methods
   (`records/planet_papers/pdf/triantafillides26_w80.txt:50`, `:126`); MAST has 1177/1 on 2022-09-24
   (`records/planet_selection/all_jwst_visits.csv`) [M]. A typing error.
+  Two more in the same record (Zenodo 25105532, `LRS_ECFs/`): the text says the LRS limb darkening was fixed to
+  the poly-shifted MPS2 model (Sec. 3.8), while the spectroscopic fit file frees quadratic u1 and u2 with U(-1, 2)
+  (`S5_wasp80b_transit_white_fitpar.epf:28-29`, the fixed block commented out; the spectroscopic ecf points at this
+  file), and its table holds Kipping q1, q2 under a quadratic law; and the text removes the first 200 integrations
+  (`triantafillides26_w80.txt:189`) where the Stage 5 files clip 800 (`S5_wasp80b_transit.ecf:28`). Free limb
+  darkening alone adds 12 % to our errors and moves our depths 69 ppm rms on this visit [M, `notes.md` "MIRI
+  pass-bar traces: WASP-80b and HAT-P-12b"]; which setting made the published spectrum is not shown.
 
 ## 12. Limb darkening: Eureka! 1.4 always takes the nearest grid node, and the Stagger grid is far from several hosts
 
