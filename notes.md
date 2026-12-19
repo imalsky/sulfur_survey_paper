@@ -1362,6 +1362,22 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     351-353 (11.06 and 6.86 um). The median-frame test leaves 43 of the 49 window rows untested.
   - Cost: download 3.1 h (one segment needed a resumed download); Stage 1 1.2 min and Stage 2 0.7 min a
     segment, Stage 3 under 1 min, the fits about 22 min on 7 CPUs; disk peak 39 GB.
+- **MIRI start trim: WASP-107b** [M, `records/reduction_checks/miri_start_trim/` (`summary.txt`, the scripts and
+  each variant's orbit, fit parameters and logs); white-light fits on copies of the visit's Stage 4 output, driver
+  `66d4a26`, one seed each].
+  - With the mode's 144 s trim (23 integrations), the white fit fails: the ramp rate r1 sits at its 100 per day bound
+    (99.61, 1st-99th percentile 97.5-99.99). The white flux right after the start lies 4204, 2039, 1019, 523 and 180
+    ppm above its late level at 0.02, 0.11, 0.25, 0.38 and 0.57 h: a settling over about half an hour, as Dyrek et al.
+    2024 describe ("about 30 min of detector settling time"). r1 does not trade with the transit (correlations with
+    Rp/R*, t0, a/R* and inclination within 0.04); the transit is complete (ingress 3.41 h, egress 6.14 h).
+  - The published reductions of this visit trim more: Dyrek et al. 2024 Eureka! 250 integrations (1630 s), CASCADe
+    744, TEATRO 1.4 h; Welbanks et al. 2024 800 (`manual_clip [[None,800]]`, r1 U(15, 100); Zenodo 10780449).
+  - Depth (ppm) and the white fit by variant: trim 23 with r1 up to 500, 20489 +- 12, passes but leaves structured
+    residuals at the start (+191, then -150 to -170 ppm to 0.16 h); trim 250, 20470 +- 14, r1 54, flat early
+    residuals; trim 800, 20468 +- 14, r1 set mostly by its prior; trim 250 with r1 up to 500, 20470 +- 13 (the bound
+    no longer matters).
+  - Verdict: WORKED. The visit takes its paper's trim, 250 integrations (`targets.toml`; rule in `methods.md` "Data",
+    MIRI LRS start of visit). The r1 bound stays 5-100 for every visit.
 - **MIRI: fits of the published light curves** (WASP-39b, 2783/1, Zenodo 10055845, Powell et al. 2024)
   [M, `records/reduction_checks/baseline_miri/`: `run_fit.py`, `compare_spectrum.py`, `bic_white.py`, `steps.log`,
   `compare_spectrum_lsq.log`; least squares only, no sampling]. The record holds its Eureka! light curves as
