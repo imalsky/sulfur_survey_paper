@@ -1587,6 +1587,28 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: linear baseline, no ramp (small decision, `todo.md`). The reason is now that the compared branch fits
     a linear baseline only ("MIRI pass-bar traces: HD 209458b"); the branch-2 coefficients above are not negligible
     (column 2 is reproduced to 16 ppm rms with them, 40 without).
+- **MIRI pass-bar traces: WASP-107b** [M, `records/reduction_checks/miri_pass_bar_traces/wasp107b/` (`mcmc.py`, a
+  batman and emcee copy of the production model that reproduces it to 3.3 ppm rms, ratio 0.997; `harness.py`,
+  `quad_refs.py`, the CSVs)]. Compared with the Eureka! column of Dyrek et al. 2024 (Extended Data Table 1; the
+  1630 s trim is theirs); production fails the median (0.571) and the 2-sigma fraction (2 of 34); ratio 0.82,
+  slope 0.62, offset -141 ppm.
+  - One change at a time (median, beyond 2 sigma, ratio, slope, offset): Dyrek's c2 term 0.570, 0.029, 0.99, 0.12,
+    -140; his free limb darkening 0.637, 0, 0.99, 1.21, -142; his white orbit 0.620, 0.029, 0.85, 0.52, -145; all
+    three 0.584, 0, 1.14, 0.43, -75; Welbanks et al.'s record (trim 800, decorrelation, orbit, r1) 0.472, 0.059,
+    0.86, 0.43, -126. Dyrek's own reductions fail this bar against his Eureka! column: CASCADe 0.597, TEATRO 0.633,
+    Welbanks 0.760. A one-row shift of every bin gives 1.10-1.31, so the row pinning holds.
+  - The 5.09 um bin (+2.43) is one detector row where Dyrek's Eureka! value sits 159 ppm below the mean of his
+    CASCADe and TEATRO; ours agrees with both (0.49, 0.11). The 7.62 um bin (-2.05) comes to -1.0 to -1.3 with his
+    choices and is low against CASCADe and TEATRO too. Free limb darkening with his orbit explains +61 ppm of the
+    offset; his reductions differ among themselves by 42-54 ppm.
+  - Not traced: a curve across the band specific to ours (a quadratic in wavelength improves the residual
+    chi-square by 14.5, 8.3 after his choices; 0.2-3.3 between published pairs), and our features at 0.80-0.84 +-
+    0.05 of every published amplitude (0.90-0.97 between published pairs), which no fit choice changes. So it is
+    probably upstream of the fit, in Stages 1-3: his two-point cosmic-ray step at 5 sigma, four reset-effect frames,
+    custom linearity file (in the Welbanks record), half-width 4 against our 5, background region.
+  - Our reference edges are approximate (`bugs_found.md`): with the 0.150248 um grid the centres imply, the median
+    becomes 0.545.
+  - Verdict: INCONCLUSIVE; a Stage 1-3 comparison on this visit is running.
 - **MIRI pass-bar traces: HD 209458b** [M, `records/reduction_checks/miri_pass_bar_traces/hd209458b/`
   (`lsq.py`, `cut_scan.log`, `bin692.log`, `rows_692.log`); least-squares refits of our Stage 4 light curves, which
   reproduce the production emcee depths to 0.78 ppm rms and errors to 1.002; refit on `4aad63e`].
