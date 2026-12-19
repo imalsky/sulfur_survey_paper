@@ -1,0 +1,117 @@
+{
+ "target": "HAT-P-12b_MIRI_LRS",
+ "detectors": {
+  "mirimage": {
+   "time_offset": 60102.0,
+   "t0_bmjd": 60102.595713398114,
+   "t0_bjd_tdb": 2460103.095713398,
+   "a_rs": 11.709444325329205,
+   "inc": 88.91058309078481,
+   "rp": 0.1364625667536347,
+   "scatter_mult": 1.391311556543148,
+   "steps": [],
+   "chain_over_tau": 25.243279187033117,
+   "slowest_gated": "rp",
+   "ungated_chain_over_tau": 22.553806000054784,
+   "slowest_ungated": "r0",
+   "per_parameter": {
+    "rp": 25.243279187033117,
+    "t0": 50.51703846184162,
+    "inc": 44.63668801276379,
+    "a": 45.06789574194898,
+    "c0": 22.70853384719287,
+    "c1": 22.865372059615932,
+    "scatter_mult": 45.060356026684445,
+    "r0": 22.553806000054784,
+    "r1": 24.29215405588017
+   },
+   "estimates": {
+    "rp": {
+     "median": 0.1364625667536347,
+     "err_lo": 0.0001842879073628012,
+     "err_hi": 0.000197311289004104
+    },
+    "t0": {
+     "median": 0.5957133981130391,
+     "err_lo": 2.671619761096533e-05,
+     "err_hi": 2.7347448694259313e-05
+    },
+    "inc": {
+     "median": 88.91058309078481,
+     "err_lo": 0.09955969088079542,
+     "err_hi": 0.11094475181090502
+    },
+    "a": {
+     "median": 11.709444325329205,
+     "err_lo": 0.05450396003453761,
+     "err_hi": 0.05773283662264639
+    },
+    "c0": {
+     "median": 1.00696125191486,
+     "err_lo": 0.0001535803713275108,
+     "err_hi": 0.00022680063539115558
+    },
+    "c1": {
+     "median": -0.0028260790615087,
+     "err_lo": 0.0017331363994887998,
+     "err_hi": 0.0013042116110874
+    },
+    "scatter_mult": {
+     "median": 1.391311556543148,
+     "err_lo": 0.03258085425412793,
+     "err_hi": 0.03348539517388316
+    },
+    "r0": {
+     "median": -0.0032230487528194,
+     "err_lo": 0.00040380715390939993,
+     "err_hi": 0.00028567771352860016
+    },
+    "r1": {
+     "median": 18.660073633182723,
+     "err_lo": 2.8664908819818287,
+     "err_hi": 2.9223941258124597
+    }
+   },
+   "priors": {
+    "t0_bmjd": [
+     60102.471203106164,
+     60102.680710711626
+    ],
+    "a_rs": [
+     7.061999999999999,
+     16.477999999999998
+    ],
+    "inc": [
+     75.0,
+     90.0
+    ]
+   },
+   "residual_step": {
+    "largest_sigma": 5.927333345268161,
+    "t_bmjd": 60102.62640328399,
+    "masked_points": 0,
+    "cleared": false
+   },
+   "baseline": {
+    "ramp": true,
+    "source": "No published answer: Heinke et al. 2026 (arXiv:2604.01219) Sec. 2 leave the MIRI fit to Bouwman et al. (in prep.); the compared paper of each other MIRI visit fits an exponential ramp (records/planet_selection/ramp_by_paper/)",
+    "r0": -0.0032230487528194,
+    "r1": 18.660073633182723
+   }
+  }
+ },
+ "tilt_events": [],
+ "tilt_screen": {
+  "mirimage": {
+   "largest_unlisted_sigma": 4.972450780915145,
+   "integration": 369,
+   "listed_event_sigma": []
+  }
+ },
+ "sampler": {
+  "nwalkers": 50,
+  "nsteps": 9000,
+  "nburn": 2000,
+  "seed": 1234
+ }
+}
