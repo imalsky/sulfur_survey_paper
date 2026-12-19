@@ -1,0 +1,804 @@
+2026-12-18 10:35:32 references: linearity=/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_linearity_0017.fits saturation=/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_saturation_0015.fits superbias=/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_superbias_0200.fits
+wrote /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/injection/work/s1check_SOSS/inputs/trace_rows.csv: 2048 columns; rows with a centroid: order1 2048, order2 1814, order3 1211
+order1: 0 reference columns not injected
+order1: 0 columns with a wavelength have no trace row; not injected
+order1: 2040 columns (0 with a wavelength outside every limb-darkening bin); integrations -0.0341 to 0.0416 d from mid-transit
+order2: 0 reference columns not injected
+order2: 230 columns with a wavelength have no trace row; not injected
+order2: 1810 columns (0 with a wavelength outside every limb-darkening bin); integrations -0.0341 to 0.0416 d from mid-transit
+injected 3850 entries; trace rows 39..254; 0 linearity-identity pixels; 0 pixels left unchanged (polynomial not invertible) in 0 entries; 888 saturated groups kept; 133898955 raw values changed; wrote /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/injection/work/s1check_SOSS/inj/uncal/jw01366001001_04101_00001-seg003_nis_uncal.fits and /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/injection/work/s1check_SOSS/inj/uncal/jw01366001001_04101_00001-seg003_nis_uncal_injected_columns.csv
+2026-12-18 10:37:27 injection done
+2026-12-18 10:37:31,076 - CRDS - ERROR -  Error determining best reference for 'pars-darkcurrentstep'  =   No match found.
+2026-12-18 10:37:31,079 - stpipe - INFO - PARS-JUMPSTEP parameters found: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_pars-jumpstep_0081.asdf
+2026-12-18 10:37:31,090 - stpipe - INFO - PARS-DETECTOR1PIPELINE parameters found: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_pars-detector1pipeline_0002.asdf
+2026-12-18 10:37:31,105 - stpipe.Detector1Pipeline - INFO - Detector1Pipeline instance created.
+2026-12-18 10:37:31,106 - stpipe.Detector1Pipeline.group_scale - INFO - GroupScaleStep instance created.
+2026-12-18 10:37:31,106 - stpipe.Detector1Pipeline.dq_init - INFO - DQInitStep instance created.
+2026-12-18 10:37:31,107 - stpipe.Detector1Pipeline.saturation - INFO - SaturationStep instance created.
+2026-12-18 10:37:31,107 - stpipe.Detector1Pipeline.ipc - INFO - IPCStep instance created.
+2026-12-18 10:37:31,107 - stpipe.Detector1Pipeline.superbias - INFO - SuperBiasStep instance created.
+2026-12-18 10:37:31,108 - stpipe.Detector1Pipeline.refpix - INFO - RefPixStep instance created.
+2026-12-18 10:37:31,108 - stpipe.Detector1Pipeline.rscd - INFO - RscdStep instance created.
+2026-12-18 10:37:31,109 - stpipe.Detector1Pipeline.firstframe - INFO - FirstFrameStep instance created.
+2026-12-18 10:37:31,109 - stpipe.Detector1Pipeline.lastframe - INFO - LastFrameStep instance created.
+2026-12-18 10:37:31,109 - stpipe.Detector1Pipeline.linearity - INFO - LinearityStep instance created.
+2026-12-18 10:37:31,110 - stpipe.Detector1Pipeline.dark_current - INFO - DarkCurrentStep instance created.
+2026-12-18 10:37:31,110 - stpipe.Detector1Pipeline.reset - INFO - ResetStep instance created.
+2026-12-18 10:37:31,111 - stpipe.Detector1Pipeline.persistence - INFO - PersistenceStep instance created.
+2026-12-18 10:37:31,111 - stpipe.Detector1Pipeline.charge_migration - INFO - ChargeMigrationStep instance created.
+2026-12-18 10:37:31,112 - stpipe.Detector1Pipeline.jump - INFO - JumpStep instance created.
+2026-12-18 10:37:31,112 - stpipe.Detector1Pipeline.ramp_fit - INFO - RampFitStep instance created.
+2026-12-18 10:37:31,113 - stpipe.Detector1Pipeline.gain_scale - INFO - GainScaleStep instance created.
+2026-12-18 10:37:31,177 - stpipe.Detector1Pipeline - INFO - Step Detector1Pipeline running with args ('uncal/jw01366001001_04101_00001-seg003_nis_uncal.fits',).
+2026-12-18 10:37:31,192 - stpipe.Detector1Pipeline - INFO - Step Detector1Pipeline parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: out
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: True
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  save_calibrated_ramp: True
+  steps:
+    group_scale:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    dq_init:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    saturation:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      n_pix_grow_sat: 1
+    ipc:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    superbias:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    refpix:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      odd_even_columns: True
+      use_side_ref_pixels: True
+      side_smoothing_length: 11
+      side_gain: 1.0
+      odd_even_rows: True
+      ovr_corr_mitigation_ftr: 3.0
+    rscd:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      type: baseline
+    firstframe:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    lastframe:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    linearity:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    dark_current:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      dark_output: None
+    reset:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    persistence:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      input_trapsfilled: ''
+      flag_pers_cutoff: 40.0
+      save_persistence: False
+      save_trapsfilled: True
+    charge_migration:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      signal_threshold: 25000.0
+    jump:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      rejection_threshold: 6.0
+      three_group_rejection_threshold: 6.0
+      four_group_rejection_threshold: 5.0
+      maximum_cores: '1'
+      flag_4_neighbors: False
+      max_jump_to_flag_neighbors: 200.0
+      min_jump_to_flag_neighbors: 10.0
+      after_jump_flag_dn1: 1000
+      after_jump_flag_time1: 90
+      after_jump_flag_dn2: 0
+      after_jump_flag_time2: 0
+      expand_large_events: False
+      min_sat_area: 5
+      min_jump_area: 15.0
+      expand_factor: 1.75
+      use_ellipses: False
+      sat_required_snowball: True
+      min_sat_radius_extend: 5.0
+      sat_expand: 0
+      edge_size: 20
+      find_showers: False
+      extend_snr_threshold: 1.2
+      extend_min_area: 90
+      extend_inner_radius: 1.0
+      extend_outer_radius: 2.6
+      extend_ellipse_expand_ratio: 1.1
+      time_masked_after_shower: 15.0
+      max_extended_radius: 100
+      minimum_groups: 3
+      minimum_sigclip_groups: 100
+      only_use_ints: True
+    ramp_fit:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      int_name: ''
+      save_opt: False
+      opt_name: ''
+      suppress_one_group: True
+      maximum_cores: none
+    gain_scale:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+2026-12-18 10:37:32,015 - stpipe.Detector1Pipeline - INFO - Prefetching reference files for dataset: 'jw01366001001_04101_00001-seg003_nis_uncal.fits' reftypes = ['gain', 'linearity', 'mask', 'readnoise', 'refpix', 'reset', 'saturation', 'superbias']
+2026-12-18 10:37:32,017 - stpipe.Detector1Pipeline - INFO - Prefetch for GAIN reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_gain_0006.fits'.
+2026-12-18 10:37:32,018 - stpipe.Detector1Pipeline - INFO - Prefetch for LINEARITY reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_linearity_0017.fits'.
+2026-12-18 10:37:32,018 - stpipe.Detector1Pipeline - INFO - Prefetch for MASK reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_mask_0017.fits'.
+2026-12-18 10:37:32,018 - stpipe.Detector1Pipeline - INFO - Prefetch for READNOISE reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_readnoise_0005.fits'.
+2026-12-18 10:37:32,018 - stpipe.Detector1Pipeline - INFO - Prefetch for REFPIX reference file is 'N/A'.
+2026-12-18 10:37:32,018 - stpipe.Detector1Pipeline - INFO - Prefetch for RESET reference file is 'N/A'.
+2026-12-18 10:37:32,018 - stpipe.Detector1Pipeline - INFO - Prefetch for SATURATION reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_saturation_0015.fits'.
+2026-12-18 10:37:32,018 - stpipe.Detector1Pipeline - INFO - Prefetch for SUPERBIAS reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_superbias_0200.fits'.
+2026-12-18 10:37:32,018 - stpipe.Detector1Pipeline - INFO - Starting calwebb_detector1 ...
+2026-12-18 10:37:33,757 - stpipe.Detector1Pipeline.group_scale - INFO - Step group_scale running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:37:34,927 - stpipe.Detector1Pipeline.group_scale - INFO - NFRAMES and FRMDIVSR are equal; correction not needed
+2026-12-18 10:37:34,928 - stpipe.Detector1Pipeline.group_scale - INFO - Step will be skipped
+2026-12-18 10:37:34,936 - stpipe.Detector1Pipeline.group_scale - INFO - Step group_scale done
+2026-12-18 10:37:35,042 - stpipe.Detector1Pipeline.dq_init - INFO - Step dq_init running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:37:35,061 - stpipe.Detector1Pipeline.dq_init - INFO - Using MASK reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_mask_0017.fits
+2026-12-18 10:37:36,304 - stpipe.Detector1Pipeline.dq_init - INFO - Extracting mask subarray to match science data
+2026-12-18 10:37:37,092 - stpipe.Detector1Pipeline.dq_init - INFO - Step dq_init done
+2026-12-18 10:37:37,162 - stpipe.Detector1Pipeline.saturation - INFO - Step saturation running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:37:37,180 - stpipe.Detector1Pipeline.saturation - INFO - Using SATURATION reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_saturation_0015.fits
+2026-12-18 10:37:37,223 - stpipe.Detector1Pipeline.saturation - WARNING - Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:37:37,223 - stpipe.Detector1Pipeline.saturation - WARNING - Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:37:37,231 - stpipe.Detector1Pipeline.saturation - WARNING - Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:37:38,309 - stpipe.Detector1Pipeline.saturation - INFO - Extracting reference file subarray to match science data
+2026-12-18 10:37:50,802 - stpipe.Detector1Pipeline.saturation - INFO - Detected 2836 saturated pixels
+2026-12-18 10:37:50,990 - stpipe.Detector1Pipeline.saturation - INFO - Detected 1 A/D floor pixels
+2026-12-18 10:37:50,999 - stpipe.Detector1Pipeline.saturation - INFO - Step saturation done
+2026-12-18 10:37:51,068 - stpipe.Detector1Pipeline.ipc - INFO - Step ipc running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:37:51,068 - stpipe.Detector1Pipeline.ipc - INFO - Step skipped.
+2026-12-18 10:37:51,137 - stpipe.Detector1Pipeline.superbias - INFO - Step superbias running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:37:51,155 - stpipe.Detector1Pipeline.superbias - INFO - Using SUPERBIAS reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_superbias_0200.fits
+2026-12-18 10:37:52,587 - stpipe.Detector1Pipeline.superbias - INFO - Step superbias done
+2026-12-18 10:37:52,653 - stpipe.Detector1Pipeline.refpix - INFO - Step refpix running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:37:53,735 - stpipe.Detector1Pipeline.refpix - INFO - NIR subarray data
+2026-12-18 10:37:53,737 - stpipe.Detector1Pipeline.refpix - INFO - Single readout amplifier used
+2026-12-18 10:37:53,737 - stpipe.Detector1Pipeline.refpix - INFO - The following parameter is valid for this mode:
+2026-12-18 10:37:53,737 - stpipe.Detector1Pipeline.refpix - INFO - odd_even_columns = True
+2026-12-18 10:37:53,737 - stpipe.Detector1Pipeline.refpix - INFO - The following parameters are not applicable and are ignored:
+2026-12-18 10:37:53,737 - stpipe.Detector1Pipeline.refpix - INFO - use_side_ref_pixels = True
+2026-12-18 10:37:53,737 - stpipe.Detector1Pipeline.refpix - INFO - side_smoothing_length = 11
+2026-12-18 10:37:53,737 - stpipe.Detector1Pipeline.refpix - INFO - side_gain = 1.0
+2026-12-18 10:37:53,737 - stpipe.Detector1Pipeline.refpix - INFO - odd_even_rows = False
+2026-12-18 10:37:57,013 - stpipe.Detector1Pipeline.refpix - INFO - Step refpix done
+2026-12-18 10:37:57,078 - stpipe.Detector1Pipeline.linearity - INFO - Step linearity running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:37:57,096 - stpipe.Detector1Pipeline.linearity - INFO - Using Linearity reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_linearity_0017.fits
+2026-12-18 10:37:57,186 - stpipe.Detector1Pipeline.linearity - WARNING - Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:37:57,187 - stpipe.Detector1Pipeline.linearity - WARNING - Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:37:57,192 - stpipe.Detector1Pipeline.linearity - WARNING - Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:38:02,066 - stpipe.Detector1Pipeline.linearity - INFO - Step linearity done
+2026-12-18 10:38:02,130 - stpipe.Detector1Pipeline.persistence - INFO - Step persistence running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:38:02,130 - stpipe.Detector1Pipeline.persistence - INFO - Step skipped.
+2026-12-18 10:38:02,199 - stpipe.Detector1Pipeline.dark_current - INFO - Step dark_current running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:38:02,199 - stpipe.Detector1Pipeline.dark_current - INFO - Step skipped.
+2026-12-18 10:38:02,265 - stpipe.Detector1Pipeline.charge_migration - INFO - Step charge_migration running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:38:02,265 - stpipe.Detector1Pipeline.charge_migration - INFO - Step skipped.
+2026-12-18 10:38:02,333 - stpipe.Detector1Pipeline.jump - INFO - Step jump running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:38:02,333 - stpipe.Detector1Pipeline.jump - INFO - Step skipped.
+2026-12-18 10:38:05,535 - stpipe.Detector1Pipeline - INFO - Saved model in out/jw01366001001_04101_00001-seg003_nis_ramp.fits
+2026-12-18 10:38:05,598 - stpipe.Detector1Pipeline.ramp_fit - INFO - Step ramp_fit running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_ramp.fits>,).
+2026-12-18 10:38:05,625 - stpipe.Detector1Pipeline.ramp_fit - INFO - Using READNOISE reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_readnoise_0005.fits
+2026-12-18 10:38:05,625 - stpipe.Detector1Pipeline.ramp_fit - INFO - Using GAIN reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_gain_0006.fits
+2026-12-18 10:38:05,676 - stpipe.Detector1Pipeline.ramp_fit - INFO - Extracting gain subarray to match science data
+2026-12-18 10:38:05,677 - stpipe.Detector1Pipeline.ramp_fit - INFO - Extracting readnoise subarray to match science data
+2026-12-18 10:38:05,677 - stpipe.Detector1Pipeline.ramp_fit - INFO - Using algorithm = ols
+2026-12-18 10:38:05,677 - stpipe.Detector1Pipeline.ramp_fit - INFO - Using weighting = optimal
+2026-12-18 10:42:10,799 - stpipe.Detector1Pipeline.ramp_fit - INFO - Number of groups per integration: 9
+2026-12-18 10:42:10,799 - stpipe.Detector1Pipeline.ramp_fit - INFO - Number of integrations: 120
+2026-12-18 10:42:13,742 - stpipe.Detector1Pipeline.ramp_fit - INFO - Step ramp_fit done
+2026-12-18 10:42:13,807 - stpipe.Detector1Pipeline.gain_scale - INFO - Step gain_scale running with args (<ImageModel(256, 2048) from jw01366001001_04101_00001-seg003_nis_ramp.fits>,).
+2026-12-18 10:42:13,844 - stpipe.Detector1Pipeline.gain_scale - INFO - GAINFACT not found in gain reference file
+2026-12-18 10:42:13,844 - stpipe.Detector1Pipeline.gain_scale - INFO - Step will be skipped
+2026-12-18 10:42:13,848 - stpipe.Detector1Pipeline.gain_scale - INFO - Step gain_scale done
+2026-12-18 10:42:13,910 - stpipe.Detector1Pipeline.gain_scale - INFO - Step gain_scale running with args (<CubeModel(120, 256, 2048) from jw01366001001_04101_00001-seg003_nis_ramp.fits>,).
+2026-12-18 10:42:13,949 - stpipe.Detector1Pipeline.gain_scale - INFO - GAINFACT not found in gain reference file
+2026-12-18 10:42:13,949 - stpipe.Detector1Pipeline.gain_scale - INFO - Step will be skipped
+2026-12-18 10:42:13,954 - stpipe.Detector1Pipeline.gain_scale - INFO - Step gain_scale done
+2026-12-18 10:42:14,850 - stpipe.Detector1Pipeline - INFO - Saved model in out/jw01366001001_04101_00001-seg003_nis_rateints.fits
+2026-12-18 10:42:14,850 - stpipe.Detector1Pipeline - INFO - ... ending calwebb_detector1
+2026-12-18 10:42:14,850 - stpipe.Detector1Pipeline - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-18 10:42:14,902 - stpipe.Detector1Pipeline - INFO - Saved model in out/jw01366001001_04101_00001-seg003_nis_rate.fits
+2026-12-18 10:42:14,902 - stpipe.Detector1Pipeline - INFO - Step Detector1Pipeline done
+2026-12-18 10:42:15 stage 1 orig done
+2026-12-18 10:42:18,679 - CRDS - ERROR -  Error determining best reference for 'pars-darkcurrentstep'  =   No match found.
+2026-12-18 10:42:18,683 - stpipe - INFO - PARS-JUMPSTEP parameters found: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_pars-jumpstep_0081.asdf
+2026-12-18 10:42:18,696 - stpipe - INFO - PARS-DETECTOR1PIPELINE parameters found: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_pars-detector1pipeline_0002.asdf
+2026-12-18 10:42:18,716 - stpipe.Detector1Pipeline - INFO - Detector1Pipeline instance created.
+2026-12-18 10:42:18,716 - stpipe.Detector1Pipeline.group_scale - INFO - GroupScaleStep instance created.
+2026-12-18 10:42:18,717 - stpipe.Detector1Pipeline.dq_init - INFO - DQInitStep instance created.
+2026-12-18 10:42:18,717 - stpipe.Detector1Pipeline.saturation - INFO - SaturationStep instance created.
+2026-12-18 10:42:18,718 - stpipe.Detector1Pipeline.ipc - INFO - IPCStep instance created.
+2026-12-18 10:42:18,719 - stpipe.Detector1Pipeline.superbias - INFO - SuperBiasStep instance created.
+2026-12-18 10:42:18,719 - stpipe.Detector1Pipeline.refpix - INFO - RefPixStep instance created.
+2026-12-18 10:42:18,720 - stpipe.Detector1Pipeline.rscd - INFO - RscdStep instance created.
+2026-12-18 10:42:18,720 - stpipe.Detector1Pipeline.firstframe - INFO - FirstFrameStep instance created.
+2026-12-18 10:42:18,721 - stpipe.Detector1Pipeline.lastframe - INFO - LastFrameStep instance created.
+2026-12-18 10:42:18,721 - stpipe.Detector1Pipeline.linearity - INFO - LinearityStep instance created.
+2026-12-18 10:42:18,722 - stpipe.Detector1Pipeline.dark_current - INFO - DarkCurrentStep instance created.
+2026-12-18 10:42:18,722 - stpipe.Detector1Pipeline.reset - INFO - ResetStep instance created.
+2026-12-18 10:42:18,723 - stpipe.Detector1Pipeline.persistence - INFO - PersistenceStep instance created.
+2026-12-18 10:42:18,723 - stpipe.Detector1Pipeline.charge_migration - INFO - ChargeMigrationStep instance created.
+2026-12-18 10:42:18,725 - stpipe.Detector1Pipeline.jump - INFO - JumpStep instance created.
+2026-12-18 10:42:18,725 - stpipe.Detector1Pipeline.ramp_fit - INFO - RampFitStep instance created.
+2026-12-18 10:42:18,726 - stpipe.Detector1Pipeline.gain_scale - INFO - GainScaleStep instance created.
+2026-12-18 10:42:18,794 - stpipe.Detector1Pipeline - INFO - Step Detector1Pipeline running with args ('uncal/jw01366001001_04101_00001-seg003_nis_uncal.fits',).
+2026-12-18 10:42:18,815 - stpipe.Detector1Pipeline - INFO - Step Detector1Pipeline parameters are:
+  pre_hooks: []
+  post_hooks: []
+  output_file: None
+  output_dir: out
+  output_ext: .fits
+  output_use_model: False
+  output_use_index: True
+  save_results: True
+  skip: False
+  suffix: None
+  search_output_file: True
+  input_dir: ''
+  save_calibrated_ramp: True
+  steps:
+    group_scale:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    dq_init:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    saturation:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      n_pix_grow_sat: 1
+    ipc:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    superbias:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    refpix:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      odd_even_columns: True
+      use_side_ref_pixels: True
+      side_smoothing_length: 11
+      side_gain: 1.0
+      odd_even_rows: True
+      ovr_corr_mitigation_ftr: 3.0
+    rscd:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      type: baseline
+    firstframe:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    lastframe:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    linearity:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    dark_current:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      dark_output: None
+    reset:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+    persistence:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      input_trapsfilled: ''
+      flag_pers_cutoff: 40.0
+      save_persistence: False
+      save_trapsfilled: True
+    charge_migration:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      signal_threshold: 25000.0
+    jump:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: True
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      rejection_threshold: 6.0
+      three_group_rejection_threshold: 6.0
+      four_group_rejection_threshold: 5.0
+      maximum_cores: '1'
+      flag_4_neighbors: False
+      max_jump_to_flag_neighbors: 200.0
+      min_jump_to_flag_neighbors: 10.0
+      after_jump_flag_dn1: 1000
+      after_jump_flag_time1: 90
+      after_jump_flag_dn2: 0
+      after_jump_flag_time2: 0
+      expand_large_events: False
+      min_sat_area: 5
+      min_jump_area: 15.0
+      expand_factor: 1.75
+      use_ellipses: False
+      sat_required_snowball: True
+      min_sat_radius_extend: 5.0
+      sat_expand: 0
+      edge_size: 20
+      find_showers: False
+      extend_snr_threshold: 1.2
+      extend_min_area: 90
+      extend_inner_radius: 1.0
+      extend_outer_radius: 2.6
+      extend_ellipse_expand_ratio: 1.1
+      time_masked_after_shower: 15.0
+      max_extended_radius: 100
+      minimum_groups: 3
+      minimum_sigclip_groups: 100
+      only_use_ints: True
+    ramp_fit:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+      int_name: ''
+      save_opt: False
+      opt_name: ''
+      suppress_one_group: True
+      maximum_cores: none
+    gain_scale:
+      pre_hooks: []
+      post_hooks: []
+      output_file: None
+      output_dir: None
+      output_ext: .fits
+      output_use_model: False
+      output_use_index: True
+      save_results: False
+      skip: False
+      suffix: None
+      search_output_file: True
+      input_dir: ''
+2026-12-18 10:42:19,762 - stpipe.Detector1Pipeline - INFO - Prefetching reference files for dataset: 'jw01366001001_04101_00001-seg003_nis_uncal.fits' reftypes = ['gain', 'linearity', 'mask', 'readnoise', 'refpix', 'reset', 'saturation', 'superbias']
+2026-12-18 10:42:19,765 - stpipe.Detector1Pipeline - INFO - Prefetch for GAIN reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_gain_0006.fits'.
+2026-12-18 10:42:19,765 - stpipe.Detector1Pipeline - INFO - Prefetch for LINEARITY reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_linearity_0017.fits'.
+2026-12-18 10:42:19,765 - stpipe.Detector1Pipeline - INFO - Prefetch for MASK reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_mask_0017.fits'.
+2026-12-18 10:42:19,765 - stpipe.Detector1Pipeline - INFO - Prefetch for READNOISE reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_readnoise_0005.fits'.
+2026-12-18 10:42:19,765 - stpipe.Detector1Pipeline - INFO - Prefetch for REFPIX reference file is 'N/A'.
+2026-12-18 10:42:19,765 - stpipe.Detector1Pipeline - INFO - Prefetch for RESET reference file is 'N/A'.
+2026-12-18 10:42:19,765 - stpipe.Detector1Pipeline - INFO - Prefetch for SATURATION reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_saturation_0015.fits'.
+2026-12-18 10:42:19,765 - stpipe.Detector1Pipeline - INFO - Prefetch for SUPERBIAS reference file is '/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_superbias_0200.fits'.
+2026-12-18 10:42:19,766 - stpipe.Detector1Pipeline - INFO - Starting calwebb_detector1 ...
+2026-12-18 10:42:24,502 - stpipe.Detector1Pipeline.group_scale - INFO - Step group_scale running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:25,770 - stpipe.Detector1Pipeline.group_scale - INFO - NFRAMES and FRMDIVSR are equal; correction not needed
+2026-12-18 10:42:25,770 - stpipe.Detector1Pipeline.group_scale - INFO - Step will be skipped
+2026-12-18 10:42:25,774 - stpipe.Detector1Pipeline.group_scale - INFO - Step group_scale done
+2026-12-18 10:42:25,835 - stpipe.Detector1Pipeline.dq_init - INFO - Step dq_init running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:25,857 - stpipe.Detector1Pipeline.dq_init - INFO - Using MASK reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_mask_0017.fits
+2026-12-18 10:42:27,187 - stpipe.Detector1Pipeline.dq_init - INFO - Extracting mask subarray to match science data
+2026-12-18 10:42:28,052 - stpipe.Detector1Pipeline.dq_init - INFO - Step dq_init done
+2026-12-18 10:42:28,118 - stpipe.Detector1Pipeline.saturation - INFO - Step saturation running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:28,141 - stpipe.Detector1Pipeline.saturation - INFO - Using SATURATION reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_saturation_0015.fits
+2026-12-18 10:42:28,192 - stpipe.Detector1Pipeline.saturation - WARNING - Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:42:28,192 - stpipe.Detector1Pipeline.saturation - WARNING - Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:42:28,203 - stpipe.Detector1Pipeline.saturation - WARNING - Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:42:29,368 - stpipe.Detector1Pipeline.saturation - INFO - Extracting reference file subarray to match science data
+2026-12-18 10:42:41,827 - stpipe.Detector1Pipeline.saturation - INFO - Detected 2836 saturated pixels
+2026-12-18 10:42:42,013 - stpipe.Detector1Pipeline.saturation - INFO - Detected 0 A/D floor pixels
+2026-12-18 10:42:42,020 - stpipe.Detector1Pipeline.saturation - INFO - Step saturation done
+2026-12-18 10:42:42,084 - stpipe.Detector1Pipeline.ipc - INFO - Step ipc running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:42,084 - stpipe.Detector1Pipeline.ipc - INFO - Step skipped.
+2026-12-18 10:42:42,138 - stpipe.Detector1Pipeline.superbias - INFO - Step superbias running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:42,156 - stpipe.Detector1Pipeline.superbias - INFO - Using SUPERBIAS reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_superbias_0200.fits
+2026-12-18 10:42:43,590 - stpipe.Detector1Pipeline.superbias - INFO - Step superbias done
+2026-12-18 10:42:43,644 - stpipe.Detector1Pipeline.refpix - INFO - Step refpix running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:44,732 - stpipe.Detector1Pipeline.refpix - INFO - NIR subarray data
+2026-12-18 10:42:44,734 - stpipe.Detector1Pipeline.refpix - INFO - Single readout amplifier used
+2026-12-18 10:42:44,734 - stpipe.Detector1Pipeline.refpix - INFO - The following parameter is valid for this mode:
+2026-12-18 10:42:44,734 - stpipe.Detector1Pipeline.refpix - INFO - odd_even_columns = True
+2026-12-18 10:42:44,734 - stpipe.Detector1Pipeline.refpix - INFO - The following parameters are not applicable and are ignored:
+2026-12-18 10:42:44,734 - stpipe.Detector1Pipeline.refpix - INFO - use_side_ref_pixels = True
+2026-12-18 10:42:44,734 - stpipe.Detector1Pipeline.refpix - INFO - side_smoothing_length = 11
+2026-12-18 10:42:44,734 - stpipe.Detector1Pipeline.refpix - INFO - side_gain = 1.0
+2026-12-18 10:42:44,734 - stpipe.Detector1Pipeline.refpix - INFO - odd_even_rows = False
+2026-12-18 10:42:47,981 - stpipe.Detector1Pipeline.refpix - INFO - Step refpix done
+2026-12-18 10:42:48,035 - stpipe.Detector1Pipeline.linearity - INFO - Step linearity running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:48,053 - stpipe.Detector1Pipeline.linearity - INFO - Using Linearity reference file /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_linearity_0017.fits
+2026-12-18 10:42:48,144 - stpipe.Detector1Pipeline.linearity - WARNING - Keyword LOWILLUM does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:42:48,144 - stpipe.Detector1Pipeline.linearity - WARNING - Keyword LOWRESP does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:42:48,149 - stpipe.Detector1Pipeline.linearity - WARNING - Keyword UNCERTAIN does not correspond to an existing DQ mnemonic, so will be ignored
+2026-12-18 10:42:52,846 - stpipe.Detector1Pipeline.linearity - INFO - Step linearity done
+2026-12-18 10:42:52,908 - stpipe.Detector1Pipeline.persistence - INFO - Step persistence running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:52,909 - stpipe.Detector1Pipeline.persistence - INFO - Step skipped.
+2026-12-18 10:42:52,968 - stpipe.Detector1Pipeline.dark_current - INFO - Step dark_current running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:52,968 - stpipe.Detector1Pipeline.dark_current - INFO - Step skipped.
+2026-12-18 10:42:53,025 - stpipe.Detector1Pipeline.charge_migration - INFO - Step charge_migration running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:53,025 - stpipe.Detector1Pipeline.charge_migration - INFO - Step skipped.
+2026-12-18 10:42:53,089 - stpipe.Detector1Pipeline.jump - INFO - Step jump running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_uncal.fits>,).
+2026-12-18 10:42:53,089 - stpipe.Detector1Pipeline.jump - INFO - Step skipped.
+2026-12-18 10:42:56,194 - stpipe.Detector1Pipeline - INFO - Saved model in out/jw01366001001_04101_00001-seg003_nis_ramp.fits
+2026-12-18 10:42:56,257 - stpipe.Detector1Pipeline.ramp_fit - INFO - Step ramp_fit running with args (<RampModel(120, 9, 256, 2048) from jw01366001001_04101_00001-seg003_nis_ramp.fits>,).
+2026-12-18 10:42:56,283 - stpipe.Detector1Pipeline.ramp_fit - INFO - Using READNOISE reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_readnoise_0005.fits
+2026-12-18 10:42:56,283 - stpipe.Detector1Pipeline.ramp_fit - INFO - Using GAIN reference file: /scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_gain_0006.fits
+2026-12-18 10:42:56,334 - stpipe.Detector1Pipeline.ramp_fit - INFO - Extracting gain subarray to match science data
+2026-12-18 10:42:56,335 - stpipe.Detector1Pipeline.ramp_fit - INFO - Extracting readnoise subarray to match science data
+2026-12-18 10:42:56,335 - stpipe.Detector1Pipeline.ramp_fit - INFO - Using algorithm = ols
+2026-12-18 10:42:56,335 - stpipe.Detector1Pipeline.ramp_fit - INFO - Using weighting = optimal
+2026-12-18 10:47:01,535 - stpipe.Detector1Pipeline.ramp_fit - INFO - Number of groups per integration: 9
+2026-12-18 10:47:01,536 - stpipe.Detector1Pipeline.ramp_fit - INFO - Number of integrations: 120
+2026-12-18 10:47:04,799 - stpipe.Detector1Pipeline.ramp_fit - INFO - Step ramp_fit done
+2026-12-18 10:47:04,859 - stpipe.Detector1Pipeline.gain_scale - INFO - Step gain_scale running with args (<ImageModel(256, 2048) from jw01366001001_04101_00001-seg003_nis_ramp.fits>,).
+2026-12-18 10:47:04,894 - stpipe.Detector1Pipeline.gain_scale - INFO - GAINFACT not found in gain reference file
+2026-12-18 10:47:04,894 - stpipe.Detector1Pipeline.gain_scale - INFO - Step will be skipped
+2026-12-18 10:47:04,898 - stpipe.Detector1Pipeline.gain_scale - INFO - Step gain_scale done
+2026-12-18 10:47:04,958 - stpipe.Detector1Pipeline.gain_scale - INFO - Step gain_scale running with args (<CubeModel(120, 256, 2048) from jw01366001001_04101_00001-seg003_nis_ramp.fits>,).
+2026-12-18 10:47:04,996 - stpipe.Detector1Pipeline.gain_scale - INFO - GAINFACT not found in gain reference file
+2026-12-18 10:47:04,997 - stpipe.Detector1Pipeline.gain_scale - INFO - Step will be skipped
+2026-12-18 10:47:05,001 - stpipe.Detector1Pipeline.gain_scale - INFO - Step gain_scale done
+2026-12-18 10:47:06,051 - stpipe.Detector1Pipeline - INFO - Saved model in out/jw01366001001_04101_00001-seg003_nis_rateints.fits
+2026-12-18 10:47:06,051 - stpipe.Detector1Pipeline - INFO - ... ending calwebb_detector1
+2026-12-18 10:47:06,051 - stpipe.Detector1Pipeline - INFO - Results used CRDS context: jwst_1293.pmap
+2026-12-18 10:47:06,103 - stpipe.Detector1Pipeline - INFO - Saved model in out/jw01366001001_04101_00001-seg003_nis_rate.fits
+2026-12-18 10:47:06,103 - stpipe.Detector1Pipeline - INFO - Step Detector1Pipeline done
+2026-12-18 10:47:06 stage 1 inj done
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/injection/records_new/reduction_checks/raw_injection/stage1_check.py:83: RuntimeWarning: All-NaN slice encountered
+  level = np.nanmedian(s0[:, ref[i], c], axis=1)  # [nint]
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/injection/records_new/reduction_checks/raw_injection/stage1_check.py:85: RuntimeWarning: All-NaN slice encountered
+  level = np.nanmedian(a0[:, ref[i]], axis=1)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/injection/records_new/reduction_checks/raw_injection/stage1_check.py:92: RuntimeWarning: invalid value encountered in divide
+  ratio = got_a / want_a
+order1: 2040 entries, 120 in-transit integrations, f-1 -0.0106918 to -0.0065978; recovered over intended: summed 0.999871, flux-weighted mean nan, median nan, scatter nan
+order2: 1810 entries, 120 in-transit integrations, f-1 -0.0106918 to -0.0065978; recovered over intended: summed 0.999653, flux-weighted mean nan, median nan, scatter nan
+off the injected pixels: largest |rate change| 0 DN/s; rates turned NaN or finite 0; DQ values that differ 0 (0 off the trace); finite pairs 62159708
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/injection/records_new/reduction_checks/raw_injection/stage1_check.py:85: RuntimeWarning: All-NaN slice encountered
+  level = np.nanmedian(a0[:, ref[i]], axis=1)
+order1: 2040 entries (2 with no finite rate), 120 in-transit integrations, f-1 -0.0106918 to -0.0065978; recovered over intended: summed 0.999871, flux-weighted mean 0.999871, median 0.999777, scatter 0.0011
+order2: 1810 entries (1 with no finite rate), 120 in-transit integrations, f-1 -0.0106918 to -0.0065978; recovered over intended: summed 0.999653, flux-weighted mean 0.999653, median 0.998553, scatter 0.0202
+off the injected pixels: largest |rate change| 0 DN/s; rates turned NaN or finite 0; DQ values that differ 0 (0 off the trace); finite pairs 62159708

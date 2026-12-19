@@ -28,7 +28,7 @@ run "$HERE/cut_uncal.py" refs "$R/orig/uncal/$SEG"
 SB=$(grep '^superbias ' "$LOG" | tail -1 | cut -d' ' -f2)
 LIN=$(grep '^linearity ' "$LOG" | tail -1 | cut -d' ' -f2)
 SAT=$(grep '^saturation ' "$LOG" | tail -1 | cut -d' ' -f2)
-run "$HERE/make_tables.py" "$T/tables" "$S4"
+run "$HERE/make_tables.py" "$T/tables" G395 "$S4"
 for v in 1pct 200; do
     tab=$T/tables/flat_${v}.csv; [ "$v" = 200 ] && tab=$T/tables/flat_200ppm.csv
     rm -f "$R/inj$v/uncal/"*

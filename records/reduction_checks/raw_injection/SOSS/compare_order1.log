@@ -1,0 +1,15 @@
+feature_0.74um: centre 0.740 um not on this detector's bins (0.850-2.794 um)
+bins 119; expected change 211.2 to 416.5 ppm, mean 258.0 ppm; recovered mean 257.0 ppm
+recovered minus expected: mean -1.0 ppm, standard deviation 3.5 ppm, largest 14.4 ppm
+mean of recovered minus expected -1.03 +- 0.32 ppm; recovered over expected (summed) 0.9960; bin errors 41 to 335 ppm, median 63 ppm
+z = (recovered - expected) / bin error: mean -0.0101, standard deviation 0.0347, largest |z| 0.1103, chi-square 0.1542 for 119 bins; bins beyond 3: none
+fit offset -0.83 +- 0.32 ppm at 1.634 um
+fit slope -1.52 +- 0.56 ppm/um
+fit residuals: standard deviation 3.33 ppm
+feature_1.40um: amplitude 0.970 +- 0.035, recovered peak +72.7 +- 2.6 ppm of +75.0 ppm injected
+feature_2.00um: amplitude 0.975 +- 0.013, recovered peak +146.2 +- 1.9 ppm of +150.0 ppm injected
+pass: |offset| <= 10 ppm
+pass: |slope| <= 5 ppm/um
+pass: feature_1.40um: |amplitude - 1| x peak <= 10 ppm
+pass: feature_2.00um: |amplitude - 1| x peak <= 10 ppm
+PASSED

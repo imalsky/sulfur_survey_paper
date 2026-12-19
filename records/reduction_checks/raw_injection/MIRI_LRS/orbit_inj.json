@@ -1,0 +1,102 @@
+{
+ "target": "WASP-80b_MIRI_LRS_inj",
+ "detectors": {
+  "mirimage": {
+   "time_offset": 59846.0,
+   "t0_bmjd": 59846.22283692836,
+   "t0_bjd_tdb": 2459846.7228369284,
+   "a_rs": 12.573933357146029,
+   "inc": 88.86476408082095,
+   "rp": 0.1722825278889173,
+   "scatter_mult": 1.5090949280716963,
+   "steps": [],
+   "chain_over_tau": 43.79115884380821,
+   "estimates": {
+    "rp": {
+     "median": 0.1722825278889173,
+     "err_lo": 5.101495485609897e-05,
+     "err_hi": 5.036670677110999e-05
+    },
+    "t0": {
+     "median": 0.2228369283653195,
+     "err_lo": 7.31371133139147e-06,
+     "err_hi": 7.517677307611326e-06
+    },
+    "inc": {
+     "median": 88.86476408082095,
+     "err_lo": 0.022723599856846022,
+     "err_hi": 0.022262120716447953
+    },
+    "a": {
+     "median": 12.573933357146029,
+     "err_lo": 0.015715768960792076,
+     "err_hi": 0.01535553981488924
+    },
+    "c0": {
+     "median": 1.0057845106516563,
+     "err_lo": 9.155601152777137e-06,
+     "err_hi": 9.166997751330896e-06
+    },
+    "c1": {
+     "median": -0.0021521533662299,
+     "err_lo": 0.00011298448444559996,
+     "err_hi": 0.0001159305761470001
+    },
+    "scatter_mult": {
+     "median": 1.5090949280716963,
+     "err_lo": 0.016501432183040787,
+     "err_hi": 0.016966536229133355
+    },
+    "r0": {
+     "median": 0.0020062909775257,
+     "err_lo": 5.0165564262500024e-05,
+     "err_hi": 5.2177030130899985e-05
+    },
+    "r1": {
+     "median": 86.11808907102602,
+     "err_lo": 4.687162774357915,
+     "err_hi": 5.009935129290014
+    }
+   },
+   "priors": {
+    "t0_bmjd": [
+     59846.10119004474,
+     59846.305556037645
+    ],
+    "a_rs": [
+     7.578,
+     17.682
+    ],
+    "inc": [
+     75.0,
+     90.0
+    ]
+   },
+   "residual_step": {
+    "largest_sigma": 4.453505341564238,
+    "t_bmjd": 59846.211738734804,
+    "masked_points": 0
+   },
+   "baseline": {
+    "ramp": true,
+    "source": "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.6 and 3.8.1: an exponential ramp in the broadband and every LRS channel, r0 and r1 free; their file bounds r1 at 5-500 per day (Zenodo 25105532, LRS_ECFs/S5_wasp80b_transit_white_fitpar.epf:56-57), the survey's 5-100 is used",
+    "r0": 0.0020062909775257,
+    "r1": 86.11808907102602
+   }
+  }
+ },
+ "tilt_events": [],
+ "tilt_screen": {
+  "mirimage": {
+   "largest_unlisted_sigma": 4.581537027484417,
+   "integration": 1434,
+   "listed_event_sigma": []
+  }
+ },
+ "sampler": {
+  "nwalkers": 50,
+  "nsteps": 6000,
+  "nburn": 2000,
+  "seed": 1234
+ }
+}

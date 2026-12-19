@@ -1,0 +1,30 @@
+
+# Raw-ramp injection run (records/reduction_checks/raw_injection): a copy of the visit's table, reduced from
+# injected uncal files in its own product folder; ncpu is the CPUs of the run.
+["WASP-39b_SOSS_inj"]
+ncpu = 6
+planet = "WASP-39b"
+mode = "SOSS"
+program = "1366"
+obs = 1
+period = 4.0552941
+t0_bjd = 2455342.96913
+t14_h = 2.8032
+a_rs = 11.39
+inc = 87.32
+rp_rs = 0.1457
+teff = 5485
+logg = 4.453
+feh = 0.01
+transit_evidence = "transit (full): predicted mid-transit 2459787.57146 BJD_TDB, +0.84 h from the exposure mid (2459787.36581-2459787.70737); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid"
+pub_label = "Carter et al. 2024 (Nat. Astron. 8, 1008), SOSS R=100"
+# Grid exclusions, not contaminant masks: the columns left out of every light-curve grid of Carter et al.'s record.
+["WASP-39b_SOSS_inj".order1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order1_Carter.csv"
+masked_wavelengths_um = [[1.2538, 1.2556], [2.0015, 2.0200], [2.2375, 2.2394], [2.2966, 2.3112], [2.4306, 2.4325],
+                         [2.4830, 2.4838], [2.4938, 2.5086], [2.5334, 2.5531], [2.7045, 2.7064], [2.7998, 2.8018]]
+masked_wavelengths_source = "the columns left out of every light-curve grid of Carter et al. 2024's record (Nat. Astron. 8, 1008; arXiv:2407.13893; Zenodo 10161743), whose Methods exclude about 100 SOSS columns for zeroth-order contamination without listing them. The record's time-series spectra keep every column; each range is a gap of its finest grid (bins_scale1, the same gaps as this pub_file) rounded inward to 0.1 nm: 80 order-1 columns. The four wide ones hold 66 columns flagged in Feinstein et al. 2023's supreme-SPOON pixel spectrum; the six of one or two columns are not flagged there and their reason is not stated"
+["WASP-39b_SOSS_inj".order2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order2_Carter.csv"
+masked_wavelengths_um = [[0.7198, 0.7304]]
+masked_wavelengths_source = "as order 1: the columns left out of every order-2 light-curve grid of Carter et al.'s record (one gap, 24 columns, 22 of them flagged by Feinstein et al. 2023)"

@@ -18,8 +18,7 @@ import h5py
 import numpy as np
 from astropy.io import fits
 from inject_uncal import (
-    INJECT_HALF_ROWS,
-    REF_MIN_OFFSET_ROWS,
+    MODES,
     _poly,
     _subarray_cut,
     column_plan,
@@ -34,6 +33,8 @@ from jwst.saturation import SaturationStep
 from jwst.superbias import SuperBiasStep
 
 LOG = logging.getLogger("proof")
+INJECT_HALF_ROWS = MODES["NRS_BRIGHTOBJ"].inject_half_rows
+REF_MIN_OFFSET_ROWS = MODES["NRS_BRIGHTOBJ"].ref_min_offset_rows
 AP_HALF_ROWS = 4  # Stage 3 aperture half-width of the driver (ap4_bg8)
 REF_COLUMNS = (0, 1, 2, 3, 2044, 2045, 2046, 2047)  # NIRSpec reference-pixel columns of SUB2048
 JUMP, SATURATED = 4, 2  # jwst DQ bits

@@ -41,7 +41,7 @@ if [ "$mode" = prepare ]; then
     for det in ${dets//+/ }; do
         f=$(ls "$RAW"/*_${det}_uncal.fits | head -1)
         "$PY" -E -s "$HERE/cut_uncal.py" refs "$f" > "$W/tables/refs_$det.txt" 2>&1
-        "$PY" -E -s "$HERE/make_tables.py" "$W/tables/$det" "$(newest "$SRC/$det/Stage4_sci" 'S4_*_LCData.h5')"
+        "$PY" -E -s "$HERE/make_tables.py" "$W/tables/$det" G395 "$(newest "$SRC/$det/Stage4_sci" 'S4_*_LCData.h5')"
     done
     exit 0
 fi

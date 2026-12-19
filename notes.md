@@ -1710,8 +1710,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     `data/inhouse_reductions/accepted_comparisons.csv`.
 - **Injection into the raw ramps: the tool, its Stage 1 proof and the first full run** [M,
   `records/reduction_checks/raw_injection/`: `inject_uncal.py`, `cut_uncal.py`, `make_tables.py`, `proof.py`,
-  `compare_injection.py`, the launchers, `logs/`, `results/`]. A wavelength-dependent change of transit depth
-  is multiplied into the trace rows of the raw ramps (after undoing the superbias, the background and the
+  `compare_injection.py`, the launchers, `logs/`, `results/`; the new modes in the entries below]. A
+  wavelength-dependent change of transit depth is multiplied into the trace rows of the raw ramps (after undoing the
+  superbias, the background and the
   non-linearity, then putting them back), and the visit is reduced again from raw data in a copy of the driver.
   - Stage 1 proof (WASP-166b, the rates of a cut-out): recovered over intended 1.000167 +- 0.000046 for a 1 %
     change over 1253 columns, 1.0012 +- 0.0015 at 200 ppm, 0.9994 +- 0.0012 on a shifted ingress; pixels off
@@ -1756,6 +1757,107 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: WORKED on both visits (G395M and G395H): every injected change returns within 2 ppm in the offset,
     4 ppm in a feature and 2.5 ppm/um in the slope, against limits of 10 ppm and 5 ppm/um. The largest slope,
     -2.5 +- 1.5 ppm/um on WASP-15b NRS2, is 1.7 of its own error and goes to -0.2 with the unchanged orbit.
+- **Injection into the raw ramps: the tool extended to NIRCam grism, MIRI LRS and NIRISS SOSS** [M,
+  `records/reduction_checks/raw_injection/`: `inject_uncal.py`, `make_tables.py`, `stage1_check.py`,
+  `run_stage1_check.sh`, `soss_trace_rows.py`, `run_inj.sh`, `compare_injection.py`, `white_change.py`,
+  `structure_response.py` and its `structure_response.log`, `g395_equivalence/`, `<mode>/stage1_check/`].
+  `inject_uncal.py` reads the mode from the uncal EXP_TYPE and
+  refuses any other.
+  - Per mode: the injected half-width and the smallest distance of a reference row from a trace centre (rows),
+    set past the driver's extraction aperture and short of its background: NIRSpec 6 and 9, NIRCam grism 12
+    and 15 (aperture 9, background beyond 14), MIRI LRS 8 and 12 (aperture 5, background beyond 11), SOSS 20
+    and 23 (exoTEDRF box 35 rows wide).
+  - MIRI: dispersion runs along the rows, so the cube is transposed for the injection. MIRI has no superbias:
+    the linearity polynomial takes the raw DN after the reset, and the charge is measured from the first
+    group. Eureka!'s SpecData `x` of MIRI LRS is the 0-based subarray row, checked against the CRDS
+    specwcs.
+  - NIRCam SUBGRISM64 has NFRAMES 2 and a ZEROFRAME, so the zero frame is injected as a read of its own. Its
+    superbias holds NaN pixels, which are set to 0 as the jwst superbias step does.
+  - SOSS: both orders are injected, each with its own wavelengths, orbit and limb darkening. The trace rows come
+    from the production exoTEDRF first-pass centroids. A pixel goes to the nearer trace. The order-3 trace is
+    kept out of the reference rows and is not injected.
+  - Reference pixels (the four rows and columns at each detector edge) are never injected.
+  - Stage 1 check of each new mode (1 % flat change on 120 in-transit integrations of one cut segment, placeholder
+    inputs, rates against intent; `<mode>/stage1_check/check.log`):
+    - MIRI (WASP-80b): recovered over intended 0.998756, scatter 0.0102 over 253 entries;
+    - NIRCam F322W2 (HD 209458 b): 0.998164, scatter 0.0024 over 1694 entries;
+    - SOSS (WASP-39b, jwst Stage 1 steps in the exoTEDRF environment): 0.999871 for order 1 (2040 entries)
+      and 0.999653 for order 2 (1810 entries).
+    - In every mode, no rate off the injected pixels changes, and the only data-quality changes are 5 NIRCam
+      flags on the trace.
+  - The generalized tool reproduces the G395 tool exactly: one cut HAT-P-1b G395H nrs1 segment (60
+    integrations, a 1 % flat change) injected by both gives identical SCI cubes (18877823 values changed, none
+    different; `g395_equivalence/run.log`).
+  - NIRCam's 0.18 % Stage 1 shortfall is not the linearity argument: evaluating the polynomial at jwst's
+    argument instead of the tool's changes the slope by a factor of 0.9999953. Its cause is not found. It
+    carries through to the spectrum (next entry), where it is under 1 ppm.
+- **Injection into the raw ramps: NIRCam F322W2 (HD 209458 b)** [M, `records/reduction_checks/raw_injection/F322W2/`:
+  `run.log`, `tables/`, `injected_columns/`, `compare_nrcalong.csv`, `compare_nrcalong.log`, `white_nrcalong.log`;
+  driver `44f147b`].
+  - The run: 13 segments, injected with the structured table (200 ppm at 2.45 um, rising 50 ppm/um, features
+    of 75 ppm at 2.85 um and 150 ppm at 3.45 um). The visit is reduced again through Stages 1-5 on the science
+    grid (47 bins), with the orbit refitted. The comparison is against the production reduction of the same
+    visit by the same driver revision.
+  - The Stage 3 masked columns are the production ones (138).
+  - Recovered minus expected: mean -0.43 +- 0.08 ppm, scatter of the bins 0.5 ppm, largest 1.6 ppm. Recovered
+    over expected 0.9983, against bin errors of 19 to 28 ppm. In units of the bin error: mean -0.020,
+    scatter 0.024, largest 0.070, chi-square 0.045 for 47 bins, no bin beyond 3.
+  - Fit: offset -0.45 +- 0.09 ppm, slope +0.04 +- 0.20 ppm/um, feature amplitudes 1.008 +- 0.006 (75.6 of 75
+    ppm) and 0.999 +- 0.002 (149.9 of 150 ppm).
+  - White light: +260.1 ppm against +260.7 expected (0.9975). The orbit moves by +0.0012 in a/R* and +0.002 deg.
+  - Both runs share their photons, so z scatters far below 1 by design.
+  - Verdict: WORKED. The recovered spectrum is unbiased within its errors (largest |z| 0.07). The 0.17 % scale
+    shortfall is the one Stage 1 shows (previous entry); on this table it is 0.4 ppm.
+- **Injection into the raw ramps: MIRI LRS (WASP-80b)** [M, `records/reduction_checks/raw_injection/MIRI_LRS/`:
+  the same files, `compare_mirimage.*`, `white_mirimage.log`; driver `44f147b`].
+  - The run: 7 segments, 145 rows injected (5-10 um), structured table (200 ppm at 5 um, 50 ppm/um, features of
+    75 ppm at 6.5 um and 150 ppm at 8.5 um). Stages 1-5 on the science grid (20 bins), the orbit refitted.
+  - The Stage 3 masked rows are the production ones.
+  - Recovered minus expected: mean -0.23 +- 0.91 ppm, scatter 4.1 ppm, largest 9.9 ppm. Recovered over
+    expected 0.9994, against bin errors of 43 to 108 ppm. In units of the bin error: mean -0.004, scatter
+    0.047, largest 0.094, chi-square 0.042 for 20 bins, no bin beyond 3.
+  - Fit: offset -0.71 +- 1.47 ppm, slope +0.32 +- 0.81 ppm/um, feature amplitudes 1.022 +- 0.054 (76.7 of 75
+    ppm) and 1.007 +- 0.023 (151.1 of 150 ppm).
+  - White light: +338.6 ppm against +339.1 expected (0.9986). a/R* moves by +0.0003, the inclination by
+    +0.0006 deg, and t0 does not move.
+  - Four channels (15-18) have chains under 20 autocorrelation times, in both runs (production 15.3 to 19.8,
+    injected 15.7 to 17.5). They are read for this test only, because the chain floor gates the depth and
+    orbit.
+  - Verdict: WORKED. The spectrum is unbiased within its errors (largest |z| 0.09).
+- **Injection into the raw ramps: NIRISS SOSS (WASP-39b)** [M, `records/reduction_checks/raw_injection/SOSS/`:
+  the same files per order, `targets_inj_cf32f25.toml`; driver `cf32f25`, the revision of the production
+  Stage 4-5 refit (published column masks, per-bin limb-darkening bands)].
+  - The run: 4 segments, both orders injected: order 1 at 2004 columns, order 2 at 1656, rows from the exoTEDRF
+    first-pass centroids. The structured table is 200 ppm at 0.63 um, rising 50 ppm/um, with features of 150
+    ppm at 0.74 um (order 2), 75 ppm at 1.40 um and 150 ppm at 2.00 um (order 1). Stages 1-3 ran through
+    soss_stage123.py (exoTEDRF, two passes), then Stages 4-5 on the science grid (119 + 29 bins), with the
+    orbit refitted. The bins and Stage 3 records are the production ones.
+  - The expected change leaves out the columns of the visit's published mask (`masked_wavelengths_um`), which
+    the driver adds to the Stage 4 column mask.
+  - Order 1: recovered minus expected -1.03 +- 0.32 ppm, scatter 3.5 ppm, largest 14.4 ppm. Recovered over
+    expected 0.9960, against bin errors of 41 to 335 ppm. In units of the bin error: mean -0.010, scatter
+    0.035, largest 0.110, chi-square 0.154 for 119 bins, no bin beyond 3. Fit: offset -0.83 +- 0.32 ppm, slope
+    -1.52 +- 0.56 ppm/um, feature amplitudes 0.970 +- 0.035 (72.7 of 75 ppm) and 0.975 +- 0.013 (146.2 of 150
+    ppm). White light: +242.2 of +242.5 ppm (0.9990).
+  - Order 2: +1.04 +- 0.60 ppm, scatter 3.2 ppm, largest 8.2 ppm. Recovered over expected 1.0045, against bin
+    errors of 67 to 130 ppm. In units of the bin error: mean +0.012, scatter 0.038, largest 0.104, chi-square
+    0.045 for 29 bins, no bin beyond 3. Fit: offset +2.20 +- 0.55 ppm, slope -0.89 +- 7.87 ppm/um, feature
+    amplitude 0.956 +- 0.010 (143.4 of 150 ppm). White light: +234.3 of +233.3 ppm (1.0041).
+  - The orbit moves by under 0.0014 in a/R* and 0.0014 deg in each order.
+  - Stage 1 response (previous entry): 0.99987 (order 1), 0.99965 (order 2).
+  - Verdict: WORKED, within the errors: both orders are unbiased (largest |z| 0.11).
+  - Open: the reduction pulls spectral structure toward the white-light level.
+    - Recovered minus expected, fitted against the expected departure from the white-light change, has slope
+      -0.028 +- 0.008 in order 1 and -0.044 +- 0.010 in order 2. F322W2 gives -0.0001 +- 0.0016 and MIRI
+      +0.006 +- 0.009.
+    - The same factor shows in the order-1 slope (-3 % of 50 ppm/um) and in all three features. The white
+      light is recovered.
+    - It is not order overlap (the traces are 100 rows apart at 0.74 um). It is not jwst Stage 1 (the Stage 1
+      check). It is not Stages 4-5 (same models as NIRCam, no drift correction, the same MAD-flagged columns).
+      So it lies in exoTEDRF's steps; the 'scale-achromatic' 1/f correction, which models each integration as
+      the median frame times one white-light curve, is the first candidate.
+    - On the production WASP-39b spectrum it amounts to up to 23.5 ppm (0.27 of a bin error) in order 1 and
+      17.0 ppm (0.22) in order 2.
 - **Seed repeat of the fits: WASP-15b (G395H) and WASP-166b (G395M)** [M,
   `records/reduction_checks/seed_repeat/`: `run_seed.sh`, `seed_scatter.py`, `results/`; driver `fb124ad`].
   The white-light fit and the channel fits on the science grid are run again from the production Stage 4

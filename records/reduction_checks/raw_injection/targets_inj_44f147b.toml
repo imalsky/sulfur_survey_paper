@@ -1,0 +1,46 @@
+# Raw-ramp injection runs (records/reduction_checks/raw_injection): each a copy of its visit's table, reduced
+# from injected uncal files in its own product folder; ncpu is the CPUs of the run.
+
+["HD209458b_F322W2_inj"]
+ncpu = 8
+planet = "HD209458b"
+program = "1274"
+obs = 2
+mode = "F322W2"
+period = 3.52474859
+t0_bjd = 2451659.93742
+t14_h = 3.072
+a_rs = 8.81
+inc = 86.71
+rp_rs = 0.12086
+teff = 6091
+logg = 4.45
+feh = 0.01
+pub_label = "Xue et al. 2024 (ApJL 963, L5; arXiv:2310.03245)"
+["HD209458b_F322W2_inj".nrcalong]
+pub_file = "data/published_spectra/pass_bar_references/HD209458b/F322W2_Xue_pinned.csv"
+
+["WASP-80b_MIRI_LRS_inj"]
+ncpu = 6
+planet = "WASP-80b"
+program = "1177"
+obs = 1
+spot_windows = [{start_bmjd = 59846.202213, end_bmjd = 59846.207459, source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.5 and 3.8.1: three occulted spots in the MIRI LRS broadband light curve (no times given); window set here from their MIRI white-light record (Zenodo 24953069) by the survey's spot-window rule (190 s smoothed residual above 1.5x its out-of-transit scatter, one refit, free orbit): integrations 2232-2326, -0.50 to -0.37 h after mid-transit (records/reduction_checks/wasp80b_spot_window)"}, {start_bmjd = 59846.227504, end_bmjd = 59846.255334, source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.5 and 3.8.1: as above, integrations 2690-3193, +0.11 to +0.78 h after mid-transit (records/reduction_checks/wasp80b_spot_window)"}]
+mode = "MIRI_LRS"
+period = 3.06785234
+t0_bjd = 2456487.425006
+t14_h = 2.131
+a_rs = 12.63
+inc = 89.02
+rp_rs = 0.17137
+teff = 4143
+logg = 4.663
+feh = -0.13
+pub_label = "Triantafillides et al. 2026 (arXiv:2604.13168), Eureka! reduction"
+ramp = true
+ramp_source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.6 and 3.8.1: an exponential ramp in the broadband and every LRS channel, r0 and r1 free; their file bounds r1 at 5-500 per day (Zenodo 25105532, LRS_ECFs/S5_wasp80b_transit_white_fitpar.epf:56-57), the survey's 5-100 is used"
+["WASP-80b_MIRI_LRS_inj".mirimage]
+# The published edges carried to the same detector rows on the specwcs_0006 map
+# (records/reduction_checks/baseline_miri/pin_WASP-80b.log).
+pub_file = "data/published_spectra/pass_bar_references/WASP-80b/MIRI_LRS_Triantafillides_pinned.csv"
+

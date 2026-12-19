@@ -1,4 +1,4 @@
-"""Inject a known change of transit depth into the stellar charge of one JWST NIRSpec BOTS uncal file.
+"""Inject a known change of transit depth into the stellar charge of one JWST time-series uncal file.
 
 The real transit stays in the data. Each integration's stellar charge on the trace is multiplied by
 f = F(rp^2 + delta) / F(rp^2), the ratio of two batman transit models that differ only in depth, so the
@@ -6,11 +6,14 @@ recovered spectrum of the injected file minus that of the original is the inject
 charge above the off-trace level of each column and group is changed: bias, background, reference pixels,
 read noise in the background rows, cosmic rays outside the trace window and every other HDU are left as
 they are. The change is made in linearized DN with the CRDS linearity polynomial and converted back to raw
-DN, then rounded stochastically so a change below one DN is kept on average.
+DN, then rounded stochastically so a change below one DN is kept on average. Modes: NIRSpec BOTS, NIRCam grism
+time series, MIRI LRS slitless and NIRISS SOSS (MODES). A SOSS file holds two orders: each is injected with its
+own wavelengths, orbit and trace rows (--trace-rows), a pixel going to the nearer trace.
 
 usage:
-  inject_uncal.py UNCAL OUT --depth-table CSV --ld-table CSV --specdata H5 --orbit JSON --detector DET
-                  --period DAYS --superbias FITS --linearity FITS --saturation FITS --seed N
+  inject_uncal.py UNCAL OUT --depth-table CSV --ld-table CSV --specdata H5 [H5 ...] --orbit JSON
+                  --detector DET [DET ...] --period DAYS [--superbias FITS] --linearity FITS --saturation FITS
+                  --seed N [--xd-window LO HI] [--trace-rows CSV]
 """
 
 from __future__ import annotations
@@ -34,13 +37,8 @@ LOG = logging.getLogger("inject_uncal")
 
 PPM = 1e-6
 DN_MAX = 65535  # largest uint16 raw value
-# Rows injected on each side of the trace centre. The driver's Stage 1 masks rows c-8..c+7 from the group-level
-# background (Eureka! expand_mask 8) and Stage 3 takes background beyond 8 rows and extracts within 4: six rows
-# keeps every injected pixel out of both background regions even if their trace centre is one row from ours.
-INJECT_HALF_ROWS = 6
-# Off-trace rows that set the per-column, per-group reference level: beyond the Stage 3 background half-width (8).
-REF_MIN_OFFSET_ROWS = 9
 REF_MIN_ROWS = 4  # fewest off-trace rows per column accepted for the reference level
+FULL_WIDTH, REF_EDGE = 2048, 4  # an H2RG subarray of full width has 4 reference columns at each end
 TRACE_SMOOTH = 11  # columns: Eureka! Stage 1 trace finder window (window_len in the driver's S1 template)
 NEWTON_ITERS = 6
 NEWTON_TOL_DN = 1e-6  # largest accepted round-trip error of the inverted linearity polynomial
@@ -48,6 +46,42 @@ CHUNK_INTS = 100  # integrations processed at once, to bound memory
 NO_LIN_CORR = 2**20  # jwst DQ bit: no linearity correction available
 NO_SAT_CHECK = 2**21  # jwst DQ bit: no saturation check available
 ZERO_FRAME_HDU = "ZEROFRAME"
+
+
+@dataclass(frozen=True)
+class Mode:
+    """Trace geometry and detector steps of one mode, by the uncal EXP_TYPE.
+
+    Attributes
+    ----------
+    inject_half_rows : int
+        Rows injected on each side of the trace centre: past the extraction aperture, short of the background.
+    ref_min_offset_rows : int
+        Smallest distance from a trace centre of a row that sets the per-column, per-group reference level.
+    dispaxis : int
+        1: dispersion along array columns; 2: along array rows (MIRI LRS), handled by transposing.
+    superbias : bool
+        jwst subtracts a superbias before the linearity step; MIRI has no superbias step and linearizes raw DN.
+    """
+
+    inject_half_rows: int
+    ref_min_offset_rows: int
+    dispaxis: int
+    superbias: bool
+
+
+MODES = {
+    # Stage 1 masks rows c-8..c+7 from the group-level background (expand_mask 8); Stage 3 takes background beyond
+    # 8 rows and extracts within 4: six rows keeps every injected pixel out of both even if the trace centre moves
+    # one row.
+    "NRS_BRIGHTOBJ": Mode(6, 9, 1, True),
+    # Driver Stage 3 (targets.toml F322W2 and F444W nrcalong): aperture 9 rows (F444W 5), background beyond 14 (15).
+    "NRC_TSGRISM": Mode(12, 15, 1, True),
+    # Driver Stage 3 (templates/miri/S3.ecf, targets.toml MIRI_LRS): aperture 5 columns, background beyond 11.
+    "MIR_LRS-SLITLESS": Mode(8, 12, 2, False),
+    # exoTEDRF box extraction 35 rows wide about each order's centroid (templates/SOSS/run_DMS.yaml extract_width).
+    "NIS_SOSS": Mode(20, 23, 1, True),
+}
 
 
 @dataclass(frozen=True)
@@ -271,40 +305,98 @@ def invert_linearity(c: np.ndarray, target: np.ndarray, start: np.ndarray) -> tu
     return x, good.all(axis=(0, 1))
 
 
-def trace_rows(raw: np.ndarray, plan: ColumnPlan) -> np.ndarray:
-    """Trace centre row of each injected column, found as Eureka! Stage 1 finds it.
+def trace_rows(raw: np.ndarray, columns: np.ndarray, xd: tuple[int, int]) -> np.ndarray:
+    """Trace centre row of each injected column, found as Eureka! Stage 1 finds it, inside rows xd[0]..xd[1]-1.
 
     The brightest row of the median last-minus-first-group image, smoothed along columns, then median-filtered
-    along columns.
+    along columns. raw is [nint, ngroup, row, column] with the dispersion along the last axis.
     """
     cds = np.median(raw[:, -1].astype(np.int32) - raw[:, 0].astype(np.int32), axis=0).astype(np.float64)
-    smooth = median_filter(cds, size=(1, TRACE_SMOOTH))
+    smooth = median_filter(cds[xd[0] : xd[1]], size=(1, TRACE_SMOOTH))
     centre = medfilt(np.argmax(smooth, axis=0).astype(np.float64), kernel_size=TRACE_SMOOTH).astype(np.int64)
-    return centre[plan.columns]
+    return xd[0] + centre[columns]
+
+
+def _subset(plan: ColumnPlan, keep: np.ndarray) -> ColumnPlan:
+    return ColumnPlan(*(v[keep] for v in (plan.columns, plan.wave_um, plan.delta_depth, plan.u1, plan.u2)))
+
+
+def place_columns(
+    plan: ColumnPlan, det: str, mode: Mode, raw: np.ndarray, xd: tuple[int, int], rows: dict[int, int] | None
+) -> tuple[ColumnPlan, np.ndarray]:
+    """Drop the reference columns, and the columns with no trace row; return the plan and each column's trace row.
+
+    rows maps a column to its trace row (a trace table); None finds the rows in raw ([nint, ngroup, row, column],
+    dispersion along the last axis) with trace_rows.
+    """
+    nx = raw.shape[-1]
+    if mode.dispaxis == 1 and nx == FULL_WIDTH:
+        keep = (plan.columns >= REF_EDGE) & (plan.columns < nx - REF_EDGE)
+        LOG.info("%s: %d reference columns not injected", det, int(keep.size - keep.sum()))
+        plan = _subset(plan, keep)
+    if rows is None:
+        return plan, trace_rows(raw, plan.columns, xd)
+    on = np.isin(plan.columns, list(rows))
+    LOG.info("%s: %d columns with a wavelength have no trace row; not injected", det, int(on.size - on.sum()))
+    plan = _subset(plan, on)
+    return plan, np.array([rows[c] for c in plan.columns], dtype=np.int64)
+
+
+def pixel_masks(
+    columns: np.ndarray, rows: np.ndarray, others: dict[int, list[int]], ny: int, xd: tuple[int, int], mode: Mode
+) -> tuple[np.ndarray, np.ndarray]:
+    """Injected and reference rows of each entry (one column of one trace).
+
+    An entry injects the rows inside xd[0]..xd[1]-1 (no reference pixel) within mode.inject_half_rows of its
+    centre that are nearer to it than to any other trace centre of the same column (the other entries and
+    ``others``, column -> rows of traces not injected). Its reference rows lie inside xd[0]..xd[1]-1 and at least
+    mode.ref_min_offset_rows from every centre.
+
+    Returns
+    -------
+    np.ndarray [nc, ny] bool
+        Injected rows.
+    np.ndarray [nc, ny] bool
+        Reference rows.
+    """
+    y = np.arange(ny)
+    inj = np.zeros((columns.size, ny), dtype=bool)
+    ref = np.zeros_like(inj)
+    for j, (col, c0) in enumerate(zip(columns, rows, strict=True)):
+        centres = np.array([*rows[columns == col], *others.get(int(col), [])], dtype=np.int64)
+        nearest = np.abs(y[:, None] - centres[None, :]).min(axis=1)
+        inside = (y >= xd[0]) & (y < xd[1])
+        inj[j] = (np.abs(y - c0) <= mode.inject_half_rows) & (np.abs(y - c0) <= nearest) & inside
+        ref[j] = (nearest >= mode.ref_min_offset_rows) & inside
+        if ref[j].sum() < REF_MIN_ROWS:
+            raise ValueError(f"column {col}: only {ref[j].sum()} off-trace rows for the reference level")
+    return inj, ref
 
 
 def inject_chunk(
     raw: np.ndarray,
     f: np.ndarray,
-    rows: np.ndarray,
-    plan: ColumnPlan,
-    refs: dict[str, np.ndarray],
+    columns: np.ndarray,
+    masks: tuple[np.ndarray, np.ndarray],
+    refs: dict[str, np.ndarray | None],
     rng: np.random.Generator,
-) -> tuple[np.ndarray, dict[str, int]]:
+) -> tuple[np.ndarray, dict[str, int], np.ndarray]:
     """Return the raw ramps of a block of integrations with the stellar charge multiplied by f.
 
     Parameters
     ----------
     raw : np.ndarray [nint, ngroup, ny, nx] uint16
-        Raw ramps.
+        Raw ramps, dispersion along the last axis.
     f : np.ndarray [nint, nc]
-        Flux ratio per integration and injected column.
-    rows : np.ndarray [nc]
-        Trace centre row of each injected column.
-    plan : ColumnPlan
-        Injected columns.
+        Flux ratio per integration and entry.
+    columns : np.ndarray [nc]
+        Column of each entry.
+    masks : tuple of np.ndarray [nc, ny] bool
+        Injected and reference rows of each entry (pixel_masks).
     refs : dict
-        ``superbias`` [ny, nx] DN, ``lin`` [ncoeff, ny, nx], ``sat`` [ny, nx] raw DN (inf where unchecked).
+        ``superbias`` [ny, nx] DN, or None where jwst has no superbias step (then the polynomial takes raw DN and
+        the charge counts from the first group); ``lin`` [ncoeff, ny, nx]; ``sat`` [ny, nx] raw DN (inf where
+        unchecked).
     rng : np.random.Generator
         Generator of the rounding dither.
 
@@ -318,25 +410,30 @@ def inject_chunk(
         Pixels left unchanged in this block because their linearity polynomial could not be inverted.
     """
     out = raw.copy()
-    ny = raw.shape[2]
-    y = np.arange(ny)
+    inj_mask, ref_mask = masks
     n_sat = n_changed = 0
-    unchanged = np.zeros((plan.columns.size, ny), dtype=bool)
-    for j, (col, c0) in enumerate(zip(plan.columns, rows, strict=True)):
-        ref_rows = np.abs(y - c0) >= REF_MIN_OFFSET_ROWS
-        inj = slice(max(c0 - INJECT_HALF_ROWS, 0), min(c0 + INJECT_HALF_ROWS + 1, ny))
-        if ref_rows.sum() < REF_MIN_ROWS:
-            raise ValueError(f"column {col}: only {ref_rows.sum()} off-trace rows for the reference level")
+    unchanged = np.zeros(inj_mask.shape, dtype=bool)
+    for j, col in enumerate(columns):
+        ref_rows, inj = ref_mask[j], np.flatnonzero(inj_mask[j])
         r = raw[:, :, :, col].astype(np.float64)  # [nint, ngroup, ny]
-        # Raw DN above bias, set to zero at the off-trace level of each group: the superbias leaves a per-group
-        # offset (the refpix and 1/f level) that would put the linearity polynomial at the wrong charge.
-        p = r - refs["superbias"][:, col]
-        p -= np.median(p[:, :, ref_rows], axis=2)[:, :, None]
         coeff = refs["lin"][:, :, col][:, None, None, :]
-        lin = _poly(coeff, p)[0]
-        level = np.median(lin[:, :, ref_rows], axis=2)  # [nint, ngroup]: background left after the offset
+        if refs["superbias"] is None:
+            # jwst linearizes raw DN here (MIRI): the stellar charge is the linearized ramp's rise from its first
+            # group, less the off-trace rise (background), so the ramp's slope is what is scaled.
+            p = r
+            lin = _poly(coeff, p)[0]
+            charge = lin - lin[:, :1]
+            level = np.median(charge[:, :, ref_rows], axis=2)
+            target = lin[:, :, inj] + (f[:, j][:, None, None] - 1.0) * (charge[:, :, inj] - level[:, :, None])
+        else:
+            # Raw DN above bias, set to zero at the off-trace level of each group: the superbias leaves a per-group
+            # offset (the refpix and 1/f level) that would put the linearity polynomial at the wrong charge.
+            p = r - refs["superbias"][:, col]
+            p -= np.median(p[:, :, ref_rows], axis=2)[:, :, None]
+            lin = _poly(coeff, p)[0]
+            level = np.median(lin[:, :, ref_rows], axis=2)  # [nint, ngroup]: background left after the offset
+            target = lin[:, :, inj] + (f[:, j][:, None, None] - 1.0) * (lin[:, :, inj] - level[:, :, None])
         p_old, l_old = p[:, :, inj], lin[:, :, inj]
-        target = l_old + (f[:, j][:, None, None] - 1.0) * (l_old - level[:, :, None])
         c_inj = coeff[..., inj]
         with np.errstate(divide="ignore", invalid="ignore"):
             start = p_old + (target - l_old) / _poly(c_inj, p_old)[1]
@@ -347,7 +444,7 @@ def inject_chunk(
         sat = np.maximum.accumulate(r[:, :, inj] >= refs["sat"][inj, col], axis=1)
         new = np.floor(r[:, :, inj] + (p_new - p_old) + rng.random(p_new.shape))
         new = np.where(sat, r[:, :, inj], new)
-        if new.max() > DN_MAX or new.min() < 0:
+        if not np.isfinite(new).all() or new.max() > DN_MAX or new.min() < 0:
             raise ValueError(f"column {col}: injected raw value {new.max():.0f} or {new.min():.0f} leaves 0..{DN_MAX}")
         out[:, :, inj, col] = new.astype(np.uint16)
         n_sat += int(sat.sum())
@@ -355,110 +452,153 @@ def inject_chunk(
     return out, {"saturated_groups": n_sat, "changed_values": n_changed}, unchanged
 
 
-def check_header(head: fits.Header, nint: int) -> None:
-    """Refuse a file this tool does not model: not NIRSpec BOTS, or a group made of more than one frame."""
-    if head.get("EXP_TYPE") != "NRS_BRIGHTOBJ":
-        raise ValueError(f"EXP_TYPE {head.get('EXP_TYPE')} is not NRS_BRIGHTOBJ")
+def check_header(head: fits.Header, nint: int) -> Mode:
+    """Return the mode of a file, or refuse one this tool does not model."""
+    if head.get("EXP_TYPE") not in MODES:
+        raise ValueError(f"EXP_TYPE {head.get('EXP_TYPE')} is not one of {sorted(MODES)}")
     if head["INTEND"] - head["INTSTART"] + 1 != nint:
         raise ValueError(f"INTSTART {head['INTSTART']}..INTEND {head['INTEND']} does not match {nint} integrations")
+    return MODES[head["EXP_TYPE"]]
 
 
-def main() -> None:
+def read_trace_rows(path: Path, detectors: list[str]) -> tuple[dict[str, dict[int, int]], dict[int, list[int]]]:
+    """Read a trace table: column ``x``, then one column of rows per trace, empty or NaN off the array.
+
+    Returns the row of each column of each injected detector, and for each column the rows of the traces that
+    are not injected.
+    """
+    with path.open() as fh:
+        table = list(csv.DictReader(fh))
+    names = [n for n in table[0] if n != "x"]
+    missing = [d for d in detectors if d not in names]
+    if missing:
+        raise ValueError(f"{path} has trace columns {names}; it lacks {missing}")
+    mine: dict[str, dict[int, int]] = {d: {} for d in detectors}
+    others: dict[int, list[int]] = {}
+    for r in table:
+        x = int(r["x"])
+        for n in names:
+            v = float(r[n] or "nan")
+            if not np.isfinite(v):
+                continue
+            if n in mine:
+                mine[n][x] = round(v)
+            else:
+                others.setdefault(x, []).append(round(v))
+    return mine, others
+
+
+def main() -> None:  # size-limit-ok: one ordered read, plan, inject and write
     """Parse the arguments, inject, and write the new uncal file and a CSV of the injected columns."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("uncal", type=Path)
     ap.add_argument("out", type=Path)
-    for name in ("depth-table", "ld-table", "specdata", "orbit", "superbias", "linearity", "saturation"):
+    for name in ("depth-table", "ld-table", "orbit", "linearity", "saturation"):
         ap.add_argument(f"--{name}", type=Path, required=True)
-    ap.add_argument("--detector", required=True)
+    ap.add_argument("--superbias", type=Path, help="required unless the mode has no superbias step (MIRI)")
+    ap.add_argument("--specdata", type=Path, nargs="+", required=True, help="one Stage 3 SpecData per detector")
+    ap.add_argument("--detector", nargs="+", required=True, help="orbit.json detectors, one per --specdata")
     ap.add_argument("--period", type=float, required=True, help="orbital period, days")
     ap.add_argument("--seed", type=int, required=True, help="seed of the rounding dither")
+    ap.add_argument("--xd-window", type=int, nargs=2, help="cross-dispersion rows of the trace search and reference")
+    ap.add_argument("--trace-rows", type=Path, help="trace table (read_trace_rows) instead of the trace search")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if a.out.exists():
         raise FileExistsError(f"{a.out} exists; remove it or name another output")
+    if len(a.specdata) != len(a.detector) or (len(a.detector) > 1 and a.trace_rows is None):
+        raise ValueError("give one --specdata per --detector, and --trace-rows when there is more than one")
 
     with fits.open(a.uncal) as h:
         head = h[0].header
-        nint, _, _, nx = h["SCI"].data.shape
-        check_header(head, nint)
+        nint = h["SCI"].data.shape[0]
+        mode = check_header(head, nint)
         # jwst stores the BJD_TDB columns as BJD - 2400000.5, the BMJD_TDB of the driver's orbit.json.
         t_mid = np.asarray(h["INT_TIMES"].data["int_mid_BJD_TDB"], dtype=np.float64)
         numbers = np.asarray(h["INT_TIMES"].data["integration_number"])
         has_zero = ZERO_FRAME_HDU in h
+    if mode.superbias == (a.superbias is None):
+        raise ValueError(f"{head['EXP_TYPE']}: --superbias is {'required' if mode.superbias else 'not used'}")
     want = np.arange(head["INTSTART"], head["INTEND"] + 1)
     idx = np.searchsorted(numbers, want)
     if np.any(idx >= numbers.size) or np.any(numbers[np.clip(idx, 0, numbers.size - 1)] != want):
         raise ValueError(f"INT_TIMES lacks some of integrations {want[0]}..{want[-1]}")
     t_mid = t_mid[idx]
-    if head["NFRAMES"] != 1 and has_zero:
-        raise ValueError(f"NFRAMES = {head['NFRAMES']} with a ZEROFRAME extension: the zero frame is not modelled")
 
-    plan, n_outside = column_plan(a.depth_table, a.ld_table, a.specdata, nx)
-    orbit = read_orbit(a.orbit, a.detector, a.period)
-    phase_d = (t_mid - orbit.t0_bmjd + 0.5 * orbit.period_d) % orbit.period_d - 0.5 * orbit.period_d
-    LOG.info("integrations span %.4f to %.4f d from mid-transit", phase_d.min(), phase_d.max())
-    f = flux_ratio(t_mid, orbit, plan)
+    def oriented(x: np.ndarray) -> np.ndarray:  # dispersion along the last axis
+        return np.swapaxes(x, -1, -2) if mode.dispaxis == 2 else x
+
     lin, n_identity = linearity_coeffs(a.linearity, head)
     sat = _subarray_cut(a.saturation, "SCI", head)
     sat[(_subarray_cut(a.saturation, "DQ", head) & NO_SAT_CHECK) > 0] = np.inf
-    sat[~np.isfinite(sat)] = np.inf
-    refs = {"superbias": _subarray_cut(a.superbias, "SCI", head), "lin": lin, "sat": sat}
+    sat[np.logical_not(np.isfinite(sat))] = np.inf
+    bias = None if a.superbias is None else _subarray_cut(a.superbias, "SCI", head)
+    if bias is not None:
+        bias[np.logical_not(np.isfinite(bias))] = 0.0  # as jwst's superbias step does (superbias/bias_sub.py)
+        bias = oriented(bias)
+    refs = {"superbias": bias, "lin": oriented(lin), "sat": oriented(sat)}
+    ny, nx = refs["sat"].shape
+    xd = (a.xd_window[0], a.xd_window[1]) if a.xd_window else (0, ny)
+    if not 0 <= xd[0] < xd[1] <= ny:
+        raise ValueError(f"--xd-window {xd} is not inside the {ny} cross-dispersion rows")
+    found, others = read_trace_rows(a.trace_rows, a.detector) if a.trace_rows else (None, {})
 
     rng = np.random.default_rng(a.seed)
     tmp = a.out.with_name(a.out.name + ".partial")
     shutil.copyfile(a.uncal, tmp)
     counts = {"saturated_groups": 0, "changed_values": 0}
     with fits.open(tmp, mode="update") as h:
-        sci = h["SCI"].data
-        rows = trace_rows(sci, plan)
-        unchanged = np.zeros((plan.columns.size, sci.shape[2]), dtype=bool)
+        sci = oriented(h["SCI"].data)  # a view: writing it writes the file's array
+        # With one frame per group the zero frame is the first group's read and is copied from it; with several,
+        # it is a read of its own, injected as one more group before the first.
+        zero = oriented(h[ZERO_FRAME_HDU].data) if has_zero and head["NFRAMES"] != 1 else None
+        plans, rows, fs = [], [], []
+        for det, spec in zip(a.detector, a.specdata, strict=True):
+            plan, n_outside = column_plan(a.depth_table, a.ld_table, spec, nx)
+            plan, r = place_columns(plan, det, mode, sci, xd, None if found is None else found[det])
+            orbit = read_orbit(a.orbit, det, a.period)
+            phase_d = (t_mid - orbit.t0_bmjd + 0.5 * orbit.period_d) % orbit.period_d - 0.5 * orbit.period_d
+            LOG.info("%s: %d columns (%d with a wavelength outside every limb-darkening bin); integrations %.4f to "
+                     "%.4f d from mid-transit", det, plan.columns.size, n_outside, phase_d.min(), phase_d.max())
+            plans.append(plan)
+            rows.append(r)
+            fs.append(flux_ratio(t_mid, orbit, plan))
+        allp = ColumnPlan(*(np.concatenate([getattr(p, k) for p in plans])
+                            for k in ("columns", "wave_um", "delta_depth", "u1", "u2")))
+        trace, f = np.concatenate(rows), np.concatenate(fs, axis=1)
+        masks = pixel_masks(allp.columns, trace, others, ny, xd, mode)
+        unchanged = np.zeros(masks[0].shape, dtype=bool)
         for i0 in range(0, nint, CHUNK_INTS):
             block = slice(i0, min(i0 + CHUNK_INTS, nint))
-            new, c, u = inject_chunk(sci[block], f[block], rows, plan, refs, rng)
+            ramps = sci[block] if zero is None else np.concatenate([zero[block][:, None], sci[block]], axis=1)
+            new, c, u = inject_chunk(ramps, f[block], allp.columns, masks, refs, rng)
             unchanged |= u
-            sci[block] = new
+            if zero is None:
+                sci[block] = new
+            else:
+                zero[block], sci[block] = new[:, 0], new[:, 1:]
             counts = {k: counts[k] + c[k] for k in counts}
-        if has_zero:  # one frame per group: the zero frame is the first group's read
-            h[ZERO_FRAME_HDU].data[:] = sci[:, 0]
+        if has_zero and zero is None:
+            h[ZERO_FRAME_HDU].data[:] = h["SCI"].data[:, 0]
         h["SCI"].header["INJSEED"] = (a.seed, "seed of the injection rounding dither")
     tmp.rename(a.out)
 
     table = a.out.with_name(a.out.name.removesuffix(".fits") + "_injected_columns.csv")
+    dets = [d for d, p in zip(a.detector, plans, strict=True) for _ in p.columns]
     with table.open("w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(
-            ["column", "trace_row", "wave_um", "delta_depth_ppm", "u1", "u2", "f_min", "f_max", "unchanged_pixels"]
-        )
-        for j in range(plan.columns.size):
-            w.writerow(
-                [
-                    plan.columns[j],
-                    rows[j],
-                    f"{plan.wave_um[j]:.6f}",
-                    f"{plan.delta_depth[j] / PPM:.4f}",
-                    f"{plan.u1[j]:.6f}",
-                    f"{plan.u2[j]:.6f}",
-                    f"{f[:, j].min():.9f}",
-                    f"{f[:, j].max():.9f}",
-                    int(unchanged[j].sum()),
-                ]
-            )
+        w.writerow(["detector", "column", "trace_row", "wave_um", "delta_depth_ppm", "u1", "u2", "f_min", "f_max",
+                    "injected_rows", "unchanged_pixels"])
+        for j in range(allp.columns.size):
+            w.writerow([dets[j], allp.columns[j], trace[j], f"{allp.wave_um[j]:.6f}",
+                        f"{allp.delta_depth[j] / PPM:.4f}", f"{allp.u1[j]:.6f}", f"{allp.u2[j]:.6f}",
+                        f"{f[:, j].min():.9f}", f"{f[:, j].max():.9f}", int(masks[0][j].sum()),
+                        int(unchanged[j].sum())])
     LOG.info(
-        "injected %d columns (%d with a wavelength lie outside every limb-darkening bin); trace rows %d..%d; "
-        "%d linearity-identity pixels; %d pixels left unchanged (polynomial not invertible) in %d columns; "
-        "%d saturated groups kept; %d raw values changed; wrote %s and %s",
-        plan.columns.size,
-        n_outside,
-        rows.min(),
-        rows.max(),
-        n_identity,
-        int(unchanged.sum()),
-        int(unchanged.any(axis=1).sum()),
-        counts["saturated_groups"],
-        counts["changed_values"],
-        a.out,
-        table,
+        "injected %d entries; trace rows %d..%d; %d linearity-identity pixels; %d pixels left unchanged "
+        "(polynomial not invertible) in %d entries; %d saturated groups kept; %d raw values changed; wrote %s and %s",
+        allp.columns.size, trace.min(), trace.max(), n_identity, int(unchanged.sum()),
+        int(unchanged.any(axis=1).sum()), counts["saturated_groups"], counts["changed_values"], a.out, table,
     )
 
 

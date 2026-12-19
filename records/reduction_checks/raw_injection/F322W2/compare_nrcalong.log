@@ -1,0 +1,14 @@
+bins 47; expected change 200.6 to 397.6 ppm, mean 253.9 ppm; recovered mean 253.5 ppm
+recovered minus expected: mean -0.4 ppm, standard deviation 0.5 ppm, largest 1.6 ppm
+mean of recovered minus expected -0.43 +- 0.08 ppm; recovered over expected (summed) 0.9983; bin errors 19 to 28 ppm, median 21 ppm
+z = (recovered - expected) / bin error: mean -0.0196, standard deviation 0.0241, largest |z| 0.0696, chi-square 0.0448 for 47 bins; bins beyond 3: none
+fit offset -0.45 +- 0.09 ppm at 3.128 um
+fit slope +0.04 +- 0.20 ppm/um
+fit residuals: standard deviation 0.54 ppm
+feature_2.85um: amplitude 1.008 +- 0.006, recovered peak +75.6 +- 0.4 ppm of +75.0 ppm injected
+feature_3.45um: amplitude 0.999 +- 0.002, recovered peak +149.9 +- 0.3 ppm of +150.0 ppm injected
+pass: |offset| <= 10 ppm
+pass: |slope| <= 5 ppm/um
+pass: feature_2.85um: |amplitude - 1| x peak <= 10 ppm
+pass: feature_3.45um: |amplitude - 1| x peak <= 10 ppm
+PASSED
