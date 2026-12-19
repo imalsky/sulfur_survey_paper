@@ -241,6 +241,12 @@ the authors; the replicas follow the files.
 - **TrES-4b, Zenodo 15097695:** both spectroscopic fit files hold the planet radius under a prior N(0.09, 0.01)
   (`S5_fit_par_nrs1.epf:14`, `S5_fit_par_nrs2.epf:14`), the same line as the WASP-15b record (Zenodo 14779026);
   its own white-light files start the radius at 0.10452 [M]. The pull on the depths is not measured.
+- **WASP-107b NIRCam, Welbanks et al. 2024 (Nature 630, 836):** the Methods fit "a quadratic trend in time";
+  the record's Stage 5 parameter files for F322W2 and F444W list c0, c1, c1 and no c2, which Eureka! 1.4 reads as a
+  linear trend. The released spectra behave as quadratic fits: regressed on the quadratic-minus-linear change of
+  our refits they give 0.49 +- 0.07 (F322W2) and 0.53 +- 0.04 (F444W), against 0 for linear and 1 for quadratic
+  [M, `records/reduction_checks/WASP-107b_checks/f322w2_slope/logs/`]. Which baseline the 0.9 release ran is not
+  settled [I].
 - **WASP-80b MIRI, Triantafillides et al. 2026 (arXiv:2604.13168):** the text gives the MIRI date as
   24 September 2023 in one place and UT 2022 September 24 in the methods
   (`records/planet_papers/pdf/triantafillides26_w80.txt:50`, `:126`); MAST has 1177/1 on 2022-09-24

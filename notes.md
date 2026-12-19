@@ -1243,6 +1243,23 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     (science, 25 bins) and 50 min (published grid, 56 bins) on 12 CPUs at 6,000 steps [E].
   - Verdict: inconclusive. How to treat a white-light ramp fit whose baseline and ramp do not converge is a
     decision (`todo.md` "Decisions for you").
+- **WASP-107b F322W2 slope trace** [M, `records/reduction_checks/WASP-107b_checks/f322w2_slope/` (`logs/summary.log`,
+  `s_followup*.py`); least-squares refits of our 100 Stage 4 pub light curves with production errors held, which
+  reproduce production to 1.2 ppm rms; refit on `34ffc2e`]. Against Welbanks et al. 2024's fiducial Eureka!
+  spectrum the refit fails only the slope: +53.7 ppm/um, 4.5 scaled errors; median 0.29, error ratio 0.82. It
+  also fails against their Pegasus (3.9) and tshirt (4.3) reductions.
+  - Across the band (blocks -31 to +39 ppm blue to red; 3.4 with both ends removed). Reference equals their file
+    and bins; wavelength scale not the cause. No spots (both papers).
+  - Their two stated choices each move the slope by about -30: their ExoCTK ATLAS limb darkening (+22.2, 1.86)
+    and a quadratic time trend (+23.2, 1.45). Their whole recipe gives +23.3 (1.84) read as linear (their file)
+    and -32.7 (2.56) as quadratic (their text); quadratic with our limb darkening +4.5 (0.36). Orbit -6.6, trim
+    +7.8, position and width +0.3.
+  - Our data choose neither: limb darkening chi-square +8.2 summed (48 channels prefer ours, 52 theirs); a
+    quadratic term is rejected (delta BIC +6.4 white light, +604 over the channels, none below 0).
+  - F444W (passes, 0.47): their recipe as quadratic reproduces their table (0.96), as linear 2.72; quadratic with
+    our limb darkening 3.41. In our recipe the two choices cancel on F444W and not on F322W2.
+  - Their record: text quadratic, files linear (`errors_found.md` item 11).
+  - Verdict: traced to two stated choices of theirs; open, `todo.md` "Decisions for you".
 - **GJ 3470b F322W2 slope trace** [M, `records/reduction_checks/GJ3470b_checks/f322w2_slope/` (`logs/summary.log`,
   the scripts); least-squares refits of our 100 Stage 4 pub light curves with the production errors held; refit on
   `34ffc2e`]. Against Beatty et al. 2024 Table 3 (Pegasus) the refit fails only the slope: +66.6 ppm/um, 8.0 scaled

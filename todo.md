@@ -5,10 +5,14 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. **GJ 3470b F322W2 fails the slope check against Beatty et al. 2024** (+67 ppm/um, 8.0 scaled errors; the other
-   checks pass). Their limb darkening explains -42 of it; +23 to +25 +- 8 ppm/um (about 3 scaled errors) is not
-   explained, within the spread between published reductions of other visits (`notes.md` "GJ 3470b F322W2 slope
-   trace"). Accept on the traced cause (recommended), or leave the visit out?
+1. **Two NIRCam F322W2 visits fail only the slope check; both trace mostly to limb darkening.** GJ 3470b (8.0
+   scaled errors against Beatty et al.): their Kurucz coefficients explain -42 of +67 ppm/um; +24 +- 8 is not
+   explained (not the baseline form). WASP-107b (4.5 against Welbanks et al.): their ExoCTK ATLAS coefficients and
+   their quadratic trend each explain about -30 of +54; their recipe passes on our light curves. Our data choose
+   neither limb darkening on WASP-107b and prefer ours on GJ 3470b. MPS-ATLAS against the published grid is now
+   the cause or co-cause on five visits (also WASP-166b, HAT-P-30b NRS2, WASP-80b F444W). Accept both on the traced
+   cause, keeping MPS-ATLAS for every planet (recommended), or leave them out? (`notes.md` "WASP-107b F322W2 slope
+   trace", "GJ 3470b F322W2 slope trace")
 
 2. **HD 209458b MIRI (a partial transit) holds a mid-transit time about 100 s early**: the catalogue ephemeris is
    stale (our two full NIRCam transits sit +94 s after it); every MIRI depth moves by +326 ppm (`bugs_found.md`).
