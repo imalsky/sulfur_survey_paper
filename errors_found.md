@@ -264,6 +264,9 @@ the authors; the replicas follow the files.
   (`S5_WASP80b_transit_F444W_Arnold_withSpots_fitpar.epf:11-15`), the values Sec. 3.7.3 gives for tshirt (`:230`).
   On our light curves the Table 1 orbit gives depths 25 ppm higher in mean and a slope 1.6 ppm/um lower [M,
   `records/reduction_checks/WASP-80b_checks/f444w_slope/`]. It changes neither the spectrum's shape nor our pass bar.
+  F322W2 has the same mismatch (fit file a/R* 12.65, i 88.985): +19 ppm in mean, -3.8 ppm/um; and its fit removes
+  100 integrations where the text states a trim only for F444W (-0.2 ppm/um) [M,
+  `records/reduction_checks/WASP-80b_checks/f322w2_slope/`].
 
 ## 12. Limb darkening: Eureka! 1.4 always takes the nearest grid node, and the Stagger grid is far from several hosts
 

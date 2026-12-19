@@ -49,6 +49,9 @@ results and review findings in `notes.md`.
 9. Any integration whose error collapses to near zero (under 0.5 of its channel's median) is removed for every
    visit, and more than 3 stop the visit (5105675). Only WASP-107b SOSS integration 443 is affected: a whole-frame
    jump that biased bins by up to 4100 ppm (notes "SOSS pass-bar trace: WASP-107b"). Its refit is running.
+10. WASP-80b F322W2 is accepted on its traced cause, as WASP-80b F444W was: the slope against the paper's Eureka!
+    table (7.3 scaled errors) is their shifted limb darkening (with it, 1.1), and against their fiducial Pegasus
+    spectrum it passes (2.6) (notes "WASP-80b F322W2 slope trace").
 
 
 ## Work

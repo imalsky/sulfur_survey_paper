@@ -1266,6 +1266,26 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     our limb darkening 3.41. In our recipe the two choices cancel on F444W and not on F322W2.
   - Their record: text quadratic, files linear (`errors_found.md` item 11).
   - Verdict: traced to two stated choices of theirs; open, `todo.md` "Decisions for you".
+- **WASP-80b F322W2 slope trace** [M, `records/reduction_checks/WASP-80b_checks/f322w2_slope/` (`logs/`, the
+  scripts); least-squares refits of our 100 Stage 4 pub light curves that reproduce production to 1.24 ppm rms;
+  products of the refit on `8834282`]. Against Triantafillides et al. 2026's Eureka! table (equal to the record's
+  `Bell_WASP80b_F322W2_dl015_Bell_v2.dat`) the visit fails only the slope: +64.1 ppm/um, 7.27 scaled errors;
+  median 0.29, none beyond 2 sigma, ratio 0.99.
+  - Slope by step (ppm/um, scaled errors): their poly-shifted MPS2 limb darkening +10.0 (1.13, passes); their
+    fit-file orbit +61.5 (6.96); their Table 1 orbit +57.3 (6.49); position and width terms +62.5 (7.08); their
+    100-integration trim +63.7 (7.23); no spot window or spot model on either side. All theirs +5.8 +- 8.7 (0.67);
+    all theirs but our limb darkening +59.8 (6.81).
+  - Which limb darkening the data prefer depends on the orbit: with one orbit refitted per table, ours by a
+    chi-square of 45 (40 of 100 channels prefer theirs). Their q1 is 23-31 % below MPS-ATLAS; their shift was
+    tuned on these light curves.
+  - Against their fiducial Pegasus spectrum (Zenodo 24953069) production passes all four checks: slope +30.0 +-
+    11.6 (2.59), median 0.33, ratio 1.27; not an independent test of the cause (same limb darkening). Their own
+    Eureka! and Pegasus tables differ by -34.5 +- 10.6 (3.27).
+  - Their record: the fit file holds the tshirt ephemeris while the text says Table 1 (as on F444W,
+    `errors_found.md` item 11; -3.8 ppm/um); a trim is stated only for F444W, while the F322W2 fit removes 100
+    integrations.
+  - Verdict: traced to their limb darkening, a stated difference of choice. Accepted as WASP-80b F444W was
+    (`accepted_comparisons.csv`; small decision, `todo.md`).
 - **GJ 3470b F444W slope trace** [M, `records/reduction_checks/GJ3470b_checks/f444w_slope/` (`logs/summary.log`,
   the scripts); least-squares refits of our 72 Stage 4 pub light curves with the production errors held, which
   reproduce production to 1.46 ppm rms; products of the refit on `66d4a26`]. Against Beatty et al. 2024 Table 4
