@@ -5,12 +5,7 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. **WASP-80b MIRI fails the pass bar because the published fit has a Gaussian process and ours does not**
-   (`notes.md` "MIRI pass-bar traces"). Their GP alone closes it. Accept the visit on that traced cause
-   (`accepted_comparisons.csv`), or add a GP to our MIRI fits? Recommended: accept; one method for every planet.
-2. **HAT-P-12b MIRI fails on slope against CASCADe, whose MIRI method is unpublished**; the two published
-   reductions differ from each other by about 100 ppm/um. Hold the visit until that method is published, or
-   compare it with the TEATRO reduction as well? Recommended: compare with both and report both.
+None open.
 
 ## Small decisions taken, for review
 
@@ -22,6 +17,9 @@ results and review findings in `notes.md`.
 
 ## Work
 
+0. **Decided by the maintainer, to apply:** WASP-80b MIRI is accepted on its traced cause, the published fit's
+   Gaussian process (`accepted_comparisons.csv` row after its refit on `87bbd8c`); HAT-P-12b MIRI is compared with
+   both published reductions, CASCADe and TEATRO, and both are reported; why ours differs is being traced.
 1. **MIRI ramp bound in the channels:** on WASP-80b, 9 of 20 channels sit at r1 88-97 against the 100 per day
    bound (`notes.md` "MIRI pass-bar traces"). Re-check after the per-visit trim refit; extend the prior-edge
    check from the white-light fit to the channels.

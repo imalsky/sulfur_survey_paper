@@ -1406,7 +1406,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     ours -29 +- 28 ppm/um. The two published reductions differ by about 100 ppm/um, and our ramp, chosen with no
     published answer, swings ours by about 125 ppm/um either way.
   - Verdict: WASP-80b traced to a stated difference of choice (their GP); HAT-P-12b unexplained, since the
-    reference's method is not published. Both wait for the maintainer (`todo.md`).
+    reference's method is not published. Decided by the maintainer: WASP-80b is accepted on that cause, with no GP
+    added (one method for every planet); HAT-P-12b is compared with both CASCADe and TEATRO.
 - **MIRI: fits of the published light curves** (WASP-39b, 2783/1, Zenodo 10055845, Powell et al. 2024)
   [M, `records/reduction_checks/baseline_miri/`: `run_fit.py`, `compare_spectrum.py`, `bic_white.py`, `steps.log`,
   `compare_spectrum_lsq.log`; least squares only, no sampling]. The record holds its Eureka! light curves as
