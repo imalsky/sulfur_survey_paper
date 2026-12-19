@@ -335,6 +335,12 @@ issue trackers"; not re-read].
   the cause]. Size on WASP-39b: errors about 12 % too small; depths differ by 0.8 ppm rms and at most 2 ppm
   between the two files in 5-10 um (`logs/step_crds.log`, `step_g42.log`). Avoided: the Stage 3 file names
   the gain file.
+- **Ramp weighting options other than the default do nothing:** `uniform`, `fixed`, `interpolated` and `custom`
+  replace `calc_opt_sums` or `calc_power` in `stcal.ramp_fitting.ols_fit`
+  (`S1_detector_processing/ramp_fitting.py:246-276`), and stcal 1.22.0 has neither function, so the replacement
+  is never called and no error is raised [M, code read]. WASP-96b NRS1 with `uniform`: every bin depth equals the
+  default run's [M, `records/reduction_checks/WASP-96b_checks/stage1_rerun/`]. It changes no result of ours (the
+  survey uses the default weighting); a user of those options gets the default fit.
 - **Saturation flags can be overwritten by DO_NOT_USE flags** (Eureka! issue 724, open) [I, as the search read it].
   Bears on the PRISM saturation rule only.
 - **stcal 1.22.1** "fixed logic that could turn sigma clipping off" in the jump step; the survey runs 1.22.0 [I,

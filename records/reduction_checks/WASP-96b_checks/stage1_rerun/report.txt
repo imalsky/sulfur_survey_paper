@@ -1,0 +1,60 @@
+WASP-96b G395H 4082/1 NRS1: Stage 1-2 rerun from raw data (scratch/par/w96_stage1). ppm; NRS1 bin error 209.
+VERDICT: UNEXPLAINED. Ruled out: the paper's stated Stage 1 differences, the older reference files and older
+software (each moves our depth -0.4 to +35, never toward the paper's). The excess is already in our Stage 2
+pixels, so its cause is in Stage 1-2 parts no run changed (ramp weighting, linearity, saturation) or on the
+paper's side. NRS2 not rerun. Raw and stage files deleted.
+Method: frozen driver (commit 3c45b56) on its own data tree; NRS1 uncal (2 files x 76 integrations, 128 groups)
+from MAST's file endpoint (the portal query failed twice, hung once; sizes equal MAST's). One setting per run, Stages 1-4
+(pub bins), each run 6-47 min. Fit (scripts/measure.py, the w96_offsets "pub" setup): batman, Table 1 orbit,
+Stagger quadratic LD fixed, linear baseline, least squares; bins = mean +- s.e. over 75 bins; white = their sum.
+1. Baseline = production: Stage 3 optspec, stdspec, opterr identical bit for bit. Against the paper's exoTEDRF
+   curves: bins +112.8 +- 12.8 (0.54 error), white +121.7 (14262.5 against 14140.9), as w96_offsets found.
+2. Stage 1 runs minus the baseline (bins, in error units; white):
+   jump threshold 10 (the paper's)                   -0.4 +- 0.4 (0.00);  -0.4
+   jump step off                                    +28.5 +- 25.9 (0.14); +26.4  (cosmic rays left in)
+   group-level background off                       +33.0 +- 3.4 (0.16);  +34.7
+   superbias scaling off                             +4.9 +- 3.2 (0.02);   +6.1
+   dark step off                                     +1.9 +- 1.0 (0.01);   +1.9
+   older references (superbias 0427, mask 0074)      +5.0 +- 2.3 (0.02);   +4.6
+   Eureka! 1.0 + jwst 1.12.2 + stcal 1.4.4 (Python OLS) + CRDS jwst_1293.pmap, which also skips the dark
+   (dark_0438 has 70 groups, the data 128)           +4.3 +- 3.0 (0.02);   +3.7
+   reference-pixel step off                        -464.4 +- 20.1;        -466.5  (broken setup, item 4)
+   uniform ramp weighting                           void: the option does nothing (item 5)
+   The paper's "column-by-column weighted average" group background is Eureka!'s bg_deg 0, an unweighted mean after
+   a clip whose statistic bg_method picks (Eureka! 1.0 defaults to our median/3); the whole step is worth +33, the
+   wrong sign. CRDS 1293 cannot run under jwst 2.0.1 (no sirskernel rule), hence the two runs above.
+3. Stage 2: the calints summed over rows +-4 on the Stage 4 columns (no Stage 3) give white 14252.1, so +111 of
+   the +122 is in the Stage 2 pixels; Stages 3-4 add +10. Rows +-3..+-5 or an 8-row box: 14250.8-14255.4. Flat
+   field (we skip it): static 5 % pixel factors move the depth 0.7 rms, 1.7 at most. wavecorr: not measured here;
+   notes.md "Stage 2 wavelength correction" finds it moves wavelengths only (0.012 nm).
+4. Flags: optmask empty. Jump-flagged aperture pixels 160 per integration in transit, 171 out (1.20 against 1.32 %
+   of the flux); the jump-off run bounds them (+26 +- 26). Saturation flags 22.4 in, 22.8 out. A free mid-time
+   moves ours 4.7 s and theirs -0.3 s; depths unchanged. Refpix off: about 12,000 of 13,000 aperture pixels an
+   integration carry jump flags (81.8 % of the flux in transit, 79.4 % out; 165 pixels with refpix), and per
+   pixel the transit is 3-8 % shallower. That the split ramps cause the -466 is inferred (no refpix-off, jump-off
+   run). A refpix version difference is covered by the jwst 1.12.2 run (+4).
+5. Eureka! 1.4 with stcal 1.22: default_ramp_fit_weighting uniform sets ols_fit.calc_opt_sums, which stcal 1.22
+   lacks and never calls ("OLS" runs OLS_C). The run matches the baseline in all 75 bin depths and in the jump
+   flags of every integration. fixed, interpolated and custom set calc_power, also absent (read from the code,
+   not run). Our default weighting is unaffected; ramp weighting stays untested.
+6. Seen on the way: per detector row, the core row's depth is 14005 and its neighbours' 14638 / 14588 (the PSF
+   narrows in transit, as charge spreading makes it); sums of +-1..+-5 rows agree (14278-14284). On group-level
+   aperture sums (no group background, so 1/f noise stays) the estimators scatter within their errors: uniform
+   slope 14232 +- 232, last-minus-first 14374 +- 308, quarter-ramp slopes 13898-14978 +- 580-717. Linearity is a
+   large lever (same sums: 13494 before, 14232 after), but linearity_0024 is in all four contexts on disk (1290,
+   1293, 1535, 1644; the paper's is unknown). Residual nonlinearity is bounded by w96_offsets: -0.06 +- 0.63 ppm
+   per 1000 e- of peak counts.
+Causes: none found; each tested part is (d), a choice, and moves <= 35 ppm deeper. Item 5 is (b) and changes no
+result of ours. Open: ramp weighting (needs the stcal 1.4.4 env with Eureka! 1.0's option), the paper's
+exoTEDRF steps (PCA reconstruction, bad-pixel interpolation; its Eureka! curves are not public), NRS2.
+Records: scripts/, out/ (measure_all.txt/.csv and the item tables), logs/.
+PROPOSED notes.md (in "WASP-96b G395H offsets", replacing "Left: Stage 1-2 (...); needs a rerun from raw data."):
+  - NRS1 rerun from uncal [M]: jump threshold 10 -0.4, jump off +28 +- 26, group background off +33, superbias
+    scaling off +5, dark off +2, older superbias and mask +5, Eureka! 1.0 with jwst 1.12.2 and CRDS 1293 +4 ppm.
+    The calints summed without Stage 3 hold +111 of the +122 white excess; flat field <= 2 ppm. Still open: ramp
+    weighting, the paper's exoTEDRF steps, NRS2. Record: scratch/par/w96_stage1 (to move to records/).
+PROPOSED errors_found.md item: Eureka! 1.4 with stcal 1.22 (jwst 2.0.1): default_ramp_fit_weighting uniform (and,
+  read from the code, fixed, interpolated, custom) patches ols_fit functions stcal 1.22 lacks and never calls, so
+  the option does nothing and raises nothing (WASP-96b NRS1 with uniform: all bin depths equal the default run's).
+  Changes no result of ours (default weighting); a user of those options gets the default fit.
+PROPOSED bugs_found.md: none.

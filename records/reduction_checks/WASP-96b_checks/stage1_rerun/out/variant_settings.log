@@ -1,0 +1,56 @@
+== j10
+20c20
+< jump_rejection_threshold 6.0 #float, default is 4.0, CR sigma rejection threshold. Usually recommend a larger value for TSO data.
+---
+> jump_rejection_threshold 10.0 #float, default is 4.0, CR sigma rejection threshold. Usually recommend a larger value for TSO data.
+== nojump
+15c15
+< skip_jump           False
+---
+> skip_jump           True
+== noglbs
+45c45
+< grouplevel_bg       True    # NOTE: NIRISS users should always set this to `False`, as group-level background subtraction is not supported for NIRISS.
+---
+> grouplevel_bg       False    # NOTE: NIRISS users should always set this to `False`, as group-level background subtraction is not supported for NIRISS.
+== nobias
+31c31
+< bias_correction     smooth    # Bias correction options: [mean, group_level, smooth, None], requires masktrace=True
+---
+> bias_correction     None    # Bias correction options: [mean, group_level, smooth, None], requires masktrace=True
+== nodark
+14c14
+< skip_dark_current   False
+---
+> skip_dark_current   True
+== oldrefs
+27,28c27,28
+< custom_mask         False
+< mask_file           /path/to/custom/pixel/mask/fits/file
+---
+> custom_mask         True
+> mask_file           /scratch/imalsky/crds_cache/references/jwst/nirspec/jwst_nirspec_mask_0074.fits
+34,35c34,35
+< custom_bias         False
+< superbias_file	    /path/to/custom/superbias/fits/file
+---
+> custom_bias         True
+> superbias_file      /scratch/imalsky/crds_cache/references/jwst/nirspec/jwst_nirspec_superbias_0427.fits
+== norefpix
+12c12
+< skip_refpix         False
+---
+> skip_refpix         True
+== uniform
+79a80,81
+> default_ramp_fit_weighting uniform
+> ramp_fit_algorithm OLS
+== ver2: Eureka 1.0 (git tag v1.0) + jwst 1.12.2 + stcal 1.4.4, CRDS jwst_1293.pmap, maximum_cores 'quarter'; control file:
+7c7
+< maximum_cores       '18'  #Options are 'none', quarter', 'half', 'all'
+---
+> maximum_cores       'quarter'
+75c75
+< topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/w96_stage1/v/base/data/inhouse_reductions/WASP-96b/
+---
+> topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/w96_stage1/v/ver2/data/inhouse_reductions/WASP-96b/

@@ -271,8 +271,15 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     of the depth, 0.54 and 0.41 of an error), transit-shaped and achromatic. Not the file-boundary step (+1 +- 48
     ppm fitted jointly), an additive term (no 1/flux trend), nonlinearity (no trend with peak counts 7.5k-66k
     e-), extraction (box minus optimal +1.8 and -18 ppm) or the baseline. The paper's Eureka! and exoTEDRF agree
-    (+8, +4 ppm), so it is ours against both. Left: Stage 1-2 (jump threshold 6 against their 10 on 128-group
-    ramps, median against weighted-mean group background, jwst and CRDS versions); needs a rerun from raw data.
+    (+8, +4 ppm), so it is ours against both.
+  - NRS1 rerun from raw data, one Stage 1 change at a time (least squares, paper's orbit and limb darkening, mean
+    of 75 bins, minus our run) [M, `records/reduction_checks/WASP-96b_checks/stage1_rerun/` `out/measure_all.txt`]:
+    jump threshold 10 -0.4 +- 0.4 ppm; jump step off +28.5 +- 25.9; group background off +33.0 +- 3.4 (the wrong
+    way); superbias scaling off +4.9; dark off +1.9; CRDS 1293 superbias and mask +5.0; Eureka! 1.0, jwst 1.12.2,
+    stcal 1.4.4 +4.3. None moves our depth toward the paper's. The excess is already in the Stage 2 pixels (+111
+    of +122 ppm in white light, summed over the aperture before Stage 3); a flat field moves it at most 1.7 ppm.
+    Untested: ramp weighting (the options do nothing in 1.4, `errors_found.md` item 14), linearity (one reference
+    file in every context), the paper's exoTEDRF steps, NRS2.
   - Our per-detector orbit against the paper's: -44.2 and -10.3 ppm; limb darkening -3.3 and +2.4 ppm.
   - The Zenodo NRS1 tables sit 70.0 ppm above the paper's figure and 62 +- 16 ppm above the record's own NRS1
     light curves (`errors_found.md` item 25); NRS2 agrees.
