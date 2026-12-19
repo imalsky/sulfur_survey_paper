@@ -20,7 +20,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   chain at the next refit (decided).
 - Reductions, other modes, through the driver on the limb-darkening step repair: WASP-39b NIRCam F322W2 and MIRI
   LRS, WASP-107b F444W and TOI-1130b SOSS order 1 (median 0.27, ratio 1.38, slope 0.33; order 2 has no published
-  spectrum with enough bins) pass the bar. Accepted on a traced cause: WASP-80b F444W (against the paper's other
+  spectrum with enough bins) pass the bar, and so does HD 209458b F322W2 against Xue et al. re-placed on our
+  columns (median 0.21, ratio 0.71, slope 2.79; refit on `66d4a26`). Accepted on a traced cause: WASP-80b F444W (against the paper's other
   reduction), WASP-80b MIRI (the published fit's Gaussian process; refit at 12000 steps: median 0.64, one bin at
   -2.2 sigma), HAT-P-12b MIRI (the start-of-visit settling,
   "MIRI pass-bar traces"), HAT-P-12b SOSS order 1 (its assigned slope) and HD 189733b F444W (agreement with Fu et
