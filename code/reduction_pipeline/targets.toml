@@ -730,6 +730,11 @@ feh = -0.13
 pub_label = "Triantafillides et al. 2026 (arXiv:2604.13168), Eureka! reduction"
 ramp = true
 ramp_source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.6 and 3.8.1: an exponential ramp in the broadband and every LRS channel, r0 and r1 free; their file bounds r1 at 5-500 per day (Zenodo 25105532, LRS_ECFs/S5_wasp80b_transit_white_fitpar.epf:56-57), the survey's 5-100 is used"
+# MIRI settling (methods.md "Data"): the compared reduction's start trim, its record over its text (as for
+# WASP-39b). The paper's Sec. 3.8.1 says 200 integrations; its record's Stage 5 files clip 800
+# (Zenodo 25105532, LRS_ECFs/S5_wasp80b_transit.ecf:28, manual_clip [[None,800]]). At the 4.77093 s cadence of
+# 1177/1 the 801st starts 3816.74 s after the first, so 3816 s removes those 800.
+start_trim_s = 3816
 [WASP-80b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the specwcs_0006 map
 # (records/reduction_checks/baseline_miri/pin_WASP-80b.log).
@@ -785,6 +790,10 @@ transit_evidence = "partial transit (0.28 of T1-T4 covered): predicted mid-trans
 pub_label = "Chubb et al. 2026 (arXiv:2606.00177; Zenodo 20089901), ExoTiC-MIRI 1-leaf spectrum"
 ramp = true
 ramp_source = "Chubb et al. 2026 (arXiv:2606.00177) Sec. 3.2-3.3, the 1-leaf spectrum (leaf 3): 'Linear+exp' systematics, (c0 + c1 t) x r0 exp(r1 t) as printed, in the transmission-spectrum fits; r1 prior not given"
+# MIRI settling (methods.md "Data"): the compared reduction's start trim. Chubb et al. 2026 Sec. 3.3 pair the
+# Linear+exp model of leaf 3 with the long baseline, "cutting 2,000 integrations"; at the 1.27243 s cadence of
+# 2667/51 the 2001st starts 2544.86 s after the first, so 2544 s removes those 2000.
+start_trim_s = 2544
 [HD209458b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the specwcs_0006 map
 # (records/reduction_checks/baseline_miri/pin_HD209458b.log).

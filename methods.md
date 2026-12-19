@@ -145,8 +145,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   - The range is extended only for every planet at once, after the checks in `extensive_methods.md`
     "MIRI LRS past 10 um".
 - **MIRI LRS start of visit.** MIRI settles for up to about an hour after the exposure starts, by a different
-  amount on each visit. The mode trims 144 s. Where the paper on a visit trimmed more, that visit takes the
-  paper's trim, listed in `targets.toml` with its source; it is never chosen from our data.
+  amount on each visit. The mode trims 144 s. Where the reduction a visit is compared with trimmed more, that
+  visit takes its trim (the record's Stage 5 file over the paper's text), listed in `targets.toml` with its
+  source; it is never chosen from our data.
 - **The NIRSpec recipe is one published reduction: the BOWIE-ALIGN Eureka! reduction of WASP-15b** (Kirk et al.
   2025), for G395H and G395M. Our pipeline first reproduces its published spectrum from its own files. A setting
   then differs from it only where a test shows that its value is defective, or where the paper on a visit

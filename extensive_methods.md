@@ -434,10 +434,17 @@
     WASP-80b and WASP-107b [M for WASP-39b, HAT-P-12b and WASP-80b, from their Stage 4 time arrays; I for the
     other two, from the cadences in `records/planet_selection/visit_plan/visits.csv`]. The 9 is the
     record's Stage 5 file (`manual_clip [[None,9]]`, Zenodo 10055845); the paper's text says it trimmed the
-    first 10 [M, `records/planet_papers/pdf/powell.txt`]. A MIRI visit whose own paper trimmed more takes that
-    trim (`methods.md` "Data", MIRI LRS start of visit): WASP-107b 1630 s, the 250 integrations of Dyrek et al.
-    2024 Methods 1.2 (Welbanks et al. 2024 trim 800, CASCADe 744, TEATRO 1.4 h) [M, `records/planet_papers/pdf/
-    dyrek.txt` lines 1152-1155; `notes.md` "MIRI start trim: WASP-107b"]. SOSS: as its baseline record.
+    first 10 [M, `records/planet_papers/pdf/powell.txt`]. A MIRI visit whose compared reduction trimmed more
+    takes that trim, its record's Stage 5 file over its text (`methods.md` "Data", MIRI LRS start of visit):
+    - WASP-107b 1630 s: the 250 integrations of Dyrek et al. 2024 Methods 1.2 (Welbanks et al. 2024 trim 800,
+      CASCADe 744, TEATRO 1.4 h) [M, `records/planet_papers/pdf/dyrek.txt` lines 1152-1155; `notes.md` "MIRI
+      start trim: WASP-107b"].
+    - HD 209458b 2544 s: the 2000 integrations Chubb et al. 2026 Sec. 3.3 cut with the Linear+exp model of
+      leaf 3, the compared spectrum [M, `records/planet_papers/pdf/chubb.txt` lines 745-752].
+    - WASP-80b 3816 s: the 800 integrations of Triantafillides et al.'s record (`manual_clip [[None,800]]`,
+      Zenodo 25105532, `LRS_ECFs/S5_wasp80b_transit.ecf`); the paper's Sec. 3.8.1 says 200 [M].
+    - Each count is checked on the visit's own time array (1.27243 s and 4.77093 s cadences).
+    SOSS: as its baseline record.
   - NIRCam choices closed on the WASP-39b F322W2 pilot (sizes in `notes.md` "NIRCam pilot"; every arm passes the
     bar, so none is decided by it):
     - No group-level background in Stage 1, as Ahrer et al. 2023 and the baseline record. Column by column adds
@@ -1781,7 +1788,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Tilt events in spectroscopic fits | `run_myfuncs [batman_tr,polynomial,step]`, `steptimeN` fixed at the first listed integration, `stepN` free per channel, uniform +-0.1, the same integrations removed | M |
 | Spectroscopic fits | a/R*, i, t0 `fixed` to that detector's white-light medians (`orbit.json`); rp, c0, c1, scatter_mult free; LD fixed | R |
 | Ramp | `expramp` (1 + r0 exp(-r1 t)) only on the visits listed with `ramp = true` and a `ramp_source` in `targets.toml` (`load_settings` refuses a ramp with no source): HD 189733b F322W2 and F444W, and WASP-39b, WASP-80b, WASP-107b, HD 209458b and HAT-P-12b MIRI ("Light curves"). One white-light fit per detector, with the ramp where listed; r0 uniform +-0.05 (start 1e-4), r1 uniform 5-100 per day (start 30), both free in the white light and in every channel, the channels starting r1 at the white-light median. The chain, radius and prior-edge checks apply to the white-light fit, with r1 refused within 1 % of the prior width from either bound, as a/R* is | the visit's paper; the r1 bound Powell et al. 2024's WASP-39b MIRI file; r0's uniform +-0.05 is ours (Powell's file has N(0, 0.1), the WASP-80b MIRI file N(0, 0.05)); the fitted r0 is 0.004 (WASP-39b) and 0.002 (WASP-80b), far inside either; HAT-P-12b MIRI ours (no published answer); the form as Eureka!'s `expramp` |
-| Start trim | `start_trim_s` per mode, elapsed time from the first integration: G395 0, NIRCam 1800 s, MIRI 144 s, or a MIRI visit's own paper trim where longer (WASP-107b 1630 s) (see "Where a setting comes from"). With a tilt event as well, the step time counts from the first kept integration, as Eureka!'s `StepModel` does after `manual_clip`; an event that starts before it is refused | C, B |
+| Start trim | `start_trim_s` per mode, elapsed time from the first integration: G395 0, NIRCam 1800 s, MIRI 144 s, or a MIRI visit's compared-reduction trim where longer (WASP-107b 1630 s, HD 209458b 2544 s, WASP-80b 3816 s) (see "Where a setting comes from"). With a tilt event as well, the step time counts from the first kept integration, as Eureka!'s `StepModel` does after `manual_clip`; an event that starts before it is refused | C, B |
 | Spot-crossing windows | `spot_windows` per visit in `targets.toml` (BMJD_TDB start and end, with the source), removed with `manual_clip`; WASP-107b 1224/3: 60118.457165-60118.465285, integrations 800-836 of the Sing et al. 2024 record; WASP-80b F444W and MIRI from the Triantafillides et al. records ("Light curves") | ours; the windows from the papers' records |
 | Integrations a paper removed for another reason | `removed_integrations` per visit in `targets.toml` (first integration counted from 0, number removed, source), removed with `manual_clip`, no step fitted. WASP-107b F444W 1185/9: 475-489, the noise spike Welbanks et al. 2024 remove (their Stage 5 file clips [[475,490]]) | the visit's paper |
 | Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |
