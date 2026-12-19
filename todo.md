@@ -12,12 +12,14 @@ None open.
 1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: Chubb et al.'s record fits
    negligible exponential terms (amplitude under 2e-3) and the same slope; a free slow ramp trades with the slope on
    this partial transit (notes "MIRI: HD 209458b ramp").
-2. Download check: a raw file whose size differs from MAST's listing by at most one FITS block is kept when it is
+2. HD 209458b MIRI takes the 10,000-integration cut of the compared spectrum, not 2,000: the paper's text labels
+   its branches the other way round (errors_found.md item 29; notes "MIRI pass-bar traces: HD 209458b").
+3. Download check: a raw file whose size differs from MAST's listing by at most one FITS block is kept when it is
    structurally whole (uncal files carry no checksums, so the earlier checksum test refused every one) (c02a19f).
-3. The limb-darkening integration is repaired for every mode: each band whole, rows held over their intervals
+4. The limb-darkening integration is repaired for every mode: each band whole, rows held over their intervals
    (91a095b).
-4. The four register rows left open for NIRSpec PRISM are marked not used: PRISM is not in the survey.
-5. WASP-80b F444W is accepted against Triantafillides et al.'s fiducial Pegasus spectrum (slope 1.9 scaled
+5. The four register rows left open for NIRSpec PRISM are marked not used: PRISM is not in the survey.
+6. WASP-80b F444W is accepted against Triantafillides et al.'s fiducial Pegasus spectrum (slope 1.9 scaled
    errors), as HD 189733b F444W was against Fu et al.: the failed slope against their Eureka! table is their shifted
    limb darkening and spot model (notes "WASP-80b F444W slope trace").
 

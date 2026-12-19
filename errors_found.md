@@ -36,6 +36,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 26 | Eureka! 1.4 (and main), Stage 4 | The column test runs before `mask_columns`, so masked columns still shape it | Up to 0.51 of a bin error in one bin; white light 0.03 | No published result known; ours kept as shipped |
 | 27 | batman 2.5.1 (with numpy 1.26.4) | A big-endian time array (`>f8`, the FITS and HDF5 byte order) gives a wrong light curve, with no error | Up to 0.0227 in flux (22,694 ppm) on a WASP-39b-like test | Ours: no (Eureka! hands batman native float64). Code that reads FITS or HDF5 time straight into batman is exposed |
 | 28 | Eureka! 1.4, Stage 1 (`bias_correction smooth`) | The bias scale factor is smoothed inside each raw file, so the integrations near a file edge depend on where the archive cut the visit | 12-15 ppm rms in white light, up to +-44 ppm near a cut, on a stand-in file; depths 2 ppm or less | No: white depth 2 ppm or less, bins under 0.1 sigma rms; no excess step at 29 boundaries of 9 finished visits |
+| 29 | Chubb et al. 2026 (HD 209458b MIRI LRS, Fig. 3 and Sec. 3.3) | The main spectrum is labelled a 2,000 cut with an exponential; it is the 10,000 cut with a linear baseline [I] | A reduction following the text: median 0.56 of the bar's error against 0.19 | Their spectrum: no. Ours: the visit's trim corrected |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -596,6 +597,23 @@ issue trackers"; not re-read].
   rms (under 0.4 at worst). On the finished visits, 29 segment boundaries in 9 visits show no excess step (sum z^2
   37.4 for 29, p 0.14; 95 % limit on an extra step 32-65 ppm rms). The WASP-15b sizes were not measured again (its raw
   files are deleted), so the cause there is inferred from the stand-in [I].
+
+## 29. Chubb et al. 2026, HD 209458b MIRI LRS: the main spectrum's branch is mislabelled
+
+- **Who:** Chubb et al. 2026 (arXiv:2606.00177), HD 209458b MIRI LRS 2667/51, Fig. 3 and Sec. 3.3, against their
+  released spectra (Zenodo 20089901).
+- **What:** the paper labels its main spectrum (column 3 of the released table, mean error 92 ppm as quoted) the
+  long-baseline branch, a 2,000-integration cut with a linear-plus-exponential baseline. The released spectrum
+  matches the short-baseline branch, a 10,000 cut with a linear baseline: a cut scan puts it at 10,000 on our
+  light curves and on theirs, their light curves cut at 10,000 reproduce the neighbouring column to 2.8 ppm, and it
+  has none of the error spikes the exponential gives the 2,000-cut columns [I, records/reduction_checks/
+  miri_pass_bar_traces/hd209458b/`cut_scan.log`]. The printed ramp equation also differs from the one their
+  files use (notation only).
+- **How big:** a reduction that follows the text differs from the published spectrum by a median of 0.56 of the
+  pass bar's error (ours), against 0.19 with the 10,000 cut.
+- **Changes a result?** Their spectrum is as released; only its description is wrong. A reproduction that follows
+  the text gets a different spectrum. Ours: we first took the 2,000 cut and failed the bar; the visit now takes
+  10,000.
 
 ## Not explained yet (not known to be errors)
 

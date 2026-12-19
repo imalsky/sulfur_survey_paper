@@ -1407,7 +1407,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: WORKED. The visit takes its paper's trim, 250 integrations (`targets.toml`; rule in `methods.md` "Data",
     MIRI LRS start of visit). The r1 bound stays 5-100 for every visit.
   - An independent review found the rule applied to one visit only. As one rule, every MIRI visit takes its compared
-    reduction's trim where longer than 144 s: HD 209458b 2000 integrations (Chubb et al. leaf 3), WASP-80b 800
+    reduction's trim where longer than 144 s: HD 209458b 10,000 integrations (Chubb et al.'s compared branch; first
+    read as 2000, see "MIRI pass-bar traces: HD 209458b"), WASP-80b 800
     (Triantafillides et al.'s record; text 200), WASP-39b and HAT-P-12b unchanged. Their refits are owed.
 - **SOSS white-light screen: WASP-107b (1201/8)** [M, `records/reduction_checks/wasp107b_soss_screen/` (the
   scripts); white-light fit of the driver run on `c02a19f`].
@@ -1430,9 +1431,30 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     20 autocorrelation times, at the floor. No ramp: c1 8.8e-4 per day, Rp/R* 0.11871 (+-0.00005), chain 99 times.
     Scatter 388 against 394 ppm. The visit covers 0.28 of the transit (fixed orbit), so a slow curvature and the
     depth are not separable.
-  - Chubb et al.'s leaf 3 ("Linear+exp"): r0 2e-4 to 1.7e-3, r1 0.8 to 170 per day with errors near 60 (free and
+  - Chubb et al.'s branch 2 ("Linear+exp", the netCDF light curves; first read as leaf 3): r0 2e-4 to 1.7e-3,
+    r1 0.8 to 170 per day with errors near 60 (free and
     unconstrained), c1 -9e-4 to 4e-3 per day, by channel. Their model is linear in effect.
   - Verdict: linear baseline, no ramp (small decision, `todo.md`); the pass bar against Chubb et al. checks it.
+- **MIRI pass-bar traces: HD 209458b** [M, `records/reduction_checks/miri_pass_bar_traces/hd209458b/`
+  (`lsq.py`, `cut_scan.log`, `bin692.log`, `rows_692.log`); least-squares refits of our Stage 4 light curves, which
+  reproduce the production emcee depths to 0.78 ppm rms and errors to 1.002; refit on `4aad63e`].
+  - The refit with a 2000-integration cut and no ramp fails: median |r| 0.57, fraction beyond 2 sigma 0.05, error
+    ratio 0.79, slope 0.5.
+  - The compared spectrum (column 3 of the released table, the paper's main result, mean error 92 ppm) is a
+    10,000-integration cut with a linear baseline, not the 2000 cut with an exponential the paper's Fig. 3 labels:
+    a cut scan with a linear baseline puts it at 10,000 on our light curves (median 0.557 at 2000, 0.355 at 8000,
+    0.190 at 10,000, 0.369 at 12,000) and on theirs (0.768, 0.478, 0.275, 0.636); their netCDF light curves cut at
+    10,000 reproduce column 4 to 2.8 ppm; column 3 has none of the error spikes the exponential gives columns 1
+    and 2 [I: the branch identity is inferred; their ARCiS `obs001` file would confirm it].
+  - With only the cut changed to 10,000: median 0.251, none beyond 2 sigma, error ratio 0.994, slope 0.84.
+    Their t0, a/R* and limb darkening each move the bins by under 0.08 of the bar's error; their exponential with
+    their r1 gives 0.637.
+  - The one bin beyond 2 sigma, 6.92 um (-2.36), is half masked by our column rule (rows 351-353 of its 6); at the
+    10,000 cut it is -1.91, a 0.09 margin.
+  - Our fixed catalogue t0 is 110 s earlier than our white light prefers (Chubb's is 23 s from that fit); it moves
+    every depth by +326 ppm and bins by 7 ppm rms, which the bar's offset removes. Kept (the orbit is held from
+    `reduction_params.csv` for every partial transit).
+  - Verdict: the visit takes the 10,000 cut (`targets.toml`; small decision, `todo.md`); refit owed.
 - **MIRI pass-bar traces: WASP-80b and HAT-P-12b** [M, `records/reduction_checks/miri_pass_bar_traces/`
   (`results_*.csv` with per-bin `_bins.csv`, `decompose.log`, `h12_map_alt.log`, the scripts); our Stage 4 `pub`
   light curves refitted with Eureka! Stage 5, one change at a time, production seeds and walkers, statistics from
