@@ -1459,6 +1459,26 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     reference's method is not published. Decided by the maintainer: WASP-80b is accepted on that cause, with no GP
     added (one method for every planet); HAT-P-12b is compared with both CASCADe and TEATRO, and is accepted if it
     passes against TEATRO (as HD 189733b F444W against Fu et al. 2024).
+  - HAT-P-12b against TEATRO [M, `records/reduction_checks/miri_pass_bar_traces/hatp12b_teatro/`; reference
+    `data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_TEATRO.csv`, TEATRO's own 23 whole-row bins,
+    whose centres sit on our current wavelength map, not specwcs_0006]. With our production ramp: offset 222 ppm,
+    median |resid| 0.562 (limit 0.5), none beyond 2 sigma, error ratio 1.15, slope +51 ppm/um (2.0 scaled errors).
+    It fails the median only. Against CASCADe: median 0.583 and slope +121 (3.5). CASCADe against TEATRO, with no
+    fit: median 0.617, slope -80 (2.9). The two published reductions fail each other's bar.
+  - The CASCADe slope is the start of the visit. Our light curves sit 2000-4200 ppm below the late baseline in
+    integrations 6-50 redward of 6 um; our exponential ramp absorbs it, and its effect on the depths has a slope of
+    +230 ppm/um. CASCADe's and TEATRO's documented recipe on WASP-107b MIRI (Dyrek et al.: a cut of 1.3-1.4 h and
+    no exponential) applied to ours, a cut of 200 integrations with no ramp, brings the slope against CASCADe to
+    +2.7 (0.09). But that fit still fails CASCADe on the median (0.564), is worse against TEATRO (-75, 2.1), has no
+    stated source for this visit, and leaves the first 50 kept integrations 400-1000 ppm low red of 7.5 um. With
+    no ramp the slope against CASCADe moves about 40 ppm/um per 50 integrations of cut, with no plateau.
+  - Smaller pieces (ppm/um): Stagger limb darkening -6.6, TEATRO's NIRSpec orbit +3.3, a quadratic time term +6.3,
+    position and width -1.3; free limb darkening -37.5.
+  - The public timing-control files of this visit (arXiv:2610.19328) use our exponential form (cut 50, expramp,
+    r1 U(1, 150)); they hold white light only.
+  - Verdict: the slope against CASCADe is a difference of the start-of-visit model, inferred from the same group's
+    WASP-107b recipe, not stated for this visit; no error found in either reduction. It fails against both
+    references on the median, so it goes to the maintainer (`todo.md`).
 - **MIRI: fits of the published light curves** (WASP-39b, 2783/1, Zenodo 10055845, Powell et al. 2024)
   [M, `records/reduction_checks/baseline_miri/`: `run_fit.py`, `compare_spectrum.py`, `bic_white.py`, `steps.log`,
   `compare_spectrum_lsq.log`; least squares only, no sampling]. The record holds its Eureka! light curves as

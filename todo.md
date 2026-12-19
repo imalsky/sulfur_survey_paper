@@ -5,7 +5,10 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-None open.
+1. **HAT-P-12b MIRI fails against both published spectra, on the median only against TEATRO** (0.56 against 0.5;
+   CASCADe 0.58 and a slope of 3.5 errors). The two published reductions fail each other too (0.62). The slope is
+   the start-of-visit model (`notes.md` "MIRI pass-bar traces"). Accept it on the traced cause (recommended), adopt
+   a 1.3 h cut with no ramp (no source for this visit, and it still fails), or leave the visit out?
 
 ## Small decisions taken, for review
 
