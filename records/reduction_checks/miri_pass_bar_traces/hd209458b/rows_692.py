@@ -1,6 +1,6 @@
 """Per detector row 6.55-7.30 um of our Stage 4 spectra (integrations 10000 on): point-to-point rms, masked count, sky. Shows rows 351-353 masked (static-flag column rule, S4 mask_columns)."""
 import xarray as xr, numpy as np
-p='/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/HD209458b_MIRI_LRS/mirimage/Stage4_pub/S4_2026-12-18_hd209458b_miri_lrs_mirimage_run1/ap5_bg11/S4_hd209458b_miri_lrs_mirimage_ap5_bg11_SpecData.h5'
+p="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/HD209458b_MIRI_LRS/mirimage/Stage4_pub/S4_2026-12-18_hd209458b_miri_lrs_mirimage_run1/ap5_bg11/S4_hd209458b_miri_lrs_mirimage_ap5_bg11_SpecData.h5"
 ds=xr.open_dataset(p)
 w=ds.wave_1d.values; x=ds.x.values
 sel=np.flatnonzero((w>6.55)&(w<7.30))
