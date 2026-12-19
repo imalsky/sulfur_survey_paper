@@ -1472,6 +1472,13 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     +2.7 (0.09). But that fit still fails CASCADe on the median (0.564), is worse against TEATRO (-75, 2.1), has no
     stated source for this visit, and leaves the first 50 kept integrations 400-1000 ppm low red of 7.5 um. With
     no ramp the slope against CASCADe moves about 40 ppm/um per 50 integrations of cut, with no plateau.
+  - The median is the start of the visit too [M, `start_treatment_spread.py`]. The pass bar applied between our own
+    spectra from the same light curves, differing only in the start-of-visit treatment: ramp with 6 integrations cut
+    against 200 cut with no ramp, median 1.03; cuts of 100 against 200, 0.25; 200 against 300, 0.34; 150 against 250,
+    0.39. Limb darkening (0.04) and a quadratic term (0.06) barely move it. So any unstated difference in how the
+    settling is handled moves bins by 0.25 to 1 of the bar's error, the two published reductions (which handle it
+    differently) fail each other at 0.62, and ours sits between them (0.56 and 0.58). No error found in either
+    published reduction or in ours: the visit's spectrum is uncertain at this level from the settling alone.
   - Smaller pieces (ppm/um): Stagger limb darkening -6.6, TEATRO's NIRSpec orbit +3.3, a quadratic time term +6.3,
     position and width -1.3; free limb darkening -37.5.
   - The public timing-control files of this visit (arXiv:2610.19328) use our exponential form (cut 50, expramp,
