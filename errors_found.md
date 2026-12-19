@@ -632,6 +632,11 @@ issue trackers"; not re-read].
   the depths themselves show they are: Table 3 minus Table 4 over the 3.89-3.95 um overlap is +2 +- 40 ppm [M,
   `records/reduction_checks/GJ3470b_checks/f322w2_slope/logs/s0_tables.log`]. The stellar parameters used for the
   limb darkening are cited as Kosiarek et al. 2019 in one place and Awiphan et al. 2016 in another.
+- **Also, F444W (no effect on the published spectrum):** App. B.2 lists the orbital period twice and leaves out
+  the inclination. Their Eureka! fit file holds an orbit (a/R* 13.495, i 88.47, omega 53.65) that differs from
+  Table 2 (14.05, 88.7, 347) with the same e cos omega, perhaps a best-fit point rather than the medians; it moves
+  the slope against ours by -0.2 ppm/um. Their limb-darkening file holds its end rows constant [M,
+  `records/reduction_checks/GJ3470b_checks/f444w_slope/logs/summary.log`].
 - **How big:** 163 ppm, a constant.
 - **Changes a result?** No: a constant offset, removed by any comparison or retrieval that fits one; a user who
   applies the offset again from the text shifts F322W2 by 163 ppm against F444W.

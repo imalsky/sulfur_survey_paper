@@ -1262,6 +1262,24 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     our limb darkening 3.41. In our recipe the two choices cancel on F444W and not on F322W2.
   - Their record: text quadratic, files linear (`errors_found.md` item 11).
   - Verdict: traced to two stated choices of theirs; open, `todo.md` "Decisions for you".
+- **GJ 3470b F444W slope trace** [M, `records/reduction_checks/GJ3470b_checks/f444w_slope/` (`logs/summary.log`,
+  the scripts); least-squares refits of our 72 Stage 4 pub light curves with the production errors held, which
+  reproduce production to 1.46 ppm rms; products of the refit on `66d4a26`]. Against Beatty et al. 2024 Table 4
+  the visit fails only the slope: +86.8 ppm/um, 4.28 scaled errors; median 0.33, none beyond 2 sigma, ratio 1.04.
+  - Slope by step (ppm/um, scaled errors): ours +87.2 (4.29); their Kurucz ATLAS9 limb darkening (Zenodo file,
+    Kipping q) +40.1 (2.03, passes); their Table 2 orbit +88.1 (4.33); their Eureka! fit-file orbit +87.0 (4.28);
+    their trim of 150 integrations +98.6 (4.93); trace position and width terms +87.2; bins identical. Their whole
+    Pegasus recipe +50.0 (2.59) with the trim, +23.5 (1.11) without; their Eureka! recipe +51.2 (2.65).
+  - Our data prefer our limb darkening weakly: summed chi-square 38.5 lower, 53 of 72 channels; freeing the
+    coefficients lowers it by 110 for 144 parameters. Free coefficients give +46.3 (1.99).
+  - The slope moves by -16 to +59 with the start trim (0-300 integrations) and by +89 with a quadratic trend, which
+    the data and the paper reject (BIC +429 over 72 channels). A ramp of +90 to +200 ppm in the first 90
+    integrations at 3.90-4.60 um is not the cause (trimming it raises the slope).
+  - Their record: the fit-file orbit (a/R* 13.495, i 88.47, omega 53.65) differs from Table 2 (14.05, 88.7, 347)
+    with the same e cos omega, perhaps a best-fit point; their limb-darkening file clamps its end rows (no effect
+    here); App. B.2 lists the period twice and leaves out inclination (`errors_found.md` item 30).
+  - Verdict: traced to their limb darkening; the remainder (1.1-2.6 scaled errors) is not significant. Joins the
+    F322W2 decision in `todo.md`.
 - **GJ 3470b F322W2 slope trace** [M, `records/reduction_checks/GJ3470b_checks/f322w2_slope/` (`logs/summary.log`,
   the scripts); least-squares refits of our 100 Stage 4 pub light curves with the production errors held; refit on
   `34ffc2e`]. Against Beatty et al. 2024 Table 3 (Pegasus) the refit fails only the slope: +66.6 ppm/um, 8.0 scaled
