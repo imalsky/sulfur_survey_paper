@@ -66,7 +66,7 @@ CLEARED_STEP_KEYS = {"bmjd", "max_sigma", "source"}
 STEP_PRIOR = 0.1  # uniform prior bound on the fractional flux step of a tilt event
 # An integration whose Stage 4 error falls below this fraction of its channel's median error, in any channel, has a
 # broken ramp fit: a whole-frame jump that leaves one group gives a near-zero error, and that point then takes up to
-# 1e8 times the weight of the others (WASP-107b SOSS integration 443; notes "Integrations with near-zero errors").
+# 1e8 times the weight of the others (WASP-107b SOSS integration 443; notes "SOSS pass-bar trace: WASP-107b").
 # Across every visit on disk no other integration goes below 0.908 of its channel's median.
 LOW_ERROR_FRAC = 0.5
 MAX_LOW_ERROR_INTEGRATIONS = 3  # more than this is not a single bad frame: refused, to be looked at
@@ -583,10 +583,13 @@ def low_error_integrations(topdir: Path, det: str) -> list[int]:
     low: set[int] = set()
     for variant in ("sci", "pub"):
         if not (topdir / det / f"Stage4_{variant}").is_dir():
+            print(f"{det}: no Stage4_{variant} grid to check for near-zero errors", flush=True)
             continue
         with h5py.File(lc_file(topdir, det, variant), "r") as f:
-            errs = [np.atleast_2d(np.asarray(f["err"][:], dtype=np.float64)),
-                    np.atleast_2d(np.asarray(f["err_white"][:], dtype=np.float64))]
+            # A point Eureka! masked (every column of its bin bad) has an error of 0 and is left out of the fit
+            # anyway, so it is not a broken ramp fit.
+            errs = [np.where(np.atleast_2d(f[m][:]) != 0, np.nan, np.atleast_2d(np.asarray(f[e][:], dtype=np.float64)))
+                    for e, m in (("err", "mask"), ("err_white", "mask_white"))]
         for e in errs:
             ratio = e / np.nanmedian(e, axis=1, keepdims=True)
             low.update(int(i) for i in np.flatnonzero(np.any(ratio < LOW_ERROR_FRAC, axis=0)))

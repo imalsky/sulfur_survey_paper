@@ -1506,6 +1506,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     the white light, is under 0.5 of its channel's median is removed from the white fit and both grids, listed in
     `orbit.json` `low_error_integrations`; more than 3 such integrations stop the visit. The remaining slope is the
     limb-darkening cause already seen on WASP-166b; the visit is refitted on `5105675`.
+  - One independent review: correct; the axes, the 0-based counting `manual_clip` uses and the margin were checked
+    by runs. Its one caveat is taken: a point Eureka! masked has an error of 0 and is now left out of the rule, so
+    a fully masked bin cannot remove an integration (same result on every visit: only integration 443).
 - **MIRI: HD 209458b ramp** [M, `records/reduction_checks/miri_hd209458b_ramp/` (white-light logs of two
   variants on the 2000-integration cut, code of 87bbd8c); Chubb et al.'s record, Zenodo 20089901]. With the ramp
   and r1 bounded at 5-100 per day the white fit stops: r1 5.26 at its lower bound.
