@@ -1712,8 +1712,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   `records/reduction_checks/raw_injection/`: `inject_uncal.py`, `cut_uncal.py`, `make_tables.py`, `proof.py`,
   `compare_injection.py`, the launchers, `logs/`, `results/`; the new modes in the entries below]. A
   wavelength-dependent change of transit depth is multiplied into the trace rows of the raw ramps (after undoing the
-  superbias, the background and the
-  non-linearity, then putting them back), and the visit is reduced again from raw data in a copy of the driver.
+  superbias, the background and the non-linearity, then putting them back), and the visit is reduced again from raw data
+  in a copy of the driver.
   - Stage 1 proof (WASP-166b, the rates of a cut-out): recovered over intended 1.000167 +- 0.000046 for a 1 %
     change over 1253 columns, 1.0012 +- 0.0015 at 200 ppm, 0.9994 +- 0.0012 on a shifted ingress; pixels off
     the trace and the data-quality flags do not change (`logs/proof.log`, `logs/ingress.log`).
