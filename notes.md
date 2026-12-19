@@ -18,9 +18,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   NRS2 fail only the slope check; each slope is assigned to stated choices, and both are used (decided).
   WASP-94Ab (a known-answer check, not in the sample) stopped at its chain floor; every visit gets a longer
   chain at the next refit (decided).
-- Reductions, other modes, through the driver: WASP-39b NIRCam F322W2 and MIRI LRS pass the bar (MIRI under
-  the per-visit ramp rule and the chain floor on depth and orbit); HAT-P-12b SOSS order 1 is accepted on its
-  assigned slope. The other test visits are running ("NIRCam pilot", "MIRI pilot", "SOSS replica").
+- Reductions, other modes, through the driver on the limb-darkening step repair: WASP-39b NIRCam F322W2 and MIRI
+  LRS and WASP-107b F444W pass the bar. Accepted on a traced cause: WASP-80b F444W (against the paper's other
+  reduction), WASP-80b MIRI (the published fit's Gaussian process), HAT-P-12b MIRI (the start-of-visit settling,
+  "MIRI pass-bar traces") and HAT-P-12b SOSS order 1 (its assigned slope). The other visits are running.
   PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
