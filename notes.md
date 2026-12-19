@@ -22,6 +22,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   LRS and WASP-107b F444W pass the bar. Accepted on a traced cause: WASP-80b F444W (against the paper's other
   reduction), WASP-80b MIRI (the published fit's Gaussian process), HAT-P-12b MIRI (the start-of-visit settling,
   "MIRI pass-bar traces") and HAT-P-12b SOSS order 1 (its assigned slope). The other visits are running.
+  WASP-107b SOSS: its committed spectra carried one integration with near-zero errors and are wrong until its
+  refit on `5105675` lands ("SOSS pass-bar trace: WASP-107b").
   PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
@@ -1300,6 +1302,23 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: explained, a stated difference of choice (their shifted limb darkening and fleck spots). Accepted as
     HD 189733b F444W was: it passes against the paper's other reduction of the same visit
     (`data/inhouse_reductions/accepted_comparisons.csv`; small decision, `todo.md`).
+- **HD 209458b F444W error-ratio trace** [M, `records/reduction_checks/HD209458b_checks/f444w_errors/`
+  (`decompose.log`, `ld_posterior.log`, `scatter_vs_maguire.log`); against Xue et al. 2024, Zenodo 10557924].
+  - The refit fails only the error ratio: ours are 0.66 of the published errors (limit 0.7); median 0.13, no bin
+    beyond 2 sigma, slope 0.29. The ratio is 0.61-0.68 in every bin, so the wavelength-map shift
+    (`errors_found.md` item 21) is not its cause. The reference errors match their record exactly.
+  - Our errors are right for our data: scatter per integration 982 ppm against 680 ppm photon noise, and our fitted
+    `scatter_mult` (median 1.447) matches scatter over photon noise (1.456). A second Eureka! reduction of this
+    visit (Zenodo 22896242) has the same scatter, 0.994 of ours over 17 channels. Least-squares and emcee refits
+    reproduce our errors to 1-2 %. Their trim and orbit change them by 1.006; correlated noise (beta median 1.15)
+    is applied by neither reduction.
+  - Their stated fit frees quadratic limb darkening (Kipping q1, q2). Emcee with it free, channels 0, 12, 24:
+    errors wider by 1.11-1.14, ratio 0.74-0.75 (passes); depths move -9.7 to +5.9 ppm. A factor of 1.34 is left.
+  - Why the rest points to their fit: their SPARTA errors are 0.897 of their Eureka! errors, still 1.36 of ours,
+    while their SPARTA drops channels with scatter above 1.35 times photon noise, below our 1.45; their light
+    curves and fit files are not in the record. No error found in their record or ours.
+  - Verdict: INCONCLUSIVE on the last factor of 1.34; the stated free limb darkening brings it over the limit.
+    All 25 channels are being run with free limb darkening (`ld_posterior.py all`).
 - **HD 189733b F444W slope trace** [M, `records/reduction_checks/HD189733b_checks/f444w_slope/`: `fitlib.py`,
   `s1_baseline.py` to `s9_bg.py`, `s4run.py`, `run_s4.sh`, `logs/`]. The pass bar's only failure against Zhang et
   al. 2025: slope of ours minus theirs -48.3 +- 8.5 ppm/um with the scaled error (5.7 errors; 1.7 with the unscaled
@@ -1462,6 +1481,31 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: INCONCLUSIVE on the cause (a bright region at the limb, or correlated noise). No tilt event or spot
     window applies. Decided by the maintainer: the step is kept as Krishnamurthy et al. keep it, through a
     per-visit `screen_cleared` record (largest score 8.0), and the visit is refitted.
+- **SOSS pass-bar trace: WASP-107b (1201/8); integrations with near-zero errors** [M,
+  `records/reduction_checks/WASP-107b_checks/soss_bar/` (`fitlib.py`, `s1`-`s7`, `logs/`); products of `f95bd2e`;
+  least-squares refits that reproduce every production depth to 3.2 ppm].
+  - The refit failed badly: order 1 median 1.01, 26 % of bins beyond 2 sigma; order 2 median 2.41, 63 %.
+  - Main cause: integration 443 (0-based, 0.2 h after mid-transit). In the raw ramps every pixel jumps by a median
+    1779 DN between groups 1 and 2 (other group steps about 47 DN); exoTEDRF's first-pass flags hold 523,733 of
+    524,288 pixels there (about 21,700 elsewhere). Its Stage 3 errors are 0 in 510 (order 1) and 726 (order 2)
+    columns and near zero in most others, with ordinary fluxes. [I] Only group 1 survives the jump flags, and a
+    one-group ramp fit returns a near-zero error.
+  - Eureka! 1.4 masks an error of exactly 0, but an error of 1e-4 of the median gives that point about 1e8 times
+    the normal weight; `scatter_mult` multiplies the errors and cannot dilute it. 13 order-1 and 8 order-2 compared
+    bins were 400-4100 ppm too deep, and the weighted offset pushed every other bin by about -100 and -200 ppm.
+    The science grids had the same defect, so the R100 files of this visit were wrong.
+  - No other visit on disk has such an integration: over every Stage 4 light curve of every mode, the smallest
+    error is at least 0.908 of its channel's median; WASP-107b SOSS reaches 0
+    (`all_visits_error_floor.py`, `logs/all_visits_error_floor.log` there); the driver now records it per visit.
+  - Without it, by least squares: order 1 median 0.51, 0 % beyond 2 sigma, slope 6.5 scaled errors; order 2 0.54,
+    0 %, slope 3.1. With their free limb darkening as well: 0.42 and 0.44, slopes 1.7 and 0.0, both pass. Their
+    orbit (Table 1) and their lack of detrending each move the order-1 slope by under 1 scaled error. Masking the
+    second-contact dip and the third-contact bump makes the match worse (order 1 0.61, slope 7.3). The reference
+    file is right (units, orders, bins).
+  - Verdict: WORKED. One rule for every visit (`5105675`): an integration whose Stage 4 error, in any channel or
+    the white light, is under 0.5 of its channel's median is removed from the white fit and both grids, listed in
+    `orbit.json` `low_error_integrations`; more than 3 such integrations stop the visit. The remaining slope is the
+    limb-darkening cause already seen on WASP-166b; the visit is refitted on `5105675`.
 - **MIRI: HD 209458b ramp** [M, `records/reduction_checks/miri_hd209458b_ramp/` (white-light logs of two
   variants on the 2000-integration cut, code of 87bbd8c); Chubb et al.'s record, Zenodo 20089901]. With the ramp
   and r1 bounded at 5-100 per day the white fit stops: r1 5.26 at its lower bound.

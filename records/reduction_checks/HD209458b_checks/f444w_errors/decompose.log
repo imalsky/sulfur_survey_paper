@@ -1,0 +1,14 @@
+channels 25; integrations kept: ours 6667, Xue 6117
+median ratio production/published 0.660; blue half (ch<12) 0.658, red half 0.666; min 0.614 max 0.682
+per integration (4.09 s): median rms 982 ppm, photon 680 ppm, Eureka! err 685 ppm; rms/photon 1.456, Eureka! err/photon 1.008, rms/Eureka! err 1.444; production scatter_mult 1.447; |sky|/flux 9.65e-04; columns per bin 37
+LSQ fixed LD, our clip: median err / production err 1.006
+factor steps (median over channels of the ratio of LSQ errors):
+  trim 990 + Xue orbit (fixed LD) / ours: 1.006
+  free LD / fixed LD (our clip): 1.273
+  free LD + trim 990 + Xue orbit / ours: 1.270
+error ratio against published if our errors had each choice (median of e_prod * step / e_pub):
+  trim only: 0.665
+  free LD only: 0.842
+  both: 0.839
+beta (max over [8, 15, 30, 60, 120] integrations): median 1.150, range 1.002-1.467; with free LD residuals median 1.123
+free-LD fits: q1 median 0.036, q2 median 0.000 (q2 on its 0 bound in 18 of 25 channels): the Jacobian error is not the posterior width there

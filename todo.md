@@ -38,6 +38,9 @@ results and review findings in `notes.md`.
    (median 0.55, 2 of 25 bins beyond 2 sigma, slope 3.4); rows in `accepted_comparisons.csv` (9601f16).
 8. WASP-80b MIRI runs 12000 steps: one channel's depth chain stayed just under the 20-autocorrelation-time floor
    at 9000.
+9. Any integration whose error collapses to near zero (under 0.5 of its channel's median) is removed for every
+   visit, and more than 3 stop the visit (5105675). Only WASP-107b SOSS integration 443 is affected: a whole-frame
+   jump that biased bins by up to 4100 ppm (notes "SOSS pass-bar trace: WASP-107b"). Its refit is running.
 
 
 ## Work

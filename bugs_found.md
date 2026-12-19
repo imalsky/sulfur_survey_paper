@@ -33,6 +33,14 @@
 
 ## Driver and spec builder: fixed
 
+- **No guard against an integration with a near-zero error** [M, CONFIRMED by a run]
+  - **What:** a whole-frame jump in WASP-107b SOSS integration 443 left near-zero errors after exoTEDRF's Stages
+    1-3. Eureka! 1.4 Stage 5 gives such a point an enormous weight, and the driver passed it on unchecked.
+  - **Changes a result?** Yes, for this visit only: 13 order-1 and 8 order-2 compared bins were 400-4100 ppm too
+    deep and the R100 spectra of the visit were wrong. No other visit on disk has such an integration.
+  - **Fixed:** `5105675` removes any integration under 0.5 of its channel's median error, and stops a visit with
+    more than 3 (`notes.md` "SOSS pass-bar trace: WASP-107b"). The visit is refitted.
+
 - **A fixed-orbit visit had no white-light fit** [M, CONFIRMED by a run]
   - **What:** Eureka! 1.4 runs the white-light fit only when some parameter of the parameter file is
     'white_free' or 'white_fixed' (`eureka/S5_lightcurve_fitting/s5_fit.py`, the `meta.whitep` loop). The driver's
