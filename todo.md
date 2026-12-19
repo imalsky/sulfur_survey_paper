@@ -34,6 +34,12 @@ results and review findings in `notes.md`.
    agreement with their other reductions, as HD 189733b F444W with Fu et al. (recommended), or leave NRS2 out?
    (`notes.md` "HAT-P-1b NRS2 slope trace")
 
+5. **WASP-107b SOSS, refitted without its bad integration, fails on limb darkening only.** Against Krishnamurthy
+   et al.: order 1 median 0.52 (limit 0.5) and slope 6.4 scaled errors; order 2 median 0.52, slope 2.9. With their
+   free limb darkening both orders pass (0.42 and 0.44; slopes 1.7 and 0.0); their orbit and detrending move it
+   under 1 scaled error. The same cause as decision 1 and WASP-166b. Accept on it, keeping MPS-ATLAS fixed
+   (recommended), or leave the visit out? (`notes.md` "SOSS pass-bar trace: WASP-107b")
+
 ## Small decisions taken, for review
 
 1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: the compared branch of Chubb et al. fits
@@ -54,8 +60,8 @@ results and review findings in `notes.md`.
 8. WASP-80b MIRI runs 12000 steps: one channel's depth chain stayed just under the 20-autocorrelation-time floor
    at 9000.
 9. Any integration whose error collapses to near zero (under 0.5 of its channel's median) is removed for every
-   visit, and more than 3 stop the visit (5105675). Only WASP-107b SOSS integration 443 is affected: a whole-frame
-   jump that biased bins by up to 4100 ppm (notes "SOSS pass-bar trace: WASP-107b"). Its refit is running.
+   visit, and more than 3 stop the visit (5105675, 8834282). Only WASP-107b SOSS integration 443 is affected: a
+   whole-frame jump that biased bins by up to 4100 ppm (notes "SOSS pass-bar trace: WASP-107b").
 10. WASP-80b F322W2 is accepted on its traced cause, as WASP-80b F444W was: the slope against the paper's Eureka!
     table (7.3 scaled errors) is their shifted limb darkening (with it, 1.1), and against their fiducial Pegasus
     spectrum it passes (2.6) (notes "WASP-80b F322W2 slope trace").

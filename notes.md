@@ -26,8 +26,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   "MIRI pass-bar traces"), HAT-P-12b SOSS order 1 (its assigned slope) and HD 189733b F444W (agreement with Fu et
   al. 2024). HD 209458b MIRI passes on its 10,000-integration cut (median 0.26, slope 0.87) while still holding the
   stale mid-transit (`bugs_found.md`; decision in `todo.md`). The other visits are running.
-  WASP-107b SOSS: its committed spectra carried one integration with near-zero errors and are wrong until its
-  refit on `5105675` lands ("SOSS pass-bar trace: WASP-107b").
+  WASP-107b SOSS, refitted without its one integration with near-zero errors, fails only on its limb-darkening
+  cause ("SOSS pass-bar trace: WASP-107b"; decision in `todo.md`).
   PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
@@ -1567,6 +1567,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     the white light, is under 0.5 of its channel's median is removed from the white fit and both grids, listed in
     `orbit.json` `low_error_integrations`; more than 3 such integrations stop the visit. The remaining slope is the
     limb-darkening cause already seen on WASP-166b; the visit is refitted on `5105675`.
+  - Refit on `5105675` (integration 443 removed in both orders, `orbit.json`; the second-contact step still clears
+    at 7.74 against its listed 8.0): order 1 median 0.52, none beyond 2 sigma, ratio 0.94, slope +50.6 ppm/um, 6.43
+    scaled errors; order 2 median 0.52, none beyond 2 sigma, ratio 0.93, slope 2.89. As the refits predicted, it
+    fails only on the limb-darkening cause (with their free limb darkening: 0.42 and 0.44, slopes 1.7 and 0.0).
   - One independent review: correct; the axes, the 0-based counting `manual_clip` uses and the margin were checked
     by runs. Its one caveat is taken: a point Eureka! masked has an error of 0 and is now left out of the rule, so
     a fully masked bin cannot remove an integration (same result on every visit: only integration 443).
