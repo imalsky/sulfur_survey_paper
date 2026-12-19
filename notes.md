@@ -21,14 +21,18 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - Reductions, other modes, through the driver on the limb-darkening step repair: WASP-39b NIRCam F322W2 and MIRI
   LRS, WASP-107b F444W and TOI-1130b SOSS order 1 (median 0.27, ratio 1.38, slope 0.33; order 2 has no published
   spectrum with enough bins) pass the bar, and so does HD 209458b F322W2 against Xue et al. re-placed on our
-  columns (median 0.21, ratio 0.71, slope 2.79; refit on `66d4a26`). Accepted on a traced cause: WASP-80b F444W (against the paper's other
+  columns (median 0.21, ratio 0.71, slope 2.79; refit on `66d4a26`). Accepted on a traced cause: WASP-80b F444W
+  (against the paper's other
   reduction), WASP-80b MIRI (the published fit's Gaussian process; refit at 12000 steps: median 0.64, one bin at
   -2.2 sigma), HAT-P-12b MIRI (the start-of-visit settling,
   "MIRI pass-bar traces"), HAT-P-12b SOSS order 1 (its assigned slope) and HD 189733b F444W (agreement with Fu et
-  al. 2024). HD 209458b MIRI passes on its 10,000-integration cut (median 0.26, slope 0.87) while still holding the
-  stale mid-transit (`bugs_found.md`; decision in `todo.md`). The other visits are running.
-  WASP-107b SOSS, refitted without its one integration with near-zero errors, fails only on its limb-darkening
-  cause ("SOSS pass-bar trace: WASP-107b"; decision in `todo.md`).
+  al. 2024). Accepted by the maintainer on their traced causes (`accepted_comparisons.csv`): GJ 3470b F322W2 and
+  F444W, WASP-107b F322W2, WASP-107b SOSS (all limb darkening; MPS-ATLAS kept for every planet), HD 209458b F444W
+  (the published fit's free limb darkening), HAT-P-1b NRS2 (agreement with the paper's other two reductions),
+  WASP-107b MIRI (the paper's own Stage 1 choices) and WASP-107b G395H NRS1 (stated limb darkening); WASP-107b
+  G395H NRS2 is left out (`not_compared`) until TEATRO's spectrum or the authors settle it. HD 209458b MIRI passed
+  on its 10,000-integration cut (median 0.26, slope 0.87) with the stale catalogue mid-transit; it now holds the
+  mid-transit of our NIRCam fits (decided) and is refitted. The other visits are running.
   PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
@@ -1249,7 +1253,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Not run: the other channels and the pass bar. From the channel's 9.5 min, Stage 5 takes about 30 min
     (science, 25 bins) and 50 min (published grid, 56 bins) on 12 CPUs at 6,000 steps [E].
   - Verdict: inconclusive. How to treat a white-light ramp fit whose baseline and ramp do not converge is a
-    decision (`todo.md` "Decisions for you").
+    decision; the visit was later accepted on its slope (`accepted_comparisons.csv`).
 - **WASP-107b F322W2 slope trace** [M, `records/reduction_checks/WASP-107b_checks/f322w2_slope/` (`logs/summary.log`,
   `s_followup*.py`); least-squares refits of our 100 Stage 4 pub light curves with production errors held, which
   reproduce production to 1.2 ppm rms; refit on `34ffc2e`]. Against Welbanks et al. 2024's fiducial Eureka!
@@ -1266,7 +1270,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - F444W (passes, 0.47): their recipe as quadratic reproduces their table (0.96), as linear 2.72; quadratic with
     our limb darkening 3.41. In our recipe the two choices cancel on F444W and not on F322W2.
   - Their record: text quadratic, files linear (`errors_found.md` item 11).
-  - Verdict: traced to two stated choices of theirs; open, `todo.md` "Decisions for you".
+  - Verdict: traced to two stated choices of theirs; accepted by the maintainer (`accepted_comparisons.csv`).
 - **HAT-P-1b NRS2 slope trace** [M, `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/` (`fitlib.py`, `s0`-`s6`,
   `logs/`); least-squares refits of our 65 Stage 4 pub light curves that reproduce production to 1.6 ppm rms;
   products of the refit on `66d4a26`]. Against Ashtari et al. 2026's Eureka! spectrum NRS1 passes (slope 0.68)
@@ -1282,7 +1286,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     (3.28). Ours, Tswift and FIREFLy minus their Eureka! each fit a single step best at 4.64-4.66 um, only slightly
     better than a line.
   - Verdict: INCONCLUSIVE on the cause; the tilt belongs to their published Eureka! NRS2 spectrum (Stages 1-4 tuned,
-    no public control files), not to any stated choice or to ours (`errors_found.md` item 31). Decision in `todo.md`.
+    no public control files), not to any stated choice or to ours (`errors_found.md` item 31). Accepted by the
+    maintainer on agreement with their other two reductions (`accepted_comparisons.csv`).
 - **WASP-107b G395H slope trace** [M, `records/reduction_checks/WASP-107b_checks/g395h_slope/` (`fitlib.py`,
   `s0`-`s6`, `summarize.py`; `logs/summary.csv`); a least-squares refit of our Stage 4 pub light curves that
   reproduces production to 2.6 and 3.9 ppm rms; products `34d272c`]. Against Sing et al. 2024's table (FIREFLy; it
@@ -1302,7 +1307,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Not checked: TEATRO's spectrum (not on disk), their Extended Data Table 1 (missing from the saved text),
     FIREFLy's baseline (not stated), other Stagger nodes, Stages 1-3. No error found in their work; their record
     drops the first 3 integrations without saying so, which changes nothing.
-  - Verdict: NRS1 TRACED (stated limb darkening); NRS2 UNEXPLAINED (`todo.md` decision 7).
+  - Verdict: NRS1 TRACED (stated limb darkening), accepted by the maintainer; NRS2 UNEXPLAINED, left out
+    (`targets.toml` `not_compared`) until TEATRO's spectrum or the authors settle it.
 - **WASP-80b F322W2 slope trace** [M, `records/reduction_checks/WASP-80b_checks/f322w2_slope/` (`logs/`, the
   scripts); least-squares refits of our 100 Stage 4 pub light curves that reproduce production to 1.24 ppm rms;
   products of the refit on `8834282`]. Against Triantafillides et al. 2026's Eureka! table (equal to the record's
@@ -1340,7 +1346,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     with the same e cos omega, perhaps a best-fit point; their limb-darkening file clamps its end rows (no effect
     here); App. B.2 lists the period twice and leaves out inclination (`errors_found.md` item 30).
   - Verdict: traced to their limb darkening; the remainder (1.1-2.6 scaled errors) is not significant. Joins the
-    F322W2 decision in `todo.md`.
+    F322W2 acceptance (`accepted_comparisons.csv`).
 - **GJ 3470b F322W2 slope trace** [M, `records/reduction_checks/GJ3470b_checks/f322w2_slope/` (`logs/summary.log`,
   the scripts); least-squares refits of our 100 Stage 4 pub light curves with the production errors held; refit on
   `34ffc2e`]. Against Beatty et al. 2024 Table 3 (Pegasus) the refit fails only the slope: +66.6 ppm/um, 8.0 scaled
@@ -1361,7 +1367,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     every channel; B.2.1 Pegasus linear). A quadratic term on ours moves the slope by +3 to +5 and is rejected by
     BIC (+7.3 white light, +650 over the 100 channels, none preferring it) [M, `logs/s_quad.log`].
   - Their record: App. B.2 says Table 3 is not offset, note G1 and the overlap say it is (`errors_found.md` item 30).
-  - Verdict: open, `todo.md` "Decisions for you".
+  - Verdict: limb darkening for -42 of +67 ppm/um; accepted by the maintainer on that cause
+    (`accepted_comparisons.csv`).
 - **WASP-80b F444W slope trace** [M, `records/reduction_checks/WASP-80b_checks/f444w_slope/` (`report.txt`,
   `fitlib80.py`, `run_cases.py`, `logs/`); least-squares refits of our 73 Stage 4 `pub` light curves, production
   errors held]. The only failed check against Triantafillides et al. 2026 (their Eureka! table): slope +133 +- 32
@@ -1400,7 +1407,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     median 1.14; median ratio 0.656 fixed, 0.753 free (passes; 0.69-0.80, one channel under 0.7); depths move by a
     median -4.6 ppm (-24.9 to +9.4).
   - Verdict: the stated free limb darkening of their fit brings the ratio over the limit; a factor of about 1.34
-    stays unexplained, and the evidence puts it in their fit, not our data. Decision in `todo.md`.
+    stays unexplained, and the evidence puts it in their fit, not our data. Accepted by the maintainer on that
+    cause (`accepted_comparisons.csv`).
 - **HD 189733b F444W slope trace** [M, `records/reduction_checks/HD189733b_checks/f444w_slope/`: `fitlib.py`,
   `s1_baseline.py` to `s9_bg.py`, `s4run.py`, `run_s4.sh`, `logs/`]. The pass bar's only failure against Zhang et
   al. 2025: slope of ours minus theirs -48.3 +- 8.5 ppm/um with the scaled error (5.7 errors; 1.7 with the unscaled
@@ -1648,7 +1656,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Reference grid: the Dyrek reference is rebuilt on the uniform grid its rounded centres allow (step 0.150250 um,
     `make_references.py`); in the fit band only the last two bins change, by one detector row each.
   - Refit on the rebuilt grid (products `34d272c`): median 0.515, 2 of 34 beyond 2 sigma, ratio 0.81, slope 0.54,
-    offset -140 ppm. Fails the median and the 2-sigma fraction (`todo.md` decision 6).
+    offset -140 ppm. Fails the median and the 2-sigma fraction; accepted by the maintainer on the traced cause
+    (`accepted_comparisons.csv`).
   - Verdict: PARTLY EXPLAINED (Stage 1 choices of the paper; a +37 ppm/um tilt open with all of them).
 - **MIRI pass-bar traces: HD 209458b** [M, `records/reduction_checks/miri_pass_bar_traces/hd209458b/`
   (`lsq.py`, `cut_scan.log`, `bin692.log`, `rows_692.log`); least-squares refits of our Stage 4 light curves, which
@@ -1671,8 +1680,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     10,000 cut it is -1.91, a 0.09 margin.
   - Our fixed catalogue t0 is 110 s earlier than our white light prefers (Chubb's is 23 s from that fit); it moves
     every depth by +326 ppm and bins by 7 ppm rms, which the bar's offset removes. Our full NIRCam transits of the
-    planet sit +94 s after the same ephemeris, so the ephemeris is stale (`bugs_found.md`; open, `todo.md`).
-  - Verdict: the visit takes the 10,000 cut (`targets.toml`; small decision, `todo.md`); refit owed.
+    planet sit +94 s after the same ephemeris, so the ephemeris is stale (`bugs_found.md`).
+  - Decided by the maintainer: a partial transit holds the mid-transit of our own full transits of the planet, the
+    weighted mean of the two NIRCam fits, +94.1 +- 1.5 s after the catalogue (`targets.toml`, `bd02473`).
+  - Verdict: the visit takes the 10,000 cut and the NIRCam mid-transit; refit owed.
 - **MIRI pass-bar traces: WASP-80b and HAT-P-12b** [M, `records/reduction_checks/miri_pass_bar_traces/`
   (`results_*.csv` with per-bin `_bins.csv`, `decompose.log`, `h12_map_alt.log`, the scripts); our Stage 4 `pub`
   light curves refitted with Eureka! Stage 5, one change at a time, production seeds and walkers, statistics from

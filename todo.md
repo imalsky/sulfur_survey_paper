@@ -5,54 +5,7 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. **Three NIRCam visits fail only the slope check; all trace mostly to limb darkening.** GJ 3470b F322W2 (8.0
-   scaled errors against Beatty et al.): their Kurucz coefficients explain -42 of +67 ppm/um; +24 +- 8 is not
-   explained (not the baseline form). GJ 3470b F444W (4.3): their coefficients alone remove -47 of +87 and pass
-   (2.0); the rest is not significant. WASP-107b F322W2 (4.5 against Welbanks et al.): their ExoCTK ATLAS
-   coefficients and their quadratic trend each explain about -30 of +54; their recipe passes on our light curves.
-   Our data choose neither limb darkening on WASP-107b and prefer ours on GJ 3470b. MPS-ATLAS against the published
-   grid is now the cause or co-cause on six visits (also WASP-166b, HAT-P-30b NRS2, WASP-80b F444W). Accept all
-   three on the traced cause, keeping MPS-ATLAS for every planet (recommended), or leave them out? (`notes.md`
-   "WASP-107b F322W2 slope trace", "GJ 3470b F322W2 slope trace", "GJ 3470b F444W slope trace")
-
-2. **HD 209458b MIRI (a partial transit) holds a mid-transit time about 100 s early**: the catalogue ephemeris is
-   stale (our two full NIRCam transits sit +94 s after it); every MIRI depth moves by +326 ppm (`bugs_found.md`).
-   Which mid-transit should a partial transit hold: one propagated from our own full-transit fits of the same
-   planet (recommended: measured, +94 s here), or a published current ephemeris? Its refit waits on this.
-
-3. **HD 209458b F444W fails only the error-ratio check: our errors are 0.66 of Xue et al.'s (limit 0.7).** The
-   other three checks pass widely (median 0.13, no bin beyond 2 sigma, slope 0.29). Our errors fit our scatter,
-   which a second Eureka! reduction of the visit matches. Their stated free limb darkening, run on all 25 channels,
-   brings the ratio to 0.75 (passes); a factor of about 1.34 stays unexplained, pointing to their fit (no light
-   curves in their record). Accept on the traced cause (recommended), or leave the visit out? (`notes.md`
-   "HD 209458b F444W error-ratio trace")
-
-4. **HAT-P-1b NRS2 fails only the slope check (4.3 scaled errors) against Ashtari et al.'s Eureka! spectrum; NRS1
-   passes.** No stated choice of theirs moves it (limb darkening, joint orbit, bins). Our NRS2 passes against their
-   other two reductions of the same visit (FIREFLy 0.55, Tswift 0.54), and their Eureka! NRS2 tilts against those
-   two (2.8-3.3), so the tilt sits in their Eureka! reduction, whose Stage 1-4 files are not public. Accept on
-   agreement with their other reductions, as HD 189733b F444W with Fu et al. (recommended), or leave NRS2 out?
-   (`notes.md` "HAT-P-1b NRS2 slope trace")
-
-5. **WASP-107b SOSS, refitted without its bad integration, fails on limb darkening only.** Against Krishnamurthy
-   et al.: order 1 median 0.52 (limit 0.5) and slope 6.4 scaled errors; order 2 median 0.52, slope 2.9. With their
-   free limb darkening both orders pass (0.42 and 0.44; slopes 1.7 and 0.0); their orbit and detrending move it
-   under 1 scaled error. The same cause as decision 1 and WASP-166b. Accept on it, keeping MPS-ATLAS fixed
-   (recommended), or leave the visit out? (`notes.md` "SOSS pass-bar trace: WASP-107b")
-
-6. **WASP-107b MIRI fails narrowly against Dyrek et al.'s Eureka! column**: median 0.52 (limit 0.5) and 2 of 34
-   bins beyond 2 sigma; slope 0.54 and ratio 0.81 pass. Traced in part to the paper's own Stage 1 choices (its
-   custom linearity file, made from this visit's ramps, and its cosmic-ray step), which no other visit can share;
-   with all of them a +37 ppm/um tilt stays unexplained. The paper's own CASCADe and TEATRO reductions fail this
-   bar against its Eureka! column too (0.60, 0.63). Accept on that traced cause (recommended), or leave the visit
-   out? (`notes.md` "MIRI pass-bar traces: WASP-107b")
-
-7. **WASP-107b G395H fails only the slope check on both detectors against Sing et al.'s FIREFLy table** (NRS1 3.65,
-   NRS2 4.48 scaled errors, opposite signs). NRS1 traces to their stated Stagger limb darkening (+9 ppm/um with
-   their recipe, passes). NRS2 is not explained: their recipe leaves +77 to +90 ppm/um; an additive flux difference
-   at the red end or their group-level destriping are candidates that need Stages 1-3. Accept NRS1 on its traced
-   cause and leave NRS2 out until TEATRO's spectrum or the authors settle it (recommended), accept both, or leave
-   the visit out? (`notes.md` "WASP-107b G395H slope trace")
+None open.
 
 ## Small decisions taken, for review
 
@@ -98,7 +51,8 @@ results and review findings in `notes.md`.
 4. **WASP-107b and GJ 3470b (sulfur rule).** Visits proved (`records/planet_selection/visit_plan/visits.csv`);
    GJ 3470 takes GJ 15A as UV proxy. Screens done (WASP-107b breaks the spot rule; GJ 3470b mass, Teq,
    host); start values in
-   `reduction_params.csv`. Left: reductions, specs (GJ 3470b needs a mass row).
+   `reduction_params.csv`. Left: reductions, specs (GJ 3470b needs a mass row; WASP-107b's leaves G395H NRS2
+   out, `not_compared`).
 5. **NIRCam (11 visits), MIRI (5), SOSS (6).** NIRCam and MIRI are in the driver; SOSS is being wired in. Left per
    mode: known-answer visit through the driver (NIRCam F322W2 and MIRI
    passed on WASP-39b), raw-ramp injection test, one outside review,
