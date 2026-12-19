@@ -97,7 +97,9 @@ def residual_screen(run_dir: str, det: str, time_offset: float, cleared: list) -
 
     time_offset is the BMJD that Eureka! subtracted from the table's time axis. Masked points are left out.
     cleared lists steps already inspected and kept, as the compared paper did (targets.toml screen_cleared): a
-    step within SCREEN_WINDOW integrations of a listed time and no larger than its max_sigma passes.
+    step within SCREEN_WINDOW integrations of a listed time and no larger than its max_sigma passes, and the
+    statistic it raises (2 SCREEN_WINDOW either side, as in tilt_screen) is set aside before the next largest
+    step is screened.
     """
     found = glob.glob(os.path.join(run_dir, "S5_*_Table_Save_white.txt"))
     if len(found) != 1:
@@ -106,16 +108,24 @@ def residual_screen(run_dir: str, det: str, time_offset: float, cleared: list) -
     resid = np.ma.filled(np.ma.asarray(table["lcdata"] - table["model"], dtype=np.float64), np.nan)
     kept = np.flatnonzero(np.isfinite(resid))
     sigma = step_sigma(resid[kept])
-    i = int(np.nanargmax(sigma))
-    t_bmjd = float(table["time"][kept[i]]) + time_offset
+    t_kept = np.asarray(table["time"], dtype=np.float64)[kept] + time_offset
     cadence = float(np.median(np.diff(np.asarray(table["time"], dtype=np.float64))))
-    match = [c for c in cleared if abs(t_bmjd - c["bmjd"]) <= SCREEN_WINDOW * cadence and sigma[i] <= c["max_sigma"]]
-    if sigma[i] > RESIDUAL_SIGMA and not match:
-        raise ValueError(f"{det}: the white-light residuals step by {sigma[i]:.1f} sigma at BMJD {t_bmjd:.5f} "
+    i_all = int(np.nanargmax(sigma))
+    unlisted = sigma.copy()
+    cleared_sigma = []
+    for c in cleared:
+        near = np.abs(t_kept - c["bmjd"]) <= SCREEN_WINDOW * cadence
+        if near.any() and np.nanmax(sigma[near], initial=0.0) <= c["max_sigma"]:
+            cleared_sigma.append(float(np.nanmax(sigma[near], initial=0.0)))
+            unlisted[np.abs(t_kept - c["bmjd"]) <= 2 * SCREEN_WINDOW * cadence] = np.nan
+    i = int(np.nanargmax(unlisted))
+    if unlisted[i] > RESIDUAL_SIGMA:
+        raise ValueError(f"{det}: the white-light residuals step by {unlisted[i]:.1f} sigma at BMJD {t_kept[i]:.5f} "
                          f"(limit {RESIDUAL_SIGMA}). Look at the light curve there; if it is a tilt event, add it "
                          f"to tilt_events in targets.toml with its source")
-    return {"largest_sigma": float(sigma[i]), "t_bmjd": t_bmjd, "masked_points": int(resid.size - kept.size),
-            "cleared": bool(sigma[i] > RESIDUAL_SIGMA)}
+    return {"largest_sigma": float(sigma[i_all]), "t_bmjd": float(t_kept[i_all]),
+            "largest_unlisted_sigma": float(unlisted[i]), "masked_points": int(resid.size - kept.size),
+            "cleared": bool(sigma[i_all] > RESIDUAL_SIGMA), "cleared_sigma": cleared_sigma}
 
 
 def white_start(s: dict, topdir) -> tuple[dict, list]:
@@ -140,6 +150,10 @@ def white_start(s: dict, topdir) -> tuple[dict, list]:
                          f"{tmin:.4f}-{tmax:.4f} with half a transit duration to spare; check the ephemeris; a "
                          f"visit that holds only part of the transit needs fixed_orbit in targets.toml")
     w = SCREEN_WINDOW
+    for e in s["tilt_events"]:  # each step's start size needs a full window of flux on both sides
+        if e["first_integration"] < w or e["first_integration"] + e["n_removed"] + w > flux.size:
+            raise ValueError(f"tilt event at integration {e['first_integration']} is within {w} integrations of an "
+                             f"end of the {flux.size}-integration light curve; check tilt_events in targets.toml")
     sizes = [float(np.nanmedian(flux[e["first_integration"] + e["n_removed"]:
                                      e["first_integration"] + e["n_removed"] + w])
                    / np.nanmedian(flux[e["first_integration"] - w:e["first_integration"]]) - 1.0)
@@ -234,13 +248,18 @@ def main() -> None:
               tilt_screen(topdir, d, settings[d]["tilt_events"], settings[d]["stage3_revision"]) for d in dets}
     (topdir / "logs").mkdir(exist_ok=True)
     cpus = sorted(os.sched_getaffinity(0))
-    fits, procs = {}, {}
-    for k, d in enumerate(dets):
+    # an earlier orbit must not stand beside this run's output if this run fails
+    (topdir / "orbit.json").unlink(missing_ok=True)
+    fits, ecf_dirs, procs = {}, {}, {}
+    for d in dets:  # every start check before any fit is launched, so a refusal leaves no fit running
         s = settings[d]
         fits[d], sizes = white_start(s, topdir)
         nch = len(np.atleast_2d(np.loadtxt(topdir / d / "bins_sci.txt")))
-        tag, ramp = WHITE_TAGS[s["ramp"]], {"r1": RAMP_RATE_START} if s["ramp"] else None
-        ecf_dir = render_s5(s, topdir, "sci", tag, list(range(nch)), dict(fits[d], ramp=ramp), sizes)
+        ramp = {"r1": RAMP_RATE_START} if s["ramp"] else None
+        ecf_dirs[d] = render_s5(s, topdir, "sci", WHITE_TAGS[s["ramp"]], list(range(nch)), dict(fits[d], ramp=ramp),
+                                sizes)
+    for k, d in enumerate(dets):
+        s, ecf_dir, tag = settings[d], ecf_dirs[d], WHITE_TAGS[settings[d]["ramp"]]
         with open(topdir / "logs" / f"{tag}_{d}.log", "w") as log:
             cmd = ["taskset", "-c", str(cpus[k % len(cpus)]), sys.executable, "-I", str(DRIVER / "reduce.py"),
                    "s5chunk", str(ecf_dir), s["label"], str(SEED)]

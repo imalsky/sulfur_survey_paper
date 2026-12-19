@@ -221,7 +221,8 @@ def main() -> None:
     target = sys.argv[1]
     topdir = topdir_of(target)
     dets = detectors(target)
-    (topdir / "compare.json").unlink(missing_ok=True)  # an earlier verdict must not stand beside new science files
+    for name in ("compare.json", "compare.png"):  # an earlier verdict must not stand beside new science files
+        (topdir / name).unlink(missing_ok=True)
     settings = {det: load_settings(target, det) for det in dets}
     compared = [det for det in dets if not settings[det]["not_compared"]]
     if not compared:

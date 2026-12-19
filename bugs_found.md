@@ -33,6 +33,14 @@
 
 ## Driver and spec builder: fixed
 
+- **The white-light residual screen looked only at the largest step** [M, a review's run; `tests/test_driver.py`]:
+  once that step was cleared (`screen_cleared`), a second unlisted step above the limit passed unseen (a 17.6
+  sigma step beside a cleared 31.8 sigma one). No result changed: on WASP-107b SOSS, the only visit with a cleared
+  step, the next largest is 5.6 sigma (order 1) and 5.2 (order 2). Fixed: each cleared step's window is set aside
+  and the screen runs on what is left; orbit.json records `largest_unlisted_sigma`.
+- **White-light fits launched before every detector's start checks had passed, and a failed rerun left the old
+  `orbit.json` (and `compare.png`) in place** [code read by a review]. No result changed (the queue moves both
+  aside first). Fixed: all checks first, then the launches; both files are removed at the start of a run.
 - **The queue log lost the per-detector numbers of a failed pass bar** [M, code read]: `queue.sh` returned on
   compare's exit 1 before copying its lines, so `queue.log` held only the step failure. No result changed. Fixed:
   the lines are copied first.

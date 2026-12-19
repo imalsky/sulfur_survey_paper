@@ -113,6 +113,15 @@ def test_residual_screen_stops_on_a_step_the_model_lacks(tmp_path):
     kept = white_fit.residual_screen(str(tmp_path / "stepped"), "nrs1", 0.0,
                                      [{"bmjd": at, "max_sigma": 1e3, "source": "x"}])
     assert kept["cleared"] and kept["largest_sigma"] > white_fit.RESIDUAL_SIGMA
+    assert kept["largest_unlisted_sigma"] < white_fit.RESIDUAL_SIGMA
+    # A cleared step must not hide a second, smaller step that is not listed.
+    (tmp_path / "two").mkdir()
+    second = EVENT // 2
+    i = np.arange(N_INT)
+    Table({"time": time, "lcdata": flux - 0.0026 * (i >= EVENT) - 0.0015 * (i >= second), "model": np.ones(N_INT)}).write(
+        tmp_path / "two" / "S5_test_ap4_bg8_Table_Save_white.txt", format="ascii.ecsv")
+    with pytest.raises(ValueError, match="white-light residuals step"):
+        white_fit.residual_screen(str(tmp_path / "two"), "nrs1", 0.0, [{"bmjd": at, "max_sigma": 1e3, "source": "x"}])
 
 
 def test_control_files_of_the_white_and_channel_fits(tmp_path):
@@ -454,6 +463,45 @@ def test_pass_bar(tmp_path, offset_ppm, scatter_sigma, error_scale, passes):
     assert g["pass"] is passes
     assert g["offset_ppm"] == pytest.approx(offset_ppm, abs=10.0)
     assert g["median_error_ratio_ours_over_published"] == pytest.approx(error_scale, rel=0.03)  # our Rp/R* holds the offset
+
+
+def alternate(n: int, size: float) -> np.ndarray:
+    """+size, -size, ... : a pattern with no offset and no slope."""
+    return size * np.where(np.arange(n) % 2 == 0, 1.0, -1.0)
+
+
+def bar_on_pattern(tmp_path, resid_sigma, err_low=2e-4, err_high=2e-4, ours_err=2e-4) -> dict:
+    """Bar of fits that differ from a flat published spectrum by resid_sigma, in the bar's error of a bin."""
+    n = resid_sigma.size
+    lo = 3.0 + 0.02 * np.arange(n)
+    pd.DataFrame({"wave_low": lo, "wave_hig": lo + 0.02, "rp/rs": np.full(n, 0.1), "rp/rs_err_low": np.full(n, err_low),
+                  "rp/rs_err_hih": np.full(n, err_high)}).to_csv(tmp_path / "pub.csv")
+    sigma = 2 * 0.1 * np.hypot(ours_err, 0.5 * (err_low + err_high))  # depth errors, in quadrature
+    (tmp_path / "nrs1").mkdir()
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    fake_stage5(tmp_path, "pub", np.sqrt(0.01 + resid_sigma * sigma), np.full(n, ours_err), lo, lo + 0.02,
+                np.random.default_rng(4))
+    return compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+
+
+@pytest.mark.parametrize(("case", "failing"), [
+    ("median", "median_abs_resid_below_0.5"), ("outliers", "fraction_beyond_2sigma_below_0.05"),
+    ("small_errors", "error_ratio_in_0.7_1.4"), ("asymmetric_published", None)])
+def test_each_pass_bar_check_alone(tmp_path, case, failing):
+    """Each check fails on its own when only its statistic is off; published errors are the mean of both sides."""
+    n = 60
+    if case == "median":
+        g = bar_on_pattern(tmp_path, alternate(n, 0.75))
+    elif case == "outliers":
+        r = alternate(n, 0.1)
+        r[5::10] = alternate(6, 3.0)  # 6 of 60 bins beyond 2 errors
+        g = bar_on_pattern(tmp_path, r)
+    elif case == "small_errors":
+        g = bar_on_pattern(tmp_path, alternate(n, 0.2), ours_err=1.2e-4)
+    else:  # ours 2e-4 against published 1e-4 and 3e-4: the ratio is 1, not 2 as against the lower error alone
+        g = bar_on_pattern(tmp_path, alternate(n, 0.2), err_low=1e-4, err_high=3e-4)
+        assert g["median_error_ratio_ours_over_published"] == pytest.approx(1.0, rel=0.03)
+    assert {name for name, ok in g["checks"].items() if not ok} == ({failing} if failing else set())
 
 
 def slope_case(tmp_path, n: int, slope_ppm_per_um: float, scatter_sigma: float, err_pub_value: float = 2e-4):
