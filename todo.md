@@ -36,6 +36,8 @@ results and review findings in `notes.md`.
    limb darkening and spot model (notes "WASP-80b F444W slope trace").
 7. HAT-P-12b MIRI is accepted on the start-of-visit settling after its refit fails three checks against CASCADe 
    (median 0.55, 2 of 25 bins beyond 2 sigma, slope 3.4); rows in `accepted_comparisons.csv` (9601f16).
+8. WASP-80b MIRI runs 12000 steps: one channel's depth chain stayed just under the 20-autocorrelation-time floor
+   at 9000.
 
 
 ## Work
