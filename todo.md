@@ -40,11 +40,6 @@ None open.
    (`accepted_comparisons.csv`; its row gets the new commit after the rerun); HD 209458b NIRCam is compared with
    Xue et al.'s spectrum re-placed on our columns, and the comparison with the file as published is reported beside
    it when the visit runs.
-3. **G395H and G395M.** Nine of ten visits accepted at revision 4 (two on assigned slopes,
-   `data/inhouse_reductions/accepted_comparisons.csv`). Left: every visit reruns Stages 4-5 once for the
-   per-visit ramp rule (no G395 visit takes a ramp) and the 6000-step chain (WASP-94Ab's refusal included), then
-   the two accepted rows get the new commit (delete the `.done` markers first: the queue skips a target that has
-   one); HAT-P-1b (new) runs once.
 3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H
    offsets"): rerun Stage 1-2 from raw data with the paper's settings one at a time (jump threshold 10, weighted-
    mean group background), when disk allows.
@@ -53,7 +48,7 @@ None open.
    host); start values in
    `reduction_params.csv`. Left: reductions, specs (GJ 3470b needs a mass row; WASP-107b's leaves G395H NRS2
    out, `not_compared`).
-5. **NIRCam (11 visits), MIRI (5), SOSS (6).** NIRCam and MIRI are in the driver; SOSS is being wired in. Left per
+5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All three are in the driver. Left per
    mode: known-answer visit through the driver (NIRCam F322W2 and MIRI
    passed on WASP-39b), raw-ramp injection test, one outside review,
    its settings table (NIRCam written); MIRI's clipping arm; a SOSS trace check
@@ -84,7 +79,7 @@ None open.
     are still open"): `p7thresh` 60 against smaller values, the stcal 1.22.1 jump fix, the one-row background
     asymmetry (`errors_found.md` item 14); with item 17, durable provenance.
 19. **Injection into the raw ramps:** done for G395M and G395H (`notes.md` "Injection into the raw ramps");
-    owed for each new mode (item 3).
+    owed for each new mode (item 5).
 20. **Sampled planet mass** (decided, coded): rebuild the specs of WASP-39b, HD 209458b, HD 189733b, HAT-P-30b
     and WASP-166b, which still fix it, when their spectra are accepted; paired fits that show the cost.
 21. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not

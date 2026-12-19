@@ -33,6 +33,9 @@
     table starts at 700 K.
   - It is Teq = Teff / sqrt(2 a/R*), which assumes zero albedo and full redistribution.
   - a/R* is the Archive composite value, or a / R* when that is missing.
+  - This is the Teq of the cut and of the `methods.md` table. The fit's Tirr prior and starting profile use Teq from
+    the most precise a/R* instead ("Building the fit input"); the two differ by up to 78 K (HAT-P-30b 1635
+    against 1713 K, HAT-P-26b 993 against 1015 K, WASP-80b 824 against 813 K).
 - The host is hotter than 4000 K, because M dwarfs have a different UV field and stronger spots.
 - The planet has a public JWST NIRSpec or NIRCam transit over 3.9-4.6 um.
   - Only transits of the named planet count. Eclipses and transits of other planets in the system do not.
@@ -535,8 +538,8 @@
     - Where the record's NRS1 and NRS2 files differ, both detectors take the NRS1 value, which gives the lower
       scatter: Stage 1 `p3thresh` 3, Stage 3 `bg_deg` 0 and `p3thresh` 5.
     - Kept as ours, away from the baseline: cosmic rays at threshold 6, the two Eureka! repairs, the binned
-      clip at 5 sigma and the column rule, each with its test, and longer chains (50 walkers, 3000 steps,
-      1000 burned, against 1000 and 500).
+      clip at 5 sigma and the column rule, each with its test, and longer chains (50 walkers, 6000 steps,
+      2000 burned, against 1000 and 500).
   - The record's files are not always the ones behind its published products. Where they differ, the published
     product is what a test is compared with, and the difference is recorded.
   - WASP-166b (Mayo et al. 2025, Zenodo 14503925) is the G395M known answer. Its own recipe is not copied: it
@@ -546,9 +549,9 @@
       a 3 sigma clip in a 5-point box; dynesty with 2000 live points; the orbit fixed; both limb-darkening
       coefficients free; trace position and width terms; Eureka! v0.10 [M,
       `notes.md` "Published records on disk"].
-    - With the survey's limb darkening the offset is +28.7 ppm and the slope +22.3 +- 3.9 ppm/um, which fails
-      the slope check; the visit is held (`notes.md` "Refit with the MPS-ATLAS limb darkening"). The split
-      below was measured with the earlier model (Stagger at the nearest node).
+    - With the survey's limb darkening the offset is +28.7 ppm and the slope +23.1 +- 3.9 ppm/um (6000-step refit),
+      which fails the slope check; the visit is used on its assigned slope (`notes.md` "Refit with the MPS-ATLAS
+      limb darkening"). The split below was measured with the earlier model (Stagger at the nearest node).
     - Ours passed the three checks on single bins, with a constant offset of +35.8 ppm. About 29 ppm of it
       is the limb-darkening rule: the paper fits both coefficients, in its white-light orbit and in every
       channel, and the survey holds them at the model. About 8 ppm is in the light curves (our Stage 1
@@ -586,7 +589,8 @@
   each setting.
 - **Choices that are ours.** No paper is behind these:
 
-  1. the ramp on HAT-P-12b MIRI, whose paper gives no answer, taken from the compared paper of every other MIRI visit;
+  1. the ramp on HAT-P-12b MIRI, whose paper gives no answer, taken from Wu et al.'s uniform reanalysis of that
+     visit (ExoEcho III, its public Stage 5 file);
   2. two screens that stop a visit with an unlisted step (trace width over 8, white-light residual over 7);
      locating an event from the trace width has a paper (Alderson et al. 2023, "Tilt events"), stopping a visit
      on it has none;
@@ -857,9 +861,9 @@ measured; the HAT-P-30b file has 10).
     (Alderson et al. 2023, WASP-39b G395H, fitting pipeline 6), so a free time scale per channel is the practice
     of the compared reductions, not of every one.
   - The three visits with no stated answer: HAT-P-1b takes no ramp (the paper's other reductions fit none);
-    WASP-107b G395H takes none (the paper's TEATRO reduction fits none); HAT-P-12b MIRI takes one, the mode's
-    practice: nothing is published, and the compared paper of every other MIRI visit fits one (a choice that is ours,
-    "Where a setting comes from").
+    WASP-107b G395H takes none (the paper's TEATRO reduction fits none); HAT-P-12b MIRI takes one: Heinke et al. leave
+    the MIRI fit to another paper, and Wu et al.'s uniform reanalysis of this visit fits an exponential ramp
+    (`records/planet_selection/ramp_by_paper/`; a choice that is ours, "Where a setting comes from").
   - Where it is fitted, r0 and r1 are free in the white light and in every channel; the channels start r1 at the
     white-light median. r1 is uniform over 5-100 per day, the prior of Powell et al. 2024's WASP-39b MIRI fit file
     (Zenodo 10055845, `S5_wasp39b_transit_lrs_fitpar.epf`), the compared paper. Its upper end, 100, is also the
@@ -1170,8 +1174,8 @@ measured; the HAT-P-30b file has 10).
   - The cause is found with a test that reproduces the difference or shows which reduction is wrong.
   - The maintainer then decides which spectrum the planet uses.
   - A visit that fails only the slope check, with its slope assigned by tests to stated choices, is used
-    (decided): WASP-166b (+22.3 +- 3.9 ppm/um: 15.6 the published limb darkening and its estimator, 6.8 three
-    small choices) and HAT-P-30b NRS2 (-37.2 +- 8.4 ppm/um: -28.7 predicted from the stellar model, MPS-ATLAS
+    (decided): WASP-166b (+23.1 +- 3.9 ppm/um: 15.6 the published limb darkening and its estimator, 6.8 three
+    small choices) and HAT-P-30b NRS2 (-35.8 +- 8.7 ppm/um: -28.7 predicted from the stellar model, MPS-ATLAS
     against the published Stagger) [M, `notes.md` "Refit with the MPS-ATLAS limb darkening"].
   - Until then the planet keeps an interim spec, which is a retrieval set-up on published data.
 - A visit with no published spectrum is accepted when all three of these hold, after a literature search. Its
@@ -1845,7 +1849,8 @@ in ppm (`records/reduction_checks/baseline_nircam/pilot_f322w2/logs/steps_*.log`
 statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these Stage 1-4 files: offset
 -79.0 ppm, median 0.24 sigma, no bin beyond 2 sigma, error ratio 1.07, slope 1.9 scaled errors [M,
 `data/inhouse_reductions/WASP-39b_F322W2/compare.json`; its control files in `ecf/` match the templates]. Its fits ran
-3000 steps with 1000 burned, before the chains were doubled. F444W has no known-answer pass yet.
+6000 steps with 2000 burned. F444W passed on WASP-107b (1185/9) [M,
+`data/inhouse_reductions/WASP-107b_F444W/compare.json`].
 
 | Stage | Setting | Value | Source; where it differs from W, E or G395H |
 |---|---|---|---|
@@ -1895,7 +1900,7 @@ statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four chec
 | 5 | Orbit and radius | `t0`, `a` (a/R*), `inc` (`time_offset` subtracted) fitted per detector in white light (uniform priors), then fixed per bin; period fixed, `ecc` 0, `w` 90 deg; rp N(catalogue, 0.01); prior bounds and guards from `[defaults]` (`a_lo_frac`, `a_hi_frac`, `inc_lo`, `inc_hi`, `rp_check_frac`) | as G395H (R, C, F, P; "Survey reductions"). W fixes the orbit at its own values; same rp prior width |
 | 5 | Limb darkening in the fit | `limb_dark` quadratic, u1 and u2 fixed at the Stage 4 values (`use_generate_ld exotic-ld`) | L, as G395H. W: Kipping parameters, fixed |
 | 5 | Other Stage 5 keys | `multwhite`, `allapers`, `compute_ltt`, `force_positivity` False; `ld_file`, `ld_file_white`, `spotcon_file`, `spotcon_file_white`, `old_fitparams`, `old_chain`, `nbin_plot` None; `recenter_ld_prior`, `recenter_spotcon_prior` True; `interp` False; the dynesty (`run_nlive` to `run_pfrac`, `dynesty_*`), NUTS (`exoplanet_first`, `tune`, `draws`, `chains`, `target_accept`) and GP (`kernel_inputs`, `kernel_class`, `GP_package`) keys | the Eureka! demo values, as G395H: off, or not read by an emcee fit with fixed limb darkening and no spot model |
-| 5 | Steps (HD 189733b and GJ 3470b F322W2 only) | 9000 (`nsteps` of those targets in `targets.toml`; every other NIRCam visit 6000), burn-in 2000 | T: the white-light chains reached 18 (HD 189733b depth) and 16 (GJ 3470b inclination) autocorrelation times at 6000 [M], below the driver's 20 |
+| 5 | Steps (HD 189733b and GJ 3470b F322W2 only) | HD 189733b 20000, GJ 3470b 9000 (`nsteps` of those targets in `targets.toml`; every other NIRCam visit 6000), burn-in 2000 | T: the white-light chains reached 18 (HD 189733b depth) and 16 (GJ 3470b inclination) autocorrelation times at 6000 [M], below the driver's 20; HD 189733b's science channels reached 16-19 at 9000 and one 18 at 14000 [M] |
 | 5 | Start trim | 1800 s from the first integration (23 integrations on WASP-39b F322W2), no end trim | decided ("Where a setting comes from"). W removes the first 100 integrations (F322W2) and 75 at each end (F444W). Pilot, a 30 min trim: +6.3, 10.0, +36.5 |
 | 5 | Spot crossings | masked in time from each visit's `spot_windows` (so far HD 189733b F322W2: Fu et al. 2024 analysis D's integrations 6500-7200, BMJD_TDB 59820.936584-59820.953207, "Light curves") | L ("Light curves"), which also gives the WASP-80b F444W windows; W F444W fits three spots (`fleck_tr`) |
 

@@ -12,12 +12,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   pass the cuts"). WASP-107b and GJ 3470b are in by the sulfur rule; their visits are proved in
   `records/planet_selection/visit_plan/visits.csv` and not yet reduced.
   WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
-- Reductions, G395H and G395M: at Stage 3 revision 4, with the MPS-ATLAS limb darkening and the
-  four-check bar ("Refit with the MPS-ATLAS limb darkening"): WASP-15b, HAT-P-12b, WASP-39b, HAT-P-26b,
-  TOI-1130b, WASP-96b (offsets of +64 and +120 ppm not explained) and NGTS-2b pass. WASP-166b and HAT-P-30b
-  NRS2 fail only the slope check; each slope is assigned to stated choices, and both are used (decided).
-  WASP-94Ab (a known-answer check, not in the sample) stopped at its chain floor; every visit gets a longer
-  chain at the next refit (decided).
+- Reductions, G395H and G395M: at Stage 3 revision 4, with the MPS-ATLAS limb darkening, the four-check bar and
+  6000-step chains ("Refit with the MPS-ATLAS limb darkening"): WASP-15b, HAT-P-12b, WASP-39b, HAT-P-26b,
+  TOI-1130b, WASP-96b (offsets of +64 and +120 ppm not explained) and NGTS-2b pass, and HAT-P-1b NRS1. WASP-166b,
+  HAT-P-30b NRS2, HAT-P-1b NRS2 and WASP-107b NRS1 fail only the slope check, each slope assigned to a stated
+  cause, and are used (decided); WASP-107b NRS2 is left out (`not_compared`, "WASP-107b G395H slope trace").
+- WASP-39b SOSS passes in both orders (3b6951e).
 - Reductions, other modes, through the driver on the limb-darkening step repair: WASP-39b NIRCam F322W2 and MIRI
   LRS, WASP-107b F444W and TOI-1130b SOSS order 1 (median 0.27, ratio 1.38, slope 0.33; order 2 has no published
   spectrum with enough bins) pass the bar, and so does HD 209458b F322W2 against Xue et al. re-placed on our
@@ -299,15 +299,16 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   it passes, 0.08 and 0.39 sigma [M]. The paper's own two reductions fail against each other. An offset of 48 and 124
   ppm remained with the earlier limb darkening; traced in "WASP-96b G395H offsets". Record:
   `records/reduction_checks/WASP-96b_checks/`.
-- **WASP-166b against Mayo et al. 2025.** Passes the three checks on single bins (0.26 sigma, offset +29 ppm)
-  and fails the slope check (+22.3 +- 3.9 ppm/um) [M]. Offset and slope are the limb-darkening rule, the
-  published estimator and three small stated choices ("WASP-166b offset ladder", "WASP-166b red excess").
-  Held for the maintainer. Record: `records/reduction_checks/baseline_w166/`, `data/inhouse_reductions/WASP-166b/`.
-- **HAT-P-30b known answer.** With the published reduction's stellar model (Stagger) it passes from raw data,
-  0.10 and 0.10 sigma, offsets +15 and +16 ppm, slopes within 1.1 scaled errors [M]. With the survey's
-  MPS-ATLAS model the offsets are +49 and +57 ppm and NRS2 fails the slope check (-37.2 +- 8.4 ppm/um); the
-  change is the stellar model [M, "Refit with the MPS-ATLAS limb darkening"]. Worked as a known answer of
-  Stages 1-3; held for the maintainer on the slope. Record: `records/reduction_checks/rerun_4d06b6b/`,
+- **WASP-166b against Mayo et al. 2025.** Passes the three checks on single bins (0.26 sigma, offset +29 ppm) and
+  fails the slope check (+23.1 +- 3.9 ppm/um at 6000 steps) [M]. Offset and slope are the limb-darkening rule, the
+  published estimator and three small stated choices ("WASP-166b offset ladder", "WASP-166b red excess"). Used on
+  the assigned slope (decided). Record: `records/reduction_checks/baseline_w166/`,
+  `data/inhouse_reductions/WASP-166b/`.
+- **HAT-P-30b known answer.** With the published reduction's stellar model (Stagger) it passes from raw data, 0.10
+  and 0.10 sigma, offsets +15 and +16 ppm, slopes within 1.1 scaled errors [M]. With the survey's MPS-ATLAS model
+  the offsets are +49 and +57 ppm and NRS2 fails the slope check (-35.8 +- 8.7 ppm/um at 6000 steps); the change is
+  the stellar model [M, "Refit with the MPS-ATLAS limb darkening"]. Worked as a known answer of Stages 1-3; used on
+  the assigned slope (decided). Record: `records/reduction_checks/rerun_4d06b6b/`,
   `records/reduction_checks/ld_grids/refit_change/`.
 
 - **Reductions on the NAS Arm nodes: prepared, not adopted.** The Eureka! 1.4 environment installs on the
@@ -2067,14 +2068,14 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - **The data do not choose between the two models.** The white-light error multiplier changed by at most
     0.023 on the 16 detectors (its own error is 0.013 to 0.10). The median channel multiplier changed by
     under 0.002 on the seven visits where it was read.
-  - **WASP-166b fails the slope check** (+22.3 +- 3.9 ppm/um, 5.8 scaled errors; +21.9 before the refit). The
-    slope is assigned in "WASP-166b red excess": 15.6 ppm/um is the limb-darkening rule and the published
-    estimator, 6.8 ppm/um three small stated choices. Decided: used, the difference being assigned.
-  - **HAT-P-30b NRS2 fails the slope check** (-37.2 +- 8.4 ppm/um, 4.4 scaled errors; -9.0 +- 8, 1.1, with the
-    earlier model). The change is the stellar model: the published Eureka! reduction uses Stagger
-    (`exotic_ld_grid 3D` in its Stage 4 control files) [M]. On the science bins the gate predicts -28.7
-    ppm/um and -26.3 is measured; against the published spectrum the slope moved by -28.2. Decided: used, the
-    difference being assigned to the stellar model.
+  - **WASP-166b fails the slope check** (+23.1 +- 3.9 ppm/um, 6.0 scaled errors at 6000 steps; +22.3, 5.8, at 3000
+    in the table). The slope is assigned in "WASP-166b red excess": 15.6 ppm/um is the limb-darkening rule and the
+    published estimator, 6.8 ppm/um three small stated choices. Decided: used, the difference being assigned.
+  - **HAT-P-30b NRS2 fails the slope check** (-35.8 +- 8.7 ppm/um, 4.1 scaled errors at 6000 steps; -37.2 in the
+    table at 3000; -9.0 +- 8, 1.1, with the earlier model). The change is the stellar model: the published Eureka!
+    reduction uses Stagger (`exotic_ld_grid 3D` in its Stage 4 control files) [M]. On the science bins the gate
+    predicts -28.7 ppm/um and -26.3 is measured; against the published spectrum the slope moved by -28.2. Decided:
+    used, the difference being assigned to the stellar model.
   - **WASP-94Ab did not finish**: its NRS2 white-light chain is 15 autocorrelation times long, under the
     floor of 20 (it was 20.9 with the earlier model; the white-light chains of the other nine visits are
     27.5 to 34.2). The fit refused it and
@@ -2718,7 +2719,7 @@ code]).
   REAL and open, no todo item: extensive_methods.md "Two repairs" still says none ran it.
 - Clip can reject real profile structure; keep `p7thresh` 60; the two WASP-166b extractions differ by at most
   0.044 bin errors [I]. SETTLED for G395; other modes: open register rows
-  (records/reduction_recipe_notes/register/outside_choices.csv), todo.md item 3.
+  (records/reduction_recipe_notes/register/outside_choices.csv), todo.md item 5.
 - Column test 15/20 is not the HAT-P-30b paper's count test (Eureka! raises box 20 to 21); proposed 7/21 plus
   static flags within 1 row, expanded 1 column. REAL and fixed: methods.md "Light curves", driver `11e61d2`;
   WASP-166b bin 2861 +- 49 ppm [M, records/reduction_checks/outlier_bins/column_rule.log].
@@ -3238,7 +3239,7 @@ readings [I].
 - Orbit and limb-darkening errors: todo.md item 10. (The pass-bar slope limit is in the bar now.)
 - Limb-darkening band on gapped comparison grids: fixed ("Eureka! 1.4's limb-darkening bands, repaired"); edge
   join elsewhere: not recorded.
-- Mode diagnostics of the two repairs (NIRCam, PRISM, SOSS, MIRI): todo.md item 3, register rows.
+- Mode diagnostics of the two repairs (NIRCam, PRISM, SOSS, MIRI): todo.md item 5, register rows.
 - One column mask for all grids; bins under half their columns flagged: not recorded.
 - Wording: "none ran the outlier test"; "every published file agrees"; `lsq_first` source: no todo item.
 - WASP-94Ab grid point and midpoint; jump-rule injections; `minmu` through the full fit: not recorded.
@@ -3257,7 +3258,7 @@ readings [I].
 - Three outside audits compared the survey's reduction choices with published JWST reductions, mode by mode. The
   full text and briefs: `git show 580ea58^:docs/reviews/field_audit_<g395|prism_nircam|soss_miri>.md`.
 - An audit's number is [I] unless a records/ log is named. Verdicts: REAL, SETTLED, WRONG, OPEN. "todo item 2" in
-  these entries is now `todo.md` item 3 (NIRCam, MIRI, SOSS), and "todo item 9" is item 10 (the review's
+  these entries is now `todo.md` item 5 (NIRCam, MIRI, SOSS), and "todo item 9" is item 12 (the review's
   should-fix list).
 
 #### G395H and G395M audit

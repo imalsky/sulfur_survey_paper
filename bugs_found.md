@@ -257,8 +257,8 @@ The driver is not edited while the queue runs; each product is checked by hand f
   in `extensive_methods.md` "Reduction settings and their sources" (the NIRCam table); those that follow an
   established default are accepted. The WASP-39b F322W2 known-answer visit passed all four checks with these
   files [M, `data/inhouse_reductions/WASP-39b_F322W2/compare.json`]. Still open: `bg_thresh` [5,5] and
-  `window_len` 13 against the pilot's [7,7] and 7, and the dropped trace terms, are unmeasured; F444W has no
-  known-answer pass. `todo.md` item 3.
+  `window_len` 13 against the pilot's [7,7] and 7, and the dropped trace terms, are unmeasured; F444W passed on
+  WASP-107b. `todo.md` item 5.
 - **The MIRI known-answer comparison bins on our wavelength map, not the record's** [M, code read and
   `baseline_miri/pilot_w39/logs/wavelength_shift.log`: 8 of 28 bins share their rows]: `write_bins` takes the
   published bin edges but our Stage 3 wavelengths, so the pass bar compares different detector rows. The MIRI

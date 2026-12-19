@@ -175,7 +175,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   depth by under 0.1 ppm [M]; the other two are not measured yet.
 - The baseline is a line in time. An exponential ramp is added only on a visit whose paper fits one, listed per
   visit with that paper, as tilt events are; it is never chosen from our data. HAT-P-12b MIRI, whose paper leaves
-  the fit to another, takes the ramp that the paper of every other MIRI visit fits. Where it is fitted, its
+  the fit to another, takes the ramp of Wu et al.'s uniform reanalysis of that visit. Where it is fitted, its
   amplitude and time scale are free in the white-light fit and in every spectral bin.
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
 - Bins are at R = 100. Where the instrument's resolution is lower (MIRI LRS), the bins
