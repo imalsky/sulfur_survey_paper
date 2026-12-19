@@ -1626,6 +1626,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     raw data.
   - Reference grid: the Dyrek reference is rebuilt on the uniform grid its rounded centres allow (step 0.150250 um,
     `make_references.py`); in the fit band only the last two bins change, by one detector row each.
+  - Refit on the rebuilt grid (products `34d272c`): median 0.515, 2 of 34 beyond 2 sigma, ratio 0.81, slope 0.54,
+    offset -140 ppm. Fails the median and the 2-sigma fraction (`todo.md` decision 6).
   - Verdict: PARTLY EXPLAINED (Stage 1 choices of the paper; a +37 ppm/um tilt open with all of them).
 - **MIRI pass-bar traces: HD 209458b** [M, `records/reduction_checks/miri_pass_bar_traces/hd209458b/`
   (`lsq.py`, `cut_scan.log`, `bin692.log`, `rows_692.log`); least-squares refits of our Stage 4 light curves, which

@@ -40,6 +40,13 @@ results and review findings in `notes.md`.
    under 1 scaled error. The same cause as decision 1 and WASP-166b. Accept on it, keeping MPS-ATLAS fixed
    (recommended), or leave the visit out? (`notes.md` "SOSS pass-bar trace: WASP-107b")
 
+6. **WASP-107b MIRI fails narrowly against Dyrek et al.'s Eureka! column**: median 0.52 (limit 0.5) and 2 of 34
+   bins beyond 2 sigma; slope 0.54 and ratio 0.81 pass. Traced in part to the paper's own Stage 1 choices (its
+   custom linearity file, made from this visit's ramps, and its cosmic-ray step), which no other visit can share;
+   with all of them a +37 ppm/um tilt stays unexplained. The paper's own CASCADe and TEATRO reductions fail this
+   bar against its Eureka! column too (0.60, 0.63). Accept on that traced cause (recommended), or leave the visit
+   out? (`notes.md` "MIRI pass-bar traces: WASP-107b")
+
 ## Small decisions taken, for review
 
 1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: the compared branch of Chubb et al. fits
