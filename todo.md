@@ -53,11 +53,6 @@ results and review findings in `notes.md`.
 
 ## Work
 
-0. **Decided by the maintainer, to apply:** WASP-80b MIRI is accepted on its traced cause, the published fit's
-   Gaussian process (`accepted_comparisons.csv` row after its refit on `87bbd8c`); HAT-P-12b MIRI is compared with
-   both published reductions, CASCADe and TEATRO, and both are reported. It fails both; the cause is the
-   start-of-visit settling (`notes.md` "MIRI pass-bar traces"), so it is accepted on that traced cause, with
-   `accepted_comparisons.csv` rows after its refit on `b5bf36a`.
 1. **MIRI ramp bound in the channels:** on WASP-80b, 9 of 20 channels sit at r1 88-97 against the 100 per day
    bound (`notes.md` "MIRI pass-bar traces"). Re-check after the per-visit trim refit; extend the prior-edge
    check from the white-light fit to the channels.

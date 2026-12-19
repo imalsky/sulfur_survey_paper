@@ -21,9 +21,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - Reductions, other modes, through the driver on the limb-darkening step repair: WASP-39b NIRCam F322W2 and MIRI
   LRS, WASP-107b F444W and TOI-1130b SOSS order 1 (median 0.27, ratio 1.38, slope 0.33; order 2 has no published
   spectrum with enough bins) pass the bar. Accepted on a traced cause: WASP-80b F444W (against the paper's other
-  reduction), WASP-80b MIRI (the published fit's Gaussian process), HAT-P-12b MIRI (the start-of-visit settling,
+  reduction), WASP-80b MIRI (the published fit's Gaussian process; refit at 12000 steps: median 0.64, one bin at
+  -2.2 sigma), HAT-P-12b MIRI (the start-of-visit settling,
   "MIRI pass-bar traces"), HAT-P-12b SOSS order 1 (its assigned slope) and HD 189733b F444W (agreement with Fu et
-  al. 2024). The other visits are running.
+  al. 2024). HD 209458b MIRI passes on its 10,000-integration cut (median 0.26, slope 0.87) while still holding the
+  stale mid-transit (`bugs_found.md`; decision in `todo.md`). The other visits are running.
   WASP-107b SOSS: its committed spectra carried one integration with near-zero errors and are wrong until its
   refit on `5105675` lands ("SOSS pass-bar trace: WASP-107b").
   PRISM is dropped ("PRISM baseline form").
