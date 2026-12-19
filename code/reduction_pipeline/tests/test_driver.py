@@ -1235,3 +1235,60 @@ def test_reduce_loads_as_the_stage5_chunks_run_it():
     load = f"import runpy; runpy.run_path({str(reduce.DRIVER / 'reduce.py')!r}, run_name='chunk')"
     done = subprocess.run([sys.executable, "-I", "-c", load], capture_output=True, text=True, check=False)
     assert done.returncode == 0, done.stderr
+
+
+def test_a_spot_window_out_of_order_or_without_a_source_is_refused(monkeypatch):
+    table = reduce.load_targets()
+    w = table["WASP-80b_MIRI_LRS"]["spot_windows"][0]
+    for bad in (dict(w, end_bmjd=w["start_bmjd"]), dict(w, source=" ")):
+        table["WASP-80b_MIRI_LRS"]["spot_windows"] = [bad]
+        monkeypatch.setattr(reduce, "load_targets", lambda t=table: t)
+        with pytest.raises(ValueError, match="spot window"):
+            reduce.load_settings("WASP-80b_MIRI_LRS", "mirimage")
+
+
+def test_every_target_lists_its_modes_detectors():
+    table = reduce.load_targets()
+    for target, t in table.items():
+        if not isinstance(t, dict) or "mode" not in t:
+            continue
+        mode = table["defaults"][t["mode"]]
+        want = sorted(k for k, v in mode.items() if isinstance(v, dict))
+        got = reduce.detectors(target)
+        if t["mode"] == "SOSS" and got == ["order1"]:
+            continue  # a SUBSTRIP96 visit holds order 1 only
+        if want:
+            assert got == want, target
+
+
+def test_compare_refuses_a_negative_published_error(tmp_path):
+    """A signed lower error would shrink the summed error; it is refused, not summed."""
+    slope_case(tmp_path, 60, 0.0, 0.3, 2e-4)
+    pub = pd.read_csv(tmp_path / "pub.csv", index_col=0)
+    pub["rp/rs_err_low"] *= -1
+    pub.to_csv(tmp_path / "pub.csv")
+    with pytest.raises(ValueError, match="negative values"):
+        compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+
+
+@pytest.mark.parametrize(("target", "det", "repaired"), [("WASP-39b", "nrs1", True),
+                                                         ("WASP-39b_F322W2", "nrcalong", False),
+                                                         ("WASP-39b_MIRI_LRS", "mirimage", False)])
+def test_stage3_applies_the_repairs_by_mode_and_records_its_recipe(tmp_path, monkeypatch, target, det, repaired):
+    calls = []
+    monkeypatch.setattr(reduce, "topdir_of", lambda t: tmp_path)
+    monkeypatch.setattr(reduce, "render", lambda *a: None)
+    monkeypatch.setattr(reduce, "repair_gain_map_cut", lambda: calls.append("gain"))
+    monkeypatch.setattr(reduce, "repair_median_frame_clip", lambda: calls.append("clip"))
+    monkeypatch.setattr(reduce, "static_dq_columns", lambda *a: [7, 8])
+    monkeypatch.setattr(reduce, "newest_dir", lambda *a: Path(det) / "Stage2")
+
+    def fake_reduce(label, ecf_path):
+        (tmp_path / det / "Stage3" / "S3_run1").mkdir(parents=True)
+
+    monkeypatch.setattr(reduce.importlib, "import_module", lambda name: SimpleNamespace(reduce=fake_reduce))
+    reduce.run_stage(target, det, 3)
+    assert calls == (["gain", "clip"] if repaired else [])
+    rec = json.loads((tmp_path / det / "Stage3" / "S3_run1" / reduce.STAGE3_COMPLETE).read_text())
+    assert rec["stage3_revision"] == reduce.load_settings(target, det)["stage3_revision"]
+    assert rec["masked_columns"] == [7, 8]

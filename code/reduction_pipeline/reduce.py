@@ -61,6 +61,7 @@ STATIC_FLAG_HALF_ROWS = 1
 TRACE_SMOOTH_COLUMNS = 21  # running median over the brightest row per column, so one hot pixel cannot move it
 DO_NOT_USE = 1  # the jwst data-quality bit
 TILT_EVENT_KEYS = {"first_integration", "n_removed", "source"}
+SPOT_WINDOW_KEYS = {"start_bmjd", "end_bmjd", "source"}
 STEP_PRIOR = 0.1  # uniform prior bound on the fractional flux step of a tilt event
 SECONDS_PER_DAY = 86400.0
 # Exponential ramp 1 + r0 exp(-r1 t) (Eureka! expramp, t in days from the first kept integration), fitted on the
@@ -125,6 +126,10 @@ def load_settings(target: str, detector: str) -> dict:
         if set(e) != TILT_EVENT_KEYS or e["first_integration"] < 0 or e["n_removed"] < 1 or not e["source"].strip():
             raise ValueError(f"{target}: removed integrations {e} need first_integration (0 or more), n_removed "
                              f"(1 or more) and a source, and nothing else")
+    for w in s["spot_windows"]:
+        if set(w) != SPOT_WINDOW_KEYS or not w["start_bmjd"] < w["end_bmjd"] or not w["source"].strip():
+            raise ValueError(f"{target}: spot window {w} needs start_bmjd < end_bmjd (BMJD_TDB) and a source, "
+                             f"and nothing else")
     for key in ("masked_wavelengths", "pass_bar_excluded"):
         if any(len(r) != 2 or not r[0] < r[1] for r in s[f"{key}_um"]):
             raise ValueError(f"{target} {detector}: {key}_um {s[f'{key}_um']} must be [lowest, highest] pairs in um")

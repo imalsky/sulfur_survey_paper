@@ -92,6 +92,10 @@ def uncal_times(uncal_dir: Path) -> tuple[Any, Any]:
             if h[0].header["FILTER"] != CLEAR:
                 continue
             t = h["INT_TIMES"].data
+            repeated = set(rows) & set(t["integration_number"].tolist())
+            if repeated:
+                raise ValueError(f"{f.name}: integration numbers {sorted(repeated)[:5]} already read from another "
+                                 f"{CLEAR} file in {uncal_dir}; keep one exposure's segments there")
             rows.update(zip(t["integration_number"].tolist(),
                             zip(t["int_start_BJD_TDB"].tolist(), t["int_end_BJD_TDB"].tolist(), strict=True),
                             strict=True))  # fmt: skip

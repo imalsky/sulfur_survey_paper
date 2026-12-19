@@ -90,8 +90,8 @@ x = load_targets()['$1']; print(x['program'], x['obs'], '+'.join(detectors('$1')
 in_manifest() {
     "$PY" -E -s -c "
 import csv, sys
-ok = [r for r in csv.DictReader(open('$R/manifest.csv')) if (r['planet'], r['program'], r['obs'], r['reduce'], r['event'])
-      == ('$1', '$2', '$3', 'yes', 'transit')]
+ok = [r for r in csv.DictReader(open('$R/manifest.csv')) if (r['planet'], r['program'], r['obs'], r['reduce'])
+      == ('$1', '$2', '$3', 'yes') and r['event'] in ('transit', 'partial transit, orbit fixed')]
 sys.exit(0 if len(ok) == 1 else 1)"
 }
 

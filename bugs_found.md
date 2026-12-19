@@ -174,12 +174,24 @@ show the named fixes].
   size differs from the listed one by at most one FITS block is kept only when its last HDU is the ASDF extension
   and ends at the end of the file.
 
+- **The queue refused HD 209458b MIRI, a partial transit** [M, CONFIRMED by a run of its predicate]:
+  `in_manifest` in `queue.sh` accepted only the event `transit`, while `manifest.py` writes `partial transit,
+  orbit fixed` for this visit. Fixed: both events are accepted with `reduce = yes`.
+- **Unchecked settings and guards** [M, code read by reviews]: a spot window out of order or without a source
+  was accepted; the limb-darkening repair did not check the ExoTiC-LD release it was read from (3.2.1);
+  `compare.py` summed signed published errors (no reference has one); a repeated SOSS integration number was
+  merged silently. Fixed: each is refused, with tests for the first three.
+- **Nothing tested that Stage 3 applies the repairs by mode and records its recipe** [M, a review's mutations
+  passed the suite]. Fixed: a test runs `run_stage` for G395H, NIRCam and MIRI and checks the repair calls, the
+  revision and the masked columns; another checks that every target lists its mode's detectors.
+
 ## Driver and spec builder: open
 
 The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 15).
 
-- **Stage 5 does not repeat with the same seed:** the seed sets the walkers' start positions, not emcee's moves.
-  A repeat of WASP-15b differs by up to 4.2 ppm (NRS1) and 5.6 ppm (NRS2), 0.08 of a bin error [M, `notes.md`
+- **Stage 5 does not repeat with the same seed:** the cause is not known. An earlier diagnosis (the seed sets only
+  the walkers' start, not emcee's moves) is wrong: emcee 3 draws its moves from numpy's global state, which the
+  seed sets [M, code read by a review]. A repeat of WASP-15b differs by up to 4.2 ppm (NRS1) and 5.6 ppm (NRS2), 0.08 of a bin error [M, `notes.md`
   "WASP-15b through the driver again, at Stage 1-3 revision 4"]. `todo.md` item 15.
 - **A failed detector lookup reaches the raw-file delete; a `.done` marker skips the revision check.**
   `todo.md` item 15. (The edge-join test that passed with the join removed is fixed.)
@@ -188,8 +200,6 @@ The driver is not edited while the queue runs; each product is checked by hand f
   barycentric light time, up to 8.3 min, plus 69 s]. It matters only for a transit centre within minutes of a
   visit edge. Left as it is: the closest transit centre of the 11 visits in the manifest is 1.37 h from an
   edge (WASP-96b; the next is 2.26 h) [M, `data/inhouse_reductions/manifest.csv`].
-- **The Eureka! version guard runs only where the repairs are on** (`reduce.py`) [M]: the NIRCam and MIRI
-  paths, with the repairs off, would run any Eureka! release. Fix: call it in `run_stage` and `run_s5_chunk`.
 - **An empty `pub_file` is not supported** [M]: `write_bins` and `compare.py` assume a reference, so a visit with
   no published spectrum fails late. Fix: refuse it in `load_settings`, or give such a visit a no-comparison
   path.
@@ -199,7 +209,9 @@ The driver is not edited while the queue runs; each product is checked by hand f
   both before starting either, and stop both in a `finally`.
 - **A resumed target keeps old Stage 1 and Stage 2 folders** beside the new ones [PLAUSIBLE].
 - **NIRCam and MIRI keep Eureka!'s off-by-one gain-map cut** (`errors_found.md`, the gain item): the gain repair
-  is on for NIRSpec only. Its size there is not measured [E: small, the NIRCam pilot saw no change].
+  is on for NIRSpec only. On MIRI WASP-39b the one-row, one-column offset changes the gain by 0.087 % (mean) and
+  0.84 % (largest) inside the extraction window [M, a review's read of `jwst_miri_gain_0042`]; a gain constant in
+  time mostly cancels in a transit depth [I].
 - **An empty bin reports that its mask covers every column**, which misleads. Message only.
 - **`query_mast.py` selects files by detector and size, not by exposure** [M, code read; PLAUSIBLE in effect]:
   a short exposure of another filter in the same observation, above 100 MB, would join the science files. The
@@ -207,17 +219,10 @@ The driver is not edited while the queue runs; each product is checked by hand f
   Fix: select by the visit plan's file set, or check the count against its `uncal_n`.
 - **A mistyped `query_mast.py` action runs as `list` and exits 0** [M, code read]. The queue passes `download`,
   so nothing is affected. Fix: refuse any other action.
-- **The MIRI start trim removes 10 integrations on WASP-39b, not the 9 the docs give** [E: 145 s over a
-  16.063 s cadence is 9.03, and `reduce.py` counts integrations with elapsed time under 145 s]. The pilot
-  measured 10 against 9 as -1, 7 and -18 ppm. Fix: state the rule as the count of integrations that start in
-  the first 145 s, or set 144 s to match the baseline's 9.
 - **WASP-96b G395H (76 integrations a file) runs jwst's two-point jump method** below the default
   `minimum_sigclip_groups` of 100, and no record measures it there; the NIRCam F322W2 case is measured
   (`notes.md`). Fix: measure it, or set `minimum_sigclip_groups` with a source.
-- **The `targets.toml` header names the wrong source for the system numbers**
-  (vulcan-retrieval scratch); the values match `records/planet_parameters/reduction_params.csv`.
-- **Test gaps** [M]: no test covers `query_mast.py`, none loops over every target, none renders
-  the NIRSpec Stage 1-3 templates, and two limb-darkening tests skip silently where
+- **Test gaps** [M]: no test covers `query_mast.py`, none renders the NIRSpec Stage 1-3 templates, and two limb-darkening tests skip silently where
   `data/reduction_reference_files/` is absent.
 - **Spec builder: the pass-bar-reference guard in `build()` cannot fire**; `EDGE_TOL` (1e-6 um) is tighter than
   the 5-decimal widths of some published tables; the fit window is chosen by bin centre, while the model band
@@ -233,14 +238,20 @@ The driver is not edited while the queue runs; each product is checked by hand f
   `baseline_miri/pilot_w39/logs/wavelength_shift.log`: 8 of 28 bins share their rows]: `write_bins` takes the
   published bin edges but our Stage 3 wavelengths, so the pass bar compares different detector rows. The MIRI
   builder is told.
-- **The MIRI driver fits with emcee after least squares at tolerance 1e-6**; the pilot passed on least squares at
-  1e-8, and 1e-6 stopped up to 110 ppm short there [M, `notes.md` "MIRI pilot"].
 - **NIRCam's jump-step method depends on file length and is not logged**: F322W2 files of about 92 integrations
   run the two-point method (measured, 2.5 ppm rms); F444W files of other lengths run clipping, unmeasured.
 - **`query_mast.py` verifies the files it downloads, but Stage 1 reads every `*_<det>_uncal.fits` in the folder**
   [M, code read]: a leftover file of another visit would enter Stage 1. Fix: record the verified names and
   require Stage 1's set to match.
 - **A lane that stops on low quota leaves its target claimed until the queue restarts** (`queue.sh`) [M, code read].
+- **The HD 189733b F444W row of `accepted_comparisons.csv` names a commit that never held its `compare.json`**
+  (`9f4b0e6`, a docs commit) [M, CONFIRMED by `git log`]: the spec builder's check of the row fails, and its
+  message says the comparison was rerun. Fix: commit the visit's `compare.json` after its refit and name that
+  commit in the row.
+- **SOSS Stage 1 keeps a raw data-quality array where exoTEDRF's own run makes it binary** (`soss_stage123.py`,
+  `write_pixelflags` on a copy, Stage 1 run with `save_results=False`) [PLAUSIBLE, low]: Stage 2's hot-pixel map
+  then misses pixels carrying only another flag, and the reset-artefact rows (about y 242-246, far from the
+  order-1 trace). The replica matches the record's Stage 3 flux to a median of 1.1e-7.
 - **The static-flag mask finds the trace over every row**, not only the extraction window (`reduce.py`), so a
   brighter row outside the window can move it [CONFIRMED in memory by a review].
 - **The half-coverage bin check counts wavelength extremes, not usable columns**, so a bin with one usable column

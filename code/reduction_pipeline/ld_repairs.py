@@ -18,6 +18,7 @@ LD_MAX_ROW_DISTANCE_UM = 0.025
 # 1.465, 1.6, 3.2 and 6.4 um where the spacing changes (notes.md "Limb darkening: model rows per band").
 LD_ROW_EDGE_AA = 9000.0
 AA_PER_UM = 1e4  # ExoTiC-LD works in angstroms
+EXOTIC_LD_VERSION_REPAIRED = "3.2.1"  # the release whose band integration was read
 
 
 def repair_ld_bands() -> None:
@@ -63,8 +64,13 @@ def repair_ld_integration() -> None:
     integrand is then linear between consecutive points of the union of band ends, throughput samples and interval
     edges, and the trapezoid rule on that union is exact (notes.md "Limb darkening: model rows per band").
     """
+    from importlib.metadata import version  # noqa: PLC0415
+
     from exotic_ld import StellarLimbDarkening  # noqa: PLC0415
 
+    if version("exotic-ld") != EXOTIC_LD_VERSION_REPAIRED:
+        raise RuntimeError(f"ExoTiC-LD {version('exotic-ld')} is installed; the band integration repaired here is "
+                           f"read from {EXOTIC_LD_VERSION_REPAIRED}: run with the Eureka! env or re-check the repair")
     if getattr(StellarLimbDarkening._integrate_I_mu, "whole_band", False):
         return
 

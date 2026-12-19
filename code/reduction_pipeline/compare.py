@@ -111,6 +111,10 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int, band: 
         idx.append(m[0])
     dropped = pub.drop(index=idx)
     pub = pub.loc[idx].reset_index(drop=True)
+    for col in ("rp/rs_err_low", "rp/rs_err_hih"):
+        if (pub[col] < 0).any():
+            raise ValueError(f"{pub_file}: {col} holds negative values; reference errors are magnitudes, so write "
+                             f"them positive in the reference table")
     rp_pub = pub["rp/rs"].to_numpy()
     d_pub = rp_pub**2
     e_pub = 2 * rp_pub * 0.5 * (pub["rp/rs_err_low"].to_numpy() + pub["rp/rs_err_hih"].to_numpy())
