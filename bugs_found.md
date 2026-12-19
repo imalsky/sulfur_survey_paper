@@ -86,6 +86,11 @@ show the named fixes].
 - **Spec builder: the chemistry template lacked vulcan3's live-plot keys** (`use_live_plot`,
   `live_plot_frq`), so a built configuration failed vulcan3's key check; and an unknown case name was ignored,
   and a refused case still exited 0. Fixed in `666991d`, with a test against vulcan3's default configuration.
+- **Spec builder: the chemistry template lacked vulcan3's `use_atom_conservation` and `atom_reservoirs`** [M,
+  CONFIRMED by the existing key test and by the retrieval's `load_spec` on rebuilt specs]: every configuration the
+  builder writes was refused. The configurations committed in vulcan-retrieval carry the two keys, added by hand, so
+  no run used a wrong value; a rebuild would have dropped them. Changes a result? No. Fixed: the template sets vulcan3's
+  default values (in the commit that adds this entry).
 - **`manifest.py` stopped on the new modes** [M, CONFIRMED by a run]: its `MODES` held G395H and G395M only, so
   the NIRCam and MIRI targets raised `KeyError`, and `manifest.csv` still marked WASP-39b 1366/2 as waiting.
   Fixed in this commit: every mode with its MAST filter token, a refusal when the filters disagree, a test that
