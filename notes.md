@@ -1266,6 +1266,22 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     our limb darkening 3.41. In our recipe the two choices cancel on F444W and not on F322W2.
   - Their record: text quadratic, files linear (`errors_found.md` item 11).
   - Verdict: traced to two stated choices of theirs; open, `todo.md` "Decisions for you".
+- **HAT-P-1b NRS2 slope trace** [M, `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/` (`fitlib.py`, `s0`-`s6`,
+  `logs/`); least-squares refits of our 65 Stage 4 pub light curves that reproduce production to 1.6 ppm rms;
+  products of the refit on `66d4a26`]. Against Ashtari et al. 2026's Eureka! spectrum NRS1 passes (slope 0.68)
+  and NRS2 fails only the slope: +52.0 ppm/um, 4.30 scaled errors; median 0.21, none beyond 2 sigma, ratio 1.04.
+  - Their stated choices move nothing: MPS-ATLAS set 2 at 6000 K, log g 4.5, fixed +51.9 (4.33); their joint orbit
+    (Table A1) +52.2; both +51.7. Free limb darkening U(0, 1) +70.0 (4.40), Gaussian priors of 0.05-0.20 +64.6 to
+    +73.3 (2.8-4.8). Not stated and not the cause: a quadratic baseline +108.7, start trims of 0-3600 s and 3-4
+    sigma clips +52 to +59. Bins identical.
+  - Our data do not separate our coefficients from theirs (within 0.005; chi-square +0.4, 33 of 65 channels);
+    freeing them lowers chi-square by 99.7 for 130 parameters. Injections show no estimator makes a slope near +52.
+  - Against their other two reductions NRS2 passes: FIREFLy +15.3 (0.55), Tswift -11.4 (0.54); NRS1 against
+    FIREFLy 0.06. Their Eureka! against the mean of FIREFLy and Tswift -50.3 (2.77); Tswift minus Eureka! +64.2
+    (3.28). Ours, Tswift and FIREFLy minus their Eureka! each fit a single step best at 4.64-4.66 um, only slightly
+    better than a line.
+  - Verdict: INCONCLUSIVE on the cause; the tilt belongs to their published Eureka! NRS2 spectrum (Stages 1-4 tuned,
+    no public control files), not to any stated choice or to ours (`errors_found.md` item 31). Decision in `todo.md`.
 - **WASP-80b F322W2 slope trace** [M, `records/reduction_checks/WASP-80b_checks/f322w2_slope/` (`logs/`, the
   scripts); least-squares refits of our 100 Stage 4 pub light curves that reproduce production to 1.24 ppm rms;
   products of the refit on `8834282`]. Against Triantafillides et al. 2026's Eureka! table (equal to the record's

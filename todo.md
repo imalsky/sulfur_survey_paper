@@ -27,6 +27,13 @@ results and review findings in `notes.md`.
    curves in their record). Accept on the traced cause (recommended), or leave the visit out? (`notes.md`
    "HD 209458b F444W error-ratio trace")
 
+4. **HAT-P-1b NRS2 fails only the slope check (4.3 scaled errors) against Ashtari et al.'s Eureka! spectrum; NRS1
+   passes.** No stated choice of theirs moves it (limb darkening, joint orbit, bins). Our NRS2 passes against their
+   other two reductions of the same visit (FIREFLy 0.55, Tswift 0.54), and their Eureka! NRS2 tilts against those
+   two (2.8-3.3), so the tilt sits in their Eureka! reduction, whose Stage 1-4 files are not public. Accept on
+   agreement with their other reductions, as HD 189733b F444W with Fu et al. (recommended), or leave NRS2 out?
+   (`notes.md` "HAT-P-1b NRS2 slope trace")
+
 ## Small decisions taken, for review
 
 1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: the compared branch of Chubb et al. fits

@@ -38,6 +38,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 28 | Eureka! 1.4, Stage 1 (`bias_correction smooth`) | The bias scale factor is smoothed inside each raw file, so the integrations near a file edge depend on where the archive cut the visit | 12-15 ppm rms in white light, up to +-44 ppm near a cut, on a stand-in file; depths 2 ppm or less | No: white depth 2 ppm or less, bins under 0.1 sigma rms; no excess step at 29 boundaries of 9 finished visits |
 | 29 | Chubb et al. 2026 (HD 209458b MIRI LRS, Fig. 3 and Sec. 3.3) | The main spectrum is labelled a 2,000 cut with an exponential; it is the 10,000 cut with a linear baseline [I] | A reduction following the text: median 0.56 of the bar's error against 0.19 | Their spectrum: no. Ours: the visit's trim corrected |
 | 30 | Beatty et al. 2024 (GJ 3470b F322W2, App. B.2) | Table 3 is said not to carry the 163 ppm offset; it does | 163 ppm, a constant | No |
+| 31 | Ashtari et al. 2026 (HAT-P-1b G395H) | Limb darkening stated two ways; their reductions said to agree, while their Eureka! NRS2 tilts against their other two | Eureka! minus Tswift -64 ppm/um (3.3 scaled errors) on NRS2 | Not measured |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -643,6 +644,21 @@ issue trackers"; not re-read].
 - **How big:** 163 ppm, a constant.
 - **Changes a result?** No: a constant offset, removed by any comparison or retrieval that fits one; a user who
   applies the offset again from the text shifts F322W2 by 163 ppm against F444W.
+
+## 31. Ashtari et al. 2026, HAT-P-1b G395H: limb darkening stated two ways; a tilt between their own reductions
+
+- **Who:** Ashtari et al. 2026 (AJ 172, 275; arXiv:2608.28538), HAT-P-1b NIRSpec G395H (program 5924); the
+  journal's data behind Figure 2 (`data/published_spectra/raw/aj172_275_HAT-P-1b/`).
+- **What:** Sec. 2.4 says the MPS-ATLAS set 2 limb-darkening coefficients are "applied as priors" (no width
+  given), while the Fig. A2 caption says they are "fitted freely ... U(0, 1)". Fitted freely on our light curves
+  the depth errors are 1.2-1.9 times theirs, against 1.05 with fixed coefficients, so their table reads as a fixed
+  or tight-prior fit [I]. The paper finds "no evidence for discrepancies" between its reductions, yet on NRS2 their
+  Tswift minus their Eureka! spectrum tilts by +64.2 ppm/um (3.28 scaled errors on our bar) and their Eureka!
+  against the mean of FIREFLy and Tswift by -50.3 (2.77) [M,
+  `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/logs/`].
+- **How big:** a tilt of 50-64 ppm/um across the NRS2 band.
+- **Changes a result?** Not measured: which reduction their retrievals used was not checked here. Our NRS2
+  agrees with their FIREFLy and Tswift spectra (0.55 and 0.54 scaled errors) and fails against their Eureka! one.
 
 ## Not explained yet (not known to be errors)
 
