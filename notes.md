@@ -19,7 +19,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   WASP-94Ab (a known-answer check, not in the sample) stopped at its chain floor; every visit gets a longer
   chain at the next refit (decided).
 - Reductions, other modes, through the driver on the limb-darkening step repair: WASP-39b NIRCam F322W2 and MIRI
-  LRS and WASP-107b F444W pass the bar. Accepted on a traced cause: WASP-80b F444W (against the paper's other
+  LRS, WASP-107b F444W and TOI-1130b SOSS order 1 (median 0.27, ratio 1.38, slope 0.33; order 2 has no published
+  spectrum with enough bins) pass the bar. Accepted on a traced cause: WASP-80b F444W (against the paper's other
   reduction), WASP-80b MIRI (the published fit's Gaussian process), HAT-P-12b MIRI (the start-of-visit settling,
   "MIRI pass-bar traces") and HAT-P-12b SOSS order 1 (its assigned slope). The other visits are running.
   WASP-107b SOSS: its committed spectra carried one integration with near-zero errors and are wrong until its
