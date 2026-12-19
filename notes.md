@@ -1835,9 +1835,16 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The generalized tool reproduces the G395 tool exactly: one cut HAT-P-1b G395H nrs1 segment (60
     integrations, a 1 % flat change) injected by both gives identical SCI cubes (18877823 values changed, none
     different; `g395_equivalence/run.log`).
-  - NIRCam's 0.18 % Stage 1 shortfall is not the linearity argument: evaluating the polynomial at jwst's
-    argument instead of the tool's changes the slope by a factor of 0.9999953. Its cause is not found. It
-    carries through to the spectrum (next entry), where it is under 1 ppm.
+  - NIRCam's 0.18 % Stage 1 shortfall is a mismatch of definitions in the check, not a loss in jwst Stage 1 [M,
+    `F322W2/stage1_shortfall/` (`analyze_inj_mask.log`, `analyze_ideal_mask.log`, `real_probe.log`,
+    `decompose.log`, `s3_probe.log`, `frame_avg_all.log`, the scripts); one segment through the driver's Stage 1
+    step by step]. The tool scales the charge above the per-group off-trace median, which rises at about the mean
+    off-trace rate (14.36 DN/s); the check divides by the rate above the median of the off-trace rates (13.07
+    DN/s, the rates are skewed). That 1.29 DN/s per pixel is the whole 0.18 %. A change made by an exact multiply
+    after linearity, with no background level, comes back at 1.0000019, so nothing after linearity loses signal;
+    the step-by-step ratio is 0.9979 already at linearity and 0.998164 after ramp fitting. A box extraction of
+    the same rates with a fitted background gives 1.0002. Averaging two non-linear reads before linearizing
+    (NFRAMES 2) is about 0.6 ppm on HD 209458b [E]. The linearity polynomial itself cannot be tested this way.
 - **Injection into the raw ramps: NIRCam F322W2 (HD 209458 b)** [M, `records/reduction_checks/raw_injection/F322W2/`:
   `run.log`, `tables/`, `injected_columns/`, `compare_nrcalong.csv`, `compare_nrcalong.log`, `white_nrcalong.log`;
   driver `44f147b`].
@@ -1853,8 +1860,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     ppm) and 0.999 +- 0.002 (149.9 of 150 ppm).
   - White light: +260.1 ppm against +260.7 expected (0.9975). The orbit moves by +0.0012 in a/R* and +0.002 deg.
   - Both runs share their photons, so z scatters far below 1 by design.
-  - Verdict: WORKED. The recovered spectrum is unbiased within its errors (largest |z| 0.07). The 0.17 % scale
-    shortfall is the one Stage 1 shows (previous entry); on this table it is 0.4 ppm.
+  - Verdict: WORKED. The recovered spectrum is unbiased within its errors (largest |z| 0.07). Its 0.9983 scale is
+    not the Stage 1 check's 0.18 % (previous entry: a definition mismatch, with extraction at 1.0002); its -0.45
+    ppm offset with no slope is not traced. The orbit refit (a/R* +0.0012) is the untested candidate.
 - **Injection into the raw ramps: MIRI LRS (WASP-80b)** [M, `records/reduction_checks/raw_injection/MIRI_LRS/`:
   the same files, `compare_mirimage.*`, `white_mirimage.log`; driver `44f147b`].
   - The run: 7 segments, 145 rows injected (5-10 um), structured table (200 ppm at 5 um, 50 ppm/um, features of
