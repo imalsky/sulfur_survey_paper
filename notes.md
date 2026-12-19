@@ -1403,6 +1403,16 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: INCONCLUSIVE on the cause (a bright region at the limb, or correlated noise). No tilt event or spot
     window applies. Decided by the maintainer: the step is kept as Krishnamurthy et al. keep it, through a
     per-visit `screen_cleared` record (largest score 8.0), and the visit is refitted.
+- **MIRI: HD 209458b ramp** [M, `records/reduction_checks/miri_hd209458b_ramp/` (white-light logs of two
+  variants on the 2000-integration cut, code of 87bbd8c); Chubb et al.'s record, Zenodo 20089901]. With the ramp
+  and r1 bounded at 5-100 per day the white fit stops: r1 5.26 at its lower bound.
+  - r1 bound 1-100 per day: r1 3.0 (+0.7 -0.4), r0 0.005, slope c1 0.012 per day, Rp/R* 0.11973; the chain reaches
+    20 autocorrelation times, at the floor. No ramp: c1 8.8e-4 per day, Rp/R* 0.11871 (+-0.00005), chain 99 times.
+    Scatter 388 against 394 ppm. The visit covers 0.28 of the transit (fixed orbit), so a slow curvature and the
+    depth are not separable.
+  - Chubb et al.'s leaf 3 ("Linear+exp"): r0 2e-4 to 1.7e-3, r1 0.8 to 170 per day with errors near 60 (free and
+    unconstrained), c1 -9e-4 to 4e-3 per day, by channel. Their model is linear in effect.
+  - Verdict: linear baseline, no ramp (small decision, `todo.md`); the pass bar against Chubb et al. checks it.
 - **MIRI pass-bar traces: WASP-80b and HAT-P-12b** [M, `records/reduction_checks/miri_pass_bar_traces/`
   (`results_*.csv` with per-bin `_bins.csv`, `decompose.log`, `h12_map_alt.log`, the scripts); our Stage 4 `pub`
   light curves refitted with Eureka! Stage 5, one change at a time, production seeds and walkers, statistics from

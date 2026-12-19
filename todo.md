@@ -9,11 +9,14 @@ None open.
 
 ## Small decisions taken, for review
 
-1. Download check: a raw file whose size differs from MAST's listing by at most one FITS block is kept when it is
+1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: Chubb et al.'s record fits
+   negligible exponential terms (amplitude under 2e-3) and the same slope; a free slow ramp trades with the slope on
+   this partial transit (notes "MIRI: HD 209458b ramp").
+2. Download check: a raw file whose size differs from MAST's listing by at most one FITS block is kept when it is
    structurally whole (uncal files carry no checksums, so the earlier checksum test refused every one) (c02a19f).
-2. The limb-darkening integration is repaired for every mode: each band whole, rows held over their intervals
+3. The limb-darkening integration is repaired for every mode: each band whole, rows held over their intervals
    (91a095b).
-3. The four register rows left open for NIRSpec PRISM are marked not used: PRISM is not in the survey.
+4. The four register rows left open for NIRSpec PRISM are marked not used: PRISM is not in the survey.
 
 ## Work
 

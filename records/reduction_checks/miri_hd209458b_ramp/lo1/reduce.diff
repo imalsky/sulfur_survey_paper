@@ -1,0 +1,16 @@
+64,65d63
+< SPOT_WINDOW_KEYS = {"start_bmjd", "end_bmjd", "source"}
+< CLEARED_STEP_KEYS = {"bmjd", "max_sigma", "source"}
+74c72
+< RAMP_RATE_MIN, RAMP_RATE_MAX = 5.0, 100.0
+---
+> RAMP_RATE_MIN, RAMP_RATE_MAX = 1.0, 100.0
+130,137d127
+<     for w in s["spot_windows"]:
+<         if set(w) != SPOT_WINDOW_KEYS or not w["start_bmjd"] < w["end_bmjd"] or not w["source"].strip():
+<             raise ValueError(f"{target}: spot window {w} needs start_bmjd < end_bmjd (BMJD_TDB) and a source, "
+<                              f"and nothing else")
+<     for c in s["screen_cleared"]:
+<         if set(c) != CLEARED_STEP_KEYS or not c["max_sigma"] > 0 or not c["source"].strip():
+<             raise ValueError(f"{target}: cleared screen step {c} needs bmjd (BMJD_TDB), max_sigma (above 0) and a "
+<                              f"source, and nothing else")
