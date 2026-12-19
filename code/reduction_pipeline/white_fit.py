@@ -28,8 +28,8 @@ import pandas as pd
 from astropy.table import Table
 
 from reduce import (CHAIN_GATED, DRIVER, MIN_CHAIN_OVER_TAU, ONE_THREAD, RAMP_RATE_MAX, RAMP_RATE_MIN,
-                    RAMP_RATE_START, chain_over_tau, detectors, lc_file, load_settings, newest_dir, render_s5,
-                    topdir_of)
+                    RAMP_RATE_START, chain_over_tau, detectors, lc_file, load_settings, low_error_integrations,
+                    newest_dir, render_s5, topdir_of)
 
 DAY_PER_HOUR = 1.0 / 24.0
 BJD_MINUS_BMJD = 2400000.5
@@ -251,6 +251,7 @@ def main() -> None:
     s0 = settings[dets[0]]
     out = {"target": target, "detectors": {d: white_result(settings[d], topdir, fits[d]) for d in dets},
            "tilt_events": s0["tilt_events"], "tilt_screen": screen,
+           "low_error_integrations": {d: low_error_integrations(topdir, d) for d in dets},
            "sampler": {"nwalkers": s0["nwalkers"], "nsteps": s0["nsteps"], "nburn": s0["nburn"], "seed": SEED}}
     (topdir / "orbit.json").write_text(json.dumps(out, indent=1))
     print("WHITE_FIT_DONE", json.dumps({d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp", "chain_over_tau",

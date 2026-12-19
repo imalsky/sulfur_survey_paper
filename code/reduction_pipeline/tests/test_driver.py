@@ -53,6 +53,7 @@ def stage4(topdir, det: str, variant: str, time: np.ndarray, flux: np.ndarray) -
     run.mkdir(parents=True)
     with h5py.File(run / "S4_test_LCData.h5", "w") as f:
         f["time"], f["flux_white"] = time, flux
+        f["err"], f["err_white"] = np.full((2, time.size), 1e-3), np.full(time.size, 1e-3)
 
 
 def settings(events: list) -> dict:
@@ -202,6 +203,30 @@ def test_a_tilt_step_falls_on_its_integration_after_the_start_trim(tmp_path, tri
     past_end = [{"first_integration": N_INT - 5, "n_removed": 10, "source": "t"}]
     with pytest.raises(ValueError, match="run past the light curve"):
         reduce.render_s5(dict(s, removed_integrations=past_end), tmp_path, "sci", "white", [0], fit, [-0.003])
+
+
+def test_an_integration_with_a_near_zero_error_is_removed(tmp_path):
+    """One integration whose error collapses in a channel (a whole-frame jump leaving one group) is removed from
+    the fit of every grid; more than MAX_LOW_ERROR_INTEGRATIONS of them is refused."""
+    time = 60000.0 + np.arange(N_INT) * 0.00074
+    stage4(tmp_path, "nrs1", "sci", time, np.ones(N_INT))
+    stage4(tmp_path, "nrs1", "pub", time, np.ones(N_INT))
+    pub = next((tmp_path / "nrs1" / "Stage4_pub").rglob("S4_test_LCData.h5"))
+    with h5py.File(pub, "r+") as f:
+        err = f["err"][:]
+        err[1, 7] = 1e-7
+        f["err"][...] = err
+    fit = {"orbit_ptype": "'fixed'", "time_offset": 60000.0, "t0_rel": 0.17, "t0_lo": 0, "t0_hi": 10, "inc_value": 87.0,
+           "inc_lo": 0, "inc_hi": 90, "a_value": 11.0, "a_lo": 1, "a_hi": 100, "rp_start": 0.1,
+           "rp_ptype": "'free'", "ramp": None}
+    s = dict(settings([]), removed_integrations=[])
+    ecf = (reduce.render_s5(s, tmp_path, "sci", "white", [0], fit, []) / "S5_test_nrs1.ecf").read_text()
+    assert "manual_clip     [[7, 8]]" in ecf
+    with h5py.File(pub, "r+") as f:
+        err[1, 10:14] = 1e-7
+        f["err"][...] = err
+    with pytest.raises(ValueError, match="look at their ramps"):
+        reduce.render_s5(s, tmp_path, "sci", "white", [0], fit, [])
 
 
 def test_a_ramp_without_a_source_is_refused(monkeypatch):

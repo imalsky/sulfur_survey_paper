@@ -64,6 +64,12 @@ TILT_EVENT_KEYS = {"first_integration", "n_removed", "source"}
 SPOT_WINDOW_KEYS = {"start_bmjd", "end_bmjd", "source"}
 CLEARED_STEP_KEYS = {"bmjd", "max_sigma", "source"}
 STEP_PRIOR = 0.1  # uniform prior bound on the fractional flux step of a tilt event
+# An integration whose Stage 4 error falls below this fraction of its channel's median error, in any channel, has a
+# broken ramp fit: a whole-frame jump that leaves one group gives a near-zero error, and that point then takes up to
+# 1e8 times the weight of the others (WASP-107b SOSS integration 443; notes "Integrations with near-zero errors").
+# Across every visit on disk no other integration goes below 0.908 of its channel's median.
+LOW_ERROR_FRAC = 0.5
+MAX_LOW_ERROR_INTEGRATIONS = 3  # more than this is not a single bad frame: refused, to be looked at
 SECONDS_PER_DAY = 86400.0
 # Exponential ramp 1 + r0 exp(-r1 t) (Eureka! expramp, t in days from the first kept integration), fitted on the
 # visits whose paper fits one (targets.toml `ramp`). r0 is a fraction of the flux; r1 a rate in 1/day, uniform over
@@ -566,6 +572,31 @@ def lc_file(topdir: Path, det: str, variant: str) -> str:
     return found[0]
 
 
+def low_error_integrations(topdir: Path, det: str) -> list[int]:
+    """Find the integrations of one detector with a near-zero error.
+
+    An integration is listed when its error, in any channel or the white light, is under LOW_ERROR_FRAC of the
+    median over time. Every Stage 4 grid on disk is read, so the white fit and both grids remove the same ones.
+    """
+    import h5py
+
+    low: set[int] = set()
+    for variant in ("sci", "pub"):
+        if not (topdir / det / f"Stage4_{variant}").is_dir():
+            continue
+        with h5py.File(lc_file(topdir, det, variant), "r") as f:
+            errs = [np.atleast_2d(np.asarray(f["err"][:], dtype=np.float64)),
+                    np.atleast_2d(np.asarray(f["err_white"][:], dtype=np.float64))]
+        for e in errs:
+            ratio = e / np.nanmedian(e, axis=1, keepdims=True)
+            low.update(int(i) for i in np.flatnonzero(np.any(ratio < LOW_ERROR_FRAC, axis=0)))
+    if len(low) > MAX_LOW_ERROR_INTEGRATIONS:
+        raise ValueError(f"{det}: {len(low)} integrations {sorted(low)[:20]} have an error under {LOW_ERROR_FRAC} of "
+                         f"their channel's median, more than {MAX_LOW_ERROR_INTEGRATIONS}; look at their ramps "
+                         "before any fit")
+    return sorted(low)
+
+
 def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fit: dict, step_sizes: list) -> Path:
     """Write the Stage 5 control files of one detector into ecf/<det>/s5_<tag>/ and return that folder.
 
@@ -575,7 +606,8 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     step_sizes are the start values of the flux step of each tilt event in targets.toml: each event is one step
     at its first integration, and its integrations are removed. The start trim (`start_trim_s`, elapsed time from
     the first integration), the spot-crossing windows (`spot_windows`, BMJD_TDB) and the integrations a paper
-    removed for another reason (`removed_integrations`) are removed too.
+    removed for another reason (`removed_integrations`) are removed too, and so is any integration with a
+    near-zero error (`low_error_integrations`).
     """
     import h5py
 
@@ -597,6 +629,11 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
         if inside.size == 0:
             raise ValueError(f"{det}: spot window {w} holds no integration of the light curve; check its BMJD_TDB")
         clips.append([int(inside[0]), int(inside[-1]) + 1])
+    low = low_error_integrations(topdir, det)
+    if low:
+        print(f"{det} {tag}: removed integrations {low}, error under {LOW_ERROR_FRAC} of the channel median",
+              flush=True)
+    clips += [[i, i + 1] for i in low]
     beyond = [c for c in clips if c[1] > t.size]
     if beyond:
         raise ValueError(f"{det}: removed integrations {beyond} run past the light curve's {t.size} integrations; "
