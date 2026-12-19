@@ -440,6 +440,7 @@ pub_label = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), FIREFLy"
 pub_file = "data/published_spectra/pass_bar_references/WASP-107b/G395H_NRS1_Sing.csv"
 [WASP-107b_G395H.nrs2]
 pub_file = "data/published_spectra/pass_bar_references/WASP-107b/G395H_NRS2_Sing.csv"
+not_compared = "left out by the maintainer: fails the slope against Sing et al. 2024 (+82 ppm/um, 4.5 scaled errors) with no stated cause, until their TEATRO spectrum or the authors settle it (notes.md 'WASP-107b G395H slope trace')"
 
 # The NIRCam known-answer visit (the pilot's). System numbers as [WASP-39b]. ncpu: this run's 16 CPUs.
 [WASP-39b_F322W2]
@@ -781,7 +782,11 @@ program = "2667"
 obs = 51
 mode = "MIRI_LRS"
 period = 3.52474859
-t0_bjd = 2451659.93742
+# A partial transit holds the mid-transit of our own full transits of the planet (methods.md "Data"): the
+# weighted mean of HD209458b_F322W2 and HD209458b_F444W (orbit.json; +94.3 +- 1.9 and +93.8 +- 2.4 s after the
+# catalogue ephemeris T0 2451659.93742), at the F322W2 epoch, with the catalogue period (notes.md "MIRI pass-bar
+# traces: HD 209458b").
+t0_bjd = 2459893.751216
 t14_h = 3.072
 a_rs = 8.81
 inc = 86.71

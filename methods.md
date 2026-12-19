@@ -321,7 +321,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - The sampler can miss a peak narrower than about 1 % of a prior's width.
 - HAT-P-26 has an unconfirmed candidate companion star (Piskorz et al. 2015). No correction is applied, as in
   every paper on the planet. If it is real, the depths near 4 um are diluted.
-- HD 209458b's MIRI visit holds a partial transit, fitted with a fixed orbit.
+- HD 209458b's MIRI visit holds a partial transit, fitted with a fixed orbit; its mid-transit comes from our own
+  full NIRCam transits of the planet.
 - Tint is a deep-temperature parameter, not a measurement of interior heat. For a cold deep column with strong
   mixing the 100 bar chemistry bottom is wrong: by 60-150 ppm for the column tested, and by more in the coldest
   corner of the prior. Each result is reported with its posterior weight at T(100 bar) below 1450 K.
