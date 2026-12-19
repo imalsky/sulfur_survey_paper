@@ -1982,6 +1982,7 @@ Stage 3 flux differs by a median fraction of 4.3e-5 (order 1) and 2.5e-4 (order 
 | Limb darkening | ExoTiC-LD, MPS-ATLAS set 1, quadratic, throughput JWST_NIRISS_SOSSo1 and JWST_NIRISS_SOSSo2 (`ld_mode` per order) | L, as G395H. H fits it free |
 | `stage3_revision` | 1; SOSS stays at 1 through the SUBSTRIP96 change: a SUBSTRIP256 visit renders byte-identical exoTEDRF files (checked on WASP-39b by an outside review) | C |
 | Other Stage 4 keys | the NIRSpec template unchanged; `mask_columns` holds only the columns of the visit's published masks (row above) | as G395H |
+| Steps (TOI-1130b 3385/4 only) | 9000 (`nsteps` of that target in `targets.toml`; every other SOSS visit 6000), burn-in 2000 | T: the order-2 white-light inclination chain reached 17 autocorrelation times at 6000 [M], below the driver's 20 |
 | Start trim | 87 s, an elapsed time: integration 0 at the 87.9 s cadence of 1281/3; by cadence 1 to 14 integrations on the other visits (2 WASP-39b and WASP-96b, 3 WASP-107b, 6 TOI-1130b, 14 WASP-166b) | H (`fit_lcurves.py` line 17 masks integration 0) |
 | Spot-crossing windows | HAT-P-12b 1281/3: 60115.464605-60115.481271 BMJD_TDB, 0.4-0.8 h after H's fitted mid-transit 60115.447938 (Table A.1): integrations 165-180 of 254 | L ("Light curves"); the H paper section 5.1 names the deviation (integrations 164-179 counted without integration 0) and its record marks this window (`plots.ipynb`, `tweaks/spot_model/`). H's standard spectrum keeps these integrations |
 | Stage 5 | as G395H ("Survey reductions") | L |
