@@ -52,6 +52,9 @@ CASES = {
     "eureka_but_ld": {**EUREKA, "u": None},
     "eureka_but_orbit": {**EUREKA, "orbit": F.OURS_ORBIT},
     "eureka_but_sys": {**EUREKA, "ypos": False, "ywidth": False},
+    "quad": dict(quad=True),
+    "quad_ld_theirs": dict(u=U_THEIRS, quad=True),
+    "quad_pegasus_all": {**PEGASUS, "quad": True},
 }
 
 

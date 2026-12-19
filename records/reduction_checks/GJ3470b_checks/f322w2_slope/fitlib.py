@@ -97,7 +97,7 @@ def production():
 class Fitter:
     """One channel: batman quadratic with fixed u (unless fit_q), c0 + c1 t, optional ypos and ywidth."""
 
-    def __init__(self, lc, ch, u, orbit=OURS_ORBIT, clips=OUR_CLIP, ypos=False, ywidth=False):
+    def __init__(self, lc, ch, u, orbit=OURS_ORBIT, clips=OUR_CLIP, ypos=False, ywidth=False, quad=False):
         k = keep_mask(clips)
         good = k & np.isfinite(lc["flux"][ch]) & np.isfinite(lc["err"][ch])
         tk = lc["t"][k]
@@ -105,6 +105,7 @@ class Fitter:
         med = np.nanmedian(lc["flux"][ch][good])
         self.f, self.e = lc["flux"][ch][good] / med, lc["err"][ch][good] / med
         self.tl = self.t - tk.mean()
+        self.quad = quad  # adds c2 (t - mean t)^2, as Eureka!'s polynomial order 2
         self.y = (lc["y"] - lc["y"][k].mean())[good] if ypos else None
         self.sy = (lc["sy"] - lc["sy"][k].mean())[good] if ywidth else None
         self.p = batman.TransitParams()
@@ -119,7 +120,7 @@ class Fitter:
         if "q1" in v:
             q2 = v.get("q2", u_to_q(self.u[None, :])[0][1])
             self.p.u = list(q_to_u(np.array([[v["q1"], q2]]))[0])
-        s = v["c0"] + v["c1"] * self.tl
+        s = v["c0"] + v["c1"] * self.tl + (v["c2"] * self.tl**2 if self.quad else 0.0)
         if self.y is not None:
             s = s * (1 + v["ypos"] * self.y)
         if self.sy is not None:
@@ -129,9 +130,11 @@ class Fitter:
     def fit(self, fit_q=False):
         """Least squares; rp error from the Jacobian with chi2/dof = 1 (scatter_mult's role)."""
         names = ["rp", "c0", "c1"]
-        x0 = {"rp": 0.077, "c0": 1.0, "c1": 0.0, "ypos": 0.0, "ywidth": 0.0}
-        lo = {"rp": 0.03, "c0": 0.9, "c1": -1, "ypos": -10, "ywidth": -10, "q1": 0, "q2": 0}
-        hi = {"rp": 0.15, "c0": 1.1, "c1": 1, "ypos": 10, "ywidth": 10, "q1": 1, "q2": 1}
+        x0 = {"rp": 0.077, "c0": 1.0, "c1": 0.0, "c2": 0.0, "ypos": 0.0, "ywidth": 0.0}
+        lo = {"rp": 0.03, "c0": 0.9, "c1": -1, "c2": -10, "ypos": -10, "ywidth": -10, "q1": 0, "q2": 0}
+        hi = {"rp": 0.15, "c0": 1.1, "c1": 1, "c2": 10, "ypos": 10, "ywidth": 10, "q1": 1, "q2": 1}
+        if self.quad:
+            names.append("c2")
         if self.y is not None:
             names.append("ypos")
         if self.sy is not None:
