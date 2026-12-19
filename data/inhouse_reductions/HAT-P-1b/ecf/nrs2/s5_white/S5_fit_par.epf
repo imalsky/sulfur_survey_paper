@@ -1,0 +1,29 @@
+# Stage 5 Fit Parameters Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-5-fit-parameters
+
+
+# Orbit: mid-transit time, inclination and a/R*. In the white-light pass they are 'white_fixed': fitted to
+# this detector's white light curve inside the bounds given. In the channel pass they are 'fixed' at that
+# detector's white-light medians (white_fit.py, orbit.json). Free per bin: rp, c0, c1, scatter_mult.
+# rp is 'white_free' (free in that fit) in the white pass of a fixed-orbit visit: Eureka! runs a white-light
+# fit only when some parameter is 'white_free' or 'white_fixed'.
+time_offset  60632.0   'independent'   # BMJD_TDB subtracted from the time axis
+
+rp           0.11802      'free'      0.11802       0.01         N
+per          4.46529976        'fixed'         4.46529976      1e-5         N
+t0           0.7286624001790187        'white_fixed'    0.6016802749960334       0.8213506107553258       U
+inc          85.634     'white_fixed'    75.0      90.0      U
+a            9.853       'white_fixed'    5.9117999999999995        13.794199999999998        U
+ecc          0.0            'fixed'         0            1            U
+w            90.            'fixed'         0            180          U
+
+# Quadratic limb darkening, both coefficients held at the ExoTiC-LD values made in Stage 4.
+limb_dark   'quadratic'     'independent'
+u1          0.2             'fixed'         0           1           U
+u2          0.2             'fixed'         0           1           U
+
+# Baseline offset and linear slope in time.
+c0          1.0             'free'          1           0.05        N
+c1          0               'free'          0           0.01        N
+
+# Error multiplier per light curve.
+scatter_mult 1.1            'free'          1.1         1           N
