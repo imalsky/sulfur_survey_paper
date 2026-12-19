@@ -252,7 +252,8 @@ def main() -> None:
     out = {"target": target, "detectors": {d: white_result(settings[d], topdir, fits[d]) for d in dets},
            "tilt_events": s0["tilt_events"], "tilt_screen": screen,
            "low_error_integrations": {d: low_error_integrations(topdir, d) for d in dets},
-           "sampler": {"nwalkers": s0["nwalkers"], "nsteps": s0["nsteps"], "nburn": s0["nburn"], "seed": SEED}}
+           "sampler": {d: {k: settings[d][k] for k in ("nwalkers", "nsteps", "nburn")} | {"seed": SEED}
+                       for d in dets}}
     (topdir / "orbit.json").write_text(json.dumps(out, indent=1))
     print("WHITE_FIT_DONE", json.dumps({d: {k: v[k] for k in ("t0_bjd_tdb", "a_rs", "inc", "rp", "chain_over_tau",
                                                               "slowest_ungated", "ungated_chain_over_tau")}
