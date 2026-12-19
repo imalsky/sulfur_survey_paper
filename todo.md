@@ -17,6 +17,10 @@ None open.
 3. The limb-darkening integration is repaired for every mode: each band whole, rows held over their intervals
    (91a095b).
 4. The four register rows left open for NIRSpec PRISM are marked not used: PRISM is not in the survey.
+5. WASP-80b F444W is accepted against Triantafillides et al.'s fiducial Pegasus spectrum (slope 1.9 scaled
+   errors), as HD 189733b F444W was against Fu et al.: the failed slope against their Eureka! table is their shifted
+   limb darkening and spot model (notes "WASP-80b F444W slope trace").
+
 
 ## Work
 

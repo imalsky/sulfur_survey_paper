@@ -1,0 +1,148 @@
+WASP-80b F444W: the pass-bar slope against Triantafillides et al. 2026 (Eureka! table, Zenodo 25105532)
+==========================================================================================================
+
+Scripts (this folder): fitlib80.py (LSQ refits with the Eureka! 1.4 model forms: batman or fleck transit,
+c0 + c1 t, ypos, ywidth, Eureka! manual_clip slices, absolute BMJD so fleck's spot rotation matches theirs),
+run_cases.py (one case per change), summarize.py, s0_tables.py, s_ld_shape.py. Logs and per-bin CSVs: logs/.
+Inputs: our Stage 4 pub light curves (73 bins, nrcalong/Stage4_pub/.../ap5_bg15/*_LCData.h5), our production
+Stage 5 pub emcee results, their record's S5 ecf/epf, LD file and spot-contrast file. CPUs 86-87, every run
+under 3 minutes.
+
+Statistic: compare.py's slope of (ours - offset - published) with the scaled error. Each case puts its LSQ
+depths in place of ours and keeps our production emcee errors, as the HD 189733b trace did (s1_baseline.py).
+"Delta" is the fixed-weight slope of (case - LSQ base). The scaled error changes with the scatter about the
+line, so a case can move the slope toward zero and still read more errors (spot_fleck).
+
+0. Tables (73 common bins; s0_tables.log)
+   - The reference CSV equals the Eureka! .dat (Bell_WASP80b_F444W_dl015_Bell_v2.dat) to 1.7e-11.
+   - ours - Eureka (the bar):    +133.1 +- 32.4 ppm/um, 4.11 scaled errors (unscaled error 56.8: 2.3), offset -61.
+   - ours - Pegasus (the paper's fiducial, Sec. 3.2 and 3.5, triantafillides26_w80.txt:129-130, :183; Zenodo
+     24953069 WASP80b_transmission_NIRCam444_gaussian_spot.txt): +76.3 +- 40.4, 1.89 errors; the slope check
+     passes (median |resid| 0.46; the other two checks were not computed).
+   - Eureka - Pegasus:           -59.9 +- 27.6, 2.17 errors. Their own two tables tilt against each other by
+     about half our slope.
+   - Neither record holds spectroscopic light curves (24953069 has only broadband and F210M curves), so the
+     "table against its own record" check is done in step 2 below: our light curves fitted with every setting
+     of their record.
+
+1. One change at a time, from our recipe (logs/summary.log)
+   LSQ base (our MPS-ATLAS set 1 quadratic LD fixed, our orbit, c0+c1, our 54-integration trim and the two
+   spot windows masked) reproduces production: +133.3 +- 32.6, 4.09.
+
+   change                                              slope +- scaled   n_err   delta
+   limb darkening: their file (poly-shifted MPS2 q1,q2)  +62.9 +- 33.3     1.89   -70.4
+     their q1 with our q2                                +57.4 +- 33.4     1.72   -75.9
+     our q1 with their q2                               +139.4 +- 32.4     4.30    +6.1
+     q1, q2 free (Kipping, uniform)                      +44.0 +- 40.5     1.09   -89.3
+     q1 free, our q2                                     +41.8 +- 40.4     1.03   -91.5
+   orbit: their epf (a 12.65, i 88.985, their T0, P)    +136.2 +- 32.5     4.19    +3.0
+   orbit: their Table 1 (a 12.622, i 88.930)            +134.6 +- 32.5     4.14    +1.4
+   baseline: + ypos + ywidth                            +127.9 +- 34.2     3.74    -5.4
+   trim: first and last 75 (spot windows kept)          +136.6 +- 31.9     4.28    +3.3
+   spots: windows unmasked, no spot model                +74.1 +- 19.9     3.72   -59.2
+   spots: fleck, their 3 fixed spots, spotcon N(file,0.01) +95.0 +- 20.7   4.58   -38.2
+     same with their epf orbit                           +95.2 +- 20.6     4.62   -38.1
+   bins: identical edges (3.89 + 0.015 k, their S4 nspecchan 77 over 3.89-5.045); both Stage 3 files
+     set poly_wavelength True. No change to test. Their Stage 4 column mask and clip (sigma 4, box 20)
+     differ from ours and were not rerun: nothing is left for them to explain (step 2).
+
+   The fleck model was checked: sampled every 0.11 h, its spot signal is positive from +0.07 h to +0.86 h
+   after mid-transit (peak about 340 ppm), consistent with the 0.04-0.93 h window in notes.md.
+
+2. Their whole recipe, and leaving one part out
+   all of theirs (their LD, epf orbit, ypos+ywidth, 75/75 trim, fleck, no time mask)
+                                                          -2.0 +- 17.7     0.11  -135.3
+     but our LD                                          +94.9 +- 17.1     5.56
+     but our orbit                                        -1.5 +- 17.8     0.09
+     but no ypos/ywidth                                   +4.7 +- 17.5     0.27
+     but our trim                                         -7.7 +- 21.9     0.35
+     but spot windows masked, no fleck                   +62.9 +- 32.9     1.91
+     with LD free (q1, q2)                                +8.5 +- 30.3     0.28
+     with q1 free, our q2                                 -0.8 +- 31.0     0.03
+   Against their table with the refit's own LSQ errors: slope -1.4, offset +2.6 ppm, median |resid| 0.10
+   sigma, bin rms difference 48 ppm (our recipe: 102 ppm), median error 98 against their 97 ppm. Our light
+   curves fitted with their record's settings give their published Eureka! table, so the table matches the
+   record's settings.
+   The single deltas add to -107.7 against -135.3 for all at once. The -27.6 left over is the limb darkening
+   and the spot treatment acting together: the LD change is worth -70 with the windows masked and -97 with
+   fleck, and fleck is worth -38 with our LD and -65 with theirs.
+
+3. What closes it
+   - Limb darkening is necessary and sufficient. Their LD alone passes the bar (1.9 errors; their q1 alone
+     -76, 1.7). Without it the bar fails even with everything else theirs (+94.9, 5.6). Their q2 does nothing
+     (+6). Orbit, systematics and trim are each under 6 ppm/um, under a fifth of a scaled error.
+   - The spot treatment (fleck against our time mask) is the remainder: -38 alone (does not pass, 4.6),
+     -65 inside their recipe. LD and spot treatment together close it to -2 +- 18.
+   - Their LD file against our MPS-ATLAS set 1 (logs/ld_shape.log): q2 agrees to within 0.013 everywhere
+     (mean -0.008; MPS2 is not on disk, so grid set, stellar parameters, node and band integration are not
+     separated). q1 is lower by 30 % at 3.90 um and 14 % at 4.98 um, a smooth curve (rms about a cubic
+     0.0008). Consistent with the text (a cubic offset in wavelength on the MPS2 q1, q2 unshifted;
+     triantafillides26_w80.txt:196-201); not checked against an MPS2 calculation. The file is the one the ecf names
+     (S5_WASP80b_transit_LW_F444W.ecf:20), with limb_dark kipping2013 fixed (epf:23-25).
+   - Our own light curves with q1 free and q2 at our model (logs/q1_free_slopes.log):
+     - free q1 minus our q1 has a trend of +0.0123 +- 0.0035 per um (3.5 sigma);
+     - free q1 minus their q1 has a trend of -0.0011 +- 0.0035 per um;
+     - with their recipe the two trends are +0.0115 +- 0.0027 and -0.0019 +- 0.0027.
+     So our data follow their shifted q1's wavelength trend, not our fixed model's. The level sits at
+     ours with our mask (+0.0015 +- 0.0012) and halfway between with fleck. Caveat: their cubic offset was
+     tuned on free-LD fits of this same visit (txt:197-201), so this is agreement on the same data, not
+     independent evidence about the star.
+   - Verdict: a stated difference of choice, not an error on their side. Both parts are in the text and
+     the record: the LD is Sec. 3.7 (txt:196-201; ecf:20; epf:23-25), and the fleck three-spot model with
+     fixed geometry and a spot-contrast prior is Sec. 3.7.2 (txt:211-221; ecf:10, :26; epf:33-47). Our
+     fixed LD and time mask are the survey's rules. The LD gap was already known: notes.md "Outside
+     reviews" (NIRCam grism, baseline Zenodo 25105532) records a noise-free tilt of 83 ppm across F444W
+     against their shifted tables, and fixed limb darkening is SETTLED there with the gap REAL. The -70
+     ppm/um here (about 77 ppm across the 1.09 um band) confirms it on the data. New for the maintainer:
+     with q1 free, our light curves reject our model's q1 trend at 3.5 sigma (same-data caveat above).
+     Not acted on.
+
+4. Errors on their side
+   One text-versus-record mismatch, too small to matter here.
+   - The text says all three pipelines fixed T0, P, a/R* and cos i to the joint-fit values of Table 1
+     (txt:195-196; Table 1 at txt:283-284: log10 a/R* 1.10114, cos i 0.01867, so a/R* 12.622, i 88.930 deg,
+     Tc 2456487.4250142). [I] The text extraction lost the row labels; 1.10114 and 0.01867 are read as
+     log10 a/R* and cos i by their size and by the parameter list of Sec. 3.6.
+   - The Eureka! fit file holds a 12.65, inc 88.985, t0 56486.92500202 BMJD, P 3.06785192079346
+     (S5_WASP80b_transit_F444W_Arnold_withSpots_fitpar.epf:11-15). Those are the tshirt "constant
+     ephemeris" of Sec. 3.7.3 (txt:230), not Table 1. The impact parameter is 0.224 against 0.236, and
+     mid-transit differs by 0.6 s.
+   - Size on our light curves: Table 1 orbit minus epf orbit gives +25 ppm in mean depth and -1.6 ppm/um in
+     slope. It does not change the slope check.
+   Aside: Eureka! 1.4 AstroModel.py:287-288 (kipping2013, the eval=False branch) computes u2 from the
+   already-converted u1. No S5 fitter in this install builds PlanetParams with eval=False, so it does not
+   touch these fits; unmeasured and not proposed.
+
+Proposed notes.md entry (under "Reduction checks: results", beside "HD 189733b F444W slope trace")
+----------------------------------------------------------------------------------------------------
+- **WASP-80b F444W slope trace** [M, records path to be chosen when moved from scratch/par/w80_f444w:
+  `fitlib80.py`, `run_cases.py`, `summarize.py`, `s_ld_shape.py`, `logs/`]. The pass bar's only failure against
+  Triantafillides et al. 2026 (their Eureka! table): slope of ours minus theirs +133 +- 32 ppm/um (4.1 scaled
+  errors; 2.3 unscaled). Least-squares refits of our Stage 4 published-grid light curves reproduce it (+133.3).
+  Changes toward their record, one at a time, in ppm/um: their poly-shifted MPS2 limb darkening -70 (its q1
+  alone -76, its q2 +6; free q1 -92); the spot crossing fitted with their three fixed fleck spots in place of our
+  time mask -38 (unmasked with no spot model -59); their orbit +3; ypos and ywidth terms -5; their 75/75 trim +3.
+  Their bins equal ours. All at once: -2.0 +- 17.7 (offset +3 ppm, median |resid| 0.10 sigma), so the table
+  follows from their record's settings. Without their LD +95; without fleck +63. Their q1 is MPS-ATLAS q1 lowered
+  by 14-30 % along a cubic in wavelength, as the paper says (Sec. 3.7); q2 is unshifted. With q1 free, our own
+  light curves follow their q1's trend in wavelength (trend against ours +0.012 +- 0.0035 per um, against theirs
+  -0.001 +- 0.0035). Against the paper's fiducial Pegasus spectrum (Zenodo 24953069) the slope check passes:
+  +76 +- 40, 1.9 errors. Their Eureka! and Pegasus tables differ by -60 +- 28 (2.2). Verdict: explained, a stated
+  difference of choice (limb darkening, necessary and sufficient; then spot treatment); no error on their side
+  changes it. This confirms on data the noise-free LD gap in "Outside reviews" (NIRCam grism baseline), where
+  fixed limb darkening is settled. Their q1 offset was tuned on this visit, so the q1-trend agreement is not
+  independent.
+
+Proposed errors_found.md entry (a new bullet in section 11, "Published records: text and files disagree, or
+a setting does nothing")
+--------------------------------------------------------------------------------------------------------
+- **WASP-80b F444W, Triantafillides et al. 2026 (arXiv:2604.13168), Zenodo 25105532:** the text fixes the
+  spectroscopic fits of all three pipelines to the joint-fit orbit of Table 1 (`triantafillides26_w80.txt:195-196`;
+  Table 1: log10 a/R* 1.10114, cos i 0.01867, so a/R* 12.622 and i 88.930 deg). The Eureka! fit file fixes a/R*
+  12.65, i 88.985 deg, t0 56486.92500202 BMJD and P 3.06785192079346
+  (`S5_WASP80b_transit_F444W_Arnold_withSpots_fitpar.epf:11-15`): the values Sec. 3.7.3 gives for the tshirt fits
+  (`:230`). The Table 1 reading is [I]: the text extraction lost its row labels. On our light curves the Table 1 orbit gives depths 25 ppm
+  higher in mean and a slope 1.6 ppm/um lower [M]. It does not change the published spectrum's shape or our pass
+  bar.
+
+Cleanup: no large intermediates were written (folder about 390 KB). Nothing tracked was edited; nothing committed.

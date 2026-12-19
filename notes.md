@@ -1242,6 +1242,25 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     (science, 25 bins) and 50 min (published grid, 56 bins) on 12 CPUs at 6,000 steps [E].
   - Verdict: inconclusive. How to treat a white-light ramp fit whose baseline and ramp do not converge is a
     decision (`todo.md` "Decisions for you").
+- **WASP-80b F444W slope trace** [M, `records/reduction_checks/WASP-80b_checks/f444w_slope/` (`report.txt`,
+  `fitlib80.py`, `run_cases.py`, `logs/`); least-squares refits of our 73 Stage 4 `pub` light curves, production
+  errors held]. The only failed check against Triantafillides et al. 2026 (their Eureka! table): slope +133 +- 32
+  ppm/um, 4.1 scaled errors; the refits reproduce it (+133.3, 4.09).
+  - One change toward their record at a time, in ppm/um: their poly-shifted MPS2 limb darkening -70 (q1 alone -76,
+    q2 +6; q1 free -92); their three fleck spots instead of our time mask -38 (spot window unmasked, no spot model,
+    -59); their orbit +3; position and width terms -5; their 75/75 trim +3. Their bins equal ours.
+  - All at once: -2.0 +- 17.7 (0.11 scaled errors), median |resid| 0.10: their table follows from their record.
+    Without their limb darkening +95; without fleck +63. Limb darkening is necessary and sufficient; spot
+    treatment is the remainder.
+  - Their q1 is 14-30 % below our MPS-ATLAS set-1 q1 along a smooth curve; q2 is within 0.013. With q1 free our
+    light curves follow their trend (+0.0123 +- 0.0035 per um against ours), but their shift was tuned on this
+    visit, so it is not independent. The fixed MPS-ATLAS limb darkening stays (settled; the same gap is under
+    "Outside reviews", NIRCam grism baseline, as 83 ppm across F444W).
+  - Against their fiducial Pegasus spectrum (Zenodo 24953069) the slope check passes: +76 +- 40, 1.9. Their own
+    Eureka! and Pegasus tables differ by -60 +- 28.
+  - Verdict: explained, a stated difference of choice (their shifted limb darkening and fleck spots). Accepted as
+    HD 189733b F444W was: it passes against the paper's other reduction of the same visit
+    (`data/inhouse_reductions/accepted_comparisons.csv`; small decision, `todo.md`).
 - **HD 189733b F444W slope trace** [M, `records/reduction_checks/HD189733b_checks/f444w_slope/`: `fitlib.py`,
   `s1_baseline.py` to `s9_bg.py`, `s4run.py`, `run_s4.sh`, `logs/`]. The pass bar's only failure against Zhang et
   al. 2025: slope of ours minus theirs -48.3 +- 8.5 ppm/um with the scaled error (5.7 errors; 1.7 with the unscaled
