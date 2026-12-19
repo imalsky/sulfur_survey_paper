@@ -4,9 +4,11 @@
 # Orbit: mid-transit time, inclination and a/R*. In the white-light pass they are 'white_fixed': fitted to
 # this detector's white light curve inside the bounds given. In the channel pass they are 'fixed' at that
 # detector's white-light medians (white_fit.py, orbit.json). Free per bin: rp, c0, c1, scatter_mult.
+# rp is 'white_free' (free in that fit) in the white pass of a fixed-orbit visit: Eureka! runs a white-light
+# fit only when some parameter is 'white_free' or 'white_fixed'.
 time_offset  59989.0   'independent'   # BMJD_TDB subtracted from the time axis
 
-rp           0.1457      'free'          0.1457       0.01         N
+rp           0.1457      'free'      0.1457       0.01         N
 per          4.0552941        'fixed'         4.0552941      1e-5         N
 t0           0.8361686001007911        'white_fixed'    0.6592789826273103       0.9314750973616727       U
 inc          87.32     'white_fixed'    75.0      90.0      U
