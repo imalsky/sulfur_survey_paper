@@ -1382,6 +1382,19 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - An independent review found the rule applied to one visit only. As one rule, every MIRI visit takes its compared
     reduction's trim where longer than 144 s: HD 209458b 2000 integrations (Chubb et al. leaf 3), WASP-80b 800
     (Triantafillides et al.'s record; text 200), WASP-39b and HAT-P-12b unchanged. Their refits are owed.
+- **SOSS white-light screen: WASP-107b (1201/8)** [M, `records/reduction_checks/wasp107b_soss_screen/` (the
+  scripts); white-light fit of the driver run on `c02a19f`].
+  - The residual screen stops at 7.7 sigma (limit 7) at BMJD 60106.95943. It is a dip of about -200 ppm over 8 min
+    at second contact, in both orders (order 1 -216, -208, -142 ppm; order 2 -191, -132, -104 ppm in 5-integration
+    bins), recovering after; a bump of +150 to +250 ppm ends at third contact. The orders' residuals correlate at 0.47.
+  - Not a tilt event (exoTEDRF's frame components 2-10 reach at most 4.8 there); not the limb darkening or orbit
+    (free limb darkening matches Krishnamurthy et al. Table 1, u1 0.274, u2 0.205, b 0.122, and still reads 7.39);
+    not a dark-spot crossing (a dip, not a bump). Phase-randomised residuals reach 7 in 7 % of 200 trials.
+  - Krishnamurthy et al. 2026, the compared reduction, keep every integration and fit no term for it (their
+    lines 441-448). Murphy et al. 2025 (lines 730-731) call both features potential spot crossings, with no times;
+    `extensive_methods.md` already leaves them unmasked under the spot-window rule.
+  - Verdict: INCONCLUSIVE on the cause (a bright region at the limb, or correlated noise). No tilt event or spot
+    window applies; the visit waits for the maintainer (`todo.md`).
 - **MIRI pass-bar traces: WASP-80b and HAT-P-12b** [M, `records/reduction_checks/miri_pass_bar_traces/`
   (`results_*.csv` with per-bin `_bins.csv`, `decompose.log`, `h12_map_alt.log`, the scripts); our Stage 4 `pub`
   light curves refitted with Eureka! Stage 5, one change at a time, production seeds and walkers, statistics from

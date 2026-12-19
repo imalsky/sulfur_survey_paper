@@ -5,7 +5,10 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-None open.
+1. **WASP-107b SOSS stops at the white-light residual screen** (7.7 sigma against 7) on a real -200 ppm dip at
+   second contact, in both orders (`notes.md` "SOSS white-light screen: WASP-107b"). The compared paper keeps
+   these integrations and fits nothing. Record a per-visit cleared screen (time, score, source) so the fit goes on
+   as published, mask from Murphy et al.'s figure, or leave the visit out? Recommended: the cleared-screen record.
 
 ## Small decisions taken, for review
 
