@@ -1944,6 +1944,23 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       the median frame times one white-light curve, is the first candidate.
     - On the production WASP-39b spectrum it amounts to up to 23.5 ppm (0.27 of a bin error) in order 1 and
       17.0 ppm (0.22) in order 2.
+  - Traced [M, `records/reduction_checks/soss_compression/` (`results.log`, scripts, `real_size/`); WASP-39b
+    seg002, production template]. The cause is exoTEDRF's 'scale-achromatic' 1/f step: it scales the median
+    frame by one white light curve for every column (`stage1.py:1791-1838`) and takes the 1/f level from the rows
+    outside the 40-row trace cores, whose PSF wings dim with the column's own depth, so wing x (white depth -
+    column depth) enters the 1/f estimate. With both 1/f steps skipped the pull is gone (0.997 +- 0.006 and
+    0.988 +- 0.009 of the structure kept).
+    - Most of the measured 2.8 and 4.4 % is the injection test's: `inject_uncal.py` scales only the trace core,
+      the rows the step masks, so the wings keep the out-of-transit level.
+    - With every pixel scaled, wings included: -0.33 +- 0.11 % (order 1) and -1.7 +- 0.1 % (order 2) for
+      'scale-achromatic'; 'scale-achromatic-window' -2.7 and -3.9 %; 'solve' and 'scale-chromatic' none.
+    - On the real WASP-39b departures: at most 7.1 ppm (0.055 of a bin error), rms 1.9 ppm in order 1; at most
+      5.7 ppm (0.075), rms 2.9 ppm in order 2.
+    - Not traced: a further pull of about 2 % at 2.65-2.8 um seen only in the full chain of the injection.
+    - The field names it: Radica et al. 2023 sec. 2.2.1 call chromatic brightness changes higher-order effects
+      that can be ignored in most cases.
+    - Verdict: 'scale-achromatic' is kept (the published baseline, Heinke et al. 2026); the pull is a limitation
+      of under 0.1 of a bin error on WASP-39b.
 - **Seed repeat of the fits: WASP-15b (G395H) and WASP-166b (G395M)** [M,
   `records/reduction_checks/seed_repeat/`: `run_seed.sh`, `seed_scatter.py`, `results/`; driver `fb124ad`].
   The white-light fit and the channel fits on the science grid are run again from the production Stage 4
