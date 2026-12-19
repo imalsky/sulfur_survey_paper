@@ -47,6 +47,13 @@ results and review findings in `notes.md`.
    bar against its Eureka! column too (0.60, 0.63). Accept on that traced cause (recommended), or leave the visit
    out? (`notes.md` "MIRI pass-bar traces: WASP-107b")
 
+7. **WASP-107b G395H fails only the slope check on both detectors against Sing et al.'s FIREFLy table** (NRS1 3.65,
+   NRS2 4.48 scaled errors, opposite signs). NRS1 traces to their stated Stagger limb darkening (+9 ppm/um with
+   their recipe, passes). NRS2 is not explained: their recipe leaves +77 to +90 ppm/um; an additive flux difference
+   at the red end or their group-level destriping are candidates that need Stages 1-3. Accept NRS1 on its traced
+   cause and leave NRS2 out until TEATRO's spectrum or the authors settle it (recommended), accept both, or leave
+   the visit out? (`notes.md` "WASP-107b G395H slope trace")
+
 ## Small decisions taken, for review
 
 1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: the compared branch of Chubb et al. fits

@@ -1282,6 +1282,26 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     better than a line.
   - Verdict: INCONCLUSIVE on the cause; the tilt belongs to their published Eureka! NRS2 spectrum (Stages 1-4 tuned,
     no public control files), not to any stated choice or to ours (`errors_found.md` item 31). Decision in `todo.md`.
+- **WASP-107b G395H slope trace** [M, `records/reduction_checks/WASP-107b_checks/g395h_slope/` (`fitlib.py`,
+  `s0`-`s6`, `summarize.py`; `logs/summary.csv`); a least-squares refit of our Stage 4 pub light curves that
+  reproduces production to 2.6 and 3.9 ppm rms; products `34d272c`]. Against Sing et al. 2024's table (FIREFLy; it
+  equals the record's Fig. 2 to 0.05 ppm) both detectors fail only the slope: NRS1 -71.7 ppm/um (3.65), NRS2 +82.1
+  (4.48), with opposite signs; medians 0.33 and 0.35, ratios 0.95 and 0.82.
+  - Their limb darkening is Stagger 3D with fixed q offsets (-0.0378, +0.175); their white light minus white-band
+    Stagger gives those offsets only at mu_min 0, so mu_min 0 is theirs [I]. Slopes (NRS1; NRS2, scaled errors):
+    Stagger with their offsets +12 (0.6); +90 (5.0); their whole recipe (with their orbit [E], fitted to their
+    record, and the 3-integration trim) +9 (0.5); +86 (4.8); with a spot template -4; +77 (4.3). Stagger without
+    offsets -86 to -91; +3 to +6. Free q per channel -64 (2.6); +1. Their orbit, our spot treatments, a quadratic
+    baseline, position and width terms, a wavelength shift of up to 30 A and bin matching (edges agree to 0.23 A)
+    do not remove either slope.
+  - So NRS1 traces to their stated limb darkening. NRS2 is not explained by any stated choice: their recipe leaves
+    +77 to +90 ppm/um. Left for NRS2: an additive flux difference of about 0.3 % at the red end (not separable from
+    a slope there; our background is 0.02-0.24 % of the flux; FIREFLy's group-level destriping would need Stages
+    1-3 to test), and 20-46 ppm of time structure in our NRS2 white light against theirs (NRS1 flat).
+  - Not checked: TEATRO's spectrum (not on disk), their Extended Data Table 1 (missing from the saved text),
+    FIREFLy's baseline (not stated), other Stagger nodes, Stages 1-3. No error found in their work; their record
+    drops the first 3 integrations without saying so, which changes nothing.
+  - Verdict: NRS1 TRACED (stated limb darkening); NRS2 UNEXPLAINED (`todo.md` decision 7).
 - **WASP-80b F322W2 slope trace** [M, `records/reduction_checks/WASP-80b_checks/f322w2_slope/` (`logs/`, the
   scripts); least-squares refits of our 100 Stage 4 pub light curves that reproduce production to 1.24 ppm rms;
   products of the refit on `8834282`]. Against Triantafillides et al. 2026's Eureka! table (equal to the record's
