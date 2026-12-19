@@ -1243,6 +1243,24 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     (science, 25 bins) and 50 min (published grid, 56 bins) on 12 CPUs at 6,000 steps [E].
   - Verdict: inconclusive. How to treat a white-light ramp fit whose baseline and ramp do not converge is a
     decision (`todo.md` "Decisions for you").
+- **GJ 3470b F322W2 slope trace** [M, `records/reduction_checks/GJ3470b_checks/f322w2_slope/` (`logs/summary.log`,
+  the scripts); least-squares refits of our 100 Stage 4 pub light curves with the production errors held; refit on
+  `34ffc2e`]. Against Beatty et al. 2024 Table 3 (Pegasus) the refit fails only the slope: +66.6 ppm/um, 8.0 scaled
+  errors (3.25 unscaled; the scatter about the line is 0.165 of the errors); median 0.33, none beyond 2 sigma.
+  - Spread across the band: residuals in 0.15 um blocks run from -30 to +62 ppm blue to red; without the bins
+    below 2.6 um 7.8 errors, without those above 3.7 um 4.2. The reference equals Table 3 and its bins ours; Table 3
+    carries the -163 ppm offset (a constant). The wavelength scale is not the cause (+66.3 at the best shift).
+  - Limb darkening is most of it: their fixed quadratic coefficients (Kurucz ATLAS9, Zenodo 10779292
+    `LDCoeffs_ATLAS_F322W2_nl100.txt`) move the slope by -41.7, to +24.7 +- 8.1 (3.04). Our light curves prefer
+    ours (chi-square 620 lower; 94 of 100 channels). Their Table 2 orbit -0.2; their Eureka! epf orbit -8.4;
+    position and width -0.8; start trim under 3. Their full Eureka! recipe gives +22.0 (2.70); with their limb
+    darkening and epf orbit +22.9 (2.82).
+  - A remainder of +23 to +25 +- 8 ppm/um is not explained (Pegasus' extraction, background and 1/f, jwst 1.10.2 are
+    untested). It is within the 38-60 ppm/um seen between published reductions of the same visit (HD 189733b F444W,
+    WASP-80b F444W). Our background subtraction transits at 1.05 of the depth (stellar wings), which bounds a
+    background difference to 2.3 ppm/um [E].
+  - Their record: App. B.2 says Table 3 is not offset, note G1 and the overlap say it is (`errors_found.md` item 30).
+  - Verdict: open, `todo.md` "Decisions for you".
 - **WASP-80b F444W slope trace** [M, `records/reduction_checks/WASP-80b_checks/f444w_slope/` (`report.txt`,
   `fitlib80.py`, `run_cases.py`, `logs/`); least-squares refits of our 73 Stage 4 `pub` light curves, production
   errors held]. The only failed check against Triantafillides et al. 2026 (their Eureka! table): slope +133 +- 32

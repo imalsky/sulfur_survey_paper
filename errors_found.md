@@ -37,6 +37,7 @@ numbers have gaps, since `notes.md` cites items by number.
 | 27 | batman 2.5.1 (with numpy 1.26.4) | A big-endian time array (`>f8`, the FITS and HDF5 byte order) gives a wrong light curve, with no error | Up to 0.0227 in flux (22,694 ppm) on a WASP-39b-like test | Ours: no (Eureka! hands batman native float64). Code that reads FITS or HDF5 time straight into batman is exposed |
 | 28 | Eureka! 1.4, Stage 1 (`bias_correction smooth`) | The bias scale factor is smoothed inside each raw file, so the integrations near a file edge depend on where the archive cut the visit | 12-15 ppm rms in white light, up to +-44 ppm near a cut, on a stand-in file; depths 2 ppm or less | No: white depth 2 ppm or less, bins under 0.1 sigma rms; no excess step at 29 boundaries of 9 finished visits |
 | 29 | Chubb et al. 2026 (HD 209458b MIRI LRS, Fig. 3 and Sec. 3.3) | The main spectrum is labelled a 2,000 cut with an exponential; it is the 10,000 cut with a linear baseline [I] | A reduction following the text: median 0.56 of the bar's error against 0.19 | Their spectrum: no. Ours: the visit's trim corrected |
+| 30 | Beatty et al. 2024 (GJ 3470b F322W2, App. B.2) | Table 3 is said not to carry the 163 ppm offset; it does | 163 ppm, a constant | No |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -617,6 +618,17 @@ issue trackers"; not re-read].
 - **Changes a result?** Their spectrum is as released; only its description is wrong. A reproduction that follows
   the text gets a different spectrum. Ours: we first took the 2,000 cut and failed the bar; the visit now takes
   10,000.
+
+## 30. Beatty et al. 2024, GJ 3470b NIRCam: Table 3's offset is described both ways
+
+- **Who:** Beatty et al. 2024 (arXiv:2406.04450), GJ 3470b F322W2 Table 3 (MRT `apjlad55e9t3_mrt.txt`).
+- **What:** App. B.2 says the F322W2 depths in Table 3 are not shifted by the 163 ppm offset; the table's note and
+  the depths themselves show they are: Table 3 minus Table 4 over the 3.89-3.95 um overlap is +2 +- 40 ppm [M,
+  `records/reduction_checks/GJ3470b_checks/f322w2_slope/logs/s0_tables.log`]. The stellar parameters used for the
+  limb darkening are cited as Kosiarek et al. 2019 in one place and Awiphan et al. 2016 in another.
+- **How big:** 163 ppm, a constant.
+- **Changes a result?** No: a constant offset, removed by any comparison or retrieval that fits one; a user who
+  applies the offset again from the text shifts F322W2 by 163 ppm against F444W.
 
 ## Not explained yet (not known to be errors)
 

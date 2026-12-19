@@ -5,7 +5,10 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-None open.
+1. **GJ 3470b F322W2 fails the slope check against Beatty et al. 2024** (+67 ppm/um, 8.0 scaled errors; the other
+   checks pass). Their limb darkening explains -42 of it; +23 to +25 +- 8 ppm/um (about 3 scaled errors) is not
+   explained, within the spread between published reductions of other visits (`notes.md` "GJ 3470b F322W2 slope
+   trace"). Accept on the traced cause (recommended), or leave the visit out?
 
 ## Small decisions taken, for review
 
