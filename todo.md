@@ -69,9 +69,6 @@ results and review findings in `notes.md`.
 
 ## Work
 
-1. **MIRI ramp bound in the channels:** on WASP-80b, 9 of 20 channels sit at r1 88-97 against the 100 per day
-   bound (`notes.md` "MIRI pass-bar traces"). Re-check after the per-visit trim refit; extend the prior-edge
-   check from the white-light fit to the channels.
 2. **Decided by the maintainer, to apply:** HAT-P-12b SOSS order 1 accepted on its assigned slope
    (`accepted_comparisons.csv`; its row gets the new commit after the rerun); HD 209458b NIRCam is compared with
    Xue et al.'s spectrum re-placed on our columns, and the comparison with the file as published is reported beside

@@ -519,6 +519,21 @@ def test_compare_refuses_a_short_chain_and_stale_files(tmp_path):
         compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT)
 
 
+def test_compare_refuses_a_channel_ramp_rate_at_its_bound(tmp_path):
+    rng = np.random.default_rng(7)
+    lo = np.array([3.0, 3.02])
+    (tmp_path / "nrs1").mkdir()
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    fake_stage5(tmp_path, "pub", np.full(2, 0.1), np.full(2, 2e-4), lo, lo + 0.02, rng)
+    for ch, r1 in enumerate((40.0, reduce.RAMP_RATE_MAX - 0.5)):
+        f = next((tmp_path / "nrs1" / "Stage5_pub").rglob(f"S5_emcee_fitparams_ch{ch:02d}.csv"))
+        t = pd.read_csv(f)
+        pd.concat([t, pd.DataFrame({"Parameter": ["r1"], "16th": [r1 - 1], "50th": [r1], "84th": [r1 + 0.4]})]
+                  ).to_csv(f, index=False)
+    with pytest.raises(ValueError, match=r"channel 1: ramp rate r1 99\.50 per day sits at its prior bound"):
+        compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT)
+
+
 def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, monkeypatch):
     """TOI-1130b SOSS order 2: its spectrum is written, with no published grid or pass bar, and listed."""
     reason = "one published bin in the fit band"

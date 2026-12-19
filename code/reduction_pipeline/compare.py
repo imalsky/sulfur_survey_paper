@@ -34,8 +34,10 @@ import pandas as pd
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
 from sciplot import INK, MS, RED, legend, panels  # noqa: E402
 
-from reduce import (CHAIN_GATED, MIN_CHAIN_OVER_TAU, PAPER, STAGE3_COMPLETE, chain_over_tau,  # noqa: E402
-                    check_baseline, revision_of, detectors, in_fit_band, lc_file, load_settings, newest_dir, topdir_of)
+from reduce import (CHAIN_GATED, MIN_CHAIN_OVER_TAU, PAPER, RAMP_RATE_MAX, RAMP_RATE_MIN, STAGE3_COMPLETE,  # noqa: E402
+                    chain_over_tau, check_baseline, revision_of, detectors, in_fit_band, lc_file, load_settings,
+                    newest_dir, topdir_of)
+from white_fit import PRIOR_EDGE_FRAC
 
 PPM = 1e6
 MEDIAN_ABS_LIMIT = 0.5
@@ -47,7 +49,10 @@ EDGE_TOL_UM = 1e-5
 
 
 def fitted_rp(topdir, det: str, variant: str, nwalkers: int, nkept: int) -> pd.DataFrame:
-    """Per channel: Rp/R* median and the 16th/84th percentile distances, and the chain lengths, in channel order."""
+    """Per channel: Rp/R* median and the 16th/84th percentile distances, and the chain lengths, in channel order.
+
+    A channel whose ramp rate r1 sits at its prior bound is refused, by the white-light fit's rule (white_fit.py).
+    """
     files = glob.glob(str(topdir / det / f"Stage5_{variant}" / "chunk*" / "S5_*" / "*" / "S5_emcee_fitparams_ch*.csv"))
     stale = [f for f in files if os.path.getmtime(f) < os.path.getmtime(topdir / "orbit.json")]
     if stale:
@@ -57,6 +62,12 @@ def fitted_rp(topdir, det: str, variant: str, nwalkers: int, nkept: int) -> pd.D
     for f in files:
         t = pd.read_csv(f).set_index("Parameter")
         ch = int(f.rsplit("_ch", 1)[1].split(".")[0])
+        if "r1" in t.index:
+            r1 = t.loc["r1", "50th"]
+            if not np.isfinite(r1) or min(r1 - RAMP_RATE_MIN, RAMP_RATE_MAX - r1) < PRIOR_EDGE_FRAC * (
+                    RAMP_RATE_MAX - RAMP_RATE_MIN):
+                raise ValueError(f"{det} {variant} channel {ch}: ramp rate r1 {r1:.2f} per day sits at its prior "
+                                 f"bound [{RAMP_RATE_MIN}, {RAMP_RATE_MAX}]")
         rows.append({"ch": ch, "rp": t.loc["rp", "50th"], "err_lo": t.loc["rp", "50th"] - t.loc["rp", "16th"],
                      "err_hi": t.loc["rp", "84th"] - t.loc["rp", "50th"],
                      "scatter_mult": t.loc["scatter_mult", "50th"],

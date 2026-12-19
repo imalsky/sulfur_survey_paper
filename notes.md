@@ -1646,8 +1646,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     Rescaling our errors to theirs bin by bin gives 0.428, one uniform scale 0.523. Out of transit our white-light
     scatter equals theirs (332 ppm), so the difference is in the fit, not Stages 1-3. The GP is in their Sec. 3.8.1
     and record (`run_myfuncs` with GP).
-  - Our r1 bound binds in the channels: 9 of 20 control channels have r1 medians of 88-97 against 100 per day
-    (white-light fit not at the bound). The driver's prior-edge check covers the white-light fit only.
+  - Our r1 bound bound in the control channels (9 of 20 at medians of 88-97 against 100 per day). After the
+    per-visit trim refit no channel of any MIRI or NIRCam visit is within 1 % of the prior width of a bound (largest
+    median: WASP-80b 70 per day). `compare.py` now refuses a channel whose r1 sits there, by the white-light rule.
   - Their LD: the record frees u1 and u2 (U(-1, 2)) while the paper says fixed (`errors_found.md`); free LD alone
     adds 12 % to the errors and moves depths 69 ppm rms, and does not explain the failure.
   - HAT-P-12b (25 bins, against CASCADe, whose MIRI method is unpublished): control slope 3.51 scaled errors (+121
