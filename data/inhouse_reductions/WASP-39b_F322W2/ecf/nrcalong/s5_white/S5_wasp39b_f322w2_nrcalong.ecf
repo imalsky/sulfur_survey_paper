@@ -46,9 +46,9 @@ lsq_maxiter     None    # Maximum number of iterations to perform. Depending on 
 # emcee fitter
 old_chain       None    # Output folder relative to topdir that contains an old emcee chain to resume where you left off (set to None to start from scratch)
 lsq_first       True    # Initialize with an initial lsq call (can help shorten burn-in, but turn off if lsq fails). Only used if old_chain is None
-run_nsteps          3000
+run_nsteps          6000
 run_nwalkers        50
-run_nburn           1000     # How many of run_nsteps should be discarded as burn-in steps
+run_nburn           2000     # How many of run_nsteps should be discarded as burn-in steps
 
 # dynesty fitter
 run_nlive               'min'    # Must be > ndim * (ndim + 1) // 2
@@ -89,10 +89,10 @@ hide_plots      True    # If True, plots will automatically be closed rather tha
 verbose         True    # If True, more details will be printed about steps
 
 # Project directory
-topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/WASP-39b_F322W2/
+topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/66d4a26/data/inhouse_reductions/WASP-39b_F322W2/
 
 # Directories relative to topdir
-inputdir            nrcalong/Stage4_sci/S4_2026-12-17_wasp39b_f322w2_nrcalong_run1/   # The folder containing the outputs from Eureka!'s S4 pipeline (will be overwritten if calling S4 and S5 sequentially)
+inputdir            nrcalong/Stage4_sci/S4_2026-12-18_wasp39b_f322w2_nrcalong_run1/   # The folder containing the outputs from Eureka!'s S4 pipeline (will be overwritten if calling S4 and S5 sequentially)
 outputdir           nrcalong/Stage5_white/
 
 # inputdirlist    []       # A list of additional Stage 4 input folders to use in a joint white lightcurve fit (e.g., NIRSpec NRS1+NRS2, or NIRCam+MIRI). Only relevant if multwhite is set to True
