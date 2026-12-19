@@ -1,0 +1,61 @@
+# Eureka! Control File for Stage 4: Generate Lightcurves, MIRI LRS slitless
+# Baseline: Zenodo 10055845 (Powell et al. 2024), Eureka!_ECF_files/S4_wasp39b_transit_lrs.ecf. The survey's rules
+# replace its bins, clip level, column test and limb darkening (methods.md "Light curves").
+
+# Stage 4 Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-4
+
+nspecchan           None            # bins come from wave_input
+compute_white       True            # Also compute the white-light lightcurve
+s4_order            None
+wave_min            5.0 # Minimum wavelength: the lowest kept bin edge
+wave_max            10.0 # Maximum wavelength: the highest kept bin edge
+wave_input          /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/8e9be89/data/inhouse_reductions/WASP-107b_MIRI_LRS/mirimage/bins_sci.txt     # the bins kept by reduce.py write_bins (inside the mode's fit_band_um)
+allapers            False
+
+# Detector rows masked by index number (Eureka!'s x on MIRI): the driver's static-flag rule (reduce.py static_dq_columns)
+mask_columns        [192, 193, 194, 351, 352, 353]
+mad_sigma           7       # Sigma threshold on the unbinned MAD vs a rolling median; outlier columns are masked
+mad_box_width       21      # Rolling-median box width for that test
+
+# Drift: recorded, not corrected (baseline values)
+recordDrift         True
+correctDrift        False
+drift_preclip       0
+drift_postclip      100
+drift_range         11
+drift_hw            5
+drift_iref          -1
+sub_mean            True
+sub_continuum       True
+highpassWidth       10
+
+# Sigma clipping of the binned light curves: the survey's 5 sigma; box and iterations of the baseline
+clip_unbinned       False
+clip_binned         True
+sigma               5
+box_width           20
+maxiters            20
+boundary            fill
+fill_value          mask
+
+# Limb-darkening parameters
+compute_ld          exotic-ld   # Options: exotic-ld, spam, False
+minmu               0.1     # minimum mu to use when calculating LD in ExoTiC-LD
+exotic_ld_direc     /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/8e9be89/data/reduction_reference_files/exotic_ld_data # Directory for ancillary files for exotic-ld (the instrument throughput)
+exotic_ld_grid      custom  # the stellar model is custom_si_grid: reduce.py LD_GRID interpolated to the host's Teff, logg and [M/H] (targets.toml) by prefetch_ld.py
+custom_si_grid      /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/8e9be89/data/inhouse_reductions/WASP-107b_MIRI_LRS/ecf/mirimage/s4_sci/S4_mps1_interpolated_intensity.txt  # Custom Stellar Intensity profile, written by prefetch_ld.py
+
+# Diagnostics
+isplots_S4          1
+vmin                0.98
+vmax                1.02
+time_axis           'y'
+hide_plots          True
+verbose             True
+
+# Project directory
+topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/8e9be89/data/inhouse_reductions/WASP-107b_MIRI_LRS/
+
+# Directories relative to topdir
+inputdir            mirimage/Stage3/S3_2026-12-18_wasp107b_miri_lrs_mirimage_run1/
+outputdir           mirimage/Stage4_sci/

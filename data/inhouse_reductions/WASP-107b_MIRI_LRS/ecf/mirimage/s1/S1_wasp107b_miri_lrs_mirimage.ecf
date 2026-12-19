@@ -1,0 +1,54 @@
+# Eureka! Control File for Stage 1: Detector Processing, MIRI LRS slitless
+# Baseline: Zenodo 10055845 (Powell et al. 2024), Eureka!_ECF_files/S1_wasp39b_transit_lrs.ecf, with the keys
+# Eureka! 1.4 renamed (extensive_methods.md "Where a setting comes from").
+
+# Stage 1 Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-1
+
+suffix              mirimage_uncal
+
+maximum_cores       '18'  #Options are 'none', quarter', 'half', 'all'
+
+# Control ramp fitting method
+ramp_fit_algorithm  'default'   # Eureka! 1.4 reads 'default' as OLS_C
+
+# Pipeline stages
+skip_group_scale    False
+skip_dq_init        False
+skip_saturation     False
+skip_ipc            True
+skip_firstframe     True        # the first group is kept (baseline; decided by the maintainer)
+skip_lastframe      False       # the last group is dropped (baseline)
+skip_reset          False
+skip_refpix         False
+skip_linearity      False
+skip_rscd           True
+skip_dark_current   False
+skip_jump           False
+skip_ramp_fitting   False
+skip_gain_scale     False
+skip_emicorr        True
+skip_clean_flicker_noise True
+remove_390hz        False
+grouplevel_bg       False
+
+# Cosmic rays: the jwst jump step as released, clipping across the integrations of a file, at the baseline's
+# threshold. A file with fewer integrations would take the two-point difference: reduce.py refuses it.
+jump_rejection_threshold 7.0
+minimum_sigclip_groups   100
+
+# "Default" ramp fitting settings
+default_ramp_fit_weighting  default
+
+# Diagnostics
+isplots_S1          1
+nplots              5
+hide_plots          True
+verbose             True
+testing_S1          False
+
+# Project directory
+topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/c02a19f/data/inhouse_reductions/WASP-107b_MIRI_LRS/
+
+# Directories relative to topdir
+inputdir            uncal/
+outputdir           mirimage/Stage1/

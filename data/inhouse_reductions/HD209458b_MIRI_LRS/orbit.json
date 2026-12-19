@@ -1,0 +1,72 @@
+{
+ "target": "HD209458b_MIRI_LRS",
+ "detectors": {
+  "mirimage": {
+   "time_offset": 60139.0,
+   "t0_bmjd": 60139.982527539854,
+   "t0_bjd_tdb": 2460140.48252754,
+   "a_rs": 8.81,
+   "inc": 86.71,
+   "rp": 0.1195319294563676,
+   "scatter_mult": 2.376423266014823,
+   "steps": [],
+   "chain_over_tau": 95.2875992253628,
+   "slowest_gated": "rp",
+   "ungated_chain_over_tau": 89.96741011689532,
+   "slowest_ungated": "c0",
+   "per_parameter": {
+    "rp": 95.2875992253628,
+    "c0": 89.96741011689532,
+    "c1": 102.88153153454252,
+    "scatter_mult": 93.47672887908772
+   },
+   "estimates": {
+    "rp": {
+     "median": 0.1195319294563676,
+     "err_lo": 7.067866631420283e-05,
+     "err_hi": 7.247287678970038e-05
+    },
+    "c0": {
+     "median": 1.0025647360910952,
+     "err_lo": 5.239007971447052e-06,
+     "err_hi": 5.381399373005635e-06
+    },
+    "c1": {
+     "median": 0.0032088203399433,
+     "err_lo": 0.00013993658546500006,
+     "err_hi": 0.0001376222988420002
+    },
+    "scatter_mult": {
+     "median": 2.376423266014823,
+     "err_lo": 0.016557370240045,
+     "err_hi": 0.01652865286043692
+    }
+   },
+   "priors": "fixed: targets.toml fixed_orbit",
+   "residual_step": {
+    "largest_sigma": 5.385297864494348,
+    "t_bmjd": 60139.84149090528,
+    "masked_points": 9,
+    "cleared": false
+   },
+   "baseline": {
+    "ramp": false,
+    "source": ""
+   }
+  }
+ },
+ "tilt_events": [],
+ "tilt_screen": {
+  "mirimage": {
+   "largest_unlisted_sigma": 5.328661800977843,
+   "integration": 12677,
+   "listed_event_sigma": []
+  }
+ },
+ "sampler": {
+  "nwalkers": 50,
+  "nsteps": 6000,
+  "nburn": 2000,
+  "seed": 1234
+ }
+}

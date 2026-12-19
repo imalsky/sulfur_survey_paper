@@ -1,0 +1,116 @@
+{
+ "target": "WASP-80b_MIRI_LRS",
+ "detectors": {
+  "mirimage": {
+   "time_offset": 59846.0,
+   "t0_bmjd": 59846.22284528316,
+   "t0_bjd_tdb": 2459846.7228452833,
+   "a_rs": 12.58588334656037,
+   "inc": 88.87753553303466,
+   "rp": 0.1711210576025258,
+   "scatter_mult": 1.47723968355417,
+   "steps": [],
+   "chain_over_tau": 21.842974096757573,
+   "slowest_gated": "rp",
+   "ungated_chain_over_tau": 17.308483996529556,
+   "slowest_ungated": "c1",
+   "per_parameter": {
+    "rp": 21.842974096757573,
+    "t0": 29.45024613634929,
+    "inc": 26.077828099991617,
+    "a": 26.008232790620507,
+    "c0": 17.329768107586865,
+    "c1": 17.308483996529556,
+    "scatter_mult": 30.497012873718365,
+    "r0": 19.253307480074678,
+    "r1": 18.087085350900217
+   },
+   "estimates": {
+    "rp": {
+     "median": 0.1711210576025258,
+     "err_lo": 6.754719819360155e-05,
+     "err_hi": 7.185157602729308e-05
+    },
+    "t0": {
+     "median": 0.2228452831646142,
+     "err_lo": 8.031632079186224e-06,
+     "err_hi": 7.946551887322295e-06
+    },
+    "inc": {
+     "median": 88.87753553303466,
+     "err_lo": 0.022029487196206787,
+     "err_hi": 0.02343269953597371
+    },
+    "a": {
+     "median": 12.58588334656037,
+     "err_lo": 0.015265890595792087,
+     "err_hi": 0.016602474384953325
+    },
+    "c0": {
+     "median": 1.0072246273422114,
+     "err_lo": 5.3318604321894725e-05,
+     "err_hi": 2.0751459195444966e-05
+    },
+    "c1": {
+     "median": -0.0012941438248177,
+     "err_lo": 0.00028846878368629994,
+     "err_hi": 0.0006397099355662001
+    },
+    "scatter_mult": {
+     "median": 1.47723968355417,
+     "err_lo": 0.018669720623308406,
+     "err_hi": 0.019497429033672464
+    },
+    "r0": {
+     "median": 0.000289512743478,
+     "err_lo": 6.003026817029999e-05,
+     "err_hi": 0.0001032797990054
+    },
+    "r1": {
+     "median": 43.7309543325517,
+     "err_lo": 20.065227146507816,
+     "err_hi": 18.987463864232495
+    }
+   },
+   "priors": {
+    "t0_bmjd": [
+     59846.10119004474,
+     59846.305556037645
+    ],
+    "a_rs": [
+     7.578,
+     17.682
+    ],
+    "inc": [
+     75.0,
+     90.0
+    ]
+   },
+   "residual_step": {
+    "largest_sigma": 4.483769825679613,
+    "t_bmjd": 59846.211738734804,
+    "masked_points": 0
+   },
+   "baseline": {
+    "ramp": true,
+    "source": "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.6 and 3.8.1: an exponential ramp in the broadband and every LRS channel, r0 and r1 free; their file bounds r1 at 5-500 per day (Zenodo 25105532, LRS_ECFs/S5_wasp80b_transit_white_fitpar.epf:56-57), the survey's 5-100 is used",
+    "r0": 0.000289512743478,
+    "r1": 43.7309543325517
+   }
+  }
+ },
+ "tilt_events": [],
+ "tilt_screen": {
+  "mirimage": {
+   "largest_unlisted_sigma": 4.582787347459832,
+   "integration": 1434,
+   "listed_event_sigma": []
+  }
+ },
+ "sampler": {
+  "nwalkers": 50,
+  "nsteps": 6000,
+  "nburn": 2000,
+  "seed": 1234
+ }
+}
