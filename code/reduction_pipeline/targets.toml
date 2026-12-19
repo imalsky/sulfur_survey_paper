@@ -22,6 +22,7 @@ nsteps = 6000
 nburn = 2000
 tilt_events = []
 spot_windows = []            # spot-crossing windows to remove, each {start_bmjd, end_bmjd, source} (BMJD_TDB)
+screen_cleared = []          # white-light screen steps inspected and kept, each {bmjd, max_sigma, source}
 removed_integrations = []    # integrations a paper removed for another reason: {first_integration, n_removed, source}
 not_compared = ""            # a detector's reason to skip the pass bar (its spectrum is still fitted and written)
 # Wavelengths a visit's paper or record masks ([lowest, highest] um pairs, per detector, with the source): their
@@ -928,6 +929,7 @@ not_compared = "Barat et al. 2026 bin order 2 into two channels, one inside the 
 
 ["WASP-107b_SOSS"]
 planet = "WASP-107b"
+screen_cleared = [{bmjd = 60106.95943, max_sigma = 8.0, source = "A dip of about -200 ppm for about 8 min at second contact in both orders, with no change of the trace on the detector (no tilt). Krishnamurthy et al. 2026 (Nat. Astron. 10, 258; arXiv:2505.20588), Sec. 2.2 and Fig. 4, the reduction compared, keep every integration and fit nothing for it; Murphy et al. 2025 note 'potential spot crossings' with no times (records/reduction_checks/wasp107b_soss_screen)"}]
 mode = "SOSS"
 program = "1201"
 obs = 8

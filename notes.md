@@ -1394,7 +1394,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     lines 441-448). Murphy et al. 2025 (lines 730-731) call both features potential spot crossings, with no times;
     `extensive_methods.md` already leaves them unmasked under the spot-window rule.
   - Verdict: INCONCLUSIVE on the cause (a bright region at the limb, or correlated noise). No tilt event or spot
-    window applies; the visit waits for the maintainer (`todo.md`).
+    window applies. Decided by the maintainer: the step is kept as Krishnamurthy et al. keep it, through a
+    per-visit `screen_cleared` record (largest score 8.0), and the visit is refitted.
 - **MIRI pass-bar traces: WASP-80b and HAT-P-12b** [M, `records/reduction_checks/miri_pass_bar_traces/`
   (`results_*.csv` with per-bin `_bins.csv`, `decompose.log`, `h12_map_alt.log`, the scripts); our Stage 4 `pub`
   light curves refitted with Eureka! Stage 5, one change at a time, production seeds and walkers, statistics from

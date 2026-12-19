@@ -1106,6 +1106,11 @@ measured; the HAT-P-30b file has 10).
     score left is 4.2 and 5.1 (current products); the healthy G395 visits read 3.2 to 5.3. At 7 it stops most 800
     ppm steps and 2 of 3,200 step-free surrogates; at 10 it stopped none under 600 ppm. The false-stop rate is
     measured on G395 only and is measured again on each new mode before its runs.
+  - A step the screen stops on, once inspected and shown to be no tilt event, is kept as the compared reduction
+    kept it: `screen_cleared` in `targets.toml` lists its time, the largest score allowed and the source, and the
+    screen passes only a step within its 15-integration window of that time. Used once: WASP-107b SOSS, a
+    -200 ppm dip at second contact (7.7 against 7), which Krishnamurthy et al. 2026 keep and do not fit
+    (`notes.md` "SOSS white-light screen: WASP-107b").
   - The field's method, which this follows: a tilt event is found by looking at the white light curve and the
     trace position and width, and a step is fitted only where one shows (Alderson et al. 2023 search a running
     median of the trace width; Ahrer et al. 2025 fit a step for a KELT-7b event that the width and position did

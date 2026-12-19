@@ -99,10 +99,18 @@ def test_residual_screen_stops_on_a_step_the_model_lacks(tmp_path):
         (tmp_path / name).mkdir()
         Table({"time": time, "lcdata": flux + step * (np.arange(N_INT) >= EVENT), "model": np.ones(N_INT)}).write(
             tmp_path / name / "S5_test_ap4_bg8_Table_Save_white.txt", format="ascii.ecsv")
-    clean = white_fit.residual_screen(str(tmp_path / "clean"), "nrs1", 0.0)
-    assert clean["largest_sigma"] < 6.0 and time[0] <= clean["t_bmjd"] <= time[-1]
+    clean = white_fit.residual_screen(str(tmp_path / "clean"), "nrs1", 0.0, [])
+    assert clean["largest_sigma"] < 6.0 and time[0] <= clean["t_bmjd"] <= time[-1] and not clean["cleared"]
     with pytest.raises(ValueError, match="white-light residuals step"):
-        white_fit.residual_screen(str(tmp_path / "stepped"), "nrs1", 0.0)
+        white_fit.residual_screen(str(tmp_path / "stepped"), "nrs1", 0.0, [])
+    at = float(time[EVENT])
+    for cleared in ([{"bmjd": at + 0.1, "max_sigma": 1e3, "source": "x"}],  # listed elsewhere in time
+                    [{"bmjd": at, "max_sigma": 7.5, "source": "x"}]):  # larger than listed
+        with pytest.raises(ValueError, match="white-light residuals step"):
+            white_fit.residual_screen(str(tmp_path / "stepped"), "nrs1", 0.0, cleared)
+    kept = white_fit.residual_screen(str(tmp_path / "stepped"), "nrs1", 0.0,
+                                     [{"bmjd": at, "max_sigma": 1e3, "source": "x"}])
+    assert kept["cleared"] and kept["largest_sigma"] > white_fit.RESIDUAL_SIGMA
 
 
 def test_control_files_of_the_white_and_channel_fits(tmp_path):
@@ -207,7 +215,7 @@ def test_a_ramp_without_a_source_is_refused(monkeypatch):
 def test_a_white_light_ramp_rate_at_its_bound_is_refused(monkeypatch):
     """r1 is checked as a/R* is, on a fixed-orbit visit too (HD 209458b MIRI has a ramp and a fixed orbit)."""
     s = {"target": "T", "detector": "mirimage", "rp_rs": 0.1, "rp_check_frac": 0.1, "fixed_orbit": True,
-         "ramp": True, "ramp_source": "test"}
+         "ramp": True, "ramp_source": "test", "screen_cleared": []}
     est = {"r0": {"median": 1e-3}, "r1": {"median": 50.0}}
     result = {"rp": 0.1, "chain_over_tau": 40.0, "slowest_gated": "rp", "estimates": est}
     tags = []

@@ -92,10 +92,12 @@ def tilt_screen(topdir, det: str, events: list, revision: int) -> dict:
     return {"largest_unlisted_sigma": float(sigma[i]), "integration": i, "listed_event_sigma": listed}
 
 
-def residual_screen(run_dir: str, det: str, time_offset: float) -> dict:
+def residual_screen(run_dir: str, det: str, time_offset: float, cleared: list) -> dict:
     """Largest step left in one detector's white-light residuals; raise if the fitted model does not explain it.
 
     time_offset is the BMJD that Eureka! subtracted from the table's time axis. Masked points are left out.
+    cleared lists steps already inspected and kept, as the compared paper did (targets.toml screen_cleared): a
+    step within SCREEN_WINDOW integrations of a listed time and no larger than its max_sigma passes.
     """
     found = glob.glob(os.path.join(run_dir, "S5_*_Table_Save_white.txt"))
     if len(found) != 1:
@@ -106,11 +108,14 @@ def residual_screen(run_dir: str, det: str, time_offset: float) -> dict:
     sigma = step_sigma(resid[kept])
     i = int(np.nanargmax(sigma))
     t_bmjd = float(table["time"][kept[i]]) + time_offset
-    if sigma[i] > RESIDUAL_SIGMA:
+    cadence = float(np.median(np.diff(np.asarray(table["time"], dtype=np.float64))))
+    match = [c for c in cleared if abs(t_bmjd - c["bmjd"]) <= SCREEN_WINDOW * cadence and sigma[i] <= c["max_sigma"]]
+    if sigma[i] > RESIDUAL_SIGMA and not match:
         raise ValueError(f"{det}: the white-light residuals step by {sigma[i]:.1f} sigma at BMJD {t_bmjd:.5f} "
                          f"(limit {RESIDUAL_SIGMA}). Look at the light curve there; if it is a tilt event, add it "
                          f"to tilt_events in targets.toml with its source")
-    return {"largest_sigma": float(sigma[i]), "t_bmjd": t_bmjd, "masked_points": int(resid.size - kept.size)}
+    return {"largest_sigma": float(sigma[i]), "t_bmjd": t_bmjd, "masked_points": int(resid.size - kept.size),
+            "cleared": bool(sigma[i] > RESIDUAL_SIGMA)}
 
 
 def white_start(s: dict, topdir) -> tuple[dict, list]:
@@ -207,7 +212,7 @@ def white_result(s: dict, topdir, fit: dict) -> dict:
     """One detector's white-light result, checked and screened for steps, with its ramp setting."""
     out, run_dir = read_white(s, topdir, fit, WHITE_TAGS[s["ramp"]])
     check_white(s, fit, out)
-    out["residual_step"] = residual_screen(run_dir, s["detector"], fit["time_offset"])
+    out["residual_step"] = residual_screen(run_dir, s["detector"], fit["time_offset"], s["screen_cleared"])
     out["baseline"] = {"ramp": s["ramp"], "source": s["ramp_source"]}
     if s["ramp"]:
         out["baseline"].update(r0=out["estimates"]["r0"]["median"], r1=out["estimates"]["r1"]["median"])
