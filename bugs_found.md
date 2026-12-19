@@ -213,6 +213,13 @@ The driver is not edited while the queue runs; each product is checked by hand f
   0.84 % (largest) inside the extraction window [M, a review's read of `jwst_miri_gain_0042`]; a gain constant in
   time mostly cancels in a transit depth [I].
 - **An empty bin reports that its mask covers every column**, which misleads. Message only.
+- **HD 209458b MIRI holds a mid-transit time about 100 s early** (open). A partial transit holds its orbit from
+  `records/planet_parameters/reduction_params.csv`, whose HD 209458b ephemeris (archive composite, T0 2451659.93742,
+  P 3.52474859 d) is stale at JWST epochs: our two full NIRCam transits of the planet (1274/2 and 1274/3, mid-transit
+  fitted) sit +94.3 and +93.8 s after it [M, `data/inhouse_reductions/HD209458b_F3*/orbit.json`], and the MIRI
+  white light prefers +110 s [M, `records/reduction_checks/miri_pass_bar_traces/hd209458b/`]. Effect: every MIRI
+  depth +326 ppm, bins 7 ppm rms, white-light scatter 337 against 403 ppm. The pass bar's offset hides it; the
+  absolute MIRI level does not. HD 209458b MIRI is the only visit with `fixed_orbit`. `todo.md` "Decisions for you".
 - **`query_mast.py` selects files by detector and size, not by exposure** [M, code read; PLAUSIBLE in effect]:
   a short exposure of another filter in the same observation, above 100 MB, would join the science files. The
   SOSS downloads so far held only their science exposure (WASP-96b 2734/2: three segments of exposure 04101).

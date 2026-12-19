@@ -1475,8 +1475,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The one bin beyond 2 sigma, 6.92 um (-2.36), is half masked by our column rule (rows 351-353 of its 6); at the
     10,000 cut it is -1.91, a 0.09 margin.
   - Our fixed catalogue t0 is 110 s earlier than our white light prefers (Chubb's is 23 s from that fit); it moves
-    every depth by +326 ppm and bins by 7 ppm rms, which the bar's offset removes. Kept (the orbit is held from
-    `reduction_params.csv` for every partial transit).
+    every depth by +326 ppm and bins by 7 ppm rms, which the bar's offset removes. Our full NIRCam transits of the
+    planet sit +94 s after the same ephemeris, so the ephemeris is stale (`bugs_found.md`; open, `todo.md`).
   - Verdict: the visit takes the 10,000 cut (`targets.toml`; small decision, `todo.md`); refit owed.
 - **MIRI pass-bar traces: WASP-80b and HAT-P-12b** [M, `records/reduction_checks/miri_pass_bar_traces/`
   (`results_*.csv` with per-bin `_bins.csv`, `decompose.log`, `h12_map_alt.log`, the scripts); our Stage 4 `pub`

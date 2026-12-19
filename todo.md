@@ -10,11 +10,16 @@ results and review findings in `notes.md`.
    explained, within the spread between published reductions of other visits (`notes.md` "GJ 3470b F322W2 slope
    trace"). Accept on the traced cause (recommended), or leave the visit out?
 
+2. **HD 209458b MIRI (a partial transit) holds a mid-transit time about 100 s early**: the catalogue ephemeris is
+   stale (our two full NIRCam transits sit +94 s after it); every MIRI depth moves by +326 ppm (`bugs_found.md`).
+   Which mid-transit should a partial transit hold: one propagated from our own full-transit fits of the same
+   planet (recommended: measured, +94 s here), or a published current ephemeris? Its refit waits on this.
+
 ## Small decisions taken, for review
 
-1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: Chubb et al.'s record fits
-   negligible exponential terms (amplitude under 2e-3) and the same slope; a free slow ramp trades with the slope on
-   this partial transit (notes "MIRI: HD 209458b ramp").
+1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: the compared branch of Chubb et al. fits
+   a linear baseline only, and a free slow ramp trades with the slope on this partial transit (notes "MIRI:
+   HD 209458b ramp").
 2. HD 209458b MIRI takes the 10,000-integration cut of the compared spectrum, not 2,000: the paper's text labels
    its branches the other way round (errors_found.md item 29; notes "MIRI pass-bar traces: HD 209458b").
 3. Download check: a raw file whose size differs from MAST's listing by at most one FITS block is kept when it is
@@ -25,6 +30,9 @@ results and review findings in `notes.md`.
 6. WASP-80b F444W is accepted against Triantafillides et al.'s fiducial Pegasus spectrum (slope 1.9 scaled
    errors), as HD 189733b F444W was against Fu et al.: the failed slope against their Eureka! table is their shifted
    limb darkening and spot model (notes "WASP-80b F444W slope trace").
+7. HAT-P-12b MIRI is accepted on the start-of-visit settling after its refit fails three checks against CASCADe 
+   (median 0.55, 2 of 25 bins beyond 2 sigma, slope 3.4); rows in `accepted_comparisons.csv` (9601f16).
+
 
 ## Work
 
