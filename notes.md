@@ -1317,8 +1317,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Why the rest points to their fit: their SPARTA errors are 0.897 of their Eureka! errors, still 1.36 of ours,
     while their SPARTA drops channels with scatter above 1.35 times photon noise, below our 1.45; their light
     curves and fit files are not in the record. No error found in their record or ours.
-  - Verdict: INCONCLUSIVE on the last factor of 1.34; the stated free limb darkening brings it over the limit.
-    All 25 channels are being run with free limb darkening (`ld_posterior.py all`).
+  - All 25 channels with free limb darkening (`ld_posterior.py all`, `ld_posterior_all.log`): errors wider by a
+    median 1.14; median ratio 0.656 fixed, 0.753 free (passes; 0.69-0.80, one channel under 0.7); depths move by a
+    median -4.6 ppm (-24.9 to +9.4).
+  - Verdict: the stated free limb darkening of their fit brings the ratio over the limit; a factor of about 1.34
+    stays unexplained, and the evidence puts it in their fit, not our data. Decision in `todo.md`.
 - **HD 189733b F444W slope trace** [M, `records/reduction_checks/HD189733b_checks/f444w_slope/`: `fitlib.py`,
   `s1_baseline.py` to `s9_bg.py`, `s4run.py`, `run_s4.sh`, `logs/`]. The pass bar's only failure against Zhang et
   al. 2025: slope of ours minus theirs -48.3 +- 8.5 ppm/um with the scaled error (5.7 errors; 1.7 with the unscaled

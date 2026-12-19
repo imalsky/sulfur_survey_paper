@@ -19,6 +19,13 @@ results and review findings in `notes.md`.
    Which mid-transit should a partial transit hold: one propagated from our own full-transit fits of the same
    planet (recommended: measured, +94 s here), or a published current ephemeris? Its refit waits on this.
 
+3. **HD 209458b F444W fails only the error-ratio check: our errors are 0.66 of Xue et al.'s (limit 0.7).** The
+   other three checks pass widely (median 0.13, no bin beyond 2 sigma, slope 0.29). Our errors fit our scatter,
+   which a second Eureka! reduction of the visit matches. Their stated free limb darkening, run on all 25 channels,
+   brings the ratio to 0.75 (passes); a factor of about 1.34 stays unexplained, pointing to their fit (no light
+   curves in their record). Accept on the traced cause (recommended), or leave the visit out? (`notes.md`
+   "HD 209458b F444W error-ratio trace")
+
 ## Small decisions taken, for review
 
 1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: the compared branch of Chubb et al. fits
