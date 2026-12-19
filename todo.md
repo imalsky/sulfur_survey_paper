@@ -21,7 +21,6 @@ None open.
    errors), as HD 189733b F444W was against Fu et al.: the failed slope against their Eureka! table is their shifted
    limb darkening and spot model (notes "WASP-80b F444W slope trace").
 
-
 ## Work
 
 0. **Decided by the maintainer, to apply:** WASP-80b MIRI is accepted on its traced cause, the published fit's
