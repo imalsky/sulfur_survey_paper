@@ -1084,10 +1084,10 @@ measured; the HAT-P-30b file has 10).
     "the three integrations during the tilt event". Another of its Eureka! fits removes only the first.
   - The paper gives no integration number. Our white light curve drops at integration 270.
   - Integrations 271 and 272 are within the noise. The first six reductions removed only 270.
-- TOI-1130b SOSS 3385/4 has the second, provisional: Barat et al. 2026 date a 'kink' in the pre-transit baseline
-  of both orders to about 60546.56 MJD, likely a mirror tilt or antenna move, and either trim the integrations
-  before it or detrend by common mode (their published spectrum). We fit a step at integration 217 and remove that one integration; the count of
-  one is our choice, as the paper removes no integration at the kink.
+- TOI-1130b SOSS 3385/4 has the second, provisional: Barat et al. 2026 date a 'kink' in the pre-transit baseline of both
+  orders to about 60546.56 MJD, likely a mirror tilt or antenna move, and either trim the integrations before it or
+  detrend by common mode (their published spectrum). We fit a step at integration 217 and remove that one integration;
+  the count of one is our choice, as the paper removes no integration at the kink.
   - The paper gives no integration and no time system. 217 is the integration nearest 60546.56 BMJD_TDB, the time
     exoTEDRF writes; it would be 240 in UTC. The MAST order-1 white light shows no clear step within 0.01 d
     (largest score 3.1) [M, `records/reduction_checks/TOI-1130b_checks/soss_kink.log`]. The integration is
@@ -1202,9 +1202,9 @@ measured; the HAT-P-30b file has 10).
     outside review, not re-measured].
   - A product left with one bin is refused, because the retrieval reads two or more.
 - An in-house spectrum enters a case only when its `compare.json` lists it as a science file, records a passed
-  comparison (or each failed check has a row of `data/inhouse_reductions/accepted_comparisons.csv` naming
-  the commit of that same `compare.json`), and records the reduction driver's current Stage 1-3 revision. If not, the case is refused by
-  name, none of its files is written, and the builder exits non-zero.
+  comparison (or each failed check has a row of `data/inhouse_reductions/accepted_comparisons.csv` naming the commit of
+  that same `compare.json`), and records the reduction driver's current Stage 1-3 revision. If not, the case is refused
+  by name, none of its files is written, and the builder exits non-zero.
 - A case is also refused when a file it would write is a published reference of the pass bar (`targets.toml`).
 - A case with a Mie cloud keeps it only when a MIRI bin is fitted.
 - The blue edge is 1.02 um for every fit. An edge at 1.6 um would lose the 1.15 and 1.4 um water bands and the
@@ -1234,7 +1234,9 @@ measured; the HAT-P-30b file has 10).
   exoTEDRF table; the weighted offsets against that reduction are +64 ppm (NRS1) and +120 ppm (NRS2), absorbed
   by the free offset [M, `compare.json`].
 - The driver handles G395H, G395M, F322W2, F444W and MIRI_LRS; SOSS (exoTEDRF Stages 1-3) is being wired in.
-- HAT-P-1b's published G395H reduction is the Eureka! table of the journal's data behind Figure 2, AJ 172, 275 (106 bins, 2.88-5.14 um) [M], `targets.toml` `[HAT-P-1b]`'s pass-bar reference; its system numbers are the archive composite's (`records/planet_parameters/reduction_params.csv`), as for every target.
+- HAT-P-1b's published G395H reduction is the Eureka! table of the journal's data behind Figure 2, AJ 172, 275 (106
+  bins, 2.88-5.14 um) [M], `targets.toml` `[HAT-P-1b]`'s pass-bar reference; its system numbers are the archive
+  composite's (`records/planet_parameters/reduction_params.csv`), as for every target.
 - The numbers behind each line are in `notes.md` "Reduction checks: results".
 
 ## Atmospheric model and retrieval
@@ -1850,11 +1852,12 @@ C choices for G395M: ignore_low 766, bg_hw 8, the window start at column 766, bg
 
 Templates `templates/nircam/`; mode tables `[defaults.F322W2]`, `[defaults.F444W]` and their `.nrcalong` tables in
 `targets.toml` (`template_set nircam`, `stage3_revision` 1, `eureka_repairs = false`, `gain_from_stage1 = false`,
-`start_trim_s = 1800`). Where the two filters differ, the value gives F322W2 first. The Stage 4 template is the
-NIRSpec one with `maxiters` 20, the Stage 5 templates are the NIRSpec ones, unchanged. A pilot step is the pilot's arm minus its replica of the record, as mean, rms and largest bin
-in ppm (`records/reduction_checks/baseline_nircam/pilot_f322w2/logs/steps_*.log`); every arm passed the bar's
-statistics. The WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these Stage 1-4 files: offset
--79.0 ppm, median 0.24 sigma, no bin beyond 2 sigma, error ratio 1.07, slope 1.9 scaled errors [M,
+`start_trim_s = 1800`). Where the two filters differ, the value gives F322W2 first. The Stage 4 template is the NIRSpec
+one with `maxiters` 20, the Stage 5 templates are the NIRSpec ones, unchanged. A pilot step is the pilot's arm minus its
+replica of the record, as mean, rms and largest bin in ppm
+(`records/reduction_checks/baseline_nircam/pilot_f322w2/logs/steps_*.log`); every arm passed the bar's statistics. The
+WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these Stage 1-4 files: offset -79.0 ppm, median
+0.24 sigma, no bin beyond 2 sigma, error ratio 1.07, slope 1.9 scaled errors [M,
 `data/inhouse_reductions/WASP-39b_F322W2/compare.json`; its control files in `ecf/` match the templates]. Its fits ran
 6000 steps with 2000 burned. F444W passed on WASP-107b (1185/9) [M,
 `data/inhouse_reductions/WASP-107b_F444W/compare.json`].
@@ -1965,23 +1968,22 @@ tables `[defaults.SOSS]`, `[defaults.SOSS.order1]` and `[defaults.SOSS.order2]` 
 baseline record (Heinke et al. 2026, HAT-P-12b 1281/3, Zenodo 19356398, `Reduction/`: `run_DMS.yaml`, `run_DMS.py`,
 `create_lcurves.py`, `fit_lcurves.py`).
 
-The HAT-P-12b known-answer visit (1281/3) does not pass yet: order 2 passes all four checks, order 1 fails the slope
-[M, `data/inhouse_reductions/HAT-P-12b_SOSS/compare.json`]. Order 1 (149 bins): offset +30.4 ppm, median 0.32 sigma,
-no bin beyond 2 sigma, error ratio 1.07, slope +43.4 ppm/um, 4.9 scaled errors (bar 3). Order 2 (36 bins): +9.2 ppm,
-0.26 sigma, none beyond 2 sigma, 1.06, -396 ppm/um, 2.2 scaled errors (refit `d95db28`). The slope is traced with the replica's
-least-squares copy of the record's own fit, switching on our choices one at a time [M,
-`records/reduction_checks/baseline_soss/known_answer/trace_fit.log`; order-1 slope in ppm/um, the published
-spectrum as reference]. The record's fit on the record's Stage 3 gives -0.5 (the least-squares stand-in for its
-dynesty fit); on our Stage 3, -2.0. So our Stages 1-3 (the baseline rule and the stellar values included) move it
-by -1.5. Against that, our choices, each alone: the orbit fitted per order (+22.8; our order-1 white fit has
-b = 0.234 and a/R* 11.69, H's joint fit of both orders with priors on a/R* and b has 0.258 and 11.69, Table A.1), limb darkening
-fixed at MPS-ATLAS values (+15.3; H fixes stagger-grid values in its bins), the spot window (+4.4) and the linear
-baseline term (-1.0). All four together give +40.9, +40.7 on Eureka!'s own light curves, and Eureka!'s emcee fit
-gave +43.7 (+43.4 after the refit). So the failure is a stated difference of choice, not an error in either reduction: the orbit per
-detector and the limb-darkening grid are rules of `methods.md` "Light curves", and together they account for
-38 of the 44 ppm/um. Against the phase-1 run of the same code with H's [95, -52] and H's stellar values, our
-Stage 3 flux differs by a median fraction of 4.3e-5 (order 1) and 2.5e-4 (order 2), with identical wavelengths
-[M, `compare_stage3.py`].
+The HAT-P-12b known-answer visit (1281/3) does not pass yet: order 2 passes all four checks, order 1 fails the slope [M,
+`data/inhouse_reductions/HAT-P-12b_SOSS/compare.json`]. Order 1 (149 bins): offset +30.4 ppm, median 0.32 sigma, no bin
+beyond 2 sigma, error ratio 1.07, slope +43.4 ppm/um, 4.9 scaled errors (bar 3). Order 2 (36 bins): +9.2 ppm, 0.26
+sigma, none beyond 2 sigma, 1.06, -396 ppm/um, 2.2 scaled errors (refit `d95db28`). The slope is traced with the
+replica's least-squares copy of the record's own fit, switching on our choices one at a time [M,
+`records/reduction_checks/baseline_soss/known_answer/trace_fit.log`; order-1 slope in ppm/um, the published spectrum as
+reference]. The record's fit on the record's Stage 3 gives -0.5 (the least-squares stand-in for its dynesty fit); on our
+Stage 3, -2.0. So our Stages 1-3 (the baseline rule and the stellar values included) move it by -1.5. Against that, our
+choices, each alone: the orbit fitted per order (+22.8; our order-1 white fit has b = 0.234 and a/R* 11.69, H's joint
+fit of both orders with priors on a/R* and b has 0.258 and 11.69, Table A.1), limb darkening fixed at MPS-ATLAS values
+(+15.3; H fixes stagger-grid values in its bins), the spot window (+4.4) and the linear baseline term (-1.0). All four
+together give +40.9, +40.7 on Eureka!'s own light curves, and Eureka!'s emcee fit gave +43.7 (+43.4 after the refit). So
+the failure is a stated difference of choice, not an error in either reduction: the orbit per detector and the
+limb-darkening grid are rules of `methods.md` "Light curves", and together they account for 38 of the 44 ppm/um. Against
+the phase-1 run of the same code with H's [95, -52] and H's stellar values, our Stage 3 flux differs by a median
+fraction of 4.3e-5 (order 1) and 2.5e-4 (order 2), with identical wavelengths [M, `compare_stage3.py`].
 
 | Setting | Value | Source |
 |---|---|---|
@@ -2129,8 +2131,8 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
 - **TOI-1130b**: nothing beyond extensive_methods.md and errors_found.md item 4.
 - **NGTS-2b**: Fairman et al. 2026 use ExoTiC-JEDI and Tiberius only. Ahrer et al. 2026 label an NGTS-2b spectrum
   "Eureka!"; which reduction that is, is unresolved [I].
-- **HAT-P-1b**: Ashtari et al. 2026 fit G395H jointly with STIS and WFC3; spectrum: the journal's data behind Figure 2, AJ 172, 275; host one of a
-  binary pair of G stars, Teff 5980 K [I].
+- **HAT-P-1b**: Ashtari et al. 2026 fit G395H jointly with STIS and WFC3; spectrum: the journal's data behind Figure 2,
+  AJ 172, 275; host one of a binary pair of G stars, Teff 5980 K [I].
 - **WASP-80b**
   - The record's files fit spots with `fleck_tr` (F444W, LRS), sample with dynesty and mask columns by hand (39 on
     F444W, 10 on LRS); an F444W Stage 2 comment says jwst 1.8.3 ran and 1.10.2 crashed [M, old page].
