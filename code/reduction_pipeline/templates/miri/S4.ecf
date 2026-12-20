@@ -12,7 +12,8 @@ wave_max            $white_wave_max # Maximum wavelength: the highest kept bin e
 wave_input          $wave_input     # the bins kept by reduce.py write_bins (inside the mode's fit_band_um)
 allapers            False
 
-# Detector rows masked by index number (Eureka!'s x on MIRI): the driver's static-flag rule (reduce.py static_dq_columns)
+# Detector rows masked by index number (Eureka!'s x on MIRI): the driver's static-flag rule (reduce.py
+# static_dq_columns)
 mask_columns        $mask_columns
 mad_sigma           7       # Sigma threshold on the unbinned MAD vs a rolling median; outlier columns are masked
 mad_box_width       21      # Rolling-median box width for that test
@@ -42,7 +43,8 @@ fill_value          mask
 compute_ld          exotic-ld   # Options: exotic-ld, spam, False
 minmu               0.1     # minimum mu to use when calculating LD in ExoTiC-LD
 exotic_ld_direc     $exotic_ld_direc # Directory for ancillary files for exotic-ld (the instrument throughput)
-exotic_ld_grid      custom  # the stellar model is custom_si_grid: reduce.py LD_GRID interpolated to the host's Teff, logg and [M/H] (targets.toml) by prefetch_ld.py
+exotic_ld_grid      custom  # the stellar model is custom_si_grid: reduce.py LD_GRID interpolated to the host's Teff,
+                            # logg and [M/H] (targets.toml) by prefetch_ld.py
 custom_si_grid      $custom_si_grid  # Custom Stellar Intensity profile, written by prefetch_ld.py
 
 # Diagnostics
