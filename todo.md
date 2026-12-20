@@ -70,7 +70,8 @@ clear error).
     starts; move the old `wasp39b_all` and `hd189733b_all` NAS folders aside first. A result is copied only when
     finished, n_eff >= 3000 and the cold check done with no warning (the governor can exit 0 unfinished). Hard
     planets need a chained job.
-14. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case.
+14. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case. After the suite (the
+    maintainer's choice): trim this notes.md (about 3900 lines) and the retrieval notes (about 2200) under 2000.
 15. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
 16. **Code cleanup of the reduction driver:** format, comments and docstrings are done (syntax trees equal). Left,
     in one pass proved by the tests and a Stage 4 rerun with identical light curves: the 88 Ruff findings whose fix
