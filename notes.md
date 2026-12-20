@@ -18,19 +18,19 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   TOI-1130b, WASP-96b (offsets of +64 and +120 ppm not explained) and NGTS-2b pass, and HAT-P-1b NRS1. WASP-166b,
   HAT-P-30b NRS2, HAT-P-1b NRS2 and WASP-107b NRS1 fail only the slope check, each slope assigned to a stated
   cause, and are used (decided); WASP-107b NRS2 is left out (`not_compared`, "WASP-107b G395H slope trace").
-- WASP-39b SOSS passes in both orders (3b6951e).
+- WASP-39b SOSS (3b6951e) and WASP-96b SOSS pass in both orders.
 - Reductions, other modes, through the driver on the limb-darkening step repair: WASP-39b NIRCam F322W2 and MIRI
   LRS, WASP-107b F444W and TOI-1130b SOSS order 1 (median 0.27, ratio 1.38, slope 0.33; order 2 has no published
   spectrum with enough bins) pass the bar, and so does HD 209458b F322W2 against Xue et al. re-placed on our
   columns (median 0.21, ratio 0.71, slope 2.79; refit on `66d4a26`). Accepted on a traced cause: WASP-80b F444W
-  (against the paper's other
-  reduction), WASP-80b MIRI (the published fit's Gaussian process; refit at 12000 steps: median 0.64, one bin at
-  -2.2 sigma), HAT-P-12b MIRI (the start-of-visit settling,
-  "MIRI pass-bar traces"), HAT-P-12b SOSS order 1 (its assigned slope) and HD 189733b F444W (agreement with Fu et
-  al. 2024). Accepted by the maintainer on their traced causes (`accepted_comparisons.csv`): GJ 3470b F322W2 and
-  F444W, WASP-107b F322W2, WASP-107b SOSS (all limb darkening; MPS-ATLAS kept for every planet), HD 209458b F444W
-  (the published fit's free limb darkening), HAT-P-1b NRS2 (agreement with the paper's other two reductions),
-  WASP-107b MIRI (the paper's own Stage 1 choices) and WASP-107b G395H NRS1 (stated limb darkening); WASP-107b
+  (against the paper's other reduction), WASP-80b F322W2 (the paper's shifted limb darkening, as F444W), WASP-80b
+  MIRI (the published fit's Gaussian process; refit at 12000 steps: median 0.64, one bin at -2.2 sigma), HAT-P-12b
+  MIRI (the start-of-visit settling, "MIRI pass-bar traces"), HAT-P-12b SOSS order 1 (its assigned slope) and HD
+  189733b F444W (agreement with Fu et al. 2024). Accepted by the maintainer on their traced causes
+  (`accepted_comparisons.csv`): GJ 3470b F322W2 and F444W, WASP-107b F322W2, WASP-107b SOSS (all limb darkening;
+  MPS-ATLAS kept for every planet), HD 209458b F444W (the published fit's free limb darkening), HAT-P-1b NRS2
+  (agreement with the paper's other two reductions), WASP-107b MIRI (the paper's own Stage 1 choices) and WASP-107b
+  G395H NRS1 (stated limb darkening); WASP-107b
   G395H NRS2 is left out (`not_compared`) until TEATRO's spectrum or the authors settle it. HD 209458b MIRI passed
   on its 10,000-integration cut (median 0.26, slope 0.87) with the stale catalogue mid-transit; it now holds the
   mid-transit of our NIRCam fits (decided) and passes on it (offset -47.7 ppm, median 0.19, error ratio 0.97,
@@ -259,7 +259,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     own grid; an outside review found the six coefficient arrays bit-identical on sampled contiguous SOSS and
     G395H grids.
     Science grids were contiguous before (the driver refused a gap), so no science spectrum changes; the
-    comparison spectra of the grids above move by a few ppm when rerun. Test: `test_driver.py`
+    comparison spectra of the grids above move by a few ppm when rerun. Test: `tests/test_limb_darkening.py`
     `test_limb_darkening_of_a_bin_before_a_gap_is_its_own`.
 
 ## Reduction: comparison with published spectra
