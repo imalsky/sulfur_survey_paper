@@ -56,8 +56,8 @@ clear error).
 6. **HAT-P-1b and WASP-80b:** a starspot estimate for each is left (their specs are built).
 7. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
-8. **Full test tier at the current pins, running on daw CPU** (the absorber screen and the four RT ladders pass).
-   Then the change in S/O without CS2 for WASP-80b (after the suite).
+8. **After the suite:** the change in S/O without CS2 for WASP-80b (the pre-launch gates all pass: notes
+   "Pre-final review of the whole survey").
 9. **Before the first final run:** the NAS checkouts are at the current pins, the env is rebuilt and
    `tools/submit.py runs/survey/hd189733b_all.yaml --dry-run` passes there (1 GH200 node, 54 h). Pull again only if
    a repo moves (the absorber-gate commit touches no run input). The first planet's run is the end-to-end test of

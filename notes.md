@@ -3289,7 +3289,10 @@ Both say the inputs are ready and the run is not, until the items below are clos
     NS on WASP-80b 4.00 ppm and C2H4 at most 2.93 ppm; every other species is under 2.6 ppm [M]. Under the old
     gate, min(5 ppm, 0.1 sigma), NS and CN failed by one bin each. The maintainer decided to leave both out and
     set the gate to a flat 10 ppm; all 15 pass it. Logs: vulcan-retrieval `scratch/prefinal_checks/logs/loo-*`.
-  - The full test tier: the job-path test passes (5018 s); the rest is running.
+  - The full test tier at the current pins passes: the job-path test (5018 s), the normal tier (455), and the 15
+    other slow tests run one each (13 passed, 1 expected failure). One test failed on its own setup, a required
+    key it left unset; fixed in vulcan-retrieval `e410660`, no run input changed [M, vulcan-retrieval notes
+    "Current state"].
 - A finished run can still be unfinished: the 46 h governor exits 0 with `finished: false`, and a failed or skipped
   check writes its files and certificate before the error. REAL: a result is copied to `data/retrieval_results/`
   only when `finished` is true, n_eff >= 3000, the cold check is done with no warning and the guards have none
