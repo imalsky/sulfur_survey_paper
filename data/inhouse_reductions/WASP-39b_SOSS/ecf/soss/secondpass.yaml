@@ -12,7 +12,7 @@
 # Path to CRDS cache.
 crds_cache_path : '/scratch/imalsky/crds_cache'
 # Input data file directory.
-input_dir : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/44f147b/data/inhouse_reductions/WASP-39b_SOSS/uncal/'
+input_dir : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/uncal/'
 # Input file tag.
 input_filetag : 'uncal'
 # Instrument mode used. Currently tested are 'NIRISS/SOSS' and 'NIRSpec/G395H', though other NIRSpec gratings are
@@ -35,17 +35,17 @@ RampFitStep : 'run'
 GainScaleStep : 'run'
 # (SOSS only) Background model for NIRISS/SOSS. Default model available here:
 # https://jwst-docs.stsci.edu/jwst-near-infrared-imager-and-slitless-spectrograph/niriss-observing-strategies/niriss-soss-recommended-strategies
-soss_background_file : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/44f147b/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy'
+soss_background_file : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy'
 # 1/f correction method. For SOSS, options are 'scale-achromatic', 'scale-achromatic-window', 'scale-chromatic', or
 # 'solve'. For NIRSpec, options are 'median', or 'slope'.
 oof_method : 'scale-achromatic'
 # (SOSS only) For 1/f correction; estimate of 1D or 2D timeseries for order 1 (optional).
-soss_timeseries : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/44f147b/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/white_lcurve_order1.npy'
+soss_timeseries : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/white_lcurve_order1.npy'
 # (SOSS only) For 1/f correction; estimate of 2D timeseries for order 2. Only necessary if oof_method is
 # 'scale-chromatic'.
 soss_timeseries_o2 : None
 # For 1/f correction; outlier pixel maps (optional).
-outlier_maps : ["/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/44f147b/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg001_nis_pixelflags.fits", "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/44f147b/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg002_nis_pixelflags.fits", "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/44f147b/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg003_nis_pixelflags.fits", "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/44f147b/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg004_nis_pixelflags.fits"]
+outlier_maps : ["/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg001_nis_pixelflags.fits", "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg002_nis_pixelflags.fits", "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg003_nis_pixelflags.fits", "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg004_nis_pixelflags.fits"]
 # (SOSS only) For 1/f correction; width, in pixels, of inner trace mask.
 soss_inner_mask_width : 40
 # (SOSS only) For 1/f correction; width, in pixels, of outer trace mask.
@@ -123,9 +123,9 @@ save_results : True
 # Force redo of steps which have already been completed.
 force_redo : False
 # Integrations of ingress and/or egress.
-baseline_ints : [214, -105]
+baseline_ints : [191, -128]
 # File with trace centroids for box extraction and 1/f correction (optional).
-centroids : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/44f147b/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage2/jw01366001001_04101_00001_nis_centroids.csv'
+centroids : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage2/jw01366001001_04101_00001_nis_centroids.csv'
 # If True, make diagnostic plots.
 do_plots : True
 # ========================= END DMS CONFIG FILE =============================
