@@ -51,15 +51,13 @@ None open.
 3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H
    offsets"): rerun Stage 1-2 from raw data with the paper's settings one at a time (jump threshold 10, weighted-
    mean group background), when disk allows.
-4. **Rebuild every spec in vulcan-retrieval** (`build_survey.py`, all 15 cases, then the methods.md
-   wavelength column from the built bins): the cases now read our own SOSS and MIRI spectra, WASP-107b and
-   GJ 3470b have cases, GJ 3470b has its mass row. Waits for the four refits running (HD 189733b F322W2,
-   WASP-96b and WASP-39b SOSS, TOI-1130b SOSS; WASP-80b MIRI is done). Closes items 6 and 20 with it.
+4. **Rebuild the WASP-39b spec** in vulcan-retrieval when its SOSS rerun from raw data passes (the other 14 are
+   rebuilt on our own reductions, vulcan-retrieval `07591fb`), then the methods.md table from the built bins.
 5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All reduced and passed or accepted on a traced cause, except
    HD 189733b F322W2 (refit at 26000 steps running); raw-ramp injection done for each mode. Left: one outside
    review per mode (running), MIRI's clipping arm, a SOSS trace check (`notes.md` "Current state"); for each
    MIRI planet, one retrieval with the cut at 9 um to show the result holds.
-6. **HAT-P-1b and WASP-80b:** specs come with item 4; a starspot estimate for each is left.
+6. **HAT-P-1b and WASP-80b:** a starspot estimate for each is left (their specs are built).
 7. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
 8. **Absorber screen** on every planet over its full band, with C2H4, on the final spectra; the change in S/O
@@ -85,8 +83,8 @@ None open.
 18. **Review findings for the next Stage 1-3 change** (`notes.md` "Outside reviews: findings of our own work that
     are still open"): `p7thresh` 60 against smaller values, the stcal 1.22.1 jump fix, the one-row background
     asymmetry (`errors_found.md` item 14); with item 17, durable provenance.
-20. **Sampled planet mass** (decided, coded): rebuild the specs of WASP-39b, HD 209458b, HD 189733b, HAT-P-30b
-    and WASP-166b, which still fix it, when their spectra are accepted; paired fits that show the cost.
+20. **Sampled planet mass** (decided, coded, in every rebuilt spec; WASP-39b's with item 4): paired fits that show
+    the cost.
 21. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
 22. **Visit-audit driver edits, what is left:** the Stage 4-5 reruns are done (each passes or is accepted);
