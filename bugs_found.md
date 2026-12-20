@@ -59,7 +59,7 @@
     2861 +- 49 ppm (published 2857 +- 56) [M].
   - **At Stage 1-3 revision 4** (the queue's reruns): the HAT-P-12b bin reads 18,640 +- 108 ppm, -1.3 sigma
     after the offset [M, `data/inhouse_reductions/HAT-P-12b/nrs1/Stage5_pub/`, channel 64; `notes.md` "HAT-P-12b
-    (G395M, 1281/2) at the current driver"], and WASP-166b has no bin beyond 2 sigma of 128 [M,
+    (G395M, 1281/2) from raw data at Stage 3 revision 4, earlier limb darkening"], and WASP-166b has no bin beyond 2 sigma of 128 [M,
     `data/inhouse_reductions/WASP-166b/compare.json`]. Both visits pass.
   - **After the refit with the MPS-ATLAS limb darkening:** the HAT-P-12b bin reads 18,651 +- 108 ppm (-1.0
     sigma after the +16 ppm offset) and the WASP-166b bin 2854 +- 48 ppm (-0.4 sigma after the +29 ppm
@@ -259,6 +259,15 @@ show the named fixes].
 - **Nothing tested that Stage 3 applies the repairs by mode and records its recipe** [M, a review's mutations
   passed the suite]. Fixed: a test runs `run_stage` for G395H, NIRCam and MIRI and checks the repair calls, the
   revision and the masked columns; another checks that every target lists its mode's detectors.
+- **HD 209458b MIRI held a mid-transit time about 100 s early** (fixed in the settings, `bd02473`;
+  refitted, passes, `d95db28`). A partial transit holds its orbit from
+  `records/planet_parameters/reduction_params.csv`, whose HD 209458b ephemeris (archive composite, T0 2451659.93742,
+  P 3.52474859 d) is stale at JWST epochs: our two full NIRCam transits of the planet (1274/2 and 1274/3, mid-transit
+  fitted) sit +94.3 and +93.8 s after it [M, `data/inhouse_reductions/HD209458b_F3*/orbit.json`], and the MIRI
+  white light prefers +110 s [M, `records/reduction_checks/miri_pass_bar_traces/hd209458b/`]. Effect: every MIRI
+  depth +326 ppm, bins 7 ppm rms, white-light scatter 337 against 403 ppm. The pass bar's offset hides it; the
+  absolute MIRI level does not. HD 209458b MIRI is the only visit with `fixed_orbit`. Fix: it now holds the
+  weighted mean of our two NIRCam mid-transits (+94.1 +- 1.5 s), decided by the maintainer.
 
 ## Driver and spec builder: open
 
@@ -314,15 +323,6 @@ The driver is not edited while the queue runs; each product is checked by hand f
   0.84 % (largest) inside the extraction window [M, a review's read of `jwst_miri_gain_0042`]; a gain constant in
   time mostly cancels in a transit depth [I].
 - **An empty bin reports that its mask covers every column**, which misleads. Message only.
-- **HD 209458b MIRI held a mid-transit time about 100 s early** (fixed in the settings, `bd02473`;
-  refitted, passes, `d95db28`). A partial transit holds its orbit from
-  `records/planet_parameters/reduction_params.csv`, whose HD 209458b ephemeris (archive composite, T0 2451659.93742,
-  P 3.52474859 d) is stale at JWST epochs: our two full NIRCam transits of the planet (1274/2 and 1274/3, mid-transit
-  fitted) sit +94.3 and +93.8 s after it [M, `data/inhouse_reductions/HD209458b_F3*/orbit.json`], and the MIRI
-  white light prefers +110 s [M, `records/reduction_checks/miri_pass_bar_traces/hd209458b/`]. Effect: every MIRI
-  depth +326 ppm, bins 7 ppm rms, white-light scatter 337 against 403 ppm. The pass bar's offset hides it; the
-  absolute MIRI level does not. HD 209458b MIRI is the only visit with `fixed_orbit`. Fix: it now holds the
-  weighted mean of our two NIRCam mid-transits (+94.1 +- 1.5 s), decided by the maintainer.
 - **`query_mast.py` selects files by detector and size, not by exposure** [M, code read; PLAUSIBLE in effect]:
   a short exposure of another filter in the same observation, above 100 MB, would join the science files. The
   SOSS downloads so far held only their science exposure (WASP-96b 2734/2: three segments of exposure 04101).
@@ -391,7 +391,7 @@ The driver is not edited while the queue runs; each product is checked by hand f
     passes (worst 0.077 and 0.091 sigma, lnKzz, against 0.1), but 316 and 285 of 1484 rows are lost (21.3 % and
     19.2 %, against the 15 % limit). The lost rows alone would shift lnKzz by 0.120 and 0.100 sigma [M,
     `records/retrieval_method_checks/starts/cold_check/decompose.log`]. Open: a
-    row is to count as lost only after a second cold solve at a higher step cap (`todo.md` items 7 and 8).
+    row is to count as lost only after a second cold solve at a higher step cap (`todo.md` items 9 and 10).
 
 ## Records
 
