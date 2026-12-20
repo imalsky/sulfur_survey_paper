@@ -170,9 +170,10 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 
 - Each detector and each visit is fitted alone, as BOWIE-ALIGN does. Its white-light fit gives the mid-transit
   time, a/R* and inclination, which are fixed in its spectral fits.
-- All orbits are circular. Three planets have a measured eccentricity: TOI-1130b (0.05), WASP-107b (0.05 +- 0.01,
-  Welbanks et al. 2024) and GJ 3470b (0.024 +- 0.012, Beatty et al. 2024). A circular fit of TOI-1130b changes a
-  depth by under 0.1 ppm [M]; the other two are not measured yet.
+- All orbits are circular. Three planets have an eccentricity their JWST papers treat as nonzero: TOI-1130b
+  (0.05), WASP-107b (0.05 +- 0.01, Welbanks et al. 2024) and GJ 3470b (0.024 +- 0.012, Beatty et al. 2024); the
+  archive also lists HAT-P-26b (0.12) and HAT-P-30b (0.04). A circular fit of any of them moves a depth by under
+  0.3 ppm at the worst periastron angle [M] (`records/reduction_checks/eccentricity/`).
 - The baseline is a line in time. An exponential ramp is added only on a visit whose paper fits one, listed per
   visit with that paper, as tilt events are; it is never chosen from our data. HAT-P-12b MIRI, whose paper leaves
   the fit to another, takes the ramp of Wu et al.'s uniform reanalysis of that visit. Where it is fitted, its
