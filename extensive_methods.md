@@ -1233,7 +1233,7 @@ measured; the HAT-P-30b file has 10).
   0.49 sigma). WASP-96b passes against the paper's own Eureka! reduction (medians 0.10 and 0.12 sigma), not its
   exoTEDRF table; the weighted offsets against that reduction are +64 ppm (NRS1) and +120 ppm (NRS2), absorbed
   by the free offset [M, `compare.json`].
-- The driver handles G395H, G395M, F322W2, F444W and MIRI_LRS; SOSS (exoTEDRF Stages 1-3) is being wired in.
+- The driver handles G395H, G395M, F322W2, F444W, MIRI_LRS and SOSS (Stages 1-3 in exoTEDRF, `soss_stage123.py`).
 - HAT-P-1b's published G395H reduction is the Eureka! table of the journal's data behind Figure 2, AJ 172, 275 (106
   bins, 2.88-5.14 um) [M], `targets.toml` `[HAT-P-1b]`'s pass-bar reference; its system numbers are the archive
   composite's (`records/planet_parameters/reduction_params.csv`), as for every target.
