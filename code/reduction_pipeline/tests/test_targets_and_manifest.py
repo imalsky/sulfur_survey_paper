@@ -1,7 +1,6 @@
 """targets.toml and the manifest: modes, detectors and spot windows are known and checked."""
 
 import pytest
-
 import reduce
 
 

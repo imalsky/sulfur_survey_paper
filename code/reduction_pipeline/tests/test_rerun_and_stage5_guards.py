@@ -7,7 +7,6 @@ import sys
 import eureka
 import numpy as np
 import pytest
-
 import reduce
 import soss_stage123
 import white_fit

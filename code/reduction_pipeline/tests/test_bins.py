@@ -2,12 +2,11 @@
 
 import json
 
+import compare
 import h5py
 import numpy as np
 import pandas as pd
 import pytest
-
-import compare
 import reduce
 from driver_helpers import KEPT, N_INT, REVISION, fake_stage5, stage3
 
@@ -15,7 +14,8 @@ from driver_helpers import KEPT, N_INT, REVISION, fake_stage5, stage3
 def test_constant_r_bins():
     lo, hi = reduce.bin_edges("R100:2.88:5.17")
     assert np.allclose(0.5 * (lo + hi) / (hi - lo), 100.0)
-    assert lo[0] == 2.88 and hi[-1] <= 5.17 < hi[-1] * reduce.CONSTANT_R_RATIO
+    assert lo[0] == 2.88
+    assert hi[-1] <= 5.17 < hi[-1] * reduce.CONSTANT_R_RATIO
     assert np.allclose(lo[1:], hi[:-1])
 
 
@@ -140,5 +140,6 @@ def test_the_fit_band_cuts_both_grids_and_the_pass_bar(tmp_path):
     fake_stage5(tmp_path, "pub", np.sqrt(depth), err, lo, hi, rng)
     assert compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])["pass"] is False
     g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, band)
-    assert g["pass"] is True and g["n_bins"] == 20
+    assert g["pass"] is True
+    assert g["n_bins"] == 20
     assert g["published_bins_not_compared_um"] == [[float(a), float(b)] for a, b in zip(lo[20:], hi[20:])]

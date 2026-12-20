@@ -5,9 +5,7 @@ import json
 import h5py
 import numpy as np
 import pandas as pd
-
 import reduce
-
 
 N_INT = 465
 EVENT = 270
@@ -17,6 +15,7 @@ LISTED = [{"first_integration": EVENT, "n_removed": N_REMOVED, "source": "test"}
 
 
 def stage3(topdir, det: str, width: np.ndarray) -> None:
+    """Write a finished Stage 3 run of the current revision, with the given centroid widths."""
     run = topdir / det / "Stage3" / "S3_test_run1"
     (run / "ap4_bg8").mkdir(parents=True)
     with h5py.File(run / "ap4_bg8" / "S3_test_SpecData.h5", "w") as f:
@@ -25,6 +24,7 @@ def stage3(topdir, det: str, width: np.ndarray) -> None:
 
 
 def stage4(topdir, det: str, variant: str, time: np.ndarray, flux: np.ndarray) -> None:
+    """Write a Stage 4 light-curve file: the given white flux, two channels, errors of 1e-3, nothing masked."""
     run = topdir / det / f"Stage4_{variant}" / "S4_test_run1" / "ap4_bg8"
     run.mkdir(parents=True)
     with h5py.File(run / "S4_test_LCData.h5", "w") as f:
@@ -34,6 +34,7 @@ def stage4(topdir, det: str, variant: str, time: np.ndarray, flux: np.ndarray) -
 
 
 def settings(events: list) -> dict:
+    """Return the settings of a test target on nrs1 with the given tilt events."""
     return {
         "detector": "nrs1",
         "label": "test_nrs1",
@@ -64,6 +65,7 @@ def settings(events: list) -> dict:
 
 
 def write_chain(path, flat: np.ndarray, names: list) -> None:
+    """Write an emcee sample file with one column of flat per parameter name."""
     with h5py.File(path, "w") as f:
         f["sample"] = np.arange(flat.shape[0])
         for k, name in enumerate(names):
@@ -74,6 +76,7 @@ KEPT = 200  # kept steps per walker of the fake channel chains
 
 
 def fake_stage5(topdir, variant: str, rp: np.ndarray, err: np.ndarray, lo: np.ndarray, hi: np.ndarray, rng) -> None:
+    """Write fake channel fits and chains of one Stage 5 grid, one channel per bin."""
     np.savetxt(topdir / "nrs1" / f"bins_{variant}.txt", np.column_stack([lo, hi]), fmt="%.6f")
     run = topdir / "nrs1" / f"Stage5_{variant}" / "chunk00" / "S5_test_run1" / "ap4_bg8"
     run.mkdir(parents=True)

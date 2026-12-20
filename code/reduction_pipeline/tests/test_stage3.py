@@ -5,12 +5,11 @@ import os
 from pathlib import Path
 from types import SimpleNamespace
 
+import compare
 import numpy as np
 import pytest
-from astropy.io import fits
-
-import compare
 import reduce
+from astropy.io import fits
 from driver_helpers import N_INT, REVISION, stage3, stage4
 
 

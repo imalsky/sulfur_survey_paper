@@ -3,11 +3,10 @@
 import json
 import os
 
+import compare
 import numpy as np
 import pandas as pd
 import pytest
-
-import compare
 import reduce
 from driver_helpers import KEPT, REVISION, fake_stage5, write_chain
 

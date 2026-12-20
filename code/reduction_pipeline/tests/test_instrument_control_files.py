@@ -2,21 +2,20 @@
 
 from pathlib import Path
 
+import compare
 import h5py
 import numpy as np
+import prefetch_ld
 import pytest
+import reduce
+import soss_stage123
+import white_fit
 import yaml
 from astropy.io import fits
 from eureka.lib.readECF import MetaClass
 from eureka.lib.readEPF import Parameters
 from eureka.S2_calibrations.s2_meta import S2MetaClass
 from exotic_ld.ld_grids import StellarGrids
-
-import compare
-import prefetch_ld
-import reduce
-import soss_stage123
-import white_fit
 
 
 def nircam_settings(mode: str) -> dict:

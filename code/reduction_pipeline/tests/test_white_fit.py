@@ -2,15 +2,14 @@
 
 import json
 
+import compare
 import emcee
 import numpy as np
 import pandas as pd
 import pytest
-from astropy.table import Table
-
-import compare
 import reduce
 import white_fit
+from astropy.table import Table
 from driver_helpers import EVENT, KEPT, LISTED, N_INT, REVISION, fake_stage5, settings, stage3, write_chain
 
 
@@ -51,7 +50,9 @@ def test_residual_screen_stops_on_a_step_the_model_lacks(tmp_path):
             tmp_path / name / "S5_test_ap4_bg8_Table_Save_white.txt", format="ascii.ecsv"
         )
     clean = white_fit.residual_screen(str(tmp_path / "clean"), "nrs1", 0.0, [])
-    assert clean["largest_sigma"] < 6.0 and time[0] <= clean["t_bmjd"] <= time[-1] and not clean["cleared"]
+    assert clean["largest_sigma"] < 6.0
+    assert time[0] <= clean["t_bmjd"] <= time[-1]
+    assert not clean["cleared"]
     with pytest.raises(ValueError, match="white-light residuals step"):
         white_fit.residual_screen(str(tmp_path / "stepped"), "nrs1", 0.0, [])
     at = float(time[EVENT])
@@ -64,7 +65,8 @@ def test_residual_screen_stops_on_a_step_the_model_lacks(tmp_path):
     kept = white_fit.residual_screen(
         str(tmp_path / "stepped"), "nrs1", 0.0, [{"bmjd": at, "max_sigma": 1e3, "source": "x"}]
     )
-    assert kept["cleared"] and kept["largest_sigma"] > white_fit.RESIDUAL_SIGMA
+    assert kept["cleared"]
+    assert kept["largest_sigma"] > white_fit.RESIDUAL_SIGMA
     assert kept["largest_unlisted_sigma"] < white_fit.RESIDUAL_SIGMA
     # A cleared step must not hide a second, smaller step that is not listed.
     (tmp_path / "two").mkdir()

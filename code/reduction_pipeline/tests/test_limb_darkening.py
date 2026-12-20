@@ -4,16 +4,15 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import h5py
+import ld_repairs
 import numpy as np
+import prefetch_ld
 import pytest
+import reduce
+from driver_helpers import N_INT, stage3
 from eureka.lib.readECF import MetaClass
 from eureka.S4_generate_lightcurves import generate_LD
 from exotic_ld import StellarLimbDarkening
-
-import ld_repairs
-import prefetch_ld
-import reduce
-from driver_helpers import N_INT, stage3
 
 
 def test_stage4_limb_darkening_comes_from_the_driver_model(tmp_path):
