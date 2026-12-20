@@ -9,6 +9,24 @@
 
 ## Reductions
 
+- **Bin membership decided at a different precision than Eureka!'s** [M, CONFIRMED on the saved grids]:
+  `write_bins` placed columns in bins in float64, while Eureka!'s Stage 4 compares its float32 wavelengths with
+  each edge in float32. On the WASP-107b G395H published grid four edges sit on a column wavelength to 6
+  decimals, so eight bins hold one column more or less than `write_bins` predicted.
+  - **Changes a result?** No: Stage 4 itself did what Eureka! does; only the empty-bin and published-mask guards
+    could misjudge a one-column bin at such an edge.
+  - **Status:** fixed (membership in float32, with a test that fails without it).
+- **The white-light sampler in `orbit.json` was not checked** [M, CONFIRMED on the products]: WASP-80b MIRI's
+  white fit ran 6000 steps after `targets.toml` moved it to 12000 (its channels ran 12000), and TOI-1130b SOSS
+  recorded one flat sampler entry (order 1's) for both orders.
+  - **Changes a result?** No verdict: WASP-80b MIRI's white chain was 21.8 autocorrelation times at 6000 [M].
+  - **Status:** fixed: `compare.py` refuses a white fit whose walkers, steps or burn-in differ from the settings;
+    both visits are refitted at Stages 4-5.
+- **The spec builder took an in-house spectrum without checking its own detector was judged** [M]: it matched
+  the file name in `science_files` only.
+  - **Changes a result?** No: every spectrum on disk has its detector judged.
+  - **Status:** fixed (the builder refuses a product whose detector has no pass-bar group; a test case added).
+
 - **WASP-39b SOSS out-of-transit baseline ran into ingress** [M, CONFIRMED by arithmetic from its `orbit.json`
   and saved `baseline_ints`]: the catalogue epoch of WASP-39b falls 21.2 min after this visit's transit, so the
   baseline window [214, -105] ended about 5 min after first contact. It sets the background scale and the 1/f

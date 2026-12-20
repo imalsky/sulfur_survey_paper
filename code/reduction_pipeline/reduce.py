@@ -320,13 +320,16 @@ def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[
         # a grid read as centre and width can miss a shared edge by one rounding step: the next lower edge is taken
         step = 10.0**-BIN_EDGE_DECIMALS
         hi[:-1] = np.where(np.abs(lo[1:] - hi[:-1]) < 1.5 * step, lo[1:], hi[:-1])
-    in_bin = (wave_x >= lo[:, None]) & (wave_x < hi[:, None])
+    # Eureka!'s Stage 4 (s4_genLC.py) compares its float32 wavelengths with each edge in float32: a column on an
+    # edge to 6 decimals falls in the bin it picks only when membership is decided at that precision
+    w32, lo32, hi32 = wave_x.astype(np.float32), lo.astype(np.float32), hi.astype(np.float32)
+    in_bin = (w32 >= lo32[:, None]) & (w32 < hi32[:, None])
     published = in_bin.any(axis=1) & np.logical_not((in_bin & np.logical_not(in_published_mask(s, wave_x))).any(axis=1))
     for a, b in zip(lo[published], hi[published], strict=True):
         print(f"{s['detector']} {variant}: dropped bin {a:.4f}-{b:.4f} um, every column in the published mask "
               f"{s['masked_wavelengths_um']}")
     lo, hi = lo[np.logical_not(published)], hi[np.logical_not(published)]
-    empty = [(a, b) for a, b in zip(lo, hi) if not np.any(used & (wave_x >= a) & (wave_x < b))]
+    empty = [(a, b) for a, b in zip(lo, hi) if not np.any(used & (w32 >= np.float32(a)) & (w32 < np.float32(b)))]
     if empty:
         raise ValueError(f"{s['detector']} {variant}: the static-flag rule masks every column of the bins {empty} "
                          f"(um); widen those bins or review the rule")

@@ -163,6 +163,7 @@ REFUSALS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
         | {"groups": {"nrs1": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS - {"slope_within_3_scaled_errors"}, True)}}}
     ),
     "no group judged": lambda rec: rec | {"groups": {}},
+    "its detector not judged": lambda rec: rec | {"groups": {"nrs2": rec["groups"]["nrs1"]}},
     "pass_all set over a failed check": lambda rec: (
         rec
         | {

@@ -193,6 +193,9 @@ def _inhouse_path(target: str, stem: str) -> Path:
     if name in {d["science_file"] for d in rec.get("not_compared", {}).values()}:
         raise NotAcceptedError(f"{target} {name}: its detector is not compared with a published spectrum ({record})")
     groups = rec.get("groups") or {}
+    detector = stem.rsplit("_", 1)[-1].lower()  # the stem ends in the detector (compare.py)
+    if detector not in groups:
+        raise NotAcceptedError(f"{target} {name}: its detector {detector} has no pass-bar group in {record}")
     unjudged = sorted({check for group in groups.values() for check in PASS_BAR_CHECKS - set(group.get("checks", {}))})
     if not groups or unjudged:
         raise NotAcceptedError(

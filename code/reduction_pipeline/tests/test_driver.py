@@ -603,7 +603,8 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
 
     fitted = dict.fromkeys(("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps"), 0.0)
     orbit = {det: fitted | {"baseline": {"ramp": False, "source": ""}} for det in settings_of}
-    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": orbit}))
+    sampler = {det: {"nwalkers": 50, "nsteps": 3000, "nburn": 1000, "seed": 1234} for det in settings_of}
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": orbit, "sampler": sampler}))
     monkeypatch.setattr(compare, "topdir_of", lambda _t: tmp_path)
     monkeypatch.setattr(compare, "detectors", lambda _t: sorted(settings_of))
     monkeypatch.setattr(compare, "revision_of", lambda _t: REVISION)
@@ -754,6 +755,21 @@ def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours
     write_calints(empty, sci[:0], dq[:0], 1)
     with pytest.raises(ValueError, match="no integration to read"):
         reduce.static_dq_columns([str(empty)], [100, 390], [1, 30])
+
+
+def test_bin_membership_is_decided_in_float32_as_eureka_does(tmp_path):
+    # A column stored as float32(3.3) is 3.29999995 um in float64: Eureka!'s Stage 4 puts it in the bin from 3.3,
+    # so that bin keeps a usable column when the other one (3.35 um) is masked
+    stage3(tmp_path, "nrs1", np.ones(N_INT))
+    spec = tmp_path / "nrs1" / "Stage3" / "S3_test_run1" / "ap4_bg8" / "S3_test_SpecData.h5"
+    with h5py.File(spec, "a") as f:
+        f["x"], f["wave_1d"] = np.arange(600, 603), np.array([3.25, 3.3, 3.35], dtype=np.float32)
+    grid = tmp_path / "grid.txt"
+    np.savetxt(grid, [[3.25, 0.1], [3.35, 0.1]])
+    s = {"detector": "nrs1", "sci_bins": str(grid), "stage3_revision": REVISION, "fit_band_um": [],
+         "masked_wavelengths_um": []}
+    path, _, _ = reduce.write_bins(s, tmp_path, "sci", [602])
+    assert np.allclose(np.loadtxt(path), [[3.2, 3.3], [3.3, 3.4]])
 
 
 def write_calints(path, sci: np.ndarray, dq: np.ndarray, dispaxis: int) -> None:
@@ -1390,3 +1406,11 @@ def test_stage3_applies_the_repairs_by_mode_and_records_its_recipe(tmp_path, mon
     rec = json.loads((tmp_path / det / "Stage3" / "S3_run1" / reduce.STAGE3_COMPLETE).read_text())
     assert rec["stage3_revision"] == reduce.load_settings(target, det)["stage3_revision"]
     assert rec["masked_columns"] == [7, 8]
+
+
+def test_white_fit_sampler_must_match_the_settings():
+    s = {"nwalkers": 50, "nsteps": 12000, "nburn": 2000}
+    compare.check_white_sampler(s, {"mirimage": dict(s, seed=1234)}, "mirimage")
+    for record in ({"mirimage": dict(s, nsteps=6000, seed=1234)}, dict(s, nsteps=6000, seed=1234), None):
+        with pytest.raises(ValueError, match="white"):
+            compare.check_white_sampler(s, record, "mirimage")

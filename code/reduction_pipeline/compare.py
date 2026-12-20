@@ -217,6 +217,20 @@ def stage3_revision(topdir, dets: list[str], compared: list[str], revision: int)
     return revision
 
 
+def check_white_sampler(s: dict, sampler: dict | None, det: str) -> None:
+    """Refuse a white-light fit whose walkers, steps or burn-in differ from targets.toml's for this detector.
+
+    orbit.json written before the sampler was saved per detector holds one flat entry for every detector.
+    """
+    if not sampler:
+        raise ValueError(f"{det}: orbit.json records no white-light sampler; rerun white_fit.py")
+    entry = sampler.get(det, sampler) if "nsteps" not in sampler else sampler
+    wanted = {k: s[k] for k in ("nwalkers", "nsteps", "nburn")}
+    if any(entry.get(k) != v for k, v in wanted.items()):
+        raise ValueError(f"{det}: the white-light fit ran {({k: entry.get(k) for k in wanted})}, targets.toml now "
+                         f"gives {wanted}; rerun white_fit.py and Stage 5")
+
+
 def main() -> None:
     target = sys.argv[1]
     topdir = topdir_of(target)
@@ -228,9 +242,11 @@ def main() -> None:
     if not compared:
         raise SystemExit(f"{target}: every detector has a not_compared reason in targets.toml, so nothing passes the "
                          'bar; such a visit is accepted only by methods.md "Accepting a spectrum"')
-    orbit = json.loads((topdir / "orbit.json").read_text())["detectors"]
+    orbit_record = json.loads((topdir / "orbit.json").read_text())
+    orbit = orbit_record["detectors"]
     for det in dets:  # fits made under an earlier ramp rule are refused, as Stage 5 refuses them
         check_baseline(settings[det], orbit[det])
+        check_white_sampler(settings[det], orbit_record.get("sampler"), det)
     science_chains: dict[str, dict[str, object]] = {}
     out = {"target": target, "criterion": "per group after one constant offset: median |resid| < 0.5, fraction "
            "|resid| > 2 below 0.05, median error ratio in [0.7, 1.4], slope of the difference within 3 of its "
