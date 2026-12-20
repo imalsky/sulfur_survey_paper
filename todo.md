@@ -33,6 +33,11 @@ None open.
     table (7.3 scaled errors) is their shifted limb darkening (with it, 1.1), and against their fiducial Pegasus
     spectrum it passes (2.6) (notes "WASP-80b F322W2 slope trace").
 
+11. WASP-107b's Mie cloud is MgSiO3, the survey default: its paper (Dyrek et al. 2024) reports silicate clouds, and
+    the material was not checked against it (the paper is not saved here).
+12. GJ 3470b's mass prior is Fukui et al. 2013 (0.0444 +- 0.0041 MJ), the most precise Archive row, by the rule.
+13. WASP-39b SOSS takes its own white-light mid-transit for the baseline window: the catalogue epoch is 21.2 min late
+    there.
 
 ## Work
 
