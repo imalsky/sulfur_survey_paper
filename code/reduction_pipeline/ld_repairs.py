@@ -76,7 +76,7 @@ def repair_ld_integration() -> None:
         return
 
     def row_intervals(rows):
-        """Edges of the intervals centred on `rows`, built outward from the edge LD_ROW_EDGE_AA, and which hold.
+        """Return the edges of the intervals centred on `rows`, built outward from LD_ROW_EDGE_AA, and which hold.
 
         An interval holds if it and every interval between it and the anchor bracket their rows and are at most
         2 LD_MAX_ROW_DISTANCE_UM wide: an edge comes from all the rows between it and the anchor.

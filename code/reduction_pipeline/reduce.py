@@ -79,8 +79,7 @@ SECONDS_PER_DAY = 86400.0
 RAMP_AMP_BOUND = 0.05
 RAMP_RATE_MIN, RAMP_RATE_MAX = 5.0, 100.0
 RAMP_AMP_START, RAMP_RATE_START = 1e-4, 30.0
-# The release every setting, template and repair (`repair_*`) was checked against; every Eureka! step refuses
-# another (`require_repaired_eureka`).
+# The Eureka! release every setting, template and repair (`repair_*`) was checked against (`require_repaired_eureka`).
 EUREKA_VERSION_REPAIRED = "1.4"
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
 CONSTANT_R_RATIO = 201.0 / 199.0  # edge ratio that makes mid/width = 100 exactly for arithmetic-mean mids
@@ -93,11 +92,13 @@ STAGE_FUNCS = {
 
 
 def load_targets() -> dict:
+    """Return the parsed targets.toml."""
     with open(DRIVER / "targets.toml", "rb") as f:
         return tomllib.load(f)
 
 
 def detectors(target: str) -> list[str]:
+    """Return the sorted detector names (the sub-tables) of a target."""
     t = load_targets()[target]
     return sorted(k for k, v in t.items() if isinstance(v, dict))
 
@@ -154,15 +155,17 @@ def load_settings(target: str, detector: str) -> dict:
 
 
 def topdir_of(target: str) -> Path:
+    """Return the product folder of a target."""
     return PRODUCTS / target
 
 
 def revision_of(target: str) -> int:
-    """The Stage 1-3 revision of a target's mode."""
+    """Return the Stage 1-3 revision of a target's mode."""
     return load_settings(target, detectors(target)[0])["stage3_revision"]
 
 
 def dir_bytes(path: Path) -> int:
+    """Return the size in bytes of the files under a folder, leaving out any it cannot stat."""
     total = 0
     for root, _, files in os.walk(path):
         for name in files:
@@ -174,7 +177,7 @@ def dir_bytes(path: Path) -> int:
 
 
 def stage3_is_current(run: str, revision: int) -> bool:
-    """True when a Stage 3 run folder finished under the mode's Stage 1-3 recipe of this revision."""
+    """Return True when a Stage 3 run folder finished under the mode's Stage 1-3 recipe of this revision."""
     try:
         rec = stage3_record(run)
     except (FileNotFoundError, json.JSONDecodeError):
@@ -184,11 +187,12 @@ def stage3_is_current(run: str, revision: int) -> bool:
 
 
 def stage3_record(run: str) -> dict:
+    """Return the STAGE3_COMPLETE record (JSON) of a Stage 3 run folder."""
     return json.loads((Path(run) / STAGE3_COMPLETE).read_text())
 
 
 def static_dq_columns(calints: list[str], xwindow: list[int], ywindow: list[int]) -> list[int]:
-    """Columns of the Stage 3 window that the static-flag rule masks, as Stage 2 array indices (Eureka!'s x).
+    """Return the Stage 3 window's columns that the static-flag rule masks, as Stage 2 array indices (Eureka!'s x).
 
     A column is masked when a pixel within STATIC_FLAG_HALF_ROWS rows of the trace is flagged DO_NOT_USE in every
     integration of the visit, and so is the column on each side of it. The trace row of a column is the brightest
@@ -229,7 +233,7 @@ def static_dq_columns(calints: list[str], xwindow: list[int], ywindow: list[int]
 
 
 def newest_dir(topdir: Path, detector: str, folder: str, revision: int | None = None) -> str:
-    """The newest run folder of one step, relative to topdir. A Stage 3 folder needs the mode's revision."""
+    """Return the newest run folder of one step, relative to topdir. A Stage 3 folder needs the mode's revision."""
     runs = sorted(glob.glob(str(topdir / detector / folder / "S*_*")), key=os.path.getmtime)
     if not runs:
         raise FileNotFoundError(f"no output under {topdir / detector / folder}; run that step first")
@@ -245,7 +249,7 @@ def newest_dir(topdir: Path, detector: str, folder: str, revision: int | None = 
 
 
 def bin_edges(spec: str) -> tuple[np.ndarray, np.ndarray]:
-    """Lower and upper bin edges (um) from a (mid, full width) text file, a published csv or 'R100:lo:hi'."""
+    """Return the lower and upper bin edges (um) from a (mid, full width) text file, a published csv or 'R100:lo:hi'."""
     if spec.startswith("R100:"):
         lo_um, hi_um = (float(x) for x in spec.split(":")[1:])
         n = int(np.floor(np.log(hi_um / lo_um) / np.log(CONSTANT_R_RATIO)))
@@ -261,7 +265,7 @@ def bin_edges(spec: str) -> tuple[np.ndarray, np.ndarray]:
 
 
 def in_fit_band(band: list[float], lo: np.ndarray, hi: np.ndarray) -> np.ndarray:
-    """Which bins (edges in um) lie wholly inside a mode's `fit_band_um` ([lo, hi] um; [] keeps every bin)."""
+    """Return a mask of the bins (edges in um) wholly inside a mode's `fit_band_um` ([lo, hi] um; [] keeps all)."""
     if not band:
         return np.ones(lo.shape, dtype=bool)
     if len(band) != 2 or not band[0] < band[1]:
@@ -271,7 +275,7 @@ def in_fit_band(band: list[float], lo: np.ndarray, hi: np.ndarray) -> np.ndarray
 
 
 def stage3_columns(topdir: Path, stage3: str, detector: str) -> tuple[np.ndarray, np.ndarray]:
-    """Detector column and wavelength (um) of each spectrum point of a Stage 3 run's one SpecData file."""
+    """Return the detector column and wavelength (um) of each spectrum point of a Stage 3 run's one SpecData file."""
     import h5py
 
     spec = glob.glob(str(topdir / stage3 / "*" / "S3_*_SpecData.h5"))
@@ -282,7 +286,7 @@ def stage3_columns(topdir: Path, stage3: str, detector: str) -> tuple[np.ndarray
 
 
 def in_published_mask(s: dict, wave: np.ndarray) -> np.ndarray:
-    """Which wavelengths (um) lie in the visit's `masked_wavelengths_um`, the ranges its paper or record masks."""
+    """Return a mask of the wavelengths (um) in the visit's `masked_wavelengths_um` (its paper's or record's masks)."""
     ranges = np.asarray(s["masked_wavelengths_um"], dtype=np.float64).reshape(-1, 2)
     return ((wave[:, None] >= ranges[:, 0]) & (wave[:, None] <= ranges[:, 1])).any(axis=1)
 
@@ -377,6 +381,7 @@ def check_segment_lengths(uncal: list[str], minimum: int) -> None:
 
 
 def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") -> None:
+    """Write the control file of one stage (Stage 4: and its bin file) from the target's template into ecf_dir."""
     det = s["detector"]
     values = dict(s, topdir=str(topdir) + "/")
     if stage <= 3:  # the extraction window: SOSS has none here, its Stages 1-3 run in soss_stage123.py
@@ -419,6 +424,7 @@ def check_ld_rows(model: Path, bins: Path) -> None:
 
 
 def log_stage(topdir: Path, rec: dict, t_start: float, peak: int) -> None:
+    """Append a finished step's record, with its wall time and folder sizes, to stage_log.jsonl and print it."""
     rec.update(wall_s=round(time.time() - t_start, 1), peak_topdir_bytes=peak, end_topdir_bytes=dir_bytes(topdir))
     with open(topdir / "stage_log.jsonl", "a") as f:
         f.write(json.dumps(rec) + "\n")
@@ -426,6 +432,7 @@ def log_stage(topdir: Path, rec: dict, t_start: float, peak: int) -> None:
 
 
 def run_with_disk_poll(topdir: Path, func, rec: dict) -> None:
+    """Run func while sampling the size of topdir every DISK_POLL_S for its peak, then log the step."""
     peak = [dir_bytes(topdir)]
     stop = threading.Event()
 
@@ -445,6 +452,7 @@ def run_with_disk_poll(topdir: Path, func, rec: dict) -> None:
 
 
 def require_repaired_eureka() -> None:
+    """Refuse any installed Eureka! release other than EUREKA_VERSION_REPAIRED."""
     import eureka
 
     if eureka.__version__ != EUREKA_VERSION_REPAIRED:
@@ -520,6 +528,7 @@ def repair_median_frame_clip() -> None:
 
 
 def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
+    """Run Eureka! Stage 1-4 of one detector: write its control file, install the repairs, run the step."""
     require_repaired_eureka()
     s = load_settings(target, det)
     if stage <= 3 and s["mode"] == "SOSS":
@@ -546,8 +555,7 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
         repair_gain_map_cut()
         repair_median_frame_clip()
     if stage == 4:
-        # Imported here, not at the top: the Stage 5 chunks run this file with -I, which leaves its folder off
-        # sys.path.
+        # Imported here, not at the top: the Stage 5 chunks run this file with -I, which leaves its folder off sys.path.
         from ld_repairs import repair_ld_bands, repair_ld_integration  # noqa: PLC0415  (see above)
 
         repair_ld_bands()
@@ -568,7 +576,7 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
 
 
 def lc_file(topdir: Path, det: str, variant: str) -> str:
-    """The Stage 4 light-curve file of one detector and grid."""
+    """Return the Stage 4 light-curve file of one detector and grid."""
     found = glob.glob(str(topdir / newest_dir(topdir, det, f"Stage4_{variant}") / "*" / "S4_*_LCData.h5"))
     if len(found) != 1:
         raise FileNotFoundError(f"expected one Stage 4 {variant} LCData file for {det}, found {found}")
@@ -695,7 +703,7 @@ def check_baseline(s: dict, o: dict) -> None:
 
 
 def channel_fit(s: dict, orbit: dict) -> dict:
-    """The parameter-file values of a channel fit: the orbit fixed at this detector's white-light fit.
+    """Return the parameter-file values of a channel fit: the orbit fixed at this detector's white-light fit.
 
     With a ramp, r1 starts at its white-light median and is free, as r0 is.
     """
@@ -723,7 +731,7 @@ class ChainLength(NamedTuple):
 
 
 def chain_over_tau(samples_file: str, nwalkers: int, nkept: int, gated: tuple[str, ...]) -> ChainLength:
-    """Chain lengths of a saved Eureka! emcee chain, in integrated autocorrelation times.
+    """Return the chain lengths of a saved Eureka! emcee chain, in integrated autocorrelation times.
 
     nkept is the number of steps kept per walker (steps less burn-in); the file must hold nwalkers * nkept samples.
     gated is the fit's entry of CHAIN_GATED; each of its parameters must have a chain in the file.
@@ -804,6 +812,7 @@ def run_s5(target: str, variant: str) -> None:
 
 
 def run_s5_chunk(ecf_dir: str, label: str, seed: str) -> None:
+    """Fit the channels of one Stage 5 control-file folder in this process, with numpy seeded from `seed`."""
     require_repaired_eureka()
     np.random.seed(int(seed))  # Eureka! draws its walker start positions from numpy's global generator
     from eureka.S5_lightcurve_fitting.s5_fit import fitlc
@@ -812,6 +821,7 @@ def run_s5_chunk(ecf_dir: str, label: str, seed: str) -> None:
 
 
 def main() -> None:
+    """Run the step named on the command line (usage in the module docstring)."""
     a = sys.argv[1:]
     if a[0] == "s5chunk":
         run_s5_chunk(*a[1:4])
