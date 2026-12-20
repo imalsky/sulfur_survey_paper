@@ -2626,6 +2626,8 @@ Contents from each record's page or description only [I].
 
 ### Old page claims that the disk now contradicts
 
+The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.md` (same folder).
+
 - `literature.md` lists 19356398, 14503925, 18864528, 14779026, 15430203 and 18682265 as "not opened"; all six are
   on disk. Only 15085825 and 16276983 of its list are absent [M, `ls`].
 - `recipe_notes.md` says no control file could be downloaded and lists the gaps that follow; the files are on disk
