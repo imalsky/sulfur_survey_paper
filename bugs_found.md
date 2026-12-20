@@ -310,7 +310,7 @@ The driver is not edited while the queue runs; each product is checked by hand f
 - **A failed detector lookup reaches the raw-file delete; a `.done` marker skips the revision check.**
   `todo.md` item 17. (The edge-join test that passed with the join removed is fixed.)
 - **The phase guard adds 2400000.5 to an MJD in UTC and compares it with a BJD in TDB**
-  (`code/reduction_pipeline/manifest.py:36-40`) [M, code read]: the scales differ by up to about 10 min [E: the
+  (`code/reduction_pipeline/manifest.py`, `BJD_MINUS_MJD` in `main`) [M, code read]: the scales differ by up to about 10 min [E: the
   barycentric light time, up to 8.3 min, plus 69 s]. It matters only for a transit centre within minutes of a
   visit edge. Left as it is: the closest transit centre of the 11 visits in the manifest is 1.37 h from an
   edge (WASP-96b; the next is 2.26 h) [M, `data/inhouse_reductions/manifest.csv`].
