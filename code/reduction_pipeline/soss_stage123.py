@@ -202,7 +202,7 @@ def render_yaml(values: dict[str, str], out: Path) -> Path:
 
 
 def white_light_estimate(spectra: Path, baseline_ints: list[int]) -> Any:
-    """Order 1 summed over every column, divided by its mean over the out-of-transit integrations.
+    """Return order 1 summed over every column, divided by its mean over the out-of-transit integrations.
 
     The record's first-pass rule (Reduction/first_run/make_lcurves.ipynb with create_lcurves.py): the baseline is
     every integration but the first and those from baseline_ints[0] to baseline_ints[1].
@@ -270,7 +270,7 @@ def run_pass(name: str, yaml: Path, work: Path, first_pass: bool, part_cmd: list
 
 
 def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python: str) -> None:
-    """Both passes of one SOSS visit from its uncal folder, then the Eureka!-format Stage 3 of each order."""
+    """Run both passes of one SOSS visit from its uncal folder, then write the Eureka!-format Stage 3 of each order."""
     import numpy as np  # noqa: PLC0415
 
     s = visit_settings(table, target)

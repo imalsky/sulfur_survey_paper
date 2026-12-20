@@ -16,7 +16,7 @@ def _uncal_like(path):
 def test_a_whole_uncal_file_is_accepted_and_a_cut_or_padded_one_refused(tmp_path):
     good = tmp_path / "good_uncal.fits"
     _uncal_like(good)
-    assert query_mast.fits_complete(str(good))  # uncal files carry no CHECKSUM: the old check refused every one
+    assert query_mast.fits_complete(str(good))  # uncal files carry no CHECKSUM, so the structure decides
     raw = good.read_bytes()
     short = tmp_path / "short_uncal.fits"
     short.write_bytes(raw[:-query_mast.FITS_BLOCK_BYTES])
