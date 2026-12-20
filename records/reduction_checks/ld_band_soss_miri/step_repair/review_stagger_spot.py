@@ -39,8 +39,13 @@ ld_repairs.repair_ld_integration()
 
 def fitq(i_mu, m):
     """ExoTiC-LD's quadratic fit to a given I(mu)."""
-    s_ = StellarLimbDarkening(ld_data_path=direc, ld_model="custom", custom_wavelengths=w, custom_mus=m,
-                              custom_stellar_model=np.ones((w.size, m.size)))
+    s_ = StellarLimbDarkening(
+        ld_data_path=direc,
+        ld_model="custom",
+        custom_wavelengths=w,
+        custom_mus=m,
+        custom_stellar_model=np.ones((w.size, m.size)),
+    )
     s_.I_mu = i_mu
     return np.asarray(s_._fit_ld_law(quadratic_ld_law, chk.MU_MIN, False))
 
@@ -64,12 +69,15 @@ for lo_, hi_ in zip(ek[:-1], ek[1:], strict=True):
     else:
         avg.append(si[(sw >= lo_) & (sw < hi_)].mean(axis=0))
 avg = np.array(avg)
-sa = StellarLimbDarkening(ld_data_path=direc, ld_model="custom", custom_wavelengths=rows, custom_mus=smu,
-                          custom_stellar_model=avg)
+sa = StellarLimbDarkening(
+    ld_data_path=direc, ld_model="custom", custom_wavelengths=rows, custom_mus=smu, custom_stellar_model=avg
+)
 u_step = np.asarray(sa.compute_quadratic_ld_coeffs([a, b], mode, mu_min=chk.MU_MIN))
 StellarLimbDarkening._integrate_I_mu = SHIPPED
 u_ship = np.asarray(sa.compute_quadratic_ld_coeffs([a, b], mode, mu_min=chk.MU_MIN))
 bias, _, _ = chk.make_bias(s, "WASP-107b_SOSS")
 print("u_true", u_true.round(5), "u_step", u_step.round(5), "u_shipped", u_ship.round(5))
-print(f"stg_STEP_vs_STG {bias(u_true, u_step):.2f} ppm (author 17.02); stg_A_vs_STG {bias(u_true, u_ship):.2f} ppm "
-      "(author -3.95)")
+print(
+    f"stg_STEP_vs_STG {bias(u_true, u_step):.2f} ppm (author 17.02); stg_A_vs_STG {bias(u_true, u_ship):.2f} ppm "
+    "(author -3.95)"
+)

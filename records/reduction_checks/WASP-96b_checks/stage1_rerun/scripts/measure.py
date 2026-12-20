@@ -10,6 +10,7 @@ usage: measure.py OUT_CSV BASE_NAME NAME=LCDATA_PATH [NAME=LCDATA_PATH ...]
 Prints, per light-curve set: white depth, mean bin depth, and both minus BASE_NAME and minus the paper's curves
 (mean +- standard error over bins).
 """
+
 import sys
 
 import batman
@@ -31,8 +32,13 @@ DET = "nrs1"
 
 def ours_lc(path):
     with h5py.File(path) as f:
-        return dict(time=f["time"][:], flux=f["data"][:], mask=f["mask"][:].astype(bool), lo=f["wave_low"][:],
-                    hi=f["wave_hi"][:])
+        return dict(
+            time=f["time"][:],
+            flux=f["data"][:],
+            mask=f["mask"][:].astype(bool),
+            lo=f["wave_low"][:],
+            hi=f["wave_hi"][:],
+        )
 
 
 def theirs_lc(lo, hi):
@@ -56,7 +62,15 @@ def fit(time, flux, mask, u):
     t, y = time[keep].astype("<f8"), flux[keep].astype("<f8")
     y = y / np.median(y)
     p = batman.TransitParams()
-    p.t0, p.per, p.rp, p.a, p.inc, p.ecc, p.w = PUB_ORBIT["t0"], PERIOD, 0.119, PUB_ORBIT["a"], PUB_ORBIT["inc"], 0.0, 90.0
+    p.t0, p.per, p.rp, p.a, p.inc, p.ecc, p.w = (
+        PUB_ORBIT["t0"],
+        PERIOD,
+        0.119,
+        PUB_ORBIT["a"],
+        PUB_ORBIT["inc"],
+        0.0,
+        90.0,
+    )
     p.limb_dark, p.u = "quadratic", list(u)
     m = batman.TransitModel(p, t)
     tm = t - t.mean()
@@ -86,8 +100,16 @@ def main():
         anym = lc["mask"].any(axis=0)
         white[k] = fit(lc["time"], lc["flux"].sum(axis=0), anym, u_white)
         for ch in range(len(lo)):
-            rows.append(dict(set=k, ch=ch, lo=lo[ch], hi=hi[ch], depth=fit(lc["time"], lc["flux"][ch], lc["mask"][ch], u[ch]),
-                             n_clipped=int(lc["mask"][ch].sum())))
+            rows.append(
+                dict(
+                    set=k,
+                    ch=ch,
+                    lo=lo[ch],
+                    hi=hi[ch],
+                    depth=fit(lc["time"], lc["flux"][ch], lc["mask"][ch], u[ch]),
+                    n_clipped=int(lc["mask"][ch].sum()),
+                )
+            )
     df = pd.DataFrame(rows)
     df.to_csv(out_csv, index=False)
     d = df.pivot(index="ch", columns="set", values="depth")
@@ -96,8 +118,10 @@ def main():
         for ref in (base, "paper"):
             if ref != k:
                 diff = d[k] - d[ref]
-                line += (f" | -{ref}: white {white[k] - white[ref]:+7.1f}  bins {diff.mean():+7.1f} +- "
-                         f"{diff.std(ddof=1) / np.sqrt(len(diff)):5.1f}")
+                line += (
+                    f" | -{ref}: white {white[k] - white[ref]:+7.1f}  bins {diff.mean():+7.1f} +- "
+                    f"{diff.std(ddof=1) / np.sqrt(len(diff)):5.1f}"
+                )
         print(line)
 
 

@@ -45,10 +45,17 @@ def run(bands, truth, edges_kind):
         k = np.flatnonzero((rows_all > min(9000.0, la[0]) - PAD) & (rows_all < ha[-1] + PAD))
         r, e = rows_all[k], e_all[np.r_[k, k[-1] + 1]]
     coarse = np.array([si[(sw >= x) & (sw < y)].mean(axis=0) for x, y in zip(e[:-1], e[1:], strict=True)])
-    full = StellarLimbDarkening(ld_data_path=direc, ld_model="custom", custom_wavelengths=sw, custom_mus=mus,
-                                custom_stellar_model=si, verbose=0)
-    crs = StellarLimbDarkening(ld_data_path=direc, ld_model="custom", custom_wavelengths=r, custom_mus=mus,
-                               custom_stellar_model=coarse, verbose=0)
+    full = StellarLimbDarkening(
+        ld_data_path=direc, ld_model="custom", custom_wavelengths=sw, custom_mus=mus, custom_stellar_model=si, verbose=0
+    )
+    crs = StellarLimbDarkening(
+        ld_data_path=direc,
+        ld_model="custom",
+        custom_wavelengths=r,
+        custom_mus=mus,
+        custom_stellar_model=coarse,
+        verbose=0,
+    )
     err = []
     for a, b in zip(la, ha, strict=True):
         if truth == "shipped":
@@ -62,15 +69,19 @@ def run(bands, truth, edges_kind):
     mid = 0.5 * (la + ha) / AA
     so2 = (mid >= SO2_UM[0]) & (mid <= SO2_UM[1])
     i = int(np.argmax(np.abs(err)))
-    return (f"largest {err[i]:+6.2f} at {mid[i]:.3f} um, SO2 largest {np.abs(err[so2]).max():5.2f}, "
-            f"rms {np.sqrt(np.mean(err**2)):.2f}")
+    return (
+        f"largest {err[i]:+6.2f} at {mid[i]:.3f} um, SO2 largest {np.abs(err[so2]).max():5.2f}, "
+        f"rms {np.sqrt(np.mean(err**2)):.2f}"
+    )
 
 
 record_bands = (lo, np.append(lo[1:], hi[-1]))
 own_bands = (lo, hi)
 print(f"bins: max |hi - next lo| {np.abs(hi[:-1] - lo[1:]).max():.6f} um")
-for label, args in (("record (lo..next lo, shipped truth, midpoint)", (record_bands, "shipped", "mid")),
-                    ("+ own bands [lo, hi]", (own_bands, "shipped", "mid")),
-                    ("+ exact truth", (own_bands, "exact", "mid")),
-                    ("+ driver intervals (= g395_step.py A)", (own_bands, "exact", "drv"))):
+for label, args in (
+    ("record (lo..next lo, shipped truth, midpoint)", (record_bands, "shipped", "mid")),
+    ("+ own bands [lo, hi]", (own_bands, "shipped", "mid")),
+    ("+ exact truth", (own_bands, "exact", "mid")),
+    ("+ driver intervals (= g395_step.py A)", (own_bands, "exact", "drv")),
+):
     print(f"A, {label:48s}: {run(*args)}")

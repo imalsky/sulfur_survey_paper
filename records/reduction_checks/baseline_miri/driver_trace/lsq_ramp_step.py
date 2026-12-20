@@ -1,4 +1,5 @@
 """Least-squares depth change per pub bin (1e-8, converged) from freeing the ramp rate per channel: ownfit_r1 minus the run."""
+
 import glob
 import re
 import sys
@@ -20,5 +21,7 @@ diff = d["r1 free"] - d["run"]
 slope = np.polyfit(w - w.mean(), diff, 1)[0]
 for x, a in zip(w, diff):
     print(f"{x:.3f} um  {a:+7.1f} ppm")
-print(f"20 bins: mean {diff.mean():+.1f}, rms {diff.std():.1f}, slope {slope:+.1f} ppm/um; "
-      f"14 bins below 9 um: mean {diff[:14].mean():+.1f}, slope {np.polyfit(w[:14] - w[:14].mean(), diff[:14], 1)[0]:+.1f} ppm/um")
+print(
+    f"20 bins: mean {diff.mean():+.1f}, rms {diff.std():.1f}, slope {slope:+.1f} ppm/um; "
+    f"14 bins below 9 um: mean {diff[:14].mean():+.1f}, slope {np.polyfit(w[:14] - w[:14].mean(), diff[:14], 1)[0]:+.1f} ppm/um"
+)

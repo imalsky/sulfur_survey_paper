@@ -13,8 +13,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fitlib80 import PAPER, bar_slope, production  # noqa: E402
 
 RAW = f"{PAPER}/data/published_spectra/raw"
-EUR = (f"{RAW}/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/final_EurekaResults/"
-       "EurekaSpectra/Bell_WASP80b_F444W_dl015_Bell_v2.dat")
+EUR = (
+    f"{RAW}/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/final_EurekaResults/"
+    "EurekaSpectra/Bell_WASP80b_F444W_dl015_Bell_v2.dat"
+)
 PEG = f"{RAW}/zenodo_24953069/WASP80b_transmission_NIRCam444_gaussian_spot.txt"
 REF = f"{PAPER}/data/published_spectra/pass_bar_references/WASP-80b/F444W_Triantafillides.csv"
 
@@ -39,8 +41,11 @@ d_e, e_e = pick(eur)
 d_p, e_p = pick(peg)
 d_o, e_o = ours["d"].to_numpy(), ours["e"].to_numpy()
 rows = []
-for name, a, ea, b, eb in (("ours-Eureka (the bar)", d_o, e_o, d_e, e_e), ("ours-Pegasus", d_o, e_o, d_p, e_p),
-                           ("Eureka-Pegasus", d_e, e_e, d_p, e_p)):
+for name, a, ea, b, eb in (
+    ("ours-Eureka (the bar)", d_o, e_o, d_e, e_e),
+    ("ours-Pegasus", d_o, e_o, d_p, e_p),
+    ("Eureka-Pegasus", d_e, e_e, d_p, e_p),
+):
     s = bar_slope(wave, a, ea, b, eb)
     rows.append({"pair": name, **{k: round(float(v), 3) for k, v in s.items()}})
     print(name, rows[-1])
@@ -48,7 +53,14 @@ pd.DataFrame(rows).to_csv(Path(__file__).resolve().parent / "logs" / "s0_tables.
 
 # Table mean against Table 1's broadband F444W Rp/R* 0.17147 (depth 29402 ppm)
 w = 1 / e_e**2
-print("Eureka weighted mean depth %.0f ppm (all 77: %.0f); Pegasus %.0f; Table 1 white %.0f; ours %.0f" % (
-    np.sum(w * d_e) / np.sum(w), np.average(eur[:, 2], weights=1 / eur[:, 3] ** 2) * 1e6,
-    np.average(d_p, weights=1 / e_p**2), 0.17147**2 * 1e6, np.average(d_o, weights=1 / e_o**2)))
+print(
+    "Eureka weighted mean depth %.0f ppm (all 77: %.0f); Pegasus %.0f; Table 1 white %.0f; ours %.0f"
+    % (
+        np.sum(w * d_e) / np.sum(w),
+        np.average(eur[:, 2], weights=1 / eur[:, 3] ** 2) * 1e6,
+        np.average(d_p, weights=1 / e_p**2),
+        0.17147**2 * 1e6,
+        np.average(d_o, weights=1 / e_o**2),
+    )
+)
 print("median errors: ours %.1f, Eureka %.1f, Pegasus %.1f ppm" % (np.median(e_o), np.median(e_e), np.median(e_p)))

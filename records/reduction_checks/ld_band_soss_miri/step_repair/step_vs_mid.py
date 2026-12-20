@@ -12,8 +12,10 @@ d = pd.read_csv(LOGS / "soss_miri_step.csv")
 d["dd"] = d.stg_STEP_vs_STG - d.stg_MID_vs_STG
 for m, g in d.groupby("mode"):
     i = g.dd.abs().idxmax()
-    print(f"{m}: max |STEP - MID| {g.dd.abs().max():.3f} ppm at {0.5 * (g.lo_um[i] + g.hi_um[i]):.4f} um "
-          f"{g.target[i]} {g.det[i]}")
+    print(
+        f"{m}: max |STEP - MID| {g.dd.abs().max():.3f} ppm at {0.5 * (g.lo_um[i] + g.hi_um[i]):.4f} um "
+        f"{g.target[i]} {g.det[i]}"
+    )
 g = pd.read_csv(LOGS / "g395_step.csv")
 g["dd"] = g.STEP - g.MID
 i = g.dd.abs().idxmax()

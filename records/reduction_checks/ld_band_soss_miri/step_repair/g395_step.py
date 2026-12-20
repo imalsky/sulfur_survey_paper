@@ -99,8 +99,14 @@ def run(job):
     em = np.concatenate([[1.5 * rm[0] - 0.5 * rm[1]], 0.5 * (rm[:-1] + rm[1:]), [1.5 * rm[-1] - 0.5 * rm[-2]]])
     xs_mid, ys_mid = ld_patch.step_sampled(rm, average(sw, si, em), em, la[0] - PAD_AA, ha[-1] + PAD_AA)
 
-    sld = StellarLimbDarkening(ld_data_path=direc, ld_model="custom", custom_wavelengths=rk, custom_mus=mus,
-                               custom_stellar_model=coarse, verbose=0)
+    sld = StellarLimbDarkening(
+        ld_data_path=direc,
+        ld_model="custom",
+        custom_wavelengths=rk,
+        custom_mus=mus,
+        custom_stellar_model=coarse,
+        verbose=0,
+    )
     co = {name: [] for name in ("TRUTH", *ARMS, "MID")}
     for a, b in zip(la, ha, strict=True):
         for name, f in ARMS.items():
@@ -116,8 +122,16 @@ def run(job):
     n_rows = np.array([np.sum((rows > a) & (rows < b)) for a, b in zip(la, ha, strict=True)])
     out = []
     for i in range(la.size):
-        r = {"target": t, "det": det, "lo_um": la[i] / AA, "hi_um": ha[i] / AA, "mid_um": mid[i], "n_rows": n_rows[i],
-             "so2": SO2_UM[0] <= mid[i] <= SO2_UM[1], "depth_ppm": orbit["rp"] ** 2 * 1e6}
+        r = {
+            "target": t,
+            "det": det,
+            "lo_um": la[i] / AA,
+            "hi_um": ha[i] / AA,
+            "mid_um": mid[i],
+            "n_rows": n_rows[i],
+            "so2": SO2_UM[0] <= mid[i] <= SO2_UM[1],
+            "depth_ppm": orbit["rp"] ** 2 * 1e6,
+        }
         for name in (*ARMS, "MID"):
             r[name] = depth_error(orbit, per, co["TRUTH"][i], co[name][i])
         out.append(r)
@@ -152,11 +166,13 @@ def main():
         i = d[a].abs().idxmax()
         rms = d.groupby(["target", "det"])[a].apply(lambda x: np.sqrt((x**2).mean()))
         j = d[d.so2][a].abs().idxmax()
-        print(f"  {a:5s} rms per detector {rms.min():.2f}-{rms.max():.2f} | largest {d[a][i]:+6.2f} ppm "
-              f"({d.target[i]} {d.det[i]} {d.mid_um[i]:.3f} um, {d.n_rows[i]} rows) | largest SO2 {d[a][j]:+5.2f} "
-              f"({d.target[j]} {d.det[j]} {d.mid_um[j]:.3f} um) | SO2 worse than A on "
-              f"{sum((g[a].abs().max() > g['A'].abs().max()) for _, g in d[d.so2].groupby(['target', 'det']))}"
-              f"/{d[d.so2].groupby(['target', 'det']).ngroups} detectors")
+        print(
+            f"  {a:5s} rms per detector {rms.min():.2f}-{rms.max():.2f} | largest {d[a][i]:+6.2f} ppm "
+            f"({d.target[i]} {d.det[i]} {d.mid_um[i]:.3f} um, {d.n_rows[i]} rows) | largest SO2 {d[a][j]:+5.2f} "
+            f"({d.target[j]} {d.det[j]} {d.mid_um[j]:.3f} um) | SO2 worse than A on "
+            f"{sum((g[a].abs().max() > g['A'].abs().max()) for _, g in d[d.so2].groupby(['target', 'det']))}"
+            f"/{d[d.so2].groupby(['target', 'det']).ngroups} detectors"
+        )
 
 
 if __name__ == "__main__":

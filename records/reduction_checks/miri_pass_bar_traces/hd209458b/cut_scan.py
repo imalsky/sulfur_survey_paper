@@ -3,6 +3,7 @@ and apply the bar against each leaf: which cut does each leaf column correspond 
 
 usage: python cut_scan.py
 """
+
 from pathlib import Path
 
 import numpy as np
@@ -32,8 +33,14 @@ def main() -> None:
                 row[f"leaf{k + 1}_frac2"] = b["frac2"]
                 row[f"leaf{k + 1}_slope_sig"] = b["slope_sig"]
             rows.append(row)
-            print(label, cut, " ".join(f"L{k + 1} {row[f'leaf{k + 1}_median']:.3f}/{row[f'leaf{k + 1}_rms_ppm']:.1f}"
-                                       for k in range(4)), flush=True)
+            print(
+                label,
+                cut,
+                " ".join(
+                    f"L{k + 1} {row[f'leaf{k + 1}_median']:.3f}/{row[f'leaf{k + 1}_rms_ppm']:.1f}" for k in range(4)
+                ),
+                flush=True,
+            )
     pd.DataFrame(rows).to_csv(HERE / "cut_scan.csv", index=False, float_format="%.4g")
 
 

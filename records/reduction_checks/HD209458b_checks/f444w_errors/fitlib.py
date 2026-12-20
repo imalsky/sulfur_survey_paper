@@ -18,12 +18,18 @@ PAPER = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 TOP = f"{PAPER}/data/inhouse_reductions/HD209458b_F444W"
 NINT = 7107
 # Our production pub-grid orbit (Stage 5 pub epf: orbit.json values), circular
-OURS_ORBIT = {"t0": 59889.7264630229547038, "per": 3.52474859, "a": 8.804419071283492, "inc": 86.6900809675462,
-              "ecc": 0.0, "w": 90.0}
+OURS_ORBIT = {
+    "t0": 59889.7264630229547038,
+    "per": 3.52474859,
+    "a": 8.804419071283492,
+    "inc": 86.6900809675462,
+    "ecc": 0.0,
+    "w": 90.0,
+}
 # Xue et al. 2024 Table 1: t0 visit 1 (Eureka!), a/R* and i from the visit-2 white light, fixed per channel
 XUE_ORBIT = {"t0": 59889.72649, "per": 3.52474859, "a": 8.84, "inc": 86.74, "ecc": 0.0, "w": 90.0}
-OUR_CLIP = [(0, 440)]   # the production S5 ecf manual_clip
-XUE_CLIP = [(0, 990)]   # Xue et al. 2024 Sec. 2: first 990 integrations trimmed
+OUR_CLIP = [(0, 440)]  # the production S5 ecf manual_clip
+XUE_CLIP = [(0, 990)]  # Xue et al. 2024 Sec. 2: first 990 integrations trimmed
 
 
 def keep_mask(clips):
@@ -43,9 +49,15 @@ def load():
     flux, err = d.data.values.copy(), d.err.values.copy()
     flux[d.mask.values] = np.nan
     err[d.mask.values] = np.nan
-    out = {"t": d.time.values.copy(), "flux": flux, "err": err, "wave_low": d.wave_low.values.copy(),
-           "wave_hi": d.wave_hi.values.copy(), "ld_quad": d["exotic-ld_quad"].values.copy(),
-           "sky": d.skylev.values.copy()}
+    out = {
+        "t": d.time.values.copy(),
+        "flux": flux,
+        "err": err,
+        "wave_low": d.wave_low.values.copy(),
+        "wave_hi": d.wave_hi.values.copy(),
+        "ld_quad": d["exotic-ld_quad"].values.copy(),
+        "sky": d.skylev.values.copy(),
+    }
     d.close()
     return out
 
@@ -67,8 +79,9 @@ def production():
         t = pd.read_csv(f).set_index("Parameter")
         ch = int(f.rsplit("_ch", 1)[1].split(".")[0])
         rp, lo, hi = t.loc["rp", "50th"], t.loc["rp", "16th"], t.loc["rp", "84th"]
-        rows.append({"ch": ch, "rp": rp, "e_ppm": 2 * rp * 0.5 * (hi - lo) * 1e6,
-                     "scatter_mult": t.loc["scatter_mult", "50th"]})
+        rows.append(
+            {"ch": ch, "rp": rp, "e_ppm": 2 * rp * 0.5 * (hi - lo) * 1e6, "scatter_mult": t.loc["scatter_mult", "50th"]}
+        )
     return pd.DataFrame(rows).sort_values("ch").reset_index(drop=True)
 
 
@@ -113,8 +126,16 @@ class Fitter:
         def resid(x):
             return (self.f - self.model(dict(zip(names, x)))) / self.e
 
-        r = least_squares(resid, [x0[k] for k in names], bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                          x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=20000)
+        r = least_squares(
+            resid,
+            [x0[k] for k in names],
+            bounds=([lo[k] for k in names], [hi[k] for k in names]),
+            x_scale="jac",
+            xtol=1e-12,
+            ftol=1e-12,
+            gtol=1e-12,
+            max_nfev=20000,
+        )
         v = dict(zip(names, r.x))
         chi2 = float(np.sum(r.fun**2))
         dof = len(self.f) - len(names)

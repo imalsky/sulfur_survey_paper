@@ -32,9 +32,13 @@ def main() -> None:
     fo = {}
     for det in ("order1", "order2"):
         r = [x for x in rows if x["detector"] == det]
-        plan = ColumnPlan(np.array([int(x["column"]) for x in r]), np.array([float(x["wave_um"]) for x in r]),
-                          np.array([float(x["delta_depth_ppm"]) for x in r]) * PPM,
-                          np.array([float(x["u1"]) for x in r]), np.array([float(x["u2"]) for x in r]))
+        plan = ColumnPlan(
+            np.array([int(x["column"]) for x in r]),
+            np.array([float(x["wave_um"]) for x in r]),
+            np.array([float(x["delta_depth_ppm"]) for x in r]) * PPM,
+            np.array([float(x["u1"]) for x in r]),
+            np.array([float(x["u2"]) for x in r]),
+        )
         f = flux_ratio(t, read_orbit(Path(orbit), det, PERIOD), plan)
         np.savez(out / f"f_{det}.npz", columns=plan.columns, delta_depth=plan.delta_depth, wave=plan.wave_um, f=f, t=t)
         fo[det] = (plan.columns, f)
@@ -49,8 +53,10 @@ def main() -> None:
     ts = np.load(white)[i0 : i0 + n]
     np.save(out / "ts_orig.npy", ts)
     np.save(out / "ts_inj.npy", ts * wr)
-    print(f"{n} integrations from {i0}; white flux ratio of the injection: min {wr.min():.7f} "
-          f"(white depth change {(1 - wr.min()) / PPM:.1f} ppm at the deepest point)")
+    print(
+        f"{n} integrations from {i0}; white flux ratio of the injection: min {wr.min():.7f} "
+        f"(white depth change {(1 - wr.min()) / PPM:.1f} ppm at the deepest point)"
+    )
 
 
 if __name__ == "__main__":

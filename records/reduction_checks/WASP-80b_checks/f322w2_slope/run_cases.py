@@ -66,8 +66,13 @@ def one(args):
     fit_q = c.pop("fit_q", False)
     f = F.Fitter(LC, ch, u, **c)
     v = f.fit(fit_q=fit_q)
-    return {"ch": ch, **{k: v.get(k, np.nan) for k in ("rp", "rp_err", "c0", "c1", "c2", "ypos", "ywidth", "q1",
-                                                         "q1_err", "q2", "chi2", "n", "k")}}
+    return {
+        "ch": ch,
+        **{
+            k: v.get(k, np.nan)
+            for k in ("rp", "rp_err", "c0", "c1", "c2", "ypos", "ywidth", "q1", "q1_err", "q2", "chi2", "n", "k")
+        },
+    }
 
 
 if __name__ == "__main__":

@@ -109,8 +109,16 @@ def run_case(case):
     res = {kk: np.array([bias(co[t][i], co[x][i]) for i in range(lo.size)]) for kk, (t, x) in pairs.items()}
     rows = []
     for i in range(lo.size):
-        r = {"mode": s["mode"], "target": target, "det": det, "lo_um": lo[i], "hi_um": hi[i],
-             "sigma_pub_ppm": sig[i], "sigma_clamped": bool(clamp[i]), "sigma_inhouse_ppm": own[i]}
+        r = {
+            "mode": s["mode"],
+            "target": target,
+            "det": det,
+            "lo_um": lo[i],
+            "hi_um": hi[i],
+            "sigma_pub_ppm": sig[i],
+            "sigma_clamped": bool(clamp[i]),
+            "sigma_inhouse_ppm": own[i],
+        }
         r.update({kk: v[i] for kk, v in res.items()})
         rows.append(r)
     return rows
@@ -126,9 +134,11 @@ def summarize(d):
         for c in cols:
             r = g[c] / g.sig
             i, j = r.abs().idxmax(), g[c].abs().idxmax()
-            print(f"{c:22s} max|ppm| {g[c].abs().max():7.2f} (at {g.mid[j]:.4f} {g.target[j]} {g.det[j]}) | "
-                  f"worst ratio {r[i]:+.3f} ({g[c][i]:+.2f}/{g.sig[i]:.0f} ppm at {g.mid[i]:.4f} {g.target[i]} "
-                  f"{g.det[i]}) | bins>=0.1: {int((r.abs() >= 0.1).sum())}/{len(g)}")
+            print(
+                f"{c:22s} max|ppm| {g[c].abs().max():7.2f} (at {g.mid[j]:.4f} {g.target[j]} {g.det[j]}) | "
+                f"worst ratio {r[i]:+.3f} ({g[c][i]:+.2f}/{g.sig[i]:.0f} ppm at {g.mid[i]:.4f} {g.target[i]} "
+                f"{g.det[i]}) | bins>=0.1: {int((r.abs() >= 0.1).sum())}/{len(g)}"
+            )
 
 
 def main():

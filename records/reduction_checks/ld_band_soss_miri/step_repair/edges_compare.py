@@ -39,8 +39,10 @@ e = np.r_[sel, sel[-1] + 1]
 d = (k - m)[e]
 print("max |kurucz - mid| over edges:", np.abs(d).max())
 for i in e[np.abs(d) > 1e-3]:
-    print(f"  edge {i}: kurucz {k[i]:.4f} mid {m[i]:.4f}  rows {w[i - 1]:.3f} {w[i]:.3f}  widths k "
-          f"{k[i] - k[i - 1]:.3f}/{k[i + 1] - k[i]:.3f} m {m[i] - m[i - 1]:.3f}/{m[i + 1] - m[i]:.3f}")
+    print(
+        f"  edge {i}: kurucz {k[i]:.4f} mid {m[i]:.4f}  rows {w[i - 1]:.3f} {w[i]:.3f}  widths k "
+        f"{k[i] - k[i - 1]:.3f}/{k[i + 1] - k[i]:.3f} m {m[i] - m[i - 1]:.3f}/{m[i + 1] - m[i]:.3f}"
+    )
 print("bracketed in range:", np.all((k[sel] < w[sel]) & (w[sel] < k[sel + 1])))
 print("\n--- bracketing range of the anchored edges (anchor 9000.0 exactly)")
 k0 = ld_patch.interval_edges(w, 9000.0)
@@ -52,7 +54,9 @@ while lo_ok > 0 and ok[lo_ok - 1]:
 hi_ok = j
 while hi_ok < w.size and ok[hi_ok]:
     hi_ok += 1
-print(f"bracketed contiguously from row {lo_ok} ({w[lo_ok]:.3f} A, edge {k0[lo_ok]:.3f}) to row {hi_ok - 1} "
-      f"({w[hi_ok - 1]:.3f} A, edge {k0[hi_ok]:.3f})")
-print("max |edge(9000.0) - edge(9000.001)| in that range:", np.abs(k0 - k)[lo_ok:hi_ok + 1].max())
-print("rows below:", np.round(w[lo_ok - 4:lo_ok + 2], 3), "edges:", np.round(k0[lo_ok - 4:lo_ok + 3], 3))
+print(
+    f"bracketed contiguously from row {lo_ok} ({w[lo_ok]:.3f} A, edge {k0[lo_ok]:.3f}) to row {hi_ok - 1} "
+    f"({w[hi_ok - 1]:.3f} A, edge {k0[hi_ok]:.3f})"
+)
+print("max |edge(9000.0) - edge(9000.001)| in that range:", np.abs(k0 - k)[lo_ok : hi_ok + 1].max())
+print("rows below:", np.round(w[lo_ok - 4 : lo_ok + 2], 3), "edges:", np.round(k0[lo_ok - 4 : lo_ok + 3], 3))

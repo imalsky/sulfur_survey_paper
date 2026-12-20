@@ -21,8 +21,10 @@ from scipy.optimize import least_squares
 
 PAPER = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 TOP = f"{PAPER}/data/inhouse_reductions/WASP-80b_F444W"
-REC = (f"{PAPER}/data/published_spectra/raw/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/"
-       "final_EurekaResults/final_EurekaResults/F444W_ECFs")
+REC = (
+    f"{PAPER}/data/published_spectra/raw/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/"
+    "final_EurekaResults/final_EurekaResults/F444W_ECFs"
+)
 NINT = 639
 
 # Our production (orbit.json, S5 epf): period from targets.toml
@@ -30,17 +32,23 @@ OURS_ORBIT = {"t0": 60223.568682858546, "per": 3.06785234, "a": 12.5954267272538
 # Their Eureka! epf (S5_WASP80b_transit_F444W_Arnold_withSpots_fitpar.epf:13-17)
 THEIR_EPF_ORBIT = {"t0": 56486.92500202, "per": 3.06785192079346, "a": 12.65, "inc": 88.985}
 # Their Table 1 joint fit: P 3.067851917, Tc 2456487.4250142 BJD, log10 a/R* 1.10114, cos i 0.01867
-TABLE1_ORBIT = {"t0": 2456487.4250142 - 2400000.5, "per": 3.067851917, "a": 10**1.10114,
-                "inc": float(np.degrees(np.arccos(0.01867)))}
+TABLE1_ORBIT = {
+    "t0": 2456487.4250142 - 2400000.5,
+    "per": 3.067851917,
+    "a": 10**1.10114,
+    "inc": float(np.degrees(np.arccos(0.01867))),
+}
 
 OUR_CLIP = [(0, 54), (321, 331), (357, 451)]
 OUR_TRIM_ONLY = [(0, 54)]
 THEIR_CLIP = [(None, 75), (-75, None)]
 
 # Their three spots (epf:37-47), contrast prior sigma (epf:35), spotnpts (epf:34)
-SPOTS = {"rad": np.array([0.10269084159152918, 0.19647802176170395, 0.14540907713407195]),
-         "lat": np.array([-12.85916693825341, -18.112023318069422, -18.616240740172525]),
-         "lon": np.array([18.9151709012125, 38.60370705178224, 61.767293353348315])}
+SPOTS = {
+    "rad": np.array([0.10269084159152918, 0.19647802176170395, 0.14540907713407195]),
+    "lat": np.array([-12.85916693825341, -18.112023318069422, -18.616240740172525]),
+    "lon": np.array([18.9151709012125, 38.60370705178224, 61.767293353348315]),
+}
 SPOTCON_SIG = 0.01
 SPOTNPTS = 400
 SPOTROT = 3650000.0  # Eureka! 1.4 AstroModel default when spotrot is not given
@@ -65,9 +73,16 @@ def load(path=None):
     flux, err = d.data.values.copy(), d.err.values.copy()
     flux[d.mask.values] = np.nan
     err[d.mask.values] = np.nan
-    out = {"t": d.time.values.copy(), "flux": flux, "err": err, "wave_low": d.wave_low.values.copy(),
-           "wave_hi": d.wave_hi.values.copy(), "ld_quad": d["exotic-ld_quad"].values.copy(),
-           "y": d.centroid_y.values.copy(), "sy": d.centroid_sy.values.copy()}
+    out = {
+        "t": d.time.values.copy(),
+        "flux": flux,
+        "err": err,
+        "wave_low": d.wave_low.values.copy(),
+        "wave_hi": d.wave_hi.values.copy(),
+        "ld_quad": d["exotic-ld_quad"].values.copy(),
+        "y": d.centroid_y.values.copy(),
+        "sy": d.centroid_sy.values.copy(),
+    }
     d.close()
     return out
 
@@ -141,9 +156,15 @@ class Fitter:
         if self.spotcon is None:
             return self.m.light_curve(self.p)
         star = fleck.Star(spot_contrast=v["spotcon"], u_ld=self.p.u, rotation_period=SPOTROT)
-        lc = star.light_curve(SPOTS["lon"][:, None] * unit.deg, SPOTS["lat"][:, None] * unit.deg,
-                              SPOTS["rad"][:, None], 90 * unit.deg, planet=self.p, times=self.tf,
-                              fast=True).flatten()
+        lc = star.light_curve(
+            SPOTS["lon"][:, None] * unit.deg,
+            SPOTS["lat"][:, None] * unit.deg,
+            SPOTS["rad"][:, None],
+            90 * unit.deg,
+            planet=self.p,
+            times=self.tf,
+            fast=True,
+        ).flatten()
         # Eureka! FleckModel.py divides by the first point of the curve interpolated to its kept times, which is
         # the fleck grid's first point (the grid starts at the first kept time).
         return np.interp(self.t, self.tf, lc) / lc[0]
@@ -182,8 +203,16 @@ class Fitter:
                 r = np.append(r, (v["spotcon"] - self.spotcon) / SPOTCON_SIG)
             return r
 
-        r = least_squares(resid, [x0[k] for k in names], bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                          x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=20000)
+        r = least_squares(
+            resid,
+            [x0[k] for k in names],
+            bounds=([lo[k] for k in names], [hi[k] for k in names]),
+            x_scale="jac",
+            xtol=1e-12,
+            ftol=1e-12,
+            gtol=1e-12,
+            max_nfev=20000,
+        )
         v = dict(zip(names, r.x))
         chi2 = float(np.sum(r.fun[: len(self.f)] ** 2))
         try:
@@ -205,8 +234,15 @@ def bar_slope(wave_mid, d_ours, e_ours, d_pub, e_pub):
     coef, cov = np.polyfit(x, diff, 1, w=1 / sigma, cov="unscaled")
     chi2 = np.sum(((diff - np.polyval(coef, x)) / sigma) ** 2) / (len(x) - 2)
     se = np.sqrt(cov[0, 0] * chi2)
-    return {"offset": off, "slope": coef[0], "slope_err": np.sqrt(cov[0, 0]), "slope_err_scaled": se,
-            "n_sigma": abs(coef[0]) / se, "chi2dof": chi2, "med_abs": np.median(np.abs(diff / sigma))}
+    return {
+        "offset": off,
+        "slope": coef[0],
+        "slope_err": np.sqrt(cov[0, 0]),
+        "slope_err_scaled": se,
+        "n_sigma": abs(coef[0]) / se,
+        "chi2dof": chi2,
+        "med_abs": np.median(np.abs(diff / sigma)),
+    }
 
 
 def fixed_slope(wave_mid, delta, sigma):

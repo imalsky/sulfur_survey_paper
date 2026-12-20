@@ -7,6 +7,7 @@ same bins, and shows how Eureka! 1.4 treats u1, u2 under kipping2013 (the source
 
 usage: python ld_check.py
 """
+
 import inspect
 
 import numpy as np
@@ -20,8 +21,10 @@ print("bin  file_a  file_b | as Kipping -> u1    u2  | ours u1   u2")
 for j in (0, 5, 10, 15, 20, 25, 30):
     a, b = ldf[j]
     sq = np.sqrt(a)
-    print(f"{j:3d} {a:7.4f} {b:7.4f} | {2 * sq * b:13.4f} {sq * (1 - 2 * b):6.4f} | {ours[j + 1, 0]:7.4f} "
-          f"{ours[j + 1, 1]:6.4f}")
+    print(
+        f"{j:3d} {a:7.4f} {b:7.4f} | {2 * sq * b:13.4f} {sq * (1 - 2 * b):6.4f} | {ours[j + 1, 0]:7.4f} "
+        f"{ours[j + 1, 1]:6.4f}"
+    )
 src = inspect.getsource(bmod)
 for i, line in enumerate(src.splitlines()):
     if "kipping" in line.lower():

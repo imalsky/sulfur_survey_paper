@@ -24,6 +24,7 @@ Variants (each one change from the control unless named 'all'):
 
 usage: python mcmc.py NPROC VARIANT [VARIANT ...]   (writes mcmc_<variant>.csv)
 """
+
 import sys
 from multiprocessing import Pool
 
@@ -67,8 +68,18 @@ def one(args):
     ld = d["ld"][ch]
     orb = opt["orb"]
     t_r0 = d["time"][opt["clip"]]
-    lsq = fit_channel(t, f, e, ld=ld, orb=orb, poly=opt["poly"], r1_bounds=opt["r1_bounds"], ld_free=opt["ld_free"],
-                      t_ramp0=t_r0, **({"ypos": regs[0], "ywidth": regs[1]} if regs else {}))
+    lsq = fit_channel(
+        t,
+        f,
+        e,
+        ld=ld,
+        orb=orb,
+        poly=opt["poly"],
+        r1_bounds=opt["r1_bounds"],
+        ld_free=opt["ld_free"],
+        t_ramp0=t_r0,
+        **({"ypos": regs[0], "ywidth": regs[1]} if regs else {}),
+    )
     norm = np.median(f)
     f, e = f / norm, e / norm
     tp, tr = t - t.mean(), t - t_r0
@@ -78,12 +89,25 @@ def one(args):
     params.ecc, params.w, params.limb_dark, params.u = orb["ecc"], orb["w"], "quadratic", list(ld)
     bm = batman.TransitModel(params, t)
     npoly = opt["poly"] + 1
-    names = ["rp"] + [f"c{i}" for i in range(npoly)] + ["r0", "r1"] + (["q1", "q2"] if opt["ld_free"] else []) + \
-        [f"d{i}" for i in range(len(regs))] + ["scatter_mult"]
+    names = (
+        ["rp"]
+        + [f"c{i}" for i in range(npoly)]
+        + ["r0", "r1"]
+        + (["q1", "q2"] if opt["ld_free"] else [])
+        + [f"d{i}" for i in range(len(regs))]
+        + ["scatter_mult"]
+    )
     ix = {n: i for i, n in enumerate(names)}
     lo1, hi1 = opt["r1_bounds"]
-    gauss = {"rp": (0.1462, 0.01), "c0": (1.0, 0.05), "c1": (0.0, 0.01), "c2": (0.0, 0.01), "d0": (0.0, 0.1),
-             "d1": (0.0, 10.0), "scatter_mult": (1.1, 1.0)}
+    gauss = {
+        "rp": (0.1462, 0.01),
+        "c0": (1.0, 0.05),
+        "c1": (0.0, 0.01),
+        "c2": (0.0, 0.01),
+        "d0": (0.0, 0.1),
+        "d1": (0.0, 10.0),
+        "scatter_mult": (1.1, 1.0),
+    }
 
     def logp(p):
         if not (-0.05 < p[ix["r0"]] < 0.05 and lo1 < p[ix["r1"]] < hi1 and p[ix["scatter_mult"]] > 0):
@@ -122,9 +146,17 @@ def one(args):
     tau = s.get_autocorr_time(discard=NBURN, tol=0)
     q = np.percentile(ch_s, [16, 50, 84], axis=0)
     rp16, rp50, rp84 = q[:, 0]
-    out = {"ch": ch, "variant": v, "rp": rp50, "depth": rp50**2, "err": 2 * rp50 * 0.5 * (rp84 - rp16),
-           "lsq_depth": lsq["depth"], "chain_over_tau_rp": (NSTEP - NBURN) / tau[0],
-           "chain_over_tau_min": float(np.min((NSTEP - NBURN) / tau)), "n_points": len(t)}
+    out = {
+        "ch": ch,
+        "variant": v,
+        "rp": rp50,
+        "depth": rp50**2,
+        "err": 2 * rp50 * 0.5 * (rp84 - rp16),
+        "lsq_depth": lsq["depth"],
+        "chain_over_tau_rp": (NSTEP - NBURN) / tau[0],
+        "chain_over_tau_min": float(np.min((NSTEP - NBURN) / tau)),
+        "n_points": len(t),
+    }
     for n in names[1:]:
         out[n] = q[1, ix[n]]
     if opt["ld_free"]:

@@ -16,6 +16,7 @@ CHANGE is one of:
   ld=FILE    u1, u2 fixed per channel from FILE (columns u1 u2, one row per channel), generated LD off
   r1wide     r1 uniform 1-150 per day (the public timing-control file, S5_fit_par_hat-p-12b.epf)
 """
+
 import re
 import shutil
 import sys
@@ -43,7 +44,7 @@ def main() -> None:
         if k in args:
             i = args.index(k)
             opts[k] = Path(args[i + 1])
-            del args[i:i + 2]
+            del args[i : i + 2]
     name, changes = args[0], args[1].split(",")
     nsteps, nburn = (int(args[2]), int(args[3])) if len(args) > 3 else (9000, 2000)
     stage4 = opts.get("--stage4", PROD / "mirimage/Stage4_pub")
@@ -87,11 +88,12 @@ def main() -> None:
             elif re.fullmatch(r"trim\d+", c):
                 clips[0] = [0, int(c[4:])]
             elif c == "quad":
-                epf = sub(epf, r"^(c1 .*\n)", r"\g<1>c2          0               'free'          0           0.01        N\n")
+                epf = sub(
+                    epf, r"^(c1 .*\n)", r"\g<1>c2          0               'free'          0           0.01        N\n"
+                )
             elif c == "pos":
                 funcs += ["ypos", "ywidth"]
-                epf += ("\nypos         0.0     'free'   0.0   0.1   N\n"
-                        "ywidth       0.0     'free'   0.0   0.1   N\n")
+                epf += "\nypos         0.0     'free'   0.0   0.1   N\nywidth       0.0     'free'   0.0   0.1   N\n"
             elif c in ("orbit_teatro", "orbit_cascade"):
                 a, inc = (11.93, 89.62) if c == "orbit_teatro" else (11.72, 88.9)
                 epf = sub(epf, r"^inc .*$", f"inc          {inc}     'fixed'    0      90      U")
@@ -99,8 +101,12 @@ def main() -> None:
             elif c.startswith("ld="):
                 u = np.loadtxt(c[3:])
                 ecf = sub(ecf, r"^use_generate_ld\s+\S+", "use_generate_ld     None")
-                epf = sub(epf, r"^u1 .*$", f"u1          {u[ch, 0]:.6f}        'fixed'         0           1           U")
-                epf = sub(epf, r"^u2 .*$", f"u2          {u[ch, 1]:.6f}        'fixed'         0           1           U")
+                epf = sub(
+                    epf, r"^u1 .*$", f"u1          {u[ch, 0]:.6f}        'fixed'         0           1           U"
+                )
+                epf = sub(
+                    epf, r"^u2 .*$", f"u2          {u[ch, 1]:.6f}        'fixed'         0           1           U"
+                )
             elif c == "r1wide":
                 epf = sub(epf, r"^(r1\s+\S+\s+'free'\s+)5\.0(\s+)100\.0", r"\g<1>1.0\g<2>150.0")
             else:

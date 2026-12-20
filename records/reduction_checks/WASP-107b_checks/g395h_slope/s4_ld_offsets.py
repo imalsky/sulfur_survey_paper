@@ -63,31 +63,43 @@ for det in ("nrs1", "nrs2"):
         p.u = list(fl.q_to_u(np.array(x[4:6])))
         return ((f / med - m.light_curve(p) * (x[6] + x[7] * tl)) / (e / med))[keep]
 
-    x = least_squares(resid, [o["t0"], o["a"], o["inc"], 0.144, 0.1, 0.2, 1, 0],
-                      bounds=([o["t0"] - 0.01, 10, 85, 0.1, 0, 0, 0.9, -1],
-                              [o["t0"] + 0.01, 30, 90, 0.2, 1, 1, 1.1, 1]),
-                      x_scale="jac", xtol=1e-12, ftol=1e-12).x
+    x = least_squares(
+        resid,
+        [o["t0"], o["a"], o["inc"], 0.144, 0.1, 0.2, 1, 0],
+        bounds=([o["t0"] - 0.01, 10, 85, 0.1, 0, 0, 0.9, -1], [o["t0"] + 0.01, 30, 90, 0.2, 1, 1, 1.1, 1]),
+        x_scale="jac",
+        xtol=1e-12,
+        ftol=1e-12,
+    ).x
     qw = fl.u_to_q(lc["ld_white"])
-    say(f"our white light, orbit and q free: a/R* {x[1]:.3f} inc {x[2]:.3f} q1 {x[4]:.3f} q2 {x[5]:.3f} "
-        f"(our Stage 4 white MPS-ATLAS q1 {qw[0]:.3f} q2 {qw[1]:.3f}; their record's fit: see s1_their_orbit.log)")
+    say(
+        f"our white light, orbit and q free: a/R* {x[1]:.3f} inc {x[2]:.3f} q1 {x[4]:.3f} q2 {x[5]:.3f} "
+        f"(our Stage 4 white MPS-ATLAS q1 {qw[0]:.3f} q2 {qw[1]:.3f}; their record's fit: see s1_their_orbit.log)"
+    )
     # 2. free q per channel, block means
     free = pd.read_csv(fl.LOGS / f"case_ld_free_{det}.csv")
     edges = np.linspace(w.min(), w.max() + 1e-9, 5)
     for a, b in zip(edges[:-1], edges[1:]):
         k = (w >= a) & (w < b)
-        say(f"  {a:.2f}-{b:.2f} um: free q1 {np.median(free.q1[k]):.3f} q2 {np.median(free.q2[k]):.3f} | "
-            + " ".join(f"{n} {s[f'{n}_q1'][k].mean():.3f},{s[f'{n}_q2'][k].mean():.3f}"
-                       for n in ("mps1_prod", "stagger_mu01", "stagger_mu00", "sing_mu01", "sing_mu00")))
+        say(
+            f"  {a:.2f}-{b:.2f} um: free q1 {np.median(free.q1[k]):.3f} q2 {np.median(free.q2[k]):.3f} | "
+            + " ".join(
+                f"{n} {s[f'{n}_q1'][k].mean():.3f},{s[f'{n}_q2'][k].mean():.3f}"
+                for n in ("mps1_prod", "stagger_mu01", "stagger_mu00", "sing_mu01", "sing_mu00")
+            )
+        )
     for mu in ("01", "00"):
         qs = s[[f"stagger_mu{mu}_q1", f"stagger_mu{mu}_q2"]].to_numpy()
         off = np.median(free[["q1", "q2"]].to_numpy() - qs, axis=0)
         u = fl.q_to_u(np.clip(qs + off, 0, 1))
         res = fl.run_case(det, u, fl.OURS[det], fl.keep_mask(len(t)), lc=lc)
         st = stats(det, res, prod, dp, ep)
-        say(f"their procedure on our data, Stagger mu_min 0.{mu[1]}: median offset dq1 {off[0]:+.4f} "
+        say(
+            f"their procedure on our data, Stagger mu_min 0.{mu[1]}: median offset dq1 {off[0]:+.4f} "
             f"dq2 {off[1]:+.4f}; "
             f"fixed refit slope {st['slope']:+.1f} ({st['n_sigma']:.2f}), offset {st['offset']:+.1f}, "
-            f"med {st['med_abs']:.3f}, chi2 {res.chi2.sum():.1f}")
+            f"med {st['med_abs']:.3f}, chi2 {res.chi2.sum():.1f}"
+        )
     # 3. offset grid on Stagger
     for mu in ("01", "00"):
         qs = s[[f"stagger_mu{mu}_q1", f"stagger_mu{mu}_q2"]].to_numpy()
@@ -98,17 +110,29 @@ for det in ("nrs1", "nrs2"):
                     continue
                 res = fl.run_case(det, fl.q_to_u(q), fl.OURS[det], fl.keep_mask(len(t)), lc=lc)
                 st = stats(det, res, prod, dp, ep)
-                grid_rows.append({"det": det, "mu_min": float(f"0.{mu[1]}"), "dq1": d1, "dq2": d2,
-                                  "slope": st["slope"], "n_sigma": st["n_sigma"], "offset": st["offset"],
-                                  "med_abs": st["med_abs"], "chi2": res.chi2.sum()})
+                grid_rows.append(
+                    {
+                        "det": det,
+                        "mu_min": float(f"0.{mu[1]}"),
+                        "dq1": d1,
+                        "dq2": d2,
+                        "slope": st["slope"],
+                        "n_sigma": st["n_sigma"],
+                        "offset": st["offset"],
+                        "med_abs": st["med_abs"],
+                        "chi2": res.chi2.sum(),
+                    }
+                )
     # 4. their offsets in u
     for mu in ("01", "00"):
         u = s[[f"stagger_mu{mu}_u1", f"stagger_mu{mu}_u2"]].to_numpy() + np.array(fl.Q_OFFSET_SING)
         res = fl.run_case(det, u, fl.OURS[det], fl.keep_mask(len(t)), lc=lc)
         st = stats(det, res, prod, dp, ep)
-        say(f"Stagger mu_min 0.{mu[1]} + their offsets read as du1, du2: slope {st['slope']:+.1f} "
+        say(
+            f"Stagger mu_min 0.{mu[1]} + their offsets read as du1, du2: slope {st['slope']:+.1f} "
             f"({st['n_sigma']:.2f}),"
-            f" offset {st['offset']:+.1f}, chi2 {res.chi2.sum():.1f}")
+            f" offset {st['offset']:+.1f}, chi2 {res.chi2.sum():.1f}"
+        )
 g = pd.DataFrame(grid_rows)
 g.to_csv(fl.LOGS / "s4_offset_grid.csv", index=False)
 say("\nOffset grid on Stagger: slope (ppm/um) by dq1 (rows) and dq2 (columns)")

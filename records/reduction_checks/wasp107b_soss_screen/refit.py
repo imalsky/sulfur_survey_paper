@@ -1,5 +1,6 @@
 """Least-squares white-light refits of WASP-107b SOSS (scratch): fixed vs free quadratic limb darkening,
 and the residual step statistic of each (the frozen white_fit.py step_sigma)."""
+
 import sys
 
 import batman
@@ -39,11 +40,15 @@ def report(tag, t, y, p, ld):
     s = step_sigma(r)
     i = int(np.nanargmax(s))
     c = contacts(p[0], p[2], p[3], p[1])
-    print(f"  {tag}: t0={p[0]:.6f} rp={p[1]:.5f} a={p[2]:.3f} inc={p[3]:.3f} b={p[2]*np.cos(np.radians(p[3])):.3f}"
-          + (f" u1={p[6]:.3f} u2={p[7]:.3f}" if ld is None else "")
-          + f" rms={np.std(r)*1e6:.1f} ppm chi2/pt(rms-normalised)={np.sum(r**2):.4e}")
+    print(
+        f"  {tag}: t0={p[0]:.6f} rp={p[1]:.5f} a={p[2]:.3f} inc={p[3]:.3f} b={p[2] * np.cos(np.radians(p[3])):.3f}"
+        + (f" u1={p[6]:.3f} u2={p[7]:.3f}" if ld is None else "")
+        + f" rms={np.std(r) * 1e6:.1f} ppm chi2/pt(rms-normalised)={np.sum(r**2):.4e}"
+    )
     print(f"     contacts T1..T4 (BMJD-60106) {c[0]:.5f} {c[1]:.5f} {c[2]:.5f} {c[3]:.5f}")
-    print(f"     max step sigma {s[i]:.2f} at t={t[i]:.5f} ({(t[i]-p[0])*24:+.3f} h; T2 is {(c[1]-p[0])*24:+.3f} h)")
+    print(
+        f"     max step sigma {s[i]:.2f} at t={t[i]:.5f} ({(t[i] - p[0]) * 24:+.3f} h; T2 is {(c[1] - p[0]) * 24:+.3f} h)"
+    )
     return r
 
 
@@ -59,7 +64,9 @@ for det in ("order1", "order2"):
     p0 = [1.00587, 0.144, 18.0, 89.59, 1.0085, 0.0002]
     fx = least_squares(lambda p: y - model(p, t, LD[det]), p0, x_scale="jac")
     rf = report("fixed LD (ExoTiC-LD)", t, y, fx.x, LD[det])
-    print(f"     max |our fixed-LD model - Eureka model| = {np.max(np.abs(model(fx.x, t, LD[det]) - m_e))*1e6:.1f} ppm")
+    print(
+        f"     max |our fixed-LD model - Eureka model| = {np.max(np.abs(model(fx.x, t, LD[det]) - m_e)) * 1e6:.1f} ppm"
+    )
     fr = least_squares(lambda p: y - model(p, t, None), list(fx.x) + list(LD[det]), x_scale="jac")
     rr = report("free LD", t, y, fr.x, None)
     n = t.size
@@ -67,5 +74,7 @@ for det in ("order1", "order2"):
         bic = n * np.log(np.sum(res**2) / n) + k * np.log(n)
         print(f"     BIC({tag}) = {bic:.1f}")
     # Krishnamurthy et al. order-1 fit-free (juliet, free LD); no spot window: how much of the step stays
-    np.save(f"/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/w107_soss_step/resid_freeLD_{det}.npy",
-            np.vstack([t, rf, rr]))
+    np.save(
+        f"/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/w107_soss_step/resid_freeLD_{det}.npy",
+        np.vstack([t, rf, rr]),
+    )

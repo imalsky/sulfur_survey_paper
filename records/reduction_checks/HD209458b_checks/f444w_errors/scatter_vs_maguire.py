@@ -6,6 +6,7 @@ centres (nearest). Writes scatter_vs_maguire.log beside this file.
 
 usage: python -E -s scatter_vs_maguire.py
 """
+
 import sys
 from pathlib import Path
 
@@ -16,8 +17,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fitlib as fl  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-MAG = (f"{fl.PAPER}/data/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/"
-       "light curves/HD209_f444w_Eureka_spectroscopic_light_curves.h5")
+MAG = (
+    f"{fl.PAPER}/data/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/"
+    "light curves/HD209_f444w_Eureka_spectroscopic_light_curves.h5"
+)
 
 
 def p2p(f, e, k):
@@ -41,9 +44,11 @@ def main():
     data = np.where(mask, data, np.nan)  # the record's nan_mask is True where the data are finite (99.98 %)
     km = np.ones(len(t), bool)
     km[:440] = False
-    lines = [f"their integrations {len(t)} (ours {fl.NINT}); first time {t[0]:.5f}, ours {lc['t'][0]:.5f}",
-             "wave_ours  ours_p2p  ours_err | wave_theirs width_theirs theirs_p2p theirs_err  (ppm per 4.09 s, "
-             "scaled to 0.04 um)"]
+    lines = [
+        f"their integrations {len(t)} (ours {fl.NINT}); first time {t[0]:.5f}, ours {lc['t'][0]:.5f}",
+        "wave_ours  ours_p2p  ours_err | wave_theirs width_theirs theirs_p2p theirs_err  (ppm per 4.09 s, "
+        "scaled to 0.04 um)",
+    ]
     ratios = []
     for j in range(len(lo)):
         w = hi[j] - lo[j]
@@ -54,8 +59,10 @@ def main():
         if abs(ours[i, 0] - mid) > 0.03:
             continue
         ratios.append(ours[i, 1] / s)
-        lines.append(f"{ours[i, 0]:.3f} {ours[i, 1] * 1e6:8.0f} {ours[i, 2] * 1e6:8.0f} | {mid:.3f} {w:.4f} "
-                     f"{s * 1e6:8.0f} {e * 1e6:8.0f}")
+        lines.append(
+            f"{ours[i, 0]:.3f} {ours[i, 1] * 1e6:8.0f} {ours[i, 2] * 1e6:8.0f} | {mid:.3f} {w:.4f} "
+            f"{s * 1e6:8.0f} {e * 1e6:8.0f}"
+        )
     lines.append(f"median ours/theirs p2p scatter {np.median(ratios):.3f} over {len(ratios)} matched channels")
     (HERE / "scatter_vs_maguire.log").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

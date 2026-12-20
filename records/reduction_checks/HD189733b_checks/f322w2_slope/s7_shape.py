@@ -52,22 +52,31 @@ for k, v in pairs.items():
     cw, chiw = chi(np.c_[one, x], v)
     cf, chif = chi(np.c_[one, fl], v)
     cb, chib = chi(np.c_[one, x, fz], v)
-    print(f"{k:13s} offset only chi2/dof {chi0:.3f}; line in wavelength {cw[1]:+7.2f} ppm/um ({chiw:.3f}); line in "
-          f"column flux {cf[1]:+.3e} ppm per e ({chif:.3f}); both: {cb[1]:+7.2f} ppm/um and {cb[2]:+6.1f} ppm per "
-          f"flux sd ({chib:.3f})")
+    print(
+        f"{k:13s} offset only chi2/dof {chi0:.3f}; line in wavelength {cw[1]:+7.2f} ppm/um ({chiw:.3f}); line in "
+        f"column flux {cf[1]:+.3e} ppm per e ({chif:.3f}); both: {cb[1]:+7.2f} ppm/um and {cb[2]:+6.1f} ppm per "
+        f"flux sd ({chib:.3f})"
+    )
 pred = F444_COEF * fl
 cp, _ = chi(np.c_[one, x], pred)
-print("F444W's ours - Zhang flux coefficient applied to F322W2 column flux: predicted slope %+.1f ppm/um (seen %+.1f)"
-      % (cp[1], chi(np.c_[one, x], pairs["ours-Z"])[0][1]))
+print(
+    "F444W's ours - Zhang flux coefficient applied to F322W2 column flux: predicted slope %+.1f ppm/um (seen %+.1f)"
+    % (cp[1], chi(np.c_[one, x], pairs["ours-Z"])[0][1])
+)
 print("blocks of ours - Zhang (ppm, weighted mean after offset):")
 v = tab["ours-Z"].values
 for lo in np.arange(2.40, 3.95, 0.30):
     m = (b.wave.values >= lo) & (b.wave.values < lo + 0.30)
-    print("  %.2f-%.2f um: %+6.1f +- %.1f (%d bins)" % (lo, lo + 0.30, np.sum(ww[m] * v[m]) / np.sum(ww[m]),
-                                                     1 / np.sqrt(np.sum(ww[m])), m.sum()))
-for name, m in (("without bin 0", np.arange(len(x)) > 0), ("without the 2 bluest", np.arange(len(x)) > 1),
-                ("without the 2 reddest", np.arange(len(x)) < len(x) - 2), ("2.6-3.8 um", (b.wave > 2.6) &
-                                                                           (b.wave < 3.8))):
+    print(
+        "  %.2f-%.2f um: %+6.1f +- %.1f (%d bins)"
+        % (lo, lo + 0.30, np.sum(ww[m] * v[m]) / np.sum(ww[m]), 1 / np.sqrt(np.sum(ww[m])), m.sum())
+    )
+for name, m in (
+    ("without bin 0", np.arange(len(x)) > 0),
+    ("without the 2 bluest", np.arange(len(x)) > 1),
+    ("without the 2 reddest", np.arange(len(x)) < len(x) - 2),
+    ("2.6-3.8 um", (b.wave > 2.6) & (b.wave < 3.8)),
+):
     xx = b.wave.values[m] - b.wave.values[m].mean()
     yy = pairs["ours-Z"][m]
     coef, cov = np.polyfit(xx, yy, 1, w=1 / sigma[m], cov="unscaled")

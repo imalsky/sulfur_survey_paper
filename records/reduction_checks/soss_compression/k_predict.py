@@ -59,9 +59,11 @@ def main() -> None:
     for order in (1, 2):
         s = d[d.order == order]
         w = s.box_flux / s.box_flux.sum()
-        print(f"order {order}: {len(s)} columns; flux-weighted k_med {np.sum(w * s.k_med):.4f}, k_mean "
-              f"{np.sum(w * s.k_mean):.4f}, kp {np.nansum(w * s.kp_inject):.4f}; median k_med {s.k_med.median():.4f}, "
-              f"k_mean {s.k_mean.median():.4f}, kp {s.kp_inject.median():.4f}")
+        print(
+            f"order {order}: {len(s)} columns; flux-weighted k_med {np.sum(w * s.k_med):.4f}, k_mean "
+            f"{np.sum(w * s.k_mean):.4f}, kp {np.nansum(w * s.kp_inject):.4f}; median k_med {s.k_med.median():.4f}, "
+            f"k_mean {s.k_mean.median():.4f}, kp {s.kp_inject.median():.4f}"
+        )
 
 
 if __name__ == "__main__":

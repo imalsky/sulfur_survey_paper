@@ -41,8 +41,15 @@ for name, b, v in (("F322W2", b3, v3), ("F444W", b4, v4)):
     sig = b.sigma_bar.values
     y = b.d_emcee.values - b.d_pub.values
     y = y - np.sum(y / sig**2) / np.sum(1 / sig**2)
-    tab = pd.DataFrame({"wave": b.wave, "peak_e": v[:, 0].round(0), "col_e": v[:, 1].round(0),
-                        "sky_per_px_over_peak": (v[:, 2] / v[:, 0]).round(5), "ours-Z": y.round(1)})
+    tab = pd.DataFrame(
+        {
+            "wave": b.wave,
+            "peak_e": v[:, 0].round(0),
+            "col_e": v[:, 1].round(0),
+            "sky_per_px_over_peak": (v[:, 2] / v[:, 0]).round(5),
+            "ours-Z": y.round(1),
+        }
+    )
     print(name)
     print(tab.to_string())
     sets.append((name, b.wave.values, v[:, 0], y, sig))
@@ -58,8 +65,10 @@ for name, w, pk, y, sig in sets:
     one = np.ones_like(w)
     cw, chw = wls(np.c_[one, w - w.mean()], y, sig)
     cp, chp = wls(np.c_[one, pk], y, sig)
-    print(f"{name}: line in wavelength {cw[1]:+.2f} ppm/um (chi2/dof {chw:.3f}); line in peak counts {cp[1] * 1e3:+.4f} "
-          f"ppm per 1000 e (chi2/dof {chp:.3f}); peak {pk.min():.0f}-{pk.max():.0f} e")
+    print(
+        f"{name}: line in wavelength {cw[1]:+.2f} ppm/um (chi2/dof {chw:.3f}); line in peak counts {cp[1] * 1e3:+.4f} "
+        f"ppm per 1000 e (chi2/dof {chp:.3f}); peak {pk.min():.0f}-{pk.max():.0f} e"
+    )
 # one peak-count coefficient for both filters, each with its own offset
 W = np.concatenate([s[1] for s in sets])
 Y = np.concatenate([s[3] for s in sets])

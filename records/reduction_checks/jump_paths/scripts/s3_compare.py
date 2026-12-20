@@ -125,7 +125,7 @@ for inp in ("orig", "inj3000"):
         print(
             f"  bins: level median {np.median(lev):+.1f} ppm, range {lev.min():+.1f} to {lev.max():+.1f};"
             f" per-int rms median "
-            f"{np.median(rms):.1f}, largest {rms.max():.1f} ppm; in-minus-out rms {np.sqrt(np.mean(inout ** 2)):.1f}, "
+            f"{np.median(rms):.1f}, largest {rms.max():.1f} ppm; in-minus-out rms {np.sqrt(np.mean(inout**2)):.1f}, "
             f"largest |{np.abs(inout).max():.1f}| ppm"
         )
         worst = np.argsort(np.abs(lev))[::-1][:3]
@@ -161,9 +161,9 @@ for inp in ("orig", "inj3000"):
         db = a[1][:, 0] - r[1][:, 0]
         z = db / (err_depth * 1e6)
         print(
-            f"  {inp} {m}-tp: white {dw:+.2f} ppm; bins rms {np.sqrt(np.mean(db ** 2)):.2f} ppm,"
+            f"  {inp} {m}-tp: white {dw:+.2f} ppm; bins rms {np.sqrt(np.mean(db**2)):.2f} ppm,"
             f" largest {db[np.argmax(np.abs(db))]:+.2f} ppm"
-            f" at {bw[np.argmax(np.abs(db))]:.3f} um; in bin errors rms {np.sqrt(np.mean(z ** 2)):.3f},"
+            f" at {bw[np.argmax(np.abs(db))]:.3f} um; in bin errors rms {np.sqrt(np.mean(z**2)):.3f},"
             f" largest {np.abs(z).max():.3f}"
         )
 for m in ("sc", "nj"):
@@ -175,7 +175,7 @@ for m in ("sc", "nj"):
         dwh = (D[keys[0]][0][0] - D[keys[1]][0][0]) - (D[keys[2]][0][0] - D[keys[3]][0][0])
         print(
             f"  recovered injection, {m} minus tp: white {dwh:+.2f} ppm;"
-            f" bins rms {np.sqrt(np.mean(dd ** 2)):.2f}, largest "
+            f" bins rms {np.sqrt(np.mean(dd**2)):.2f}, largest "
             f"{dd[np.argmax(np.abs(dd))]:+.2f} ppm;"
             f" in bin errors rms {np.sqrt(np.mean((dd / (err_depth * 1e6)) ** 2)):.3f}"
         )

@@ -52,11 +52,20 @@ def load(det):
     flux, err = d.data.values.copy(), d.err.values.copy()
     flux[d.mask.values] = np.nan
     err[d.mask.values] = np.nan
-    out = {"t": d.time.values.copy(), "flux": flux, "err": err, "wave_low": d.wave_low.values.copy(),
-           "wave_hi": d.wave_hi.values.copy(), "ld_quad": d["exotic-ld_quad"].values.copy(),
-           "y": d.centroid_y.values.copy(), "sy": d.centroid_sy.values.copy(), "sky": d.skylev.values.copy(),
-           "white": np.where(d.mask_white.values, np.nan, d.flux_white.values),
-           "white_err": d.err_white.values.copy(), "ld_white": d["exotic-ld_quad_white"].values[0].copy()}
+    out = {
+        "t": d.time.values.copy(),
+        "flux": flux,
+        "err": err,
+        "wave_low": d.wave_low.values.copy(),
+        "wave_hi": d.wave_hi.values.copy(),
+        "ld_quad": d["exotic-ld_quad"].values.copy(),
+        "y": d.centroid_y.values.copy(),
+        "sy": d.centroid_sy.values.copy(),
+        "sky": d.skylev.values.copy(),
+        "white": np.where(d.mask_white.values, np.nan, d.flux_white.values),
+        "white_err": d.err_white.values.copy(),
+        "ld_white": d["exotic-ld_quad_white"].values[0].copy(),
+    }
     d.close()
     return out
 
@@ -69,9 +78,16 @@ def production(det):
         q = pd.read_csv(f.replace("emcee_fitparams", "emcee_lsq_fitparams")).set_index("Parameter")
         ch = int(f.rsplit("_ch", 1)[1].split(".")[0])
         rp = t.loc["rp", "50th"]
-        rows.append({"ch": ch, "rp": rp, "d": rp**2 * 1e6,
-                     "e": 2 * rp * 0.5 * (t.loc["rp", "84th"] - t.loc["rp", "16th"]) * 1e6,
-                     "rp_lsq": q.loc["rp", "Mean"], "scatter_mult": t.loc["scatter_mult", "50th"]})
+        rows.append(
+            {
+                "ch": ch,
+                "rp": rp,
+                "d": rp**2 * 1e6,
+                "e": 2 * rp * 0.5 * (t.loc["rp", "84th"] - t.loc["rp", "16th"]) * 1e6,
+                "rp_lsq": q.loc["rp", "Mean"],
+                "scatter_mult": t.loc["scatter_mult", "50th"],
+            }
+        )
     out = pd.DataFrame(rows).sort_values("ch").reset_index(drop=True)
     edges = np.loadtxt(f"{TOP}/{det}/bins_pub.txt")
     if len(out) != len(edges):
@@ -105,10 +121,18 @@ def bar(wave, d_ours, e_ours, d_pub, e_pub):
     coef, cov = np.polyfit(x, diff, 1, w=1 / sigma, cov="unscaled")
     chi2 = np.sum(((diff - np.polyval(coef, x)) / sigma) ** 2) / (len(x) - 2)
     se = np.sqrt(cov[0, 0] * chi2)
-    return {"offset": off, "slope": coef[0], "slope_err": np.sqrt(cov[0, 0]), "slope_err_scaled": se,
-            "n_sigma": abs(coef[0]) / se, "n_sigma_unscaled": abs(coef[0]) / np.sqrt(cov[0, 0]),
-            "med_abs": np.median(np.abs(diff / sigma)), "frac2": np.mean(np.abs(diff / sigma) > 2),
-            "ratio": np.median(e_ours / e_pub), "diff": diff}
+    return {
+        "offset": off,
+        "slope": coef[0],
+        "slope_err": np.sqrt(cov[0, 0]),
+        "slope_err_scaled": se,
+        "n_sigma": abs(coef[0]) / se,
+        "n_sigma_unscaled": abs(coef[0]) / np.sqrt(cov[0, 0]),
+        "med_abs": np.median(np.abs(diff / sigma)),
+        "frac2": np.mean(np.abs(diff / sigma) > 2),
+        "ratio": np.median(e_ours / e_pub),
+        "diff": diff,
+    }
 
 
 def u_to_q(u):
@@ -176,8 +200,16 @@ class Fitter:
         def resid(x):
             return (self.f - self.model(dict(zip(names, x)))) / self.e
 
-        r = least_squares(resid, [x0[k] for k in names], bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                          x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=20000)
+        r = least_squares(
+            resid,
+            [x0[k] for k in names],
+            bounds=([lo[k] for k in names], [hi[k] for k in names]),
+            x_scale="jac",
+            xtol=1e-12,
+            ftol=1e-12,
+            gtol=1e-12,
+            max_nfev=20000,
+        )
         v = dict(zip(names, r.x))
         chi2 = float(np.sum(r.fun**2))
         try:
@@ -200,8 +232,16 @@ def _one(ch):
 
 def run_case(det, u, orbit, keep, quad=False, pos=False, spot=None, free_q=False, lc=None):
     """Fit every channel of one detector in NPROC processes; DataFrame with ch, rp, d (ppm) and the fit."""
-    _JOB.update(lc=load(det) if lc is None else lc, u=np.asarray(u, float), orbit=orbit, keep=keep, quad=quad,
-                pos=pos, spot=spot, free_q=free_q)
+    _JOB.update(
+        lc=load(det) if lc is None else lc,
+        u=np.asarray(u, float),
+        orbit=orbit,
+        keep=keep,
+        quad=quad,
+        pos=pos,
+        spot=spot,
+        free_q=free_q,
+    )
     with Pool(NPROC) as pool:
         rows = pool.map(_one, range(len(_JOB["u"])))
     out = pd.DataFrame(rows)
@@ -219,8 +259,16 @@ def stagger_u(lc, mu_min=0.1, grid=("stagger", 0.0, 4500, 4.5, "nearest"), bands
     from exotic_ld import StellarLimbDarkening  # noqa: PLC0415
 
     model, mh, teff, logg, interp = grid
-    sld = StellarLimbDarkening(M_H=mh, Teff=teff, logg=logg, ld_model=model, ld_data_path=GRIDS,
-                               interpolate_type=interp, ld_data_version="", verbose=0)
+    sld = StellarLimbDarkening(
+        M_H=mh,
+        Teff=teff,
+        logg=logg,
+        ld_model=model,
+        ld_data_path=GRIDS,
+        interpolate_type=interp,
+        ld_data_version="",
+        verbose=0,
+    )
     tw, tp = sld._read_sensitivity_data(MODE)
     use = (tw > 32000) | (tw < 30000)
     poly = np.polyfit(tw[use], tp[use], deg=7)
@@ -228,8 +276,9 @@ def stagger_u(lc, mu_min=0.1, grid=("stagger", 0.0, 4500, 4.5, "nearest"), bands
     tpoly = np.clip(np.polyval(poly, wpoly) - 0.015, 0, None)
     cw, ct = np.append(wpoly, tw), np.append(tpoly, tp)
     bands = zip(lc["wave_low"], lc["wave_hi"]) if bands is None else bands
-    return np.array([sld.compute_quadratic_ld_coeffs([a * 1e4, b * 1e4], "custom", cw, ct, mu_min=mu_min)
-                     for a, b in bands])
+    return np.array(
+        [sld.compute_quadratic_ld_coeffs([a * 1e4, b * 1e4], "custom", cw, ct, mu_min=mu_min) for a, b in bands]
+    )
 
 
 SPOT_SMOOTH_INT = 10  # Gaussian sigma in integrations (19 s each), the 190 s of the survey's spot-window rule
@@ -266,7 +315,7 @@ def spot_template(lc, orbit):
     res = np.nan_to_num(f / med - model(x))
     sm = gaussian_filter1d(res, SPOT_SMOOTH_INT)
     out = np.zeros_like(sm)
-    out[SPOT_REGION[0]:SPOT_REGION[1]] = sm[SPOT_REGION[0]:SPOT_REGION[1]]
+    out[SPOT_REGION[0] : SPOT_REGION[1]] = sm[SPOT_REGION[0] : SPOT_REGION[1]]
     return out
 
 

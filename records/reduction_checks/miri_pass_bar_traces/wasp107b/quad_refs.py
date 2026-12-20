@@ -3,6 +3,7 @@ residuals (sigma units), for ours and for each pair of published reductions on t
 
 usage: python quad_refs.py
 """
+
 import numpy as np
 import pandas as pd
 

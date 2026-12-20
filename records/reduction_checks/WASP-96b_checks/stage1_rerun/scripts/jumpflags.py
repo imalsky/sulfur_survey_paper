@@ -5,6 +5,7 @@ For each integration: the number of aperture pixels (trace row +-4, columns 600-
 DO_NOT_USE (1), and the fraction of the aperture flux they carry (from the median frame). Prints the in-transit
 (integrations 65-140) and out-of-transit means.
 """
+
 import glob
 import sys
 
@@ -30,8 +31,15 @@ def main():
     out = []
     for i in range(sci.shape[0]):
         j, d = (dq[i] & JUMP) > 0, (dq[i] & DNU) > 0
-        out.append(dict(i=i, n_jump=int((j & ap).sum()), n_dnu=int((d & ap).sum()),
-                        fluxfrac_jump=float(w[j].sum() / w.sum()), fluxfrac_dnu=float(w[d].sum() / w.sum())))
+        out.append(
+            dict(
+                i=i,
+                n_jump=int((j & ap).sum()),
+                n_dnu=int((d & ap).sum()),
+                fluxfrac_jump=float(w[j].sum() / w.sum()),
+                fluxfrac_dnu=float(w[d].sum() / w.sum()),
+            )
+        )
     df = pd.DataFrame(out)
     df.to_csv(sys.argv[2], index=False)
     tin = (df.i >= IN0) & (df.i < IN1)

@@ -38,7 +38,14 @@ CASES = [
 # Planets with no in-house reduction yet borrow the limb darkening of the reduced host nearest in Teff
 # (HD 189733 5052 K -> HAT-P-26 5079 K; HD 209458 6091 K -> HAT-P-30 6304 K; WASP-80 4143 K -> TOI-1130
 # 4360 K; NGTS-2 6478 K -> HAT-P-30 6304 K), with a 60 s cadence and a window of three transit durations.
-PROXY = {"WASP-107 b": "HAT-P-12 b", "GJ 3470 b": "HAT-P-12 b", "HD 189733 b": "HAT-P-26 b", "HD 209458 b": "HAT-P-30 b", "WASP-80 b": "TOI-1130 b", "NGTS-2 b": "HAT-P-30 b"}
+PROXY = {
+    "WASP-107 b": "HAT-P-12 b",
+    "GJ 3470 b": "HAT-P-12 b",
+    "HD 189733 b": "HAT-P-26 b",
+    "HD 209458 b": "HAT-P-30 b",
+    "WASP-80 b": "TOI-1130 b",
+    "NGTS-2 b": "HAT-P-30 b",
+}
 PROXY_CADENCE_S = 60.0
 
 

@@ -50,9 +50,7 @@ for m, v in M.items():
         parts = []
         for name, rows in REGIONS.items():
             sub = g[:, :, rows, COL0:]
-            parts.append(
-                f"{name}: g2 {((sub[:, 1] & JUMP) > 0).mean():.2e}, g3 {((sub[:, 2] & JUMP) > 0).mean():.2e}"
-            )
+            parts.append(f"{name}: g2 {((sub[:, 1] & JUMP) > 0).mean():.2e}, g3 {((sub[:, 2] & JUMP) > 0).mean():.2e}")
         line += (
             f"\n      JUMP flags (fraction of pixel-integrations; total {int(((g & JUMP) > 0).sum())}): "
             + "; ".join(parts)
@@ -75,8 +73,7 @@ only_b = np.where(fb & ~fa, B, 0).sum(axis=(1, 2))
 only_a = np.where(fa & ~fb, A, 0).sum(axis=(1, 2))
 rel = (sum_a / sum_b - 1) * 100
 print(
-    f"\nsc vs tp, aperture nansum: sc/tp-1 median {np.median(rel):+.3f} %,"
-    f" range {rel.min():+.3f} to {rel.max():+.3f} %"
+    f"\nsc vs tp, aperture nansum: sc/tp-1 median {np.median(rel):+.3f} %, range {rel.min():+.3f} to {rel.max():+.3f} %"
 )
 print(
     f"  split per int, % of tp sum (median, min, max): common pixels {np.median(common / sum_b * 100):+.4f} "
@@ -91,8 +88,7 @@ print(
 nanmask_a = ~fa
 stat = nanmask_a.all(axis=0)
 print(
-    f"  pixels NaN in sc in every integration: {stat.sum()};"
-    f" NaN in tp in every integration: {(~fb).all(axis=0).sum()}"
+    f"  pixels NaN in sc in every integration: {stat.sum()}; NaN in tp in every integration: {(~fb).all(axis=0).sum()}"
 )
 r, c = np.nonzero((~fa & fb).any(axis=0))
 print(f"  pixels NaN in sc but finite in tp, in some integration: {r.size}")

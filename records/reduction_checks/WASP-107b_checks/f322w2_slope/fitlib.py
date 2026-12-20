@@ -23,13 +23,19 @@ NINT = 1293
 RP0 = 0.1434
 
 # Our production white-light orbit (orbit.json), circular; period from targets.toml
-OURS_ORBIT = {"t0": 59958.24726309284, "per": 5.7214875, "a": 18.128750768141927, "inc": 89.84857628237864,
-              "ecc": 0.0, "w": 90.0}
+OURS_ORBIT = {
+    "t0": 59958.24726309284,
+    "per": 5.7214875,
+    "a": 18.128750768141927,
+    "inc": 89.84857628237864,
+    "ecc": 0.0,
+    "w": 90.0,
+}
 # Their Eureka! epf (S5_WASP107b_transit_F322W2_fitpar.epf, orbital block; time_offset 0, so t0 is BMJD_TDB)
 THEIR_ORBIT = {"t0": 59958.247242129, "per": 5.72148722, "a": 18.03280, "inc": 89.564, "ecc": 0.054, "w": -1.92}
 
-OUR_CLIP = [(0, 90)]       # start_trim_s 1800 at 20.22 s; the production S5 ecf manual_clip [[0, 90]]
-NO_CLIP: list = []         # their S5 ecf has no manual_clip; the paper removes no F322W2 integration
+OUR_CLIP = [(0, 90)]  # start_trim_s 1800 at 20.22 s; the production S5 ecf manual_clip [[0, 90]]
+NO_CLIP: list = []  # their S5 ecf has no manual_clip; the paper removes no F322W2 integration
 
 
 def keep_mask(clips):
@@ -53,9 +59,18 @@ def load(path=None, keep_clipped=False):
     if not keep_clipped:
         flux[mask] = np.nan
         err[mask] = np.nan
-    out = {"t": d.time.values.copy(), "flux": flux, "err": err, "mask": mask, "wave_low": d.wave_low.values.copy(),
-           "wave_hi": d.wave_hi.values.copy(), "ld_quad": d["exotic-ld_quad"].values.copy(),
-           "y": d.centroid_y.values.copy(), "sy": d.centroid_sy.values.copy(), "sky": d.skylev.values.copy()}
+    out = {
+        "t": d.time.values.copy(),
+        "flux": flux,
+        "err": err,
+        "mask": mask,
+        "wave_low": d.wave_low.values.copy(),
+        "wave_hi": d.wave_hi.values.copy(),
+        "ld_quad": d["exotic-ld_quad"].values.copy(),
+        "y": d.centroid_y.values.copy(),
+        "sy": d.centroid_sy.values.copy(),
+        "sky": d.skylev.values.copy(),
+    }
     d.close()
     return out
 
@@ -94,8 +109,7 @@ def production():
 class Fitter:
     """One channel: batman quadratic with fixed u (unless fit_q), c0 + c1 t [+ c2 t^2], optional ypos and ywidth."""
 
-    def __init__(self, lc, ch, u, orbit=OURS_ORBIT, clips=OUR_CLIP, ypos=False, ywidth=False, quad=False,
-                 good=None):
+    def __init__(self, lc, ch, u, orbit=OURS_ORBIT, clips=OUR_CLIP, ypos=False, ywidth=False, quad=False, good=None):
         k = keep_mask(clips)
         ok = np.isfinite(lc["flux"][ch]) & np.isfinite(lc["err"][ch]) if good is None else good
         good = k & ok
@@ -147,8 +161,16 @@ class Fitter:
         def resid(x):
             return (self.f - self.model(dict(zip(names, x)))) / self.e
 
-        r = least_squares(resid, [x0[k] for k in names], bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                          x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=20000)
+        r = least_squares(
+            resid,
+            [x0[k] for k in names],
+            bounds=([lo[k] for k in names], [hi[k] for k in names]),
+            x_scale="jac",
+            xtol=1e-12,
+            ftol=1e-12,
+            gtol=1e-12,
+            max_nfev=20000,
+        )
         v = dict(zip(names, r.x))
         chi2 = float(np.sum(r.fun**2))
         try:
@@ -172,9 +194,18 @@ def bar_slope(wave_mid, d_ours, e_ours, d_pub, e_pub):
     coef, cov = np.polyfit(x, diff, 1, w=1 / sigma, cov="unscaled")
     chi2 = np.sum(((diff - np.polyval(coef, x)) / sigma) ** 2) / (len(x) - 2)
     se = np.sqrt(cov[0, 0] * chi2)
-    return {"offset": off, "slope": coef[0], "slope_err": np.sqrt(cov[0, 0]), "slope_err_scaled": se,
-            "n_sigma": abs(coef[0]) / se, "chi2dof": chi2, "med_abs": np.median(np.abs(diff / sigma)),
-            "frac2": np.mean(np.abs(diff / sigma) > 2), "resid": diff / sigma, "diff": diff}
+    return {
+        "offset": off,
+        "slope": coef[0],
+        "slope_err": np.sqrt(cov[0, 0]),
+        "slope_err_scaled": se,
+        "n_sigma": abs(coef[0]) / se,
+        "chi2dof": chi2,
+        "med_abs": np.median(np.abs(diff / sigma)),
+        "frac2": np.mean(np.abs(diff / sigma) > 2),
+        "resid": diff / sigma,
+        "diff": diff,
+    }
 
 
 def fixed_slope(wave_mid, delta, sigma):
@@ -192,9 +223,11 @@ def reference():
 
 def record_spectrum(name):
     """A spectrum of the record (columns wavelength, bin_width, depth, error) with depth and error in ppm."""
-    paths = {"eureka": f"{RAW}/FinalSpectra/NIRCam_F322W2_Fiducial_Eureka_Spectrum.txt",
-             "pegasus": f"{RAW}/FinalSpectra/Pegasus_NIRCamSpectra/NIRCam_F322W2_Pegasus_Spectrum.txt",
-             "tshirt": f"{RAW}/FinalSpectra/tshirt_NIRCamSpectra/NIRCam_F322W2_tshirt_Spectrum.txt"}
+    paths = {
+        "eureka": f"{RAW}/FinalSpectra/NIRCam_F322W2_Fiducial_Eureka_Spectrum.txt",
+        "pegasus": f"{RAW}/FinalSpectra/Pegasus_NIRCamSpectra/NIRCam_F322W2_Pegasus_Spectrum.txt",
+        "tshirt": f"{RAW}/FinalSpectra/tshirt_NIRCamSpectra/NIRCam_F322W2_tshirt_Spectrum.txt",
+    }
     a = np.loadtxt(paths[name])
     return a[:, 0], a[:, 1], a[:, 2] * 1e6, a[:, 3] * 1e6
 

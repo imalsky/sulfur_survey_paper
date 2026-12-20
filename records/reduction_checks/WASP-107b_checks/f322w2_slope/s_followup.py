@@ -36,36 +36,53 @@ def white(top, clips, orbit, nint):
     fl[m] = np.nan
     er[m] = np.nan
     u = d["exotic-ld_quad_white"].values.reshape(-1, 2)[0]
-    lc = {"t": d.time.values.copy(), "flux": fl[None, :], "err": er[None, :], "y": d.centroid_y.values,
-          "sy": d.centroid_sy.values}
+    lc = {
+        "t": d.time.values.copy(),
+        "flux": fl[None, :],
+        "err": er[None, :],
+        "y": d.centroid_y.values,
+        "sy": d.centroid_sy.values,
+    }
     d.close()
     lin = F.Fitter(lc, 0, u, orbit=orbit, clips=clips).fit()
     quad = F.Fitter(lc, 0, u, orbit=orbit, clips=clips, quad=True).fit()
-    print(f"  white light (u {u.round(4)}): n {lin['n']}, chi2/dof linear {lin['chi2'] / (lin['n'] - 3):.2f}; "
-          f"c2 {quad['c2']:+.5f} +- {quad['c2_err']:.5f} /day^2 ({quad['c2'] / quad['c2_err']:+.1f} sigma, error "
-          f"scaled to chi2/dof 1); delta BIC {dbic(lin, quad):+.1f}")
+    print(
+        f"  white light (u {u.round(4)}): n {lin['n']}, chi2/dof linear {lin['chi2'] / (lin['n'] - 3):.2f}; "
+        f"c2 {quad['c2']:+.5f} +- {quad['c2_err']:.5f} /day^2 ({quad['c2'] / quad['c2_err']:+.1f} sigma, error "
+        f"scaled to chi2/dof 1); delta BIC {dbic(lin, quad):+.1f}"
+    )
 
 
 print("== 1. F322W2: our MPS-ATLAS limb darkening against their ExoCTK ATLAS (both fixed; our orbit, clip, linear)")
 b, t = (pd.read_csv(OUT / f"case_{n}.csv") for n in ("base", "ld_theirs"))
 sc = b.chi2 / (b.n - 3)
 dchi = (t.chi2 - b.chi2) / sc
-print(f"  summed scaled chi2(theirs) - chi2(ours) over 100 channels {dchi.sum():+.1f} (positive favours ours); "
-      f"prefer ours {(dchi > 0).sum()}, theirs {(dchi < 0).sum()}; raw unscaled sum {(t.chi2 - b.chi2).sum():+.1f}")
+print(
+    f"  summed scaled chi2(theirs) - chi2(ours) over 100 channels {dchi.sum():+.1f} (positive favours ours); "
+    f"prefer ours {(dchi > 0).sum()}, theirs {(dchi < 0).sum()}; raw unscaled sum {(t.chi2 - b.chi2).sum():+.1f}"
+)
 
 print("\n== 2. F322W2: does c2 earn its place (our LD, our orbit)")
 white(F.TOP, F.OUR_CLIP, F.OURS_ORBIT, 1293)
 for lab, ln, qn in (("production trim", "base", "sys_quad"), ("no trim", "trim_none", "sys_quad_no_trim")):
     lin, quad = pd.read_csv(OUT / f"case_{ln}.csv"), pd.read_csv(OUT / f"case_{qn}.csv")
     db = np.array([dbic(lin.iloc[i], quad.iloc[i]) for i in range(len(lin))])
-    print(f"  channels, {lab}: summed delta BIC {db.sum():+.1f}; channels with delta BIC < 0: {(db < 0).sum()} of "
-          f"{len(db)}, < -10: {(db < -10).sum()}")
+    print(
+        f"  channels, {lab}: summed delta BIC {db.sum():+.1f}; channels with delta BIC < 0: {(db < 0).sum()} of "
+        f"{len(db)}, < -10: {(db < -10).sum()}"
+    )
 
 print("\n== 3. F444W (1185/9)")
 TOP4 = f"{PAPER}/data/inhouse_reductions/WASP-107b_F444W"
-ORB4 = {"t0": 60129.891916703375, "per": 5.7214875, "a": 18.103578251179705, "inc": 89.69783511094147,
-        "ecc": 0.0, "w": 90.0}                            # orbit.json, circular; period targets.toml
-CLIP4 = [(0, 44), (475, 490)]                              # production S5 ecf manual_clip
+ORB4 = {
+    "t0": 60129.891916703375,
+    "per": 5.7214875,
+    "a": 18.103578251179705,
+    "inc": 89.69783511094147,
+    "ecc": 0.0,
+    "w": 90.0,
+}  # orbit.json, circular; period targets.toml
+CLIP4 = [(0, 44), (475, 490)]  # production S5 ecf manual_clip
 REC4 = f"{F.RAW}/NIRCam_F444W_ECFs"
 epf = open(f"{REC4}/S5_WASP107b_transit_F444W_fitpar.epf").read().split("\n")
 cl = [ln.split()[0] for ln in epf if ln.strip() and not ln.lstrip().startswith("#") and ln.split()[0][:1] == "c"]
@@ -85,8 +102,10 @@ e_pub = 2 * rp * 0.5 * (z["rp/rs_err_low"] + z["rp/rs_err_hih"]).to_numpy() * 1e
 u_th = F.q_to_u(np.loadtxt(f"{REC4}/LDCoeffs_ATLAS_F444W_nl77.txt"))[keep]
 wave, e_prod = prod.wave.to_numpy(), prod.e.to_numpy()
 s = F.bar_slope(wave, prod.d.to_numpy(), e_prod, d_pub, e_pub)
-print(f"  production: {nch} bins, slope {s['slope']:+.1f} +- {s['slope_err_scaled']:.1f} = {s['n_sigma']:.2f}, median "
-      f"{s['med_abs']:.3f}, error ratio {np.median(e_prod / e_pub):.2f}")
+print(
+    f"  production: {nch} bins, slope {s['slope']:+.1f} +- {s['slope_err_scaled']:.1f} = {s['n_sigma']:.2f}, median "
+    f"{s['med_abs']:.3f}, error ratio {np.median(e_prod / e_pub):.2f}"
+)
 white(TOP4, CLIP4, ORB4, 625)
 res = {}
 for name, kw in (("base", {}), ("sys_quad", {"quad": True}), ("ld_theirs", {"u": u_th})):
@@ -94,18 +113,23 @@ for name, kw in (("base", {}), ("sys_quad", {"quad": True}), ("ld_theirs", {"u":
     for ch in range(nch):
         u = kw.get("u", lc["ld_quad"])[ch]
         v = F.Fitter(lc, ch, u, orbit=ORB4, clips=CLIP4, quad=kw.get("quad", False)).fit()
-        rows.append({"ch": ch, "rp": v["rp"], "rp_err": v["rp_err"], "c2": v.get("c2", np.nan),
-                     "chi2": v["chi2"], "n": v["n"]})
+        rows.append(
+            {"ch": ch, "rp": v["rp"], "rp_err": v["rp_err"], "c2": v.get("c2", np.nan), "chi2": v["chi2"], "n": v["n"]}
+        )
     df = pd.DataFrame(rows)
     df["wave"], df["d"], df["e"] = wave, df.rp**2 * 1e6, 2 * df.rp * df.rp_err * 1e6
     df.to_csv(OUT / f"f444w_case_{name}.csv", index=False)
     res[name] = df
     a = F.bar_slope(wave, df.d.to_numpy(), e_prod, d_pub, e_pub)
     o = F.bar_slope(wave, df.d.to_numpy(), df.e.to_numpy(), d_pub, e_pub)
-    print(f"  {name:9s} production errors: slope {a['slope']:+6.1f} +- {a['slope_err_scaled']:4.1f} = {a['n_sigma']:.2f}, "
-          f"median {a['med_abs']:.3f}, frac>2 {a['frac2']:.2f}, err ratio {np.median(e_prod / e_pub):.2f} | own "
-          f"errors: {o['slope']:+6.1f} = {o['n_sigma']:.2f}, median {o['med_abs']:.3f}, err ratio "
-          f"{np.median(df.e / e_pub):.2f}")
+    print(
+        f"  {name:9s} production errors: slope {a['slope']:+6.1f} +- {a['slope_err_scaled']:4.1f} = {a['n_sigma']:.2f}, "
+        f"median {a['med_abs']:.3f}, frac>2 {a['frac2']:.2f}, err ratio {np.median(e_prod / e_pub):.2f} | own "
+        f"errors: {o['slope']:+6.1f} = {o['n_sigma']:.2f}, median {o['med_abs']:.3f}, err ratio "
+        f"{np.median(df.e / e_pub):.2f}"
+    )
 db = np.array([dbic(res["base"].iloc[i], res["sys_quad"].iloc[i]) for i in range(nch)])
-print(f"  channels: summed c2 delta BIC {db.sum():+.1f}; delta BIC < 0 in {(db < 0).sum()} of {nch}; c2 mean "
-      f"{res['sys_quad'].c2.mean():+.4f} +- {res['sys_quad'].c2.std(ddof=1) / np.sqrt(nch):.4f} /day^2")
+print(
+    f"  channels: summed c2 delta BIC {db.sum():+.1f}; delta BIC < 0 in {(db < 0).sum()} of {nch}; c2 mean "
+    f"{res['sys_quad'].c2.mean():+.4f} +- {res['sys_quad'].c2.std(ddof=1) / np.sqrt(nch):.4f} /day^2"
+)

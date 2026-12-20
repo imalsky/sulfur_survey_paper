@@ -75,14 +75,30 @@ def special_edges(special, w):
 
 cases = [
     ("SOSS o1 first bin", "HAT-P-12b_SOSS/order1", "pub", 0.854, "niriss", {"s4_order": 1}, "SOSSo1", None),
-    ("SOSS o1 first bin, anchored edges", "HAT-P-12b_SOSS/order1", "pub", 0.854, "niriss", {"s4_order": 1}, "SOSSo1",
-     "anch"),
+    (
+        "SOSS o1 first bin, anchored edges",
+        "HAT-P-12b_SOSS/order1",
+        "pub",
+        0.854,
+        "niriss",
+        {"s4_order": 1},
+        "SOSSo1",
+        "anch",
+    ),
     ("MIRI sci bin across 6.4 um", "WASP-39b_MIRI_LRS/mirimage", "sci", 6.4, "miri", {"filter": "LRS"}, "MIRI", "6p4"),
     ("SOSS o1 bin across 1.0 um", "HAT-P-12b_SOSS/order1", "pub", 1.0, "niriss", {"s4_order": 1}, "SOSSo1", "1um"),
     ("G395H nrs1 near 3.29", "WASP-39b/nrs1", "pub", 3.29, "nirspec", {"filter": "G395H"}, "G395H", None),
     ("G395H nrs2 SO2 band", "WASP-39b/nrs2", "pub", 4.05, "nirspec", {"filter": "G395H"}, "G395H", None),
-    ("G395H nrs1 first sci bin (custom tp)", "WASP-39b/nrs1", "sci", 2.77, "nirspec", {"filter": "G395H"}, "G395H",
-     None),
+    (
+        "G395H nrs1 first sci bin (custom tp)",
+        "WASP-39b/nrs1",
+        "sci",
+        2.77,
+        "nirspec",
+        {"filter": "G395H"},
+        "G395H",
+        None,
+    ),
     ("MIRI LRS near 7.5", "WASP-39b_MIRI_LRS/mirimage", "pub", 7.5, "miri", {"filter": "LRS"}, "MIRI", None),
 ]
 ld_repairs.repair_ld_bands()
@@ -97,9 +113,20 @@ for name, tgt, var, near, inst, extra, sens, special in cases:
     sw, st = np.loadtxt(f"{LDD}/Sensitivity_files/{SENS[sens]}_throughput.csv", skiprows=1, delimiter=",").T
     edges = special_edges(special, w)
     i_b, used = brute(w, inten, sw, st, a, b, edges)
-    meta = SimpleNamespace(exotic_ld_file=None, inst=inst, exotic_ld_grid="custom", custom_si_grid=str(model),
-                           exotic_ld_direc=LDD, minmu=0.1, isplots_S4=0, verbose=False,
-                           wave_low=np.array([lo[k]]), wave_hi=np.array([hi[k]]), nspecchan=1, **extra)
+    meta = SimpleNamespace(
+        exotic_ld_file=None,
+        inst=inst,
+        exotic_ld_grid="custom",
+        custom_si_grid=str(model),
+        exotic_ld_direc=LDD,
+        minmu=0.1,
+        isplots_S4=0,
+        verbose=False,
+        wave_low=np.array([lo[k]]),
+        wave_hi=np.array([hi[k]]),
+        nspecchan=1,
+        **extra,
+    )
     spec = SimpleNamespace(wave_1d=SimpleNamespace(attrs={"wave_units": "microns"}))
     log = SimpleNamespace(writelog=lambda *_a, **_k: None)
     rec = {}
@@ -114,16 +141,20 @@ for name, tgt, var, near, inst, extra, sens, special in cases:
     StellarLimbDarkening._integrate_I_mu = spy
     q_driver = generate_LD.exotic_ld(meta, spec, log)[1][0]
     StellarLimbDarkening._integrate_I_mu = rep
-    sld = StellarLimbDarkening(ld_data_path=LDD, ld_model="custom", custom_wavelengths=w, custom_mus=mus,
-                               custom_stellar_model=inten)
+    sld = StellarLimbDarkening(
+        ld_data_path=LDD, ld_model="custom", custom_wavelengths=w, custom_mus=mus, custom_stellar_model=inten
+    )
     if rec["mode"] == "custom":
         sw, st = np.asarray(rec["cw"]), np.asarray(rec["ct"])
         i_b, used = brute(w, inten, sw, st, a, b, edges)
-        print(f"{name}: driver used custom throughput {sw[0]:.1f}-{sw[-1]:.1f} A; bin {lo[k]:.6f}-{hi[k]:.6f} rows "
-              f"{np.round(used / 1e4, 5).tolist()}")
+        print(
+            f"{name}: driver used custom throughput {sw[0]:.1f}-{sw[-1]:.1f} A; bin {lo[k]:.6f}-{hi[k]:.6f} rows "
+            f"{np.round(used / 1e4, 5).tolist()}"
+        )
         q_b = fit(sld, i_b)
-        print(f"   quad driver {np.round(q_driver, 5)} brute {np.round(q_b, 5)} "
-              f"diff {np.abs(q_driver - q_b).max():.1e}")
+        print(
+            f"   quad driver {np.round(q_driver, 5)} brute {np.round(q_b, 5)} diff {np.abs(q_driver - q_b).max():.1e}"
+        )
         continue
     sld._integrate_I_mu([a, b], SENS[sens], None, None)
     i_rep = sld.I_mu.copy()
@@ -133,6 +164,8 @@ for name, tgt, var, near, inst, extra, sens, special in cases:
     StellarLimbDarkening._integrate_I_mu = rep
     q_b, q_o = fit(sld, i_b), fit(sld, i_orig)
     print(f"{name}: bin {lo[k]:.6f}-{hi[k]:.6f} um, rows {np.round(used / 1e4, 5).tolist()}")
-    print(f"   max|I_mu repair - brute| {np.abs(i_rep - i_b).max():.2e}; quad driver {np.round(q_driver, 5)} brute "
-          f"{np.round(q_b, 5)} diff {np.abs(q_driver - q_b).max():.1e}; shipped ExoTiC-LD {np.round(q_o, 5)} "
-          f"(du {np.round(q_o - q_b, 4)})")
+    print(
+        f"   max|I_mu repair - brute| {np.abs(i_rep - i_b).max():.2e}; quad driver {np.round(q_driver, 5)} brute "
+        f"{np.round(q_b, 5)} diff {np.abs(q_driver - q_b).max():.1e}; shipped ExoTiC-LD {np.round(q_o, 5)} "
+        f"(du {np.round(q_o - q_b, 4)})"
+    )

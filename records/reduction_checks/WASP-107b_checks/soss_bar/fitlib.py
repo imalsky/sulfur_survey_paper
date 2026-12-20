@@ -30,6 +30,7 @@ BAND = {"order1": (0.85, 2.81), "order2": (0.63, 0.85)}  # targets.toml fit_band
 def orbit_ours(det):
     """Our production white-light orbit of the detector (orbit.json), circular."""
     import json
+
     o = json.load(open(f"{TOP}/orbit.json"))["detectors"][det]
     return {"t0": o["t0_bmjd"], "per": PER, "a": o["a_rs"], "inc": o["inc"], "ecc": 0.0, "w": 90.0}
 
@@ -66,8 +67,14 @@ def load(det, variant="pub"):
     flux, err = d.data.values.copy(), d.err.values.copy()
     flux[d.mask.values] = np.nan
     err[d.mask.values] = np.nan
-    out = {"t": d.time.values.copy(), "flux": flux, "err": err, "wave_low": d.wave_low.values.copy(),
-           "wave_hi": d.wave_hi.values.copy(), "ld_quad": d["exotic-ld_quad"].values.copy()}
+    out = {
+        "t": d.time.values.copy(),
+        "flux": flux,
+        "err": err,
+        "wave_low": d.wave_low.values.copy(),
+        "wave_hi": d.wave_hi.values.copy(),
+        "ld_quad": d["exotic-ld_quad"].values.copy(),
+    }
     d.close()
     return out
 
@@ -79,8 +86,16 @@ def production(det, variant="pub"):
         t = pd.read_csv(f).set_index("Parameter")
         ch = int(f.rsplit("_ch", 1)[1].split(".")[0])
         rp, lo, hi = t.loc["rp", "50th"], t.loc["rp", "16th"], t.loc["rp", "84th"]
-        rows.append({"ch": ch, "rp": rp, "d": rp**2 * 1e6, "e": 2 * rp * 0.5 * (hi - lo) * 1e6,
-                     "scatter_mult": t.loc["scatter_mult", "50th"], "c1": t.loc["c1", "50th"]})
+        rows.append(
+            {
+                "ch": ch,
+                "rp": rp,
+                "d": rp**2 * 1e6,
+                "e": 2 * rp * 0.5 * (hi - lo) * 1e6,
+                "scatter_mult": t.loc["scatter_mult", "50th"],
+                "c1": t.loc["c1", "50th"],
+            }
+        )
     out = pd.DataFrame(rows).sort_values("ch").reset_index(drop=True)
     edges = np.atleast_2d(np.loadtxt(f"{TOP}/{det}/bins_{variant}.txt"))
     out["wave_low"], out["wave_hig"] = edges[:, 0], edges[:, 1]
@@ -158,8 +173,16 @@ class Fitter:
         def resid(x):
             return (self.f - self.model(dict(zip(names, x)))) / self.e
 
-        r = least_squares(resid, [x0[k] for k in names], bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                          x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=20000)
+        r = least_squares(
+            resid,
+            [x0[k] for k in names],
+            bounds=([lo[k] for k in names], [hi[k] for k in names]),
+            x_scale="jac",
+            xtol=1e-12,
+            ftol=1e-12,
+            gtol=1e-12,
+            max_nfev=20000,
+        )
         v = dict(zip(names, r.x))
         chi2 = float(np.sum(r.fun**2))
         try:
@@ -183,14 +206,24 @@ def bar(wave_mid, d_ours, e_ours, d_pub, e_pub):
     coef, cov = np.polyfit(x, diff, 1, w=1 / sigma, cov="unscaled")
     chi2 = np.sum(((diff - np.polyval(coef, x)) / sigma) ** 2) / (len(x) - 2)
     se = np.sqrt(cov[0, 0] * chi2)
-    return {"offset": off, "slope": coef[0], "n_sigma": abs(coef[0]) / se, "chi2dof": chi2,
-            "med_abs": float(np.median(np.abs(diff / sigma))), "frac2": float(np.mean(np.abs(diff / sigma) > 2)),
-            "ratio": float(np.median(e_ours / e_pub)), "resid": diff / sigma, "diff": diff}
+    return {
+        "offset": off,
+        "slope": coef[0],
+        "n_sigma": abs(coef[0]) / se,
+        "chi2dof": chi2,
+        "med_abs": float(np.median(np.abs(diff / sigma))),
+        "frac2": float(np.mean(np.abs(diff / sigma) > 2)),
+        "ratio": float(np.median(e_ours / e_pub)),
+        "resid": diff / sigma,
+        "diff": diff,
+    }
 
 
 def fmt(b):
-    return (f"offset {b['offset']:+7.1f}  med|r| {b['med_abs']:.2f}  >2sig {b['frac2']:.2f}  "
-            f"ratio {b['ratio']:.2f}  slope {b['slope']:+8.1f} ({b['n_sigma']:.2f})  chi2/dof(line) {b['chi2dof']:.2f}")
+    return (
+        f"offset {b['offset']:+7.1f}  med|r| {b['med_abs']:.2f}  >2sig {b['frac2']:.2f}  "
+        f"ratio {b['ratio']:.2f}  slope {b['slope']:+8.1f} ({b['n_sigma']:.2f})  chi2/dof(line) {b['chi2dof']:.2f}"
+    )
 
 
 Path(__file__).resolve().parent.joinpath("logs").mkdir(exist_ok=True)

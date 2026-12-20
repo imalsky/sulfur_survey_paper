@@ -63,8 +63,13 @@ def one(args):
     spot = c.pop("spot", False)
     f = F.Fitter(LC, ch, u, spotcon=SPOTCON[ch] if spot else None, **c)
     v = f.fit(fit_q=fit_q)
-    return {"ch": ch, **{k: v.get(k, np.nan) for k in ("rp", "rp_err", "c0", "c1", "ypos", "ywidth", "q1", "q2",
-                                                         "spotcon", "chi2", "n")}}
+    return {
+        "ch": ch,
+        **{
+            k: v.get(k, np.nan)
+            for k in ("rp", "rp_err", "c0", "c1", "ypos", "ywidth", "q1", "q2", "spotcon", "chi2", "n")
+        },
+    }
 
 
 if __name__ == "__main__":

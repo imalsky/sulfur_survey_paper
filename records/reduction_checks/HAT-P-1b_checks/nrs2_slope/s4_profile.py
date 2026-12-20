@@ -2,11 +2,14 @@
 
 usage: s4_profile.py   (writes logs/s4_profile.log)
 """
+
 import sys
 
 import numpy as np
 
-sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HAT-P-1b_checks/nrs2_slope")
+sys.path.insert(
+    0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HAT-P-1b_checks/nrs2_slope"
+)
 import fitlib as fl  # noqa: E402
 
 log = open(fl.HERE / "logs" / "s4_profile.log", "w")
@@ -31,8 +34,10 @@ avg = 0.5 * (dF + dT)
 s = fl.bar_slope(w, prod.d.to_numpy(), prod.e.to_numpy(), avg, 0.5 * (eF + eT))
 say(f"ours minus mean(FIREFLy, Tswift): slope {s['slope']:+.1f} +- {s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f})")
 s = fl.bar_slope(w, dE, eE, avg, 0.5 * (eF + eT))
-say(f"Eureka! (published) minus mean(FIREFLy, Tswift): slope {s['slope']:+.1f} +- {s['slope_err_scaled']:.1f} "
-    f"({s['n_sigma']:.2f})")
+say(
+    f"Eureka! (published) minus mean(FIREFLy, Tswift): slope {s['slope']:+.1f} +- {s['slope_err_scaled']:.1f} "
+    f"({s['n_sigma']:.2f})"
+)
 _, d_raw, _ = fl.reference("NRS2", "EurTD_raw")
 rows = []
 for line in open(fl.HERE / "aj_unpacked" / "dbf2.txt"):
@@ -42,10 +47,14 @@ for line in open(fl.HERE / "aj_unpacked" / "dbf2.txt"):
 a = np.array(rows)
 a2 = a[a[:, 0] > 3.77]
 asym = a2[:, 4] - a2[:, 3]
-say(f"published Eureka! NRS2 errors: lower median {np.median(a2[:, 3]):.0f}, upper {np.median(a2[:, 4]):.0f}, "
-    f"upper minus lower mean {asym.mean():+.2f} ppm, range {asym.min():+.0f}..{asym.max():+.0f}")
-say(f"published Eureka! NRS2 error over ours: median {np.median(eE / prod.e):.3f}; FIREFLy {np.median(eF / prod.e):.3f}; "
-    f"Tswift {np.median(eT / prod.e):.3f}")
+say(
+    f"published Eureka! NRS2 errors: lower median {np.median(a2[:, 3]):.0f}, upper {np.median(a2[:, 4]):.0f}, "
+    f"upper minus lower mean {asym.mean():+.2f} ppm, range {asym.min():+.0f}..{asym.max():+.0f}"
+)
+say(
+    f"published Eureka! NRS2 error over ours: median {np.median(eE / prod.e):.3f}; FIREFLy {np.median(eF / prod.e):.3f}; "
+    f"Tswift {np.median(eT / prod.e):.3f}"
+)
 # wavelength shift of the reference by interpolation, +-0.01 um
 for sh in (-0.01, -0.005, 0.0, 0.005, 0.01):
     ds = np.interp(w, w + sh, dE)

@@ -27,19 +27,40 @@ GJ3470 = RAW / "zenodo_10779292_GJ3470b_NIRCam/unpacked/FinalECFs/FinalECFs"
 SOURCES = [
     ("WASP-39b", "Wu et al. (ExoEcho III) white light", TTV / "wasp-39b/1366o3-NIRSpec"),
     ("HAT-P-26b", "Wu et al. (ExoEcho III) white light", TTV / "hat-p-26b/1312o3-NIRSpec"),
-    ("HAT-P-30b", "Claringbold et al. 2026, Zenodo 18682265", RAW / "zenodo_18682265/unpacked/eureka/Eureka_extraction_files"),
-    ("WASP-15b", "Kirk et al. 2025, Zenodo 14779026 Eureka_r1",
-     RAW / "zenodo_14779026/extraction_input_files/Eureka_r1/Eureka_WASP-15b_control_files"),
-    ("WASP-15b", "Kirk et al. 2025, Zenodo 14779026 Eureka_r2", RAW / "zenodo_14779026/extraction_input_files/Eureka_r2"),
+    (
+        "HAT-P-30b",
+        "Claringbold et al. 2026, Zenodo 18682265",
+        RAW / "zenodo_18682265/unpacked/eureka/Eureka_extraction_files",
+    ),
+    (
+        "WASP-15b",
+        "Kirk et al. 2025, Zenodo 14779026 Eureka_r1",
+        RAW / "zenodo_14779026/extraction_input_files/Eureka_r1/Eureka_WASP-15b_control_files",
+    ),
+    (
+        "WASP-15b",
+        "Kirk et al. 2025, Zenodo 14779026 Eureka_r2",
+        RAW / "zenodo_14779026/extraction_input_files/Eureka_r2",
+    ),
     ("WASP-15b", "Wu et al. (ExoEcho III) white light", TTV / "wasp-15b"),
     ("NGTS-2b", "Wu et al. (ExoEcho III) white light", TTV / "ngts-2b/3838o3-NIRSpec"),
     ("WASP-107b_G395H", "Wu et al. (ExoEcho III) white light", TTV / "wasp-107b/1224o3-NIRSpec"),
     ("HAT-P-12b", "Wu et al. (ExoEcho III) white light", TTV / "hat-p-12b/1281o2-NIRSpec"),
-    ("WASP-166b", "Mayo et al. 2025, Zenodo 14503925 R=100", W166 / "2.2.2._R=100/2.2.2.1._Eureka_control_files/S2_thru_S6_v79"),
-    ("WASP-166b", "Mayo et al. 2025, Zenodo 14503925 0.018 um",
-     W166 / "2.2.3._Constant_width_(0.01797_mic)_bins/2.2.3.1._Eureka_control_files/S2_thru_S6_v81"),
-    ("WASP-166b", "Mayo et al. 2025, Zenodo 14503925 2.2 pix",
-     W166 / "2.2.4._High_Res_(2.2_pix)/2.2.4.1._Eureka_control_files/S2_thru_S6_v59_example"),
+    (
+        "WASP-166b",
+        "Mayo et al. 2025, Zenodo 14503925 R=100",
+        W166 / "2.2.2._R=100/2.2.2.1._Eureka_control_files/S2_thru_S6_v79",
+    ),
+    (
+        "WASP-166b",
+        "Mayo et al. 2025, Zenodo 14503925 0.018 um",
+        W166 / "2.2.3._Constant_width_(0.01797_mic)_bins/2.2.3.1._Eureka_control_files/S2_thru_S6_v81",
+    ),
+    (
+        "WASP-166b",
+        "Mayo et al. 2025, Zenodo 14503925 2.2 pix",
+        W166 / "2.2.4._High_Res_(2.2_pix)/2.2.4.1._Eureka_control_files/S2_thru_S6_v59_example",
+    ),
     ("WASP-166b", "Wu et al. (ExoEcho III) white light", TTV / "wasp-166b/2062o3-NIRSpec"),
     ("WASP-39b_F322W2", "Ahrer et al. 2023, ERS_NIRCam GitHub", PCF / "ERS_NIRCam/ecf"),
     ("WASP-39b_F322W2", "Wu et al. (ExoEcho III) white light", TTV / "wasp-39b/1366o2-NIRCam"),
@@ -59,8 +80,11 @@ SOURCES = [
     ("GJ3470b_F322W2", "Wu et al. (ExoEcho III) white light", TTV / "gj-3470b/1185o16-NIRCam"),
     ("GJ3470b_F444W", "Beatty et al. 2024, Zenodo 10779292 (Eureka!)", GJ3470 / "F444W"),
     ("GJ3470b_F444W", "Wu et al. (ExoEcho III) white light", TTV / "gj-3470b/1185o17-NIRCam"),
-    ("WASP-39b_MIRI_LRS", "Powell et al. 2024, Zenodo 10055845",
-     RAW / "zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Eureka!_ECF_files"),
+    (
+        "WASP-39b_MIRI_LRS",
+        "Powell et al. 2024, Zenodo 10055845",
+        RAW / "zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Eureka!_ECF_files",
+    ),
     ("WASP-39b_MIRI_LRS", "Wu et al. (ExoEcho III) white light", TTV / "wasp-39b/2783o1-MIRI"),
     ("HAT-P-12b_MIRI_LRS", "Wu et al. (ExoEcho III) white light", TTV / "hat-p-12b/1281o1-MIRI"),
     ("WASP-80b_MIRI_LRS", "Triantafillides et al. 2026, Zenodo 25105532", W80 / "LRS_ECFs"),
@@ -78,8 +102,12 @@ SOURCES = [
 # Records whose control files are only in the downloaded archive (read in place, not unpacked):
 # (visit, record, archive, member-path prefix)
 ZIP_SOURCES = [
-    ("WASP-166b_SOSS", "Mayo et al. 2025, Zenodo 14503925 NIRISS", RAW / "zenodo_14503925/Zenodo_WASP-166b.zip",
-     "Zenodo_WASP-166b_(202504xx)/2._Data_Reduction/2.1._NIRISS/"),
+    (
+        "WASP-166b_SOSS",
+        "Mayo et al. 2025, Zenodo 14503925 NIRISS",
+        RAW / "zenodo_14503925/Zenodo_WASP-166b.zip",
+        "Zenodo_WASP-166b_(202504xx)/2._Data_Reduction/2.1._NIRISS/",
+    ),
 ]
 
 KEY = re.compile(r"^\s*(run_myfuncs|manual_clip|fit_par|nspecchan|r[0-9]|c[2-9]|h[0-9])\s")
@@ -97,8 +125,13 @@ def main() -> None:
         if not folder.is_dir():
             print("   MISSING folder")
             continue
-        files = sorted(p for p in folder.rglob("*") if p.suffix in (".ecf", ".epf") and not p.name.startswith("._")
-                       and (p.parent == folder or p.parent.name.upper() in ("NRS1", "NRS2")))
+        files = sorted(
+            p
+            for p in folder.rglob("*")
+            if p.suffix in (".ecf", ".epf")
+            and not p.name.startswith("._")
+            and (p.parent == folder or p.parent.name.upper() in ("NRS1", "NRS2"))
+        )
         for path in files:
             show(str(path.relative_to(folder)), path.read_text(errors="replace"))
     for visit, record, archive, prefix in ZIP_SOURCES:
@@ -106,7 +139,7 @@ def main() -> None:
         with zipfile.ZipFile(archive) as z:
             for name in sorted(z.namelist()):
                 if name.startswith(prefix) and name.endswith((".ecf", ".epf")):
-                    show(name[len(prefix):], z.read(name).decode(errors="replace"))
+                    show(name[len(prefix) :], z.read(name).decode(errors="replace"))
 
 
 if __name__ == "__main__":

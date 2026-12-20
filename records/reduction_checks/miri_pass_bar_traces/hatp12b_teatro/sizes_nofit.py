@@ -7,6 +7,7 @@ edge, and the correlation of the depth with r0 and r1 over the kept samples. Slo
 the ramp's depth effect (control minus the trace's noramp, results_hatp12b_bins.csv); the background fraction
 skylev/flux per channel (a background error of 1 % of itself dilutes or deepens the depth by depth x fraction x 1 %).
 """
+
 import glob
 
 import h5py
@@ -23,9 +24,18 @@ for ch in range(25):
     with h5py.File(d + f"S5_emcee_samples_ch{ch:02d}.h5", "r") as f:
         rp, r0, r1 = (np.asarray(f[k][()]) for k in ("rp", "r0", "r1"))
     dep = rp**2
-    rows.append({"ch": ch, "wave": wave[ch], "depth_ppm": np.median(dep) * 1e6, "r0_med": np.median(r0),
-                 "r1_med": np.median(r1), "r1_at_edge": np.mean((r1 < 5 + 4.75) | (r1 > 100 - 4.75)),
-                 "corr_depth_r0": np.corrcoef(dep, r0)[0, 1], "corr_depth_r1": np.corrcoef(dep, r1)[0, 1]})
+    rows.append(
+        {
+            "ch": ch,
+            "wave": wave[ch],
+            "depth_ppm": np.median(dep) * 1e6,
+            "r0_med": np.median(r0),
+            "r1_med": np.median(r1),
+            "r1_at_edge": np.mean((r1 < 5 + 4.75) | (r1 > 100 - 4.75)),
+            "corr_depth_r0": np.corrcoef(dep, r0)[0, 1],
+            "corr_depth_r1": np.corrcoef(dep, r1)[0, 1],
+        }
+    )
 t = pd.DataFrame(rows)
 
 lc = glob.glob(PROD + "Stage4_pub/*/ap5_bg11/*LCData.h5")[0]
@@ -51,6 +61,8 @@ def slope(y):
 
 print(f"slope of the ramp's depth effect (control - noramp): {slope(t.ramp_effect_ppm.to_numpy()):+.1f} ppm/um")
 bgdep = t.depth_ppm.to_numpy() * t.bg_over_flux.to_numpy() * 0.01
-print(f"background fraction {t.bg_over_flux.min():.4f}-{t.bg_over_flux.max():.4f}; a 1 % error in the background "
-      f"changes depths by {bgdep.min():.1f}-{bgdep.max():.1f} ppm, slope {slope(bgdep):+.2f} ppm/um per 1 %")
+print(
+    f"background fraction {t.bg_over_flux.min():.4f}-{t.bg_over_flux.max():.4f}; a 1 % error in the background "
+    f"changes depths by {bgdep.min():.1f}-{bgdep.max():.1f} ppm, slope {slope(bgdep):+.2f} ppm/um per 1 %"
+)
 t.to_csv("/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/h12_miri_why/sizes_nofit.csv", index=False)

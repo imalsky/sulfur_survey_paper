@@ -29,16 +29,23 @@ def quad(sld, mu_min=0.1):
 mps_mus = np.flip(np.genfromtxt(MPS_FILE, skip_header=1, max_rows=1))
 mps_rows = np.genfromtxt(MPS_FILE, skip_header=2, usecols=[0]) * AA
 mps_int = np.flip(np.genfromtxt(MPS_FILE, skip_header=2)[:, 1:], axis=1)
-mps = StellarLimbDarkening(ld_data_path=LDDIR, ld_model="custom", custom_wavelengths=mps_rows,
-                           custom_mus=mps_mus, custom_stellar_model=mps_int)
+mps = StellarLimbDarkening(
+    ld_data_path=LDDIR, ld_model="custom", custom_wavelengths=mps_rows, custom_mus=mps_mus, custom_stellar_model=mps_int
+)
 u_mps = quad(mps)
 print("MPS recomputed minus Stage 4 file: max |du| = %.2e" % np.abs(u_mps - lc["ld_quad"]).max())
 stag = StellarLimbDarkening(-0.02, 5052, 4.49, "stagger", LDDIR)
 u_stag = quad(stag)
 u_stag0 = quad(stag, mu_min=0.0)
-print("u1 Stagger - MPS: %+.4f to %+.4f; u2: %+.4f to %+.4f" % (
-    (u_stag - lc["ld_quad"])[:, 0].min(), (u_stag - lc["ld_quad"])[:, 0].max(),
-    (u_stag - lc["ld_quad"])[:, 1].min(), (u_stag - lc["ld_quad"])[:, 1].max()))
+print(
+    "u1 Stagger - MPS: %+.4f to %+.4f; u2: %+.4f to %+.4f"
+    % (
+        (u_stag - lc["ld_quad"])[:, 0].min(),
+        (u_stag - lc["ld_quad"])[:, 0].max(),
+        (u_stag - lc["ld_quad"])[:, 1].min(),
+        (u_stag - lc["ld_quad"])[:, 1].max(),
+    )
+)
 
 wave = base.wave.to_numpy()
 d0, e0 = base.d_lsq.to_numpy(), base.e_emcee.to_numpy()
@@ -50,8 +57,15 @@ cases = {
     "MPS u1 fixed, u2 free": dict(u=lc["ld_quad"], fitkw=dict(fit_u2=True)),
     "MPS both free": dict(u=lc["ld_quad"], fitkw=dict(fit_u1=True, fit_u2=True)),
 }
-res = {"wave": wave, "u1_mps": lc["ld_quad"][:, 0], "u2_mps": lc["ld_quad"][:, 1], "u1_stag": u_stag[:, 0],
-       "u2_stag": u_stag[:, 1], "u1_stag0": u_stag0[:, 0], "u2_stag0": u_stag0[:, 1]}
+res = {
+    "wave": wave,
+    "u1_mps": lc["ld_quad"][:, 0],
+    "u2_mps": lc["ld_quad"][:, 1],
+    "u1_stag": u_stag[:, 0],
+    "u2_stag": u_stag[:, 1],
+    "u1_stag0": u_stag0[:, 0],
+    "u2_stag0": u_stag0[:, 1],
+}
 chi0 = fit_all(lc).chi2.to_numpy()
 print(line("baseline (MPS fixed)", wave, d0, d0, e0, dp, ep))
 for i, (name, c) in enumerate(cases.items()):
@@ -61,7 +75,19 @@ for i, (name, c) in enumerate(cases.items()):
     res[f"u2fit{i}"] = r["u2"] if "u2" in r else np.nan
     res[f"err{i}"] = r.depth_err
     dchi = r.chi2.to_numpy() - chi0
-    print(line(name, wave, d, d0, e0, dp, ep, f"; chi2 - baseline {np.sum(dchi):+.1f} summed, {np.sum(dchi < 0)} "
-               f"channels lower; median err {np.median(r.depth_err):.1f}"), flush=True)
+    print(
+        line(
+            name,
+            wave,
+            d,
+            d0,
+            e0,
+            dp,
+            ep,
+            f"; chi2 - baseline {np.sum(dchi):+.1f} summed, {np.sum(dchi < 0)} "
+            f"channels lower; median err {np.median(r.depth_err):.1f}",
+        ),
+        flush=True,
+    )
 pd.DataFrame(res).to_csv(f"{LOGS}/s2_ld.csv", index=False)
 print("cases:", list(cases))

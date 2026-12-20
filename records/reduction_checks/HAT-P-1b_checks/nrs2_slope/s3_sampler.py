@@ -21,7 +21,9 @@ import emcee
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HAT-P-1b_checks/nrs2_slope")
+sys.path.insert(
+    0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HAT-P-1b_checks/nrs2_slope"
+)
 import fitlib as fl  # noqa: E402
 
 SEED = 20261219
@@ -83,8 +85,15 @@ def run(args):
         tau = float(np.max(sampler.get_autocorr_time(discard=NBURN, quiet=True)))
     except Exception:
         tau = np.nan
-    row = {"ch": ch, "lsq_rp": v["rp"], "rp50": rp50, "rp16": rp16, "rp84": rp84, "tau_max": tau,
-           "sm50": float(np.median(chain[:, 3]))}
+    row = {
+        "ch": ch,
+        "lsq_rp": v["rp"],
+        "rp50": rp50,
+        "rp16": rp16,
+        "rp84": rp84,
+        "tau_max": tau,
+        "sm50": float(np.median(chain[:, 3])),
+    }
     if free_u:
         row.update({"u1_50": float(np.median(chain[:, 4])), "u2_50": float(np.median(chain[:, 5]))})
     return row
@@ -131,21 +140,27 @@ def main():
         sig = np.hypot(prod.e, ee)
         sl = np.polyfit(x, bias, 1, w=1 / sig)[0]
         sl_lsq = np.polyfit(x, bias_lsq, 1, w=1 / sig)[0]
-        msg = (f"{tag}: posterior median minus injected mean {bias.mean():+.1f} ppm, slope {sl:+.1f} ppm/um "
-               f"(pass-bar weights); least squares minus injected mean {bias_lsq.mean():+.1f}, slope {sl_lsq:+.1f}; "
-               f"quarters (median) " + " ".join(f"{q.mean():+.1f}" for q in np.array_split(bias.to_numpy(), 4)))
+        msg = (
+            f"{tag}: posterior median minus injected mean {bias.mean():+.1f} ppm, slope {sl:+.1f} ppm/um "
+            f"(pass-bar weights); least squares minus injected mean {bias_lsq.mean():+.1f}, slope {sl_lsq:+.1f}; "
+            f"quarters (median) " + " ".join(f"{q.mean():+.1f}" for q in np.array_split(bias.to_numpy(), 4))
+        )
     else:
         s = fl.bar_slope(df.wave.to_numpy(), df.d50.to_numpy(), df.e.to_numpy(), de, ee)
         s_lsq = fl.bar_slope(df.wave.to_numpy(), df.d_lsq.to_numpy(), prod.e.to_numpy(), de, ee)
-        msg = (f"{tag}: posterior median vs Eureka! slope {s['slope']:+.1f} +- {s['slope_err_scaled']:.1f} "
-               f"({s['n_sigma']:.2f}), offset {s['offset']:+.1f}, med {s['med_abs']:.3f}, frac2 {s['frac2']:.3f}, "
-               f"error ratio ours/published {s['ratio']:.3f}; start lsq slope {s_lsq['slope']:+.1f}; "
-               f"median minus production rms {np.sqrt(np.mean((df.d50 - prod.d) ** 2)):.1f} ppm; "
-               f"shortest chain/tau {np.nanmin((NSTEPS) / df.tau_max):.0f}")
+        msg = (
+            f"{tag}: posterior median vs Eureka! slope {s['slope']:+.1f} +- {s['slope_err_scaled']:.1f} "
+            f"({s['n_sigma']:.2f}), offset {s['offset']:+.1f}, med {s['med_abs']:.3f}, frac2 {s['frac2']:.3f}, "
+            f"error ratio ours/published {s['ratio']:.3f}; start lsq slope {s_lsq['slope']:+.1f}; "
+            f"median minus production rms {np.sqrt(np.mean((df.d50 - prod.d) ** 2)):.1f} ppm; "
+            f"shortest chain/tau {np.nanmin((NSTEPS) / df.tau_max):.0f}"
+        )
         if "u1_50" in df:
-            msg += (f"; u1 median of medians {df.u1_50.median():.3f}, u2 {df.u2_50.median():.3f}, "
-                    f"channels with u1_50 < 0.02: {int(np.sum(df.u1_50 < 0.02))}, u2_50 < 0.02: "
-                    f"{int(np.sum(df.u2_50 < 0.02))}")
+            msg += (
+                f"; u1 median of medians {df.u1_50.median():.3f}, u2 {df.u2_50.median():.3f}, "
+                f"channels with u1_50 < 0.02: {int(np.sum(df.u1_50 < 0.02))}, u2_50 < 0.02: "
+                f"{int(np.sum(df.u2_50 < 0.02))}"
+            )
     print(msg)
     print(msg, file=log)
     log.close()

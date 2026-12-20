@@ -50,17 +50,42 @@ def correct(models, method, ts, ts2d, level_masks, cen_dict):
     if method == "none":
         return models
     if method == "solve":
-        return stage1.oneoverfstep_solve(models, baseline_ints=BASELINE, trace_width=70, background=None,
-                                         save_results=False, pixel_masks=level_masks, centroids=cen_dict)
+        return stage1.oneoverfstep_solve(
+            models,
+            baseline_ints=BASELINE,
+            trace_width=70,
+            background=None,
+            save_results=False,
+            pixel_masks=level_masks,
+            centroids=cen_dict,
+        )
     kind = method.split("scale-")[-1]
     if kind == "chromatic":
-        return stage1.oneoverfstep_scale(models, baseline_ints=BASELINE, inner_mask_width=40, outer_mask_width=70,
-                                         background=None, timeseries=ts2d[0], timeseries_o2=ts2d[1],
-                                         save_results=False, pixel_masks=level_masks, method=kind,
-                                         centroids=cen_dict)
-    return stage1.oneoverfstep_scale(models, baseline_ints=BASELINE, inner_mask_width=40, outer_mask_width=70,
-                                     background=None, timeseries=ts, save_results=False, pixel_masks=level_masks,
-                                     method=kind, centroids=cen_dict)
+        return stage1.oneoverfstep_scale(
+            models,
+            baseline_ints=BASELINE,
+            inner_mask_width=40,
+            outer_mask_width=70,
+            background=None,
+            timeseries=ts2d[0],
+            timeseries_o2=ts2d[1],
+            save_results=False,
+            pixel_masks=level_masks,
+            method=kind,
+            centroids=cen_dict,
+        )
+    return stage1.oneoverfstep_scale(
+        models,
+        baseline_ints=BASELINE,
+        inner_mask_width=40,
+        outer_mask_width=70,
+        background=None,
+        timeseries=ts,
+        save_results=False,
+        pixel_masks=level_masks,
+        method=kind,
+        centroids=cen_dict,
+    )
 
 
 def slopes(model):
@@ -86,8 +111,14 @@ def boxes(model, weights):
 def main() -> None:
     from astropy.io import fits
 
-    uncal, fdir, ts_o, ts_i, method, out = sys.argv[1], Path(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5], \
-        Path(sys.argv[6])
+    uncal, fdir, ts_o, ts_i, method, out = (
+        sys.argv[1],
+        Path(sys.argv[2]),
+        sys.argv[3],
+        sys.argv[4],
+        sys.argv[5],
+        Path(sys.argv[6]),
+    )
     out.mkdir(parents=True, exist_ok=True)
     import os
 
@@ -100,18 +131,32 @@ def main() -> None:
     def before_1f(path):
         models = S.open_ramps([path])
         skip = [s for s in S.STAGE1_STEPS if s not in ("DQInitStep", "SaturationStep", "SuperBiasStep", "RefPixStep")]
-        models = run_stage1(models, mode="NIRISS/SOSS", save_results=False, skip_steps=skip, do_plot=False,
-                            flag_up_ramp=False, rejection_threshold=15, flag_in_time=True, time_rejection_threshold=10)
-        return stage2.BackgroundStep(models, baseline_ints=BASELINE, background_model=str(BACKGROUND),
-                                     output_dir="./").run(save_results=False, do_plot=False)[0]
+        models = run_stage1(
+            models,
+            mode="NIRISS/SOSS",
+            save_results=False,
+            skip_steps=skip,
+            do_plot=False,
+            flag_up_ramp=False,
+            rejection_threshold=15,
+            flag_in_time=True,
+            time_rejection_threshold=10,
+        )
+        return stage2.BackgroundStep(
+            models, baseline_ints=BASELINE, background_model=str(BACKGROUND), output_dir="./"
+        ).run(save_results=False, do_plot=False)[0]
 
     models = before_1f(uncal)
     print(f"steps before 1/f: {time.time() - t0:.0f} s", flush=True)
     m0 = models[0]
     nint, ng, ny, nx = m0.data.shape
     cen = pd.read_csv(CENTROIDS, comment="#")
-    cen_dict = {"xpos": cen["xpos"].to_numpy(), "ypos o1": cen["ypos o1"].to_numpy(),
-                "ypos o2": cen["ypos o2"].to_numpy(), "ypos o3": cen["ypos o3"].to_numpy()}
+    cen_dict = {
+        "xpos": cen["xpos"].to_numpy(),
+        "ypos o1": cen["ypos o1"].to_numpy(),
+        "ypos o2": cen["ypos o2"].to_numpy(),
+        "ypos o3": cen["ypos o3"].to_numpy(),
+    }
     fac = flux_map(fdir, cen, nint, ny, nx)
     ts = {"orig": np.load(ts_o), "syn": np.load(ts_o) * (1 + AMP * (np.load(ts_i) / np.load(ts_o) - 1))}
     inj = os.environ.get("SYNTH_INJ")  # the raw-injected copy in place of the scaled cube (AMP must be 1)
@@ -134,7 +179,10 @@ def main() -> None:
             per.append(np.load(ts_o)[:, None] * f)
         ts2d[name] = per
     flags = [fits.getdata(FLAGS)]
-    weights = {"order1": box_weights(cen["ypos o1"].to_numpy(), ny), "order2": box_weights(cen["ypos o2"].to_numpy(), ny)}
+    weights = {
+        "order1": box_weights(cen["ypos o1"].to_numpy(), ny),
+        "order2": box_weights(cen["ypos o2"].to_numpy(), ny),
+    }
     res = {}
     for name, m in (("orig", m0), ("syn", m1)):
         t1 = time.time()

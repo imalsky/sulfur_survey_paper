@@ -9,16 +9,22 @@ rate = CDS (last minus first group over 3 group times) unless named jwst. Sums o
   A_nodark/B_cds     per-group off-trace median (tool) against the off-trace median of the rate image (compare)
   B_cds/B_jwst       the intent with jwst rates against CDS rates
 """
+
 import sys
 from pathlib import Path
 import numpy as np
+
 V = sys.argv[1]
 src = open("/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/nircam_s1/analyze.py").read()
 sys.argv = [sys.argv[0], "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/nircam_s1/work", V]
-exec(src.split("print(\"pixels without")[0])
+exec(src.split('print("pixels without')[0])
 TG = 0.681
+
+
 def load(v, tag):
     return np.asarray(np.load(W / v / "dump" / f"{tag}_sci.npy", mmap_mode="r")[use])
+
+
 Lo, Lv = load("orig", "06_linearity"), load(V, "06_linearity")
 Jo, Jv = load("orig", "08_jump"), load(V, "08_jump")
 Ro, Rv = _r0, _r1
@@ -39,4 +45,8 @@ for j, c in enumerate(col):
     rj = Ro[:, :, c].astype(np.float64)
     S["B_jwst"] += np.sum(np.where(g, w * (rj[:, inj[j]] - np.nanmedian(rj[:, ref[j]], axis=1)[:, None]), 0))
 k = ["got_jwst", "got_cds", "A_tool", "A_nodark", "B_cds", "B_jwst"]
-print(V, " ".join(f"{a}/{b} {S[a] / S[b]:.6f}" for a, b in zip(k[:-1], k[1:])), f"| product got_jwst/B_jwst {S['got_jwst'] / S['B_jwst']:.6f}")
+print(
+    V,
+    " ".join(f"{a}/{b} {S[a] / S[b]:.6f}" for a, b in zip(k[:-1], k[1:])),
+    f"| product got_jwst/B_jwst {S['got_jwst'] / S['B_jwst']:.6f}",
+)

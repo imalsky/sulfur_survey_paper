@@ -8,6 +8,7 @@ Rows: production (CASCADe pinned, TEATRO screens), M_t200_lin (trim 200, no ramp
 Diagnostics per channel (production vs M_t200_lin): scatter_mult median, and the mean residual (ppm) of the first
 50 kept integrations and of the last 50 before ingress.
 """
+
 import glob
 import sys
 from pathlib import Path
@@ -24,14 +25,41 @@ import compare  # noqa: E402
 compare.MIN_CHAIN_OVER_TAU = 0.0
 PROD = PAPER / "data/inhouse_reductions/HAT-P-12b_MIRI_LRS"
 CAS = PAPER / "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
-RUNS = [(PROD, 7000, [("CASCADe", CAS), ("TEATRO_screen", HERE / "MIRI_LRS_TEATRO_on_ours.csv"),
-                      ("TEATRO_screen_0006", HERE / "MIRI_LRS_TEATRO_0006_on_ours.csv")]),
-        (HERE / "runs/M_t200_lin", 2000, [("CASCADe", CAS), ("TEATRO_screen", HERE / "MIRI_LRS_TEATRO_on_ours.csv"),
-                                          ("TEATRO_screen_0006", HERE / "MIRI_LRS_TEATRO_0006_on_ours.csv")]),
-        (HERE / "runs/T_control", 3000, [("TEATRO_rows", HERE / "MIRI_LRS_TEATRO_rows.csv")])]
-KEYS = ("n_bins", "offset_ppm", "median_abs_resid_sigma", "fraction_beyond_2sigma",
-        "median_error_ratio_ours_over_published", "slope_ppm_per_um", "slope_err_scaled_ppm_per_um",
-        "slope_over_scaled_err", "chi2_per_dof_about_line", "median_scatter_mult", "shortest_chain_over_tau", "pass")
+RUNS = [
+    (
+        PROD,
+        7000,
+        [
+            ("CASCADe", CAS),
+            ("TEATRO_screen", HERE / "MIRI_LRS_TEATRO_on_ours.csv"),
+            ("TEATRO_screen_0006", HERE / "MIRI_LRS_TEATRO_0006_on_ours.csv"),
+        ],
+    ),
+    (
+        HERE / "runs/M_t200_lin",
+        2000,
+        [
+            ("CASCADe", CAS),
+            ("TEATRO_screen", HERE / "MIRI_LRS_TEATRO_on_ours.csv"),
+            ("TEATRO_screen_0006", HERE / "MIRI_LRS_TEATRO_0006_on_ours.csv"),
+        ],
+    ),
+    (HERE / "runs/T_control", 3000, [("TEATRO_rows", HERE / "MIRI_LRS_TEATRO_rows.csv")]),
+]
+KEYS = (
+    "n_bins",
+    "offset_ppm",
+    "median_abs_resid_sigma",
+    "fraction_beyond_2sigma",
+    "median_error_ratio_ours_over_published",
+    "slope_ppm_per_um",
+    "slope_err_scaled_ppm_per_um",
+    "slope_over_scaled_err",
+    "chi2_per_dof_about_line",
+    "median_scatter_mult",
+    "shortest_chain_over_tau",
+    "pass",
+)
 T_INGRESS = 60102.5957151488 - 2.3376 / 48 - 60102.0
 
 
@@ -42,9 +70,15 @@ def residuals(top: Path) -> pd.DataFrame:
         r = np.asarray(t["residuals"]) * 1e6
         tt = np.asarray(t["time"])
         pre = tt < T_INGRESS
-        rows.append({"ch": int(f.rsplit("_ch", 1)[1][:2]), "wave": float(t["wavelength"][0]),
-                     "first50_ppm": np.mean(r[:50]), "last50_pre_ppm": np.mean(r[pre][-50:]),
-                     "rms_ppm": np.std(r)})
+        rows.append(
+            {
+                "ch": int(f.rsplit("_ch", 1)[1][:2]),
+                "wave": float(t["wavelength"][0]),
+                "first50_ppm": np.mean(r[:50]),
+                "last50_pre_ppm": np.mean(r[pre][-50:]),
+                "rms_ppm": np.std(r),
+            }
+        )
     return pd.DataFrame(rows)
 
 
@@ -62,7 +96,9 @@ def main() -> None:
                 continue
             wave, d_pub, e_pub, d_ours, e_ours, resid = g.pop("_plot")
             far = [f"{w:.3f}:{r:+.2f}" for w, r in zip(wave, resid) if abs(r) > 2]
-            out.append({"ours": top.name, "reference": name, **{k: g[k] for k in KEYS}, "bins_beyond_2sigma": " ".join(far)})
+            out.append(
+                {"ours": top.name, "reference": name, **{k: g[k] for k in KEYS}, "bins_beyond_2sigma": " ".join(far)}
+            )
     t = pd.DataFrame(out)
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 30)

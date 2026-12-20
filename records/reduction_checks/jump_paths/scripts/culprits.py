@@ -18,8 +18,13 @@ def load(m):
     d = glob.glob(f"{runs}/{inp}_{m}/s1/S1_*/")[0]
     r = glob.glob(d + "*rateints.fits")[0]
     j = glob.glob(d + "*_jump.fits")[0]
-    return (fits.getdata(r, "SCI"), fits.getdata(r, "DQ"), fits.getdata(j, "GROUPDQ"), fits.getdata(j, "SCI"),
-            fits.getdata(j, "PIXELDQ"))
+    return (
+        fits.getdata(r, "SCI"),
+        fits.getdata(r, "DQ"),
+        fits.getdata(j, "GROUPDQ"),
+        fits.getdata(j, "SCI"),
+        fits.getdata(j, "PIXELDQ"),
+    )
 
 
 A, ad, ag, ar, apdq = load("sc")
@@ -36,11 +41,12 @@ for r, c in pix:
     print(" ints:", ints.tolist())
     d = np.diff(ar[:, :, r, c].astype(float), axis=1)
     print(
-        f" sc rate med/min/max {np.nanmedian(A[:, r, c]):.1f} {np.nanmin(A[:, r, c]):.1f}"
-        f" {np.nanmax(A[:, r, c]):.1f}"
+        f" sc rate med/min/max {np.nanmedian(A[:, r, c]):.1f} {np.nanmin(A[:, r, c]):.1f} {np.nanmax(A[:, r, c]):.1f}"
     )
-    print(f" tp rate med/min/max {np.nanmedian(B[:, r, c]):.1f} {np.nanmin(B[:, r, c]):.1f} {np.nanmax(B[:, r, c]):.1f}"
-          f" NaN ints {int(np.isnan(B[:, r, c]).sum())}")
+    print(
+        f" tp rate med/min/max {np.nanmedian(B[:, r, c]):.1f} {np.nanmin(B[:, r, c]):.1f} {np.nanmax(B[:, r, c]):.1f}"
+        f" NaN ints {int(np.isnan(B[:, r, c]).sum())}"
+    )
     for i in ints[:4]:
         print(
             f"  int {i}: groups {np.round(ar[i, :, r, c], 1)}, diffs {np.round(d[i], 1)}, sc gdq {ag[i, :, r, c]}"

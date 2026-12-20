@@ -23,10 +23,22 @@ PER_OURS = 4.46529976  # targets.toml (pscomppars)
 
 _o = json.load(open(f"{TOP}/orbit.json"))["detectors"]
 # Our production white-light orbits (orbit.json), circular, each detector alone
-OURS_NRS2 = {"t0": _o["nrs2"]["t0_bmjd"], "per": PER_OURS, "a": _o["nrs2"]["a_rs"], "inc": _o["nrs2"]["inc"],
-             "ecc": 0.0, "w": 90.0}
-OURS_NRS1 = {"t0": _o["nrs1"]["t0_bmjd"], "per": PER_OURS, "a": _o["nrs1"]["a_rs"], "inc": _o["nrs1"]["inc"],
-             "ecc": 0.0, "w": 90.0}
+OURS_NRS2 = {
+    "t0": _o["nrs2"]["t0_bmjd"],
+    "per": PER_OURS,
+    "a": _o["nrs2"]["a_rs"],
+    "inc": _o["nrs2"]["inc"],
+    "ecc": 0.0,
+    "w": 90.0,
+}
+OURS_NRS1 = {
+    "t0": _o["nrs1"]["t0_bmjd"],
+    "per": PER_OURS,
+    "a": _o["nrs1"]["a_rs"],
+    "inc": _o["nrs1"]["inc"],
+    "ecc": 0.0,
+    "w": 90.0,
+}
 # Ashtari et al. 2026 Table A1, Eureka! column (joint NRS1+NRS2 white-light fit): P 4.4652934 (fixed, Ment et al.
 # 2018), T0 2460633.22878 BJD_TDB, a/R* 9.975, i 85.728 deg; circular (no e is stated)
 TABLE_A1 = {"t0": 2460633.22878 - 2400000.5, "per": 4.4652934, "a": 9.975, "inc": 85.728, "ecc": 0.0, "w": 90.0}
@@ -43,9 +55,15 @@ def load(det="nrs2"):
     flux, err = d.data.values.copy(), d.err.values.copy()
     flux[d.mask.values] = np.nan
     err[d.mask.values] = np.nan
-    out = {"t": d.time.values.copy(), "flux": flux, "err": err, "wave_low": d.wave_low.values.copy(),
-           "wave_hi": d.wave_hi.values.copy(), "ld_quad": d["exotic-ld_quad"].values.copy(),
-           "ld_quad_white": d["exotic-ld_quad_white"].values.copy()}
+    out = {
+        "t": d.time.values.copy(),
+        "flux": flux,
+        "err": err,
+        "wave_low": d.wave_low.values.copy(),
+        "wave_hi": d.wave_hi.values.copy(),
+        "ld_quad": d["exotic-ld_quad"].values.copy(),
+        "ld_quad_white": d["exotic-ld_quad_white"].values.copy(),
+    }
     d.close()
     return out
 
@@ -57,9 +75,17 @@ def production(det="nrs2"):
         t = pd.read_csv(f).set_index("Parameter")
         ch = int(f.rsplit("_ch", 1)[1].split(".")[0])
         rp, lo, hi = t.loc["rp", "50th"], t.loc["rp", "16th"], t.loc["rp", "84th"]
-        rows.append({"ch": ch, "rp": rp, "d": rp**2 * 1e6, "e": 2 * rp * 0.5 * (hi - lo) * 1e6,
-                     "c0": t.loc["c0", "50th"], "c1": t.loc["c1", "50th"],
-                     "scatter_mult": t.loc["scatter_mult", "50th"]})
+        rows.append(
+            {
+                "ch": ch,
+                "rp": rp,
+                "d": rp**2 * 1e6,
+                "e": 2 * rp * 0.5 * (hi - lo) * 1e6,
+                "c0": t.loc["c0", "50th"],
+                "c1": t.loc["c1", "50th"],
+                "scatter_mult": t.loc["scatter_mult", "50th"],
+            }
+        )
     out = pd.DataFrame(rows).sort_values("ch").reset_index(drop=True)
     edges = np.loadtxt(f"{TOP}/{det}/bins_pub.txt")
     out["wave"] = edges.mean(axis=1)
@@ -73,8 +99,11 @@ def reference(det="NRS2", column="EurTD"):
     if column == "EurTD":
         z = pd.read_csv(f"{PAPER}/data/published_spectra/pass_bar_references/HAT-P-1b/G395H_{det}_Ashtari.csv")
         rp = z["rp/rs"].to_numpy()
-        return (z["wave"].to_numpy(), rp**2 * 1e6,
-                2 * rp * 0.5 * (z["rp/rs_err_low"] + z["rp/rs_err_hih"]).to_numpy() * 1e6)
+        return (
+            z["wave"].to_numpy(),
+            rp**2 * 1e6,
+            2 * rp * 0.5 * (z["rp/rs_err_low"] + z["rp/rs_err_hih"]).to_numpy() * 1e6,
+        )
     rows = []
     for line in open(HERE / "aj_unpacked" / "dbf2.txt"):
         parts = line.split()
@@ -137,8 +166,16 @@ class Fitter:
         def resid(x):
             return (self.f - self.model(dict(zip(names, x)))) / self.e
 
-        r = least_squares(resid, [x0[k] for k in names], bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                          x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=20000)
+        r = least_squares(
+            resid,
+            [x0[k] for k in names],
+            bounds=([lo[k] for k in names], [hi[k] for k in names]),
+            x_scale="jac",
+            xtol=1e-12,
+            ftol=1e-12,
+            gtol=1e-12,
+            max_nfev=20000,
+        )
         v = dict(zip(names, r.x))
         chi2 = float(np.sum(r.fun**2))
         try:
@@ -160,9 +197,18 @@ def bar_slope(wave_mid, d_ours, e_ours, d_pub, e_pub):
     coef, cov = np.polyfit(x, diff, 1, w=1 / sigma, cov="unscaled")
     chi2 = np.sum(((diff - np.polyval(coef, x)) / sigma) ** 2) / (len(x) - 2)
     se = np.sqrt(cov[0, 0] * chi2)
-    return {"offset": off, "slope": coef[0], "slope_err": np.sqrt(cov[0, 0]), "slope_err_scaled": se,
-            "n_sigma": abs(coef[0]) / se, "chi2dof": chi2, "med_abs": np.median(np.abs(diff / sigma)),
-            "frac2": np.mean(np.abs(diff / sigma) > 2), "ratio": np.median(e_ours / e_pub), "diff": diff}
+    return {
+        "offset": off,
+        "slope": coef[0],
+        "slope_err": np.sqrt(cov[0, 0]),
+        "slope_err_scaled": se,
+        "n_sigma": abs(coef[0]) / se,
+        "chi2dof": chi2,
+        "med_abs": np.median(np.abs(diff / sigma)),
+        "frac2": np.mean(np.abs(diff / sigma) > 2),
+        "ratio": np.median(e_ours / e_pub),
+        "diff": diff,
+    }
 
 
 HERE.joinpath("logs").mkdir(exist_ok=True)

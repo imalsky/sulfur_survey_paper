@@ -17,6 +17,7 @@ Writes:
                                 specwcs_0006 map (the CASCADe assumption)
   MIRI_LRS_CASCADe_vs_TEATRO.csv  CASCADe (pinned, unchanged) and TEATRO rebinned on the same rows
 """
+
 import glob
 import sys
 from pathlib import Path
@@ -29,8 +30,11 @@ from astropy.io import fits
 W = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper")
 DEC = 6
 out = Path(sys.argv[1])
-rows_t = [ln.split()[:5] for ln in open(W / "data/published_spectra/raw/HAT-P-12b/HAT_P_12_b_3.10993_6155_2.tbl")
-          if ln.strip() and ln[0] not in "\\|"]
+rows_t = [
+    ln.split()[:5]
+    for ln in open(W / "data/published_spectra/raw/HAT-P-12b/HAT_P_12_b_3.10993_6155_2.tbl")
+    if ln.strip() and ln[0] not in "\\|"
+]
 cen = np.array([float(r[0]) for r in rows_t])
 dep = np.array([float(r[2]) for r in rows_t]) / 100.0
 derr = np.array([float(r[3]) for r in rows_t]) / 100.0
@@ -76,16 +80,29 @@ for i in range(len(cen)):
     if want != got:
         sys.exit(f"bin {i}: rows {sorted(want)} expected, edges hold {sorted(got)}")
     pix_mean = wo[np.isin(xi, list(want))].mean()
-    lines.append(f"{cen[i]:8.4f} um: rows {min(want)}-{max(want)} ({n[i]:2d}), edges {lo[i]:.6f}-{hi[i]:.6f}, "
-                 f"centre row {crow[i]:.1f} -> {wave_at(crow[i]):.5f}, mean of pixel waves {pix_mean:.5f}, "
-                 f"published - row centre {1e3 * (cen[i] - wave_at(crow[i])):+.2f} nm")
+    lines.append(
+        f"{cen[i]:8.4f} um: rows {min(want)}-{max(want)} ({n[i]:2d}), edges {lo[i]:.6f}-{hi[i]:.6f}, "
+        f"centre row {crow[i]:.1f} -> {wave_at(crow[i]):.5f}, mean of pixel waves {pix_mean:.5f}, "
+        f"published - row centre {1e3 * (cen[i] - wave_at(crow[i])):+.2f} nm"
+    )
 print("\n".join(lines))
 rp = np.sqrt(dep)
-t = pd.DataFrame({"wave": 0.5 * (lo + hi), "wave_low": lo, "wave_hig": hi, "rp/rs": rp,
-                  "rp/rs_err_low": derr / (2 * rp), "rp/rs_err_hih": derr / (2 * rp),
-                  "row_first": bot + 0.5, "row_last": top - 0.5, "centre_published": cen})
-t.drop(columns=["row_first", "row_last", "centre_published"]).to_csv(out / "MIRI_LRS_TEATRO_rows.csv",
-                                                                     float_format="%.10g")
+t = pd.DataFrame(
+    {
+        "wave": 0.5 * (lo + hi),
+        "wave_low": lo,
+        "wave_hig": hi,
+        "rp/rs": rp,
+        "rp/rs_err_low": derr / (2 * rp),
+        "rp/rs_err_hih": derr / (2 * rp),
+        "row_first": bot + 0.5,
+        "row_last": top - 0.5,
+        "centre_published": cen,
+    }
+)
+t.drop(columns=["row_first", "row_last", "centre_published"]).to_csv(
+    out / "MIRI_LRS_TEATRO_rows.csv", float_format="%.10g"
+)
 t.to_csv(out / "MIRI_LRS_TEATRO_rows_annotated.csv", float_format="%.10g")
 print(f"{len(t)} TEATRO bins hold whole rows of our map -> MIRI_LRS_TEATRO_rows.csv")
 
@@ -114,15 +131,24 @@ def teatro_row_bin(rs):
 ours = np.atleast_2d(np.loadtxt(W / "data/inhouse_reductions/HAT-P-12b_MIRI_LRS/mirimage/bins_pub.txt"))
 d_r, e_r = rebin(ours[:, 0], ours[:, 1], teatro_row_bin, dep, derr, n.astype(float))
 rp_r = np.sqrt(d_r)
-pd.DataFrame({"wave": ours.mean(1), "wave_low": ours[:, 0], "wave_hig": ours[:, 1], "rp/rs": rp_r,
-              "rp/rs_err_low": e_r / (2 * rp_r), "rp/rs_err_hih": e_r / (2 * rp_r)}).to_csv(
-    out / "MIRI_LRS_TEATRO_on_ours.csv", float_format="%.10g")
+pd.DataFrame(
+    {
+        "wave": ours.mean(1),
+        "wave_low": ours[:, 0],
+        "wave_hig": ours[:, 1],
+        "rp/rs": rp_r,
+        "rp/rs_err_low": e_r / (2 * rp_r),
+        "rp/rs_err_hih": e_r / (2 * rp_r),
+    }
+).to_csv(out / "MIRI_LRS_TEATRO_on_ours.csv", float_format="%.10g")
 
 # Alternative: TEATRO edges taken as midpoints of its centres on the specwcs_0006 map (column 36), as CASCADe was.
-m6 = np.asarray(fits.getdata(W / "records/reduction_checks/baseline_miri/specwcs_0006_map.fits", "WAVELENGTH")[:, 36],
-                float)
-e_mid = np.concatenate([[cen[0] - (cen[1] - cen[0]) / 2], 0.5 * (cen[1:] + cen[:-1]),
-                        [cen[-1] + (cen[-1] - cen[-2]) / 2]])
+m6 = np.asarray(
+    fits.getdata(W / "records/reduction_checks/baseline_miri/specwcs_0006_map.fits", "WAVELENGTH")[:, 36], float
+)
+e_mid = np.concatenate(
+    [[cen[0] - (cen[1] - cen[0]) / 2], 0.5 * (cen[1:] + cen[:-1]), [cen[-1] + (cen[-1] - cen[-2]) / 2]]
+)
 rec_wave = m6[xi]  # 0006 wavelength of each of our rows
 
 
@@ -136,14 +162,30 @@ def teatro0006_bin(rs):
 n6 = np.array([np.sum((rec_wave >= e_mid[i]) & (rec_wave < e_mid[i + 1])) for i in range(len(cen))], float)
 d_6, e_6 = rebin(ours[:, 0], ours[:, 1], teatro0006_bin, dep, derr, n6)
 rp_6 = np.sqrt(d_6)
-pd.DataFrame({"wave": ours.mean(1), "wave_low": ours[:, 0], "wave_hig": ours[:, 1], "rp/rs": rp_6,
-              "rp/rs_err_low": e_6 / (2 * rp_6), "rp/rs_err_hih": e_6 / (2 * rp_6)}).to_csv(
-    out / "MIRI_LRS_TEATRO_0006_on_ours.csv", float_format="%.10g")
+pd.DataFrame(
+    {
+        "wave": ours.mean(1),
+        "wave_low": ours[:, 0],
+        "wave_hig": ours[:, 1],
+        "rp/rs": rp_6,
+        "rp/rs_err_low": e_6 / (2 * rp_6),
+        "rp/rs_err_hih": e_6 / (2 * rp_6),
+    }
+).to_csv(out / "MIRI_LRS_TEATRO_0006_on_ours.csv", float_format="%.10g")
 
 cas = pd.read_csv(W / "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv", index_col=0)
 cas = cas[(cas.wave_low >= ours[0, 0] - 1e-6) & (cas.wave_hig <= ours[-1, 1] + 1e-6)].reset_index(drop=True)
-pd.DataFrame({"wave": cas.wave, "wave_low": cas.wave_low, "wave_hig": cas.wave_hig,
-              "d_cascade": cas["rp/rs"] ** 2, "e_cascade": 2 * cas["rp/rs"] * cas["rp/rs_err_low"],
-              "d_teatro": d_r, "e_teatro": e_r, "d_teatro0006": d_6, "e_teatro0006": e_6}).to_csv(
-    out / "MIRI_LRS_CASCADe_vs_TEATRO.csv", float_format="%.10g")
+pd.DataFrame(
+    {
+        "wave": cas.wave,
+        "wave_low": cas.wave_low,
+        "wave_hig": cas.wave_hig,
+        "d_cascade": cas["rp/rs"] ** 2,
+        "e_cascade": 2 * cas["rp/rs"] * cas["rp/rs_err_low"],
+        "d_teatro": d_r,
+        "e_teatro": e_r,
+        "d_teatro0006": d_6,
+        "e_teatro0006": e_6,
+    }
+).to_csv(out / "MIRI_LRS_CASCADe_vs_TEATRO.csv", float_format="%.10g")
 print("rebinned TEATRO onto our 25 pub bins (rows): MIRI_LRS_TEATRO_on_ours.csv, MIRI_LRS_TEATRO_0006_on_ours.csv")

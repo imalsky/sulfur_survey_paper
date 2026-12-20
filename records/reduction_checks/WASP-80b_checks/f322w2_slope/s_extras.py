@@ -29,26 +29,34 @@ def case(n):
 
 base = case("base")
 d = base.d - prod.d
-print("gate: LSQ base - production depth rms %.2f ppm, mean %+.2f, largest %.2f; LSQ/emcee error median %.3f" % (
-    np.sqrt(np.mean(d**2)), d.mean(), np.abs(d).max(), np.median(base.e / prod.e)))
+print(
+    "gate: LSQ base - production depth rms %.2f ppm, mean %+.2f, largest %.2f; LSQ/emcee error median %.3f"
+    % (np.sqrt(np.mean(d**2)), d.mean(), np.abs(d).max(), np.median(base.e / prod.e))
+)
 
 a = case("all_theirs")
 s = F.bar_slope(w, a.d.to_numpy(), a.e.to_numpy(), d_pub, e_pub)
 print("all theirs, own LSQ errors:", {k: round(float(v), 3) for k, v in s.items()})
 b = case("all_theirs_table1_orbit")
-print("Table 1 - epf orbit inside their recipe: slope %+.2f ppm/um, mean depth %+.1f ppm" % (
-    F.fixed_slope(w, (b.d - a.d).to_numpy(), sig), (b.d - a.d).mean()))
+print(
+    "Table 1 - epf orbit inside their recipe: slope %+.2f ppm/um, mean depth %+.1f ppm"
+    % (F.fixed_slope(w, (b.d - a.d).to_numpy(), sig), (b.d - a.d).mean())
+)
 
 q = case("quad_trend")
 dchi = float((q.chi2 - base.chi2).sum())
-print("quadratic trend: dchi2 %.1f for 100 parameters, BIC change %+.0f (n %d per channel)" % (
-    dchi, dchi + 100 * np.log(base.n.median()), base.n.median()))
+print(
+    "quadratic trend: dchi2 %.1f for 100 parameters, BIC change %+.0f (n %d per channel)"
+    % (dchi, dchi + 100 * np.log(base.n.median()), base.n.median())
+)
 
 q_th, _ = F.their_ld()
 q_ou = F.u_to_q(LC["ld_quad"])
 r = (q_th[:, 0] - q_ou[:, 0]) / q_ou[:, 0]
-print("q1 theirs/ours - 1: min %.3f max %.3f mean %.3f; q2 theirs - ours: min %+.4f max %+.4f" % (
-    r.min(), r.max(), r.mean(), (q_th[:, 1] - q_ou[:, 1]).min(), (q_th[:, 1] - q_ou[:, 1]).max()))
+print(
+    "q1 theirs/ours - 1: min %.3f max %.3f mean %.3f; q2 theirs - ours: min %+.4f max %+.4f"
+    % (r.min(), r.max(), r.mean(), (q_th[:, 1] - q_ou[:, 1]).min(), (q_th[:, 1] - q_ou[:, 1]).max())
+)
 
 print("\nAgainst the Pegasus fiducial (all four statistics; production errors):")
 for n in ("base", "ld_theirs", "all_theirs", "all_theirs_but_ld"):
@@ -70,9 +78,14 @@ i3 = [int(np.flatnonzero(np.isclose(pw, x))[0]) for x in shared]
 i4 = [int(np.flatnonzero(np.isclose(p444[:, 0], x))[0]) for x in shared]
 m3 = np.average(d_peg[i3], weights=1 / e_peg[i3] ** 2)
 m4 = np.average(p444[i4, 2] * 1e6, weights=1 / (p444[i4, 3] * 1e6) ** 2)
-print("\nPegasus overlap 3.89-3.935 um: F322W2 file %.1f ppm, F444W file %.1f ppm, difference %+.1f ppm" % (m3, m4, m3 - m4))
-print("Pegasus F322W2 mean - Eureka F322W2 mean (all 100 bins, weighted): %+.1f ppm" % (
-    np.average(d_peg, weights=1 / e_peg**2) - np.average(eur[:, 2] * 1e6, weights=1 / (eur[:, 3] * 1e6) ** 2)))
+print(
+    "\nPegasus overlap 3.89-3.935 um: F322W2 file %.1f ppm, F444W file %.1f ppm, difference %+.1f ppm"
+    % (m3, m4, m3 - m4)
+)
+print(
+    "Pegasus F322W2 mean - Eureka F322W2 mean (all 100 bins, weighted): %+.1f ppm"
+    % (np.average(d_peg, weights=1 / e_peg**2) - np.average(eur[:, 2] * 1e6, weights=1 / (eur[:, 3] * 1e6) ** 2))
+)
 
 # Per-channel chi-square at the two best shared orbits (logs/orbit_ld.csv)
 o = pd.read_csv(LOG / "orbit_ld.csv").set_index("ld")
@@ -91,6 +104,8 @@ with Pool(8) as pool:
     c_ou = np.array(pool.map(one, [("ours", ch) for ch in range(100)]))
     c_th = np.array(pool.map(one, [("theirs", ch) for ch in range(100)]))
 sm = prod.scatter_mult.to_numpy()
-print("\nshared best orbits: chi2 theirs - ours %+.1f raw, %+.1f scaled by each channel's scatter_mult^2; "
-      "%d of 100 channels prefer theirs" % ((c_th - c_ou).sum(), ((c_th - c_ou) / sm**2).sum(), np.sum(c_th < c_ou)))
+print(
+    "\nshared best orbits: chi2 theirs - ours %+.1f raw, %+.1f scaled by each channel's scatter_mult^2; "
+    "%d of 100 channels prefer theirs" % ((c_th - c_ou).sum(), ((c_th - c_ou) / sm**2).sum(), np.sum(c_th < c_ou))
+)
 print("points per channel %d, total %d" % (base.n.median(), base.n.sum()))

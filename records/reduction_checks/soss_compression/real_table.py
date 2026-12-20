@@ -28,9 +28,11 @@ def main() -> None:
         w, d = spec[det]
         out.loc[m, "delta_depth_ppm"] = np.interp(out.loc[m, "wave_um"], w, d) - white
     m1 = out["detector"] == "order1"
-    print(f"order-1 median depth {white:.1f} ppm; injected departure order 1 {out.loc[m1, 'delta_depth_ppm'].min():.0f} "
-          f"to {out.loc[m1, 'delta_depth_ppm'].max():.0f} ppm, order 2 {out.loc[~m1, 'delta_depth_ppm'].min():.0f} to "
-          f"{out.loc[~m1, 'delta_depth_ppm'].max():.0f} ppm")
+    print(
+        f"order-1 median depth {white:.1f} ppm; injected departure order 1 {out.loc[m1, 'delta_depth_ppm'].min():.0f} "
+        f"to {out.loc[m1, 'delta_depth_ppm'].max():.0f} ppm, order 2 {out.loc[~m1, 'delta_depth_ppm'].min():.0f} to "
+        f"{out.loc[~m1, 'delta_depth_ppm'].max():.0f} ppm"
+    )
     out.to_csv(sys.argv[4], index=False)
 
 

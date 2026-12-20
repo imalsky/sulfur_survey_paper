@@ -6,6 +6,7 @@ Columns: those of the Stage 3 SpecData whose wavelength lies inside the pub bins
 frame per column, median-filtered over 21 columns. Pixels flagged DO_NOT_USE in any integration are left out of all
 integrations. Fit and limb darkening as measure.py's white light.
 """
+
 import glob
 import json
 import sys

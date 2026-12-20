@@ -9,6 +9,7 @@
 
 usage: python refs.py   (reads refs_dyrek_three.csv, refs_welbanks.csv; writes refs_bins.csv)
 """
+
 import h5py
 import numpy as np
 import pandas as pd
@@ -23,15 +24,20 @@ wave = prod.wave.to_numpy()
 D = three.iloc[2:36].reset_index(drop=True)  # 4.91-9.87 um: our channels 0-33 (pin_WASP-107b.log)
 assert np.allclose(D.eureka_ppm.to_numpy(), prod.depth.to_numpy() * 0 + D.eureka_ppm.to_numpy())
 W = welb.iloc[0:33].reset_index(drop=True)  # 5.064-9.872 um: our channels 1-33
-print("Welbanks centres minus Dyrek table centres (um), first and last:",
-      np.round(W.wave.to_numpy() - three.wave.iloc[3:36].to_numpy(), 4)[[0, -1]],
-      "max |diff|", np.abs(W.wave.to_numpy() - three.wave.iloc[3:36].to_numpy()).max().round(4))
+print(
+    "Welbanks centres minus Dyrek table centres (um), first and last:",
+    np.round(W.wave.to_numpy() - three.wave.iloc[3:36].to_numpy(), 4)[[0, -1]],
+    "max |diff|",
+    np.abs(W.wave.to_numpy() - three.wave.iloc[3:36].to_numpy()).max().round(4),
+)
 
 
 def show(name, d1, e1, d2, e2, w):
     b = bar(np.asarray(d1) / 1e6, np.asarray(e1) / 1e6, np.asarray(d2) / 1e6, np.asarray(e2) / 1e6, w)
-    print(f"{name:38s} n {len(w):2d}  median {b['median']:.3f}  frac2 {b['frac2']:.3f}  ratio {b['ratio']:.3f}  "
-          f"offset {b['offset_ppm']:7.1f}  slope {b['slope_ppm_um']:7.2f} ({b['slope_sig']:.2f})")
+    print(
+        f"{name:38s} n {len(w):2d}  median {b['median']:.3f}  frac2 {b['frac2']:.3f}  ratio {b['ratio']:.3f}  "
+        f"offset {b['offset_ppm']:7.1f}  slope {b['slope_ppm_um']:7.2f} ({b['slope_sig']:.2f})"
+    )
     return b
 
 
@@ -52,15 +58,24 @@ b_w = show("ours vs Welbanks (33 bins)", O_d[s], O_e[s], W.depth_ppm, W.err_ppm,
 show("ours vs Dyrek Eureka! (same 33 bins)", O_d[s], O_e[s], D.eureka_ppm[s], D.eureka_err_ppm[s], wave[s])
 mean3 = (D.eureka_ppm + D.cascade_ppm + D.teatro_ppm) / 3
 print("\n-- per bin (ppm): Dyrek Eureka! minus the mean of CASCADe and TEATRO, and our residual against each")
-out = pd.DataFrame({"wave": wave, "ours_resid_eureka": b_e["resid"], "ours_resid_cascade": b_c["resid"],
-                    "ours_resid_teatro": b_t["resid"],
-                    "eureka_minus_ct_ppm": D.eureka_ppm - 0.5 * (D.cascade_ppm + D.teatro_ppm),
-                    "eureka_err": D.eureka_err_ppm, "ours_err": O_e})
+out = pd.DataFrame(
+    {
+        "wave": wave,
+        "ours_resid_eureka": b_e["resid"],
+        "ours_resid_cascade": b_c["resid"],
+        "ours_resid_teatro": b_t["resid"],
+        "eureka_minus_ct_ppm": D.eureka_ppm - 0.5 * (D.cascade_ppm + D.teatro_ppm),
+        "eureka_err": D.eureka_err_ppm,
+        "ours_err": O_e,
+    }
+)
 out["ours_resid_welbanks"] = np.r_[np.nan, b_w["resid"]]
 print(out.to_string(index=False, float_format="%.2f"))
 out.to_csv(HERE / "refs_bins.csv", index=False, float_format="%.4f")
-print(f"\nEureka! minus mean(CASCADe, TEATRO), offset removed: rms {np.std(out.eureka_minus_ct_ppm):.1f} ppm; "
-      f"4.91 um bin {out.eureka_minus_ct_ppm[0] - np.mean(out.eureka_minus_ct_ppm):.0f} ppm about the mean")
+print(
+    f"\nEureka! minus mean(CASCADe, TEATRO), offset removed: rms {np.std(out.eureka_minus_ct_ppm):.1f} ppm; "
+    f"4.91 um bin {out.eureka_minus_ct_ppm[0] - np.mean(out.eureka_minus_ct_ppm):.0f} ppm about the mean"
+)
 
 # 3. rows on the record's map (specwcs_0006, column 36) for the rounded and the implied edges
 rec_map = fits.getdata(PAPER / "records/reduction_checks/baseline_miri/specwcs_0006_map.fits", "WAVELENGTH")[:, 36]

@@ -10,6 +10,7 @@ free limb darkening and white-light orbit), to combine a Stage 1-3 change with h
 
 usage: python mcmc13.py NPROC NAME LCDATA_H5 [MODEL]   (writes mcmc_<NAME>.csv beside this script, then done_<NAME>)
 """
+
 import sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -25,9 +26,17 @@ import mcmc  # noqa: E402  (the trace's model; its import loads the production l
 
 def load(path: str) -> dict:
     s4 = xr.open_dataset(path)
-    return {"time": s4.time.values, "flux": s4.data.values, "err": s4.err.values,
-            "mask": s4.mask.values, "ld": s4["exotic-ld_quad"].values, "ypos": s4.centroid_y.values,
-            "ywidth": s4.centroid_sy.values, "wave_low": s4.wave_low.values, "wave_hi": s4.wave_hi.values}
+    return {
+        "time": s4.time.values,
+        "flux": s4.data.values,
+        "err": s4.err.values,
+        "mask": s4.mask.values,
+        "ld": s4["exotic-ld_quad"].values,
+        "ypos": s4.centroid_y.values,
+        "ywidth": s4.centroid_sy.values,
+        "wave_low": s4.wave_low.values,
+        "wave_hi": s4.wave_hi.values,
+    }
 
 
 def main() -> None:

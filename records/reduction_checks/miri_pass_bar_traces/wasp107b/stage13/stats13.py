@@ -9,6 +9,7 @@ feature amplitude b: ours = a + b * reference with errors in both (published pai
 
 usage: python stats13.py ctrl VARIANT [VARIANT ...]   (prints; writes stats13.csv, stats13_bins.csv)
 """
+
 import sys
 from pathlib import Path
 
@@ -65,12 +66,25 @@ def score(name, scoring, d, e):
     b = bar(d, e, ref.depth, ref.err, wave)
     amp, eamp = slope_b(np.asarray(d) * 1e6, np.asarray(e) * 1e6, D.eureka_ppm.to_numpy(), D.eureka_err_ppm.to_numpy())
     amp3, _ = slope_b(np.asarray(d) * 1e6, np.asarray(e) * 1e6, mean3, mean3_e)
-    ampl, eampl = slope_b_line(np.asarray(d) * 1e6, np.asarray(e) * 1e6, D.eureka_ppm.to_numpy(),
-                               D.eureka_err_ppm.to_numpy(), wave)
-    row = {"variant": name, "scoring": scoring, "median": b["median"], "frac2": b["frac2"], "ratio": b["ratio"],
-           "slope_ppm_um": b["slope_ppm_um"], "slope_sig": b["slope_sig"], "offset_ppm": b["offset_ppm"],
-           "dchi2_quad": quad_sig(b["resid"], wave), "b_eureka": amp, "b_eureka_err": eamp, "b_mean3": amp3,
-           "b_line": ampl, "b_line_err": eampl}
+    ampl, eampl = slope_b_line(
+        np.asarray(d) * 1e6, np.asarray(e) * 1e6, D.eureka_ppm.to_numpy(), D.eureka_err_ppm.to_numpy(), wave
+    )
+    row = {
+        "variant": name,
+        "scoring": scoring,
+        "median": b["median"],
+        "frac2": b["frac2"],
+        "ratio": b["ratio"],
+        "slope_ppm_um": b["slope_ppm_um"],
+        "slope_sig": b["slope_sig"],
+        "offset_ppm": b["offset_ppm"],
+        "dchi2_quad": quad_sig(b["resid"], wave),
+        "b_eureka": amp,
+        "b_eureka_err": eamp,
+        "b_mean3": amp3,
+        "b_line": ampl,
+        "b_line_err": eampl,
+    }
     return row, b["resid"]
 
 
@@ -79,26 +93,38 @@ r, bins["production"] = score("production", "-", prod.depth, prod.err)
 rows.append(r)
 ctrl = pd.read_csv(HERE / f"mcmc_{sys.argv[1]}.csv").sort_values("ch").reset_index(drop=True)
 dc = (ctrl.depth - prod.depth) * 1e6
-print(f"ctrl minus production: depth rms {dc.std():.2f} mean {dc.mean():.2f} max|{dc.abs().max():.2f}| ppm; error ratio "
-      f"median {np.median(ctrl.err / prod.err):.3f}; shortest rp chain {ctrl.chain_over_tau_rp.min():.1f} tau")
+print(
+    f"ctrl minus production: depth rms {dc.std():.2f} mean {dc.mean():.2f} max|{dc.abs().max():.2f}| ppm; error ratio "
+    f"median {np.median(ctrl.err / prod.err):.3f}; shortest rp chain {ctrl.chain_over_tau_rp.min():.1f} tau"
+)
 for v in sys.argv[1:]:
     t = pd.read_csv(HERE / f"mcmc_{v}.csv").sort_values("ch").reset_index(drop=True)
     ch = (t.depth - ctrl.depth) * 1e6
-    for scoring, d, e in (("own", t.depth, t.err),
-                          ("delta", prod.depth + (t.depth - ctrl.depth), prod.err * t.err / ctrl.err)):
+    for scoring, d, e in (
+        ("own", t.depth, t.err),
+        ("delta", prod.depth + (t.depth - ctrl.depth), prod.err * t.err / ctrl.err),
+    ):
         r, bins[f"{v}_{scoring}"] = score(v, scoring, d, e)
-        r.update(rms_change_ppm=float(ch.std()), mean_change_ppm=float(ch.mean()),
-                 err_change=float(np.median(t.err / ctrl.err)), min_chain_tau=float(t.chain_over_tau_rp.min()))
+        r.update(
+            rms_change_ppm=float(ch.std()),
+            mean_change_ppm=float(ch.mean()),
+            err_change=float(np.median(t.err / ctrl.err)),
+            min_chain_tau=float(t.chain_over_tau_rp.min()),
+        )
         rows.append(r)
     # where the change sits: its correlation with the Dyrek-minus-ours difference and with the spectrum itself
     gap = (ref.depth - prod.depth).to_numpy() * 1e6
-    print(f"{v}: change vs (Dyrek - production) corr {np.corrcoef(ch, gap)[0, 1]:+.2f}; change vs Dyrek spectrum corr "
-          f"{np.corrcoef(ch, D.eureka_ppm)[0, 1]:+.2f}; change 5-7 um mean {ch[wave < 7].mean():+.1f}, 7-10 um "
-          f"{ch[wave >= 7].mean():+.1f} ppm")
+    print(
+        f"{v}: change vs (Dyrek - production) corr {np.corrcoef(ch, gap)[0, 1]:+.2f}; change vs Dyrek spectrum corr "
+        f"{np.corrcoef(ch, D.eureka_ppm)[0, 1]:+.2f}; change 5-7 um mean {ch[wave < 7].mean():+.1f}, 7-10 um "
+        f"{ch[wave >= 7].mean():+.1f} ppm"
+    )
 for name in ("cascade", "teatro"):
     y, ey = D[f"{name}_ppm"].to_numpy(), D[f"{name}_err_ppm"].to_numpy()
-    print(f"published {name} on Eureka!: b {slope_b(y, ey, D.eureka_ppm.to_numpy(), D.eureka_err_ppm.to_numpy())[0]:.3f}, "
-          f"b_line {slope_b_line(y, ey, D.eureka_ppm.to_numpy(), D.eureka_err_ppm.to_numpy(), wave)[0]:.3f}")
+    print(
+        f"published {name} on Eureka!: b {slope_b(y, ey, D.eureka_ppm.to_numpy(), D.eureka_err_ppm.to_numpy())[0]:.3f}, "
+        f"b_line {slope_b_line(y, ey, D.eureka_ppm.to_numpy(), D.eureka_err_ppm.to_numpy(), wave)[0]:.3f}"
+    )
 out = pd.DataFrame(rows)
 pd.set_option("display.width", 250)
 print(out.to_string(index=False, float_format="%.3f"))

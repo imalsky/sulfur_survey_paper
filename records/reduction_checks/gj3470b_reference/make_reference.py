@@ -19,7 +19,7 @@ def read_mrt(path: Path) -> np.ndarray:
     """Rows of (lower um, upper um, depth ppm, error ppm): every line after the last dashed separator."""
     lines = path.read_text().splitlines()
     last_rule = max(i for i, line in enumerate(lines) if line.startswith("-----"))
-    rows = np.array([[float(v) for v in line.split()] for line in lines[last_rule + 1:] if line.strip()])
+    rows = np.array([[float(v) for v in line.split()] for line in lines[last_rule + 1 :] if line.strip()])
     if rows.ndim != 2 or rows.shape[1] != 4:
         raise ValueError(f"{path}: expected four columns per row, got shape {rows.shape}")
     return rows
@@ -36,8 +36,16 @@ def main() -> None:
             raise ValueError(f"{name}: non-positive depth or error")
         rp = np.sqrt(depth)
         rp_err = err / (2 * rp)
-        pd.DataFrame({"wave": 0.5 * (lo + hi), "wave_low": lo, "wave_hig": hi, "rp/rs": rp,
-                      "rp/rs_err_low": rp_err, "rp/rs_err_hih": rp_err}).to_csv(out / f"{band}_R100.csv")
+        pd.DataFrame(
+            {
+                "wave": 0.5 * (lo + hi),
+                "wave_low": lo,
+                "wave_hig": hi,
+                "rp/rs": rp,
+                "rp/rs_err_low": rp_err,
+                "rp/rs_err_hih": rp_err,
+            }
+        ).to_csv(out / f"{band}_R100.csv")
         print(f"{band}: {len(lo)} bins, {lo.min():.3f}-{hi.max():.3f} um")
 
 

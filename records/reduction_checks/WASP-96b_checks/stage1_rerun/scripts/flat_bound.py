@@ -3,6 +3,7 @@ multiplied by a static random factor 1 + e, e ~ N(0, SIGMA), for several draws, 
 
 usage: flat_bound.py VARIANT_TOPDIR SIGMA NDRAW
 """
+
 import glob
 import json
 import sys
@@ -41,5 +42,7 @@ dd = []
 for _ in range(ndraw):
     w = 1.0 + sigma * rng.standard_normal(sel.shape)
     dd.append(M.fit(time, np.where(sel[None], sci * w[None], 0.0).sum(axis=(1, 2)), z, u) - d0)
-print(f"unweighted {d0:.1f}; static pixel factors sigma {sigma}: change mean {np.mean(dd):+.2f}, rms {np.std(dd):.2f}, "
-      f"max abs {np.max(np.abs(dd)):.2f} ppm over {ndraw} draws")
+print(
+    f"unweighted {d0:.1f}; static pixel factors sigma {sigma}: change mean {np.mean(dd):+.2f}, rms {np.std(dd):.2f}, "
+    f"max abs {np.max(np.abs(dd)):.2f} ppm over {ndraw} draws"
+)

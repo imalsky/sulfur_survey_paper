@@ -16,6 +16,7 @@ CHANGE is one of:
   spots     fleck_tr with their three spots fixed (their EPF:39-49), spotcon free N(0.765, 0.2), spotnpts 300,
             and our two spot-window clips dropped (the start trim stays)
 """
+
 import re
 import shutil
 import sys
@@ -28,8 +29,10 @@ PAPER = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper")
 PROD = PAPER / "data/inhouse_reductions/WASP-80b_MIRI_LRS"
 HERE = PAPER / "scratch/par/w80_miri/runs"
 LABEL = "wasp80b_miri_lrs_mirimage"
-REC = PAPER / ("data/published_spectra/raw/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/"
-               "final_EurekaResults/LRS_ECFs")
+REC = PAPER / (
+    "data/published_spectra/raw/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/"
+    "final_EurekaResults/LRS_ECFs"
+)
 THEIR_P, THEIR_T0 = 3.06785192079346, 56486.92500202
 TIME_OFFSET = 59846.0
 SPOTS = """
@@ -98,12 +101,10 @@ def main() -> None:
                 clips[0] = [0, 800]
             elif c == "centroid":
                 funcs += ["ypos", "ywidth"]
-                epf += ("\nypos         0.0     'free'   0.0   0.1   N\n"
-                        "ywidth       0.0     'free'   0.0   0.1   N\n")
+                epf += "\nypos         0.0     'free'   0.0   0.1   N\nywidth       0.0     'free'   0.0   0.1   N\n"
             elif c == "gp":
                 funcs += ["GP"]
-                epf += ("\nA            -15     'free'   -22   -8   U\n"
-                        "m            -1      'free'   -8    0    U\n")
+                epf += "\nA            -15     'free'   -22   -8   U\nm            -1      'free'   -8    0    U\n"
             elif c == "orbit":
                 n = round((TIME_OFFSET + 0.2228 - THEIR_T0) / THEIR_P)
                 t0 = THEIR_T0 + n * THEIR_P - TIME_OFFSET

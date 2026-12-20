@@ -7,6 +7,7 @@ integration, or NaN, left out of every integration) and fitted with the paper's 
 Stagger limb darkening (measure.py). Prints each row's depth and its share of the flux. With a second run, prints
 the depth difference B - A per row as well.
 """
+
 import glob
 import sys
 

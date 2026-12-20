@@ -18,7 +18,7 @@ import fitlib as F  # noqa: E402
 OUT = Path(__file__).resolve().parent / "logs"
 LC = F.load()
 NCH = len(LC["wave_low"])
-U_THEIRS = F.q_to_u(F.their_ld_file())   # the file as Kipping q (their epf: limb_dark kipping2013)
+U_THEIRS = F.q_to_u(F.their_ld_file())  # the file as Kipping q (their epf: limb_dark kipping2013)
 U_OURS = LC["ld_quad"]
 
 
@@ -33,8 +33,9 @@ def their_s4_clip():
     raw = F.load(keep_clipped=True)
     good = np.zeros_like(raw["flux"], bool)
     for ch in range(NCH):
-        _, out, _ = clip_outliers(raw["flux"][ch], _Log(), 0.0, sigma=4, box_width=20, maxiters=20,
-                                  boundary="fill", fill_value="mask")
+        _, out, _ = clip_outliers(
+            raw["flux"][ch], _Log(), 0.0, sigma=4, box_width=20, maxiters=20, boundary="fill", fill_value="mask"
+        )
         good[ch] = ~out & np.isfinite(raw["flux"][ch])
     return raw, good
 
@@ -84,8 +85,10 @@ def one(args):
     else:
         f = F.Fitter(LC, ch, u, **c)
     v = f.fit(fit_q=fit_q)
-    return {"ch": ch, **{k: v.get(k, np.nan) for k in ("rp", "rp_err", "c0", "c1", "c2", "ypos", "ywidth", "q1",
-                                                         "q2", "chi2", "n")}}
+    return {
+        "ch": ch,
+        **{k: v.get(k, np.nan) for k in ("rp", "rp_err", "c0", "c1", "c2", "ypos", "ywidth", "q1", "q2", "chi2", "n")},
+    }
 
 
 if __name__ == "__main__":

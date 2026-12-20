@@ -3,6 +3,7 @@ improve, or only change shape? Reads stats13_bins.csv ('own' columns).
 
 usage: python resid_power.py   (prints)
 """
+
 from pathlib import Path
 
 import numpy as np

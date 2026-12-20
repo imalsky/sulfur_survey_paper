@@ -32,13 +32,16 @@ rows = {
     "baseline, r1 fixed": fit_all(lc, fitkw=fx),
     "Stagger u1 fixed, u2 free, r1 fixed": fit_all(lc, u=u_stag, fitkw=dict(fit_u2=True, **fx)),
     "orbit Zhang, r1 fixed": fit_all(lc, orbit=ORB_Z, fitkw=fx),
-    "Zhang all, r1 fixed": fit_all(lpz, u=u_stag, orbit=ORB_Z, additive=True, xpos=lpz["xpos"], ypos=lpz["ypos"],
-                                   fitkw=dict(fit_u2=True, **fx)),
+    "Zhang all, r1 fixed": fit_all(
+        lpz, u=u_stag, orbit=ORB_Z, additive=True, xpos=lpz["xpos"], ypos=lpz["ypos"], fitkw=dict(fit_u2=True, **fx)
+    ),
 }
 d_ref = rows["baseline, r1 fixed"].depth.to_numpy()
 sig = np.hypot(e0, ep)
 for name, r in rows.items():
     d = r.depth.to_numpy()
     s = bar(wave, d, e0, dp, ep)
-    print(f"{name:40s} change from baseline (r1 fixed) {fixed_slope(wave, d - d_ref, sig):+6.2f} ppm/um; bar slope "
-          f"{s['slope']:+6.1f} +- {s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f}), median {s['med_abs']:.3f}")
+    print(
+        f"{name:40s} change from baseline (r1 fixed) {fixed_slope(wave, d - d_ref, sig):+6.2f} ppm/um; bar slope "
+        f"{s['slope']:+6.1f} +- {s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f}), median {s['med_abs']:.3f}"
+    )

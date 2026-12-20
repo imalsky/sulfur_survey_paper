@@ -323,8 +323,9 @@ def main() -> None:
     )
     write_reference(
         uniform_grid_rows(
-            archive_rows(tbl("WASP-107b", "WASP_107_b_3.12045_5285_1.tbl")), W107_MIRI_CENTRE_ROUNDING_UM,
-            "WASP-107b MIRI LRS"
+            archive_rows(tbl("WASP-107b", "WASP_107_b_3.12045_5285_1.tbl")),
+            W107_MIRI_CENTRE_ROUNDING_UM,
+            "WASP-107b MIRI LRS",
         ),
         "edges",
         out / "WASP-107b/MIRI_LRS_Dyrek.csv",

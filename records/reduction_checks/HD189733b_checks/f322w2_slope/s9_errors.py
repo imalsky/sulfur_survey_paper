@@ -26,15 +26,23 @@ dp, ep = base.d_pub.to_numpy(), base.e_pub.to_numpy()
 lc = load()
 
 s = bar(wave, base.d_emcee.to_numpy(), e0, dp, ep)
-print("production: median |resid| %.3f; after removing the fitted line %.3f; fraction > 2 sigma %.3f"
-      % (s["med_abs"], s["med_abs_after_line"], s["frac2"]))
+print(
+    "production: median |resid| %.3f; after removing the fitted line %.3f; fraction > 2 sigma %.3f"
+    % (s["med_abs"], s["med_abs_after_line"], s["frac2"])
+)
 sm = base.scatter_mult.to_numpy()
-print("median error ratio ours / Zhang: emcee %.3f; emcee / scatter_mult %.3f; LSQ scaled %.3f; LSQ unscaled %.3f"
-      % (np.median(e0 / ep), np.median(e0 / sm / ep), np.median(base.e_lsq / ep), np.median(base.e_lsq_unscaled / ep)))
-print("scatter_mult: median %.3f (%.3f-%.3f); sqrt(LSQ reduced chi2): median %.3f"
-      % (np.median(sm), sm.min(), sm.max(), np.median(np.sqrt(base.redchi))))
-print("Zhang's errors imply a per-point scatter of %.2f x our photon noise if both fits weigh the same points"
-      % np.median(np.median(sm) / (e0 / ep)))
+print(
+    "median error ratio ours / Zhang: emcee %.3f; emcee / scatter_mult %.3f; LSQ scaled %.3f; LSQ unscaled %.3f"
+    % (np.median(e0 / ep), np.median(e0 / sm / ep), np.median(base.e_lsq / ep), np.median(base.e_lsq_unscaled / ep))
+)
+print(
+    "scatter_mult: median %.3f (%.3f-%.3f); sqrt(LSQ reduced chi2): median %.3f"
+    % (np.median(sm), sm.min(), sm.max(), np.median(np.sqrt(base.redchi)))
+)
+print(
+    "Zhang's errors imply a per-point scatter of %.2f x our photon noise if both fits weigh the same points"
+    % np.median(np.median(sm) / (e0 / ep))
+)
 
 
 def resid_one(i):
@@ -75,18 +83,35 @@ for i in range(n):
     rows.append(out_i)
 tab = pd.DataFrame(rows)
 print(tab.round(3).to_string())
-print("median rms/err: before %.3f, after all-channel common mode %.3f, after amplifier common mode %.3f"
-      % (tab.rms_over_err.median(), tab.rms_after_all_over_err.median(), tab.rms_after_amp_over_err.median()))
+print(
+    "median rms/err: before %.3f, after all-channel common mode %.3f, after amplifier common mode %.3f"
+    % (tab.rms_over_err.median(), tab.rms_after_all_over_err.median(), tab.rms_after_amp_over_err.median())
+)
 wr = np.sum(W[:, None] * R, 0) / np.sum(W)
-print("weighted mean residual of all channels: rms %.0f ppm against %.0f ppm if independent"
-      % (np.std(wr) * 1e6, 1e6 / np.sqrt(np.sum(W))))
+print(
+    "weighted mean residual of all channels: rms %.0f ppm against %.0f ppm if independent"
+    % (np.std(wr) * 1e6, 1e6 / np.sqrt(np.sum(W)))
+)
 
-for name, cm in (("all-channel common mode (leave-one-out)", cm_all), ("amplifier common mode (leave-one-out)",
-                                                                        cm_amp)):
+for name, cm in (
+    ("all-channel common mode (leave-one-out)", cm_all),
+    ("amplifier common mode (leave-one-out)", cm_amp),
+):
     r = fit_all(lc, common=cm)
     d, e = r.depth.to_numpy(), r.depth_err.to_numpy()
     s2 = bar(wave, d, e, dp, ep)
-    print(line(name, wave, d, d0, e0, dp, ep, f"; own errors: ratio to Zhang {np.median(e / ep):.3f}, slope "
-               f"{s2['slope']:+.1f} +- {s2['slope_err_scaled']:.1f} ({s2['n_sigma']:.2f}), median {s2['med_abs']:.3f}"),
-          flush=True)
+    print(
+        line(
+            name,
+            wave,
+            d,
+            d0,
+            e0,
+            dp,
+            ep,
+            f"; own errors: ratio to Zhang {np.median(e / ep):.3f}, slope "
+            f"{s2['slope']:+.1f} +- {s2['slope_err_scaled']:.1f} ({s2['n_sigma']:.2f}), median {s2['med_abs']:.3f}",
+        ),
+        flush=True,
+    )
 tab.to_csv(f"{LOGS}/s9_errors.csv", index=False)

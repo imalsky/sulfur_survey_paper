@@ -7,6 +7,7 @@ Error as compare.py reads it: half the 16th-84th range of rp, times 2 rp. Writes
 
 usage: python -E -s ld_posterior.py [all]   ('all': every channel, 8 processes, ld_posterior_all.log)
 """
+
 import sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -57,9 +58,15 @@ def run(job):
         tau = float(np.max(sampler.get_autocorr_time(discard=NBURN, quiet=True)))
     except Exception:  # noqa: BLE001
         tau = float("nan")
-    out = {"ch": ch, "free": free, "rp": p50, "e_ppm": 2 * p50 * 0.5 * (p84 - p16) * 1e6,
-           "lsq_e_ppm": 2 * start["rp"] * start["rp_err"] * 1e6, "sm": float(np.median(chain[:, 3])),
-           "chain_over_tau": (NSTEP - NBURN) / tau}
+    out = {
+        "ch": ch,
+        "free": free,
+        "rp": p50,
+        "e_ppm": 2 * p50 * 0.5 * (p84 - p16) * 1e6,
+        "lsq_e_ppm": 2 * start["rp"] * start["rp_err"] * 1e6,
+        "sm": float(np.median(chain[:, 3])),
+        "chain_over_tau": (NSTEP - NBURN) / tau,
+    }
     if free:
         out["q1"] = np.percentile(chain[:, 4], [16, 50, 84]).tolist()
         out["q2"] = np.percentile(chain[:, 5], [16, 50, 84]).tolist()
@@ -81,8 +88,9 @@ def main():
             f"{a['e_ppm']:.2f} (lsq {a['lsq_e_ppm']:.2f}, chain/tau {a['chain_over_tau']:.0f}), free LD {b['e_ppm']:.2f} "
             f"(lsq {b['lsq_e_ppm']:.2f}, chain/tau {b['chain_over_tau']:.0f}); free/fixed {b['e_ppm'] / a['e_ppm']:.3f}; "
             f"ratio to published: fixed {a['e_ppm'] / e_pub[ch]:.3f}, free {b['e_ppm'] / e_pub[ch]:.3f}; "
-            f"free-LD rp shift {(b['rp']**2 - a['rp']**2) * 1e6:+.1f} ppm; q1 {np.round(b['q1'], 3).tolist()} "
-            f"q2 {np.round(b['q2'], 3).tolist()}")
+            f"free-LD rp shift {(b['rp'] ** 2 - a['rp'] ** 2) * 1e6:+.1f} ppm; q1 {np.round(b['q1'], 3).tolist()} "
+            f"q2 {np.round(b['q2'], 3).tolist()}"
+        )
     (HERE / ("ld_posterior_all.log" if ALL else "ld_posterior.log")).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

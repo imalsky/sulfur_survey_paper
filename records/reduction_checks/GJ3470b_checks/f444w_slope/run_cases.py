@@ -19,8 +19,8 @@ OUT = Path(__file__).resolve().parent / "logs"
 LC = F.load()
 NCH = len(LC["wave_low"])
 FILE = F.their_ld_file()
-U_THEIRS = F.q_to_u(FILE)          # the file as Kipping q (their epf: limb_dark kipping2013)
-U_FILE_AS_U = FILE.copy()          # the file read as quadratic u directly (a what-if)
+U_THEIRS = F.q_to_u(FILE)  # the file as Kipping q (their epf: limb_dark kipping2013)
+U_FILE_AS_U = FILE.copy()  # the file read as quadratic u directly (a what-if)
 U_OURS = LC["ld_quad"]
 
 # Their fit as the text states it (Pegasus, the fiducial: Table 2 orbit, fixed ATLAS9 LD, linear trend; no trim
@@ -71,8 +71,10 @@ def one(args):
     fit_q = c.pop("fit_q", False)
     f = F.Fitter(LC, ch, u, **c)
     v = f.fit(fit_q=fit_q)
-    return {"ch": ch, **{k: v.get(k, np.nan) for k in ("rp", "rp_err", "c0", "c1", "ypos", "ywidth", "q1", "q2",
-                                                         "chi2", "n")}}
+    return {
+        "ch": ch,
+        **{k: v.get(k, np.nan) for k in ("rp", "rp_err", "c0", "c1", "ypos", "ywidth", "q1", "q2", "chi2", "n")},
+    }
 
 
 if __name__ == "__main__":

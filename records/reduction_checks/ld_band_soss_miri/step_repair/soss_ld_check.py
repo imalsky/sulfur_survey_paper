@@ -64,8 +64,9 @@ def fit(sld, i_mu):
 
 def custom(w, mus, it, direc):
     """An ExoTiC-LD model from given wavelengths (A), angles and intensities."""
-    return StellarLimbDarkening(ld_data_path=direc, ld_model="custom", custom_wavelengths=w, custom_mus=mus,
-                                custom_stellar_model=it)
+    return StellarLimbDarkening(
+        ld_data_path=direc, ld_model="custom", custom_wavelengths=w, custom_mus=mus, custom_stellar_model=it
+    )
 
 
 def window(s, target):
@@ -192,8 +193,23 @@ def run_case(case):
     host = custom(w, mus, it, direc)
     s_full = custom(sw, smu, si, direc)
     s_avgm = custom(s_avg_rows, smu, s_avg, direc)
-    co = {k: [] for k in ("N", "N_tp", "FIX", "FIX_tp", "T_step", "T_lin", "STG", "STGAVG_N", "STGAVG_FIX",
-                          "STGAVG_STEP", "MNODE", "MNODE_STGmu")}
+    co = {
+        k: []
+        for k in (
+            "N",
+            "N_tp",
+            "FIX",
+            "FIX_tp",
+            "T_step",
+            "T_lin",
+            "STG",
+            "STGAVG_N",
+            "STGAVG_FIX",
+            "STGAVG_STEP",
+            "MNODE",
+            "MNODE_STGmu",
+        )
+    }
     mps_mu_subset = np.array([np.argmin(np.abs(mus - m)) for m in smu])
     for a, b in zip(la, ha):
         ld_patch.revert()
@@ -220,12 +236,20 @@ def run_case(case):
     sig, clamp = sigmas(s, lo, hi, grid, det)
     own = inhouse_sigma(target, det, lo, hi) if grid == "sci" else np.full(lo.size, np.nan)
     pairs = {  # name: (truth, test)
-        "N_vs_Tstep": ("T_step", "N"), "N_vs_Tlin": ("T_lin", "N"), "Ntp_vs_Tstep": ("T_step", "N_tp"),
-        "Ntp_vs_Tlin": ("T_lin", "N_tp"), "FIX_vs_Tstep": ("T_step", "FIX"), "FIX_vs_Tlin": ("T_lin", "FIX"),
-        "FIXtp_vs_Tlin": ("T_lin", "FIX_tp"), "Tlin_vs_Tstep": ("T_step", "T_lin"),
-        "stgavgN_vs_STG": ("STG", "STGAVG_N"), "stgavgFIX_vs_STG": ("STG", "STGAVG_FIX"),
-        "stgavgSTEP_vs_STG": ("STG", "STGAVG_STEP"), "grid_MNODE_vs_STG": ("STG", "MNODE"),
-        "grid_mu_MNODEatSTGmu_vs_MNODE": ("MNODE", "MNODE_STGmu"), "teff_Tstep_vs_MNODE": ("MNODE", "T_step"),
+        "N_vs_Tstep": ("T_step", "N"),
+        "N_vs_Tlin": ("T_lin", "N"),
+        "Ntp_vs_Tstep": ("T_step", "N_tp"),
+        "Ntp_vs_Tlin": ("T_lin", "N_tp"),
+        "FIX_vs_Tstep": ("T_step", "FIX"),
+        "FIX_vs_Tlin": ("T_lin", "FIX"),
+        "FIXtp_vs_Tlin": ("T_lin", "FIX_tp"),
+        "Tlin_vs_Tstep": ("T_step", "T_lin"),
+        "stgavgN_vs_STG": ("STG", "STGAVG_N"),
+        "stgavgFIX_vs_STG": ("STG", "STGAVG_FIX"),
+        "stgavgSTEP_vs_STG": ("STG", "STGAVG_STEP"),
+        "grid_MNODE_vs_STG": ("STG", "MNODE"),
+        "grid_mu_MNODEatSTGmu_vs_MNODE": ("MNODE", "MNODE_STGmu"),
+        "teff_Tstep_vs_MNODE": ("MNODE", "T_step"),
         "host_Tstep_vs_STG": ("STG", "T_step"),
     }
     rows = []
@@ -239,14 +263,31 @@ def run_case(case):
     for a, b in zip(la, ha):
         ts, ws = tw[(tw > a) & (tw < b)], w[(w > a) & (w < b)]
         if ts.size < 2 or ws.size < 2:
-            frac.append(np.nan if ts.size < 2 and ws.size < 2 else
-                        ((ts[-1] - ts[0]) if ts.size >= 2 else (ws[-1] - ws[0])) / (b - a))
+            frac.append(
+                np.nan
+                if ts.size < 2 and ws.size < 2
+                else ((ts[-1] - ts[0]) if ts.size >= 2 else (ws[-1] - ws[0])) / (b - a)
+            )
         else:
             frac.append(max(0.0, min(ts[-1], ws[-1]) - max(ts[0], ws[0])) / (b - a))
     for i in range(lo.size):
-        r = dict(mode=s["mode"], target=target, det=det, grid=grid, lo_um=lo[i], hi_um=hi[i], n_tp=n_tp[i],
-                 n_rows=n_rows[i], frac_used=frac[i], sigma_pub_ppm=sig[i], sigma_clamped=bool(clamp[i]),
-                 sigma_inhouse_ppm=own[i], node=str(node_star), win0=win[0], win1=win[1])
+        r = dict(
+            mode=s["mode"],
+            target=target,
+            det=det,
+            grid=grid,
+            lo_um=lo[i],
+            hi_um=hi[i],
+            n_tp=n_tp[i],
+            n_rows=n_rows[i],
+            frac_used=frac[i],
+            sigma_pub_ppm=sig[i],
+            sigma_clamped=bool(clamp[i]),
+            sigma_inhouse_ppm=own[i],
+            node=str(node_star),
+            win0=win[0],
+            win1=win[1],
+        )
         r.update({k: v[i] for k, v in res.items()})
         r.update({f"u1_{k}": co[k][i, 0] for k in ("N", "T_step", "T_lin", "FIX", "STG")})
         r.update({f"u2_{k}": co[k][i, 1] for k in ("N", "T_step", "T_lin", "FIX", "STG")})

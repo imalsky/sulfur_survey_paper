@@ -27,8 +27,10 @@ print("case: slope +- unscaled (n) / scaled (n)")
 for n in ("base", "ld_theirs", "pegasus_all", "eureka_all", "pegasus_no_trim", "ld_free"):
     c = pd.read_csv(OUT / f"case_{n}.csv")
     s = F.bar_slope(wave, c.d.to_numpy(), e_prod, d_pub, e_pub)
-    print(f"  {n:16s} {s['slope']:+6.1f} +- {s['slope_err']:.1f} ({abs(s['slope']) / s['slope_err']:.2f}) / "
-          f"{s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f})")
+    print(
+        f"  {n:16s} {s['slope']:+6.1f} +- {s['slope_err']:.1f} ({abs(s['slope']) / s['slope_err']:.2f}) / "
+        f"{s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f})"
+    )
 m = np.ones(N, bool)
 m[[0, 1, 2]] = False
 m[63:] = False
@@ -38,8 +40,10 @@ for n in ("base", "ld_theirs", "pegasus_all"):
     print(f"  {n:16s} bins 3-62 only: {s['slope']:+6.1f} +- {s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f})")
 
 t = lc["t"]
-print(f"\nintegration of BMJD 59886.99403 (orbit.json residual_step, 3.3 sigma): "
-      f"{np.argmin(np.abs(t - 59886.99403282998))}; cadence {np.median(np.diff(t)) * 86400:.2f} s")
+print(
+    f"\nintegration of BMJD 59886.99403 (orbit.json residual_step, 3.3 sigma): "
+    f"{np.argmin(np.abs(t - 59886.99403282998))}; cadence {np.median(np.diff(t)) * 86400:.2f} s"
+)
 o = F.OURS_ORBIT
 t14 = 1.8984 / 24
 ing = np.searchsorted(t, o["t0"] - t14 / 2)
@@ -58,8 +62,8 @@ for ch in range(N):
 print("\nmean residual of the base fit (ppm), extrapolated to the trimmed start; blocks of 8 bins:")
 print("  block          0-89    90-149  150-377  in-transit  post")
 for k in range(N // 8):
-    r = np.nanmean(res[8 * k:8 * k + 8], axis=0)
-    seg = [r[0:90], r[90:150], r[150:ing], r[ing:ing + 270], r[ing + 270:]]
+    r = np.nanmean(res[8 * k : 8 * k + 8], axis=0)
+    seg = [r[0:90], r[90:150], r[150:ing], r[ing : ing + 270], r[ing + 270 :]]
     print(f"  {wave[8 * k]:.3f}-{wave[8 * k + 7]:.3f}  " + "  ".join(f"{1e6 * np.nanmean(s):+7.0f}" for s in seg))
 x = wave - wave.mean()
 for n in ("base", "trim_theirs_150", "trim_200", "trim_none"):

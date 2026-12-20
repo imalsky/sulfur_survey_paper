@@ -7,6 +7,7 @@ the time-averaging (beta) factor of the residuals. Writes decompose.csv and deco
 
 usage: python -E -s decompose.py
 """
+
 import sys
 from pathlib import Path
 
@@ -39,8 +40,9 @@ def columns_per_bin(lc):
     with h5py.File(spec, "r") as h:
         w = h["wave_1d"][:]
         good = np.logical_not(h["optmask"][:].astype(bool))
-    return np.array([np.median(good[:, (w >= lo) & (w < hi)].sum(axis=1))
-                     for lo, hi in zip(lc["wave_low"], lc["wave_hi"])])
+    return np.array(
+        [np.median(good[:, (w >= lo) & (w < hi)].sum(axis=1)) for lo, hi in zip(lc["wave_low"], lc["wave_hi"])]
+    )
 
 
 def main():
@@ -67,18 +69,37 @@ def main():
         bfree, _ = beta(b["resid"])
         rp = a["rp"]
         to_ppm = 2 * rp * 1e6
-        rows.append({
-            "ch": ch, "wave": 0.5 * (lc["wave_low"][ch] + lc["wave_hi"][ch]),
-            "e_prod": prod.loc[ch, "e_ppm"], "e_pub": e_pub[ch], "ratio_prod": prod.loc[ch, "e_ppm"] / e_pub[ch],
-            "sm_prod": prod.loc[ch, "scatter_mult"],
-            "photon_ppm": photon * 1e6, "eureka_err_ppm": eureka_err * 1e6, "rms_ppm": rms * 1e6,
-            "ncol": ncol[ch], "rms_over_photon": rms / photon, "eureka_err_over_photon": eureka_err / photon,
-            "rms_over_eureka_err": rms / eureka_err, "beta_max_freeLD": bfree, "sky_over_flux": float(np.nanmedian(np.abs(sky) / flux)),
-            "lsq_fixed_ours": a["rp_err"] * to_ppm, "lsq_freeLD_ours": b["rp_err"] * to_ppm,
-            "lsq_fixed_xue": c["rp_err"] * to_ppm, "lsq_freeLD_xue": dd["rp_err"] * to_ppm,
-            "q1": b["q1"], "q2": b["q2"], "q1_xue": dd["q1"], "q2_xue": dd["q2"],
-            "n_ours": a["n"], "n_xue": c["n"], "beta_max": bmax, **{f"beta_{n}": v for n, v in zip(BETA_BINS, ball)},
-        })
+        rows.append(
+            {
+                "ch": ch,
+                "wave": 0.5 * (lc["wave_low"][ch] + lc["wave_hi"][ch]),
+                "e_prod": prod.loc[ch, "e_ppm"],
+                "e_pub": e_pub[ch],
+                "ratio_prod": prod.loc[ch, "e_ppm"] / e_pub[ch],
+                "sm_prod": prod.loc[ch, "scatter_mult"],
+                "photon_ppm": photon * 1e6,
+                "eureka_err_ppm": eureka_err * 1e6,
+                "rms_ppm": rms * 1e6,
+                "ncol": ncol[ch],
+                "rms_over_photon": rms / photon,
+                "eureka_err_over_photon": eureka_err / photon,
+                "rms_over_eureka_err": rms / eureka_err,
+                "beta_max_freeLD": bfree,
+                "sky_over_flux": float(np.nanmedian(np.abs(sky) / flux)),
+                "lsq_fixed_ours": a["rp_err"] * to_ppm,
+                "lsq_freeLD_ours": b["rp_err"] * to_ppm,
+                "lsq_fixed_xue": c["rp_err"] * to_ppm,
+                "lsq_freeLD_xue": dd["rp_err"] * to_ppm,
+                "q1": b["q1"],
+                "q2": b["q2"],
+                "q1_xue": dd["q1"],
+                "q2_xue": dd["q2"],
+                "n_ours": a["n"],
+                "n_xue": c["n"],
+                "beta_max": bmax,
+                **{f"beta_{n}": v for n, v in zip(BETA_BINS, ball)},
+            }
+        )
         print(ch, flush=True)
     t = pd.DataFrame(rows)
     t.to_csv(HERE / "decompose.csv", index=False, float_format="%.6g")
@@ -108,8 +129,27 @@ def main():
     ]
     (HERE / "decompose.log").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
-    print(t[["ch", "wave", "e_prod", "e_pub", "ratio_prod", "sm_prod", "rms_over_photon", "rms_over_eureka_err", "lsq_fixed_ours",
-             "lsq_freeLD_ours", "lsq_freeLD_xue", "q1", "q2", "beta_max", "beta_max_freeLD"]].to_string(float_format="%.3f"))
+    print(
+        t[
+            [
+                "ch",
+                "wave",
+                "e_prod",
+                "e_pub",
+                "ratio_prod",
+                "sm_prod",
+                "rms_over_photon",
+                "rms_over_eureka_err",
+                "lsq_fixed_ours",
+                "lsq_freeLD_ours",
+                "lsq_freeLD_xue",
+                "q1",
+                "q2",
+                "beta_max",
+                "beta_max_freeLD",
+            ]
+        ].to_string(float_format="%.3f")
+    )
 
 
 if __name__ == "__main__":

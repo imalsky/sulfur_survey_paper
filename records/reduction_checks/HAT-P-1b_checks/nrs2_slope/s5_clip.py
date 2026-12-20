@@ -4,11 +4,14 @@ model (residual scatter) removed, refit; repeated to convergence.
 
 usage: s5_clip.py   (writes logs/s5_clip.log)
 """
+
 import sys
 
 import numpy as np
 
-sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HAT-P-1b_checks/nrs2_slope")
+sys.path.insert(
+    0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HAT-P-1b_checks/nrs2_slope"
+)
 import fitlib as fl  # noqa: E402
 
 lc = fl.load()
@@ -23,7 +26,7 @@ for nsig in (3.0, 4.0):
             ft = fl.Fitter(lc, ch, lc["ld_quad"][ch], clip=keep)
             v = ft.fit()
             full = fl.Fitter(lc, ch, lc["ld_quad"][ch])
-            r = (full.f - full.model(v))
+            r = full.f - full.model(v)
             bad = np.abs(r) > nsig * np.std(r[np.isin(full.t, ft.t)])
             newkeep = keep.copy()
             idx = np.flatnonzero(np.isfinite(lc["flux"][ch]) & np.isfinite(lc["err"][ch]))
@@ -34,8 +37,10 @@ for nsig in (3.0, 4.0):
         nclip += int(np.sum(np.logical_not(keep)))
         d.append(v["rp"] ** 2 * 1e6)
     s = fl.bar_slope(prod.wave.to_numpy(), np.array(d), prod.e.to_numpy(), de, ee)
-    msg = (f"clip {nsig} sigma: {nclip} points removed over 65 channels; slope {s['slope']:+.1f} +- "
-           f"{s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f})")
+    msg = (
+        f"clip {nsig} sigma: {nclip} points removed over 65 channels; slope {s['slope']:+.1f} +- "
+        f"{s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f})"
+    )
     print(msg)
     print(msg, file=log)
 log.close()

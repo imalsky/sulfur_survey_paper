@@ -17,8 +17,18 @@ import numpy as np
 TPL = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/code/reduction_pipeline/templates/nircam/S1.ecf")
 W = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/nircam_s1/work")
 SEG = "jw01274002001_04103_00001-seg009_nrcalong_uncal"
-RAN = ["group_scale", "dq_init", "saturation", "superbias", "refpix", "linearity", "dark_current", "jump",
-       "ramp_fit", "gain_scale"]  # the steps the template runs on NIRCam (ipc, persistence, charge_migration,
+RAN = [
+    "group_scale",
+    "dq_init",
+    "saturation",
+    "superbias",
+    "refpix",
+    "linearity",
+    "dark_current",
+    "jump",
+    "ramp_fit",
+    "gain_scale",
+]  # the steps the template runs on NIRCam (ipc, persistence, charge_migration,
 #                                   picture_frame and clean_flicker_noise are skipped and pass the model through)
 
 
@@ -49,7 +59,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("top", type=Path)
     ap.add_argument("--ideal", action="store_true")
-    ap.add_argument("--real", action="store_true", help="multiply each injected column's whole ramps by f after dark_current")
+    ap.add_argument(
+        "--real", action="store_true", help="multiply each injected column's whole ramps by f after dark_current"
+    )
     ap.add_argument("--dump", default=",".join(RAN[2:]))
     ap.add_argument("--skip-jump", action="store_true")
     ap.add_argument("--weighting", default=None)
@@ -62,8 +74,15 @@ def main():
     dump = top / "dump"
     dump.mkdir(exist_ok=True)
     (top / "ecf").mkdir(exist_ok=True)
-    v = dict(detector="nrcalong", ncpu="2", ignore_low="None", min_file_integrations="100", topdir=f"{top}/",
-             inputdir="uncal/", outputdir="out/")
+    v = dict(
+        detector="nrcalong",
+        ncpu="2",
+        ignore_low="None",
+        min_file_integrations="100",
+        topdir=f"{top}/",
+        inputdir="uncal/",
+        outputdir="out/",
+    )
     text = string.Template(TPL.read_text()).substitute(v)
     if a.skip_jump:
         text = text.replace("skip_jump           False", "skip_jump           True")
@@ -92,8 +111,9 @@ def main():
                 d = model.data  # [nint, ngroup, ny, nx], linearized DN
                 for j, c in enumerate(col):
                     level = np.median(d[:, :, ref[j], c], axis=2)  # [nint, ngroup]
-                    d[:, :, inj[j], c] += ((f[:, j] - 1)[:, None, None] * (d[:, :, inj[j], c] - level[:, :, None])
-                                           ).astype(d.dtype)
+                    d[:, :, inj[j], c] += (
+                        (f[:, j] - 1)[:, None, None] * (d[:, :, inj[j], c] - level[:, :, None])
+                    ).astype(d.dtype)
                 print("IDEAL applied after linearity", flush=True)
             if name == "dark_current" and real is not None:
                 f, col, _, _ = real
@@ -113,8 +133,17 @@ def main():
         for name in RAN:
             step = getattr(self, name)
             step.run = wrap(name, step)
-        print("CONFIG jump skip", self.jump.skip, self.jump.rejection_threshold, self.jump.minimum_sigclip_groups,
-              self.jump.maximum_cores, "ramp_fit", self.ramp_fit.algorithm, self.ramp_fit.weighting, flush=True)
+        print(
+            "CONFIG jump skip",
+            self.jump.skip,
+            self.jump.rejection_threshold,
+            self.jump.minimum_sigclip_groups,
+            self.jump.maximum_cores,
+            "ramp_fit",
+            self.ramp_fit.algorithm,
+            self.ramp_fit.weighting,
+            flush=True,
+        )
         return orig_process(self, input_data)
 
     Detector1Pipeline.process = process

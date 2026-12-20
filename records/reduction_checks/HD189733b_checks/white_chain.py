@@ -6,6 +6,7 @@ RUN_DIR is the Eureka! Stage 5 folder that holds S5_emcee_fitparams_white.csv (o
 each fit's medians and errors, its BIC (white_fit.white_bic, white light only), the kept chain over the integrated
 autocorrelation time for the whole chain (reduce.chain_over_tau) and per parameter, and the residual screen.
 """
+
 import glob
 import os
 import sys
@@ -39,8 +40,10 @@ for run_dir, nwalkers, nkept in zip(args[0::3], map(int, args[1::3]), map(int, a
     chain = flat.reshape(-1, nwalkers, flat.shape[1])
     tau = emcee.autocorr.integrated_time(chain, tol=0)
     print(f"  kept steps {chain.shape[0]}, chain over tau {chain_over_tau(samples, nwalkers, nkept):.2f}")
-    print("  per parameter (chain over tau; tau in steps): "
-          + ", ".join(f"{k} {chain.shape[0] / t:.1f} ({t:.0f})" for k, t in zip(keys, tau, strict=True)))
+    print(
+        "  per parameter (chain over tau; tau in steps): "
+        + ", ".join(f"{k} {chain.shape[0] / t:.1f} ({t:.0f})" for k, t in zip(keys, tau, strict=True))
+    )
     if white:
         print(f"  BIC {white_bic(run_dir, len(table)):.2f}")
         print(f"  residual screen {residual_screen(run_dir, 'nrcalong', TIME_OFFSET_BMJD)}")

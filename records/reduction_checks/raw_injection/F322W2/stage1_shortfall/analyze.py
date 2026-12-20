@@ -39,8 +39,11 @@ fu = f[use]  # [nu, nc]
 _r0 = np.load(W / "orig/dump/09_ramp_fit_sci.npy")[use]
 _r1 = np.load(W / VAR / "dump/09_ramp_fit_sci.npy")[use]
 GOOD = np.isfinite(_r0) & np.isfinite(_r1)  # [nu, ny, nx]: pixels with a rate in both
-print("pixels without a rate on the injected rows:",
-      int(sum(np.logical_not(GOOD[:, inj[j], c]).sum() for j, c in enumerate(col))), flush=True)
+print(
+    "pixels without a rate on the injected rows:",
+    int(sum(np.logical_not(GOOD[:, inj[j], c]).sum() for j, c in enumerate(col))),
+    flush=True,
+)
 
 
 def ratio(o: np.ndarray, i: np.ndarray) -> float:
@@ -75,8 +78,11 @@ for name in names:
         so = np.tensordot(o.astype(np.float64), tt, axes=([1], [0])) / np.sum(tt**2)
         si = np.tensordot(i.astype(np.float64), tt, axes=([1], [0])) / np.sum(tt**2)
         lv = [offtrace(o[:, g]) for g in range(ng)]
-        print(f"{name}: per group {' '.join(f'{r:.6f}' for r in per_group)}; uniform OLS slope {ratio(so, si):.6f}; "
-              f"last-first {ratio(o[:, -1] - o[:, 0], i[:, -1] - i[:, 0]):.6f}; off-trace level by group "
-              f"{' '.join(f'{x:.1f}' for x in lv)}", flush=True)
+        print(
+            f"{name}: per group {' '.join(f'{r:.6f}' for r in per_group)}; uniform OLS slope {ratio(so, si):.6f}; "
+            f"last-first {ratio(o[:, -1] - o[:, 0], i[:, -1] - i[:, 0]):.6f}; off-trace level by group "
+            f"{' '.join(f'{x:.1f}' for x in lv)}",
+            flush=True,
+        )
     else:
         print(f"{name}: rate ratio {ratio(o, i):.6f}; off-trace level {offtrace(o):.3f}", flush=True)

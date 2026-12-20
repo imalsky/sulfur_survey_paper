@@ -71,10 +71,23 @@ def main() -> None:
         omid = 0.5 * (o["wave_low"][()] + o["wave_hi"][()])
         say(f"{n} channels; our centres minus the record's (pinned map): {np.round(omid - rmid, 3).tolist()} um")
         omask = o["mask"][()].astype(bool)
-        rows = np.array([compare(f"{rmid[i]:.3f}um", o["data"][i, idx], o["err"][i, idx], omask[i, idx],
-                                 s[f"f_{i:04d}"][()], s[f"fe_{i:04d}"][()]) for i in range(n)])
-        say(f"5-10 um: rms flux difference median {np.median(rows[:, 0]):.1f} ppm ({np.median(rows[:, 1]):.3f} record "
-            f"errors); fractional error ratio - 1 median {np.median(rows[:, 2]):+.4f}")
+        rows = np.array(
+            [
+                compare(
+                    f"{rmid[i]:.3f}um",
+                    o["data"][i, idx],
+                    o["err"][i, idx],
+                    omask[i, idx],
+                    s[f"f_{i:04d}"][()],
+                    s[f"fe_{i:04d}"][()],
+                )
+                for i in range(n)
+            ]
+        )
+        say(
+            f"5-10 um: rms flux difference median {np.median(rows[:, 0]):.1f} ppm ({np.median(rows[:, 1]):.3f} record "
+            f"errors); fractional error ratio - 1 median {np.median(rows[:, 2]):+.4f}"
+        )
 
 
 if __name__ == "__main__":

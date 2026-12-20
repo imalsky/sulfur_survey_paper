@@ -3,9 +3,9 @@ Eureka! 1.4 has no control-file key for an RSCD reference file, so the pipeline'
 
 usage: python s1_rscd_override.py VARIANT_CODE_DIR TARGET DETECTOR
 """
+
 import sys
 from pathlib import Path
-
 
 
 def main() -> None:
@@ -18,16 +18,16 @@ def main() -> None:
     assert RSCD.is_file(), RSCD
     shipped = s1_process.EurekaS1Pipeline.run_eurekaS1
 
-
     def run_eurekaS1(self, filename, meta, log):
         self.rscd.override_rscd = str(RSCD)
         log.writelog(f"  RSCD reference overridden: {RSCD}")
         return shipped(self, filename, meta, log)
 
-
     s1_process.EurekaS1Pipeline.run_eurekaS1 = run_eurekaS1
     print("PRODUCTS", reduce.PRODUCTS, flush=True)
-    assert str(reduce.PRODUCTS).startswith("/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/w107_miri_s13/")
+    assert str(reduce.PRODUCTS).startswith(
+        "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/par/w107_miri_s13/"
+    )
     reduce.run_stage(sys.argv[2], sys.argv[3], 1)
 
 

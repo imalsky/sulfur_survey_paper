@@ -18,7 +18,10 @@ import numpy as np
 
 BLOCK = 20
 IN_TRANSIT = 0.5
-BAND_UM = {"order1": (0.85, 2.81), "order2": (0.63, 0.85)}  # the production science bands (extensive_methods.md, SOSS Bins)
+BAND_UM = {
+    "order1": (0.85, 2.81),
+    "order2": (0.63, 0.85),
+}  # the production science bands (extensive_methods.md, SOSS Bins)
 
 
 def banded(z, k):
@@ -67,8 +70,10 @@ def summary(dhat, delta, w):
 
 def fmt(name, order, dhat, delta, w):
     ratio, frac, ferr, white, n, dropped = summary(dhat, delta, w)
-    return (f"{name:34s} {order}: white ratio {ratio:.4f}, structure fraction {frac:.4f} +- {ferr:.4f} "
-            f"({dhat.size} columns, {dropped} clipped, {n} blocks, white change {white * 1e6:.1f} ppm)")
+    return (
+        f"{name:34s} {order}: white ratio {ratio:.4f}, structure fraction {frac:.4f} +- {ferr:.4f} "
+        f"({dhat.size} columns, {dropped} clipped, {n} blocks, white change {white * 1e6:.1f} ppm)"
+    )
 
 
 def main() -> None:
@@ -97,8 +102,19 @@ def main() -> None:
             for level in ("group", "both"):
                 for k in ("order1", "order2"):
                     f = 1 + amp * (fz[k]["f"] - 1)
-                    print(fmt(f"{Path(path).stem} {level}", k, *recovered(z[f"orig_{level}_{k}"], z[f"syn_{level}_{k}"],
-                                                                     fz[k]["columns"], amp * fz[k]["delta_depth"], f)))
+                    print(
+                        fmt(
+                            f"{Path(path).stem} {level}",
+                            k,
+                            *recovered(
+                                z[f"orig_{level}_{k}"],
+                                z[f"syn_{level}_{k}"],
+                                fz[k]["columns"],
+                                amp * fz[k]["delta_depth"],
+                                f,
+                            ),
+                        )
+                    )
 
 
 if __name__ == "__main__":

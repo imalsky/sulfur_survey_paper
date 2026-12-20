@@ -5,6 +5,7 @@ Copies the target's orbit.json, bins_pub.txt and Stage4_pub run into FAKE_TOPDIR
 error and mask with the record's channel of the same order (normalised to our median, masked where the record has
 no value), and runs reduce.run_s5 there with topdir_of pointed at FAKE_TOPDIR.
 """
+
 import pathlib
 import shutil
 import sys
@@ -17,9 +18,11 @@ sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/code/reduct
 import reduce  # noqa: E402
 
 TARGET = "WASP-39b_MIRI_LRS"
-REC = pathlib.Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/"
-                   "zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
-                   "Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves")
+REC = pathlib.Path(
+    "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/"
+    "zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
+    "Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves"
+)
 src, fake = reduce.topdir_of(TARGET), pathlib.Path(sys.argv[1])
 (fake / "mirimage").mkdir(parents=True)
 (fake / "logs").mkdir()

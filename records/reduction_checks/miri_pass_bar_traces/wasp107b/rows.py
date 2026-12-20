@@ -8,6 +8,7 @@ A rebuilt light curve sums optspec over the bin's rows (errors in quadrature) an
 
 usage: python rows.py   (writes rows.csv)
 """
+
 import h5py
 import numpy as np
 import pandas as pd
@@ -50,9 +51,7 @@ def build(row_sets):
     return flux, err, mask
 
 
-variants = {"rebuilt": base_rows,
-            "plus1": [rs + 1 for rs in base_rows],
-            "minus1": [rs - 1 for rs in base_rows]}
+variants = {"rebuilt": base_rows, "plus1": [rs + 1 for rs in base_rows], "minus1": [rs - 1 for rs in base_rows]}
 implied = list(base_rows)
 implied[32] = np.arange(253, 260)
 implied[33] = np.arange(247, 253)
@@ -62,8 +61,10 @@ for name, rs in variants.items():
     fl, er, mk = build(rs)
     if name == "rebuilt":
         rr = fl / data["flux"]
-        print(f"rebuilt / Stage 4 flux: per-channel ratio spread (std/mean) max {np.nanmax(np.nanstd(rr, 1) / np.nanmean(rr, 1)):.2e}; "
-              f"mask agreement {np.mean(mk == data['mask']):.4f}")
+        print(
+            f"rebuilt / Stage 4 flux: per-channel ratio spread (std/mean) max {np.nanmax(np.nanstd(rr, 1) / np.nanmean(rr, 1)):.2e}; "
+            f"mask agreement {np.mean(mk == data['mask']):.4f}"
+        )
     res[name] = run(data, flux=fl, err=er, mask=mk)
 c = res["rebuilt"]
 out = pd.DataFrame({"wave": prod.wave})
@@ -74,9 +75,11 @@ for name, r in res.items():
     b = bar(d, e, ref.depth, ref.err, prod.wave)
     out[f"{name}_ddepth_ppm"] = (r.depth - c.depth).to_numpy() * 1e6
     out[f"{name}_resid"] = b["resid"]
-    rows_out.append(f"{name:13s} median {b['median']:.3f} frac2 {b['frac2']:.3f} ratio {b['ratio']:.3f} offset "
-                    f"{b['offset_ppm']:7.1f} slope {b['slope_ppm_um']:6.2f} ({b['slope_sig']:.2f})  "
-                    f"rms change {np.std(out[f'{name}_ddepth_ppm']):.0f} ppm; ch0 resid {b['resid'][0]:.2f}, "
-                    f"ch18 {b['resid'][18]:.2f}")
+    rows_out.append(
+        f"{name:13s} median {b['median']:.3f} frac2 {b['frac2']:.3f} ratio {b['ratio']:.3f} offset "
+        f"{b['offset_ppm']:7.1f} slope {b['slope_ppm_um']:6.2f} ({b['slope_sig']:.2f})  "
+        f"rms change {np.std(out[f'{name}_ddepth_ppm']):.0f} ppm; ch0 resid {b['resid'][0]:.2f}, "
+        f"ch18 {b['resid'][18]:.2f}"
+    )
 print("\n".join(rows_out))
 out.to_csv(HERE / "rows.csv", index=False, float_format="%.3f")

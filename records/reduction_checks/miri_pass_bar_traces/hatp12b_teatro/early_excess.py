@@ -6,6 +6,7 @@ normalised flux and its background (skylev, in units of that channel's median fl
 integrations 250-ingress and egress-end (after the slow part). Printed: the mean departure from that line over
 integrations 6-50, 50-100, 100-150, 150-200 and 200-250 (ppm of the flux), for the flux and for the background.
 """
+
 import glob
 
 import h5py
@@ -40,10 +41,14 @@ for ch in range(flux.shape[0]):
         r = z - np.polyval(p, t - t0)
         out.append([np.mean(r[a:bb][ok[a:bb]]) * 1e6 for a, bb in segs])
     rows.append(out)
-    print(f"{wave[ch]:5.2f} " + "  ".join(f"{v:10.0f}" for v in out[0]) + " | " + "  ".join(f"{v:9.0f}" for v in out[1]))
+    print(
+        f"{wave[ch]:5.2f} " + "  ".join(f"{v:10.0f}" for v in out[0]) + " | " + "  ".join(f"{v:9.0f}" for v in out[1])
+    )
 rows = np.array(rows)
-print("corr(flux departure 6-50, background departure 6-50) over channels:",
-      round(np.corrcoef(rows[:, 0, 0], rows[:, 1, 0])[0, 1], 3))
+print(
+    "corr(flux departure 6-50, background departure 6-50) over channels:",
+    round(np.corrcoef(rows[:, 0, 0], rows[:, 1, 0])[0, 1], 3),
+)
 y = fw / np.nanmedian(fw[oot])
 gl = late & np.isfinite(y)
 p = np.polyfit(t[gl] - t0, y[gl], 1)

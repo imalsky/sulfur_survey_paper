@@ -7,6 +7,7 @@ saturated in any group of any integration, are left out of every integration. Sa
 linearity) and S_raw[int, group] (before linearity, superbias and refpix applied), the BMJD_TDB mid times and the
 number of aperture pixels.
 """
+
 import glob
 import sys
 
@@ -51,8 +52,9 @@ def main():
     s_lin = lin[:, :, use].sum(axis=2, dtype=np.float64)
     s_raw = raw[:, :, use].sum(axis=2, dtype=np.float64)
     peak = np.median(lin[:, -1] - lin[:, 0], axis=0)[use]
-    np.savez(sys.argv[2], S_lin=s_lin, S_raw=s_raw, time=np.concatenate(times), npix=use.sum(), n_ap=ap.sum(),
-             peak_dn=peak)
+    np.savez(
+        sys.argv[2], S_lin=s_lin, S_raw=s_raw, time=np.concatenate(times), npix=use.sum(), n_ap=ap.sum(), peak_dn=peak
+    )
     print("aperture pixels", ap.sum(), "used", use.sum(), "saturated or bad", (ap & bad).sum())
 
 

@@ -18,7 +18,9 @@ import pandas as pd
 from astropy.table import Table
 from scipy.optimize import least_squares
 
-sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HAT-P-1b_checks/nrs2_slope")
+sys.path.insert(
+    0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HAT-P-1b_checks/nrs2_slope"
+)
 import fitlib as fl  # noqa: E402
 
 LOG = open(fl.HERE / "logs" / "s2_cases.log", "w")
@@ -50,8 +52,9 @@ def joint_white(u_white, free_u):
     x0 = {"t0": fl.OURS_NRS2["t0"], "a": 9.98, "inc": 85.73}
     lo, hi = {"t0": x0["t0"] - 0.05, "a": 6, "inc": 80}, {"t0": x0["t0"] + 0.05, "a": 14, "inc": 90}
     for d in ("nrs1", "nrs2"):
-        x0.update({f"rp_{d}": 0.118, f"c0_{d}": 1.0046, f"c1_{d}": 0.0, f"u1_{d}": u_white[d][0],
-                   f"u2_{d}": u_white[d][1]})
+        x0.update(
+            {f"rp_{d}": 0.118, f"c0_{d}": 1.0046, f"c1_{d}": 0.0, f"u1_{d}": u_white[d][0], f"u2_{d}": u_white[d][1]}
+        )
         lo.update({f"rp_{d}": 0.05, f"c0_{d}": 0.9, f"c1_{d}": -1, f"u1_{d}": 0, f"u2_{d}": 0})
         hi.update({f"rp_{d}": 0.2, f"c0_{d}": 1.1, f"c1_{d}": 1, f"u1_{d}": 1, f"u2_{d}": 1})
 
@@ -68,14 +71,30 @@ def joint_white(u_white, free_u):
         return np.concatenate(out)
 
     # Each detector's errors scaled to its own reduced chi-square first (Eureka!'s per-detector noise inflation)
-    r0 = least_squares(resid, [x0[k] for k in names], bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                       x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12)
+    r0 = least_squares(
+        resid,
+        [x0[k] for k in names],
+        bounds=([lo[k] for k in names], [hi[k] for k in names]),
+        x_scale="jac",
+        xtol=1e-12,
+        ftol=1e-12,
+        gtol=1e-12,
+    )
     n1 = len(data["nrs1"][0])
     s1, s2 = np.sqrt(np.mean(r0.fun[:n1] ** 2)), np.sqrt(np.mean(r0.fun[n1:] ** 2))
-    data = {"nrs1": (data["nrs1"][0], data["nrs1"][1], data["nrs1"][2] * s1),
-            "nrs2": (data["nrs2"][0], data["nrs2"][1], data["nrs2"][2] * s2)}
-    r = least_squares(resid, r0.x, bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                      x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12)
+    data = {
+        "nrs1": (data["nrs1"][0], data["nrs1"][1], data["nrs1"][2] * s1),
+        "nrs2": (data["nrs2"][0], data["nrs2"][1], data["nrs2"][2] * s2),
+    }
+    r = least_squares(
+        resid,
+        r0.x,
+        bounds=([lo[k] for k in names], [hi[k] for k in names]),
+        x_scale="jac",
+        xtol=1e-12,
+        ftol=1e-12,
+        gtol=1e-12,
+    )
     v = dict(zip(names, r.x))
     cov = np.linalg.inv(r.jac.T @ r.jac)
     err = dict(zip(names, np.sqrt(np.diag(cov))))
@@ -95,9 +114,20 @@ def case(name, pool, u, orbit, free_u=False, quad=False, u0=None):
     rows = []
     for ch in range(len(PROD)):
         v = res[ch]
-        rows.append({"ch": ch, "wave": PROD.wave[ch], "rp": v["rp"], "d": v["rp"] ** 2 * 1e6,
-                     "rp_err": v["rp_err"], "chi2": v["chi2"], "n": v["n"], "k": v["k"],
-                     "u1": v.get("u1", u[ch][0]), "u2": v.get("u2", u[ch][1])})
+        rows.append(
+            {
+                "ch": ch,
+                "wave": PROD.wave[ch],
+                "rp": v["rp"],
+                "d": v["rp"] ** 2 * 1e6,
+                "rp_err": v["rp_err"],
+                "chi2": v["chi2"],
+                "n": v["n"],
+                "k": v["k"],
+                "u1": v.get("u1", u[ch][0]),
+                "u2": v.get("u2", u[ch][1]),
+            }
+        )
     df = pd.DataFrame(rows)
     df.to_csv(fl.HERE / "logs" / f"case_{name}.csv", index=False)
     s = fl.bar_slope(PROD.wave.to_numpy(), df.d.to_numpy(), PROD.e.to_numpy(), DE, EE)
@@ -108,8 +138,10 @@ def case(name, pool, u, orbit, free_u=False, quad=False, u0=None):
         # depth error ratio if their depth errors were free-LD least-squares errors scaled like ours
         ratio = np.median((2 * df.rp * df.rp_err * 1e6) / (2 * BASE.rp * BASE_ERR * 1e6))
         extra += f"; free/fixed depth-error ratio {ratio:.2f}"
-    say(f"{name:28s} slope {s['slope']:+6.1f} +- {s['slope_err_scaled']:4.1f} ({s['n_sigma']:.2f}), "
-        f"offset {s['offset']:+6.1f}, med {s['med_abs']:.3f}{extra}")
+    say(
+        f"{name:28s} slope {s['slope']:+6.1f} +- {s['slope_err_scaled']:4.1f} ({s['n_sigma']:.2f}), "
+        f"offset {s['offset']:+6.1f}, med {s['med_abs']:.3f}{extra}"
+    )
     return df, s
 
 
@@ -137,15 +169,21 @@ def main():
         v, err, sc = joint_white(uw, free_u)
         tag = "joint_ldfree" if free_u else "joint_ldfixed"
         jw[tag] = {"t0": v["t0"], "per": fl.PER_OURS, "a": v["a"], "inc": v["inc"], "ecc": 0.0, "w": 90.0}
-        msg = (f"white {tag}: t0 {v['t0']:.6f} +- {err['t0']:.6f} BMJD, a/R* {v['a']:.4f} +- {err['a']:.4f}, "
-               f"i {v['inc']:.4f} +- {err['inc']:.4f}, rp1 {v['rp_nrs1']:.6f}, rp2 {v['rp_nrs2']:.6f}, "
-               f"noise scale {sc[0]:.3f} {sc[1]:.3f}")
+        msg = (
+            f"white {tag}: t0 {v['t0']:.6f} +- {err['t0']:.6f} BMJD, a/R* {v['a']:.4f} +- {err['a']:.4f}, "
+            f"i {v['inc']:.4f} +- {err['inc']:.4f}, rp1 {v['rp_nrs1']:.6f}, rp2 {v['rp_nrs2']:.6f}, "
+            f"noise scale {sc[0]:.3f} {sc[1]:.3f}"
+        )
         if free_u:
-            msg += (f", u NRS1 {v['u1_nrs1']:.3f} {v['u2_nrs1']:.3f} (+- {err['u1_nrs1']:.3f} {err['u2_nrs1']:.3f}), "
-                    f"NRS2 {v['u1_nrs2']:.3f} {v['u2_nrs2']:.3f} (+- {err['u1_nrs2']:.3f} {err['u2_nrs2']:.3f})")
+            msg += (
+                f", u NRS1 {v['u1_nrs1']:.3f} {v['u2_nrs1']:.3f} (+- {err['u1_nrs1']:.3f} {err['u2_nrs1']:.3f}), "
+                f"NRS2 {v['u1_nrs2']:.3f} {v['u2_nrs2']:.3f} (+- {err['u1_nrs2']:.3f} {err['u2_nrs2']:.3f})"
+            )
         say(msg)
-    say(f"white Table A1 (Eureka!): a/R* 9.975 +- 0.019, i 85.728 +- 0.015, u NRS1 0.130 0.063, NRS2 0.143 0.073; "
-        f"ours alone NRS2: a/R* {fl.OURS_NRS2['a']:.4f}, i {fl.OURS_NRS2['inc']:.4f}")
+    say(
+        f"white Table A1 (Eureka!): a/R* 9.975 +- 0.019, i 85.728 +- 0.015, u NRS1 0.130 0.063, NRS2 0.143 0.073; "
+        f"ours alone NRS2: a/R* {fl.OURS_NRS2['a']:.4f}, i {fl.OURS_NRS2['inc']:.4f}"
+    )
 
     base = pd.read_csv(fl.HERE / "logs" / "case_base.csv")
     # least-squares rp errors of the base fit (for the free-LD error ratio)
@@ -171,8 +209,10 @@ def main():
     for key in ("ld_mps2", "ld_stagger", "ld_free"):
         dfk = out[key][0]
         dchi = (dfk.chi2 - b.chi2) / norm
-        say(f"chi2 (normalised) {key} minus ours: {dchi.sum():+.1f} summed; channels preferring ours "
-            f"{int(np.sum(dchi > 0))} of {len(dchi)}; extra parameters {int((dfk.k - b.k).sum())}")
+        say(
+            f"chi2 (normalised) {key} minus ours: {dchi.sum():+.1f} summed; channels preferring ours "
+            f"{int(np.sum(dchi > 0))} of {len(dchi)}; extra parameters {int((dfk.k - b.k).sum())}"
+        )
     q = out["quad"][0]
     dbic = ((q.chi2 - b.chi2) / norm + np.log(b.n)).to_numpy()
     say(f"quadratic baseline: delta BIC summed {dbic.sum():+.1f}, channels with delta BIC < 0: {int(np.sum(dbic < 0))}")

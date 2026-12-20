@@ -44,8 +44,10 @@ print("ours b %.4f a %.4f inc %.4f" % (ORBIT["a"] * np.cos(np.radians(ORBIT["inc
 for k, o in (("Zhang F322W2", ORB_Z_F322), ("Zhang adopted", ORB_Z), ("Fu A", ORB_FU)):
     print("%-14s b %.4f a %.4f inc %.4f" % (k, o["a"] * np.cos(np.radians(o["inc"])), o["a"], o["inc"]))
 for k, w in (("ours (Fu D)", win_ours), ("Zhang", WIN_Z), ("Fu A/B", WIN_FU_AB)):
-    print("spot window %-12s T0 %+.2f to %+.2f min (%.1f min)" % (k, (w[0] - T0) * 1440, (w[1] - T0) * 1440,
-                                                                  (w[1] - w[0]) * 1440))
+    print(
+        "spot window %-12s T0 %+.2f to %+.2f min (%.1f min)"
+        % (k, (w[0] - T0) * 1440, (w[1] - T0) * 1440, (w[1] - w[0]) * 1440)
+    )
 res = {"wave": wave}
 
 
@@ -54,10 +56,19 @@ def run(name, data=None, **kw):
     fitkw = kw.pop("fitkw", {})
     r = fit_all(data if data is not None else lc, fitkw=fitkw, **kw)
     d = r.depth.to_numpy()
-    nb = int(np.sum(np.isclose(r.r1, fitkw.get("r1_bounds", (5.0, 100.0))[0])
-                    | np.isclose(r.r1, fitkw.get("r1_bounds", (5.0, 100.0))[1]))) if "r1" in r else 0
-    print(line(name, wave, d, d0, e0, dp, ep, f"; r1 at bounds {nb}; median err {np.median(r.depth_err):.1f}"),
-          flush=True)
+    nb = (
+        int(
+            np.sum(
+                np.isclose(r.r1, fitkw.get("r1_bounds", (5.0, 100.0))[0])
+                | np.isclose(r.r1, fitkw.get("r1_bounds", (5.0, 100.0))[1])
+            )
+        )
+        if "r1" in r
+        else 0
+    )
+    print(
+        line(name, wave, d, d0, e0, dp, ep, f"; r1 at bounds {nb}; median err {np.median(r.depth_err):.1f}"), flush=True
+    )
     res[name] = d
     return r
 
@@ -74,8 +85,11 @@ run("ramp off (linear only)", ramp=False)
 run("r1 fixed at white 14.50/day", fitkw=dict(fix_r1=R1_WHITE))
 run("r1 bounds 1-1000/day", fitkw=dict(r1_bounds=(1.0, 1000.0), r1_starts=(1, 3, 5, 10, 14.5, 30, 100, 300, 1000)))
 run("additive form (Zhang eq. 1), no x, y", additive=True)
-run("additive form, r1 1-1000/day", additive=True,
-    fitkw=dict(r1_bounds=(1.0, 1000.0), r1_starts=(1, 3, 5, 10, 14.5, 30, 100, 300, 1000)))
+run(
+    "additive form, r1 1-1000/day",
+    additive=True,
+    fitkw=dict(r1_bounds=(1.0, 1000.0), r1_starts=(1, 3, 5, 10, 14.5, 30, 100, 300, 1000)),
+)
 # start trim
 for n in (0, 100, 300, 600, 1200, 1757):
     run(f"start trim {n} integrations ({n * 2.0488 / 60:.1f} min)", data=load(trim=n))
@@ -87,8 +101,10 @@ run("Fu D systematics: trim 100, y quadratic", data=(lc100 := load(trim=100)), y
 run("spot mask Zhang phases", data=load(spot_int=None, spot_time=WIN_Z))
 run("spot mask Fu A/B phases", data=load(spot_int=None, spot_time=WIN_FU_AB))
 run("spot mask Zhang phases, t0 +3.75 s", data=load(spot_int=None, spot_time=(WIN_Z[0] + DT, WIN_Z[1] + DT)))
-run("spot mask widened to 30 min (3 min each side)",
-    data=load(spot_int=None, spot_time=(win_ours[0] - 3 / 1440, win_ours[1] + 3 / 1440)))
+run(
+    "spot mask widened to 30 min (3 min each side)",
+    data=load(spot_int=None, spot_time=(win_ours[0] - 3 / 1440, win_ours[1] + 3 / 1440)),
+)
 lc_nomask = load(spot_int=None)
 run("no spot mask, no spot model", data=lc_nomask)
 
@@ -104,8 +120,10 @@ wf_model = Fitter(lc_nomask["t"], lc_nomask["flux_white"], lc_nomask["err_white"
 resid = wf_model.f / wf_model.model(vw) - 1
 coef = np.polyfit(lc_nomask["t"][inwin] - T0, resid[inwin], 2)
 tmpl = np.where(inwin, np.polyval(coef, lc_nomask["t"] - T0), 0.0)
-print("white spot bump: peak %.0f ppm, mean in window %.0f ppm, window rms of residual %.0f ppm"
-      % (tmpl.max() * 1e6, resid[inwin].mean() * 1e6, resid[inwin].std() * 1e6))
+print(
+    "white spot bump: peak %.0f ppm, mean in window %.0f ppm, window rms of residual %.0f ppm"
+    % (tmpl.max() * 1e6, resid[inwin].mean() * 1e6, resid[inwin].std() * 1e6)
+)
 r = run("no mask, Fu A spot template scaled per channel", data=lc_nomask, spot=tmpl)
 print("spot scale per channel (1 = white):", np.round(r.ks.to_numpy(), 2).tolist())
 pd.DataFrame(res).to_csv(f"{LOGS}/s3_sys.csv", index=False)

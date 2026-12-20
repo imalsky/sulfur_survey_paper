@@ -5,6 +5,7 @@ Prints the white depth (paper orbit, white Stagger quadratic LD, linear baseline
 least-squares slope over all groups; the endpoint difference (last minus first group); the difference of group g
 and group 0 for several g; and slopes over group ranges. For S_lin (after linearity) and S_raw (before).
 """
+
 import sys
 
 import numpy as np
@@ -28,8 +29,14 @@ def ols(S, g0, g1):
     return (S[:, g0:g1] * x).sum(axis=1) / (x * x).sum()
 
 
-print("npix", int(d["npix"]), "median peak DN (last-first) of used pixels", float(np.median(d["peak_dn"])),
-      "max", float(np.max(d["peak_dn"])))
+print(
+    "npix",
+    int(d["npix"]),
+    "median peak DN (last-first) of used pixels",
+    float(np.median(d["peak_dn"])),
+    "max",
+    float(np.max(d["peak_dn"])),
+)
 for name in ("S_lin", "S_raw"):
     S = d[name]
     n = S.shape[1]
@@ -38,7 +45,9 @@ for name in ("S_lin", "S_raw"):
     print(f"  uniform OLS slope, groups 1-{n - 1}: {dep(ols(S, 1, n)):.1f}")
     print(f"  last - first: {dep(S[:, -1] - S[:, 0]):.1f};  last - group 1: {dep(S[:, -1] - S[:, 1]):.1f}")
     for g in (2, 4, 8, 16, 32, 64, 96, 127):
-        print(f"  group {g:3d} - group 0: {dep(S[:, g] - S[:, 0]):9.1f}   group {g:3d} - group 1: "
-              f"{dep(S[:, g] - S[:, 1]) if g > 1 else float('nan'):9.1f}")
+        print(
+            f"  group {g:3d} - group 0: {dep(S[:, g] - S[:, 0]):9.1f}   group {g:3d} - group 1: "
+            f"{dep(S[:, g] - S[:, 1]) if g > 1 else float('nan'):9.1f}"
+        )
     for a, b in ((0, 32), (32, 64), (64, 96), (96, 128)):
         print(f"  OLS slope groups {a}-{b - 1}: {dep(ols(S, a, b)):.1f}")

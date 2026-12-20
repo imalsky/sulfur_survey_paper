@@ -11,9 +11,16 @@ import statistics
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PAIRS = [("L_control", "L_t200_lin"), ("L_control", "L_t100_lin"), ("L_t100_lin", "L_t200_lin"),
-         ("L_t200_lin", "L_t300_lin"), ("L_t150_lin", "L_t250_lin"), ("L_control", "L_noramp"),
-         ("L_t200_lin", "L_t200_quad"), ("L_t200_lin", "L_t200_lin_ld")]
+PAIRS = [
+    ("L_control", "L_t200_lin"),
+    ("L_control", "L_t100_lin"),
+    ("L_t100_lin", "L_t200_lin"),
+    ("L_t200_lin", "L_t300_lin"),
+    ("L_t150_lin", "L_t250_lin"),
+    ("L_control", "L_noramp"),
+    ("L_t200_lin", "L_t200_quad"),
+    ("L_t200_lin", "L_t200_lin_ld"),
+]
 
 
 def bar(rows: list[dict], a: str, b: str) -> tuple[float, float]:

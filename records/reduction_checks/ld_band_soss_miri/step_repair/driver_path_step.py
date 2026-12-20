@@ -36,10 +36,21 @@ def meta_for(s, lo, hi, model):
         inst = {"inst": "nirspec", "filter": m}
     else:
         inst = {"inst": "nircam", "filter": m}
-    return SimpleNamespace(exotic_ld_file=None, wave_low=list(lo), wave_hi=list(hi), nspecchan=len(lo),
-                           wave_min=float(lo.min()), wave_max=float(hi.max()), exotic_ld_grid="custom",
-                           custom_si_grid=str(model), exotic_ld_direc=s["exotic_ld_direc"], minmu=0.1, isplots_S4=0,
-                           verbose=False, **inst)
+    return SimpleNamespace(
+        exotic_ld_file=None,
+        wave_low=list(lo),
+        wave_hi=list(hi),
+        nspecchan=len(lo),
+        wave_min=float(lo.min()),
+        wave_max=float(hi.max()),
+        exotic_ld_grid="custom",
+        custom_si_grid=str(model),
+        exotic_ld_direc=s["exotic_ld_direc"],
+        minmu=0.1,
+        isplots_S4=0,
+        verbose=False,
+        **inst,
+    )
 
 
 def depth_move(s, u_ref, u_test):
@@ -92,17 +103,37 @@ def run(case):
                 out[name] = str(e)
         StellarLimbDarkening._integrate_I_mu = shipped
         if isinstance(out["FIX"], str) or isinstance(out["N"], str):
-            rows.append(dict(target=target, det=det, mode=s["mode"], grid=grid, nbins=lo.size, refused=out["FIX"]
-                             if isinstance(out["FIX"], str) else "", shipped_error=out["N"] if isinstance(out["N"], str)
-                             else ""))
+            rows.append(
+                dict(
+                    target=target,
+                    det=det,
+                    mode=s["mode"],
+                    grid=grid,
+                    nbins=lo.size,
+                    refused=out["FIX"] if isinstance(out["FIX"], str) else "",
+                    shipped_error=out["N"] if isinstance(out["N"], str) else "",
+                )
+            )
             continue
         n_use = 1 if grid == "white" else lo.size
         mv = np.array([depth_move(s, out["N"][k], out["FIX"][k]) for k in range(n_use)])
         k = int(np.argmax(np.abs(mv)))
-        rows.append(dict(target=target, det=det, mode=s["mode"], grid=grid, nbins=n_use, refused="", shipped_error="",
-                         max_abs_move_ppm=abs(mv[k]), move_ppm=mv[k], at_um=0.5 * (lo[k] + hi[k]) if grid != "white"
-                         else np.nan, rms_move_ppm=float(np.sqrt(np.mean(mv**2))),
-                         max_du1=float(np.abs(out["N"][:n_use, 0] - out["FIX"][:n_use, 0]).max())))
+        rows.append(
+            dict(
+                target=target,
+                det=det,
+                mode=s["mode"],
+                grid=grid,
+                nbins=n_use,
+                refused="",
+                shipped_error="",
+                max_abs_move_ppm=abs(mv[k]),
+                move_ppm=mv[k],
+                at_um=0.5 * (lo[k] + hi[k]) if grid != "white" else np.nan,
+                rms_move_ppm=float(np.sqrt(np.mean(mv**2))),
+                max_du1=float(np.abs(out["N"][:n_use, 0] - out["FIX"][:n_use, 0]).max()),
+            )
+        )
     return rows
 
 
@@ -111,8 +142,12 @@ def main():
     out, nproc, models = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     Path(models).mkdir(exist_ok=True)
     targets = reduce.load_targets()
-    cases = [(t, det, models) for t, v in targets.items() if isinstance(v, dict) and "mode" in v
-             for det in (k for k, d in v.items() if isinstance(d, dict))]
+    cases = [
+        (t, det, models)
+        for t, v in targets.items()
+        if isinstance(v, dict) and "mode" in v
+        for det in (k for k, d in v.items() if isinstance(d, dict))
+    ]
     with Pool(nproc) as pool:
         res = pool.map(run, cases, chunksize=1)
     df = pd.DataFrame([r for rr in res for r in rr])

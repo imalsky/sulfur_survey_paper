@@ -4,6 +4,7 @@ affected by the RSCD effect were flagged"). Every other row is unchanged.
 
 usage: python make_rscd.py   (CRDS_PATH set; writes rscd_4groups.fits beside this script)
 """
+
 from pathlib import Path
 
 from astropy.io import fits

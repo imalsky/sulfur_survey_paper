@@ -49,33 +49,64 @@ def run(name, data, **kw):
 
 
 lb = load(lcf("base"))
-print("rerun base: x drift std %.4f px, range %.4f to %.4f; y std %.4f px"
-      % (np.nanstd(lb["xpos"]), np.nanmin(lb["xpos"]), np.nanmax(lb["xpos"]), np.nanstd(lb["ypos"])))
-print("rerun base minus production light curves: max |flux diff| / flux = %.2e" % np.nanmax(
-    np.abs(lb["flux"] / load()["flux"] - 1)))
+print(
+    "rerun base: x drift std %.4f px, range %.4f to %.4f; y std %.4f px"
+    % (np.nanstd(lb["xpos"]), np.nanmin(lb["xpos"]), np.nanmax(lb["xpos"]), np.nanstd(lb["ypos"]))
+)
+print(
+    "rerun base minus production light curves: max |flux diff| / flux = %.2e"
+    % np.nanmax(np.abs(lb["flux"] / load()["flux"] - 1))
+)
 run("rerun base (drift on)", lb)
 run("+ x linear", lb, xpos=lb["xpos"])
 run("+ x and y linear", lb, xpos=lb["xpos"], ypos=lb["ypos"])
 run("+ x, y linear, additive (Zhang eq. 1)", lb, xpos=lb["xpos"], ypos=lb["ypos"], additive=True)
 lp = load(lcf("pinned"))
-print("pinned bins: %.6f-%.6f first, %.6f-%.6f last" % (lp["wave_low"][0], lp["wave_hi"][0], lp["wave_low"][-1],
-                                                      lp["wave_hi"][-1]))
+print(
+    "pinned bins: %.6f-%.6f first, %.6f-%.6f last"
+    % (lp["wave_low"][0], lp["wave_hi"][0], lp["wave_low"][-1], lp["wave_hi"][-1])
+)
 run("Zhang's bins on our columns (SPARTA 2024 map)", lp)
 
 zk = dict(u=u_stag, fitkw=dict(fit_u2=True), orbit=ORB_Z, additive=True)
 lpz = load(lcf("pinned"), spot_int=None, spot_time=WIN_Z)
 lbz = load(lcf("base"), spot_int=None, spot_time=WIN_Z)
 run("Zhang all", lpz, xpos=lpz["xpos"], ypos=lpz["ypos"], **zk)
-run("Zhang all, r1 1-1000/day", lpz, xpos=lpz["xpos"], ypos=lpz["ypos"], u=u_stag, orbit=ORB_Z, additive=True,
-    fitkw=dict(fit_u2=True, r1_bounds=(1.0, 1000.0), r1_starts=(1, 3, 5, 10, 14.5, 30, 100, 300, 1000)))
+run(
+    "Zhang all, r1 1-1000/day",
+    lpz,
+    xpos=lpz["xpos"],
+    ypos=lpz["ypos"],
+    u=u_stag,
+    orbit=ORB_Z,
+    additive=True,
+    fitkw=dict(fit_u2=True, r1_bounds=(1.0, 1000.0), r1_starts=(1, 3, 5, 10, 14.5, 30, 100, 300, 1000)),
+)
 lp0 = load(lcf("pinned"), trim=0, spot_int=None, spot_time=WIN_Z)
 run("Zhang all, no start trim", lp0, xpos=lp0["xpos"], ypos=lp0["ypos"], **zk)
-run("Zhang all, t0 +3.75 s", lpz, xpos=lpz["xpos"], ypos=lpz["ypos"], u=u_stag, additive=True,
-    orbit={**ORB_Z, "t0": T0 + DT}, fitkw=dict(fit_u2=True))
-run("Zhang all, t0 -3.75 s", lpz, xpos=lpz["xpos"], ypos=lpz["ypos"], u=u_stag, additive=True,
-    orbit={**ORB_Z, "t0": T0 - DT}, fitkw=dict(fit_u2=True))
+run(
+    "Zhang all, t0 +3.75 s",
+    lpz,
+    xpos=lpz["xpos"],
+    ypos=lpz["ypos"],
+    u=u_stag,
+    additive=True,
+    orbit={**ORB_Z, "t0": T0 + DT},
+    fitkw=dict(fit_u2=True),
+)
+run(
+    "Zhang all, t0 -3.75 s",
+    lpz,
+    xpos=lpz["xpos"],
+    ypos=lpz["ypos"],
+    u=u_stag,
+    additive=True,
+    orbit={**ORB_Z, "t0": T0 - DT},
+    fitkw=dict(fit_u2=True),
+)
 run("Zhang all but our limb darkening", lpz, xpos=lpz["xpos"], ypos=lpz["ypos"], orbit=ORB_Z, additive=True)
-run("Zhang all but our orbit", lpz, xpos=lpz["xpos"], ypos=lpz["ypos"], u=u_stag, additive=True,
-    fitkw=dict(fit_u2=True))
+run(
+    "Zhang all but our orbit", lpz, xpos=lpz["xpos"], ypos=lpz["ypos"], u=u_stag, additive=True, fitkw=dict(fit_u2=True)
+)
 run("Zhang all but our bins", lbz, xpos=lbz["xpos"], ypos=lbz["ypos"], **zk)
 pd.DataFrame(res).to_csv(f"{LOGS}/s6_x_wave_all.csv", index=False)

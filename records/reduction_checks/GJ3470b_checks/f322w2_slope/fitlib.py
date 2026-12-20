@@ -22,18 +22,36 @@ NINT = 1681
 PER_OURS = 3.3366496  # targets.toml
 
 # Our production white-light orbit (orbit.json), circular
-OURS_ORBIT = {"t0": 59883.75058784084, "per": PER_OURS, "a": 13.983706927158126, "inc": 88.7312539739258,
-              "ecc": 0.0, "w": 90.0}
+OURS_ORBIT = {
+    "t0": 59883.75058784084,
+    "per": PER_OURS,
+    "a": 13.983706927158126,
+    "inc": 88.7312539739258,
+    "ecc": 0.0,
+    "w": 90.0,
+}
 # Their Eureka! epf (S5_GJ3470b_transit_F322W2_fitpar.epf, orbital block)
-THEIR_EPF_ORBIT = {"t0": 59883.7506459192, "per": 3.3366599921273483, "a": 13.495, "inc": 88.47,
-                   "ecc": 0.02458, "w": 53.65}
+THEIR_EPF_ORBIT = {
+    "t0": 59883.7506459192,
+    "per": 3.3366599921273483,
+    "a": 13.495,
+    "inc": 88.47,
+    "ecc": 0.02458,
+    "w": 53.65,
+}
 # Their Table 2 (joint broadband fit, medians): Tc 2459884.250655 BJD_TDB, P 3.33666001, cos i 0.022,
 # a/R* 14.05 (derived row), e 0.024, omega 347 deg
-TABLE2_ORBIT = {"t0": 2459884.250655 - 2400000.5, "per": 3.33666001, "a": 14.05,
-                "inc": float(np.degrees(np.arccos(0.022))), "ecc": 0.024, "w": 347.0}
+TABLE2_ORBIT = {
+    "t0": 2459884.250655 - 2400000.5,
+    "per": 3.33666001,
+    "a": 14.05,
+    "inc": float(np.degrees(np.arccos(0.022))),
+    "ecc": 0.024,
+    "w": 347.0,
+}
 
-OUR_CLIP = [(0, 149)]      # targets.toml start_trim_s 1800 at 12.14 s; the production S5 ecf manual_clip
-THEIR_CLIP = [(0, 150)]    # their S5 ecf manual_clip [[0,150]]
+OUR_CLIP = [(0, 149)]  # targets.toml start_trim_s 1800 at 12.14 s; the production S5 ecf manual_clip
+THEIR_CLIP = [(0, 150)]  # their S5 ecf manual_clip [[0,150]]
 NO_CLIP: list = []
 
 
@@ -56,9 +74,17 @@ def load(path=None):
     flux, err = d.data.values.copy(), d.err.values.copy()
     flux[d.mask.values] = np.nan
     err[d.mask.values] = np.nan
-    out = {"t": d.time.values.copy(), "flux": flux, "err": err, "wave_low": d.wave_low.values.copy(),
-           "wave_hi": d.wave_hi.values.copy(), "ld_quad": d["exotic-ld_quad"].values.copy(),
-           "y": d.centroid_y.values.copy(), "sy": d.centroid_sy.values.copy(), "sky": d.skylev.values.copy()}
+    out = {
+        "t": d.time.values.copy(),
+        "flux": flux,
+        "err": err,
+        "wave_low": d.wave_low.values.copy(),
+        "wave_hi": d.wave_hi.values.copy(),
+        "ld_quad": d["exotic-ld_quad"].values.copy(),
+        "y": d.centroid_y.values.copy(),
+        "sy": d.centroid_sy.values.copy(),
+        "sky": d.skylev.values.copy(),
+    }
     d.close()
     return out
 
@@ -146,8 +172,16 @@ class Fitter:
         def resid(x):
             return (self.f - self.model(dict(zip(names, x)))) / self.e
 
-        r = least_squares(resid, [x0[k] for k in names], bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                          x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=20000)
+        r = least_squares(
+            resid,
+            [x0[k] for k in names],
+            bounds=([lo[k] for k in names], [hi[k] for k in names]),
+            x_scale="jac",
+            xtol=1e-12,
+            ftol=1e-12,
+            gtol=1e-12,
+            max_nfev=20000,
+        )
         v = dict(zip(names, r.x))
         chi2 = float(np.sum(r.fun**2))
         try:
@@ -169,9 +203,18 @@ def bar_slope(wave_mid, d_ours, e_ours, d_pub, e_pub):
     coef, cov = np.polyfit(x, diff, 1, w=1 / sigma, cov="unscaled")
     chi2 = np.sum(((diff - np.polyval(coef, x)) / sigma) ** 2) / (len(x) - 2)
     se = np.sqrt(cov[0, 0] * chi2)
-    return {"offset": off, "slope": coef[0], "slope_err": np.sqrt(cov[0, 0]), "slope_err_scaled": se,
-            "n_sigma": abs(coef[0]) / se, "chi2dof": chi2, "med_abs": np.median(np.abs(diff / sigma)),
-            "frac2": np.mean(np.abs(diff / sigma) > 2), "resid": diff / sigma, "diff": diff}
+    return {
+        "offset": off,
+        "slope": coef[0],
+        "slope_err": np.sqrt(cov[0, 0]),
+        "slope_err_scaled": se,
+        "n_sigma": abs(coef[0]) / se,
+        "chi2dof": chi2,
+        "med_abs": np.median(np.abs(diff / sigma)),
+        "frac2": np.mean(np.abs(diff / sigma) > 2),
+        "resid": diff / sigma,
+        "diff": diff,
+    }
 
 
 def fixed_slope(wave_mid, delta, sigma):

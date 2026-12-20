@@ -31,27 +31,47 @@ rows = []
 for mu in ("01", "00"):
     qs = ld[[f"stagger_mu{mu}_q1", f"stagger_mu{mu}_q2"]].to_numpy()
     off = np.median(free[["q1", "q2"]].to_numpy() - qs, axis=0)
-    say(f"Stagger mu_min 0.{mu[1]}: overall median offset of our free fits, both detectors: dq1 {off[0]:+.4f} "
-        f"dq2 {off[1]:+.4f} (paper: {fl.Q_OFFSET_SING[0]:+.4f} {fl.Q_OFFSET_SING[1]:+.4f})")
+    say(
+        f"Stagger mu_min 0.{mu[1]}: overall median offset of our free fits, both detectors: dq1 {off[0]:+.4f} "
+        f"dq2 {off[1]:+.4f} (paper: {fl.Q_OFFSET_SING[0]:+.4f} {fl.Q_OFFSET_SING[1]:+.4f})"
+    )
     for det in ("nrs1", "nrs2"):
         lc = fl.load(det)
         prod = fl.production(det)
         dp, ep = fl.reference(det, prod)
         q = ld.loc[ld.det == det, [f"stagger_mu{mu}_q1", f"stagger_mu{mu}_q2"]].to_numpy() + off
         u = fl.q_to_u(np.clip(q, 0, 1))
-        variants = {"overall offset": (fl.OURS[det], fl.keep_mask(len(lc["t"])), None),
-                    "+ their orbit [E], trim 3": (THEIRS, fl.keep_mask(len(lc["t"]), trim_start=fl.TRIM), None),
-                    "+ their orbit [E], trim 3, spot template": (
-                        THEIRS, fl.keep_mask(len(lc["t"]), [], fl.TRIM), fl.spot_template(lc, THEIRS))}
+        variants = {
+            "overall offset": (fl.OURS[det], fl.keep_mask(len(lc["t"])), None),
+            "+ their orbit [E], trim 3": (THEIRS, fl.keep_mask(len(lc["t"]), trim_start=fl.TRIM), None),
+            "+ their orbit [E], trim 3, spot template": (
+                THEIRS,
+                fl.keep_mask(len(lc["t"]), [], fl.TRIM),
+                fl.spot_template(lc, THEIRS),
+            ),
+        }
         for name, (orbit, keep, spot) in variants.items():
             res = fl.run_case(det, u, orbit, keep, spot=spot, lc=lc)
             s = fl.bar(prod.wave.to_numpy(), res.d.to_numpy(), prod.e.to_numpy(), dp, ep)
-            rows.append({"mu_min": float(f"0.{mu[1]}"), "det": det, "case": name, "slope": s["slope"],
-                         "n_sigma": s["n_sigma"], "offset": s["offset"], "med_abs": s["med_abs"],
-                         "frac2": s["frac2"], "ratio": s["ratio"], "chi2": res.chi2.sum()})
-            say(f"  {det} {name:42s}: slope {s['slope']:+6.1f} +- {s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f}), "
+            rows.append(
+                {
+                    "mu_min": float(f"0.{mu[1]}"),
+                    "det": det,
+                    "case": name,
+                    "slope": s["slope"],
+                    "n_sigma": s["n_sigma"],
+                    "offset": s["offset"],
+                    "med_abs": s["med_abs"],
+                    "frac2": s["frac2"],
+                    "ratio": s["ratio"],
+                    "chi2": res.chi2.sum(),
+                }
+            )
+            say(
+                f"  {det} {name:42s}: slope {s['slope']:+6.1f} +- {s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f}), "
                 f"offset {s['offset']:+6.1f}, med {s['med_abs']:.3f}, frac2 {s['frac2']:.3f}, ratio {s['ratio']:.3f}, "
-                f"chi2 {res.chi2.sum():.1f}")
+                f"chi2 {res.chi2.sum():.1f}"
+            )
 pd.DataFrame(rows).to_csv(fl.LOGS / "s5_pooled.csv", index=False)
 
 say("\nReference shifted in wavelength (interpolated), production depths:")

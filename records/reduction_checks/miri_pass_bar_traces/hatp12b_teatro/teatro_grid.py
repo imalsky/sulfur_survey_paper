@@ -3,6 +3,7 @@
 Maps: specwcs_0006 (column 36, as the CASCADe pin) and our Stage 3 wave_1d (current CRDS map).
 Prints each centre's fractional row on both maps and the spacing in rows, to infer the bins.
 """
+
 import glob
 
 import h5py
@@ -10,11 +11,15 @@ import numpy as np
 from astropy.io import fits
 
 W = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
-rows = [ln.split()[:5] for ln in open(W + "data/published_spectra/raw/HAT-P-12b/HAT_P_12_b_3.10993_6155_2.tbl")
-        if ln.strip() and ln[0] not in "\\|"]
+rows = [
+    ln.split()[:5]
+    for ln in open(W + "data/published_spectra/raw/HAT-P-12b/HAT_P_12_b_3.10993_6155_2.tbl")
+    if ln.strip() and ln[0] not in "\\|"
+]
 c = np.array([float(r[0]) for r in rows])
-m6 = np.asarray(fits.getdata(W + "records/reduction_checks/baseline_miri/specwcs_0006_map.fits", "WAVELENGTH")[:, 36],
-                dtype=float)
+m6 = np.asarray(
+    fits.getdata(W + "records/reduction_checks/baseline_miri/specwcs_0006_map.fits", "WAVELENGTH")[:, 36], dtype=float
+)
 spec = glob.glob(W + "data/inhouse_reductions/HAT-P-12b_MIRI_LRS/mirimage/Stage3/*/*/*SpecData.h5")[0]
 with h5py.File(spec, "r") as f:
     x = np.asarray(f["x"][()], float)

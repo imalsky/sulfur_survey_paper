@@ -43,9 +43,11 @@ for k, y in pairs.items():
     nb = np.sum(np.arange(n) < j)
     sb = np.sum(np.sign(y[:j] - np.average(y, weights=1 / sig**2)) < 0)
     sr = np.sum(np.sign(y[j:] - np.average(y, weights=1 / sig**2)) > 0)
-    print(f"{k:13s} chi2: offset {c_off:6.2f}, line {c_line:6.2f} ({cl[1]:+.1f} ppm/um), step {c_step:6.2f} at "
-          f"{w[j] - 0.025:.2f} um ({step:+.1f} +- {se:.1f} ppm scaled), step + line {c_both:6.2f}; below the break "
-          f"{sb}/{nb} under the mean, above {sr}/{n - nb} over it")
+    print(
+        f"{k:13s} chi2: offset {c_off:6.2f}, line {c_line:6.2f} ({cl[1]:+.1f} ppm/um), step {c_step:6.2f} at "
+        f"{w[j] - 0.025:.2f} um ({step:+.1f} +- {se:.1f} ppm scaled), step + line {c_both:6.2f}; below the break "
+        f"{sb}/{nb} under the mean, above {sr}/{n - nb} over it"
+    )
     if k == "ours-Z":
         for jj in range(2, n - 1):
             A = np.c_[np.arange(n) < jj, np.arange(n) >= jj].astype(float)

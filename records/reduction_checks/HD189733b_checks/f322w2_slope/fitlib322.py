@@ -166,16 +166,44 @@ class Fitter:
     def fit(self, fit_u1=False, fit_u2=False, fix_r1=None, r1_bounds=R1_BOUNDS, r1_starts=R1_STARTS):
         """Least-squares fit from several r1 starts; best values, the scaled and unscaled Rp/R* errors."""
         names = self.names(fit_u1, fit_u2, fix_r1)
-        lo = dict(rp=0.1, c0=0.9, c1=-1, u1=-1.0, u2=-1.0, r0=R0_BOUNDS[0], r1=r1_bounds[0], cx=-1, cy=-1, cy2=-1,
-                  ks=-100, kc=-100)
-        hi = dict(rp=0.2, c0=1.1, c1=1, u1=2.0, u2=2.0, r0=R0_BOUNDS[1], r1=r1_bounds[1], cx=1, cy=1, cy2=1,
-                  ks=100, kc=100)
+        lo = dict(
+            rp=0.1,
+            c0=0.9,
+            c1=-1,
+            u1=-1.0,
+            u2=-1.0,
+            r0=R0_BOUNDS[0],
+            r1=r1_bounds[0],
+            cx=-1,
+            cy=-1,
+            cy2=-1,
+            ks=-100,
+            kc=-100,
+        )
+        hi = dict(
+            rp=0.2, c0=1.1, c1=1, u1=2.0, u2=2.0, r0=R0_BOUNDS[1], r1=r1_bounds[1], cx=1, cy=1, cy2=1, ks=100, kc=100
+        )
         best = None
-        starts = [fix_r1] if (fix_r1 is not None or not self.ramp) else [s for s in r1_starts
-                                                                          if r1_bounds[0] <= s <= r1_bounds[1]]
+        starts = (
+            [fix_r1]
+            if (fix_r1 is not None or not self.ramp)
+            else [s for s in r1_starts if r1_bounds[0] <= s <= r1_bounds[1]]
+        )
         for r1s in starts:
-            x0 = dict(rp=0.1557, c0=1.0, c1=0.0, u1=self.u[0], u2=self.u[1], r0=1e-4,
-                      r1=r1s if r1s is not None else 30.0, cx=0.0, cy=0.0, cy2=0.0, ks=0.0, kc=0.0)
+            x0 = dict(
+                rp=0.1557,
+                c0=1.0,
+                c1=0.0,
+                u1=self.u[0],
+                u2=self.u[1],
+                r0=1e-4,
+                r1=r1s if r1s is not None else 30.0,
+                cx=0.0,
+                cy=0.0,
+                cy2=0.0,
+                ks=0.0,
+                kc=0.0,
+            )
 
             def resid(x):
                 v = dict(zip(names, x))
@@ -183,8 +211,16 @@ class Fitter:
                     v["r1"] = fix_r1
                 return (self.f - self.model(v)) / self.e
 
-            r = least_squares(resid, [x0[k] for k in names], bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                              x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=20000)
+            r = least_squares(
+                resid,
+                [x0[k] for k in names],
+                bounds=([lo[k] for k in names], [hi[k] for k in names]),
+                x_scale="jac",
+                xtol=1e-12,
+                ftol=1e-12,
+                gtol=1e-12,
+                max_nfev=20000,
+            )
             chi2 = float(np.sum(r.fun**2))
             if best is None or chi2 < best[0]:
                 best = (chi2, r)
@@ -249,9 +285,18 @@ def emcee_pub(variant="pub"):
         t = pd.read_csv(f).set_index("Parameter")
         ch = int(f.rsplit("_ch", 1)[1].split(".")[0])
         rp = t.loc["rp", "50th"]
-        rows.append({"ch": ch, "rp": rp, "lo": rp - t.loc["rp", "16th"], "hi": t.loc["rp", "84th"] - rp,
-                     "scatter_mult": t.loc["scatter_mult", "50th"], "r0": t.loc["r0", "50th"],
-                     "r1": t.loc["r1", "50th"], "c1": t.loc["c1", "50th"]})
+        rows.append(
+            {
+                "ch": ch,
+                "rp": rp,
+                "lo": rp - t.loc["rp", "16th"],
+                "hi": t.loc["rp", "84th"] - rp,
+                "scatter_mult": t.loc["scatter_mult", "50th"],
+                "r0": t.loc["r0", "50th"],
+                "r1": t.loc["r1", "50th"],
+                "c1": t.loc["c1", "50th"],
+            }
+        )
     em = pd.DataFrame(rows).sort_values("ch").reset_index(drop=True)
     em["depth"] = em.rp**2 * PPM
     em["depth_err"] = 2 * em.rp * 0.5 * (em.lo + em.hi) * PPM

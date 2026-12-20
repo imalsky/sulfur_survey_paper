@@ -25,9 +25,23 @@ sigma = np.hypot(e_em, e_pub)
 
 s = F.bar_slope(wave, prod.d.to_numpy(), e_em, d_pub, e_pub)
 sp = F.bar_slope(wave, prod.d.to_numpy(), e_em, d_peg, e_peg)
-rows = [{"case": "production_emcee", "slope": s["slope"], "scaled_err": s["slope_err_scaled"], "n_scaled": s["n_sigma"],
-         "unscaled_err": s["slope_err"], "offset": s["offset"], "med_abs": s["med_abs"], "delta_vs_base": np.nan,
-         "mean_shift": np.nan, "dchi2": np.nan, "n_better": np.nan, "slope_peg": sp["slope"], "n_scaled_peg": sp["n_sigma"]}]
+rows = [
+    {
+        "case": "production_emcee",
+        "slope": s["slope"],
+        "scaled_err": s["slope_err_scaled"],
+        "n_scaled": s["n_sigma"],
+        "unscaled_err": s["slope_err"],
+        "offset": s["offset"],
+        "med_abs": s["med_abs"],
+        "delta_vs_base": np.nan,
+        "mean_shift": np.nan,
+        "dchi2": np.nan,
+        "n_better": np.nan,
+        "slope_peg": sp["slope"],
+        "n_scaled_peg": sp["n_sigma"],
+    }
+]
 base = pd.read_csv(LOG / "case_base.csv")
 for name in CASES:
     f = LOG / f"case_{name}.csv"
@@ -37,13 +51,23 @@ for name in CASES:
     s = F.bar_slope(wave, c.d.to_numpy(), e_em, d_pub, e_pub)
     sp = F.bar_slope(wave, c.d.to_numpy(), e_em, d_peg, e_peg)
     same_n = bool(np.all(c.n == base.n))
-    rows.append({"case": name, "slope": s["slope"], "scaled_err": s["slope_err_scaled"], "n_scaled": s["n_sigma"],
-                 "unscaled_err": s["slope_err"], "offset": s["offset"], "med_abs": s["med_abs"],
-                 "delta_vs_base": F.fixed_slope(wave, c.d.to_numpy() - base.d.to_numpy(), sigma),
-                 "mean_shift": float(np.mean(c.d - base.d)),
-                 "dchi2": float(np.sum(c.chi2 - base.chi2)) if same_n else np.nan,
-                 "n_better": int(np.sum(c.chi2 < base.chi2)) if same_n else np.nan,
-                 "slope_peg": sp["slope"], "n_scaled_peg": sp["n_sigma"]})
+    rows.append(
+        {
+            "case": name,
+            "slope": s["slope"],
+            "scaled_err": s["slope_err_scaled"],
+            "n_scaled": s["n_sigma"],
+            "unscaled_err": s["slope_err"],
+            "offset": s["offset"],
+            "med_abs": s["med_abs"],
+            "delta_vs_base": F.fixed_slope(wave, c.d.to_numpy() - base.d.to_numpy(), sigma),
+            "mean_shift": float(np.mean(c.d - base.d)),
+            "dchi2": float(np.sum(c.chi2 - base.chi2)) if same_n else np.nan,
+            "n_better": int(np.sum(c.chi2 < base.chi2)) if same_n else np.nan,
+            "slope_peg": sp["slope"],
+            "n_scaled_peg": sp["n_sigma"],
+        }
+    )
 out = pd.DataFrame(rows)
 out.to_csv(LOG / "summary.csv", index=False)
 pd.set_option("display.width", 220)

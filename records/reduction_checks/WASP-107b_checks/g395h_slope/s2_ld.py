@@ -32,8 +32,10 @@ for det in ("nrs1", "nrs2"):
     for name, u in sets.items():
         q = fl.u_to_q(u)
         out[f"{name}_u1"], out[f"{name}_u2"], out[f"{name}_q1"], out[f"{name}_q2"] = u[:, 0], u[:, 1], q[:, 0], q[:, 1]
-        msg = (f"{det} {name:13s}: q1 {q[0, 0]:.4f} .. {q[-1, 0]:.4f}, q2 {q[0, 1]:.4f} .. {q[-1, 1]:.4f}; "
-               f"u1 {u[0, 0]:.4f} .. {u[-1, 0]:.4f}, u2 {u[0, 1]:.4f} .. {u[-1, 1]:.4f}")
+        msg = (
+            f"{det} {name:13s}: q1 {q[0, 0]:.4f} .. {q[-1, 0]:.4f}, q2 {q[0, 1]:.4f} .. {q[-1, 1]:.4f}; "
+            f"u1 {u[0, 0]:.4f} .. {u[-1, 0]:.4f}, u2 {u[0, 1]:.4f} .. {u[-1, 1]:.4f}"
+        )
         print(msg)
         print(msg, file=log)
     rows.append(out)

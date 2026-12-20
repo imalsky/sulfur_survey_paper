@@ -27,8 +27,12 @@ def s3(inp, m):
     """Return optimal spectrum, wavelengths, columns and times of one Stage 3 run."""
     f = glob.glob(f"{work}/runs/{inp}_{m}/s3/S3_*/ap*/S3_*_SpecData.h5")[0]
     with h5py.File(f, "r") as h:
-        return (np.asarray(h["optspec"][:], float), np.asarray(h["wave_1d"][:], float), np.asarray(h["x"][:], int),
-                np.asarray(h["time"][:], float))
+        return (
+            np.asarray(h["optspec"][:], float),
+            np.asarray(h["wave_1d"][:], float),
+            np.asarray(h["x"][:], int),
+            np.asarray(h["time"][:], float),
+        )
 
 
 A, ad, ag = s1("orig", "sc")
@@ -49,8 +53,10 @@ for inp in ("orig", "inj3000"):
     i = np.arange(ra.size)
     win = (i >= 32) & (i < 89)
     slope = np.polyfit(i, ra, 1)[0] * (ra.size - 1)
-    print(f"{inp}: rateints sc/tp-1 median {np.median(ra) * 100:+.3f} %, slope over the file {slope * 100:+.4f} %,"
-          f" mid-file window minus rest {(ra[win].mean() - ra[np.logical_not(win)].mean()) * 100:+.4f} %")
+    print(
+        f"{inp}: rateints sc/tp-1 median {np.median(ra) * 100:+.3f} %, slope over the file {slope * 100:+.4f} %,"
+        f" mid-file window minus rest {(ra[win].mean() - ra[np.logical_not(win)].mean()) * 100:+.4f} %"
+    )
 
 # the 3.907 um bin
 prod = np.loadtxt(prod_csv, delimiter=",", skiprows=1)
@@ -69,15 +75,19 @@ k = np.argsort(np.abs(d).max(axis=0))[::-1][:4]
 for kk in k:
     col = x[cols][kk]
     ints = np.argsort(np.abs(d[:, kk]))[::-1][:3]
-    print(f"  col {col}: largest |sc-tp| in ints {ints.tolist()}, as ppm of the bin "
-          f"{np.round(d[ints, kk] / lc[ints] * 1e6, 0).tolist()}; nj-tp there "
-          f"{np.round((FN[ints][:, cols][:, kk] - FT[ints][:, cols][:, kk]) / lc[ints] * 1e6, 0).tolist()}")
+    print(
+        f"  col {col}: largest |sc-tp| in ints {ints.tolist()}, as ppm of the bin "
+        f"{np.round(d[ints, kk] / lc[ints] * 1e6, 0).tolist()}; nj-tp there "
+        f"{np.round((FN[ints][:, cols][:, kk] - FT[ints][:, cols][:, kk]) / lc[ints] * 1e6, 0).tolist()}"
+    )
     for i in ints[:2]:
         fa = ((ag0[i, :, :, col] & JUMP) > 0).any(axis=0)
         fb = ((bg0[i, :, :, col] & JUMP) > 0).any(axis=0)
-        print(f"     int {i}: rows flagged sc {np.nonzero(fa)[0].tolist()}, tp {np.nonzero(fb)[0].tolist()};"
-              f" rates at those rows sc {np.round(A0[i, np.nonzero(fa | fb)[0], col], 1).tolist()} tp "
-              f"{np.round(B0[i, np.nonzero(fa | fb)[0], col], 1).tolist()}")
+        print(
+            f"     int {i}: rows flagged sc {np.nonzero(fa)[0].tolist()}, tp {np.nonzero(fb)[0].tolist()};"
+            f" rates at those rows sc {np.round(A0[i, np.nonzero(fa | fb)[0], col], 1).tolist()} tp "
+            f"{np.round(B0[i, np.nonzero(fa | fb)[0], col], 1).tolist()}"
+        )
 dl = d.sum(axis=1) / lc * 1e6
 top = np.argsort(np.abs(dl))[::-1][:5]
 print(

@@ -67,18 +67,42 @@ for det in ("nrs1", "nrs2"):
         u = ucol(det, c["ld"]) if "ld" in c else lc["ld_quad"]
         keep = fl.keep_mask(len(lc["t"]), c.get("clips", [fl.CLIP_PROD]), c.get("trim", 0))
         spot = spot_template(lc, orbit) if c.get("spot") else None
-        res = fl.run_case(det, u, orbit, keep, quad=c.get("quad", False), pos=c.get("pos", False), spot=spot,
-                          free_q=c.get("free_q", False), lc=lc)
+        res = fl.run_case(
+            det,
+            u,
+            orbit,
+            keep,
+            quad=c.get("quad", False),
+            pos=c.get("pos", False),
+            spot=spot,
+            free_q=c.get("free_q", False),
+            lc=lc,
+        )
         res["wave"] = w
         res.to_csv(fl.LOGS / f"case_{name}_{det}.csv", index=False)
         s = fl.bar(w, res.d.to_numpy(), prod.e.to_numpy(), dp, ep)
-        rows.append({"case": name, "det": det, "slope": s["slope"], "slope_err_scaled": s["slope_err_scaled"],
-                     "n_sigma": s["n_sigma"], "n_sigma_unscaled": s["n_sigma_unscaled"], "offset": s["offset"],
-                     "med_abs": s["med_abs"], "frac2": s["frac2"], "ratio": s["ratio"],
-                     "chi2_sum": res.chi2.sum(), "n_par": res.k_par.sum(), "n_pts": res.n.sum()})
-        say(f"{det} {name:26s}: slope {s['slope']:+7.1f} +- {s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f}; "
+        rows.append(
+            {
+                "case": name,
+                "det": det,
+                "slope": s["slope"],
+                "slope_err_scaled": s["slope_err_scaled"],
+                "n_sigma": s["n_sigma"],
+                "n_sigma_unscaled": s["n_sigma_unscaled"],
+                "offset": s["offset"],
+                "med_abs": s["med_abs"],
+                "frac2": s["frac2"],
+                "ratio": s["ratio"],
+                "chi2_sum": res.chi2.sum(),
+                "n_par": res.k_par.sum(),
+                "n_pts": res.n.sum(),
+            }
+        )
+        say(
+            f"{det} {name:26s}: slope {s['slope']:+7.1f} +- {s['slope_err_scaled']:.1f} ({s['n_sigma']:.2f}; "
             f"unscaled {s['n_sigma_unscaled']:.2f}), offset {s['offset']:+7.1f}, med {s['med_abs']:.3f}, "
-            f"frac2 {s['frac2']:.3f}, ratio {s['ratio']:.3f}, chi2 {res.chi2.sum():.1f}")
+            f"frac2 {s['frac2']:.3f}, ratio {s['ratio']:.3f}, chi2 {res.chi2.sum():.1f}"
+        )
 pd.DataFrame(rows).to_csv(fl.LOGS / "s3_cases.csv", index=False)
 say(f"their orbit [E]: t0 {THEIRS['t0']:.6f} a/R* {THEIRS['a']:.3f} inc {THEIRS['inc']:.3f}")
 log.close()

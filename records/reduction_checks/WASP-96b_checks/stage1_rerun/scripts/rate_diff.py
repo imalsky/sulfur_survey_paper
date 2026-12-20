@@ -5,6 +5,7 @@ Prints, for aperture pixels in bins of their median count rate: the mean differe
 in transit (integrations 65-140), and the ratio of the in-transit change to the pixel's own in-transit drop.
 Also the white aperture sums: depth of A, B and of the difference's transit-shaped part (B - A regressed on A).
 """
+
 import glob
 import sys
 
@@ -44,11 +45,15 @@ edges = np.quantile(rate, [0, 0.5, 0.8, 0.95, 0.99, 1.0])
 print("rate bin (DN/s)        npix   B-A out    B-A in   (B-A in - out)/drop_A")
 for lo, hi in zip(edges[:-1], edges[1:]):
     m = (rate >= lo) & (rate <= hi)
-    print(f"{lo:9.1f}-{hi:9.1f} {m.sum():6d} {dout[m].mean():9.3f} {din[m].mean():9.3f} "
-          f"{(din[m] - dout[m]).sum() / drop[m].sum():+.4f}")
+    print(
+        f"{lo:9.1f}-{hi:9.1f} {m.sum():6d} {dout[m].mean():9.3f} {din[m].mean():9.3f} "
+        f"{(din[m] - dout[m]).sum() / drop[m].sum():+.4f}"
+    )
 u = M.stagger_quad([2.87], [3.72])[0]
 z = np.zeros(t.size, bool)
 fa = a[:, ap].sum(axis=1)
 fb = b[:, ap].sum(axis=1)
-print(f"aperture sums: depth A {M.fit(t, fa, z, u):.1f}  B {M.fit(t, fb, z, u):.1f}; sum B-A out {fb[oot].mean() - fa[oot].mean():.1f} DN/s "
-      f"in {fb[tin].mean() - fa[tin].mean():.1f}; sum A out {fa[oot].mean():.1f}")
+print(
+    f"aperture sums: depth A {M.fit(t, fa, z, u):.1f}  B {M.fit(t, fb, z, u):.1f}; sum B-A out {fb[oot].mean() - fa[oot].mean():.1f} DN/s "
+    f"in {fb[tin].mean() - fa[tin].mean():.1f}; sum A out {fa[oot].mean():.1f}"
+)

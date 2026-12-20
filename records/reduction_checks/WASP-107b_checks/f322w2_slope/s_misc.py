@@ -20,10 +20,14 @@ dl = X.delta("F322W2", wave)
 p = wave + 0.05 * dl
 ok = (p >= wave.min()) & (p <= wave.max())
 s = F.bar_slope(wave[ok], np.interp(p[ok], wave, prod.d.to_numpy()), prod.e.to_numpy()[ok], d_pub[ok], e_pub[ok])
-print(f"production at a = +0.05: {ok.sum()} bins, slope {s['slope']:+.1f} +- {s['slope_err_scaled']:.1f} = {s['n_sigma']:.2f}")
+print(
+    f"production at a = +0.05: {ok.sum()} bins, slope {s['slope']:+.1f} +- {s['slope_err_scaled']:.1f} = {s['n_sigma']:.2f}"
+)
 u = F.q_to_u(F.their_ld_file())
 tot = u.sum(1)
 x = wave[6:20]
 fit = np.polyval(np.polyfit(x, tot[6:20], 1), wave[:6])
-print(f"their file: channels 0-5 ({wave[0]:.3f}-{wave[5]:.3f} um) repeat u = {u[0]}; u1+u2 there {tot[0]:.4f}, "
-      f"a line through channels 6-19 extrapolates to {fit.min():.4f}-{fit.max():.4f}")
+print(
+    f"their file: channels 0-5 ({wave[0]:.3f}-{wave[5]:.3f} um) repeat u = {u[0]}; u1+u2 there {tot[0]:.4f}, "
+    f"a line through channels 6-19 extrapolates to {fit.min():.4f}-{fit.max():.4f}"
+)

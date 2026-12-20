@@ -31,11 +31,15 @@ OURS_ORBIT = {"t0": 59883.0370999175, "per": 3.06785234, "a": 12.636759388830669
 # Their Eureka! epf (S5_WASP80b_transit_F322W2_Arnold_fitpar.epf:11-15, blank lines counted)
 THEIR_EPF_ORBIT = {"t0": 56486.92500202, "per": 3.06785192079346, "a": 12.65, "inc": 88.985}
 # Their Table 1 joint fit (txt:283): P 3.067851917, Tc 2456487.4250142 BJD, log10 a/R* 1.10114, cos i 0.01867
-TABLE1_ORBIT = {"t0": 2456487.4250142 - 2400000.5, "per": 3.067851917, "a": 10**1.10114,
-                "inc": float(np.degrees(np.arccos(0.01867)))}
+TABLE1_ORBIT = {
+    "t0": 2456487.4250142 - 2400000.5,
+    "per": 3.067851917,
+    "a": 10**1.10114,
+    "inc": float(np.degrees(np.arccos(0.01867))),
+}
 
-OUR_CLIP = [(0, 103)]          # our S5 ecf manual_clip [[0, 103]] (1800 s start trim)
-THEIR_CLIP = [(None, 100)]     # their S5_WASP80b_transit_F322W2.ecf:24 manual_clip [[None,100]]
+OUR_CLIP = [(0, 103)]  # our S5 ecf manual_clip [[0, 103]] (1800 s start trim)
+THEIR_CLIP = [(None, 100)]  # their S5_WASP80b_transit_F322W2.ecf:24 manual_clip [[None,100]]
 
 
 def keep_mask(clips):
@@ -57,9 +61,16 @@ def load(path=None):
     flux, err = d.data.values.copy(), d.err.values.copy()
     flux[d.mask.values] = np.nan
     err[d.mask.values] = np.nan
-    out = {"t": d.time.values.copy(), "flux": flux, "err": err, "wave_low": d.wave_low.values.copy(),
-           "wave_hi": d.wave_hi.values.copy(), "ld_quad": d["exotic-ld_quad"].values.copy(),
-           "y": d.centroid_y.values.copy(), "sy": d.centroid_sy.values.copy()}
+    out = {
+        "t": d.time.values.copy(),
+        "flux": flux,
+        "err": err,
+        "wave_low": d.wave_low.values.copy(),
+        "wave_hi": d.wave_hi.values.copy(),
+        "ld_quad": d["exotic-ld_quad"].values.copy(),
+        "y": d.centroid_y.values.copy(),
+        "sy": d.centroid_sy.values.copy(),
+    }
     d.close()
     assert len(out["t"]) == NINT, len(out["t"])
     return out
@@ -90,8 +101,15 @@ def production():
         t = pd.read_csv(f).set_index("Parameter")
         ch = int(f.rsplit("_ch", 1)[1].split(".")[0])
         rp, lo, hi = t.loc["rp", "50th"], t.loc["rp", "16th"], t.loc["rp", "84th"]
-        rows.append({"ch": ch, "rp": rp, "d": rp**2 * 1e6, "e": 2 * rp * 0.5 * (hi - lo) * 1e6,
-                     "scatter_mult": t.loc["scatter_mult", "50th"]})
+        rows.append(
+            {
+                "ch": ch,
+                "rp": rp,
+                "d": rp**2 * 1e6,
+                "e": 2 * rp * 0.5 * (hi - lo) * 1e6,
+                "scatter_mult": t.loc["scatter_mult", "50th"],
+            }
+        )
     out = pd.DataFrame(rows).sort_values("ch").reset_index(drop=True)
     edges = np.loadtxt(f"{TOP}/nrcalong/bins_pub.txt")
     out["wave_low"], out["wave_hig"] = edges[:, 0], edges[:, 1]
@@ -157,8 +175,16 @@ class Fitter:
             v = dict(zip(names, x))
             return (self.f - self.model(v)) / self.e
 
-        r = least_squares(resid, [x0[k] for k in names], bounds=([lo[k] for k in names], [hi[k] for k in names]),
-                          x_scale="jac", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=20000)
+        r = least_squares(
+            resid,
+            [x0[k] for k in names],
+            bounds=([lo[k] for k in names], [hi[k] for k in names]),
+            x_scale="jac",
+            xtol=1e-12,
+            ftol=1e-12,
+            gtol=1e-12,
+            max_nfev=20000,
+        )
         v = dict(zip(names, r.x))
         chi2 = float(np.sum(r.fun**2))
         try:
@@ -182,9 +208,17 @@ def bar_slope(wave_mid, d_ours, e_ours, d_pub, e_pub):
     coef, cov = np.polyfit(x, diff, 1, w=1 / sigma, cov="unscaled")
     chi2 = np.sum(((diff - np.polyval(coef, x)) / sigma) ** 2) / (len(x) - 2)
     se = np.sqrt(cov[0, 0] * chi2)
-    return {"offset": off, "slope": coef[0], "slope_err": np.sqrt(cov[0, 0]), "slope_err_scaled": se,
-            "n_sigma": abs(coef[0]) / se, "chi2dof": chi2, "med_abs": np.median(np.abs(diff / sigma)),
-            "frac2": np.mean(np.abs(diff / sigma) > 2), "err_ratio": np.median(e_ours / e_pub)}
+    return {
+        "offset": off,
+        "slope": coef[0],
+        "slope_err": np.sqrt(cov[0, 0]),
+        "slope_err_scaled": se,
+        "n_sigma": abs(coef[0]) / se,
+        "chi2dof": chi2,
+        "med_abs": np.median(np.abs(diff / sigma)),
+        "frac2": np.mean(np.abs(diff / sigma) > 2),
+        "err_ratio": np.median(e_ours / e_pub),
+    }
 
 
 def fixed_slope(wave_mid, delta, sigma):

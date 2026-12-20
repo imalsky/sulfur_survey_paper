@@ -4,6 +4,7 @@ fractional flux difference, the mask agreement, the median error ratio, and the 
 
 usage: python lc_compare.py BASE_LCDATA VARIANT_LCDATA [LABEL]
 """
+
 import sys
 
 import numpy as np
@@ -37,8 +38,12 @@ for ch in range(a.data.shape[0]):
     er = np.median(b.err.values[ch][ok] / fb[ok]) / np.median(a.err.values[ch][ok] / fa[ok])
     d = (raw_depth(t, fb, mb) - raw_depth(t, fa, ma)) * 1e6
     dd.append(d)
-    print(f"  {ch:02d} {wave[ch]:6.3f} {np.std(rel) * 1e6:9.1f} {int(np.sum(ma != mb)):6d} {er:9.4f} {d:9.1f} "
-          f"{np.median(fb[ok]) / np.median(fa[ok]):9.5f}")
+    print(
+        f"  {ch:02d} {wave[ch]:6.3f} {np.std(rel) * 1e6:9.1f} {int(np.sum(ma != mb)):6d} {er:9.4f} {d:9.1f} "
+        f"{np.median(fb[ok]) / np.median(fa[ok]):9.5f}"
+    )
 dd = np.array(dd)
-print(f"{label}: raw depth change mean {dd.mean():+.1f} rms {dd.std():.1f} ppm; 5-7 um {dd[wave < 7].mean():+.1f}, "
-      f"7-10 um {dd[wave >= 7].mean():+.1f}")
+print(
+    f"{label}: raw depth change mean {dd.mean():+.1f} rms {dd.std():.1f} ppm; 5-7 um {dd[wave < 7].mean():+.1f}, "
+    f"7-10 um {dd[wave >= 7].mean():+.1f}"
+)

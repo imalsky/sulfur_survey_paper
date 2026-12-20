@@ -68,10 +68,19 @@ def measure(results, weights, out: Path, tag: str) -> None:
 def main() -> None:
     uncal, ts_file, variant, out = sys.argv[1], sys.argv[2], sys.argv[3], Path(sys.argv[4])
     out.mkdir(parents=True, exist_ok=True)
-    values = {"crds_cache_path": "'/scratch/imalsky/crds_cache'", "input_dir": f"'{Path(uncal).parent}/'",
-              "soss_background_file": f"'{BACKGROUND}'", "soss_timeseries": "None", "centroids": f"'{CENTROIDS}'",
-              "outlier_maps": "None", "baseline_ints": str(BASELINE), "st_teff": "5485", "st_logg": "4.453",
-              "st_met": "0.01", "planet_letter": "'b'"}
+    values = {
+        "crds_cache_path": "'/scratch/imalsky/crds_cache'",
+        "input_dir": f"'{Path(uncal).parent}/'",
+        "soss_background_file": f"'{BACKGROUND}'",
+        "soss_timeseries": "None",
+        "centroids": f"'{CENTROIDS}'",
+        "outlier_maps": "None",
+        "baseline_ints": str(BASELINE),
+        "st_teff": "5485",
+        "st_logg": "4.453",
+        "st_met": "0.01",
+        "planet_letter": "'b'",
+    }
     yaml = out / "run.yaml"
     yaml.write_text(string.Template(S.TEMPLATE.read_text()).substitute(values))
     from exotedrf.utils import parse_config
@@ -82,7 +91,10 @@ def main() -> None:
     c = {**c, "do_plots": False}
     ts = np.load(ts_file)
     cen = pd.read_csv(CENTROIDS, comment="#")
-    weights = {"order1": box_weights(cen["ypos o1"].to_numpy(), 256), "order2": box_weights(cen["ypos o2"].to_numpy(), 256)}
+    weights = {
+        "order1": box_weights(cen["ypos o1"].to_numpy(), 256),
+        "order2": box_weights(cen["ypos o2"].to_numpy(), 256),
+    }
     S.no_multiprocessing_locks()
     import os
 

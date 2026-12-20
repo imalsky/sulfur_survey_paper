@@ -33,12 +33,29 @@ def try_band(sld, a, b):
         return "refused: " + str(e)[:110]
 
 
-full = StellarLimbDarkening(ld_data_path=direc, ld_model="custom", custom_wavelengths=w, custom_mus=mus,
-                            custom_stellar_model=it, verbose=0)
-for a, b in ((100300, 100600), (1500, 1600), (3000, 3100), (3600, 3700), (3700, 3800), (6000, 6100), (9990, 10100),
-             (31900, 32100), (63900, 64300), (99000, 100300)):
+full = StellarLimbDarkening(
+    ld_data_path=direc, ld_model="custom", custom_wavelengths=w, custom_mus=mus, custom_stellar_model=it, verbose=0
+)
+for a, b in (
+    (100300, 100600),
+    (1500, 1600),
+    (3000, 3100),
+    (3600, 3700),
+    (3700, 3800),
+    (6000, 6100),
+    (9990, 10100),
+    (31900, 32100),
+    (63900, 64300),
+    (99000, 100300),
+):
     print(f"full model {a}-{b} A: {try_band(full, a, b)}")
 sub = w > 20000
-part = StellarLimbDarkening(ld_data_path=direc, ld_model="custom", custom_wavelengths=w[sub], custom_mus=mus,
-                            custom_stellar_model=it[sub], verbose=0)
+part = StellarLimbDarkening(
+    ld_data_path=direc,
+    ld_model="custom",
+    custom_wavelengths=w[sub],
+    custom_mus=mus,
+    custom_stellar_model=it[sub],
+    verbose=0,
+)
 print("model without the anchor, 40000-40500 A:", try_band(part, 40000, 40500))

@@ -36,8 +36,10 @@ def say(*a):
     print(*a, file=log)
 
 
-say(f"their record: {len(t)} integrations, first at our integration {offset} "
-    f"(time difference {(t[0] - lc1['t'][offset]) * 86400:.2f} s)")
+say(
+    f"their record: {len(t)} integrations, first at our integration {offset} "
+    f"(time difference {(t[0] - lc1['t'][offset]) * 86400:.2f} s)"
+)
 masks = {"production window": [(800, 837)], "wider NRS1 runs": [(784, 867), (939, 977)]}
 rows = []
 for mname, win in masks.items():
@@ -48,8 +50,17 @@ for mname, win in masks.items():
         tk = t[keep]
         tl = tk - tk.mean()
         p = batman.TransitParams()
-        p.t0, p.per, p.rp, p.a, p.inc, p.ecc, p.w, p.limb_dark, p.u = 60118.4489, fl.PER, 0.144, 18.1, 89.6, 0, 90, \
-            "quadratic", [0.1, 0.2]
+        p.t0, p.per, p.rp, p.a, p.inc, p.ecc, p.w, p.limb_dark, p.u = (
+            60118.4489,
+            fl.PER,
+            0.144,
+            18.1,
+            89.6,
+            0,
+            90,
+            "quadratic",
+            [0.1, 0.2],
+        )
         m = batman.TransitModel(p, tk)
 
         def resid(x, dets=dets, keep=keep, tl=tl, p=p, m=m):
@@ -57,7 +68,7 @@ for mname, win in masks.items():
             p.t0, p.a, p.inc = x[:3]
             r = []
             for i, d in enumerate(dets):
-                rp, q1, q2, c0, c1 = x[3 + 5 * i: 8 + 5 * i]
+                rp, q1, q2, c0, c1 = x[3 + 5 * i : 8 + 5 * i]
                 p.rp, p.u = rp, list(fl.q_to_u(np.array([q1, q2])))
                 r.append((F[d][keep] - m.light_curve(p) * (c0 + c1 * tl)) / E[d][keep])
             return np.concatenate(r)
@@ -69,15 +80,29 @@ for mname, win in masks.items():
         cov = np.linalg.inv(r.jac.T @ r.jac) * np.sum(r.fun**2) / (len(r.fun) - len(r.x))
         er = np.sqrt(np.diag(cov))
         b = r.x[1] * np.cos(np.radians(r.x[2]))
-        row = {"mask": mname, "dets": "+".join(dets), "t0": r.x[0], "t0_err": er[0], "a": r.x[1], "a_err": er[1],
-               "inc": r.x[2], "inc_err": er[2], "b": b, "chi2dof": np.sum(r.fun**2) / (len(r.fun) - len(r.x))}
+        row = {
+            "mask": mname,
+            "dets": "+".join(dets),
+            "t0": r.x[0],
+            "t0_err": er[0],
+            "a": r.x[1],
+            "a_err": er[1],
+            "inc": r.x[2],
+            "inc_err": er[2],
+            "b": b,
+            "chi2dof": np.sum(r.fun**2) / (len(r.fun) - len(r.x)),
+        }
         for i, d in enumerate(dets):
-            row[f"{d}_rp"], row[f"{d}_q1"], row[f"{d}_q2"] = r.x[3 + 5 * i: 6 + 5 * i]
+            row[f"{d}_rp"], row[f"{d}_q1"], row[f"{d}_q2"] = r.x[3 + 5 * i : 6 + 5 * i]
         rows.append(row)
-        say(f"{mname:18s} {row['dets']:9s}: t0 {r.x[0]:.6f} +- {er[0]:.6f}, a/R* {r.x[1]:.3f} +- {er[1]:.3f}, "
+        say(
+            f"{mname:18s} {row['dets']:9s}: t0 {r.x[0]:.6f} +- {er[0]:.6f}, a/R* {r.x[1]:.3f} +- {er[1]:.3f}, "
             f"inc {r.x[2]:.3f} +- {er[2]:.3f} (b {b:.3f}), chi2/dof {row['chi2dof']:.3f}; "
-            + "; ".join(f"{d} rp {row[f'{d}_rp']:.5f} q1 {row[f'{d}_q1']:.3f} q2 {row[f'{d}_q2']:.3f}" for d in dets))
+            + "; ".join(f"{d} rp {row[f'{d}_rp']:.5f} q1 {row[f'{d}_q1']:.3f} q2 {row[f'{d}_q2']:.3f}" for d in dets)
+        )
 pd.DataFrame(rows).to_csv(fl.LOGS / "their_orbit.csv", index=False)
-say("ours (orbit.json): " + "; ".join(f"{d} t0 {o['t0']:.6f} a/R* {o['a']:.3f} inc {o['inc']:.3f}"
-                                      for d, o in fl.OURS.items()))
+say(
+    "ours (orbit.json): "
+    + "; ".join(f"{d} t0 {o['t0']:.6f} a/R* {o['a']:.3f} inc {o['inc']:.3f}" for d, o in fl.OURS.items())
+)
 log.close()
