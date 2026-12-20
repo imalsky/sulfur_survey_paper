@@ -1450,8 +1450,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Fu et al. 2024 analysis A of the same visit (Zenodo 11459715), rebinned to Zhang's 50 nm bins: Fu minus Zhang
     -38.0 +- 13.1 (2.9 errors; about -63 +- 13 with Fu's nightside and spot corrections removed [E]). Ours minus Fu:
     -9.5 +- 11.4, inside the slope limit (about +15.7 +- 11.4 against Fu without its corrections [E]). The two [E]
-    numbers use Fu's 2.7 % dimming for this visit; `s5_fu.py` used 1 % (-54 and +6.3; `bugs_found.md`). Per-bin rms: ours-Fu
-    15.9 ppm, ours-Zhang 18.0, Fu-Zhang 21.0.
+    numbers use Fu's 2.7 % dimming for this visit; `s5_fu.py` used 1 % (-54 and +6.3; `bugs_found.md`).
+    Per-bin rms: ours-Fu 15.9 ppm, ours-Zhang 18.0, Fu-Zhang 21.0.
   - So the tilt is upstream of Stage 4 and lies between Zhang's reduction and the two that share the default jwst
     Stage 1 ramp fit (ours and Fu A). Leading candidate: Zhang et al. refit the ramps a second time for residual
     non-linearity. Not tested: it needs a Stage 1 rerun from the raw files (8.3 GB from MAST); the difference fits
