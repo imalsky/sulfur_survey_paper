@@ -3059,7 +3059,8 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 - Products against settings: stale flat-layout channel control files tracked, the live ones ignored; one `uncal`
   link tracked; white-fit control folders of the unused ramp tag; WASP-80b MIRI's white fit at 6000 steps after
   the visit moved to 12000; TOI-1130b SOSS's flat sampler record. REAL, fixed (`bugs_found.md`; both visits
-  refitted). WASP-127b's old products: SETTLED (a dropped planet; the builder refuses them).
+  refitted). WASP-80b MIRI at 12000 white-fit steps (`2d010fd`): depths move by at most 5 ppm (0.08 errors), the
+  bar is unchanged (median 0.639, 6.20 um at -2.21), so its two accepted rows now name that commit. WASP-127b's old products: SETTLED (a dropped planet; the builder refuses them).
 - Settings against sources: every period, epoch, duration, geometry and host value matches its table and paper.
   WASP-39b SOSS's baseline window ran about 5 min into ingress (catalogue epoch 21.2 min late). REAL, fixed and
   rerun. WASP-94Ab's a/R* and T14 come from different papers. SETTLED (a dropped planet). The methods.md

@@ -51,7 +51,7 @@ None open.
 4. **Rebuild every spec in vulcan-retrieval** (`build_survey.py`, all 15 cases, then the methods.md
    wavelength column from the built bins): the cases now read our own SOSS and MIRI spectra, WASP-107b and
    GJ 3470b have cases, GJ 3470b has its mass row. Waits for the four refits running (HD 189733b F322W2,
-   WASP-96b and WASP-39b SOSS, WASP-80b MIRI with TOI-1130b SOSS). Closes items 6 and 20 with it.
+   WASP-96b and WASP-39b SOSS, TOI-1130b SOSS; WASP-80b MIRI is done). Closes items 6 and 20 with it.
 5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All reduced and passed or accepted on a traced cause, except
    HD 189733b F322W2 (refit at 26000 steps running); raw-ramp injection done for each mode. Left: one outside
    review per mode (running), MIRI's clipping arm, a SOSS trace check (`notes.md` "Current state"); for each
