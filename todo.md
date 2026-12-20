@@ -58,7 +58,9 @@ clear error).
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
 8. **Full test tier at the current pins, running on daw CPU** (the absorber screen and the four RT ladders pass).
    Then the change in S/O without CS2 for WASP-80b (after the suite).
-9. **Before the first final run:** update the NAS pins and pull. The first planet's run is the end-to-end test of
+9. **Before the first final run:** the NAS checkouts are at the current pins, the env is rebuilt and
+   `tools/submit.py runs/survey/hd189733b_all.yaml --dry-run` passes there (1 GH200 node, 54 h). Pull again only if
+   a repo moves (the absorber-gate commit touches no run input). The first planet's run is the end-to-end test of
    the final path (second cold build and solve, certificate); a code fix after it lands before the next planet.
    No checkout changes while a planet runs or waits to resume. NAS commands go to you.
 10. **Cold check, second solve of lost rows** (decided, built): runs inside the full suite, not as its own job
