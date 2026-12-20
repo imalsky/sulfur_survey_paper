@@ -387,12 +387,15 @@ The driver is not edited while the queue runs; each product is checked by hand f
   - **Not closed:** a simulation on the WASP-39b posterior with no real bias gives a worst shift of 0.13 sigma
     (median) and a pass chance of 0.22 at the 0.1 limit [E,
     `records/retrieval_method_checks/pre_final_review/spot_sim_dups.out`]. It rests on one row in 152 that fits
-    much better cold. So a final run of a hard planet may stop on the check's own noise.
+    much better cold. So a final run of a hard planet may stop on the check's own noise. The judged statistic is
+    now the mean shift with a 0.125 sigma limit (vulcan-retrieval `constants.py`), which fails 1.0 % of bias-free
+    trials on this posterior [M, `pre_final_review/mean_shift_sim.out`].
   - **Full-batch check of the saved WASP-39b posterior, two seeds:** the shift from the log-likelihood change
     passes (worst 0.077 and 0.091 sigma, lnKzz, against 0.1), but 316 and 285 of 1484 rows are lost (21.3 % and
     19.2 %, against the 15 % limit). The lost rows alone would shift lnKzz by 0.120 and 0.100 sigma [M,
     `records/retrieval_method_checks/starts/cold_check/decompose.log`]. Open: a
-    row is to count as lost only after a second cold solve at a higher step cap (`todo.md` items 9 and 10).
+    row counts as lost only after a second cold solve at a higher step cap: built, first run in the suite
+    (`todo.md` items 9 and 10).
 
 ## Records
 
