@@ -12,6 +12,7 @@ import numpy as np
 import planets
 import pytest
 import uv
+from astropy.io import fits  # type: ignore[import-not-found,unused-ignore]  # astropy is not in the lint env
 
 # The pass bar's checks, as the driver's compare.py names them, read before any test points b.DRIVER elsewhere.
 _CHECKS_BLOCK = (b.DRIVER / "compare.py").read_text().split("checks = {")[1].split("}")[0]
@@ -322,8 +323,6 @@ def test_an_unknown_or_refused_case_exits_non_zero_and_writes_nothing(
 def test_a_uv_sed_with_negative_flux_or_unsorted_wavelength_is_refused(
     tmp_path: Path, wavelength_aa: list[float], flux: list[float]
 ) -> None:
-    from astropy.io import fits  # noqa: PLC0415  (astropy is not in the lint env)
-
     columns = [
         fits.Column(name="WAVELENGTH", format="D", array=wavelength_aa),
         fits.Column(name="FLUX", format="D", array=flux),
