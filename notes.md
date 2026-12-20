@@ -3029,8 +3029,8 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
   are never flagged (peak row fraction 0.053). MIRI LRS not measured (no uncal on disk): todo.md item 17.
 - A failed detector lookup reaches the raw-file delete. REAL and open: todo.md item 17.
 - `.done` skips the revision check; a second launch clears the first one's claims. REAL and open: todo.md item 17.
-- `.downloaded` is touched before `.staged`, so a lane can start Stage 1 without raw files. REAL and open, no todo
-  item.
+- `.downloaded` is touched before `.staged`, so a lane can start Stage 1 without raw files. REAL, fixed (`2c0f53d`;
+  `bugs_found.md` "Queue markers and the compare log").
 - Provenance: `stage3_is_current` ignores target, detector and inputs; the spectrum file's time is not checked; a
   swapped bin file relabels depths; compare.py can overwrite CSVs before failing. REAL and open: todo.md item 18.
 - Limb-darkening band of a comparison bin 7.8 % too wide (TOI-1130b), at most 0.02/0.43 ppm [I]. REAL and fixed:
@@ -3302,7 +3302,7 @@ readings [I].
 
 ### Outside reviews: findings of our own work that are still open
 
-- Durable Stage 3 and fit provenance; `.downloaded` touched before `.staged`: todo.md item 18.
+- Durable Stage 3 and fit provenance: todo.md item 18.
 - Core count in the jump step; delete after a failed lookup; `.done` against revision; one queue: todo.md 17.
 - emcee moves unseeded: WRONG (they are seeded; the repeat's difference enters upstream, todo.md item 17). (A chain
   statistic that is not finite is an error now, and all 1,609 kept chains of the ten visits are finite; the
