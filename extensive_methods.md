@@ -374,8 +374,8 @@
   and HD 189733b F444W 1633/5, for MIRI LRS
   WASP-39b 2783/1 (Powell et al. 2024) and HAT-P-12b 1281/1, for NIRISS SOSS HAT-P-12b 1281/3, WASP-39b
   1366/1 and WASP-96b 2734/2.
-- The modes are done in this order: G395H and G395M, NIRCam, MIRI LRS, NIRISS SOSS. Every mode has passed; the
-  published SOSS and MIRI spectra are comparisons only.
+- The modes are done in this order: G395H and G395M, NIRCam, MIRI LRS, NIRISS SOSS. Each visit has passed or is
+  accepted on a traced cause; the published SOSS and MIRI spectra are comparisons only.
 - **NIRISS SOSS (decided by the maintainer).** exoTEDRF does Stages 1-3 for every SOSS visit, followed by the
   survey's light-curve fits (`records/reduction_recipe_notes/register/outside_choices.csv`). The rule was that
   Eureka! reduces it if its pilot on WASP-39b and WASP-96b passes the bar against the published spectra; the
