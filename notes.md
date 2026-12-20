@@ -2876,6 +2876,10 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
 - The two choices overlap and are not the same: after their means are removed they change the 20 bins by
   46 and 48 ppm rms, with a correlation of 0.69 [I, the review's count from the fit tables]. The arm with
   clipping and the first group dropped was not run. OPEN: it needs the raw data again.
+- Core count of the jump step with clipping across integrations: on WASP-39b MIRI LRS seg001 and seg005 (198
+  integrations x 100 groups), 1 against 12 cores gives bit-identical group flags (93,323 and 26,158 flagged samples)
+  [M, `scratch/miri_tests/core_test/`, numbers kept here]. stcal 1.22.0 warns that clipping "may be inaccurate for
+  unevenly sampled ramps" on this visit; its condition seems to fire whenever clipping is on [I, not checked].
 - The blue bins. The review finds the elimination incomplete and accepts the pilot provisionally (medium).
   - The record does not mask the first integration of a segment in its spectral light curves; removing
     those points changes the five bins by 1 to 3 ppm [I, the review's refit]. REAL: the pilot's report was

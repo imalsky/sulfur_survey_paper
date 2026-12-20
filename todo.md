@@ -72,7 +72,7 @@ results and review findings in `notes.md`.
 16. **Code cleanup of the reduction driver:** format, comments and docstrings are done (syntax trees equal). Left,
     in one pass proved by the tests and a Stage 4 rerun with identical light curves: the 88 Ruff findings whose fix
     changes code, `reduce.py` at 967 lines (limit 800), mypy's missing-import settings; then install the hooks.
-17. **Driver hardening** (`notes.md` "Outside reviews"): core-count test of the cosmic-ray step on MIRI LRS, no raw
+17. **Driver hardening** (`notes.md` "Outside reviews"): no raw
     delete after a failed lookup, `.done` checked against the revision, one queue at a time, the source of the Stage
     5 repeat difference, an end-to-end limb-darkening test with the model's origin saved; the guard gaps in
     `bugs_found.md`. Until then each product is checked by hand.

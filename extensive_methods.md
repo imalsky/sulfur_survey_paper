@@ -464,8 +464,8 @@
       the first file only, a step of -25 ppm here. `bg_row_by_row False` is written in every Stage 3 file.
   - MIRI acceptance: the four checks of "Accepting a spectrum", as for every mode, read from 5 to 10 um;
     `compare.py` applies them to every compared detector and a failure stops the visit. WASP-39b passes them
-    against the record of Powell et al. 2024: median 0.452 sigma, 0 % beyond 2 sigma, error ratio 0.84, slope
-    1.5 of its scaled error [M, `data/inhouse_reductions/WASP-39b_MIRI_LRS/compare.json`]. For scale, from 5 to
+    against the record of Powell et al. 2024: median 0.478 sigma, 0 % beyond 2 sigma, error ratio 0.83, slope
+    1.55 of its scaled error [M, `data/inhouse_reductions/WASP-39b_MIRI_LRS/compare.json`]. For scale, from 5 to
     10 um the published WASP-39b reductions differ pairwise by a median of 0.46 (Eureka!, SPARTA), 0.59 (Eureka!,
     Tiberius) and 0.48 sigma (SPARTA, Tiberius), and the four published HD 209458b spectra by 0.26 to 0.57 [I, an
     outside review of the draft recipe]. Its published-grid bins at 5.5-6.2 um read 0.3 to 0.7 of an error below
