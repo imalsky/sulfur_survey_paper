@@ -73,8 +73,8 @@ None open.
     corner, UV and mass sensitivity, S/O without the Mie cloud, the audits' extra pass-bar checks.
 13. **The full suite:** one planet at a time, each its own job on one GPU (46 h + 8 h), read before the next
     starts; move the old `wasp39b_all` and `hd189733b_all` NAS folders aside first. A result is copied only when
-    finished, n_eff >= 3000 and the cold
-    check done with no warning (the governor can exit 0 unfinished). Hard planets need a chained job.
+    finished, n_eff >= 3000 and the cold check done with no warning (the governor can exit 0 unfinished). Hard
+    planets need a chained job.
 14. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case.
 15. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
 16. **Code cleanup of the reduction driver:** format, comments and docstrings are done (syntax trees equal). Left,
