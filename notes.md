@@ -2621,6 +2621,31 @@ Contents from each record's page or description only [I].
 
 ### Outside reviews: reductions
 
+#### NIRCam, MIRI LRS and NIRISS SOSS recipes (one Claude reviewer, Codex out of credits; no stage rerun)
+
+No must-fix. Scripts and numbers of the review are not kept; the measured numbers below are in "Limitations to
+state in the paper" of `extensive_methods.md`.
+
+- NIRCam, noise shared across wavelength (residual correlation r 0.18-0.41 on all ten visits). REAL. Fu et al.
+  2024 and Zhang et al. 2025 remove it (a common-mode term per amplifier, row medians of unlit columns); Bell et
+  al. 2023 see 6.1 times the photon limit with our Eureka! setup (ours 5.4 on that visit). Stated as a
+  limitation; OPEN: one arm with a common-mode term (`todo.md`).
+- NIRCam F322W2, all five slopes against the published spectra positive. REAL, a survey-level systematic traced
+  to limb darkening; stated as a limitation.
+- Stale lines: the NIRCam group-level 1/f line in "Outside reviews: public code and issue trackers", the
+  unmeasured trace terms of the NIRCam table, and "H fits it free" in the SOSS table. REAL; corrected.
+- MIRI register rows on EMI and the first group understated the sources. REAL (text). STScI's MIRI time-series
+  file (CRDS `jwst_miri_pars-detector1pipeline_0006`) runs `emicorr`, and the WASP-80b record (Zenodo 25105532)
+  sets `remove_390hz True` and runs `firstframe`; Welbanks et al. 2024 find very limited impact from the 390 Hz
+  removal on WASP-107b MIRI. The rows in `decisions.csv` now say so; the recipe is unchanged. The same STScI file
+  skips `firstframe` and `rscd`, as we do.
+- MIRI gain: Stage 1 uses CRDS `gain_0042` (about 4.6 e/DN on the slitless rows) against the field's 3.1. OPEN,
+  likely small: only the Stage 3 gain is measured (11 ppm rms).
+- MIRI pass bar with 20 bins: a reduction that agrees within its errors fails the 2 sigma check 20-56 % of the
+  time [E]. Already under `todo.md` item 12.
+- SOSS: `run_DMS.yaml` matches the record but for the 11 per-visit placeholders; residual correlation 0.02-0.04.
+  SETTLED.
+
 #### NIRCam settings `skip_srctype` and `maxiters` 20 (commit `33f94db`; one Claude reviewer, Codex out of credits)
 
 - `skip_srctype` is inert while photom and extract_1d stay skipped (jwst `calwebb_spec2.py` runs flat and extract_2d
@@ -3781,7 +3806,9 @@ settle. Each find was opened; a line is [M] only where this project re-read the 
   measured as one step of each mode's replica; the G395 baseline (WASP-15b) passes with 1.4 as it is.
 - **Stage 3 row-by-row background is broken in 1.4** (it runs before NaN and flagged pixels are masked; Eureka!
   issues 719 and 905, the first on HD 189733b 1633). The developers advise the group-level correction in Stage 1.
-  REAL for NIRCam: the 1/f correction is done at group level in Stage 1, never in Stage 3.
+  For NIRCam neither is run: `grouplevel_bg False` in the template and every saved Stage 1 file, and Stage 3
+  fits the background per column only. The 1/f noise left in the light curves is under "Outside reviews:
+  reductions", the review of the NIRCam, MIRI and SOSS recipes.
 - **Flux drops in the last segment of a MIRI visit** went away with a jump threshold of 8 and
   `minimum_sigclip_groups` 10 (Eureka! issue 846, open). OPEN: evidence for the NIRCam and MIRI jump rows; the
   same symptom as the missing cosmic-ray flags of `errors_found.md`.

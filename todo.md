@@ -88,3 +88,5 @@ None open.
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
 22. **Visit-audit driver edits, what is left:** the Stage 4-5 reruns are done (each passes or is accepted);
     left, a check that each masked visit's product lacks exactly its masked columns (a data audit is running).
+23. **NIRCam common-mode arm** (`notes.md` "Outside reviews: reductions"): one Stage 5 refit of GJ 3470b F322W2
+    with Eureka!'s `common_mode` term; if the spectrum moves by a real fraction of its errors, every NIRCam visit.
