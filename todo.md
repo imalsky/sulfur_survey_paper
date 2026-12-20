@@ -22,7 +22,7 @@ None open.
 6. WASP-80b F444W is accepted against Triantafillides et al.'s fiducial Pegasus spectrum (slope 1.9 scaled
    errors), as HD 189733b F444W was against Fu et al.: the failed slope against their Eureka! table is their shifted
    limb darkening and spot model (notes "WASP-80b F444W slope trace").
-7. HAT-P-12b MIRI is accepted on the start-of-visit settling after its refit fails three checks against CASCADe 
+7. HAT-P-12b MIRI is accepted on the start-of-visit settling after its refit fails three checks against CASCADe
    (median 0.55, 2 of 25 bins beyond 2 sigma, slope 3.4); rows in `accepted_comparisons.csv` (9601f16).
 8. WASP-80b MIRI runs 12000 steps: one channel's depth chain stayed just under the 20-autocorrelation-time floor
    at 9000.
@@ -32,7 +32,6 @@ None open.
 10. WASP-80b F322W2 is accepted on its traced cause, as WASP-80b F444W was: the slope against the paper's Eureka!
     table (7.3 scaled errors) is their shifted limb darkening (with it, 1.1), and against their fiducial Pegasus
     spectrum it passes (2.6) (notes "WASP-80b F322W2 slope trace").
-
 11. WASP-107b's Mie cloud is MgSiO3, the survey default: its paper (Dyrek et al. 2024) reports silicate clouds, and
     the material was not checked against it (the paper is not saved here).
 12. GJ 3470b's mass prior is Fukui et al. 2013 (0.0444 +- 0.0041 MJ), the most precise Archive row, by the rule.
@@ -49,8 +48,8 @@ None open.
    Xue et al.'s spectrum re-placed on our columns, and the comparison with the file as published is reported beside
    it when the visit runs.
 3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H
-   offsets"): rerun Stage 1-2 from raw data with the paper's settings one at a time (jump threshold 10, weighted-
-   mean group background), when disk allows.
+   offsets"): rerun Stage 1-2 from raw data with the paper's settings one at a time (jump threshold 10,
+   weighted-mean group background), when disk allows.
 5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All reduced and passed or accepted on a traced cause; raw-ramp injection
    done for each mode; the outside review of the three modes is done (`notes.md` "Outside reviews: reductions"). Left:
    MIRI's clipping arm, a SOSS trace check; for each MIRI planet, one retrieval with the cut at 9 um to show the result
@@ -76,7 +75,7 @@ None open.
     Stage 4 rerun with identical light curves; then install the pre-commit hooks.
 17. **Driver hardening** (`notes.md` "Outside reviews"): core-count test of the cosmic-ray step on MIRI LRS, no raw
     delete after a failed lookup, `.done` checked against the revision, one queue at a time, the source of the Stage
-    5 repeat difference, an end-to- end limb-darkening test with the model's origin saved; the guard gaps in
+    5 repeat difference, an end-to-end limb-darkening test with the model's origin saved; the guard gaps in
     `bugs_found.md`. Until then each product is checked by hand.
 18. **Review findings for the next Stage 1-3 change** (`notes.md` "Outside reviews: findings of our own work that
     are still open"): `p7thresh` 60 against smaller values, the stcal 1.22.1 jump fix, the one-row background
