@@ -9,6 +9,12 @@
 
 ## Reductions
 
+- **WASP-96b SOSS had no comparison** [M, CONFIRMED]: its Stage 5 refit stopped part-way and left no
+  `compare.json`, and nothing flagged it; found by a data audit.
+  - **Changes a result?** No: the published SOSS spectrum stood in for it, and no retrieval had run on it.
+  - **Status:** fixed: Stage 5 rerun (`079f972`); order 1 median 0.30, order 2 0.35, both pass. The spec builder
+    refuses a product with no passing or accepted comparison.
+
 - **Stale channel-fit control files were tracked** [M, CONFIRMED]: 1458 files in the old flat layout
   (`ecf/<det>/s5_*_chunkNN/`, 3000 steps, old paths) for seven targets, while the live ones (`s5_*/chunkNN/`) are
   ignored; WASP-80b F444W's `uncal` link to `/scratch` was tracked; five targets' bin files were not.
