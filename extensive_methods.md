@@ -1602,8 +1602,14 @@ Every planet is fitted with the same model. Its parameters and priors are:
   light scatter is 2.6-6.7 times the pipeline error: leftover 1/f noise along the dispersion direction, which no
   Stage 1 or Stage 3 step of ours removes [M]. The free offset per group takes the shared part, so the diagonal
   errors overstate the error of the spectrum's shape by a factor of about 1.1-1.3, while the extra correlation of
-  neighbours understates the error of a feature 5 bins wide by about 10-25 % [E]. Its effect on depths is not
-  measured (`todo.md`, the common-mode arm).
+  neighbours understates the error of a feature 5 bins wide by about 10-25 % [E]. A common-mode term on GJ 3470b
+  F322W2 moves no depth (at most 3.9 ppm, 0.07 of an error) and shrinks the bin errors to 0.76 and 0.85 of ours, so
+  the overstatement is 1.18-1.31 on that visit [M, `notes.md` "Outside reviews: reductions"]. The term is not used.
+- A kept bin can be mostly masked: the static-flag and published masks remove columns inside a bin, and the 50 %
+  coverage rule counts only the extracted spectrum's ends. The worst are WASP-107b SOSS near 1.10 um (91 % of its
+  columns masked), WASP-39b SOSS near 2.54 um (80 %) and order 2 near 0.72 um (69-76 %); the depth is labelled at
+  the bin's centre but samples part of it [M, `records/reduction_checks/masked_columns/check_masks.log`]. Every
+  masked visit's products lack exactly their masked columns, no more [M, same].
 - Our F322W2 spectra lean the same way against the published ones: all five slopes of ours minus theirs are
   positive (+16 to +67 ppm/um, mean about +46, about 70 ppm across the band), against five different references.
   Each slope trace puts most of it on the reference's limb darkening, so the shared element is our fixed MPS-ATLAS

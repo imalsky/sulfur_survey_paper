@@ -272,7 +272,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **WASP-96b SOSS field-star dilution (Radica et al. 2023 sec. 2.2.4).** Looked for a reproducible form: none in
   exoTEDRF (2.0.0, 2.5.0, GitHub main) or supreme-SPOON; Zenodo 17065171 has only corrected spectra; the order-0 columns
   and the contaminant model are not published [M]. Failed to reproduce: the zeroth order is masked (columns 783-797;
-  the two R=300 reference bins it covers leave the pass bar) and the first-order field star is left in (at most about
+  one of the two R=300 reference bins it covers leaves the pass bar; the other is compared with 86 % of its columns
+  masked) and the first-order field star is left in (at most about
   100 ppm, under 0.75 of the errors) [E]. Commit `cf32f25`.
 - **TOI-1130b against the tabulated errors.** Failed the error ratio (1.40 and 1.49). The tabulated errors carry no
   inflation; with the paper's own factor (about 1.38) it passes, 0.46 and 0.44 sigma [M]. The common-mode method and
@@ -2667,7 +2668,14 @@ state in the paper" of `extensive_methods.md`.
 - NIRCam, noise shared across wavelength (residual correlation r 0.18-0.41 on all ten visits). REAL. Fu et al.
   2024 and Zhang et al. 2025 remove it (a common-mode term per amplifier, row medians of unlit columns); Bell et
   al. 2023 see 6.1 times the photon limit with our Eureka! setup (ours 5.4 on that visit). Stated as a
-  limitation; OPEN: one arm with a common-mode term (`todo.md`).
+  limitation. The arm: GJ 3470b F322W2 Stage 5 refit on both grids with Eureka!'s `common_mode` term (the white-light
+  residuals, linear `cm1` free in [-10, 10], as Fu et al. 2024) on the frozen `52c9295` code. Depths move by -1.1 ppm
+  in the mean and at most 3.9 ppm (0.07 of an error), inside the Stage 5 repeat; the bin errors fall to 0.76
+  (science grid) and 0.85 (published grid); neighbouring channels' residual correlation falls from 0.50 to 0.13 and
+  0.33 to 0.08; `scatter_mult` 1.51 to 1.14; the pass-bar slope against Beatty et al. 2024 is 8.0 scaled errors in
+  both [M, `records/reduction_checks/nircam_common_mode/analyse.log`]. SETTLED: the term moves no depth; not adopted
+  (simpler, no rerun; the error excess is now measured and stated, `extensive_methods.md` "Limitations to state in
+  the paper"). Not run: Fu et al.'s per-amplifier form.
 - NIRCam F322W2, all five slopes against the published spectra positive. REAL, a survey-level systematic traced
   to limb darkening; stated as a limitation.
 - Stale lines: the NIRCam group-level 1/f line in "Outside reviews: public code and issue trackers", the

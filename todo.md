@@ -47,6 +47,12 @@ results and review findings in `notes.md`.
     passes (notes.md "HD 189733b F322W2 slope trace").
 15. WASP-80b SOSS 5924/3 stays out: its team published only the morning and evening limb spectra (Fu et al. 2025),
     not the transit spectrum the survey would fit, and it covers no sulfur band.
+16. NIRCam keeps no common-mode term: on GJ 3470b F322W2 it moves no depth (at most 3.9 ppm, 0.07 of an error) and
+    only shrinks the errors to 0.76-0.85, so our errors stay conservative; no rerun (notes "Outside reviews:
+    reductions").
+17. A kept bin may be partly masked, as in the published reductions: up to 91 % of a WASP-107b SOSS bin near 1.10 um
+    and 80 % of a WASP-39b bin near 2.54 um; its depth samples part of the bin (`extensive_methods.md` "Limitations
+    to state in the paper").
 
 ## Work
 
@@ -91,7 +97,3 @@ results and review findings in `notes.md`.
     separate paired fits.
 21. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
-22. **Visit-audit driver edits, what is left:** the Stage 4-5 reruns are done (each passes or is accepted);
-    left, a check that each masked visit's product lacks exactly its masked columns.
-23. **NIRCam common-mode arm** (`notes.md` "Outside reviews: reductions"): one Stage 5 refit of GJ 3470b F322W2
-    with Eureka!'s `common_mode` term; if the spectrum moves by a real fraction of its errors, every NIRCam visit.
