@@ -15,6 +15,8 @@
   - **Changes a result?** No: `compare.py` refuses a sample-count mismatch, and the live files match `targets.toml`.
   - **Status:** fixed: the flat files are untracked (left on disk), `uncal` links are ignored, the bin files are
     tracked.
+  - The same for six white-fit control folders of the other ramp tag than the fit's (HAT-P-12b SOSS, HD 189733b
+    F444W, HD 209458b MIRI, WASP-39b F322W2 and MIRI): moved to `superseded_stale_ecf/` and untracked.
 
 - **Bin membership decided at a different precision than Eureka!'s** [M, CONFIRMED on the saved grids]:
   `write_bins` placed columns in bins in float64, while Eureka!'s Stage 4 compares its float32 wavelengths with
