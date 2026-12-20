@@ -92,6 +92,7 @@ def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
     for name, value in (("REPO", repo), ("REDUCED", reduced), ("DRIVER", driver)):
         monkeypatch.setattr(b, name, value)
     monkeypatch.setattr(uv, "muscles_text", lambda _path, _teff: "uv\n")
+    monkeypatch.setattr(b, "_muscles_file", lambda u: u["file_path"])
     planet = {
         "case": "planet",
         "spec": "planet_all",

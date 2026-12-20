@@ -107,7 +107,7 @@ for r in rows:
     ru = srt[1] if srt[0] is a else srt[0]
     # for 'own', margin not relevant
     m = abs(ru[3] - T) - abs(a[3] - T) if kind == "nearest" else ""
-    path = f"{D}/downloads/muscles/" + urls[a[1]].split("/")[-1]
+    path = "records/planet_parameters/downloads/muscles/" + urls[a[1]].split("/")[-1]  # beside this table, from the paper folder
     out.writerow(
         [
             host,

@@ -5,8 +5,8 @@ planets". Sources:
   ("inhouse", "<target>/<stem>")      our reduction: data/inhouse_reductions/<target>/spectrum/<stem>_R100.csv, with
                                       the driver's target (targets.toml: the planet for NIRSpec G395, else
                                       <Planet>_<mode>) and stem <mode>_<DETECTOR> (compare.py)
-  ("tbl" | "chubb" | "radica" | "bell", path under RAW, lo, hi, keep)   a published NIRISS SOSS or MIRI LRS spectrum,
-                                      used as published until our reduction of that mode passes (methods.md "Data")
+  ("tbl" | "chubb" | "radica" | "bell", path under RAW, lo, hi, keep)   a published NIRISS SOSS or MIRI LRS spectrum
+                                      (no case uses one: every mode is reduced in house, methods.md "Data")
   ("csv", repo path)                  a published spectrum already in the product format
 System numbers, masses and UV files come from the tables in records/planet_parameters, by the rules in methods.md.
 """
@@ -15,10 +15,6 @@ from pathlib import Path
 from typing import Any
 
 RAW = Path(__file__).resolve().parents[2] / "data/published_spectra/raw"
-W80_MIRI = (
-    "zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/final_EurekaResults/EurekaSpectra/"
-    "Bell_WASP80b_LRS_spot.txt"
-)
 MGSIO3 = "MgSiO3_amorph_sol-gel"
 
 Source = tuple[Any, ...]  # ("inhouse", ...), ("csv", ...) or (reader, path, lo, hi, keep): see the module docstring
@@ -39,6 +35,16 @@ def _g395h(visit: str) -> tuple[Triple, Triple]:
 def _nircam(planet: str, band: str, visit: str) -> list[Product]:
     """Return the in-house product of one NIRCam grism visit (target <Planet>_<filter>, long-wave detector)."""
     return _ih(f"{planet}_{band}", (band, visit, f"{band}_NRCALONG"))
+
+
+def _soss(planet: str, visit: str, orders: int) -> list[Product]:
+    """Return the in-house products of one NIRISS SOSS visit, orders 1 to `orders` (order 2 only where compared)."""
+    return _ih(f"{planet}_SOSS", *[("NIRISS", visit, f"SOSS_ORDER{n}") for n in range(1, orders + 1)])
+
+
+def _miri(planet: str, visit: str) -> list[Product]:
+    """Return the in-house product of one MIRI LRS visit."""
+    return _ih(f"{planet}_MIRI_LRS", ("MIRI", visit, "MIRI_LRS_MIRIMAGE"))
 
 
 def _p(
@@ -65,47 +71,35 @@ def _p(
 # fmt: off
 PLANETS: list[dict[str, Any]] = [
     _p("w39b", "wasp39b_all", "WASP-39b", "WASP-39 b", "WASP-39",
-       [("NIRISS", "SOSS_1366_1", "NIRISS_O1_R100.csv", ("csv", "data/cm24_wasp39b/NIRISS_O1_R100.csv")),
-        ("NIRISS", "SOSS_1366_1", "NIRISS_O2_R100.csv", ("csv", "data/cm24_wasp39b/NIRISS_O2_R100.csv")),
-        *_nircam("WASP-39b", "F322W2", "F322W2_1366_2"), *_ih("WASP-39b", *_g395h("G395H_1366_3")),
-        ("MIRI", "MIRI_2783_1", "MIRI_LRS_Powell2024.csv", ("csv", "data/cm24_wasp39b/MIRI_LRS_Powell2024.csv"))],
+       [*_soss("WASP-39b", "SOSS_1366_1", 2), *_nircam("WASP-39b", "F322W2", "F322W2_1366_2"),
+        *_ih("WASP-39b", *_g395h("G395H_1366_3")), *_miri("WASP-39b", "MIRI_2783_1")],
        mie=(MGSIO3, "no condensate detected (Powell et al. 2024): MgSiO3, the default")),
     _p("hd209b", "hd209458b_all", "HD209458b", "HD 209458 b", "HD 209458",
        [*_nircam("HD209458b", "F322W2", "F322W2_1274_2"), *_nircam("HD209458b", "F444W", "F444W_1274_3"),
-        ("MIRI", "MIRI_2667_51", "MIRI_LRS_Chubb2026.csv",
-         ("chubb", "HD209458b/hd209_ExoTiC_tree_four_leaf_spectra.txt", 0, 99, None))],
+        *_miri("HD209458b", "MIRI_2667_51")],
        mie=("Mg2SiO4_amorph_sol-gel", "amorphous forsterite, the material of Chubb et al. 2026")),
     _p("hatp26b", "hatp26b_all", "HAT-P-26b", "HAT-P-26 b", "HAT-P-26", _ih("HAT-P-26b", *_g395h("G395H_1312_3"))),
     _p("hd189b", "hd189733b_all", "HD189733b", "HD 189733 b", "HD 189733",
        [*_nircam("HD189733b", "F322W2", "F322W2_1633_4"), *_nircam("HD189733b", "F444W", "F444W_1633_5")]),
     _p("hatp12b", "hatp12b_all", "HAT-P-12b", "HAT-P-12 b", "HAT-P-12",
-       [("NIRISS", "SOSS_1281_3", "NIRISS_SOSS.csv", ("tbl", "HAT-P-12b/HAT_P_12_b_3.10993_6155_3.tbl", 0, 99, None)),
-        *_ih("HAT-P-12b", ("G395M", "G395M_1281_2", "G395M_NRS1")),
-        ("MIRI", "MIRI_1281_1", "MIRI_LRS_CASCADe.csv",
-         ("tbl", "HAT-P-12b/HAT_P_12_b_3.10993_6155_1.tbl", 0, 99, None))],
+       [*_soss("HAT-P-12b", "SOSS_1281_3", 2), *_ih("HAT-P-12b", ("G395M", "G395M_1281_2", "G395M_NRS1")),
+        *_miri("HAT-P-12b", "MIRI_1281_1")],
        mie=(MGSIO3, "no silicate feature (Heinke et al. 2026): MgSiO3, the default")),
     _p("wasp15b", "wasp15b_all", "WASP-15b", "WASP-15 b", "WASP-15",
        _ih("WASP-15b", *_g395h("G395H_3838_4"))),
     _p("hatp30b", "hatp30b_all", "HAT-P-30b", "HAT-P-30 b", "HAT-P-30",
        _ih("HAT-P-30b", *_g395h("G395H_3838_5"))),
     _p("w166b", "wasp166b_all", "WASP-166b", "WASP-166 b", "WASP-166",
-       [("NIRISS", "SOSS_2062_4", "NIRISS_SOSS_0p018um.csv",
-         ("tbl", "WASP-166b/WASP_166_b_3.12399_5951_2.tbl", 0, 99, None)),
-        *_ih("WASP-166b", ("G395M", "G395M_2062_3", "G395M_NRS1"))]),
+       [*_soss("WASP-166b", "SOSS_2062_4", 1), *_ih("WASP-166b", ("G395M", "G395M_2062_3", "G395M_NRS1"))]),
     _p("w96b", "wasp96b_all", "WASP-96b", "WASP-96 b", "WASP-96",
-       [("NIRISS", "SOSS_2734_2", "NIRISS_SOSS_R300.csv",
-         ("radica", ("zenodo_17065171/WASP-96b_Zenodo/Transmission_Spectra/"
-                     "WASP-96b_NIRISS_SOSS_transmission_spectrum_PriorLD_Slope_R300.csv"), 0, 99, None)),
-        *_ih("WASP-96b", *_g395h("G395H_4082_1"))]),
+       [*_soss("WASP-96b", "SOSS_2734_2", 2), *_ih("WASP-96b", *_g395h("G395H_4082_1"))]),
     _p("toi1130b", "toi1130b_all", "TOI-1130b", "TOI-1130 b", "TOI-1130",
-       [("NIRISS", "SOSS_3385_4", "NIRISS_SOSS_O1.csv",
-         ("tbl", "TOI-1130b/TOI_1130_b_3.12513_6013_1.tbl", 0, 99, None)),
-        *_ih("TOI-1130b", *_g395h("G395H_3385_2"))]),
+       [*_soss("TOI-1130b", "SOSS_3385_4", 1), *_ih("TOI-1130b", *_g395h("G395H_3385_2"))]),
     _p("ngts2b", "ngts2b_all", "NGTS-2b", "NGTS-2 b", "NGTS-2", _ih("NGTS-2b", *_g395h("G395H_3838_3"))),
     _p("hatp1b", "hatp1b_all", "HAT-P-1b", "HAT-P-1 b", "HAT-P-1", _ih("HAT-P-1b", *_g395h("G395H_5924_8"))),
     _p("wasp80b", "wasp80b_all", "WASP-80b", "WASP-80 b", "WASP-80",
        [*_nircam("WASP-80b", "F322W2", "F322W2_1185_2"), *_nircam("WASP-80b", "F444W", "F444W_1185_103"),
-        ("MIRI", "MIRI_1177_1", "MIRI_LRS_Triantafillides2026.csv", ("bell", W80_MIRI, 0, 99, None))],
+        *_miri("WASP-80b", "MIRI_1177_1")],
        mie=(MGSIO3, "a grey cloud only (Triantafillides et al. 2026): MgSiO3, the default")),
 ]
 # fmt: on

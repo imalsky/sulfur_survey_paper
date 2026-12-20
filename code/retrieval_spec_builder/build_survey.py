@@ -180,6 +180,14 @@ def _check_accepted(target: str, record: Path, failed: set[tuple[str, str]]) -> 
             )
 
 
+def _muscles_file(u: dict[str, str]) -> Path:
+    """Return the host's MUSCLES file (uv_assignment.csv `file_path`, relative to the paper folder); refuse if absent."""
+    path = PAPER / u["file_path"]
+    if not path.exists():
+        raise FileNotFoundError(f"{u['host']}: the MUSCLES file {path} is missing: download {u['url']} there")
+    return path
+
+
 def _inhouse_path(target: str, stem: str) -> Path:
     """Return the accepted in-house spectrum of one product; raise NotAcceptedError otherwise."""
     name = f"{stem}_R100.csv"
@@ -547,7 +555,7 @@ def _case_files(p: Planet, s: System, rp_cm: float, uvt: Table) -> tuple[dict[st
     cfg_rel = f"{case_dir}/{p['case']}_survey.yaml"
     files = {
         f"{case_dir}/atm_{p['case']}_survey.txt": nominal.atm_text(g, teq),
-        sflux_rel: uv.muscles_text(u["file_path"], s["teff"]),
+        sflux_rel: uv.muscles_text(str(_muscles_file(u)), s["teff"]),
         cfg_rel: _config_text(
             p, case_dir, nominal.radius_1bar(rp_cm, mp_g, teq), rp_cm, s, mp_g, a_au, sflux_rel, uv_note, teq
         ),
