@@ -198,9 +198,9 @@ show the named fixes].
 
 - **Only WASP-39b's MIRI pass-bar reference was pinned to the detector-row map** [M, file read]: the HD 209458b,
   HAT-P-12b, WASP-80b and WASP-107b MIRI references kept their published wavelengths, so their pass bars would
-  have compared shifted rows. No product used them: none of the four visits had reached Stage 4. The `*_pinned.csv` references
-  are made on the specwcs_0006 map (`records/reduction_checks/baseline_miri/specwcs_0006_map.fits`,
-  `pin_<planet>.log`), and `targets.toml` now names them as each visit's `pub_file`. HAT-P-12b's pin rests on an
+  have compared shifted rows. No product used them: none of the four visits had reached Stage 4. The
+  `*_pinned.csv` references are made on the specwcs_0006 map
+  (`records/reduction_checks/baseline_miri/specwcs_0006_map.fits`, `pin_<planet>.log`), and `targets.toml` now names them as each visit's `pub_file`. HAT-P-12b's pin rests on an
   assumption: its MIRI reduction (Bouwman, in prep.) states no map, and 0006 is inferred from the group's other
   contexts; its table is cut to 4.95-12.0 um. Fixed in c905526, the `targets.toml` change that names the four files.
 
@@ -331,8 +331,8 @@ The driver is not edited while the queue runs; each product is checked by hand f
 - **WASP-96b G395H (76 integrations a file) runs jwst's two-point jump method** below the default
   `minimum_sigclip_groups` of 100, and no record measures it there; the NIRCam F322W2 case is measured
   (`notes.md`). Fix: measure it, or set `minimum_sigclip_groups` with a source.
-- **Test gaps** [M]: no test covers `query_mast.py`, none renders the NIRSpec Stage 1-3 templates, and two limb-darkening tests skip silently where
-  `data/reduction_reference_files/` is absent.
+- **Test gaps** [M]: no test covers `query_mast.py`, none renders the NIRSpec Stage 1-3 templates, and two
+  limb-darkening tests skip silently where `data/reduction_reference_files/` is absent.
 - **Spec builder: the pass-bar-reference guard in `build()` cannot fire**; `EDGE_TOL` (1e-6 um) is tighter than
   the 5-decimal widths of some published tables; the fit window is chosen by bin centre, while the model band
   needs the whole bin [M].
@@ -406,7 +406,8 @@ The driver is not edited while the queue runs; each product is checked by hand f
   `records/reduction_checks/HD189733b_checks/white_chain.py` imports `white_fit.white_bic`, which is removed, and
   `records/reduction_checks/baseline_miri/driver_trace/reffit_driver.py` now writes r1 bounds of 5-100, not the
   1-500 its log was made with; `records/reduction_checks/HD189733b_checks/trial_fit.py` imports the removed
-  `white_fit.FITS`. They run against the driver before this change (`git show cf255f7^:code/reduction_pipeline/`). No result changes: their logs record the rule they ran under. Left as written.
+  `white_fit.FITS`. They run against the driver before this change (`git show cf255f7^:code/reduction_pipeline/`).
+  No result changes: their logs record the rule they ran under. Left as written.
 - **The spot-window scripts used two versions of the rule, and a threshold the spot inflates** [M, outside
   review]: WASP-107b seeded at 2x with a free orbit, WASP-80b at 1.5x with a fixed orbit, both with the
   in-transit scatter, and the WASP-80b overlap code could report a run seen in one curve only. Fixed: one rule
