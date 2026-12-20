@@ -85,8 +85,10 @@
    "residual_step": {
     "largest_sigma": 6.154170482836781,
     "t_bmjd": 60546.67132473052,
+    "largest_unlisted_sigma": 6.154170482836781,
     "masked_points": 0,
-    "cleared": false
+    "cleared": false,
+    "cleared_sigma": []
    },
    "baseline": {
     "ramp": false,
@@ -177,8 +179,10 @@
    "residual_step": {
     "largest_sigma": 4.593744197887759,
     "t_bmjd": 60546.69957378169,
+    "largest_unlisted_sigma": 4.593744197887759,
     "masked_points": 0,
-    "cleared": false
+    "cleared": false,
+    "cleared_sigma": []
    },
    "baseline": {
     "ramp": false,
@@ -201,10 +205,22 @@
    "skipped": "SOSS: exoTEDRF Stage 3 writes no trace width"
   }
  },
+ "low_error_integrations": {
+  "order1": [],
+  "order2": []
+ },
  "sampler": {
-  "nwalkers": 50,
-  "nsteps": 6000,
-  "nburn": 2000,
-  "seed": 1234
+  "order1": {
+   "nwalkers": 50,
+   "nsteps": 6000,
+   "nburn": 2000,
+   "seed": 1234
+  },
+  "order2": {
+   "nwalkers": 50,
+   "nsteps": 14000,
+   "nburn": 2000,
+   "seed": 1234
+  }
  }
 }
