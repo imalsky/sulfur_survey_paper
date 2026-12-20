@@ -859,6 +859,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     at 32 cores. The light curves of both detectors and both bin sets are identical, flux, error and mask; only
     the 11 joined upper edges of the science bins moved, by 1e-6 um. So the edge join changed no column, and the
     core count changed no flag on this visit (`errors_found.md` "Not explained yet").
+  - MIRI LRS repeats bit for bit through Stage 5 when the whole run is redone (WASP-39b, the first-group control
+    above), so the NIRSpec Stage 5 non-repeat below is not in the shared fitting code alone [I].
   - The bin files equal the edges inside the light-curve files.
   - **Stage 5 does not repeat exactly, with the same seed.** The white-light orbits differ in the fifth digit
     (a/R* 7.54851 against 7.54825 on NRS1), and the science depths by at most 4.2 ppm (NRS1) and 5.6 ppm (NRS2),
@@ -2875,7 +2877,12 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   groups [M, file header]; HD 209458b has 7. REAL: adopted, and listed as not clear cut.
 - The two choices overlap and are not the same: after their means are removed they change the 20 bins by
   46 and 48 ppm rms, with a correlation of 0.69 [I, the review's count from the fit tables]. The arm with
-  clipping and the first group dropped was not run. OPEN: it needs the raw data again.
+  clipping and the first group dropped, from raw data on the frozen `52c9295` code, against production: +10.7 ppm
+  in the mean, 28.6 ppm rms (0.17 errors), at most +67 ppm (8.875 um; 0.35 errors at 5.125 and 8.375 um); it passes
+  the bar (median 0.497, error ratio 0.845, slope 1.61). A rerun of the production recipe from the same raw data is
+  byte-identical to production (spectrum, white-light fit, pass bar), so the repeat floor is zero and the whole
+  change is the first group [M, `records/reduction_checks/baseline_miri/first_group_arm/`]. SETTLED: the first
+  group stays kept (the maintainer's decision); the change is under a third of an error bar in every bin.
 - Core count of the jump step with clipping across integrations: on WASP-39b MIRI LRS seg001 and seg005 (198
   integrations x 100 groups), 1 against 12 cores gives bit-identical group flags (93,323 and 26,158 flagged samples)
   [M, `scratch/miri_tests/core_test/`, numbers kept here]. stcal 1.22.0 warns that clipping "may be inaccurate for
@@ -3237,6 +3244,51 @@ transfer, sampled everywhere, or other.
 - Mie on every MIRI planet plus a power-law-only fit. SETTLED: S/O read from Mie-negligible rows
   (extensive_methods.md "Reporting"); its report line: todo.md item 12.
 - HSO bands at 4.30, 9.27, 9.91 um (NIST): repeat without them [I]. REAL and open, no todo item.
+
+#### Pre-final review of the whole survey (two independent reviewers, read-only; no review file saved)
+
+Both reviewed the 15 specs, their inputs, the notes and the folder layout at retrieval `649e0d2`, paper `b7623e1`.
+Both say the inputs are ready and the run is not, until the items below are closed.
+
+- Inputs. All 15 specs load and pass the input checks; the 101 files under vulcan-retrieval `data/survey` and
+  `runs/survey` equal the builder's output byte for byte; the 1637 fit rows of 41 products equal the in-house
+  spectra; every common key agrees across the 15, and the differences are planet identity, the MIRI cloud and band,
+  and WASP-107b's NRS1-only fit [M, both]. SETTLED.
+- The end of the run has never run on a GPU: the cold check's second build and solve run after about 46 h, and a
+  fix to `src/` afterwards refuses the resume (the run's target binds each repo's source tree). REAL, OPEN:
+  `todo.md` item 9, a run of under an hour of the final path at the frozen commit, before the suite.
+- What the digests cover. At submission only the spec and chemistry config are hashed, so a change to a spectrum,
+  input file or source tree before the first job starts is taken silently; once a run has started, its target binds
+  the observations, case inputs and source trees, and a change refuses the resume. Both reviewers are right, on the
+  two halves [M, `run_setup.py` `spec_digest`, `provenance.py` target]. REAL: freeze the three checkouts from the
+  pull to the last resume (`todo.md` item 9).
+- S/O thresholds. The rule "thresholds from injections before any final run" and "no GPU job over an hour before
+  the suite" cannot both hold. REAL, `todo.md` decision 1. Of the truths checked so far, WASP-15b and WASP-80b at
+  S/O 1 certify in the lane evaluator; WASP-39b at S/O 1 certifies solo but its lanes stop at the 10000-step cap,
+  so the run's own evaluator rejects the truth [M, vulcan-retrieval `scratch/injection_prep/out/truth_checks.csv`].
+  OPEN.
+- Submission: 15 runs at 46 h plus 8 h headroom do not fit in one job of 8 nodes (108 h). REAL: two jobs, 8 and 7
+  nodes, one spec a node (`todo.md` item 13).
+- The old WASP-39b and HD 189733b run folders on the NAS share the new specs' names and would refuse a fresh run.
+  REAL, inferred: move them aside, not delete, before submission (`todo.md` item 13).
+- Gates on shared settings, run on daw before the suite: the RT ladders on the four planets the 14-case ladder did
+  not cover (HAT-P-1b, WASP-80b, WASP-107b, GJ 3470b), the absorber screen with C2H4 on all 15, the full test tier
+  at the current pins. REAL: running (`todo.md` item 8).
+- A finished run can still be unfinished: the 46 h governor exits 0 with `finished: false`, and a failed or skipped
+  check writes its files and certificate before the error. REAL: a result is copied to `data/retrieval_results/`
+  only when `finished` is true, n_eff >= 3000, the cold check is done with no warning and the guards have none
+  (`todo.md` item 13). It needs no change to `src/`.
+- C/O prior edges 0.02502-0.70044 (0.549 rounds 0.00295/0.00537) and the solar S/O at 0.998263 of Lodders' ratio:
+  REAL, documented (`extensive_methods.md` "Literature across planets", solar reference; 30a82ac), no rebuild.
+- Stale text: 14 absorbers, no case built for HAT-P-1 and WASP-80, WASP-107b missing from the Mie list, the offset
+  reference, WASP-107b's NRS1-only fit. REAL, fixed (30a82ac). The UV check covered 13 old cases: rerun on the final
+  15, all pass, every file identical to the rule's output [M, `records/planet_parameters/uv_check.log`].
+- The chemistry configs' comment on line 23 calls the proxy star's Teff "the host's Teff". REAL, cosmetic; the
+  config bytes are in the run's target, so it changes only with a builder pass before the freeze. Not fixed.
+- Cold check: the judged mean shift fails 1.0 % of bias-free trials on the WASP-39b posterior, so about 14 % for
+  one false stop in 15 runs if all were as hard [I]. SETTLED: a stop is a hard error by the maintainer's rule.
+- Several taken small decisions set fit inputs (`todo.md` small decisions 1, 2, 7, 13): one reversed after launch
+  costs that planet's run. REAL: listed for confirmation before the pull.
 
 ### Outside reviews: survey design
 

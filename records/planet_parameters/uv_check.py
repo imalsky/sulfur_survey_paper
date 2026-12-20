@@ -16,7 +16,6 @@ stars = list(csv.DictReader(open(P / "muscles_stars.csv")))
 assign = {r["host"]: r for r in csv.DictReader(open(P / "uv_assignment.csv"))}
 CASES = {
     "WASP-39": "w39b",
-    "WASP-94 A": "wasp94ab",
     "HD 209458": "hd209b",
     "HAT-P-26": "hatp26b",
     "HD 189733": "hd189b",
@@ -25,11 +24,12 @@ CASES = {
     "HAT-P-30": "hatp30b",
     "WASP-166": "w166b",
     "WASP-96": "w96b",
-    "Kepler-12": "kepler12b",
     "TOI-1130": "toi1130b",
     "NGTS-2": "ngts2b",
-    "HAT-P-1": None,
-    "WASP-80": None,
+    "HAT-P-1": "hatp1b",
+    "WASP-80": "wasp80b",
+    "WASP-107": "w107b",
+    "GJ 3470": "gj3470b",
 }
 names = {s["star"] for s in stars}
 for host, case in CASES.items():

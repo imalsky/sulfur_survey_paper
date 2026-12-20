@@ -6,8 +6,11 @@ results and review findings in `notes.md`.
 ## Decisions for you
 
 1. S/O class thresholds: `methods.md` fixes them from injection runs before any final run, but no GPU job over an
-   hour runs before the full suite. Recommended: add the nine injection specs to the suite and freeze the
-   thresholds from them before any real-data fit is read. Or: set the thresholds from the forward screen alone.
+   hour runs before the full suite. Recommended: freeze the class rule now, run the injection specs in a second
+   wave after the 15 (15 + 9 runs exceed the 16 GPUs a user may hold), and read no real-data class before the
+   thresholds are set. Not ready: the WASP-39b S/O 1 truth is rejected by the run's own evaluator (step cap),
+   six truths are unchecked (`notes.md` "Pre-final review of the whole survey"). Or: thresholds from the forward
+   screen alone.
 
 ## Small decisions taken, for review
 
@@ -52,23 +55,26 @@ results and review findings in `notes.md`.
    weighted-mean group background), when disk allows.
 5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All reduced and passed or accepted on a traced cause; raw-ramp injection
    done for each mode; the outside review of the three modes is done (`notes.md` "Outside reviews: reductions"). Left:
-   MIRI's clipping arm, a SOSS trace check; for each MIRI planet, one retrieval with the cut at 9 um to show the result
+   a SOSS trace check; for each MIRI planet, one retrieval with the cut at 9 um to show the result
    holds.
 6. **HAT-P-1b and WASP-80b:** a starspot estimate for each is left (their specs are built).
 7. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
-8. **Absorber screen** on every planet over its full band, with C2H4, on the final spectra; the change in S/O
-   without CS2 for WASP-80b.
-9. **Before the first final run:** update the NAS pins; run the final code path once end to end (about 1 h).
-   Detail: `records/retrieval_method_checks/pre_final_review/findings.txt`.
+8. **Gates on shared settings, running on daw CPU:** the absorber screen with C2H4 on all 15, the RT ladders on
+   HAT-P-1b, WASP-80b, WASP-107b and GJ 3470b, the full test tier at the current pins. Then the change in S/O
+   without CS2 for WASP-80b (after the suite).
+9. **Before the first final run (blocks the suite):** freeze the three checkouts from the NAS pull to the last
+   resume; run the final code path once end to end on one GH200 at that commit, under an hour (a MIRI spec with a
+   small n_live, n_eff and step cap, so the second build, second solve and certificate run). NAS commands go to you.
 10. **Cold check, second solve of lost rows** (decided, built): runs inside the full suite, not as its own job
    (no GPU job over about an hour before the suite, the maintainer's rule).
 11. **Injection tests of S/O:** no separate GPU campaign (the maintainer's rule). The forward screen and the nine
    truth specs (WASP-39b, WASP-15b, WASP-80b at S/O 0.02, 1, 50 x solar) are prepared on daw; see the decision above.
 12. **The review's should-fix list** (`notes.md` "Outside reviews"): orbit and limb-darkening errors, the S/H
     corner, UV and mass sensitivity, S/O without the Mie cloud, the audits' extra pass-bar checks.
-13. **The full suite:** every planet through the whole final path in one submission (own spectra, rebuilt spec,
-    NAS run, cold check, report); no separate pilots. Hard planets need a chained job.
+13. **The full suite:** two jobs, 8 and 7 nodes, one spec a node (46 h + 8 h); move the old `wasp39b_all` and
+    `hd189733b_all` NAS folders aside first. A result is copied only when finished, n_eff >= 3000 and the cold
+    check done with no warning (the governor can exit 0 unfinished). Hard planets need a chained job.
 14. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case.
 15. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
 16. **Code cleanup of the reduction driver:** format, comments and docstrings are done (syntax trees equal). Left,
