@@ -1961,9 +1961,9 @@ baseline record (Heinke et al. 2026, HAT-P-12b 1281/3, Zenodo 19356398, `Reducti
 `create_lcurves.py`, `fit_lcurves.py`).
 
 The HAT-P-12b known-answer visit (1281/3) does not pass yet: order 2 passes all four checks, order 1 fails the slope
-[M, `data/inhouse_reductions/HAT-P-12b_SOSS/compare.json`]. Order 1 (149 bins): offset +30.4 ppm, median 0.29 sigma,
-no bin beyond 2 sigma, error ratio 1.07, slope +43.7 ppm/um, 4.9 scaled errors (bar 3). Order 2 (36 bins): +7.6 ppm,
-0.26 sigma, none beyond 2 sigma, 1.06, -389 ppm/um, 2.1 scaled errors. The slope is traced with the replica's
+[M, `data/inhouse_reductions/HAT-P-12b_SOSS/compare.json`]. Order 1 (149 bins): offset +30.4 ppm, median 0.32 sigma,
+no bin beyond 2 sigma, error ratio 1.07, slope +43.4 ppm/um, 4.9 scaled errors (bar 3). Order 2 (36 bins): +9.2 ppm,
+0.26 sigma, none beyond 2 sigma, 1.06, -396 ppm/um, 2.2 scaled errors (refit `d95db28`). The slope is traced with the replica's
 least-squares copy of the record's own fit, switching on our choices one at a time [M,
 `records/reduction_checks/baseline_soss/known_answer/trace_fit.log`; order-1 slope in ppm/um, the published
 spectrum as reference]. The record's fit on the record's Stage 3 gives -0.5 (the least-squares stand-in for its
@@ -1972,7 +1972,7 @@ by -1.5. Against that, our choices, each alone: the orbit fitted per order (+22.
 b = 0.234 and a/R* 11.69, H's joint fit of both orders with priors on a/R* and b has 0.258 and 11.69, Table A.1), limb darkening
 fixed at MPS-ATLAS values (+15.3; H fixes stagger-grid values in its bins), the spot window (+4.4) and the linear
 baseline term (-1.0). All four together give +40.9, +40.7 on Eureka!'s own light curves, and Eureka!'s emcee fit
-gives +43.7. So the failure is a stated difference of choice, not an error in either reduction: the orbit per
+gave +43.7 (+43.4 after the refit). So the failure is a stated difference of choice, not an error in either reduction: the orbit per
 detector and the limb-darkening grid are rules of `methods.md` "Light curves", and together they account for
 38 of the 44 ppm/um. Against the phase-1 run of the same code with H's [95, -52] and H's stellar values, our
 Stage 3 flux differs by a median fraction of 4.3e-5 (order 1) and 2.5e-4 (order 2), with identical wavelengths
@@ -1997,7 +1997,7 @@ Stage 3 flux differs by a median fraction of 4.3e-5 (order 1) and 2.5e-4 (order 
 | `stage3_revision` | 1; SOSS stays at 1 through the SUBSTRIP96 change: a SUBSTRIP256 visit renders byte-identical exoTEDRF files (checked on WASP-39b by an outside review) | C |
 | Other Stage 4 keys | the NIRSpec template unchanged; `mask_columns` holds only the columns of the visit's published masks (row above) | as G395H |
 | Steps (TOI-1130b 3385/4 order 2 only) | 14000 (`nsteps` of that order in `targets.toml`; every other SOSS fit 6000), burn-in 2000 | T: the order-2 white-light inclination chain reached 17 autocorrelation times at 6000 and 18 at 9000, under the 20 floor |
-| Start trim | 87 s, an elapsed time: integration 0 at the 87.9 s cadence of 1281/3; by cadence 1 to 14 integrations on the other visits (2 WASP-39b and WASP-96b, 3 WASP-107b, 6 TOI-1130b, 14 WASP-166b) | H (`fit_lcurves.py` line 17 masks integration 0) |
+| Start trim | 87 s, an elapsed time: integration 0 at the 87.9 s cadence of 1281/3; by cadence 1 to 14 integrations on the other visits (2 WASP-39b and WASP-96b, 3 WASP-107b, 6 TOI-1130b, 14 WASP-166b). It applies at Stages 4-5 only: exoTEDRF's baseline frames (background scale, 1/f median frame, deep stack) leave out integration 0 alone (`SKIP_INTEGRATIONS`), medians over hundreds of integrations [I] | H (`fit_lcurves.py` line 17 masks integration 0) |
 | Spot-crossing windows | HAT-P-12b 1281/3: 60115.464605-60115.481271 BMJD_TDB, 0.4-0.8 h after H's fitted mid-transit 60115.447938 (Table A.1): integrations 165-180 of 254 | L ("Light curves"); the H paper section 5.1 names the deviation (integrations 164-179 counted without integration 0) and its record marks this window (`plots.ipynb`, `tweaks/spot_model/`). H's standard spectrum keeps these integrations |
 | Stage 5 | as G395H ("Survey reductions") | L |
 | Pass-bar references | one per order (`records/reduction_checks/new_mode_references/make_references.py`). HAT-P-12b: H's `fit_lcurves/transspec.csv` (centre and half width; the archive table has the same centres and depths and no widths) | C |
