@@ -101,5 +101,13 @@ PLANETS: list[dict[str, Any]] = [
        [*_nircam("WASP-80b", "F322W2", "F322W2_1185_2"), *_nircam("WASP-80b", "F444W", "F444W_1185_103"),
         *_miri("WASP-80b", "MIRI_1177_1")],
        mie=(MGSIO3, "a grey cloud only (Triantafillides et al. 2026): MgSiO3, the default")),
+    _p("w107b", "wasp107b_all", "WASP-107b", "WASP-107 b", "WASP-107",
+       [*_soss("WASP-107b", "SOSS_1201_8", 2), *_nircam("WASP-107b", "F322W2", "F322W2_1185_8"),
+        *_nircam("WASP-107b", "F444W", "F444W_1185_9"),
+        # NRS2 is not compared with a published spectrum (targets.toml not_compared), so only NRS1 is fitted
+        *_ih("WASP-107b_G395H", ("NRS1", "G395H_1224_3", "G395H_NRS1")), *_miri("WASP-107b", "MIRI_1280_1")],
+       mie=(MGSIO3, "silicate clouds detected (Dyrek et al. 2024): MgSiO3, the default")),
+    _p("gj3470b", "gj3470b_all", "GJ 3470b", "GJ 3470 b", "GJ 3470",
+       [*_nircam("GJ3470b", "F322W2", "F322W2_1185_16"), *_nircam("GJ3470b", "F444W", "F444W_1185_17")]),
 ]
 # fmt: on
