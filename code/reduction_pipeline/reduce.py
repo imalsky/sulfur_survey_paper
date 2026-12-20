@@ -57,7 +57,7 @@ STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once th
 # refused, so no spectrum is built on it. Settings given as paths are relative to the paper folder (PATH_KEYS).
 PATH_KEYS = ("exotic_ld_direc", "sci_bins", "pub_file")
 # A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column and of
-# the column on each side (notes.md "Our first six reductions: two outlier bins").
+# the column on each side (bugs_found.md "Our first six reductions: two outlier bins").
 STATIC_FLAG_HALF_ROWS = 1
 TRACE_SMOOTH_COLUMNS = 21  # running median over the brightest row per column, so one hot pixel cannot move it
 DO_NOT_USE = 1  # the jwst data-quality bit
