@@ -582,6 +582,30 @@ def test_compare_refuses_a_channel_ramp_rate_at_its_bound(tmp_path):
         compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT)
 
 
+@pytest.mark.parametrize(("case", "message"), [
+    ("channel_missing", r"fitted channels \[0, 1, 3, 4, 5\] do not match 6 bins"),
+    ("published_bin_missing", r"our bin 3\.04-3\.06 um matches 0 published bins"),
+    ("published_bin_twice", r"our bin 3\.04-3\.06 um matches 2 published bins")])
+def test_compare_refuses_fits_that_do_not_match_the_bins(tmp_path, case, message):
+    """A bin without its channel fit, or a bin that is not exactly one published bin, stops the bar."""
+    n = 6
+    lo = np.round(3.0 + 0.02 * np.arange(n), 6)
+    (tmp_path / "nrs1").mkdir()
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    fake_stage5(tmp_path, "pub", np.full(n, 0.1), np.full(n, 2e-4), lo, lo + 0.02, np.random.default_rng(8))
+    pub = pd.DataFrame({"wave_low": lo, "wave_hig": lo + 0.02, "rp/rs": np.full(n, 0.1),
+                        "rp/rs_err_low": np.full(n, 2e-4), "rp/rs_err_hih": np.full(n, 2e-4)})
+    if case == "channel_missing":
+        next((tmp_path / "nrs1" / "Stage5_pub").rglob("S5_emcee_fitparams_ch02.csv")).unlink()
+    elif case == "published_bin_missing":
+        pub = pub.drop(index=2)
+    else:
+        pub = pd.concat([pub, pub.iloc[[2]]])
+    pub.to_csv(tmp_path / "pub.csv")
+    with pytest.raises(ValueError, match=message):
+        compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+
+
 def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, monkeypatch):
     """TOI-1130b SOSS order 2: its spectrum is written, with no published grid or pass bar, and listed."""
     reason = "one published bin in the fit band"
@@ -620,6 +644,11 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
     assert out["not_compared"] == {"order2": {"reason": reason, "science_file": "SOSS_order2.csv"}}
     assert out["science_files"] == ["SOSS_order1.csv", "SOSS_order2.csv"]
     assert out["pass_all"] is True
+    # a failed bar keeps its verdict on disk and exits non-zero, which the queue's .failed marker rests on
+    monkeypatch.setattr(compare, "group_bar", lambda *a: group_bar(*a) | {"pass": False})
+    with pytest.raises(SystemExit, match=r"pass bar failed for \['order1'\]"):
+        compare.main()
+    assert json.loads((tmp_path / "compare.json").read_text())["pass_all"] is False
     monkeypatch.setattr(reduce, "load_settings", lambda _t, det: settings_of[det])
     monkeypatch.setattr(reduce, "render", lambda *_a: pytest.fail("a published grid was made for order 2"))
     reduce.run_stage("Test-1b", "order2", 4, "pub")  # Eureka!'s grid reader fails on one bin, so none is made
@@ -712,6 +741,23 @@ def test_a_stage3_run_of_an_older_recipe_is_refused(tmp_path):
         reduce.newest_dir(tmp_path, "nrs1", "Stage3", REVISION)
     with pytest.raises(RuntimeError, match="older Stage 1-3 recipe"):
         compare.stage3_revision(tmp_path, ["nrs1"], ["nrs1"], REVISION)
+
+
+@pytest.mark.parametrize(("case", "error", "message"), [
+    ("no_output", FileNotFoundError, "no output under"),
+    ("no_revision", ValueError, "read only against its mode's stage3_revision"),
+    ("unfinished", FileNotFoundError, f"S3_test_run2 has no {reduce.STAGE3_COMPLETE} file: it did not finish")])
+def test_stage3_output_is_read_only_when_finished_and_checked_against_its_revision(tmp_path, case, error, message):
+    """Stage 4 reads no Stage 3 folder that is missing, unchecked against the revision, or still being written."""
+    if case != "no_output":
+        stage3(tmp_path, "nrs1", np.ones(N_INT))
+    if case == "unfinished":  # a later Stage 3 run that has not written its completion file
+        later = tmp_path / "nrs1" / "Stage3" / "S3_test_run2"
+        (later / "ap4_bg8").mkdir(parents=True)
+        newer = (tmp_path / "nrs1" / "Stage3" / "S3_test_run1").stat().st_mtime + 10.0
+        os.utime(later, (newer, newer))
+    with pytest.raises(error, match=message):
+        reduce.newest_dir(tmp_path, "nrs1", "Stage3", None if case == "no_revision" else REVISION)
 
 
 def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours(tmp_path):
@@ -942,6 +988,20 @@ def test_limb_darkening_band_is_integrated_whole(tmp_path, monkeypatch):
     assert generate_LD.exotic_ld(meta, spec, log)[0][0, 0] - exact > 0.05  # as shipped: 0.4941 against 0.4351
     ld_repairs.repair_ld_integration()
     assert generate_LD.exotic_ld(meta, spec, log)[0][0, 0] == pytest.approx(exact, abs=1e-9)
+
+
+@pytest.mark.parametrize(("band_aa", "message"), [((0.9985, 1.007), "misses the throughput"),  # given in um
+                                                  ((10960.0, 11050.0), "leaves the stellar model")])
+def test_a_limb_darkening_band_outside_the_throughput_or_the_model_is_refused(monkeypatch, band_aa, message):
+    """The repaired integration refuses a band it would otherwise clip to nothing or extrapolate the model over."""
+    monkeypatch.setattr(StellarLimbDarkening, "_integrate_I_mu", StellarLimbDarkening._integrate_I_mu)  # restored
+    ld_repairs.repair_ld_integration()
+    wave_aa = np.arange(8010.0, 10990.0, 20.0)  # model rows to 10970 A, inside the throughput's 8000-12000 A
+    mus = np.array([1.0, 0.5])
+    star = SimpleNamespace(stellar_wavelengths=wave_aa, stellar_intensities=np.ones((wave_aa.size, mus.size)))
+    tp_aa = np.arange(8000.0, 12000.5, 40.0)
+    with pytest.raises(ValueError, match=message):
+        StellarLimbDarkening._integrate_I_mu(star, list(band_aa), "custom", tp_aa, np.ones(tp_aa.size))
 
 
 def test_stage4_runs_eureka_with_both_limb_darkening_repairs(tmp_path, monkeypatch):
@@ -1414,3 +1474,63 @@ def test_white_fit_sampler_must_match_the_settings():
     for record in ({"mirimage": dict(s, nsteps=6000, seed=1234)}, dict(s, nsteps=6000, seed=1234), None):
         with pytest.raises(ValueError, match="white"):
             compare.check_white_sampler(s, record, "mirimage")
+
+
+def fake_target(monkeypatch, topdir, s: dict) -> None:
+    """Point reduce and white_fit at one detector "nrs1" of a test target whose products are in topdir."""
+    for module in (reduce, white_fit):
+        monkeypatch.setattr(module, "topdir_of", lambda _t: topdir)
+        monkeypatch.setattr(module, "detectors", lambda _t: ["nrs1"])
+        monkeypatch.setattr(module, "load_settings", lambda _t, _det: s)
+
+
+@pytest.mark.parametrize("step", ["stage5", "white_fit", "exotedrf"])
+def test_a_rerun_refuses_to_mix_with_earlier_output(tmp_path, monkeypatch, step):
+    """Stage 5, the white-light fit and exoTEDRF's Stages 1-3 stop before they write or delete anything."""
+    fake_target(monkeypatch, tmp_path, settings([]) | {"mode": "G395H", "not_compared": ""})
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    old, run = {"stage5": (tmp_path / "nrs1" / "Stage5_sci", lambda: reduce.run_s5("Test-1b", "sci")),
+                "white_fit": (tmp_path / "nrs1" / "Stage5_white", white_fit.main),
+                "exotedrf": (tmp_path / "exotedrf", lambda: soss_stage123.run_visit(
+                    "Test-1b", {"defaults": {"SOSS": {}}, "Test-1b": {"mode": "SOSS", "uncal_dir": "uncal"}},
+                    tmp_path, sys.executable))}[step]
+    old.mkdir(parents=True)
+    (old / "earlier").write_text("earlier")
+    before = sorted(tmp_path.rglob("*"))
+    monkeypatch.setattr("sys.argv", ["white_fit.py", "Test-1b"])
+    with pytest.raises(FileExistsError, match="would mix with this run's"):
+        run()
+    assert sorted(tmp_path.rglob("*")) == before  # orbit.json and the earlier output stand
+
+
+@pytest.mark.parametrize(("case", "message"), [("complete", None), ("chunk_fails", r"chunks \[1\] failed"),
+                                               ("channel_missing", "2 fitted channels, expected 3")])
+def test_stage5_refuses_a_failed_chunk_or_a_missing_channel(tmp_path, monkeypatch, case, message):
+    """Every chunk must exit 0 and every bin must have its fit; with both, the fakes reach the stage log."""
+    fake_target(monkeypatch, tmp_path, settings([]) | {"not_compared": ""})
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {"nrs1": {"steps": []}}}))
+    (tmp_path / "logs").mkdir()
+    (tmp_path / "nrs1").mkdir()
+    np.savetxt(tmp_path / "nrs1" / "bins_sci.txt", [[3.0, 3.02], [3.02, 3.04], [3.04, 3.06]])
+    monkeypatch.setattr(reduce, "channel_fit", lambda *_a: {})
+    monkeypatch.setattr(reduce, "render_s5", lambda *_a: tmp_path / "ecf")
+
+    class Chunk:  # chunk k (its seed is 1000 + k) fits channel k, as three channels deal over three chunks
+        def __init__(self, args, **_kw):
+            self.k = int(args[-1].split()[-1]) - 1000
+            if not (case == "channel_missing" and self.k == 1):
+                run = tmp_path / "nrs1" / "Stage5_sci" / f"chunk{self.k:02d}" / "S5_test" / "ap4_bg8"
+                run.mkdir(parents=True)
+                (run / f"S5_emcee_fitparams_ch{self.k:02d}.csv").write_text("fit")
+
+        def wait(self) -> int:
+            return int(case == "chunk_fails" and self.k == 1)
+
+    monkeypatch.setattr(reduce.subprocess, "Popen", Chunk)
+    if message is None:
+        reduce.run_s5("Test-1b", "sci")
+        assert json.loads((tmp_path / "stage_log.jsonl").read_text())["stage"] == 5
+    else:
+        with pytest.raises(RuntimeError, match=message):
+            reduce.run_s5("Test-1b", "sci")
+        assert not (tmp_path / "stage_log.jsonl").exists()
