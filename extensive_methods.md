@@ -1775,9 +1775,9 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 
 ### Wall time and disk
 
-Two detectors, CPUs 24-55. Stage 1 and 2 are the jwst pipeline with 32 worker processes. Stage 5 of the two
-detectors ran at the same time (one process each). Disk is the size of the target folder, sampled every 20 s
-(the stage-end value is in `HAT-P-30b/stage_log.jsonl`); it includes the 5.9 GB of uncal files. Not in it: CRDS cache
+Two detectors, CPUs 24-55. Stage 1 and 2 are the jwst pipeline with 32 worker processes. Stage 5 of the two detectors
+ran at the same time (one process each). Disk is the size of the target folder, sampled every 20 s (the stage-end value
+is in `data/inhouse_reductions/HAT-P-30b/stage_log.jsonl`); it includes the 5.9 GB of uncal files. Not in it: CRDS cache
 168 MB (/scratch), ExoTiC-LD data 17 MB.
 
 | Stage | NRS1 wall | NRS2 wall | Peak disk (target folder) |
@@ -1790,7 +1790,7 @@ detectors ran at the same time (one process each). Disk is the size of the targe
 | 5 (white + 30 or 31 bins) | 66 min | 67 min | 11.8 GB (overall peak) |
 
 One NRS1 Stage 5 start with a 32-process pool was stopped after 6 channels (about 17 min) and restarted with one
-process. Its log is `HAT-P-30b/run_nrs1_s5_pool32_aborted.log`.
+process. Its log is `data/inhouse_reductions/HAT-P-30b/run_nrs1_s5_pool32_aborted.log`.
 
 ### Survey reductions (queue.sh, phase 1)
 
