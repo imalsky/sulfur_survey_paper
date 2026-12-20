@@ -3029,6 +3029,28 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
   exoTEDRF's first-pass white light sums every column; a partly masked bin keeps its whole-bin limb darkening.
 - Open: confirm the masked detector columns on each visit's first rerun.
 
+#### Third bug hunt: products, settings, Stage 4, SOSS, test strength, spec inputs (six Claude reviewers)
+
+- Products against settings: stale flat-layout channel control files tracked, the live ones ignored; one `uncal`
+  link tracked; white-fit control folders of the unused ramp tag; WASP-80b MIRI's white fit at 6000 steps after
+  the visit moved to 12000; TOI-1130b SOSS's flat sampler record. REAL, fixed (`bugs_found.md`; both visits
+  refitted). WASP-127b's old products: SETTLED (a dropped planet; the builder refuses them).
+- Settings against sources: every period, epoch, duration, geometry and host value matches its table and paper.
+  WASP-39b SOSS's baseline window ran about 5 min into ingress (catalogue epoch 21.2 min late). REAL, fixed and
+  rerun. WASP-94Ab's a/R* and T14 come from different papers. SETTLED (a dropped planet). The methods.md
+  eccentricity sentence missed HAT-P-26b and HAT-P-30b and two planets' bias. REAL, measured and corrected.
+- Stage 4: bin membership in float64 against Eureka!'s float32. REAL, fixed (no product changed). Bins, masks,
+  limb-darkening coefficients (bit for bit on 24 visit-grid pairs) and host rows reproduce.
+- SOSS: two stale HAT-P-12b numbers in `extensive_methods.md` (REAL, corrected); the start trim acts at Stages 4-5
+  only (REAL, stated). Template, baseline, time axis, orders and masks check out.
+- Test strength: 49 driver guards and 9 of 10 builder guards survive a mutation that disables them. REAL: tests
+  for the guards that protect products on disk are being added; the config guards stay untested (one bad table
+  each, low).
+- Spec inputs: published SOSS and MIRI spectra were used where ours pass. REAL: every case now reads our own;
+  WASP-107b and GJ 3470b have cases. The builder took a file without checking its detector was judged (REAL,
+  fixed), read MUSCLES files from another repository's scratch (REAL, fixed), and the committed specs are older
+  than the products (REAL: rebuild in `todo.md` item 4).
+
 ### Outside reviews: retrieval
 
 #### Referee report on the survey priors, with its evidence ledger (on the specs of that time)
