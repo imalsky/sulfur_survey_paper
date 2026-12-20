@@ -1,0 +1,124 @@
+{
+ "target": "HD189733b_F322W2",
+ "detectors": {
+  "nrcalong": {
+   "time_offset": 59820.0,
+   "t0_bmjd": 59820.93775216538,
+   "t0_bjd_tdb": 2459821.4377521654,
+   "a_rs": 8.924053991284568,
+   "inc": 85.75820124270514,
+   "rp": 0.1556950587437103,
+   "scatter_mult": 6.343354264236254,
+   "steps": [],
+   "chain_over_tau": 30.019992715972396,
+   "slowest_gated": "rp",
+   "ungated_chain_over_tau": 16.472786453360385,
+   "slowest_ungated": "c0",
+   "per_parameter": {
+    "rp": 30.019992715972396,
+    "t0": 68.74404940018474,
+    "inc": 72.3832973178339,
+    "a": 68.50801246487114,
+    "c0": 16.472786453360385,
+    "c1": 17.00035827457248,
+    "scatter_mult": 72.05299444297187,
+    "r0": 16.67266993468473,
+    "r1": 20.317177041611934
+   },
+   "estimates": {
+    "rp": {
+     "median": 0.1556950587437103,
+     "err_lo": 8.241151441731875e-05,
+     "err_hi": 8.330663289030094e-05
+    },
+    "t0": {
+     "median": 0.9377521653797152,
+     "err_lo": 9.492034250824233e-06,
+     "err_hi": 9.510150919211924e-06
+    },
+    "inc": {
+     "median": 85.75820124270514,
+     "err_lo": 0.013060594924951374,
+     "err_hi": 0.013099958449856786
+    },
+    "a": {
+     "median": 8.924053991284568,
+     "err_lo": 0.011977837023076532,
+     "err_hi": 0.012137752922376066
+    },
+    "c0": {
+     "median": 1.0045880897884476,
+     "err_lo": 0.0003708003960851691,
+     "err_hi": 0.00011830529522049993
+    },
+    "c1": {
+     "median": -0.0032857675725543,
+     "err_lo": 0.0009568562468316999,
+     "err_hi": 0.0019058668819057001
+    },
+    "scatter_mult": {
+     "median": 6.343354264236254,
+     "err_lo": 0.04647674501673649,
+     "err_hi": 0.0474813654210271
+    },
+    "r0": {
+     "median": 0.0006591045016243,
+     "err_lo": 0.00020291128056080002,
+     "err_hi": 0.0005647910464877
+    },
+    "r1": {
+     "median": 14.50325308183611,
+     "err_lo": 6.293309368442378,
+     "err_hi": 9.791483122445506
+    }
+   },
+   "priors": {
+    "t0_bmjd": [
+     59820.80145337221,
+     59821.010938049025
+    ],
+    "a_rs": [
+     5.303999999999999,
+     12.376
+    ],
+    "inc": [
+     75.0,
+     90.0
+    ]
+   },
+   "residual_step": {
+    "largest_sigma": 5.151263248761205,
+    "t_bmjd": 59820.88151023457,
+    "largest_unlisted_sigma": 5.151263248761205,
+    "masked_points": 0,
+    "cleared": false,
+    "cleared_sigma": []
+   },
+   "baseline": {
+    "ramp": true,
+    "source": "Zhang et al. 2025 (arXiv:2410.22398) Sec. 3: F (1 + A exp(-t/tau) + ...) in the white light and every channel, 'the same systematics model with the same priors'; r1 prior not given",
+    "r0": 0.0006591045016243,
+    "r1": 14.50325308183611
+   }
+  }
+ },
+ "tilt_events": [],
+ "tilt_screen": {
+  "nrcalong": {
+   "largest_unlisted_sigma": 5.10549700619173,
+   "integration": 1203,
+   "listed_event_sigma": []
+  }
+ },
+ "low_error_integrations": {
+  "nrcalong": []
+ },
+ "sampler": {
+  "nrcalong": {
+   "nwalkers": 50,
+   "nsteps": 26000,
+   "nburn": 2000,
+   "seed": 1234
+  }
+ }
+}
