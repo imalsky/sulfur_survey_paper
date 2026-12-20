@@ -2,26 +2,15 @@
 
 usage: compare.py TARGET
 
-Science spectra (Stage 5 on the science grid) go to TARGET/spectrum/<mode>_<DET>_R100.csv in the
-vulcan-retrieval survey format. The pass bar uses the second Stage 4-5 pass on the published bin edges, so
-every compared bin is the same wavelength range in both spectra; only bins inside the mode's `fit_band_um`
-(targets.toml) are compared. Per group (detector of the visit), after
-removing one constant depth offset (weighted mean of ours - published, weights 1/sigma^2):
-  sigma = sqrt(our error^2 + published error^2), resid = (ours - offset - published) / sigma,
-  pass = median |resid| < 0.5 and fraction |resid| > 2 below 5 % and median(our error / published error)
-  inside [0.7, 1.4] and the slope of the weighted straight line of (ours - offset - published) against
-  wavelength within 3 of its estimated error.
-The slope error is the fit's, times sqrt(chi-square per degree of freedom) about the line: both spectra come
-from the same photons, so sigma overstates the scatter of their difference. It is a screen: it assumes the
-errors of the difference are sigma times one common factor, and a difference that is correlated between
-neighbouring bins makes it too small.
-A published bin inside the fit band that the visit's mask (`masked_wavelengths_um`) left without a fit is refused,
-unless the visit's `pass_bar_excluded_um` lists it with a source.
-A detector with a `not_compared` reason (targets.toml) has its science spectrum written and no published grid or
-pass bar; compare.json lists it with the reason and its file, which the spec builder refuses, and a target must
-have at least one compared detector.
-Writes TARGET/compare.json and TARGET/compare.png, then exits non-zero if any group fails. compare.json records
-the Stage 1-3 revision of the spectra, which the retrieval spec builder checks against the driver's.
+Science spectra (Stage 5 on the science grid) go to TARGET/spectrum/<mode>_<DET>_R100.csv in the vulcan-retrieval
+survey format. The pass bar uses the second Stage 4-5 pass on the published bin edges, so every compared bin is the
+same wavelength range in both spectra; only bins inside the mode's `fit_band_um` (targets.toml) are compared (the
+criteria are in `group_bar`). A published bin inside the fit band that the visit's mask (`masked_wavelengths_um`)
+left without a fit is refused, unless the visit's `pass_bar_excluded_um` lists it with a source. A detector with a
+`not_compared` reason (targets.toml) has its science spectrum written and no published grid or pass bar; compare.json
+lists it with the reason and its file, which the spec builder refuses, and a target must have at least one compared
+detector. Writes TARGET/compare.json and TARGET/compare.png, then exits non-zero if any group fails. compare.json
+records the Stage 1-3 revision of the spectra, which the retrieval spec builder checks against the driver's.
 """
 import glob
 import json
@@ -32,9 +21,9 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
-from sciplot import INK, MS, RED, legend, panels  # noqa: E402
+from sciplot import INK, MS, RED, legend, panels
 
-from reduce import (CHAIN_GATED, MIN_CHAIN_OVER_TAU, PAPER, RAMP_RATE_MAX, RAMP_RATE_MIN, STAGE3_COMPLETE,  # noqa: E402
+from reduce import (CHAIN_GATED, MIN_CHAIN_OVER_TAU, PAPER, RAMP_RATE_MAX, RAMP_RATE_MIN, STAGE3_COMPLETE,
                     chain_over_tau, check_baseline, revision_of, detectors, in_fit_band, lc_file, load_settings,
                     newest_dir, topdir_of)
 from white_fit import PRIOR_EDGE_FRAC
@@ -49,7 +38,7 @@ EDGE_TOL_UM = 1e-5
 
 
 def fitted_rp(topdir, det: str, variant: str, nwalkers: int, nkept: int) -> pd.DataFrame:
-    """Per channel: Rp/R* median and the 16th/84th percentile distances, and the chain lengths, in channel order.
+    """Return per channel the Rp/R* median, its 16th/84th percentile distances and the chain lengths, in channel order.
 
     A channel whose ramp rate r1 sits at its prior bound is refused, by the white-light fit's rule (white_fit.py).
     """
@@ -110,7 +99,17 @@ def write_science(target: str, topdir, det: str, mode: str, nwalkers: int,
 
 
 def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int, band: list[float]) -> dict:
-    """The pass bar of one detector, read only on the bins inside the mode's fit band (`fit_band_um`)."""
+    """Compute the pass bar of one detector on the bins inside the mode's fit band (`fit_band_um`).
+
+    One constant depth offset (weighted mean of ours - published, weights 1/sigma^2) is removed first, with
+    sigma = sqrt(our error^2 + published error^2) and resid = (ours - offset - published) / sigma. The group passes
+    if the median |resid| < 0.5, the fraction |resid| > 2 is below 5 %, the median of our error / published error
+    is inside [0.7, 1.4], and the slope of the weighted straight line of (ours - offset - published) against
+    wavelength is within 3 of its estimated error. That error is the fit's times sqrt(chi-square per degree of
+    freedom) about the line: both spectra come from the same photons, so sigma overstates the scatter of their
+    difference. It is a screen: it assumes the errors of the difference are sigma times one common factor, and a
+    difference that is correlated between neighbouring bins makes it too small.
+    """
     ours = fitted_rp(topdir, det, "pub", nwalkers, nkept)
     ours = ours[in_fit_band(band, ours["wave_low"].to_numpy(), ours["wave_hig"].to_numpy())].reset_index(drop=True)
     pub = pd.read_csv(pub_file)
@@ -197,7 +196,7 @@ def check_masked_bins(target: str, s: dict, not_compared: list[list[float]]) -> 
 
 
 def stage3_revision(topdir, dets: list[str], compared: list[str], revision: int) -> int:
-    """The Stage 1-3 revision of the fitted spectra.
+    """Return the Stage 1-3 revision of the fitted spectra.
 
     Raises when Stage 3 output is of another revision, or when a light curve or the orbit is older than the
     step it comes from: the fits would then belong to an earlier Stage 3 run. `fitted_rp` ties the fits to the
@@ -232,6 +231,7 @@ def check_white_sampler(s: dict, sampler: dict | None, det: str) -> None:
 
 
 def main() -> None:
+    """Write the science spectra and compare.json for the target given on the command line; exit 1 on a failed bar."""
     target = sys.argv[1]
     topdir = topdir_of(target)
     dets = detectors(target)

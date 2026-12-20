@@ -2,19 +2,16 @@
 
 usage: white_fit.py TARGET
 
-Each detector is fitted alone, as the BOWIE-ALIGN reductions do. Free: mid-transit time, a/R*, inclination,
-Rp/R*, a linear baseline and an error multiplier, plus an exponential ramp (amplitude and rate) on a visit whose
-paper fits one (targets.toml `ramp`, with its source; never chosen from our data). Fixed: the period, a circular
-orbit and the quadratic limb darkening of the Stage 4 white-light ExoTiC-LD values. A target with `fixed_orbit`
-(a visit that holds only part of the transit) holds a/R*, inclination and mid-transit at its targets.toml values in
-white light too. The fit is Eureka!'s own white-light fit (its 'white_fixed' parameters), run on the Stage 4
-science light curves with every spectroscopic channel skipped.
-
-The mirror tilt events of a visit are listed in targets.toml; each is fitted as a flux step at its integration,
-which is removed (Alderson et al. 2023). Two screens stop the target on a step that is not listed: the Stage 3
-trace width before the fit, and the white-light residuals after it. Neither screen fits anything.
-
-Writes TARGET/orbit.json, which the Stage 5 channel fits and compare.py read.
+Each detector is fitted alone, as the BOWIE-ALIGN reductions do. Free: mid-transit time, a/R*, inclination, Rp/R*,
+a linear baseline and an error multiplier, plus an exponential ramp (amplitude and rate) on a visit whose paper fits
+one (targets.toml `ramp`, with its source; never chosen from our data). Fixed: the period, a circular orbit and the
+quadratic limb darkening of the Stage 4 white-light ExoTiC-LD values. A target with `fixed_orbit` (a visit that holds
+only part of the transit) holds a/R*, inclination and mid-transit at its targets.toml values in white light too.
+The fit is Eureka!'s own white-light fit (its 'white_fixed' parameters) on the Stage 4 science light curves, with
+every spectroscopic channel skipped. Each mirror tilt event listed in targets.toml is fitted as a flux step at its
+integration and removed (Alderson et al. 2023). Two screens stop the target on an unlisted step: the Stage 3 trace
+width before the fit and the white-light residuals after it. Writes TARGET/orbit.json, which the Stage 5 channel
+fits and compare.py read.
 """
 import glob
 import json
@@ -39,7 +36,8 @@ SCREEN_WINDOW = 15  # integrations in each running median of the two screens
 SOSS_NO_WIDTH = {"skipped": "SOSS: exoTEDRF Stage 3 writes no trace width"}  # the orbit.json entry
 # Trace-width step above which a visit stops, in the units of step_sigma. The WASP-39b 1366/3 tilt event gives
 # 11.6 on NRS1 but only 3.5 on NRS2; the largest value on the eight G395 visits with no reported event is 5.7
-# (WASP-166b NRS1; each visit's orbit.json "tilt_screen"). The width alone therefore does not show that a visit has no event.
+# (WASP-166b NRS1; each visit's orbit.json "tilt_screen"). The width alone therefore does not show that a visit has
+# no event.
 WIDTH_SIGMA = 8.0
 # White-light residual step above which a visit stops for inspection. The WASP-39b event gives 36.8 (NRS1) and 22.7
 # (NRS2) when its step is left out of the model, and 4.2 and 5.1 once it is fitted; the healthy G395 visits read 3.2
@@ -51,7 +49,7 @@ WHITE_TAGS = {False: "white", True: "white_ramp"}  # Stage 5 folder tag of a fit
 
 
 def step_sigma(series: np.ndarray) -> np.ndarray:
-    """Significance of a step in a time series at each integration (nan where the window does not fit).
+    """Return the significance of a step in a time series at each integration (nan where the window does not fit).
 
     With W = SCREEN_WINDOW and M_k the median of the k-th block of W integrations from i (M_-1 ends at i):
     step(i) = 1.5 (M_0 - M_-1) - 0.5 (M_1 - M_-2), so a jump at i keeps its full size and a linear trend
@@ -73,7 +71,7 @@ def step_sigma(series: np.ndarray) -> np.ndarray:
 
 
 def tilt_screen(topdir, det: str, events: list, revision: int) -> dict:
-    """Largest trace-width step of one detector away from the listed tilt events; raise if it is a new one."""
+    """Return the largest trace-width step of one detector away from the listed tilt events; raise on a new one."""
     spec = glob.glob(str(topdir / newest_dir(topdir, det, "Stage3", revision) / "*" / "S3_*_SpecData.h5"))
     if len(spec) != 1:
         raise FileNotFoundError(f"expected one Stage 3 SpecData file for {det}, found {spec}")
@@ -93,7 +91,7 @@ def tilt_screen(topdir, det: str, events: list, revision: int) -> dict:
 
 
 def residual_screen(run_dir: str, det: str, time_offset: float, cleared: list) -> dict:
-    """Largest step left in one detector's white-light residuals; raise if the fitted model does not explain it.
+    """Return the largest step left in one detector's white-light residuals; raise if the model does not explain it.
 
     time_offset is the BMJD that Eureka! subtracted from the table's time axis. Masked points are left out.
     cleared lists steps already inspected and kept, as the compared paper did (targets.toml screen_cleared): a
@@ -129,7 +127,7 @@ def residual_screen(run_dir: str, det: str, time_offset: float, cleared: list) -
 
 
 def white_start(s: dict, topdir) -> tuple[dict, list]:
-    """Start values and uniform prior bounds of one detector's white-light fit, and its tilt-step start sizes."""
+    """Return the start values and uniform prior bounds of one detector's white-light fit, and its tilt-step sizes."""
     with h5py.File(lc_file(topdir, s["detector"], "sci"), "r") as f:
         t = np.asarray(f["time"][:], dtype=np.float64)
         flux = np.asarray(f["flux_white"][:], dtype=np.float64)
@@ -174,7 +172,7 @@ def white_start(s: dict, topdir) -> tuple[dict, list]:
 
 
 def read_white(s: dict, topdir, fit: dict, tag: str) -> tuple[dict, str]:
-    """One detector's white-light result and its folder, unchecked (check_white checks it)."""
+    """Return one detector's white-light result and its folder, unchecked (check_white checks it)."""
     det = s["detector"]
     run = glob.glob(str(topdir / det / f"Stage5_{tag}" / "S5_*" / "*" / "S5_emcee_fitparams_white.csv"))
     if len(run) != 1:
@@ -223,7 +221,7 @@ def check_white(s: dict, fit: dict, out: dict) -> None:
 
 
 def white_result(s: dict, topdir, fit: dict) -> dict:
-    """One detector's white-light result, checked and screened for steps, with its ramp setting."""
+    """Return one detector's white-light result, checked and screened for steps, with its ramp setting."""
     out, run_dir = read_white(s, topdir, fit, WHITE_TAGS[s["ramp"]])
     check_white(s, fit, out)
     out["residual_step"] = residual_screen(run_dir, s["detector"], fit["time_offset"], s["screen_cleared"])
@@ -234,6 +232,7 @@ def white_result(s: dict, topdir, fit: dict) -> dict:
 
 
 def main() -> None:
+    """Fit every detector of the target given as the first command-line argument and write orbit.json."""
     target = sys.argv[1]
     topdir = topdir_of(target)
     dets = detectors(target)
