@@ -3271,12 +3271,12 @@ Both say the inputs are ready and the run is not, until the items below are clos
   two halves [M, `run_setup.py` `spec_digest`, `provenance.py` target]. REAL: freeze the three checkouts from the
   pull to the last resume (`todo.md` item 9).
 - S/O thresholds. The rule "thresholds from injections before any final run" and "no GPU job over an hour before
-  the suite" cannot both hold. REAL, `todo.md` decision 1. Of the truths checked so far, WASP-15b and WASP-80b at
-  S/O 1 certify in the lane evaluator; WASP-39b at S/O 1 certifies solo but its lanes stop at the 10000-step cap,
-  so the run's own evaluator rejects the truth [M, vulcan-retrieval `scratch/injection_prep/out/truth_checks.csv`].
-  OPEN.
-- Submission: 15 runs at 46 h plus 8 h headroom do not fit in one job of 8 nodes (108 h). REAL: two jobs, 8 and 7
-  nodes, one spec a node (`todo.md` item 13).
+  the suite" cannot both hold. SETTLED by the maintainer: no S/O classes and no injection runs. (Of the truths
+  checked before that, WASP-15b and WASP-80b at S/O 1 certified in the lane evaluator; WASP-39b at S/O 1 certified
+  solo but its lanes stopped at the 10000-step cap [M].)
+- Submission: 15 runs at 46 h plus 8 h headroom do not fit in one job of 8 nodes (108 h). SETTLED by the
+  maintainer: one planet at a time, each its own job on one GPU, read before the next; the first planet is the
+  end-to-end test of the final path (`todo.md` items 9 and 13).
 - The old WASP-39b and HD 189733b run folders on the NAS share the new specs' names and would refuse a fresh run.
   REAL, inferred: move them aside, not delete, before submission (`todo.md` item 13).
 - Gates on shared settings, run on daw before the suite: the RT ladders on the four planets the 14-case ladder did

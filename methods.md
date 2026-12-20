@@ -292,12 +292,10 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 ## Reporting
 
 - Each planet's report gives its abundances, the cold-check numbers and chi-square by instrument.
-- S/O is classed as measured, a limit or unconstrained, from how much the posterior narrows against the prior.
-  The thresholds are fixed from the injection tests, before any final run.
 - A fit with MIRI also gives S/O from the part of its own posterior where the Mie cloud is negligible. No
   second fit without the Mie cloud is run.
-- Every planet runs the whole final path in one full suite, with no separate pilots: no GPU job longer than about
-  an hour runs before it (decided by the maintainer).
+- Each planet runs as its own NAS job on one GPU, one planet at a time, and its result is read before the next
+  starts. There are no injection runs, no S/O classes and no separate pilots (decided by the maintainer).
 
 ## Limitations to state in the paper
 

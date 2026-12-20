@@ -1547,8 +1547,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
     (HAT-P-26b). A model top one decade higher moves it by at most 19.44 ppm (WASP-39b).
   - The leave-one-out absorber screen ran on six planets and added H2CO and CS ("Chemistry, radiative transfer,
     temperature"). The screen on the final spectra over the full band, with C2H4, has not been run.
-  - The RT test to 12 um and the S/O injection runs have not been run. No GPU job over about an hour runs before
-    the full suite, so the injection runs can only be part of it (`todo.md` decision 1).
+  - The RT test to 12 um has not been run. There are no S/O injection runs (decided by the maintainer).
 
 ## Reporting
 
@@ -1563,12 +1562,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The mass fraction below which the Mie cloud is negligible is set per planet by a forward-model check: the
     largest value at which the cloud changes no bin by more than a small part of its error.
   - When few rows lie there, the number is noisy, and the report says so with the weight.
-- S/O is classed as measured, a limit, or unconstrained.
-  - The class comes from how much the posterior narrows against the prior (variance contraction), read together
-    with the posterior weight near each prior edge.
-  - The thresholds are fixed from the injection tests, before any final run (decided by the maintainer, on an
-    outside review). They were to be defined in the paper, after the runs; a class set after seeing the
-    results can be tuned to them.
+- S/O is reported as its posterior; no class is assigned (decided by the maintainer).
 - Population trends reweight each posterior over its sampling prior.
 - Abundances describe the gas in the photosphere, so oxygen locked in deeper clouds is not in them.
 - Population claims apply to this sample.

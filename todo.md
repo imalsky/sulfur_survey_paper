@@ -5,12 +5,7 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-1. S/O class thresholds: `methods.md` fixes them from injection runs before any final run, but no GPU job over an
-   hour runs before the full suite. Recommended: freeze the class rule now, run the injection specs in a second
-   wave after the 15 (15 + 9 runs exceed the 16 GPUs a user may hold), and read no real-data class before the
-   thresholds are set. Not ready: the WASP-39b S/O 1 truth is rejected by the run's own evaluator (step cap),
-   six truths are unchecked (`notes.md` "Pre-final review of the whole survey"). Or: thresholds from the forward
-   screen alone.
+None open.
 
 ## Small decisions taken, for review
 
@@ -69,17 +64,15 @@ results and review findings in `notes.md`.
 8. **Gates on shared settings, running on daw CPU:** the absorber screen with C2H4 on all 15, the RT ladders on
    HAT-P-1b, WASP-80b, WASP-107b and GJ 3470b, the full test tier at the current pins. Then the change in S/O
    without CS2 for WASP-80b (after the suite).
-9. **Before the first final run (blocks the suite):** freeze the three checkouts from the NAS pull to the last
-   resume; run the final code path once end to end on one GH200 at that commit, under an hour (a MIRI spec with a
-   small n_live, n_eff and step cap, so the second build, second solve and certificate run). NAS commands go to you.
+9. **Before the first final run:** update the NAS pins and pull. The first planet's run is the end-to-end test of
+   the final path (second cold build and solve, certificate); a code fix after it lands before the next planet.
+   No checkout changes while a planet runs or waits to resume. NAS commands go to you.
 10. **Cold check, second solve of lost rows** (decided, built): runs inside the full suite, not as its own job
    (no GPU job over about an hour before the suite, the maintainer's rule).
-11. **Injection tests of S/O:** no separate GPU campaign (the maintainer's rule). The forward screen and the nine
-   truth specs (WASP-39b, WASP-15b, WASP-80b at S/O 0.02, 1, 50 x solar) are prepared on daw; see the decision above.
 12. **The review's should-fix list** (`notes.md` "Outside reviews"): orbit and limb-darkening errors, the S/H
     corner, UV and mass sensitivity, S/O without the Mie cloud, the audits' extra pass-bar checks.
-13. **The full suite:** two jobs, 8 and 7 nodes, one spec a node (46 h + 8 h); move the old `wasp39b_all` and
-    `hd189733b_all` NAS folders aside first. A result is copied only when finished, n_eff >= 3000 and the cold
+13. **The full suite:** one planet at a time, each its own job on one GPU (46 h + 8 h), read before the next
+    starts; move the old `wasp39b_all` and `hd189733b_all` NAS folders aside first. A result is copied only when finished, n_eff >= 3000 and the cold
     check done with no warning (the governor can exit 0 unfinished). Hard planets need a chained job.
 14. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case.
 15. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
