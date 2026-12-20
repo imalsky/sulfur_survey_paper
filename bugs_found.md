@@ -9,6 +9,14 @@
 
 ## Reductions
 
+- **WASP-39b SOSS out-of-transit baseline ran into ingress** [M, CONFIRMED by arithmetic from its `orbit.json`
+  and saved `baseline_ints`]: the catalogue epoch of WASP-39b falls 21.2 min after this visit's transit, so the
+  baseline window [214, -105] ended about 5 min after first contact. It sets the background scale and the 1/f
+  median frame.
+  - **Changes a result?** About 10 ppm, flat in wavelength [E], inside the retrieval's per-group offset. Every
+    other SOSS visit is within 4 min of its catalogue epoch [M].
+  - **Status:** fixed in the settings (`t0_start_bjd` from the visit's white-light fit); Stages 1-5 rerun.
+
 - **Our first six reductions: two outlier bins**
   - **What:** HAT-P-12b at 4.160-4.180 um (-3.8 sigma against Crouzet et al. 2025) and WASP-166b at
     3.465-3.483 um (+5.8 sigma against Mayo et al. 2025), from `errors_found.md` items 5 and 6 and from bad columns that
