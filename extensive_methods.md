@@ -2193,7 +2193,7 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
 - **Spot term per visit or shared.** One shared heterogeneity with data offsets has most precedent for quiet FGK
   hosts (Kepler-12b, WASP-79b, KELT-7b); per-visit fits only for TRAPPIST-1c; the WASP-52b combined fit failed [I].
   Common priors: f_het U(0, 0.5), T_het 0.5-1.2 T_phot (Pinhas et al. 2018), PHOENIX spectra [I]. For `todo.md`
-  item 4.
+  item 7.
 - **Guillot priors in print** [I]: Line et al. 2013 kappa_IR 1e-4 to 10, Tint fixed 100 K; POSEIDON defaults log
   kappa [-5, 0], log gamma [-4, 1]; Grubel et al. 2026 (pRT, WASP-39b) [-6, 2], [-3, 3], Tint 100-2000 K;
   Lothringer et al. 2025 [-3, 2], [-2, 2].
