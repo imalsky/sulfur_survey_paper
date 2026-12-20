@@ -181,7 +181,7 @@ def _check_accepted(target: str, record: Path, failed: set[tuple[str, str]]) -> 
 
 
 def _muscles_file(u: dict[str, str]) -> Path:
-    """Return the host's MUSCLES file (uv_assignment.csv `file_path`, relative to the paper folder); refuse if absent."""
+    """Return the host's MUSCLES file (`file_path` of uv_assignment.csv, under the paper folder); refuse if absent."""
     path = PAPER / u["file_path"]
     if not path.exists():
         raise FileNotFoundError(f"{u['host']}: the MUSCLES file {path} is missing: download {u['url']} there")
