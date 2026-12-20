@@ -2,10 +2,11 @@
 # Reduce the G395H and G395M targets in parallel lanes (run as the systemd user unit "reductions").
 # A download loop fetches the targets in order, at most DL_AHEAD targets ahead of the lanes, and only while home has
 # MIN_DL_FREE_GB free. Each lane takes the next downloaded target and runs Stages 1-3 per detector, deletes the uncal
-# and Stage 1-2 output, then Stage 4 on the science and published grids, each detector's white-light fit, Stage 5 on both
-# grids and the pass-bar comparison. Products of an earlier pass after Stage 3 are moved aside first.
-# Status lines: data/inhouse_reductions/queue/queue.log. Markers in its markers/ folder: TARGET.downloaded, TARGET.claimed
-# (a lane took it), TARGET.staged (uncal deleted), TARGET.done, TARGET.failed. A failed step stops that target only.
+# and Stage 1-2 output, then Stage 4 on the science and published grids, each detector's white-light fit, Stage 5 on
+# both grids and the pass-bar comparison. Products of an earlier pass after Stage 3 are moved aside first.
+# Status lines: data/inhouse_reductions/queue/queue.log. Markers in its markers/ folder: TARGET.downloaded,
+# TARGET.claimed (a lane took it), TARGET.staged (uncal deleted), TARGET.done, TARGET.failed. A failed step stops
+# that target only.
 set -u
 P=/home/imalsky/VULCAN_Project/sulfur_survey_paper
 R=$P/data/inhouse_reductions
