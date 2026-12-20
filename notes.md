@@ -9,8 +9,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
   sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
-  is reduced in house and passes its comparison or is accepted on a traced cause, except HD 189733b F322W2, whose
-  refit at 26000 steps runs (one channel's depth chain was 19.9 autocorrelation times at 20000).
+  is reduced in house and passes its comparison or is accepted on a traced cause, except HD 189733b F322W2: at
+  26000 steps its chains pass the floor (`b3d73cc`), and it fails the bar against Zhang et al. 2025 (median 0.81,
+  slope +55.5 ppm/um, 6.2 scaled errors); the trace is running.
   WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
 - Reductions, G395H and G395M: at Stage 3 revision 4, with the MPS-ATLAS limb darkening, the four-check bar and
   6000-step chains ("Refit with the MPS-ATLAS limb darkening"): WASP-15b, HAT-P-12b, WASP-39b, HAT-P-26b,
