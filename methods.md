@@ -68,10 +68,11 @@
 ### Added by the sulfur rule
 
 - WASP-107b (0.104 MJ, 734 K, host 4425 K; 1.02-9.88 um). Its transits: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and
-  F444W 1185/9, MIRI LRS 1280/1 (Dyrek et al. 2024) and NIRISS SOSS 1201/8. G395M 1201/502 is an eclipse and is not used
-  [M, `records/planet_selection/visit_plan/visits.csv`].
+  F444W 1185/9, MIRI LRS 1280/1 (Dyrek et al. 2024) and NIRISS SOSS 1201/8. Its G395H fit uses NRS1 only. G395M
+  1201/502 is an eclipse and is not used [M, `records/planet_selection/visit_plan/visits.csv`].
 - GJ 3470b (0.044 MJ, 681 K, host 3600 K, Archive composite; Beatty et al. 2024; 2.46-4.97 um). Its transits: NIRCam
-  F322W2 1185/16 and F444W 1185/17. G395H 1201/10 is an eclipse; G395H 4536/1 has no paper and is not used.
+  F322W2 1185/16 and F444W 1185/17. G395H 1201/10 is an eclipse; **G395H 4536/1 has no paper (email Greene)** and is
+  not used.
 
 ### Planets that could still be added
 
@@ -94,14 +95,22 @@ need that mode back.
 4. HAT-P-65b (PRISM): it is near the hot edge.
 5. TOI-2031 Ab (G395H): its mass is known to only 28.8 %.
 
-### Public data that are not used
+### Data possible by email
 
-Data with no paper by their own team are not used, and no author is emailed. They are all public on MAST and can
-be added later:
+Public data with no paper by their own team are not used, and no author has been emailed (the maintainer's
+decision). All are public on MAST. Each could be added if its team agrees, most useful for S/O first (PI from MAST):
 
-1. the 4 um visits of the five planets above;
-2. the nine NIRISS SOSS and MIRI LRS data sets in bold in the table;
-3. WASP-39b G140H 8017/1 and G235H 8017/2. (HAT-P-12b MIRI slit 6219/1 is also left out: its spectrum is a figure only.)
+1. **GJ 3470b G395H 4536/1 (email Greene)**: a second 4 um transit, from a program aimed at SO2.
+2. **HAT-P-26b MIRI 1177/6 (email Greene; Alderson has worked on it)**: the 7.3 um SO2 band.
+3. **HAT-P-1b MIRI 2950/1 (email Waters)**: a program aimed at SO2.
+4. **HD 189733b MIRI 2001/1 (email Min)**.
+5. **NIRISS SOSS** (no sulfur band, but the blue end of the fit): HD 209458b 9709/13, HAT-P-30b 5924/6 and
+   NGTS-2b 5924/5 (email Sing); HAT-P-26b 1312/1 (email Lewis); HAT-P-1b 1201/3 (email Lafreniere). WASP-80b
+   5924/3 is published as limb spectra only (Fu et al. 2025), not as a transit spectrum.
+6. **WASP-39b G140H 8017/1 and G235H 8017/2 (email Welbanks)**.
+7. The 4 um visits of the five planets above that could still be added (their PIs are named there).
+
+HAT-P-12b MIRI slit 6219/1 is also left out: its spectrum is published as a figure only.
 
 One published visit is not used either: WASP-39b PRISM 1366/4, because the mode is not used ("Data").
 
@@ -228,7 +237,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 
 ### Building the fit input
 
-- Each visit and detector is its own offset group, with a free shift of +-600 ppm.
+- Each visit and detector is its own offset group, with a free shift of +-600 ppm. The bluest group of each
+  planet is the reference and is not shifted.
 - Where two modes overlap, the one with the smaller error per unit wavelength is kept. Every bin of the other
   mode that overlaps it is cut, also a bin that overlaps only in part.
 

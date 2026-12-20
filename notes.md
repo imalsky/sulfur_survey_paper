@@ -90,7 +90,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   `extensive_methods.md` "Cuts".
 - **Reducing unpublished 4 um visits ourselves.** The first sample counted any public NIRSpec or NIRCam transit,
   published or not. Not adopted: data with no paper by their own team are not used, and no author is emailed.
-  Record: `methods.md` "Public data that are not used".
+  Record: `methods.md` "Data possible by email".
 - **A sample of planets with both NIRISS SOSS and G395.** An earlier design (seven planets) required water bands
   below 2.8 um. Replaced by the 4 um rule, with every published spectrum of each planet in the fit (SOSS and MIRI
   where they exist). Record: VR notes "Design records" (the sulfur census).

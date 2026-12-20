@@ -240,13 +240,17 @@
 - The visits of every mode, the two sulfur-rule planets included, are listed with their transit test, reference
   file, trims, tilt and spot settings in `records/planet_selection/visit_plan/visits.csv`.
 
-### Public data that are not used
+### Data possible by email
 
 - Data with no paper by their own team are not used, and no author is emailed. They are listed so that they can
   be added later [I, `extensive_methods.md` "What the papers on each planet did"]:
   - the 4 um visits of the five planets that could still be added;
   - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 13 planets that pass the cuts";
   - WASP-39b G140H 8017/1 and G235H 8017/2 ("Notes on single visits").
+  - GJ 3470b G395H 4536/1 (PI Greene, program 4536, "Constraining the SO2 Abundance of GJ 3470 b"; public
+    2026-03-07; no paper found) [M, MAST, the data audit].
+  - The PIs in `methods.md` are from the MAST program records; a named lead author is the team's person on that
+    planet in its published work [M, MAST].
 - One of these has a spectrum as a figure only: WASP-69b SOSS 5924/2 (Wang et al. 2026, arXiv:2608.19756). The WASP-80b
   MIRI 1177/1 spectrum (arXiv:2604.13168) was a figure only until its authors released it: 28 bins from 5 to 12 um, with
   the control files (Zenodo 25105532) [M, the file on disk]. It is the comparison for our reduction, cut to 5-10 um like
@@ -495,8 +499,10 @@
     group and the blue bins"].
   - MIRI groups: the first group is kept and the last dropped, as in the baseline. Dropping the first as
     well moves the 5-10 um depths by +42 ppm in the mean and 63 ppm rms under two-point; under clipping it
-    is not measured. Two papers on sample visits drop both [I, same review]; the maintainer decided to keep
-    the first group.
+    is measured on WASP-39b: +10.7 ppm in the mean, 28.6 ppm rms, at most 67 ppm (0.35 errors), and the
+    spectrum still passes the bar (median 0.497). A rerun of the production recipe from raw data is
+    byte-identical, so that change is all from the first group [M, `notes.md` "MIRI pilot"]. Two papers on
+    sample visits drop both [I, same review]; the maintainer decided to keep the first group.
   - A spot crossing with no published window and no published record: none at present. The three windows set
     from records (WASP-107b G395H, WASP-80b F444W and MIRI) use one rule ("Light curves"); an outside review
     found that the scatter measured in transit is inflated by the spot itself, so the threshold uses the
@@ -1271,8 +1277,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
     the chemistry bottom].
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar. It uses correlated-k opacity on ExoMolOP
   tables for 15 molecules: H2O, CO2, CO, CH4, SO2, HCN, C2H2, H2S, NH3, OCS, SH, SO, H2CO, CS and CS2 [M,
-  `code/retrieval_spec_builder/spec_template.yaml`; the interim specs in vulcan-retrieval `runs/survey/` still
-  list 14, without CS2].
+  `code/retrieval_spec_builder/spec_template.yaml`; all 15 specs in vulcan-retrieval `runs/survey/`].
   - H2CO and CS were added for every planet after a leave-one-out screen on six planets (gate min(5 ppm,
     0.1 sigma) per bin): H2CO reached 6.39 ppm on WASP-107b and CS 3.18 ppm on HD 189733b [M, vulcan-retrieval
     notes "Design records", absorber screen].
@@ -1360,15 +1365,14 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - Some choices are near ties with the runner-up star [M, `records/planet_parameters/uv_assignment.csv`]:
   Kepler-12 takes WASP-127 (-119 K) over HD 149026 (+137 K), a margin of 18 K; the margin is 24 K for HAT-P-30
   and 32 K for WASP-15 and WASP-96.
-- HAT-P-1 takes HD 149026 (+104 K) and WASP-80 takes WASP-43 (-19 K). No case is built for either yet [M,
-  `uv_check.log`].
+- HAT-P-1 takes HD 149026 (+104 K) and WASP-80 takes WASP-43 (-19 K) [M, `uv_assignment.csv`].
 
 ### Clouds
 
 - Every planet has a power-law cloud.
 - A fit that includes MIRI adds one Mie condensate (`powerlaw_mie`): the material named by the MIRI paper, or
   MgSiO3 if it names none.
-  - So far these are MgSiO3 for WASP-39b, HAT-P-12b and WASP-80b, and Mg2SiO4 for HD 209458b.
+  - These are MgSiO3 for WASP-39b, HAT-P-12b, WASP-80b and WASP-107b, and Mg2SiO4 for HD 209458b.
   - This follows Dubey et al. 2026.
 - Cloud freedom moves S/O. On WASP-39b, changing only the cloud law from a deck to the power law moved S/O from
   0.17 to 2.70 x solar [M, vulcan-retrieval notes "Runs"].
@@ -2213,4 +2217,7 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
   (Delta ln Z > 2) on several [I].
 - **Solar reference in the retrieval code** [I, vulcan-retrieval code as read by the old page]: Lodders 2020 log
   eps C 8.47, N 7.85, O 8.73, S 7.15; every case starts at 10 x solar; C/O = 0.549 e^c_o; S/O x solar = e^s_o.
+  The cases' own baseline C/O is 0.00295/0.00537, so the C/O prior's edges are 0.02502-0.70044, not
+  0.025-0.700 (0.06 %), and their rounded S/H and O/H put the solar S/O at 0.998263 of Lodders' ratio
+  (0.17 %, the same for every planet) [M, the built specs].
   WASP-39b interim 1 sigma half-widths: S/O 0.20, O/H 0.10, C/O 0.12 dex [I].
