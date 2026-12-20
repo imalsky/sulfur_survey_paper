@@ -16,8 +16,8 @@
   (TOI-5205b, Kepler-12b). Every result is given with and without these two planets.
 - It is centred on public JWST NIRSpec (G395H, G395M) and NIRCam transit spectra that cover 3.9-4.6 um, where
   SO2 and CO2 absorb.
-- NIRISS SOSS and MIRI LRS spectra are included where they exist. Every mode is reduced in house; a published
-  spectrum stands in only until our reduction of that mode passes ("Data").
+- NIRISS SOSS and MIRI LRS spectra are included where they exist. Every mode is reduced in house; published
+  spectra are used only as comparisons ("Data").
 
 ### Cuts
 
@@ -39,40 +39,39 @@
 
 ### The 13 planets that pass the cuts
 
-- **Wavelengths** is the range of the spectra now in the fit [M, the bin centres of the fit inputs]. HAT-P-1b
-  and WASP-80b have no fit inputs yet, so theirs are the nominal ranges of their modes [E]. G395H has a gap
+- **Wavelengths** is the range of the spectra in the fit [M, the bin centres of the built fit inputs]. G395H has a gap
   between its detectors near 3.7-3.8 um. MIRI ends at 10.0 um, where every MIRI spectrum is cut ("Data").
 - **Mass** is the Archive composite value, which the sample cut uses. The fit's prior is centred on the most
   precise published mass, which differs for seven planets (`extensive_methods.md` "The two masses").
-- **In house** is the NIRSpec and NIRCam visits that we reduce ourselves, 17 in all.
-- **Published data used** is the NIRISS SOSS and MIRI LRS spectra, nine visits. They go into the fit as
-  published until our own reduction of that mode passes ("Data").
+- **In house** is every visit in the fit, 26 in all: NIRSpec, NIRCam, NIRISS SOSS and MIRI LRS.
+- **Published data used** is empty: no published spectrum enters a fit. Published spectra are the comparisons
+  of the pass bar ("Data").
 - **Non-public data** is not used. Bold means more data are possible by email: the raw data are public, and the
   named person has not published the spectrum.
 
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | Wavelengths (um) | In house | Published data used | Non-public data (bold: possible by email) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | 1.02-10.0 | F322W2 1366/2; G395H 1366/3 | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
-| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | 2.38-10.0 | F322W2 1274/2 and F444W 1274/3 | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
-| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | 2.78-5.15 | G395H 1312/3 |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
-| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | 2.40-4.97 | F322W2 1633/4 and F444W 1633/5 |  | **MIRI 2001/1 (email Min)** |
-| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | 1.02-10.0 | G395M 1281/2 | SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |
-| WASP-15b | 0.540 | 1.41 | 1650 | 6300 | 2.78-5.18 | G395H 3838/4 |  |  |
-| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | 2.78-5.18 | G395H 3838/5 |  | **SOSS 5924/6 (email Sing)** |
-| WASP-166b | 0.101 | 0.63 | 1273 | 6050 | 1.04-5.16 | G395M 2062/3 | SOSS 2062/4 (Mayo et al. 2025) |  |
-| WASP-96b | 0.480 | 1.20 | 1288 | 5540 | 1.02-5.17 | G395H 4082/1 | SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) |  |
-| TOI-1130b | 0.062 | 0.33 | 831 | 4360 | 1.05-5.13 | G395H 3385/2 | SOSS 3385/4 (Barat et al. 2026) |  |
-| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | 2.78-5.18 | G395H 3838/3 |  | **SOSS 5924/5 (email Sing)** |
-| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | about 2.8-5.2 | G395H 5924/8 |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | about 2.4-10.0 | F322W2 1185/2; F444W 1185/103 | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
+| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | 1.02-9.88 | F322W2 1366/2; G395H 1366/3; SOSS 1366/1; MIRI 2783/1 |  |  |
+| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | 2.46-9.88 | F322W2 1274/2 and F444W 1274/3; MIRI 2667/51 |  | **SOSS 9709/13 (email Sing)** |
+| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | 2.78-5.13 | G395H 1312/3 |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
+| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | 2.46-4.97 | F322W2 1633/4 and F444W 1633/5 |  | **MIRI 2001/1 (email Min)** |
+| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | 1.02-9.88 | G395M 1281/2; SOSS 1281/3; MIRI 1281/1 |  |  |
+| WASP-15b | 0.540 | 1.41 | 1650 | 6300 | 2.78-5.13 | G395H 3838/4 |  |  |
+| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | 2.78-5.13 | G395H 3838/5 |  | **SOSS 5924/6 (email Sing)** |
+| WASP-166b | 0.101 | 0.63 | 1273 | 6050 | 1.02-5.12 | G395M 2062/3; SOSS 2062/4 |  |  |
+| WASP-96b | 0.480 | 1.20 | 1288 | 5540 | 1.02-5.13 | G395H 4082/1; SOSS 2734/2 |  |  |
+| TOI-1130b | 0.062 | 0.33 | 831 | 4360 | 1.02-5.13 | G395H 3385/2; SOSS 3385/4 |  |  |
+| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | 2.78-5.13 | G395H 3838/3 |  | **SOSS 5924/5 (email Sing)** |
+| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | 2.78-5.13 | G395H 5924/8 |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | 2.46-9.88 | F322W2 1185/2; F444W 1185/103; MIRI 1177/1 |  | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
 
 ### Added by the sulfur rule
 
-- WASP-107b (0.104 MJ, 734 K, host 4425 K). Its transits: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W
-  1185/9, MIRI LRS 1280/1 (Dyrek et al. 2024) and NIRISS SOSS 1201/8. G395M 1201/502 is an eclipse and is not
-  used [M, `records/planet_selection/visit_plan/visits.csv`].
-- GJ 3470b (0.044 MJ, 681 K, host 3600 K, Archive composite; Beatty et al. 2024). Its transits: NIRCam F322W2
-  1185/16 and F444W 1185/17. G395H 1201/10 is an eclipse; G395H 4536/1 has no paper and is not used.
+- WASP-107b (0.104 MJ, 734 K, host 4425 K; 1.02-9.88 um). Its transits: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and
+  F444W 1185/9, MIRI LRS 1280/1 (Dyrek et al. 2024) and NIRISS SOSS 1201/8. G395M 1201/502 is an eclipse and is not used
+  [M, `records/planet_selection/visit_plan/visits.csv`].
+- GJ 3470b (0.044 MJ, 681 K, host 3600 K, Archive composite; Beatty et al. 2024; 2.46-4.97 um). Its transits: NIRCam
+  F322W2 1185/16 and F444W 1185/17. G395H 1201/10 is an eclipse; G395H 4536/1 has no paper and is not used.
 
 ### Planets that could still be added
 
@@ -124,8 +123,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   G395M, NIRCam, NIRISS SOSS and MIRI LRS: 26 visits of the 13, and those of the two sulfur-rule planets.
 - **NIRSpec PRISM is not used.** Its one visit in the sample is WASP-39b 1366/4. SOSS, F322W2 and G395H cover
   its band at higher resolution, and its saturated columns need a rule that no other mode needs.
-- A mode's spectra enter a fit only after its known-answer visit passes. Until then the fit uses the published
-  NIRCam, SOSS and MIRI spectra.
+- A mode's spectra enter a fit only after its known-answer visit passes. Every mode has passed, so every fit
+  uses our own spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never

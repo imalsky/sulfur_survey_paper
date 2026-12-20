@@ -119,14 +119,12 @@
 ### The 13 planets that pass the cuts
 
 - Fifteen were chosen from the ranked table of 13 Dec. WASP-94Ab and Kepler-12b were then removed for limb
-  asymmetry ("Cuts"). Eleven of the 13 have retrieval specs. HAT-P-1b and WASP-80b were added and have
-  none yet.
+  asymmetry ("Cuts"). All 13, and the two sulfur-rule planets, have retrieval specs built on our own spectra.
 - Mass, radius, Teq and host Teff are from the Archive composite table
   [M, `records/planet_selection/candidates.csv`].
-- **In house** is the NIRSpec and NIRCam visits, which hold the 4 um sulfur band, 17 in all. The paper in
+- **In house** is every visit in the fit, 26 in all: NIRSpec, NIRCam, NIRISS SOSS and MIRI LRS. The paper in
   brackets has the published spectrum that ours is compared with.
-- **Published data used** is the NIRISS SOSS and MIRI LRS spectra that their authors released, nine visits. They
-  go into the fit as published until our own reduction of that mode passes ("Reduction").
+- **Published data used** is empty: published spectra are comparisons only ("Reduction").
 - **Non-public data** is the NIRISS SOSS and MIRI LRS data with no public spectrum, so they are not in the fit.
   - For the bold entries the raw data are public and only the spectrum is not. The named person could send it.
   - The other entries are still proprietary.
@@ -136,19 +134,19 @@
 
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | In house (compared with) | Published data used | Non-public data |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2 (Ahrer et al. 2023); G395H 1366/3 (Alderson et al. 2023; Carter et al. 2024) | SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |
-| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024) | MIRI 2667/51 (Chubb et al. 2026) | **SOSS 9709/13 (email Sing)** |
+| WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2 (Ahrer et al. 2023); G395H 1366/3 (Alderson et al. 2023; Carter et al. 2024); SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |  |
+| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024); MIRI 2667/51 (Chubb et al. 2026) |  | **SOSS 9709/13 (email Sing)** |
 | HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 (Gressier et al. 2025) |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
 | HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Zhang et al. 2025) |  | **MIRI 2001/1 (email Min)** |
-| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 (Crouzet et al. 2025) | SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |
+| HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 (Crouzet et al. 2025); SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |  |
 | WASP-15b | 0.540 | 1.41 | 1650 | 6300 | G395H 3838/4 (Kirk et al. 2025) |  |  |
 | HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 (Claringbold et al. 2026) |  | **SOSS 5924/6 (email Sing)** |
-| WASP-166b | 0.101 | 0.63 | 1273 | 6050 | G395M 2062/3 (Mayo et al. 2025) | SOSS 2062/4 (Mayo et al. 2025) |  |
-| WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 (arXiv:2604.05049) | SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) |  |
-| TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026) | SOSS 3385/4 (Barat et al. 2026) |  |
+| WASP-166b | 0.101 | 0.63 | 1273 | 6050 | G395M 2062/3 (Mayo et al. 2025); SOSS 2062/4 (Mayo et al. 2025) |  |  |
+| WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 (arXiv:2604.05049); SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) |  |  |
+| TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026); SOSS 3385/4 (Barat et al. 2026) |  |  |
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (email Sing)** |
 | HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (Ashtari et al. 2026) |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Triantafillides et al. 2026); F444W 1185/103 (Triantafillides et al. 2026) | MIRI 1177/1 (Triantafillides et al. 2026) | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Triantafillides et al. 2026); F444W 1185/103 (Triantafillides et al. 2026); MIRI 1177/1 (Triantafillides et al. 2026) |  | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
 
 ### Added by the sulfur rule
 
@@ -249,12 +247,11 @@
   - the 4 um visits of the five planets that could still be added;
   - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 13 planets that pass the cuts";
   - WASP-39b G140H 8017/1 and G235H 8017/2 ("Notes on single visits").
-- One of these has a spectrum as a figure only: WASP-69b SOSS 5924/2 (Wang et al. 2026, arXiv:2608.19756). The
-  WASP-80b MIRI 1177/1 spectrum (arXiv:2604.13168) was a figure only until its authors released it: 28 bins
-  from 5 to 12 um, with the control files (Zenodo 25105532) [M, the file on disk]. It is in the fit as published,
-  cut to 5-10 um like every MIRI spectrum. Its paper fits three spot crossings in this visit. For WASP-80b SOSS 5924/3
-  only the
-  morning and evening limb spectra are public (Fu et al. 2025).
+- One of these has a spectrum as a figure only: WASP-69b SOSS 5924/2 (Wang et al. 2026, arXiv:2608.19756). The WASP-80b
+  MIRI 1177/1 spectrum (arXiv:2604.13168) was a figure only until its authors released it: 28 bins from 5 to 12 um, with
+  the control files (Zenodo 25105532) [M, the file on disk]. It is the comparison for our reduction, cut to 5-10 um like
+  every MIRI spectrum. Its paper fits three spot crossings in this visit. For WASP-80b SOSS 5924/3 only the morning and
+  evening limb spectra are public (Fu et al. 2025).
 
 ### Notes on single visits
 
@@ -377,8 +374,8 @@
   and HD 189733b F444W 1633/5, for MIRI LRS
   WASP-39b 2783/1 (Powell et al. 2024) and HAT-P-12b 1281/1, for NIRISS SOSS HAT-P-12b 1281/3, WASP-39b
   1366/1 and WASP-96b 2734/2.
-- The modes are done in this order: G395H and G395M, NIRCam, MIRI LRS, NIRISS SOSS. The published SOSS and
-  MIRI spectra are used until our reduction of that mode passes.
+- The modes are done in this order: G395H and G395M, NIRCam, MIRI LRS, NIRISS SOSS. Every mode has passed; the
+  published SOSS and MIRI spectra are comparisons only.
 - **NIRISS SOSS (decided by the maintainer).** exoTEDRF does Stages 1-3 for every SOSS visit, followed by the
   survey's light-curve fits (`records/reduction_recipe_notes/register/outside_choices.csv`). The rule was that
   Eureka! reduces it if its pilot on WASP-39b and WASP-96b passes the bar against the published spectra; the
@@ -1179,7 +1176,6 @@ measured; the HAT-P-30b file has 10).
     (decided): WASP-166b (+23.1 +- 3.9 ppm/um: 15.6 the published limb darkening and its estimator, 6.8 three
     small choices) and HAT-P-30b NRS2 (-35.8 +- 8.7 ppm/um: -28.7 predicted from the stellar model, MPS-ATLAS
     against the published Stagger) [M, `notes.md` "Refit with the MPS-ATLAS limb darkening"].
-  - Until then the planet keeps an interim spec, which is a retrieval set-up on published data.
 - A visit with no published spectrum is accepted when all three of these hold, after a literature search. Its
   result is marked "no published comparison".
   1. The same recipe and mode passes a known-answer test on another planet: WASP-15b (the baseline) for G395H,
@@ -1632,10 +1628,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - Kzz is constant with height. A profile that varies with pressure is not tested.
 - The HD 189733b H2S band can shift by -20 ppm at typical spot coverage [E]. The paper names the planets whose
   papers never tested for unocculted spots ("Starspots").
-- Until each mode's reduction passes, only the NIRSpec G395 spectra are reduced uniformly. Until then the NIRCam,
-  NIRISS and MIRI spectra are published ones, so they keep their authors' extraction, systematics treatment,
-  errors and binning. A free offset per group
-  absorbs a constant difference only.
+- A free offset per group absorbs a constant difference between modes only.
 - The sampler can miss a separate posterior peak narrower than about 1 % of a prior's width.
 - The survey keeps vulcan3's `N + CS -> S + CN` row over upstream's reverse. On 528 cold prior draws the worst bin
   moved 2.69 sigma (WASP-39b) and 10.3 sigma (WASP-107b), with most draws unchanged [M, vulcan-retrieval notes

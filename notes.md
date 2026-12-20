@@ -42,12 +42,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   length of each file (`errors_found.md` item 8). The survey takes threshold 6 ("Cosmic rays").
 - Errors found in published reductions, public software and the archives are listed in `errors_found.md`;
   defects of our own work are in `bugs_found.md`.
-- Retrieval: interim specs on published spectra. The HD 189733b fit finished; the WASP-39b fit stopped unfinished and
+- Retrieval: the fifteen specs are built on our own spectra (vulcan-retrieval `649e0d2`). Earlier, on interim
+  specs of published spectra, the HD 189733b fit finished; the WASP-39b fit stopped unfinished and
   failed its cold check. On that saved WASP-39b posterior the full-batch cold check passes its shift limit and
   fails its lost-rows limit (19-21 % against 15 %), so a final WASP-39b run would stop on it. The second cold
   solve of the lost rows is built and its GPU batch is owed (`todo.md`); each job now has the time for it
   (VR notes "Warm starts"). The Kzz prior stays 1e7-1e12 (decided).
-  The final runs wait for the in-house spectra.
 
 ## Sample selection
 

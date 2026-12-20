@@ -51,12 +51,10 @@ None open.
 3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H
    offsets"): rerun Stage 1-2 from raw data with the paper's settings one at a time (jump threshold 10, weighted-
    mean group background), when disk allows.
-4. **Rebuild the WASP-39b spec** in vulcan-retrieval when its SOSS rerun from raw data passes (the other 14 are
-   rebuilt on our own reductions, vulcan-retrieval `07591fb`), then the methods.md table from the built bins.
-5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All reduced and passed or accepted on a traced cause, except
-   WASP-39b SOSS (rerun from raw data running); raw-ramp injection done for each mode; the outside review of the
-   three modes is done (`notes.md` "Outside reviews: reductions"). Left: MIRI's clipping arm, a SOSS trace
-   check; for each MIRI planet, one retrieval with the cut at 9 um to show the result holds.
+5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All reduced and passed or accepted on a traced cause; raw-ramp injection
+   done for each mode; the outside review of the three modes is done (`notes.md` "Outside reviews: reductions"). Left:
+   MIRI's clipping arm, a SOSS trace check; for each MIRI planet, one retrieval with the cut at 9 um to show the result
+   holds.
 6. **HAT-P-1b and WASP-80b:** a starspot estimate for each is left (their specs are built).
 7. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
@@ -83,7 +81,7 @@ None open.
 18. **Review findings for the next Stage 1-3 change** (`notes.md` "Outside reviews: findings of our own work that
     are still open"): `p7thresh` 60 against smaller values, the stcal 1.22.1 jump fix, the one-row background
     asymmetry (`errors_found.md` item 14); with item 17, durable provenance.
-20. **Sampled planet mass** (decided, coded, in every rebuilt spec; WASP-39b's with item 4): paired fits that show
+20. **Sampled planet mass** (decided, coded, in every rebuilt spec): paired fits that show
     the cost.
 21. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
