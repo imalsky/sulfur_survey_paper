@@ -1,4 +1,5 @@
 """The download check keeps a file whose size differs from MAST's only when the file is structurally whole."""
+
 import contextlib
 
 import numpy as np
@@ -8,8 +9,9 @@ from astropy.io import fits
 
 def _uncal_like(path):
     """Write a small file with the layout of a JWST uncal file (no checksums, ASDF extension last)."""
-    asdf = fits.BinTableHDU.from_columns([fits.Column(name="ASDF_METADATA", format="10B", array=np.zeros((1, 10)))],
-                                         name="ASDF")
+    asdf = fits.BinTableHDU.from_columns(
+        [fits.Column(name="ASDF_METADATA", format="10B", array=np.zeros((1, 10)))], name="ASDF"
+    )
     fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(np.arange(4096, dtype=np.uint16), name="SCI"), asdf]).writeto(path)
 
 
@@ -19,7 +21,7 @@ def test_a_whole_uncal_file_is_accepted_and_a_cut_or_padded_one_refused(tmp_path
     assert query_mast.fits_complete(str(good))  # uncal files carry no CHECKSUM, so the structure decides
     raw = good.read_bytes()
     short = tmp_path / "short_uncal.fits"
-    short.write_bytes(raw[:-query_mast.FITS_BLOCK_BYTES])
+    short.write_bytes(raw[: -query_mast.FITS_BLOCK_BYTES])
     padded = tmp_path / "padded_uncal.fits"
     padded.write_bytes(raw + bytes(query_mast.FITS_BLOCK_BYTES))
     noasdf = tmp_path / "noasdf_uncal.fits"

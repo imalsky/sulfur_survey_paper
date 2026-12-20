@@ -94,8 +94,10 @@ def uncal_times(uncal_dir: Path) -> tuple[Any, Any]:
             t = h["INT_TIMES"].data
             repeated = set(rows) & set(t["integration_number"].tolist())
             if repeated:
-                raise ValueError(f"{f.name}: integration numbers {sorted(repeated)[:5]} already read from another "
-                                 f"{CLEAR} file in {uncal_dir}; keep one exposure's segments there")
+                raise ValueError(
+                    f"{f.name}: integration numbers {sorted(repeated)[:5]} already read from another "
+                    f"{CLEAR} file in {uncal_dir}; keep one exposure's segments there"
+                )
             rows.update(zip(t["integration_number"].tolist(),
                             zip(t["int_start_BJD_TDB"].tolist(), t["int_end_BJD_TDB"].tolist(), strict=True),
                             strict=True))  # fmt: skip
@@ -119,8 +121,10 @@ def subarray_rows(uncal_dir: Path) -> tuple[int, int]:
         if h["FILTER"] == CLEAR:
             rows.add((int(h["SUBSTRT2"]), int(h["SUBSIZE2"])))
     if len(rows) != 1:
-        raise ValueError(f"{uncal_dir}: the {CLEAR} uncal files give subarray rows (SUBSTRT2, SUBSIZE2) "
-                         f"{sorted(rows)}; one subarray is expected")
+        raise ValueError(
+            f"{uncal_dir}: the {CLEAR} uncal files give subarray rows (SUBSTRT2, SUBSIZE2) "
+            f"{sorted(rows)}; one subarray is expected"
+        )
     return rows.pop()
 
 
@@ -138,8 +142,10 @@ def background_for(s: dict[str, Any], uncal_dir: Path, out_dir: Path) -> Path:
     start, size = subarray_rows(uncal_dir)
     first = start - MODEL_FIRST_ROW
     if first < 0 or first + size > model.shape[0]:
-        raise ValueError(f"{s['target']}: subarray rows {start}-{start + size - 1} lie outside the background model "
-                         f"{model_file} (full-frame rows {MODEL_FIRST_ROW}-{MODEL_FIRST_ROW + model.shape[0] - 1})")
+        raise ValueError(
+            f"{s['target']}: subarray rows {start}-{start + size - 1} lie outside the background model "
+            f"{model_file} (full-frame rows {MODEL_FIRST_ROW}-{MODEL_FIRST_ROW + model.shape[0] - 1})"
+        )
     if size == model.shape[0]:
         return model_file
     out = out_dir / f"background_rows{first}-{first + size - 1}.npy"
@@ -299,8 +305,13 @@ def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python:
                         "centroids": one("*_centroids.csv", out / OUT / "Stage2")}  # fmt: skip
     from soss_to_specdata import convert_visit  # noqa: PLC0415  (the driver's Python only)
 
-    convert_visit(spectra, topdir, target, s["stage3_revision"], sorted(k for k, v in table[target].items()
-                                                                        if isinstance(v, dict)))
+    convert_visit(
+        spectra,
+        topdir,
+        target,
+        s["stage3_revision"],
+        sorted(k for k, v in table[target].items() if isinstance(v, dict)),
+    )
 
 
 # ---- one part: exoTEDRF Python ----

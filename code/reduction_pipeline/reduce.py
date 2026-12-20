@@ -12,6 +12,7 @@ the mode's settings in [defaults.<mode>], its detectors and its templates (templ
 Stage 5 fixes each detector's orbit (a/R*, inclination, mid-transit time) to that detector's white-light fit,
 which white_fit.py writes to orbit.json.
 """
+
 import glob
 import importlib
 import json
@@ -128,29 +129,40 @@ def load_settings(target: str, detector: str) -> dict:
     s["label"] = f"{target.lower().replace('-', '')}_{detector}"
     for e in s["tilt_events"]:
         if set(e) != TILT_EVENT_KEYS or min(e["first_integration"], e["n_removed"]) < 1 or not e["source"].strip():
-            raise ValueError(f"{target}: tilt event {e} needs first_integration and n_removed (both 1 or more) "
-                             f"and a source, and nothing else")
+            raise ValueError(
+                f"{target}: tilt event {e} needs first_integration and n_removed (both 1 or more) "
+                f"and a source, and nothing else"
+            )
     for e in s["removed_integrations"]:
         if set(e) != TILT_EVENT_KEYS or e["first_integration"] < 0 or e["n_removed"] < 1 or not e["source"].strip():
-            raise ValueError(f"{target}: removed integrations {e} need first_integration (0 or more), n_removed "
-                             f"(1 or more) and a source, and nothing else")
+            raise ValueError(
+                f"{target}: removed integrations {e} need first_integration (0 or more), n_removed "
+                f"(1 or more) and a source, and nothing else"
+            )
     for w in s["spot_windows"]:
         if set(w) != SPOT_WINDOW_KEYS or not w["start_bmjd"] < w["end_bmjd"] or not w["source"].strip():
-            raise ValueError(f"{target}: spot window {w} needs start_bmjd < end_bmjd (BMJD_TDB) and a source, "
-                             f"and nothing else")
+            raise ValueError(
+                f"{target}: spot window {w} needs start_bmjd < end_bmjd (BMJD_TDB) and a source, and nothing else"
+            )
     for c in s["screen_cleared"]:
         if set(c) != CLEARED_STEP_KEYS or not c["max_sigma"] > 0 or not c["source"].strip():
-            raise ValueError(f"{target}: cleared screen step {c} needs bmjd (BMJD_TDB), max_sigma (above 0) and a "
-                             f"source, and nothing else")
+            raise ValueError(
+                f"{target}: cleared screen step {c} needs bmjd (BMJD_TDB), max_sigma (above 0) and a "
+                f"source, and nothing else"
+            )
     for key in ("masked_wavelengths", "pass_bar_excluded"):
         if any(len(r) != 2 or not r[0] < r[1] for r in s[f"{key}_um"]):
             raise ValueError(f"{target} {detector}: {key}_um {s[f'{key}_um']} must be [lowest, highest] pairs in um")
         if s[f"{key}_um"] and not s[f"{key}_source"].strip():
-            raise ValueError(f"{target} {detector}: {key}_um needs a {key}_source: the paper or record behind "
-                             f"these wavelengths on this visit")
+            raise ValueError(
+                f"{target} {detector}: {key}_um needs a {key}_source: the paper or record behind "
+                f"these wavelengths on this visit"
+            )
     if s["ramp"] and not s["ramp_source"].strip():
-        raise ValueError(f"{target}: ramp = true needs a ramp_source: the paper, section or control-file line that "
-                         f"fits the ramp on this visit")
+        raise ValueError(
+            f"{target}: ramp = true needs a ramp_source: the paper, section or control-file line that "
+            f"fits the ramp on this visit"
+        )
     return s
 
 
@@ -182,8 +194,9 @@ def stage3_is_current(run: str, revision: int) -> bool:
         rec = stage3_record(run)
     except (FileNotFoundError, json.JSONDecodeError):
         return False
-    return (isinstance(rec, dict) and rec.get("stage3_revision") == revision
-            and isinstance(rec.get("masked_columns"), list))
+    return (
+        isinstance(rec, dict) and rec.get("stage3_revision") == revision and isinstance(rec.get("masked_columns"), list)
+    )
 
 
 def stage3_record(run: str) -> dict:
@@ -209,8 +222,10 @@ def static_dq_columns(calints: list[str], xwindow: list[int], ywindow: list[int]
         with fits.open(path) as hdul:
             dispaxis = hdul["SCI"].header.get("DISPAXIS")
             if dispaxis not in (1, 2):
-                raise ValueError(f"{path}: DISPAXIS {dispaxis!r} in the SCI header, not 1 or 2; the static-flag rule "
-                                 "needs the dispersion axis: check that the file is a jwst Stage 2 spectrum")
+                raise ValueError(
+                    f"{path}: DISPAXIS {dispaxis!r} in the SCI header, not 1 or 2; the static-flag rule "
+                    "needs the dispersion axis: check that the file is a jwst Stage 2 spectrum"
+                )
             axes.add(dispaxis)
             flagged = (hdul["DQ"].data & DO_NOT_USE) > 0
             sci = hdul["SCI"].data
@@ -220,8 +235,9 @@ def static_dq_columns(calints: list[str], xwindow: list[int], ywindow: list[int]
             always = flagged.all(axis=0) if always is None else always & flagged.all(axis=0)
             total = total + np.nansum(np.where(flagged, 0.0, sci), axis=0)
     if n_int == 0:
-        raise ValueError(f"the static-flag rule has no integration to read in the Stage 2 files {calints}; "
-                         "run Stage 2 again")
+        raise ValueError(
+            f"the static-flag rule has no integration to read in the Stage 2 files {calints}; run Stage 2 again"
+        )
     if len(axes) != 1:
         raise ValueError(f"the Stage 2 files {calints} disagree on DISPAXIS ({sorted(axes)}); run Stage 2 again")
     lo, hi = xwindow if axes == {1} else ywindow
@@ -240,11 +256,15 @@ def newest_dir(topdir: Path, detector: str, folder: str, revision: int | None = 
     if folder == "Stage3" and revision is None:
         raise ValueError("a Stage 3 folder is read only against its mode's stage3_revision; pass it")
     if folder == "Stage3" and not os.path.exists(os.path.join(runs[-1], STAGE3_COMPLETE)):
-        raise FileNotFoundError(f"newest Stage 3 run {runs[-1]} has no {STAGE3_COMPLETE} file: it did not finish. "
-                                f"Move it aside or rerun Stage 3")
+        raise FileNotFoundError(
+            f"newest Stage 3 run {runs[-1]} has no {STAGE3_COMPLETE} file: it did not finish. "
+            f"Move it aside or rerun Stage 3"
+        )
     if folder == "Stage3" and not stage3_is_current(runs[-1], revision):
-        raise RuntimeError(f"newest Stage 3 run {runs[-1]} was made under an older Stage 1-3 recipe (the mode is "
-                           f"at revision {revision}): reduce the target again from raw data")
+        raise RuntimeError(
+            f"newest Stage 3 run {runs[-1]} was made under an older Stage 1-3 recipe (the mode is "
+            f"at revision {revision}): reduce the target again from raw data"
+        )
     return os.path.relpath(runs[-1], topdir) + "/"
 
 
@@ -303,8 +323,7 @@ def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[
     lo, hi = bin_edges(s["sci_bins"] if variant == "sci" else s["pub_file"])
     if variant == "sci" and np.any(lo[1:] < hi[:-1] - 1e-6):
         raise ValueError(f"science bins {s['sci_bins']} overlap")
-    x, wave_x = stage3_columns(topdir, newest_dir(topdir, s["detector"], "Stage3", s["stage3_revision"]),
-                               s["detector"])
+    x, wave_x = stage3_columns(topdir, newest_dir(topdir, s["detector"], "Stage3", s["stage3_revision"]), s["detector"])
     used = np.logical_not(np.isin(x, masked))
     wave = np.sort(wave_x)
     half_pix = 0.5 * np.median(np.diff(wave))
@@ -330,16 +349,22 @@ def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[
     in_bin = (w32 >= lo32[:, None]) & (w32 < hi32[:, None])
     published = in_bin.any(axis=1) & np.logical_not((in_bin & np.logical_not(in_published_mask(s, wave_x))).any(axis=1))
     for a, b in zip(lo[published], hi[published], strict=True):
-        print(f"{s['detector']} {variant}: dropped bin {a:.4f}-{b:.4f} um, every column in the published mask "
-              f"{s['masked_wavelengths_um']}")
+        print(
+            f"{s['detector']} {variant}: dropped bin {a:.4f}-{b:.4f} um, every column in the published mask "
+            f"{s['masked_wavelengths_um']}"
+        )
     lo, hi = lo[np.logical_not(published)], hi[np.logical_not(published)]
     empty = [(a, b) for a, b in zip(lo, hi) if not np.any(used & (w32 >= np.float32(a)) & (w32 < np.float32(b)))]
     if empty:
-        raise ValueError(f"{s['detector']} {variant}: the static-flag rule masks every column of the bins {empty} "
-                         f"(um); widen those bins or review the rule")
+        raise ValueError(
+            f"{s['detector']} {variant}: the static-flag rule masks every column of the bins {empty} "
+            f"(um); widen those bins or review the rule"
+        )
     if lo.size < 2:  # Eureka! 1.4 reads a one-row wave_input as scalars, then fails (s4_genLC.py lines 212-214)
-        raise ValueError(f"{s['detector']} {variant}: {lo.size} bins remain after the cuts above and Eureka! needs 2 "
-                         f"or more; review masked_wavelengths_um {s['masked_wavelengths_um']} or the grid")
+        raise ValueError(
+            f"{s['detector']} {variant}: {lo.size} bins remain after the cuts above and Eureka! needs 2 "
+            f"or more; review masked_wavelengths_um {s['masked_wavelengths_um']} or the grid"
+        )
     path = topdir / s["detector"] / f"bins_{variant}.txt"
     np.savetxt(path, np.column_stack([lo, hi]), fmt=f"%.{BIN_EDGE_DECIMALS}f")
     return str(path), float(lo.min()), float(hi.max())
@@ -355,12 +380,15 @@ def stage1_gain_file(stage2_dir: Path) -> str:
         raise FileNotFoundError(f"no Stage 2 file in {stage2_dir} to read the gain file from; run Stage 2 first")
     names = {fits.getval(path, "R_GAIN") for path in files}
     if len(names) != 1:
-        raise ValueError(f"the Stage 2 files in {stage2_dir} name the gain files {sorted(names)}, not one; "
-                         "run Stages 1-2 again under one CRDS context")
+        raise ValueError(
+            f"the Stage 2 files in {stage2_dir} name the gain files {sorted(names)}, not one; "
+            "run Stages 1-2 again under one CRDS context"
+        )
     path = locate_file(names.pop().removeprefix("crds://"), "jwst")
     if not Path(path).is_file():
-        raise FileNotFoundError(f"the gain file {path} that Stage 1 used is not in the CRDS cache; set CRDS_PATH "
-                                "as queue.sh does")
+        raise FileNotFoundError(
+            f"the gain file {path} that Stage 1 used is not in the CRDS cache; set CRDS_PATH as queue.sh does"
+        )
     return path
 
 
@@ -374,10 +402,12 @@ def check_segment_lengths(uncal: list[str], minimum: int) -> None:
         head = fits.getheader(path)
         n = head["INTEND"] - head["INTSTART"] + 1
         if n < minimum:
-            raise ValueError(f"{path} holds {n} integrations, fewer than min_file_integrations = {minimum}: jwst's "
-                             "jump step would use the two-point difference on it, not clipping across integrations "
-                             '(extensive_methods.md "Where a setting comes from"). No rule covers a short file '
-                             "yet: list the visit under [[excluded]] in targets.toml until the maintainer sets one")
+            raise ValueError(
+                f"{path} holds {n} integrations, fewer than min_file_integrations = {minimum}: jwst's "
+                "jump step would use the two-point difference on it, not clipping across integrations "
+                '(extensive_methods.md "Where a setting comes from"). No rule covers a short file '
+                "yet: list the visit under [[excluded]] in targets.toml until the maintainer sets one"
+            )
 
 
 def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") -> None:
@@ -385,8 +415,11 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") 
     det = s["detector"]
     values = dict(s, topdir=str(topdir) + "/")
     if stage <= 3:  # the extraction window: SOSS has none here, its Stages 1-3 run in soss_stage123.py
-        values.update(xwindow=str(s["xwindow"]), ywindow=str(s["ywindow"]),
-                      ignore_low="None" if s["ignore_low"] < 0 else str(s["ignore_low"]))
+        values.update(
+            xwindow=str(s["xwindow"]),
+            ywindow=str(s["ywindow"]),
+            ignore_low="None" if s["ignore_low"] < 0 else str(s["ignore_low"]),
+        )
     if stage == 1:
         values.update(inputdir=s["uncal_dir"] + "/", outputdir=f"{det}/Stage1/")
     elif stage in (2, 3):
@@ -399,10 +432,15 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") 
         if s["masked_wavelengths_um"]:
             x, wave = stage3_columns(topdir, stage3, det)
             masked = sorted(set(masked) | set(x[in_published_mask(s, wave)].tolist()))
-        values.update(inputdir=stage3, outputdir=f"{det}/Stage4_{variant}/", mask_columns=str(masked),
-                      custom_si_grid=str(ecf_dir / LD_MODEL_FILE))
-        values["wave_input"], values["white_wave_min"], values["white_wave_max"] = write_bins(s, topdir, variant,
-                                                                                             masked)
+        values.update(
+            inputdir=stage3,
+            outputdir=f"{det}/Stage4_{variant}/",
+            mask_columns=str(masked),
+            custom_si_grid=str(ecf_dir / LD_MODEL_FILE),
+        )
+        values["wave_input"], values["white_wave_min"], values["white_wave_max"] = write_bins(
+            s, topdir, variant, masked
+        )
     ecf_dir.mkdir(parents=True, exist_ok=True)
     text = string.Template((TEMPLATES / s["template_set"] / f"S{stage}.ecf").read_text()).substitute(values)
     (ecf_dir / f"S{stage}_{s['label']}.ecf").write_text(text)
@@ -418,9 +456,11 @@ def check_ld_rows(model: Path, bins: Path) -> None:
     distance = np.abs(rows[:, None] - mid).min(axis=0)
     far = distance > LD_MAX_ROW_DISTANCE_UM
     if far.any():
-        raise ValueError(f"{bins}: the stellar model {model.name} has no row within {LD_MAX_ROW_DISTANCE_UM} um of the "
-                         f"bins centred at {mid[far].round(4).tolist()} um (nearest rows {distance[far].round(3).tolist()} "
-                         "um away), so their limb darkening would come from another wavelength; cut those bins")
+        raise ValueError(
+            f"{bins}: the stellar model {model.name} has no row within {LD_MAX_ROW_DISTANCE_UM} um of the "
+            f"bins centred at {mid[far].round(4).tolist()} um (nearest rows {distance[far].round(3).tolist()} "
+            "um away), so their limb darkening would come from another wavelength; cut those bins"
+        )
 
 
 def log_stage(topdir: Path, rec: dict, t_start: float, peak: int) -> None:
@@ -456,10 +496,12 @@ def require_repaired_eureka() -> None:
     import eureka
 
     if eureka.__version__ != EUREKA_VERSION_REPAIRED:
-        raise RuntimeError(f"Eureka! {eureka.__version__} is installed, and the templates, settings and the "
-                           f"repairs in reduce.py are checked against {EUREKA_VERSION_REPAIRED}: run with the "
-                           f"Eureka! {EUREKA_VERSION_REPAIRED} Python of queue.sh, or check them against the new "
-                           "release")
+        raise RuntimeError(
+            f"Eureka! {eureka.__version__} is installed, and the templates, settings and the "
+            f"repairs in reduce.py are checked against {EUREKA_VERSION_REPAIRED}: run with the "
+            f"Eureka! {EUREKA_VERSION_REPAIRED} Python of queue.sh, or check them against the new "
+            "release"
+        )
 
 
 def repair_gain_map_cut() -> None:
@@ -480,18 +522,21 @@ def repair_gain_map_cut() -> None:
 
     def dn2electrons(data, meta, log):
         if meta.gain is not None:
-            raise ValueError(f"gain = {meta.gain} is set in the Stage 3 control file; remove it: the gain is the "
-                             "CRDS map")
+            raise ValueError(
+                f"gain = {meta.gain} is set in the Stage 3 control file; remove it: the gain is the CRDS map"
+            )
         if meta.gainfile is None:
             meta.gainfile = bright2flux.retrieve_ancil(data.attrs["filename"], "gain")
         science, gain_header = data.attrs["mhdr"], fits.getheader(meta.gainfile)
         ny, nx = science["SUBSIZE2"], science["SUBSIZE1"]
         y0 = science["SUBSTRT2"] - gain_header["SUBSTRT2"]
         x0 = science["SUBSTRT1"] - gain_header["SUBSTRT1"]
-        gain = fits.getdata(meta.gainfile)[max(y0, 0):y0 + ny, max(x0, 0):x0 + nx]
+        gain = fits.getdata(meta.gainfile)[max(y0, 0) : y0 + ny, max(x0, 0) : x0 + nx]
         if y0 < 0 or x0 < 0 or gain.shape != (ny, nx):
-            raise ValueError(f"the gain map {meta.gainfile} does not cover the science subarray: start row {y0}, "
-                             f"column {x0}, size {ny} x {nx}, cut {gain.shape}")
+            raise ValueError(
+                f"the gain map {meta.gainfile} does not cover the science subarray: start row {y0}, "
+                f"column {x0}, size {ny} x {nx}, cut {gain.shape}"
+            )
         log.writelog(f"  Gain map {meta.gainfile} cut at row {y0}, column {x0}", mute=(not meta.verbose))
         meta.gain = gain
         try:
@@ -540,12 +585,26 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     ecf_dir = topdir / "ecf" / det / (f"s{stage}_{variant}" if variant else f"s{stage}")
     if stage == 4:
         ecf_dir.mkdir(parents=True, exist_ok=True)
-        subprocess.run([sys.executable, "-I", str(DRIVER / "prefetch_ld.py"), s["exotic_ld_direc"], LD_GRID,
-                        str(s["feh"]), str(s["teff"]), str(s["logg"]), s["ld_mode"],
-                        str(ecf_dir / LD_MODEL_FILE)], check=True, timeout=LD_PREFETCH_TIMEOUT_S)
+        subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                str(DRIVER / "prefetch_ld.py"),
+                s["exotic_ld_direc"],
+                LD_GRID,
+                str(s["feh"]),
+                str(s["teff"]),
+                str(s["logg"]),
+                s["ld_mode"],
+                str(ecf_dir / LD_MODEL_FILE),
+            ],
+            check=True,
+            timeout=LD_PREFETCH_TIMEOUT_S,
+        )
     if stage == 1:
-        check_segment_lengths(sorted(glob.glob(str(topdir / s["uncal_dir"] / f"*_{det}_uncal.fits"))),
-                              s["min_file_integrations"])
+        check_segment_lengths(
+            sorted(glob.glob(str(topdir / s["uncal_dir"] / f"*_{det}_uncal.fits"))), s["min_file_integrations"]
+        )
     render(s, stage, topdir, ecf_dir, variant)
     if stage == 4:
         check_ld_rows(ecf_dir / LD_MODEL_FILE, topdir / det / f"bins_{variant}.txt")
@@ -570,8 +629,10 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
         rec["stage3_revision"] = s["stage3_revision"]
         calints = sorted(glob.glob(str(topdir / newest_dir(topdir, det, "Stage2") / "*calints.fits")))
         rec["masked_columns"] = static_dq_columns(calints, s["xwindow"], s["ywindow"])
-        print(f"{target} {det}: the static-flag rule masks {len(rec['masked_columns'])} columns (detector rows on "
-              f"MIRI): {rec['masked_columns']}")
+        print(
+            f"{target} {det}: the static-flag rule masks {len(rec['masked_columns'])} columns (detector rows on "
+            f"MIRI): {rec['masked_columns']}"
+        )
         (Path(new.pop()) / STAGE3_COMPLETE).write_text(json.dumps(rec) + "\n")
 
 
@@ -599,15 +660,19 @@ def low_error_integrations(topdir: Path, det: str) -> list[int]:
         with h5py.File(lc_file(topdir, det, variant), "r") as f:
             # A point Eureka! masked (every column of its bin bad) has an error of 0 and is left out of the fit
             # anyway, so it is not a broken ramp fit.
-            errs = [np.where(np.atleast_2d(f[m][:]) != 0, np.nan, np.atleast_2d(np.asarray(f[e][:], dtype=np.float64)))
-                    for e, m in (("err", "mask"), ("err_white", "mask_white"))]
+            errs = [
+                np.where(np.atleast_2d(f[m][:]) != 0, np.nan, np.atleast_2d(np.asarray(f[e][:], dtype=np.float64)))
+                for e, m in (("err", "mask"), ("err_white", "mask_white"))
+            ]
         for e in errs:
             ratio = e / np.nanmedian(e, axis=1, keepdims=True)
             low.update(int(i) for i in np.flatnonzero(np.any(ratio < LOW_ERROR_FRAC, axis=0)))
     if len(low) > MAX_LOW_ERROR_INTEGRATIONS:
-        raise ValueError(f"{det}: {len(low)} integrations {sorted(low)[:20]} have an error under {LOW_ERROR_FRAC} of "
-                         f"their channel's median, more than {MAX_LOW_ERROR_INTEGRATIONS}; look at their ramps "
-                         "before any fit")
+        raise ValueError(
+            f"{det}: {len(low)} integrations {sorted(low)[:20]} have an error under {LOW_ERROR_FRAC} of "
+            f"their channel's median, more than {MAX_LOW_ERROR_INTEGRATIONS}; look at their ramps "
+            "before any fit"
+        )
     return sorted(low)
 
 
@@ -645,13 +710,16 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
         clips.append([int(inside[0]), int(inside[-1]) + 1])
     low = low_error_integrations(topdir, det)
     if low:
-        print(f"{det} {tag}: removed integrations {low}, error under {LOW_ERROR_FRAC} of the channel median",
-              flush=True)
+        print(
+            f"{det} {tag}: removed integrations {low}, error under {LOW_ERROR_FRAC} of the channel median", flush=True
+        )
     clips += [[i, i + 1] for i in low]
     beyond = [c for c in clips if c[1] > t.size]
     if beyond:
-        raise ValueError(f"{det}: removed integrations {beyond} run past the light curve's {t.size} integrations; "
-                         "check first_integration and n_removed in targets.toml")
+        raise ValueError(
+            f"{det}: removed integrations {beyond} run past the light curve's {t.size} integrations; "
+            "check first_integration and n_removed in targets.toml"
+        )
     kept = np.ones(t.size, dtype=bool)
     for a, b in clips:
         kept[a:b] = False
@@ -660,28 +728,42 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     first_kept = int(np.argmax(kept))  # Eureka!'s step time counts from here (StepModel, after manual_clip)
     early = [e for e in events if e["first_integration"] < first_kept]
     if early:
-        raise ValueError(f"{det}: tilt events {early} start before the first kept integration {first_kept}, so all the "
-                         "data fitted lie after the step; drop the event or the trim")
+        raise ValueError(
+            f"{det}: tilt events {early} start before the first kept integration {first_kept}, so all the "
+            "data fitted lie after the step; drop the event or the trim"
+        )
     ramp = fit["ramp"]
     funcs = ["batman_tr", "polynomial"] + (["expramp"] if ramp else []) + (["step"] if events else [])
-    values = dict(s, **fit, topdir=str(topdir) + "/", ncpu_fit=1, fit_par="./S5_fit_par.epf",
-                  inputdir=newest_dir(topdir, det, f"Stage4_{variant}"), outputdir=f"{det}/Stage5_{tag}/",
-                  run_myfuncs="[" + ",".join(funcs) + "]", manual_clip=str(clips) if clips else "None")
+    values = dict(
+        s,
+        **fit,
+        topdir=str(topdir) + "/",
+        ncpu_fit=1,
+        fit_par="./S5_fit_par.epf",
+        inputdir=newest_dir(topdir, det, f"Stage4_{variant}"),
+        outputdir=f"{det}/Stage5_{tag}/",
+        run_myfuncs="[" + ",".join(funcs) + "]",
+        manual_clip=str(clips) if clips else "None",
+    )
     text = string.Template((TEMPLATES / s["template_set"] / "S5.ecf").read_text()).substitute(values)
     text += f"\nskip_channels {skip}\n"
     (ecf_dir / f"S5_{s['label']}.ecf").write_text(text)
     epf = string.Template((TEMPLATES / s["template_set"] / "S5.epf").read_text()).substitute(values)
     if ramp:
-        epf += ("\n# Exponential ramp, listed per visit with its paper (targets.toml ramp_source); r0 and r1 free.\n"
-                f"r0           {RAMP_AMP_START}   'free'   {-RAMP_AMP_BOUND}   {RAMP_AMP_BOUND}   U\n"
-                f"r1           {ramp['r1']:.6e}   'free'   {RAMP_RATE_MIN}   {RAMP_RATE_MAX}   U\n")
+        epf += (
+            "\n# Exponential ramp, listed per visit with its paper (targets.toml ramp_source); r0 and r1 free.\n"
+            f"r0           {RAMP_AMP_START}   'free'   {-RAMP_AMP_BOUND}   {RAMP_AMP_BOUND}   U\n"
+            f"r1           {ramp['r1']:.6e}   'free'   {RAMP_RATE_MIN}   {RAMP_RATE_MAX}   U\n"
+        )
     if events:
         epf += "\n# Tilt events (targets.toml): a flux step from the first listed integration on, its size free.\n"
         for i, (e, size) in enumerate(zip(events, step_sizes)):
             # The event's integrations are removed, so any step time inside them gives the same model: fitting it
             # would change nothing.
-            epf += (f"step{i}        {size:.6e}   'free'   {-STEP_PRIOR}   {STEP_PRIOR}   U\n"
-                    f"steptime{i}    {t[e['first_integration']] - t[first_kept]:.8f}   'fixed'   0   10   U\n")
+            epf += (
+                f"step{i}        {size:.6e}   'free'   {-STEP_PRIOR}   {STEP_PRIOR}   U\n"
+                f"steptime{i}    {t[e['first_integration']] - t[first_kept]:.8f}   'fixed'   0   10   U\n"
+            )
     (ecf_dir / "S5_fit_par.epf").write_text(epf)
     return ecf_dir
 
@@ -690,16 +772,22 @@ def check_baseline(s: dict, o: dict) -> None:
     """Refuse a detector's orbit.json entry whose ramp setting is not the one targets.toml lists now."""
     b = o.get("baseline", {})
     if "source" not in b:
-        raise KeyError(f"{s['target']} {s['detector']}: orbit.json has no ramp setting from targets.toml (made "
-                       "before the ramp was listed per visit); rerun white_fit.py")
+        raise KeyError(
+            f"{s['target']} {s['detector']}: orbit.json has no ramp setting from targets.toml (made "
+            "before the ramp was listed per visit); rerun white_fit.py"
+        )
     if b["ramp"] != s["ramp"]:
-        raise ValueError(f"{s['target']} {s['detector']}: orbit.json was fitted with ramp = {b['ramp']}, "
-                         f"targets.toml now says {s['ramp']}; rerun white_fit.py")
+        raise ValueError(
+            f"{s['target']} {s['detector']}: orbit.json was fitted with ramp = {b['ramp']}, "
+            f"targets.toml now says {s['ramp']}; rerun white_fit.py"
+        )
     if s["ramp"] and not (isinstance(b["source"], str) and b["source"].strip()):
         raise ValueError(f"{s['target']} {s['detector']}: orbit.json has a ramp with no source; rerun white_fit.py")
     if s["ramp"] and not RAMP_RATE_MIN < b["r1"] < RAMP_RATE_MAX:  # also refuses NaN
-        raise ValueError(f"{s['target']} {s['detector']}: orbit.json ramp rate r1 = {b['r1']} is not inside "
-                         f"({RAMP_RATE_MIN}, {RAMP_RATE_MAX}) per day; rerun white_fit.py")
+        raise ValueError(
+            f"{s['target']} {s['detector']}: orbit.json ramp rate r1 = {b['r1']} is not inside "
+            f"({RAMP_RATE_MIN}, {RAMP_RATE_MAX}) per day; rerun white_fit.py"
+        )
 
 
 def channel_fit(s: dict, orbit: dict) -> dict:
@@ -710,10 +798,22 @@ def channel_fit(s: dict, orbit: dict) -> dict:
     o = orbit["detectors"][s["detector"]]
     check_baseline(s, o)
     ramp = {"r1": o["baseline"]["r1"]} if s["ramp"] else None
-    return {"ramp": ramp,
-            "orbit_ptype": "'fixed'", "time_offset": o["time_offset"], "t0_rel": o["t0_bmjd"] - o["time_offset"],
-            "t0_lo": 0, "t0_hi": 10, "inc_value": o["inc"], "inc_lo": 0, "inc_hi": 90, "a_value": o["a_rs"],
-            "a_lo": 1, "a_hi": 100, "rp_start": o["rp"], "rp_ptype": "'free'"}
+    return {
+        "ramp": ramp,
+        "orbit_ptype": "'fixed'",
+        "time_offset": o["time_offset"],
+        "t0_rel": o["t0_bmjd"] - o["time_offset"],
+        "t0_lo": 0,
+        "t0_hi": 10,
+        "inc_value": o["inc"],
+        "inc_lo": 0,
+        "inc_hi": 90,
+        "a_value": o["a_rs"],
+        "a_lo": 1,
+        "a_hi": 100,
+        "rp_start": o["rp"],
+        "rp_ptype": "'free'",
+    }
 
 
 class ChainLength(NamedTuple):
@@ -744,17 +844,22 @@ def chain_over_tau(samples_file: str, nwalkers: int, nkept: int, gated: tuple[st
         flat = np.stack([np.asarray(f[k][:], dtype=np.float64) for k in names], axis=1)
     missing = [g for g in gated if g not in names]
     if missing:
-        raise ValueError(f"{samples_file}: no chain of the gated {missing} among {names}; the fit did not free "
-                         f"them, so its parameter file is not the driver's for this fit")
+        raise ValueError(
+            f"{samples_file}: no chain of the gated {missing} among {names}; the fit did not free "
+            f"them, so its parameter file is not the driver's for this fit"
+        )
     if flat.shape[0] != nwalkers * nkept:
-        raise ValueError(f"{samples_file}: {flat.shape[0]} samples, not {nwalkers} walkers x {nkept} kept steps; "
-                         f"Eureka! dropped walkers or the chain settings changed after the fit")
+        raise ValueError(
+            f"{samples_file}: {flat.shape[0]} samples, not {nwalkers} walkers x {nkept} kept steps; "
+            f"Eureka! dropped walkers or the chain settings changed after the fit"
+        )
     chain = flat.reshape(-1, nwalkers, flat.shape[1])  # emcee's flat chain: step by step, walkers within a step
     tau = emcee.autocorr.integrated_time(chain, tol=0)
     bad = [f"{n} {t}" for n, t in zip(names, tau, strict=True) if not (np.isfinite(t) and t > 0)]
     if bad:  # NaN or infinity would pass every "ratio < floor" test; such a parameter is a failed fit, gated or not
-        raise ValueError(f"{samples_file}: autocorrelation times {bad} are not finite and positive; a parameter "
-                         f"never moved")
+        raise ValueError(
+            f"{samples_file}: autocorrelation times {bad} are not finite and positive; a parameter never moved"
+        )
     ratios = {n: float(chain.shape[0] / t) for n, t in zip(names, tau, strict=True)}
     slow = min((r, n) for n, r in ratios.items() if n in gated)
     ungated = [(r, n) for n, r in ratios.items() if n not in gated]
@@ -793,22 +898,44 @@ def run_s5(target: str, variant: str) -> None:
             s = load_settings(target, det)
             nch = next(n for ss, _, n in jobs if ss["detector"] == det)
             skip = [c for c in range(nch) if c not in chans]
-            ecf_dir = render_s5(s, topdir, variant, f"{variant}/chunk{k:02d}", skip, channel_fit(s, orbit),
-                                orbit["detectors"][det]["steps"])
+            ecf_dir = render_s5(
+                s,
+                topdir,
+                variant,
+                f"{variant}/chunk{k:02d}",
+                skip,
+                channel_fit(s, orbit),
+                orbit["detectors"][det]["steps"],
+            )
             cmds.append(f"{sys.executable} -I {DRIVER / 'reduce.py'} s5chunk {ecf_dir} {s['label']} {1000 + k}")
         log = open(topdir / "logs" / f"s5_{variant}_chunk{k:02d}.log", "w")
-        procs.append((k, subprocess.Popen(["taskset", "-c", str(cpus[k % len(cpus)]), "/bin/bash", "-c", " && ".join(cmds)],
-                                          stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, **ONE_THREAD))))
+        procs.append(
+            (
+                k,
+                subprocess.Popen(
+                    ["taskset", "-c", str(cpus[k % len(cpus)]), "/bin/bash", "-c", " && ".join(cmds)],
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    env=dict(os.environ, **ONE_THREAD),
+                ),
+            )
+        )
     failed = [k for k, p in procs if p.wait() != 0]
     if failed:
         raise RuntimeError(f"Stage 5 {variant}: chunks {failed} failed; see {topdir / 'logs'}")
     for det in dets:
         nch = len(np.atleast_2d(np.loadtxt(topdir / det / f"bins_{variant}.txt")))
-        found = glob.glob(str(topdir / det / f"Stage5_{variant}" / "chunk*" / "S5_*" / "*" / "S5_emcee_fitparams_ch*.csv"))
+        found = glob.glob(
+            str(topdir / det / f"Stage5_{variant}" / "chunk*" / "S5_*" / "*" / "S5_emcee_fitparams_ch*.csv")
+        )
         if len(found) != nch:
             raise RuntimeError(f"Stage 5 {variant} {det}: {len(found)} fitted channels, expected {nch}")
-    log_stage(topdir, {"target": target, "detector": "all", "stage": 5, "variant": variant, "nproc": nproc},
-              t0, dir_bytes(topdir))
+    log_stage(
+        topdir,
+        {"target": target, "detector": "all", "stage": 5, "variant": variant, "nproc": nproc},
+        t0,
+        dir_bytes(topdir),
+    )
 
 
 def run_s5_chunk(ecf_dir: str, label: str, seed: str) -> None:

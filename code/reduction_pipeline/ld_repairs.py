@@ -5,6 +5,7 @@ gives each bin its own band; `repair_ld_integration` integrates that band whole 
 tests, sizes and choices behind them are in notes.md "Limb darkening: model rows per band" and "Eureka! 1.4's
 limb-darkening bands, repaired".
 """
+
 import numpy as np
 
 # A limb-darkening band must have a model row this close to its centre, in um. ExoTiC-LD takes the row nearest the
@@ -70,8 +71,10 @@ def repair_ld_integration() -> None:
     from exotic_ld import StellarLimbDarkening  # noqa: PLC0415
 
     if version("exotic-ld") != EXOTIC_LD_VERSION_REPAIRED:
-        raise RuntimeError(f"ExoTiC-LD {version('exotic-ld')} is installed; the band integration repaired here is "
-                           f"read from {EXOTIC_LD_VERSION_REPAIRED}: run with the Eureka! env or re-check the repair")
+        raise RuntimeError(
+            f"ExoTiC-LD {version('exotic-ld')} is installed; the band integration repaired here is "
+            f"read from {EXOTIC_LD_VERSION_REPAIRED}: run with the Eureka! env or re-check the repair"
+        )
     if getattr(StellarLimbDarkening._integrate_I_mu, "whole_band", False):
         return
 
@@ -106,10 +109,12 @@ def repair_ld_integration() -> None:
         e, holds = row_intervals(m_w)
         j = np.flatnonzero((e[1:] > a) & (e[:-1] < b))  # the intervals the band touches
         if j.size == 0 or not holds[j].all():
-            raise ValueError(f"limb-darkening band {a}-{b} A: the stellar rows from there to {LD_ROW_EDGE_AA} A are "
-                             f"not the centres of intervals up to {2 * LD_MAX_ROW_DISTANCE_UM} um wide built from an "
-                             "edge there, as MPS-ATLAS rows are; check the model (reduce.py LD_GRID)")
-        e_band = e[j[0]:j[-1] + 2]
+            raise ValueError(
+                f"limb-darkening band {a}-{b} A: the stellar rows from there to {LD_ROW_EDGE_AA} A are "
+                f"not the centres of intervals up to {2 * LD_MAX_ROW_DISTANCE_UM} um wide built from an "
+                "edge there, as MPS-ATLAS rows are; check the model (reduce.py LD_GRID)"
+            )
+        e_band = e[j[0] : j[-1] + 2]
         x = np.unique(np.concatenate([[a, b], s_w[(s_w > a) & (s_w < b)], e_band[1:-1]]))
         row = j[0] + np.searchsorted(e_band, 0.5 * (x[:-1] + x[1:])) - 1
         tp = np.interp(x, s_w, s_t)

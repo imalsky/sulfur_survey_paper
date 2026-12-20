@@ -139,8 +139,9 @@ def test_a_substrip96_visit_gets_its_background_rows_and_order_1_alone(tmp_path,
     np.testing.assert_array_equal(np.load(background), model[10:106])
     monkeypatch.setenv("CRDS_PATH", str(tmp_path / "crds"))
     products = {"soss_timeseries": None, "outlier_maps": None, "centroids": None}
-    out = soss_stage123.render_yaml(soss_stage123.yaml_values(s, uncal, [90, -90], products, background),
-                                    tmp_path / "firstpass.yaml")
+    out = soss_stage123.render_yaml(
+        soss_stage123.yaml_values(s, uncal, [90, -90], products, background), tmp_path / "firstpass.yaml"
+    )
     assert yaml.safe_load(out.read_text())["soss_background_file"] == str(background)
 
     other = tmp_path / "uncal256"
@@ -224,7 +225,8 @@ def test_a_published_mask_keeps_its_columns_out_of_both_grids_and_the_white_ligh
         ecf = ecf_dir / f"S4_{s['label']}.ecf"
         text = ecf.read_text()
         assert re.search(r"^mask_columns +\[(.*)\]", text, re.MULTILINE).group(1) == ", ".join(
-            str(x) for x in np.flatnonzero(hit))
+            str(x) for x in np.flatnonzero(hit)
+        )
         for key, value in (("compute_ld", "False"), ("isplots_S4", "0"), ("verbose", "False")):  # no model, no plots
             text = re.sub(rf"^{key} .*$", f"{key} {value}", text, flags=re.MULTILINE)
         ecf.write_text(text)

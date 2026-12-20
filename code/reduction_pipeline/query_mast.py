@@ -8,6 +8,7 @@ listed size can be one block short of the served file; uncal files carry no FITS
 Otherwise it is an error and the file is deleted.
 A download that writes nothing for STALL_LIMIT_S ends with exit code 3, so the caller's retry can run.
 """
+
 import os
 import sys
 import threading
@@ -36,8 +37,11 @@ def exit_on_stall(folder: str, limit_s: float, poll_s: float) -> None:
         if now != size:
             size, since = now, time.monotonic()
         elif time.monotonic() - since > limit_s:
-            print(f"STALLED: nothing written to {folder} for {limit_s} s, at {size} bytes. Run it again: finished "
-                  "files are kept.", flush=True)
+            print(
+                f"STALLED: nothing written to {folder} for {limit_s} s, at {size} bytes. Run it again: finished "
+                "files are kept.",
+                flush=True,
+            )
             os._exit(3)
 
 
@@ -58,8 +62,10 @@ def main() -> None:
     t = Observations.query_criteria(obs_collection="JWST", proposal_id=prog, dataRights="PUBLIC")
     t = t[[str(i).startswith(f"jw0{prog}-o{obs:03d}") for i in t["obs_id"]]]
     prods = Observations.get_product_list(t)
-    keep = [str(f).startswith(tag) and any(str(f).endswith(f"_{d}_uncal.fits") for d in dets)
-            for f in prods["productFilename"]]
+    keep = [
+        str(f).startswith(tag) and any(str(f).endswith(f"_{d}_uncal.fits") for d in dets)
+        for f in prods["productFilename"]
+    ]
     sel = prods[keep]
     sel = sel[[int(s) > MIN_SCIENCE_BYTES for s in sel["size"]]]  # drops the small target-acquisition files
     _, first = np.unique(sel["productFilename"], return_index=True)
@@ -76,7 +82,7 @@ def main() -> None:
         def fetch(i: int) -> None:
             client = ObservationsClass()  # one client, and so one HTTP session, per thread
             client.TIMEOUT = Observations.TIMEOUT
-            client.download_products(sel[i:i + 1], download_dir=outdir, flat=True, cache=True)
+            client.download_products(sel[i : i + 1], download_dir=outdir, flat=True, cache=True)
 
         with ThreadPoolExecutor(N_PARALLEL) as pool:
             list(pool.map(fetch, range(len(sel))))  # list() re-raises the first download error
@@ -86,8 +92,11 @@ def main() -> None:
             size = os.path.getsize(path) if os.path.exists(path) else -1
             if size != int(r["size"]):
                 if size >= 0 and abs(size - int(r["size"])) <= FITS_BLOCK_BYTES and fits_complete(path):
-                    print(f"SIZE_DIFFERS_FILE_COMPLETE {r['productFilename']}: {size} bytes on disk, MAST says "
-                          f"{int(r['size'])}", flush=True)
+                    print(
+                        f"SIZE_DIFFERS_FILE_COMPLETE {r['productFilename']}: {size} bytes on disk, MAST says "
+                        f"{int(r['size'])}",
+                        flush=True,
+                    )
                     continue
                 wrong.append(f"{r['productFilename']}: {size} bytes on disk, MAST says {int(r['size'])}")
                 if size >= 0:
