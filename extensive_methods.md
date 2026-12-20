@@ -1413,7 +1413,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
     and +0.091 sigma (Kzz), under the limit, and lose 21.3 % and 19.2 % of the rows, over the 15 % limit [M,
     `records/retrieval_method_checks/starts/cold_check/`]. The lost rows sit low in Kzz, and the same row is
     lost in both batches. The maintainer decided: the 15 % limit stays, and a row counts as lost only after a
-    second cold solve of the lost rows at a higher step cap. This second solve is not in the code yet (`todo.md`).
+    second cold solve of the lost rows at a higher step cap. It is built and first runs inside the full suite
+    (`todo.md`).
   - A guard counts warm rows with no physical start. A guard past its limit, or a check that crashes or is
     skipped, also ends the run with an error once its files are written [same entry].
   - This is the only per-planet evidence against bias from the starting state.
@@ -1538,7 +1539,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
     (HAT-P-26b). A model top one decade higher moves it by at most 19.44 ppm (WASP-39b).
   - The leave-one-out absorber screen ran on six planets and added H2CO and CS ("Chemistry, radiative transfer,
     temperature"). The screen on the final spectra over the full band, with C2H4, has not been run.
-  - The RT test to 12 um and the injection tests (three truths on WASP-39b) have not been run.
+  - The RT test to 12 um and the S/O injection runs have not been run. No GPU job over about an hour runs before
+    the full suite, so the injection runs can only be part of it (`todo.md` decision 1).
 
 ## Reporting
 

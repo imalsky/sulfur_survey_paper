@@ -286,7 +286,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   The thresholds are fixed from the injection tests, before any final run.
 - A fit with MIRI also gives S/O from the part of its own posterior where the Mie cloud is negligible. No
   second fit without the Mie cloud is run.
-- Three pilots run the whole final path before the other planets: WASP-39b, WASP-80b and WASP-15b.
+- Every planet runs the whole final path in one full suite, with no separate pilots: no GPU job longer than about
+  an hour runs before it (decided by the maintainer).
 
 ## Limitations to state in the paper
 
