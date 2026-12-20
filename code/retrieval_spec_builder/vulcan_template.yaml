@@ -1,9 +1,7 @@
-# VULCAN3 configuration (WASP-17b), the sulfur survey's chemistry baseline: the WASP-107b
-# case's chemistry settings with this planet's numbers, at the 10000-step cap. The recipe:
-# notes "Design records", the maximalist survey.
-# Paths resolve against the working directory: run from the vulcan-retrieval root.
-# System: R* 1.572 R_Sun, Mp 0.512 M_J and Teff 6650 K from Bonomo+2017; a/R* 7.132 from Kirk+2026 Table 2; so a = 0.05214 AU and Teq = Teff / sqrt(2 a/R*) = 1761 K.
-# Gravity is derived as gs = G*Mp/Rp^2.
+# Template of a case's vulcan3 configuration, filled by build_survey.py. The builder replaces everything above the
+# elements section with a header on the case's sources, and rewrites the lines it matches by pattern (atm_file, the
+# MUSCLES comment, sflux_file, vul_ini, out_name, r_star, the Rp comment, Rp, Mp, orbit_radius). The values on those
+# lines here are placeholders; every other line is copied as it stands.
 # ====== Setting up the elements included in the network ======
 atom_list:  # elements in the network, used to check element conservation
 - H

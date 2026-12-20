@@ -1,9 +1,6 @@
-# WASP-39b, the survey's one fit: every published JWST spectrum with the overlapping modes left out, the set
-# Dubey et al. 2026 fit (NIRISS SOSS, G395H and MIRI LRS; no NIRCam, no PRISM), 1.02-12.05 um, under the
-# power-law cloud. The published errors, offsets within 500 ppm, the S/O prior x0.01-100, the 10000-step cap.
-# The RT grid gates past 5.26 um have not run (notes "Design records", the maximalist survey).
-#
-#   python tools/submit.py runs/survey/wasp39b_all.yaml [--dry-run]
+# Template of a case's run spec, filled by build_survey.py. The builder replaces everything above the first block with
+# a header on the case's data, and rewrites the config keys it sets per case (run label, radii, products, priors,
+# cloud model). The values of those keys here are placeholders; every other line is copied as it stands.
 
 runtime:
   solver: ffi
