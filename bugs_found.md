@@ -9,6 +9,13 @@
 
 ## Reductions
 
+- **Stale channel-fit control files were tracked** [M, CONFIRMED]: 1458 files in the old flat layout
+  (`ecf/<det>/s5_*_chunkNN/`, 3000 steps, old paths) for seven targets, while the live ones (`s5_*/chunkNN/`) are
+  ignored; WASP-80b F444W's `uncal` link to `/scratch` was tracked; five targets' bin files were not.
+  - **Changes a result?** No: `compare.py` refuses a sample-count mismatch, and the live files match `targets.toml`.
+  - **Status:** fixed: the flat files are untracked (left on disk), `uncal` links are ignored, the bin files are
+    tracked.
+
 - **Bin membership decided at a different precision than Eureka!'s** [M, CONFIRMED on the saved grids]:
   `write_bins` placed columns in bins in float64, while Eureka!'s Stage 4 compares its float32 wavelengths with
   each edge in float32. On the WASP-107b G395H published grid four edges sit on a column wavelength to 6
