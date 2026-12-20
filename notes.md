@@ -74,7 +74,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   without these planets. The threshold is a published SO2 detection: it adds WASP-107b (spot rule failed at 5.2
   sigma) and GJ 3470b (host 3600 K, 0.044 MJ, 681 K, Archive composite; Beatty et al. 2024); WASP-39b, HAT-P-26b,
   TOI-1130b and WASP-15b are already in. A claim of H2S alone does not count, so TOI-5205b and Kepler-12b stay out
-  (my choice of threshold, not clear cut; "Kzz prior range, sulfur detections and unpublished MIRI visits"). The
+  (a choice of threshold, not clear cut; "Kzz prior range, sulfur detections and unpublished MIRI visits"). The
   sample is 15. Each new visit is proved a transit in the manifest, is public (`query_mast.py` takes only MAST's
   public files) and has a published spectrum, and both planets went through the screens of the 13
   (`extensive_methods.md` "Added by the sulfur rule"). Owed: the reductions, UV files and specs (`todo.md`). Record:
@@ -3847,7 +3847,7 @@ settle. Each find was opened; a line is [M] only where this project re-read the 
   the driver before the other modes are built. The gain-map and median-frame issues are closed upstream.
 - **A public exoTEDRF-to-Eureka! converter** and exoTEDRF Stage 3 configurations exist for four survey SOSS
   visits (HAT-P-12b 1281/3, WASP-39b 1366/1, WASP-96b 2734/2, WASP-166b 2062/4) in the repository of a timing
-  paper (bluecloud135/TTV_JWST_paper, MIT). Its jump and outlier thresholds are far below the exoTEDRF defaults
+  paper (repository TTV_JWST_paper, MIT). Its jump and outlier thresholds are far below the exoTEDRF defaults
   (jump 4 to 8 against 15; outliers 3 against 15 and 10). Three cautions: it averages two wavelength extensions,
   which is wrong for exoTEDRF 2.2.0 and later; it labels the flux in electrons where the product is in DN/s; it
   masks nothing. OPEN: a template for the converter, not a source of settings (the SOSS baseline is the
@@ -3855,6 +3855,6 @@ settle. Each find was opened; a line is [M] only where this project re-read the 
 - **jwst 1.8.2 and 1.8.3 have no sigma-clip branch in the jump step** (stcal change log). SETTLED for the PRISM
   and NIRCam F322W2 baselines: their Stage 1 used the two-point difference.
 - **CASCADe's MIRI LRS bin files** give the edges of the HAT-P-12b CASCADe spectrum, which is on disk with centres
-  only (gitlab.com/jbouwman/CASCADe, GPL-3.0). OPEN: copied when the HAT-P-12b MIRI comparison is built.
+  only (the CASCADe repository on GitLab, GPL-3.0). OPEN: copied when the HAT-P-12b MIRI comparison is built.
 - **Group trimming by group count** (ExoTiC-MIRI documentation) and **Tiberius's PRISM saturation override**
   (a whole column is flagged at 0.9 of full well) are second statements for two not-clear-cut rows. OPEN.
