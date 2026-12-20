@@ -281,8 +281,12 @@
 - **WASP-39b 8017/1 and 8017/2** (G140H and G235H) are public NIRSpec transits that we do not reduce.
   - They have no paper by their own team, so the rule on unpublished data leaves them out.
   - No other planet has these modes, and NIRISS SOSS covers the band.
-- **HAT-P-12b 6219/1** (MIRI LRS slit, 2025-03-26) is public and left out, because 1281/1 covers the band.
-  - Its spectrum is a figure only (Dyrek et al. 2026, arXiv:2608.04110).
+- **HAT-P-12b 6219/1** (MIRI LRS slit, 2025-03-26) is public and left out: its spectrum is a figure only (Dyrek
+  et al. 2026, arXiv:2608.04110), so the rule on unpublished data applies. 1281/1 covers the band.
+- **HD 189733b MIRI MRS 1633/1-3** are public and left out: no paper with their spectrum was found (a web search
+  of 20 Dec), and MRS is not a survey mode.
+- **WASP-80b F444W 1185/103 and MIRI 1177/1** rest on Triantafillides et al. 2026 (arXiv:2604.13168, revised after
+  the referee, no journal reference yet), by the programs' own team; it counts as published.
   - The MIRI reduction of 1281/1 in Heinke et al. 2026 is credited to Bouwman et al. in prep.
 - **Three MIRI LRS visits are not public yet**, none of a planet of the sample: Kepler-12b 7849/4 (until
   2027-06-13) and 7849/7 (until 2027-07-29), and HATS-72b 7849/1 (until 2027-06-03).

@@ -101,7 +101,7 @@ be added later:
 
 1. the 4 um visits of the five planets above;
 2. the nine NIRISS SOSS and MIRI LRS data sets in bold in the table;
-3. WASP-39b G140H 8017/1 and G235H 8017/2. (HAT-P-12b MIRI slit 6219/1 is also left out: its band is covered.)
+3. WASP-39b G140H 8017/1 and G235H 8017/2. (HAT-P-12b MIRI slit 6219/1 is also left out: its spectrum is a figure only.)
 
 One published visit is not used either: WASP-39b PRISM 1366/4, because the mode is not used ("Data").
 

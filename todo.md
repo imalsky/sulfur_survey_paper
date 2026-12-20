@@ -42,6 +42,8 @@ results and review findings in `notes.md`.
 14. HD 189733b F322W2 is accepted as F444W was: it fails median and slope against Zhang et al. 2025, 21 ppm/um is
     their stated choices and the rest a +40 ppm step at 3.05 um in Zhang's spectrum only; ours minus Fu et al. 2024
     passes (notes.md "HD 189733b F322W2 slope trace").
+15. WASP-80b SOSS 5924/3 stays out: its team published only the morning and evening limb spectra (Fu et al. 2025),
+    not the transit spectrum the survey would fit, and it covers no sulfur band.
 
 ## Work
 
