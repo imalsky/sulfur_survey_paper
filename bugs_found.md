@@ -200,9 +200,10 @@ show the named fixes].
   HAT-P-12b, WASP-80b and WASP-107b MIRI references kept their published wavelengths, so their pass bars would
   have compared shifted rows. No product used them: none of the four visits had reached Stage 4. The
   `*_pinned.csv` references are made on the specwcs_0006 map
-  (`records/reduction_checks/baseline_miri/specwcs_0006_map.fits`, `pin_<planet>.log`), and `targets.toml` now names them as each visit's `pub_file`. HAT-P-12b's pin rests on an
-  assumption: its MIRI reduction (Bouwman, in prep.) states no map, and 0006 is inferred from the group's other
-  contexts; its table is cut to 4.95-12.0 um. Fixed in c905526, the `targets.toml` change that names the four files.
+  (`records/reduction_checks/baseline_miri/specwcs_0006_map.fits`, `pin_<planet>.log`), and `targets.toml` now names
+  them as each visit's `pub_file`. HAT-P-12b's pin rests on an assumption: its MIRI reduction (Bouwman, in prep.)
+  states no map, and 0006 is inferred from the group's other contexts; its table is cut to 4.95-12.0 um. Fixed in
+  c905526, the `targets.toml` change that names the four files.
 
 - **A tilt step after removed leading integrations got the wrong time** [M, CONFIRMED with a synthetic run]:
   Eureka!'s step model counts time from the first integration kept, and the driver counted from integration 0
