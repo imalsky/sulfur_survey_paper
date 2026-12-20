@@ -64,7 +64,7 @@
     wrote no white-light product and exited 0. Shown on WASP-96b NRS1's Stage 4 light curve with the orbit
     held: no `S5_emcee_*_white` file. `white_fit.py` then stops at "expected one white-light result" (a stop,
     not a wrong result). The existing test wrote the white-light output by hand, so it did not see this.
-  - **Changes a result?** No: the only `fixed_orbit` visit, HD 209458b MIRI, has not reached Stage 5.
+  - **Changes a result?** No: the only `fixed_orbit` visit, HD 209458b MIRI, reached Stage 5 only after the fix.
   - **Fix:** Rp/R* is 'white_free' in the white pass of a fixed-orbit visit (`white_fit.white_start`,
     `rp_ptype`); it is free in that fit as before, and the channel fits keep 'free'. A test reads the rendered
     parameter file with Eureka!'s own `Parameters` and applies Eureka!'s test. With the fix, the same WASP-96b
@@ -262,7 +262,7 @@ The driver is not edited while the queue runs; each product is checked by hand f
   0.84 % (largest) inside the extraction window [M, a review's read of `jwst_miri_gain_0042`]; a gain constant in
   time mostly cancels in a transit depth [I].
 - **An empty bin reports that its mask covers every column**, which misleads. Message only.
-- **HD 209458b MIRI held a mid-transit time about 100 s early** (fixed in the settings, `bd02473`; refit owed). A
+- **HD 209458b MIRI held a mid-transit time about 100 s early** (fixed in the settings, `bd02473`; refitted, passes, `d95db28`). A
   partial transit holds its orbit from
   `records/planet_parameters/reduction_params.csv`, whose HD 209458b ephemeris (archive composite, T0 2451659.93742,
   P 3.52474859 d) is stale at JWST epochs: our two full NIRCam transits of the planet (1274/2 and 1274/3, mid-transit

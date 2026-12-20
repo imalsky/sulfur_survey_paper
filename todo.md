@@ -37,7 +37,7 @@ None open.
 ## Work
 
 2. **Decided by the maintainer, to apply:** HAT-P-12b SOSS order 1 accepted on its assigned slope
-   (`accepted_comparisons.csv`; its row gets the new commit after the rerun); HD 209458b NIRCam is compared with
+   (`accepted_comparisons.csv`, row on the refit `d95db28`); HD 209458b NIRCam is compared with
    Xue et al.'s spectrum re-placed on our columns, and the comparison with the file as published is reported beside
    it when the visit runs.
 3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H

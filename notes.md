@@ -32,7 +32,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   WASP-107b MIRI (the paper's own Stage 1 choices) and WASP-107b G395H NRS1 (stated limb darkening); WASP-107b
   G395H NRS2 is left out (`not_compared`) until TEATRO's spectrum or the authors settle it. HD 209458b MIRI passed
   on its 10,000-integration cut (median 0.26, slope 0.87) with the stale catalogue mid-transit; it now holds the
-  mid-transit of our NIRCam fits (decided) and is refitted. The other visits are running.
+  mid-transit of our NIRCam fits (decided) and passes on it (offset -47.7 ppm, median 0.19, error ratio 0.97,
+  slope 0.89, `d95db28`). WASP-166b SOSS passes (`d95db28`).
   PRISM is dropped ("PRISM baseline form").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
@@ -1684,7 +1685,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     planet sit +94 s after the same ephemeris, so the ephemeris is stale (`bugs_found.md`).
   - Decided by the maintainer: a partial transit holds the mid-transit of our own full transits of the planet, the
     weighted mean of the two NIRCam fits, +94.1 +- 1.5 s after the catalogue (`targets.toml`, `bd02473`).
-  - Verdict: the visit takes the 10,000 cut and the NIRCam mid-transit; refit owed.
+  - Verdict: the visit takes the 10,000 cut and the NIRCam mid-transit; refitted, passes (`d95db28`).
 - **MIRI pass-bar traces: WASP-80b and HAT-P-12b** [M, `records/reduction_checks/miri_pass_bar_traces/`
   (`results_*.csv` with per-bin `_bins.csv`, `decompose.log`, `h12_map_alt.log`, the scripts); our Stage 4 `pub`
   light curves refitted with Eureka! Stage 5, one change at a time, production seeds and walkers, statistics from
