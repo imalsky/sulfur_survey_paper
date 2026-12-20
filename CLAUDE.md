@@ -57,7 +57,7 @@ was made (a script beside the table or log it wrote).
 
 | Path | What it is |
 | --- | --- |
-| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
+| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `soss_stage123.py` and `soss_to_specdata.py` (NIRISS SOSS Stages 1-3 in exoTEDRF, converted to Eureka! Stage 3 runs), `prefetch_ld.py` (the host's limb-darkening model), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
 | `code/retrieval_spec_builder/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval), with `tests/` (pytest, run from this folder with the workspace `.venv`) |
 | `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |

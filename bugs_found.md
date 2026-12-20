@@ -82,7 +82,7 @@
     with its download URL.
 - **Published SOSS and MIRI spectra stood in where our reductions pass** [M]: `planets.py` named them by hand.
   - **Changes a result?** The fit inputs of seven planets; no pass-bar verdict.
-  - **Status:** fixed: every SOSS and MIRI product is our own; the specs are rebuilt (`todo.md` item 4).
+  - **Status:** fixed: every SOSS and MIRI product is our own; the specs are rebuilt (vulcan-retrieval `07591fb`, `649e0d2`).
 
 - **The white-light residual screen looked only at the largest step** [M, a review's run; `tests/test_white_fit.py`]:
   once that step was cleared (`screen_cleared`), a second unlisted step above the limit passed unseen (a 17.6

@@ -5,7 +5,9 @@ results and review findings in `notes.md`.
 
 ## Decisions for you
 
-None open.
+1. S/O class thresholds: `methods.md` fixes them from injection runs before any final run, but no GPU job over an
+   hour runs before the full suite. Recommended: add the nine injection specs to the suite and freeze the
+   thresholds from them before any real-data fit is read. Or: set the thresholds from the forward screen alone.
 
 ## Small decisions taken, for review
 
@@ -32,8 +34,8 @@ None open.
 10. WASP-80b F322W2 is accepted on its traced cause, as WASP-80b F444W was: the slope against the paper's Eureka!
     table (7.3 scaled errors) is their shifted limb darkening (with it, 1.1), and against their fiducial Pegasus
     spectrum it passes (2.6) (notes "WASP-80b F322W2 slope trace").
-11. WASP-107b's Mie cloud is MgSiO3, the survey default: its paper (Dyrek et al. 2024) reports silicate clouds, and
-    the material was not checked against it (the paper is not saved here).
+11. WASP-107b's Mie cloud is MgSiO3, the survey default: Dyrek et al. 2024 (saved, `records/planet_papers/pdf/`)
+    prefer every silicate cloud they tried, MgSiO3 alone over a parametrised cloud at 6.6 sigma (their SI Table 3).
 12. GJ 3470b's mass prior is Fukui et al. 2013 (0.0444 +- 0.0041 MJ), the most precise Archive row, by the rule.
 13. WASP-39b SOSS takes its own white-light mid-transit for the baseline window: the catalogue epoch is 21.2 min late
     there.
@@ -43,10 +45,6 @@ None open.
 
 ## Work
 
-2. **Decided by the maintainer, to apply:** HAT-P-12b SOSS order 1 accepted on its assigned slope
-   (`accepted_comparisons.csv`, row on the refit `d95db28`); HD 209458b NIRCam is compared with
-   Xue et al.'s spectrum re-placed on our columns, and the comparison with the file as published is reported beside
-   it when the visit runs.
 3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H
    offsets"): rerun Stage 1-2 from raw data with the paper's settings one at a time (jump threshold 10,
    weighted-mean group background), when disk allows.
@@ -61,14 +59,14 @@ None open.
    without CS2 for WASP-80b.
 9. **Before the first final run:** update the NAS pins; run the final code path once end to end (about 1 h).
    Detail: `records/retrieval_method_checks/pre_final_review/findings.txt`.
-10. **Cold check, second solve of lost rows** (decided, built): one GPU batch of the 601 rows lost on WASP-39b
-   (vulcan-retrieval `scratch/cold_check/second_cap.pbs`, about 2 h) before any rule changes.
-11. **Injection tests of S/O** (three truths on WASP-39b, a hot G395H-only and a cool methane-rich case), after
-   the in-house spectra pass; one NAS job of about 46 h each. They fix the S/O class thresholds first.
+10. **Cold check, second solve of lost rows** (decided, built): runs inside the full suite, not as its own job
+   (no GPU job over about an hour before the suite, the maintainer's rule).
+11. **Injection tests of S/O:** no separate GPU campaign (the maintainer's rule). The forward screen and the nine
+   truth specs (WASP-39b, WASP-15b, WASP-80b at S/O 0.02, 1, 50 x solar) are prepared on daw; see the decision above.
 12. **The review's should-fix list** (`notes.md` "Outside reviews"): orbit and limb-darkening errors, the S/H
     corner, UV and mass sensitivity, S/O without the Mie cloud, the audits' extra pass-bar checks.
-13. **Three pilots, then every planet.** WASP-39b, WASP-80b and WASP-15b through the whole final path first
-    (own spectra, rebuilt spec, NAS run, cold check, report), then the rest; hard planets need a chained job.
+13. **The full suite:** every planet through the whole final path in one submission (own spectra, rebuilt spec,
+    NAS run, cold check, report); no separate pilots. Hard planets need a chained job.
 14. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case.
 15. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
 16. **Code cleanup of the reduction driver:** format, comments and docstrings are done (syntax trees equal). Left,
@@ -81,11 +79,11 @@ None open.
 18. **Review findings for the next Stage 1-3 change** (`notes.md` "Outside reviews: findings of our own work that
     are still open"): `p7thresh` 60 against smaller values, the stcal 1.22.1 jump fix, the one-row background
     asymmetry (`errors_found.md` item 14); with item 17, durable provenance.
-20. **Sampled planet mass** (decided, coded, in every rebuilt spec): paired fits that show
-    the cost.
+20. **Sampled planet mass** (decided, coded, in every rebuilt spec): its cost is read from the suite's runs; no
+    separate paired fits.
 21. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
 22. **Visit-audit driver edits, what is left:** the Stage 4-5 reruns are done (each passes or is accepted);
-    left, a check that each masked visit's product lacks exactly its masked columns (a data audit is running).
+    left, a check that each masked visit's product lacks exactly its masked columns.
 23. **NIRCam common-mode arm** (`notes.md` "Outside reviews: reductions"): one Stage 5 refit of GJ 3470b F322W2
     with Eureka!'s `common_mode` term; if the spectrum moves by a real fraction of its errors, every NIRCam visit.
