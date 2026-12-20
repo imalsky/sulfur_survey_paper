@@ -394,6 +394,14 @@ The driver is not edited while the queue runs; each product is checked by hand f
 
 ## Records
 
+- **The F444W slope trace removed Fu et al.'s spot correction at the wrong dimming** [M, CONFIRMED]:
+  `records/reduction_checks/HD189733b_checks/f444w_slope/s5_fu.py` used 1 % dimming, the F322W2 value; Fu et al.
+  2024 assign 2.7 % to F444W, the first visit (Methods). Found by the F322W2 trace.
+  - **Changes a result?** No: the acceptance of HD 189733b F444W rests on ours minus Fu's corrected spectrum
+    (measured, -9.5 +- 11.4 ppm/um). Only the two uncorrected [E] numbers move: Fu minus Zhang -54 to about -63,
+    ours minus Fu +6.3 to about +15.7 ppm/um.
+  - **Status:** notes.md corrected; the script is left as the record of what was run.
+
 - **Two record scripts no longer run against the driver after the per-visit ramp rule** [M, read]:
   `records/reduction_checks/HD189733b_checks/white_chain.py` imports `white_fit.white_bic`, which is removed, and
   `records/reduction_checks/baseline_miri/driver_trace/reffit_driver.py` now writes r1 bounds of 5-100, not the

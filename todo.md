@@ -38,6 +38,9 @@ None open.
 12. GJ 3470b's mass prior is Fukui et al. 2013 (0.0444 +- 0.0041 MJ), the most precise Archive row, by the rule.
 13. WASP-39b SOSS takes its own white-light mid-transit for the baseline window: the catalogue epoch is 21.2 min late
     there.
+14. HD 189733b F322W2 is accepted as F444W was: it fails median and slope against Zhang et al. 2025, 21 ppm/um is
+    their stated choices and the rest a +40 ppm step at 3.05 um in Zhang's spectrum only; ours minus Fu et al. 2024
+    passes (notes.md "HD 189733b F322W2 slope trace").
 
 ## Work
 

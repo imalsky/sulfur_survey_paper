@@ -1,0 +1,57 @@
+# Eureka! Control File for Stage 4: Generate Lightcurves
+
+# Stage 4 Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-4
+
+# Number of spectroscopic channels spread evenly over given wavelength range
+nspecchan           None           # Number of spectroscopic channels spread evenly over given wavelength range. Set to None to leave the spectrum unbinned.
+compute_white   True        # Also compute the white-light lightcurve
+s4_order        None        # For NIRISS, specify spectral order
+wave_min  2.4         # Minimum wavelength. Set to None to use the shortest extracted wavelength from Stage 3.
+wave_max  3.96         # Maximum wavelength. Set to None to use the longest extracted wavelength from Stage 3.
+wave_input  /home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HD189733b_checks/f322w2_slope/bins/pinned_sparta2024.txt        # Full path to a txt file with pre-defined wavelength bins in two columns separated by whitespace.
+allapers        False       # Run S4 on all of the apertures considered in S3? Otherwise will use newest output in the inputdir
+
+# Pixel columns masked by index number: the driver's static-flag rule (reduce.py static_dq_columns)
+mask_columns        [30, 31, 32, 61, 62, 63, 107, 108, 109, 133, 134, 135, 136, 137, 230, 231, 232, 294, 295, 296, 314, 315, 316, 321, 322, 323, 324, 358, 359, 360, 383, 384, 385, 406, 407, 408, 467, 468, 469, 485, 486, 487, 501, 502, 503, 504, 509, 510, 511, 518, 519, 520, 521, 522, 557, 558, 559, 614, 615, 616, 617, 618, 667, 668, 669, 717, 718, 719, 732, 733, 734, 751, 752, 753, 808, 809, 810, 816, 817, 818, 897, 898, 899, 1059, 1060, 1061, 1122, 1123, 1124, 1174, 1175, 1176, 1185, 1186, 1187, 1308, 1309, 1310, 1324, 1325, 1326, 1328, 1329, 1330, 1332, 1333, 1334, 1338, 1339, 1340, 1341, 1342, 1343, 1430, 1431, 1432, 1446, 1447, 1448, 1478, 1479, 1480, 1512, 1513, 1514, 1522, 1523, 1524, 1525, 1532, 1533, 1534, 1535, 1536, 1663, 1664, 1665]
+mad_sigma           7       # Sigma threshold on the unbinned MAD vs a rolling median; outlier columns are masked (installed 1.4 name; main calls it maed_sigma)
+mad_box_width       21      # Rolling-median box width for that test
+
+# Parameters for drift correction of 1D spectra
+recordDrift  True   # Set True to record drift/jitter in 1D spectra (always recorded if correctDrift is True)
+correctDrift    False   # Set True to correct drift/jitter in 1D spectra (not recommended)
+
+# Parameters for sigma clipping
+clip_unbinned   False   # Whether or not sigma clipping should be performed on the unbinned 1D time series
+clip_binned     True    # Whether or not sigma clipping should be performed on the binned 1D time series
+sigma               5      # The number of sigmas a point must be from the box-car mean to be considered an outlier
+box_width           5      # The width of the box-car filter (a moving mean in Eureka! 1.4) in units of number of data points
+maxiters        20       # The number of iterations of sigma clipping that should be performed. The WASP-80b baseline files (Zenodo 25105532) and the Eureka! default
+boundary        fill    # Use 'fill' to extend the boundary values by the median of all data points (recommended), 'wrap' to use a periodic boundary, or 'extend' to use the first/last data points
+fill_value      mask    # Either the string 'mask' to mask the outlier values (recommended), 'boxcar' to replace data with the mean from the box-car filter, or a constant float-type fill value.
+
+# Limb-darkening parameters
+compute_ld          exotic-ld   # Options: exotic-ld, spam, False
+# Options for ExoTiC-LD
+minmu               0.1     # minimum mu to use when calculating LD in ExoTiC-LD
+exotic_ld_direc  /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/reduction_reference_files/exotic_ld_data # Directory for ancillary files for exotic-ld (the instrument throughput)
+exotic_ld_grid      custom  # the stellar model is custom_si_grid: reduce.py LD_GRID interpolated to the host's Teff, logg and [M/H] (targets.toml) by prefetch_ld.py
+custom_si_grid  /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/HD189733b_F322W2/ecf/nrcalong/s4_pub/S4_mps1_interpolated_intensity.txt  # Custom Stellar Intensity profile, written by prefetch_ld.py
+# rescale_phoenix  True   # If True and when exotic_ld_grid = phoenix, rescale the mu grid for PHOENIX models.
+# exotic_ld_file  /home/User/exotic-ld_data/Custom_throughput_file.csv # Custom throughput file, for examples see Eureka/demos/JWST/Custom_throughput_files
+# Options for SPAM
+spam_file       /home/User/spam-ldcoeff-u1-u2.txt # Pre-generated file of SPAM limb-darkening values at high resolution
+
+# Diagnostics
+isplots_S4  0       # Generate few (1), some (3), or many (5) figures (Options: 1 - 5)
+vmin            0.97    # Sets the vmin of the color bar for Figure 4101.
+vmax            1.03    # Sets the vmax of the color bar for Figure 4101.
+time_axis       'y'     # Determines whether the time axis in Figure 4101 is along the y-axis ('y') or the x-axis ('x')
+hide_plots      True    # If True, plots will automatically be closed rather than popping up
+verbose         True    # If True, more details will be printed about steps
+
+# Project directory
+topdir  /home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HD189733b_checks/f322w2_slope/work/pinned/
+
+# Directories relative to topdir
+inputdir  nrcalong/Stage3/S3_2026-12-18_hd189733b_f322w2_nrcalong_run1/    # The folder containing the outputs from Eureka!'s S3 or JWST's S3 pipeline (will be overwritten if calling S3 and S4 sequentially)
+outputdir  nrcalong/Stage4_pub/

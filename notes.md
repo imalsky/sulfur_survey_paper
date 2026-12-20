@@ -10,8 +10,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
   sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
   is reduced in house and passes its comparison or is accepted on a traced cause, except HD 189733b F322W2: at
-  26000 steps its chains pass the floor (`b3d73cc`), and it fails the bar against Zhang et al. 2025 (median 0.81,
-  slope +55.5 ppm/um, 6.2 scaled errors); the trace is running.
+  26000 steps its chains pass the floor (`b3d73cc`); it fails the bar against Zhang et al. 2025 and is accepted on
+  agreement with Fu et al. 2024 ("HD 189733b F322W2 slope trace").
   WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
 - Reductions, G395H and G395M: at Stage 3 revision 4, with the MPS-ATLAS limb darkening, the four-check bar and
   6000-step chains ("Refit with the MPS-ATLAS limb darkening"): WASP-15b, HAT-P-12b, WASP-39b, HAT-P-26b,
@@ -1412,6 +1412,29 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: the stated free limb darkening of their fit brings the ratio over the limit; a factor of about 1.34
     stays unexplained, and the evidence puts it in their fit, not our data. Accepted by the maintainer on that
     cause (`accepted_comparisons.csv`).
+- **HD 189733b F322W2 slope trace** [M, `records/reduction_checks/HD189733b_checks/f322w2_slope/`: `fitlib322.py`,
+  `s1_baseline.py` to `s12_r1fixed.py`, `s4run.py`, `run_s4.sh`, `summarize.py`, `logs/`; products of `b3d73cc`].
+  Against Zhang et al. 2025 the visit fails two checks: median 0.81 and slope +55.5 +- 8.9 ppm/um (6.2 scaled
+  errors); none beyond 2 sigma, error ratio 1.22. A least-squares refit of our Stage 4 published-grid light curves
+  gives +56.6; each toggle below is its change of the slope, added to the production depths.
+  - Toward Zhang's stated recipe: Stagger limb darkening with u1 fixed and u2 free -8.4 (median 0.67); their orbit
+    (a/R* 8.884, b 0.667) -7.7, though our light curves reject it (summed chi-square +414); ramp form 0, r1 fixed at
+    the white value -5.9, ramp off -10.1; start trim 0-60 min -0.5 to +7.3; spot mask at Zhang's or Fu's phases
+    +1.2 (the windows agree with ours to 1-2 integrations); position terms under 0.5; their wavelength map -0.1.
+    All of their choices at once: -20.9, leaving +34.7 +- 7.8 (4.44 errors), median 0.52.
+  - The rest is a step, not a slope: ours minus Zhang is fitted by a +56 +- 6 ppm step at 3.05 um (chi-square 4.8
+    against 8.8 for a line). Fu et al. 2024 analysis A of the same visit (Zenodo 11459715, rebinned to Zhang's
+    50 nm bins) shows the same step against Zhang (+55 corrected, +40 +- 5 without its nightside and 1 % spot
+    corrections [E]). Ours minus Fu: -9.7 +- 8.9 ppm/um (1.1 errors), median 0.45, no step. Zhang et al. write that
+    their SPARTA spectrum "is slightly higher at the shorter wavelengths (2.4-3.0 um)" than Fu's.
+  - The median fails for the same reason: 0.26 after the fitted line is removed. Our errors over theirs, 1.22, come
+    from our scatter multiplier (median 1.67): channel residuals share 0.63-0.75 of their noise across wavelength
+    (the NIRCam limitation in `extensive_methods.md`).
+  - Not tested, all upstream of Stage 4: SPARTA's second ramp fit, their 1/f row subtraction, background rows and
+    extraction. The raw files are on disk.
+  - Verdict: partly explained, as F444W: 21 ppm/um to stated choices, the rest a step that is in Zhang's
+    reduction and not in ours or Fu's. Accepted on agreement with Fu et al. 2024 by the F444W precedent
+    (`accepted_comparisons.csv`; `todo.md` small decision 14, for review). No error found in Zhang's record.
 - **HD 189733b F444W slope trace** [M, `records/reduction_checks/HD189733b_checks/f444w_slope/`: `fitlib.py`,
   `s1_baseline.py` to `s9_bg.py`, `s4run.py`, `run_s4.sh`, `logs/`]. The pass bar's only failure against Zhang et
   al. 2025: slope of ours minus theirs -48.3 +- 8.5 ppm/um with the scaled error (5.7 errors; 1.7 with the unscaled
@@ -1425,8 +1448,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Background: the fitted background at the trace is mostly the star's wings (its in-transit dip is close to the
     planet's depth); a non-stellar part left in whole by one reduction gives at most about 9 ppm/um [E].
   - Fu et al. 2024 analysis A of the same visit (Zenodo 11459715), rebinned to Zhang's 50 nm bins: Fu minus Zhang
-    -38.0 +- 13.1 (2.9 errors; about -54 +- 13 with Fu's nightside and spot corrections removed [E]). Ours minus Fu:
-    -9.5 +- 11.4, inside the slope limit (+6.3 +- 11.4 against Fu without its corrections [E]). Per-bin rms: ours-Fu
+    -38.0 +- 13.1 (2.9 errors; about -63 +- 13 with Fu's nightside and spot corrections removed [E]). Ours minus Fu:
+    -9.5 +- 11.4, inside the slope limit (about +15.7 +- 11.4 against Fu without its corrections [E]). The two [E]
+    numbers use Fu's 2.7 % dimming for this visit; `s5_fu.py` used 1 % (-54 and +6.3; `bugs_found.md`). Per-bin rms: ours-Fu
     15.9 ppm, ours-Zhang 18.0, Fu-Zhang 21.0.
   - So the tilt is upstream of Stage 4 and lies between Zhang's reduction and the two that share the default jwst
     Stage 1 ramp fit (ours and Fu A). Leading candidate: Zhang et al. refit the ramps a second time for residual
