@@ -59,8 +59,8 @@
     2861 +- 49 ppm (published 2857 +- 56) [M].
   - **At Stage 1-3 revision 4** (the queue's reruns): the HAT-P-12b bin reads 18,640 +- 108 ppm, -1.3 sigma
     after the offset [M, `data/inhouse_reductions/HAT-P-12b/nrs1/Stage5_pub/`, channel 64; `notes.md` "HAT-P-12b
-    (G395M, 1281/2) from raw data at Stage 3 revision 4, earlier limb darkening"], and WASP-166b has no bin beyond 2 sigma of 128 [M,
-    `data/inhouse_reductions/WASP-166b/compare.json`]. Both visits pass.
+    (G395M, 1281/2) from raw data at Stage 3 revision 4, earlier limb darkening"], and WASP-166b has no bin
+    beyond 2 sigma of 128 [M, `data/inhouse_reductions/WASP-166b/compare.json`]. Both visits pass.
   - **After the refit with the MPS-ATLAS limb darkening:** the HAT-P-12b bin reads 18,651 +- 108 ppm (-1.0
     sigma after the +16 ppm offset) and the WASP-166b bin 2854 +- 48 ppm (-0.4 sigma after the +29 ppm
     offset); neither visit has a bin beyond 2 sigma [M, each visit's `compare.json` and `Stage5_pub`, channels
