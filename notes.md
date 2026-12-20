@@ -3102,7 +3102,7 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 - Spec inputs: published SOSS and MIRI spectra were used where ours pass. REAL: every case now reads our own;
   WASP-107b and GJ 3470b have cases. The builder took a file without checking its detector was judged (REAL,
   fixed), read MUSCLES files from another repository's scratch (REAL, fixed), and the committed specs are older
-  than the products (REAL: rebuild in `todo.md` item 4).
+  than the products (REAL: all 15 rebuilt, vulcan-retrieval `07591fb` and `649e0d2`).
 
 ### Outside reviews: retrieval
 
