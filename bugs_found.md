@@ -268,6 +268,10 @@ show the named fixes].
   depth +326 ppm, bins 7 ppm rms, white-light scatter 337 against 403 ppm. The pass bar's offset hides it; the
   absolute MIRI level does not. HD 209458b MIRI is the only visit with `fixed_orbit`. Fix: it now holds the
   weighted mean of our two NIRCam mid-transits (+94.1 +- 1.5 s), decided by the maintainer.
+- **The HD 189733b F444W row of `accepted_comparisons.csv` named a commit that never held its `compare.json`**
+  (`9f4b0e6`, a docs commit) [M, CONFIRMED by `git log`]: the spec builder's check of the row failed, and its
+  message said the comparison was rerun. Fixed (`fa930c4`): the row names `dc15d76`, the commit of the visit's
+  refit, whose `compare.json` is the one on disk [M, `git diff dc15d76 HEAD` on the file is empty].
 
 ## Driver and spec builder: open
 
@@ -354,10 +358,6 @@ The driver is not edited while the queue runs; each product is checked by hand f
   [M, code read]: a leftover file of another visit would enter Stage 1. Fix: record the verified names and
   require Stage 1's set to match.
 - **A lane that stops on low quota leaves its target claimed until the queue restarts** (`queue.sh`) [M, code read].
-- **The HD 189733b F444W row of `accepted_comparisons.csv` names a commit that never held its `compare.json`**
-  (`9f4b0e6`, a docs commit) [M, CONFIRMED by `git log`]: the spec builder's check of the row fails, and its
-  message says the comparison was rerun. Fix: commit the visit's `compare.json` after its refit and name that
-  commit in the row.
 - **SOSS Stage 1 keeps a raw data-quality array where exoTEDRF's own run makes it binary** (`soss_stage123.py`,
   `write_pixelflags` on a copy, Stage 1 run with `save_results=False`) [PLAUSIBLE, low]: Stage 2's hot-pixel map
   then misses pixels carrying only another flag, and the reset-artefact rows (about y 242-246, far from the
