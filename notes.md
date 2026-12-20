@@ -2793,9 +2793,9 @@ code]).
   review of the fix commits).
 - "Every published file agrees" is too strong: one window ends at 2042 [I]. REAL and open, no todo item.
 - Detector offsets and slope carry no limit (Claringbold et al. 2026 report a 100 ppm slope difference). REAL and
-  open: todo.md item 10 covers the pass bar; a slope limit is not recorded.
+  open: todo.md item 12 covers the pass bar; a slope limit is not recorded.
 - Fixed white-light geometry: separate against shared moved WASP-39b 0.36 sigma median, 0.72 max [M]. REAL and
-  open: todo.md item 10 (orbit and limb-darkening errors).
+  open: todo.md item 12 (orbit and limb-darkening errors).
 - Trace position and width baseline moved one WASP-166b channel 0.46 sigma [I]. SETTLED: not adopted (notes.md).
 - Limb darkening on non-contiguous grids (TOI-1130b edge gaps up to 0.002845 um) [I]. REAL and fixed: every bin's
   band is its own (`repair_ld_bands`; "Eureka! 1.4's limb-darkening bands, repaired"); up to 4.7 ppm on the
@@ -2834,7 +2834,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   used in Grant et al. 2023, Ahrer et al. 2025 and Holmberg et al. 2026 [I, the saved texts]. The physical
   difference between the sets was not read from the grid paper. OPEN: read it before the paper states it.
 - Published fits that free the coefficients need offsets from any grid, of differing sign (Holmberg et al.
-  2026, Heinke et al. 2026, Schmidt et al. 2026) [I]. OPEN: `todo.md` item 10 (limb-darkening errors); the rule
+  2026, Heinke et al. 2026, Schmidt et al. 2026) [I]. OPEN: `todo.md` item 12 (limb-darkening errors); the rule
   that a paper's differing choice is run once covers a free-coefficient run per mode.
 - Eureka! compares angstroms with microns at `generate_LD.py:111-112` and `:132-133`, so it always uses its
   extended throughput for F444W and G395H; a G395M bin wholly below 2.87 um raises for any grid [M, code read by
@@ -3158,10 +3158,10 @@ transfer, sampled everywhere, or other.
 
 - Recommends no term in the main fit plus a sensitivity fit per planet. SETTLED: methods.md "Starspots".
 - Proposed form: covering fraction per visit, T_spot = 0.418 Teff + 1620 K, half-normal 0.03 cut at 0.20.
-  REAL and open: todo.md item 5 (design owed).
-- Acceptance: injected log S/O bias under 0.3 posterior sd. REAL and open: todo.md item 5.
-- Residual estimate missing for HAT-P-1b and WASP-80b. REAL and open: todo.md item 4.
-- HD 189733b: use the visit monitoring of Fu et al. 2024, no double correction. REAL and open: todo.md item 5.
+  REAL and open: todo.md item 7 (design owed).
+- Acceptance: injected log S/O bias under 0.3 posterior sd. REAL and open: todo.md item 7.
+- Residual estimate missing for HAT-P-1b and WASP-80b. REAL and open: todo.md item 6.
+- HD 189733b: use the visit monitoring of Fu et al. 2024, no double correction. REAL and open: todo.md item 7.
 
 #### Cold spot-check statistic (VR `b222a6c`; acted on in VR `7cca28e`)
 
@@ -3197,17 +3197,17 @@ transfer, sampled everywhere, or other.
 - Fit input read the wrong files and could fall back to published inputs; planets.py visits wrong; WASP-80b MIRI
   (Zenodo 25105532) missing. REAL and fixed: `4854991`, `7aa4ad5`, `bc71006`.
 - Warm starts make the likelihood history-dependent (states 39-69 ppm apart [M]); reweighting cannot find missing
-  modes. REAL and open: todo.md item 8 (cold, higher-cap benchmark of posterior rows and rejected draws).
+  modes. REAL and open: todo.md item 10 (cold, higher-cap benchmark of posterior rows and rejected draws).
 - extensive_methods.md claimed at most 10 ppm bottom error above 300 K against 398-628 ppm. REAL and fixed:
   `24eec2b`; the cold corner at 100 K is unmeasured (notes.md: a cold-corner test decided against).
-- S/O contrast is not recoverability; classes set after the fits. REAL and open: todo.md item 9.
+- S/O contrast is not recoverability; classes set after the fits. REAL and open: todo.md item 11.
 - Driver behind methods.md (column test, ramp, crossing). Column rule fixed (S4.ecf 7/21 [M]); ramp and
   crossings: coded (ramp by white-light BIC, `spot_windows`).
 - Pass bar ignores shared photons; WASP-166b 38-42 ppm and WASP-96b offsets unexplained. REAL: the WASP-166b
   offset is now split ("WASP-166b offset ladder"); the rest is open, todo.md item 10 and errors_found.md
   "Not explained yet".
 - Orbit, limb-darkening, tilt-interval and covariance errors; S/H up to 30,000 x solar; UV, limb and mass
-  sensitivity. REAL and open: todo.md item 10.
+  sensitivity. REAL and open: todo.md item 12.
 - "Sample fixed before any sulfur result" conflicts with the pilots and later additions. REAL, and still true
   in part: the sulfur rule was added after interim fits of WASP-39b and HD 189733b. It picks planets by published
   detections, not by our results, before any final fit, and every result is given with and without them; the
@@ -3216,11 +3216,11 @@ transfer, sampled everywhere, or other.
 - Cosmic rays at 6 (NIRSpec, NIRCam), 7 (MIRI). REAL and fixed for NIRSpec: extensive_methods.md "Reduction";
   across four cuts the SO2 band contrast moves 2.4 ppm at most [M, recut_compare.log].
 - CS2 in every fit; no hot line list found. REAL and fixed: `bc71006`; S/O without CS2 for WASP-80b: todo.md
-  item 6.
+  item 8.
 - Mean shift at 0.125 sigma (0.86 % false alarms, 94 % detection) [I]. REAL and fixed: VR `b222a6c`.
 - Keep the four settled choices (MIRI cut: chi-square 47.1/28 to 25.5/20) [I]. SETTLED.
 - Mie on every MIRI planet plus a power-law-only fit. SETTLED: S/O read from Mie-negligible rows
-  (extensive_methods.md "Reporting"); its report line: todo.md item 10.
+  (extensive_methods.md "Reporting"); its report line: todo.md item 12.
 - HSO bands at 4.30, 9.27, 9.91 um (NIST): repeat without them [I]. REAL and open, no todo item.
 
 ### Outside reviews: survey design
@@ -3314,17 +3314,17 @@ readings [I].
 - TOI-1130b exposure boundaries: measured, not significant; decided: no step, limit stated ("Steps at
   TOI-1130b's exposure boundaries").
 - `p7thresh` 60 against smaller values untested: todo.md item 18.
-- Orbit and limb-darkening errors: todo.md item 10. (The pass-bar slope limit is in the bar now.)
+- Orbit and limb-darkening errors: todo.md item 12. (The pass-bar slope limit is in the bar now.)
 - Limb-darkening band on gapped comparison grids: fixed ("Eureka! 1.4's limb-darkening bands, repaired"); edge
   join elsewhere: not recorded.
 - Mode diagnostics of the two repairs (NIRCam, PRISM, SOSS, MIRI): todo.md item 5, register rows.
 - One column mask for all grids; bins under half their columns flagged: not recorded.
 - Wording: "none ran the outlier test"; "every published file agrees"; `lsq_first` source: no todo item.
 - WASP-94Ab grid point and midpoint; jump-rule injections; `minmu` through the full fit: not recorded.
-- Lost rows solved again, cold benchmark: todo.md item 8. S/O injections, frozen class thresholds: item 9.
-- S/H corner, UV and mass sensitivity, repeats at 3000 samples (conflicts with notes.md), Mie line: todo.md 10.
-- Spot sensitivity design, its injection criterion, HD 189733b first: todo.md item 5; HAT-P-1b, WASP-80b: item 4.
-- S/O without CS2 for WASP-80b; absorber screen with C2H4: todo.md item 6.
+- Lost rows solved again, cold benchmark: todo.md item 10. S/O injections, frozen class thresholds: item 11.
+- S/H corner, UV and mass sensitivity, repeats at 3000 samples (conflicts with notes.md), Mie line: todo.md 12.
+- Spot sensitivity design, its injection criterion, HD 189733b first: todo.md item 7; HAT-P-1b, WASP-80b: item 6.
+- S/O without CS2 for WASP-80b; absorber screen with C2H4: todo.md item 8.
 - Final specs rebuilt by the builder: todo.md item 11.
 - MIRI edge tolerance 1e-6 um; "same weights" wording of the cold check: no todo item.
 - Sample-freeze claim and Kepler-12b epoch evidence; HSO excluded-band test: no todo item.
