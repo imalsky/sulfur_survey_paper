@@ -3069,8 +3069,8 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 - SOSS: two stale HAT-P-12b numbers in `extensive_methods.md` (REAL, corrected); the start trim acts at Stages 4-5
   only (REAL, stated). Template, baseline, time axis, orders and masks check out.
 - Test strength: 49 driver guards and 9 of 10 builder guards survive a mutation that disables them. REAL: tests
-  for the guards that protect products on disk are being added; the config guards stay untested (one bad table
-  each, low).
+  for the guards that protect products on disk added (`3fcb2f9`, `f13d90e`: driver 106 tests, builder 28), each
+  shown to fail with its guard turned off; the config guards stay untested (one bad table each, low).
 - Spec inputs: published SOSS and MIRI spectra were used where ours pass. REAL: every case now reads our own;
   WASP-107b and GJ 3470b have cases. The builder took a file without checking its detector was judged (REAL,
   fixed), read MUSCLES files from another repository's scratch (REAL, fixed), and the committed specs are older
