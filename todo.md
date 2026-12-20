@@ -48,11 +48,10 @@ None open.
    host); start values in
    `reduction_params.csv`. Left: reductions, specs (GJ 3470b needs a mass row; WASP-107b's leaves G395H NRS2
    out, `not_compared`).
-5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All three are in the driver. Left per
-   mode: known-answer visit through the driver (NIRCam F322W2 and MIRI
-   passed on WASP-39b), raw-ramp injection test, one outside review,
-   its settings table (NIRCam written); MIRI's clipping arm; a SOSS trace check
-   (`notes.md` "Current state"); for each MIRI planet, one retrieval with the cut at 9 um to show the result holds.
+5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All reduced and passed or accepted on a traced cause, except
+   HD 189733b F322W2 (refit at 26000 steps running); raw-ramp injection done for each mode. Left: one outside
+   review per mode (running), MIRI's clipping arm, a SOSS trace check (`notes.md` "Current state"); for each
+   MIRI planet, one retrieval with the cut at 9 um to show the result holds.
 6. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
 7. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
@@ -79,15 +78,9 @@ None open.
 18. **Review findings for the next Stage 1-3 change** (`notes.md` "Outside reviews: findings of our own work that
     are still open"): `p7thresh` 60 against smaller values, the stcal 1.22.1 jump fix, the one-row background
     asymmetry (`errors_found.md` item 14); with item 17, durable provenance.
-19. **Injection into the raw ramps:** done for G395M and G395H (`notes.md` "Injection into the raw ramps");
-    owed for each new mode (item 5).
 20. **Sampled planet mass** (decided, coded): rebuild the specs of WASP-39b, HD 209458b, HD 189733b, HAT-P-30b
     and WASP-166b, which still fix it, when their spectra are accepted; paired fits that show the cost.
 21. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
-22. **Visit-audit driver edits, what is left:** Stage 4-5 reruns of the changed visits (reviewed), running: the
-    published masks (WASP-39b, WASP-107b, WASP-96b SOSS) and the limb-darkening repair (comparison grids of
-    TOI-1130b, WASP-107b G395H and MIRI, WASP-127b, WASP-39b SOSS), each checking its masked columns; WASP-166b SOSS
-    from raw data (first SUBSTRIP96 run), running. The TOI-1130b SOSS step stays at integration 217:
-    the paper's MJD read as BMJD_TDB, as JWST light-curve times are; the white-light statistic there (3.1, peak
-    at 237) is below the screen's 7 and cannot place it.
+22. **Visit-audit driver edits, what is left:** the Stage 4-5 reruns are done (each passes or is accepted);
+    left, a check that each masked visit's product lacks exactly its masked columns (a data audit is running).

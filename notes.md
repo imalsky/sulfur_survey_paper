@@ -7,10 +7,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Current state
 
-- Sample: 15 planets. The 13 that pass the cuts have 26 visits: 17 NIRSpec and NIRCam visits reduced in house,
-  9 NIRISS SOSS and MIRI LRS visits used as published until their mode passes (`methods.md` "The 13 planets that
-  pass the cuts"). WASP-107b and GJ 3470b are in by the sulfur rule; their visits are proved in
-  `records/planet_selection/visit_plan/visits.csv` and not yet reduced.
+- Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
+  sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
+  is reduced in house and passes its comparison or is accepted on a traced cause, except HD 189733b F322W2, whose
+  refit at 26000 steps runs (one channel's depth chain was 19.9 autocorrelation times at 20000).
   WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
 - Reductions, G395H and G395M: at Stage 3 revision 4, with the MPS-ATLAS limb darkening, the four-check bar and
   6000-step chains ("Refit with the MPS-ATLAS limb darkening"): WASP-15b, HAT-P-12b, WASP-39b, HAT-P-26b,
