@@ -225,7 +225,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   3. the error ratio is between 0.7 and 1.4;
   4. the slope of the difference against wavelength is within 3 of its error. That error is taken from the
      scatter of the difference about the line, because the two reductions share their photons.
-- A failed comparison stops the planet. The cause is found with a test, and the maintainer decides. WASP-166b
+- A failed comparison stops the planet. The cause is found with a test, and the maintainer decides.
+- Every choice made for one visit either follows that visit's paper, has a traced cause, or fixes a clear error
+  in the published record that is the source of a disagreement (decided by the maintainer). WASP-166b
   and HAT-P-30b NRS2 fail only the slope check, each slope is assigned by tests to stated choices, and both are
   used (decided).
 - MIRI LRS is compared inside 5.0 to 10.0 um only, the range that enters a fit, with the same four checks as

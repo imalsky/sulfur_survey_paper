@@ -9,11 +9,10 @@ None open.
 
 ## Small decisions taken, for review
 
-1. HD 209458b MIRI is fitted with a linear baseline, no exponential ramp: the compared branch of Chubb et al. fits
-   a linear baseline only, and a free slow ramp trades with the slope on this partial transit (notes "MIRI:
-   HD 209458b ramp").
-2. HD 209458b MIRI takes the 10,000-integration cut of the compared spectrum, not 2,000: the paper's text labels
-   its branches the other way round (errors_found.md item 29; notes "MIRI pass-bar traces: HD 209458b").
+Confirmed by the maintainer and removed from this list: HD 209458b MIRI's baseline and cut, HAT-P-12b MIRI
+accepted on its traced cause, WASP-39b SOSS's own mid-transit time (each follows its paper, a traced cause or a
+clear error).
+
 3. Download check: a raw file whose size differs from MAST's listing by at most one FITS block is kept when it is
    structurally whole (uncal files carry no checksums, so the earlier checksum test refused every one) (c02a19f).
 4. The limb-darkening integration is repaired for every mode: each band whole, rows held over their intervals
@@ -22,8 +21,6 @@ None open.
 6. WASP-80b F444W is accepted against Triantafillides et al.'s fiducial Pegasus spectrum (slope 1.9 scaled
    errors), as HD 189733b F444W was against Fu et al.: the failed slope against their Eureka! table is their shifted
    limb darkening and spot model (notes "WASP-80b F444W slope trace").
-7. HAT-P-12b MIRI is accepted on the start-of-visit settling after its refit fails three checks against CASCADe
-   (median 0.55, 2 of 25 bins beyond 2 sigma, slope 3.4); rows in `accepted_comparisons.csv` (9601f16).
 8. WASP-80b MIRI runs 12000 steps: one channel's depth chain stayed just under the 20-autocorrelation-time floor
    at 9000.
 9. Any integration whose error collapses to near zero (under 0.5 of its channel's median) is removed for every
@@ -35,8 +32,6 @@ None open.
 11. WASP-107b's Mie cloud is MgSiO3, the survey default: Dyrek et al. 2024 (saved, `records/planet_papers/pdf/`)
     prefer every silicate cloud they tried, MgSiO3 alone over a parametrised cloud at 6.6 sigma (their SI Table 3).
 12. GJ 3470b's mass prior is Fukui et al. 2013 (0.0444 +- 0.0041 MJ), the most precise Archive row, by the rule.
-13. WASP-39b SOSS takes its own white-light mid-transit for the baseline window: the catalogue epoch is 21.2 min late
-    there.
 14. HD 189733b F322W2 is accepted as F444W was: it fails median and slope against Zhang et al. 2025, 21 ppm/um is
     their stated choices and the rest a +40 ppm step at 3.05 um in Zhang's spectrum only; ours minus Fu et al. 2024
     passes (notes.md "HD 189733b F322W2 slope trace").
