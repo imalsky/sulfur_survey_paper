@@ -280,6 +280,59 @@ def test_a_product_cut_to_one_bin_is_refused_and_nothing_is_written(survey: Surv
     assert written(repo) == []
 
 
+@pytest.mark.parametrize("columns", [(4,), (5, 6)])  # Rp/Rs, then both its errors
+def test_a_source_with_a_zero_depth_or_error_is_refused(survey: Survey, columns: tuple[int, ...]) -> None:
+    _, _, repo, _, _ = survey
+    path = repo / "data/miri_source.csv"
+    rows = path.read_text().splitlines()
+    cells = rows[2].split(",")
+    for column in columns:
+        cells[column] = "0"
+    path.write_text("\n".join([*rows[:2], ",".join(cells), *rows[3:]]) + "\n")
+    with pytest.raises(ValueError, match="non-positive depth or error"):
+        b.load(("csv", "data/miri_source.csv"))
+
+
+@pytest.mark.parametrize(
+    ("want", "message"),
+    [(["nonesuch"], r"unknown case\(s\) \['nonesuch'\]"), (["planet"], None)],
+    ids=["unknown", "refused"],
+)
+def test_an_unknown_or_refused_case_exits_non_zero_and_writes_nothing(
+    survey: Survey, monkeypatch: pytest.MonkeyPatch, want: list[str], message: str | None
+) -> None:
+    planet, (comp, mass, ars, uvt), repo, record, _ = survey
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"pass_all": False}))  # the case is refused
+    by_name = {"pscomppars.csv": comp, "mass_most_precise.csv": mass, "uv_assignment.csv": uvt}
+    monkeypatch.setattr(b, "_table", lambda name, _key: by_name.get(name, ars))
+    monkeypatch.setattr(b, "PLANETS", [planet])
+    with pytest.raises(SystemExit) as stop:
+        b.main(want)
+    if message is None:
+        assert stop.value.code == 1
+    else:
+        assert re.search(message, str(stop.value.code))
+    assert written(repo) == []
+
+
+@pytest.mark.parametrize(
+    ("wavelength_aa", "flux"),
+    [([1000.0, 2000.0, 3000.0], [1.0, -1.0, 1.0]), ([1000.0, 3000.0, 2000.0], [1.0, 1.0, 1.0])],
+)
+def test_a_uv_sed_with_negative_flux_or_unsorted_wavelength_is_refused(
+    tmp_path: Path, wavelength_aa: list[float], flux: list[float]
+) -> None:
+    from astropy.io import fits  # noqa: PLC0415  (astropy is not in the lint env)
+
+    columns = [
+        fits.Column(name="WAVELENGTH", format="D", array=wavelength_aa),
+        fits.Column(name="FLUX", format="D", array=flux),
+    ]
+    fits.HDUList([fits.PrimaryHDU(), fits.BinTableHDU.from_columns(columns)]).writeto(tmp_path / "sed.fits")
+    with pytest.raises(ValueError, match="negative flux or unsorted wavelength"):
+        uv.muscles_text(str(tmp_path / "sed.fits"), 5000.0)
+
+
 def test_the_chemistry_template_has_every_key_vulcan3_requires() -> None:
     """vulcan3 refuses a configuration that omits any key of its default.yaml."""
     yaml = pytest.importorskip("yaml")
