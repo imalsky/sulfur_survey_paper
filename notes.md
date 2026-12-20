@@ -2648,6 +2648,15 @@ The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.m
 
 ### Outside reviews: reductions
 
+#### Code cleanup `52c9295..62c20da` (an independent static check against the pushed code)
+
+- Claim: comments, docstrings, format and the split of the driver tests change no result. CONFIRMED for results:
+  every production and records Python file has an equal syntax tree (docstrings stripped); `targets.toml`,
+  `pyproject.toml` and the YAML templates parse to equal data; the ECF and EPF templates differ in comments only;
+  the builder's rendered specs are byte-identical (the changed text sits in headers the renderer drops).
+- Not strictly identical: five tests had compound asserts split into single ones (same conditions), test ids and
+  collection order changed with the split, and the filled control files carry the new comments. SETTLED.
+
 #### NIRCam, MIRI LRS and NIRISS SOSS recipes (one Claude reviewer, Codex out of credits; no stage rerun)
 
 No must-fix. Scripts and numbers of the review are not kept; the measured numbers below are in "Limitations to
