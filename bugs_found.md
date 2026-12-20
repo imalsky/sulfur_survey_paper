@@ -84,7 +84,7 @@
   - **Changes a result?** The fit inputs of seven planets; no pass-bar verdict.
   - **Status:** fixed: every SOSS and MIRI product is our own; the specs are rebuilt (`todo.md` item 4).
 
-- **The white-light residual screen looked only at the largest step** [M, a review's run; `tests/test_driver.py`]:
+- **The white-light residual screen looked only at the largest step** [M, a review's run; `tests/test_white_fit.py`]:
   once that step was cleared (`screen_cleared`), a second unlisted step above the limit passed unseen (a 17.6
   sigma step beside a cleared 31.8 sigma one). No result changed: on WASP-107b SOSS, the only visit with a cleared
   step, the next largest is 5.6 sigma (order 1) and 5.2 (order 2). Fixed: each cleared step's window is set aside
