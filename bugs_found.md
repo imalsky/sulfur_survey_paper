@@ -68,6 +68,16 @@
 
 ## Driver and spec builder: fixed
 
+- **The builder read each host's MUSCLES file from another repository's scratch folder** [M]:
+  `uv_assignment.csv` held absolute paths into vulcan-retrieval's git-ignored `scratch/`, so a clean checkout or the
+  NAS could not build.
+  - **Changes a result?** No: the same files (byte-identical) are in `records/planet_parameters/downloads/muscles/`.
+  - **Status:** fixed: the table holds paths relative to the paper folder, and the builder refuses a missing file
+    with its download URL.
+- **Published SOSS and MIRI spectra stood in where our reductions pass** [M]: `planets.py` named them by hand.
+  - **Changes a result?** The fit inputs of seven planets; no pass-bar verdict.
+  - **Status:** fixed: every SOSS and MIRI product is our own; the specs are rebuilt (`todo.md` item 4).
+
 - **The white-light residual screen looked only at the largest step** [M, a review's run; `tests/test_driver.py`]:
   once that step was cleared (`screen_cleared`), a second unlisted step above the limit passed unseen (a 17.6
   sigma step beside a cleared 31.8 sigma one). No result changed: on WASP-107b SOSS, the only visit with a cleared
