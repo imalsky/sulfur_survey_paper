@@ -1278,9 +1278,12 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar. It uses correlated-k opacity on ExoMolOP
   tables for 15 molecules: H2O, CO2, CO, CH4, SO2, HCN, C2H2, H2S, NH3, OCS, SH, SO, H2CO, CS and CS2 [M,
   `code/retrieval_spec_builder/spec_template.yaml`; all 15 specs in vulcan-retrieval `runs/survey/`].
-  - H2CO and CS were added for every planet after a leave-one-out screen on six planets (gate min(5 ppm,
-    0.1 sigma) per bin): H2CO reached 6.39 ppm on WASP-107b and CS 3.18 ppm on HD 189733b [M, vulcan-retrieval
-    notes "Design records", absorber screen].
+  - H2CO and CS were added for every planet after a leave-one-out screen on six planets (the gate then was
+    min(5 ppm, 0.1 sigma) per bin): H2CO reached 6.39 ppm on WASP-107b and CS 3.18 ppm on HD 189733b [M,
+    vulcan-retrieval notes "Design records", absorber screen].
+  - The gate is now a flat 10 ppm per bin (decided by the maintainer). On the 15 final specs no left-out species
+    reaches it: the largest are NS 5.46 ppm on HAT-P-12b and CN 4.66 ppm on WASP-107b, one bin each [M,
+    `notes.md` "Pre-final review of the whole survey"].
   - CS2 is in every fit (decided by the maintainer), because the WASP-80b paper detects it at 4.6 and 6.5 um
     (ln B 17.89, arXiv:2604.13168) and one absorber list serves every planet. Its table (vulcan-retrieval
     `data/exomolop/CS2.ktable.h5`) is built from HITRAN lines, the same source the paper used; no hot line list
@@ -1545,8 +1548,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The RT resolution ladders pass the 25 ppm gate on all 14 interim cases, on the current grid [M,
     vulcan-retrieval notes "Design records"]. 100 against 150 layers moves the binned depth by at most 8.94 ppm
     (HAT-P-26b). A model top one decade higher moves it by at most 19.44 ppm (WASP-39b).
-  - The leave-one-out absorber screen ran on six planets and added H2CO and CS ("Chemistry, radiative transfer,
-    temperature"). The screen on the final spectra over the full band, with C2H4, has not been run.
+  - The leave-one-out absorber screen ran on six planets and added H2CO and CS, then on all 15 final specs over
+    the full band, with C2H4: all pass the 10 ppm gate ("Chemistry, radiative transfer, temperature").
   - The RT test to 12 um has not been run. There are no S/O injection runs (decided by the maintainer).
 
 ## Reporting

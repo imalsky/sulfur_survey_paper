@@ -3281,7 +3281,15 @@ Both say the inputs are ready and the run is not, until the items below are clos
   REAL, inferred: move them aside, not delete, before submission (`todo.md` item 13).
 - Gates on shared settings, run on daw before the suite: the RT ladders on the four planets the 14-case ladder did
   not cover (HAT-P-1b, WASP-80b, WASP-107b, GJ 3470b), the absorber screen with C2H4 on all 15, the full test tier
-  at the current pins. REAL: running (`todo.md` item 8).
+  at the current pins. REAL, done except the tier:
+  - RT ladders (25 ppm gate), layers 100 against 150 and the model top one decade higher: GJ 3470b 0.76 and
+    1.09 ppm, HAT-P-1b 1.01 and 5.15, WASP-107b 2.41 and 13.02, WASP-80b 1.27 and 1.90. All pass [M].
+  - Absorber screen on all 15 final specs (11 omitted species, C2H4 among them): the largest changes are NS on
+    HAT-P-12b 5.46 ppm (0.03 sigma, 1 of 178 bins, at 8.1 um), CN on WASP-107b 4.66 ppm (0.11 sigma, 1 bin),
+    NS on WASP-80b 4.00 ppm and C2H4 at most 2.93 ppm; every other species is under 2.6 ppm [M]. Under the old
+    gate, min(5 ppm, 0.1 sigma), NS and CN failed by one bin each. The maintainer decided to leave both out and
+    set the gate to a flat 10 ppm; all 15 pass it. Logs: vulcan-retrieval `scratch/prefinal_checks/logs/loo-*`.
+  - The full test tier: the job-path test passes (5018 s); the rest is running.
 - A finished run can still be unfinished: the 46 h governor exits 0 with `finished: false`, and a failed or skipped
   check writes its files and certificate before the error. REAL: a result is copied to `data/retrieval_results/`
   only when `finished` is true, n_eff >= 3000, the cold check is done with no warning and the guards have none

@@ -56,9 +56,8 @@ clear error).
 6. **HAT-P-1b and WASP-80b:** a starspot estimate for each is left (their specs are built).
 7. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
-8. **Gates on shared settings, running on daw CPU:** the absorber screen with C2H4 on all 15, the RT ladders on
-   HAT-P-1b, WASP-80b, WASP-107b and GJ 3470b, the full test tier at the current pins. Then the change in S/O
-   without CS2 for WASP-80b (after the suite).
+8. **Full test tier at the current pins, running on daw CPU** (the absorber screen and the four RT ladders pass).
+   Then the change in S/O without CS2 for WASP-80b (after the suite).
 9. **Before the first final run:** update the NAS pins and pull. The first planet's run is the end-to-end test of
    the final path (second cold build and solve, certificate); a code fix after it lands before the next planet.
    No checkout changes while a planet runs or waits to resume. NAS commands go to you.
