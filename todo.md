@@ -43,16 +43,15 @@ None open.
 3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H
    offsets"): rerun Stage 1-2 from raw data with the paper's settings one at a time (jump threshold 10, weighted-
    mean group background), when disk allows.
-4. **WASP-107b and GJ 3470b (sulfur rule).** Visits proved (`records/planet_selection/visit_plan/visits.csv`);
-   GJ 3470 takes GJ 15A as UV proxy. Screens done (WASP-107b breaks the spot rule; GJ 3470b mass, Teq,
-   host); start values in
-   `reduction_params.csv`. Left: reductions, specs (GJ 3470b needs a mass row; WASP-107b's leaves G395H NRS2
-   out, `not_compared`).
+4. **Rebuild every spec in vulcan-retrieval** (`build_survey.py`, all 15 cases, then the methods.md
+   wavelength column from the built bins): the cases now read our own SOSS and MIRI spectra, WASP-107b and
+   GJ 3470b have cases, GJ 3470b has its mass row. Waits for the four refits running (HD 189733b F322W2,
+   WASP-96b and WASP-39b SOSS, WASP-80b MIRI with TOI-1130b SOSS). Closes items 6 and 20 with it.
 5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All reduced and passed or accepted on a traced cause, except
    HD 189733b F322W2 (refit at 26000 steps running); raw-ramp injection done for each mode. Left: one outside
    review per mode (running), MIRI's clipping arm, a SOSS trace check (`notes.md` "Current state"); for each
    MIRI planet, one retrieval with the cut at 9 um to show the result holds.
-6. **Build HAT-P-1b and WASP-80b:** system numbers, UV file, specs, starspot estimate.
+6. **HAT-P-1b and WASP-80b:** specs come with item 4; a starspot estimate for each is left.
 7. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
 8. **Absorber screen** on every planet over its full band, with C2H4, on the final spectra; the change in S/O
