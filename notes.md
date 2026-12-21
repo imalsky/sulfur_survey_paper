@@ -29,7 +29,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   189733b F444W (agreement with Fu et al. 2024). Accepted by the maintainer on their traced causes
   (`accepted_comparisons.csv`): GJ 3470b F322W2 and F444W, WASP-107b F322W2, WASP-107b SOSS (all limb darkening;
   MPS-ATLAS kept for every planet), HD 209458b F444W (the published fit's free limb darkening), HAT-P-1b NRS2
-  (agreement with the paper's other two reductions), WASP-107b MIRI (the paper's own Stage 1 choices) and WASP-107b
+  (agreement with the paper's other two reductions), WASP-107b MIRI (the paper's own Stage 1 choices with its fit's limb darkening and orbit) and WASP-107b
   G395H NRS1 (stated limb darkening); WASP-107b
   G395H NRS2 is left out (`not_compared`) until TEATRO's spectrum or the authors settle it. HD 209458b MIRI passed
   on its 10,000-integration cut (median 0.26, slope 0.87) with the stale catalogue mid-transit; it now holds the
@@ -1670,9 +1670,12 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     14.5, 0.81, 0.76. The three Stage 1 choices together: 0.494, 0, 0.85, offset -60, delta chi-square 3.4, b 0.96;
     with his fit choices too, offset +3 ppm and delta chi-square 0.8, but the slope fails (+36.6 ppm/um, 3.45),
     which production passed; his Stage 3 choices do not remove it.
-  - So the curve and the -141 ppm offset come from Stage 1, mostly the linearity file (it moves our 8.4-10 um
-    depths by +114 ppm, 80 ppm rms over the band; Welbanks et al. found "no clear impact"), and the jump and
-    linearity choices each turn the curve into a tilt. With the tilt removed, our features (0.74 +- 0.05) are within
+  - So the curve comes from Stage 1, and the -141 ppm offset from Stage 1 and the fit together: the three Stage 1
+    choices bring it to -60 (+81), his free limb darkening with his orbit to -75 (+66), and both to +3. The linearity
+    file moves our fitted 8.4-10 um depths by +141 ppm (the raw-flux diagnostic `lc_lin_vs_ctrl.log` gives +122 over
+    7-10 um; 108 ppm rms over the band from the fits; Welbanks et al. found "no clear impact"), and the jump and
+    linearity choices each turn the curve into a tilt. No mirror tilt event is involved: our screens find none
+    (`orbit.json` `tilt_events` empty; residual-step statistic 4.60 against 7) and Dyrek et al. report none. With the tilt removed, our features (0.74 +- 0.05) are within
     one error of CASCADe against his Eureka! (0.79). Not tested: gain 3.1, jwst 1.8.5's dark and flat, his hot-pixel
     filter, his exact background columns.
   - None is adopted: the linearity file was fitted to this visit's own ramps, so no other visit has one, and the
