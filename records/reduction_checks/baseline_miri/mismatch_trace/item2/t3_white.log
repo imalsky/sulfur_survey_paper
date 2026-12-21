@@ -1,0 +1,523 @@
+read: 28 channels x 1770 integrations; time = BJD_TDB - 2400000.5 (BMJD_TDB)
+read: NaN flux -> masked points: 88 in the channels, 10 in the white-light curve
+read: bin edges = centre -/+ half-width; the two time axes differ by at most 4.0e-05 s (spectroscopic used)
+check: the record's ephemeris gives mid-transit 59989.82099 BMJD, inside the data (59989.63175 to 59989.96068)
+trace series centroid_y: matched to the record's times within 3.47e-04 s; mean 24.9894, sd 0.0082, nan 0
+trace series centroid_sy: matched to the record's times within 3.47e-04 s; mean 1.1864, sd 0.0071, nan 0
+wrote /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/Stage4_T_record/S4_wasp39b_miri_lrs_LCData.h5
+trace series centroid_y: matched to the record's times within 3.47e-04 s; mean 24.9894, sd 0.0082, nan 0
+trace series centroid_sy: matched to the record's times within 3.47e-04 s; mean 1.1864, sd 0.0071, nan 0
+T_ldorbit: ExoTiC-LD stagger grid, Teff 5485 K, logg 4.453, [M/H] 0.01, throughput JWST_MIRI_LRS, minmu 0.1, from reduction_params.csv
+T_ldorbit: quadratic u1, u2 per bin: first [0.0681 0.1057], last [0.0356 0.0494]; white band [0.0549 0.0761]
+wrote /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/Stage4_T_ldorbit/S4_wasp39b_miri_lrs_LCData.h5
+T_ours_ramp: white-light curve = sum of the 20 channels with centre below 10.0 um (5.000-10.000 um), NaN where any channel is masked, errors added in quadrature (the record's white curve spans 5.0-12.0 um)
+T_ours_ramp: sigma 5 clip (box 20, maxiters 20) newly masks 0 channel points and 1 white-light points; the record's 4 sigma masks cannot be undone
+trace series centroid_y: matched to the record's times within 3.47e-04 s; mean 24.9894, sd 0.0082, nan 0
+trace series centroid_sy: matched to the record's times within 3.47e-04 s; mean 1.1864, sd 0.0071, nan 0
+T_ours_ramp: ExoTiC-LD stagger grid, Teff 5485 K, logg 4.453, [M/H] 0.01, throughput JWST_MIRI_LRS, minmu 0.1, from reduction_params.csv
+T_ours_ramp: quadratic u1, u2 per bin: first [0.0681 0.1057], last [0.0356 0.0494]; white band [0.056  0.0783]
+wrote /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/Stage4_T_ours_ramp/S4_wasp39b_miri_lrs_LCData.h5
+== T_record (record + ypos, ywidth (own series)) lsq_white: channels none (white-light curve)
+T_record S5 lsq_white: tune 10000  (kept; Eureka! 1.4 does not read it)
+T_record S5 lsq_white: draws 4000  (kept; Eureka! 1.4 does not read it)
+T_record S5 lsq_white: chains 2  (kept; Eureka! 1.4 does not read it)
+T_record S5 lsq_white: target_accept 0.85  (kept; Eureka! 1.4 does not read it)
+T_record S5 lsq_white: rescale_err False  (kept; Eureka! 1.4 does not read it)
+T_record S5 lsq_white: ncpu  2  ->  1  (one core)
+T_record S5 lsq_white: ld_file  ./WASP39b_KippingLD_spectra.txt  ->  /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/frozen/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Eureka!_ECF_files/WASP39b_KippingLD_spectra.txt  (absolute path; the relative one reads the cwd)
+T_record S5 lsq_white: fit_method  [nuts]  ->  [lsq]  (FIT lsq)
+T_record S5 lsq_white: run_myfuncs  [starry, expramp, polynomial, ypos, ywidth]  ->  [batman_tr, expramp, polynomial, ypos, ywidth]  (starry is not in Eureka! 1.4: batman_tr. ypos and ywidth dropped: the record publishes no trace position or width series)
+T_record S5 lsq_white: manual_clip  [[None,9]]  ->  None  (the published curves already have the first 9 of 1779 integrations removed)
+T_record S5 lsq_white: isplots_S5  5  ->  1  (plots only)
+T_record S5 lsq_white: topdir  /Volumes/DataDrive/WASP39b_transit_MIRI  ->  /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/  (this run)
+T_record S5 lsq_white: inputdir  Stage4_dl025  ->  Stage4_T_record/  (this run)
+T_record S5 lsq_white: outputdir  Stage5_dl025  ->  T_record/lsq_white/  (this run)
+T_record S5 lsq_white: added lsq_tol 1e-6  (the survey's lsq settings, also used for the record (its NUTS has none))
+T_record S5 lsq_white: added lsq_method Powell  (the survey's lsq settings, also used for the record (its NUTS has none))
+T_record S5 lsq_white: added ld_file_white /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/ecf/T_record_lsq_white/ld_white.txt  (the record's table has no white-light row; mean of its 28 rows (q1, q2) = [0.01297 0.24897])
+T_record S5 lsq_white: added skip_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]  (white-light fit only)
+T_record S5 lsq_white: Rs and Ms of the record's epf are kept; batman_tr in 1.4 does not use them (compute_ltt applies to eclipses)
+T_record S5 lsq_white: rp  0.148 'free' 0.148 0.05 N  ->  0.148 'white_fixed' 0.148 0.05 N  (marked so that Eureka! runs its white-light pass; the record's epf has no white-light fit)
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/Stage4_T_record//S4_wasp39b_miri_lrs_LCData.h5
+
+Starting Stage 5: Light Curve Fitting
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/Stage4_T_record/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/T_record/lsq_white/S5_2026-12-21_wasp39b_miri_lrs_run1/ap5_bg11/
+Copying S5 control file
+Copying S5 parameter control file
+
+Starting Fit of White-light Light Curve
+
+Using the following limb-darkening values:
+u1: 0.012967
+u2: 0.248971
+=========================
+Starting lsq fit.
+Starting lnprob: -43319.11365963697
+Current lnprob =  10614.309271461601Current lnprob =  10654.197570884397Current lnprob =  10655.068701277358
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -10655.099058069649
+       x: [ 1.450e-01  1.340e-02  2.334e-01  1.006e+00  6.222e-04
+            3.694e-03  2.506e+01  3.821e-03 -1.647e-03  1.003e+00]
+     nit: 13
+   direc: [[ 2.181e-05 -2.016e-04 ... -1.261e-05 -8.401e-03]
+           [ 4.771e-05  2.641e-04 ... -4.192e-06  2.998e-03]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [ 1.640e-05 -4.180e-04 ...  7.051e-06 -5.597e-05]]
+    nfev: 1567
+
+Ending lnprob: 10655.099058069649
+Reduced Chi-squared: 1.0054128813326373
+
+LSQ RESULTS:
+rp: 0.14496511668713452
+u1: 0.013400954984764905
+u2: 0.23339794541377018
+c0: 1.0060637370602492
+c1: 0.0006221540358754219
+r0: 0.003693660598564006
+r1: 25.061681547573638
+ypos: 0.0038214563673702705
+ywidth: -0.001646507386381627
+scatter_mult: 1.002727583443262; 572.5272174961877 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Skipping Channel 0 as requested.
+
+
+Skipping Channel 1 as requested.
+
+
+Skipping Channel 2 as requested.
+
+
+Skipping Channel 3 as requested.
+
+
+Skipping Channel 4 as requested.
+
+
+Skipping Channel 5 as requested.
+
+
+Skipping Channel 6 as requested.
+
+
+Skipping Channel 7 as requested.
+
+
+Skipping Channel 8 as requested.
+
+
+Skipping Channel 9 as requested.
+
+
+Skipping Channel 10 as requested.
+
+
+Skipping Channel 11 as requested.
+
+
+Skipping Channel 12 as requested.
+
+
+Skipping Channel 13 as requested.
+
+
+Skipping Channel 14 as requested.
+
+
+Skipping Channel 15 as requested.
+
+
+Skipping Channel 16 as requested.
+
+
+Skipping Channel 17 as requested.
+
+
+Skipping Channel 18 as requested.
+
+
+Skipping Channel 19 as requested.
+
+
+Skipping Channel 20 as requested.
+
+
+Skipping Channel 21 as requested.
+
+
+Skipping Channel 22 as requested.
+
+
+Skipping Channel 23 as requested.
+
+
+Skipping Channel 24 as requested.
+
+
+Skipping Channel 25 as requested.
+
+
+Skipping Channel 26 as requested.
+
+
+Skipping Channel 27 as requested.
+
+
+Total time (min): 0.05
+== T_ldorbit (ld+orbit + ypos, ywidth) lsq_white: channels none (white-light curve)
+T_ldorbit S5 lsq_white: tune 10000  (kept; Eureka! 1.4 does not read it)
+T_ldorbit S5 lsq_white: draws 4000  (kept; Eureka! 1.4 does not read it)
+T_ldorbit S5 lsq_white: chains 2  (kept; Eureka! 1.4 does not read it)
+T_ldorbit S5 lsq_white: target_accept 0.85  (kept; Eureka! 1.4 does not read it)
+T_ldorbit S5 lsq_white: rescale_err False  (kept; Eureka! 1.4 does not read it)
+T_ldorbit S5 lsq_white: ncpu  2  ->  1  (one core)
+T_ldorbit S5 lsq_white: use_generate_ld  None  ->  exotic-ld  (STEP T_ldorbit: limb darkening fixed, quadratic, ExoTiC-LD Stagger values made in Stage 4)
+T_ldorbit S5 lsq_white: ld_file  ./WASP39b_KippingLD_spectra.txt  ->  None  (STEP T_ldorbit: limb darkening fixed, quadratic, ExoTiC-LD Stagger values made in Stage 4)
+T_ldorbit S5 lsq_white: fit_method  [nuts]  ->  [lsq]  (FIT lsq)
+T_ldorbit S5 lsq_white: run_myfuncs  [starry, expramp, polynomial, ypos, ywidth]  ->  [batman_tr, expramp, polynomial, ypos, ywidth]  (starry is not in Eureka! 1.4: batman_tr. ypos and ywidth dropped: the record publishes no trace position or width series)
+T_ldorbit S5 lsq_white: manual_clip  [[None,9]]  ->  None  (the published curves already have the first 9 of 1779 integrations removed)
+T_ldorbit S5 lsq_white: isplots_S5  5  ->  1  (plots only)
+T_ldorbit S5 lsq_white: topdir  /Volumes/DataDrive/WASP39b_transit_MIRI  ->  /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/  (this run)
+T_ldorbit S5 lsq_white: inputdir  Stage4_dl025  ->  Stage4_T_ldorbit/  (this run)
+T_ldorbit S5 lsq_white: outputdir  Stage5_dl025  ->  T_ldorbit/lsq_white/  (this run)
+T_ldorbit S5 lsq_white: added skip_channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]  (white-light fit only)
+T_ldorbit S5 lsq_white: added lsq_tol 1e-6  (the survey's lsq settings, also used for the record (its NUTS has none))
+T_ldorbit S5 lsq_white: added lsq_method Powell  (the survey's lsq settings, also used for the record (its NUTS has none))
+T_ldorbit S5 lsq_white: Rs and Ms of the record's epf are kept; batman_tr in 1.4 does not use them (compute_ltt applies to eclipses)
+T_ldorbit S5 lsq_white: t0  59791.1120684 'fixed'  ->  0.8361686001007911 'white_fixed' 0.6609524127662182 0.9314750938110054 U  (own white-light fit instead of the record's fixed literature values)
+T_ldorbit S5 lsq_white: time_offset  0 'fixed'  ->  59989.0 'independent'  (own white-light fit instead of the record's fixed literature values)
+T_ldorbit S5 lsq_white: inc  87.7369 'fixed'  ->  87.32 'white_fixed' 75.0 90.0 U  (own white-light fit instead of the record's fixed literature values)
+T_ldorbit S5 lsq_white: a  11.39 'fixed'  ->  11.39 'white_fixed' 6.8340000000000005 15.946 U  (own white-light fit instead of the record's fixed literature values)
+T_ldorbit S5 lsq_white: limb_dark  'kipping2013' 'independent'  ->  'quadratic' 'independent'  (STEP T_ldorbit: limb darkening fixed, quadratic, ExoTiC-LD Stagger values made in Stage 4)
+T_ldorbit S5 lsq_white: u1  0.01 'free' 0.01 0.1 N  ->  0.2 'fixed' 0 1 U  (STEP T_ldorbit: limb darkening fixed, quadratic, ExoTiC-LD Stagger values made in Stage 4)
+T_ldorbit S5 lsq_white: u2  0.24 'free' 0.24 0.1 N  ->  0.2 'fixed' 0 1 U  (STEP T_ldorbit: limb darkening fixed, quadratic, ExoTiC-LD Stagger values made in Stage 4)
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/Stage4_T_ldorbit//S4_wasp39b_miri_lrs_LCData.h5
+
+Starting Stage 5: Light Curve Fitting
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/Stage4_T_ldorbit/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/T_ldorbit/lsq_white/S5_2026-12-21_wasp39b_miri_lrs_run1/ap5_bg11/
+Copying S5 control file
+Copying S5 parameter control file
+
+Using limb-darkening coefficients generated by exotic-ld 
+
+
+Starting Fit of White-light Light Curve
+
+Using the following limb-darkening values:
+u1: 0.05488652972045148
+u2: 0.07607488391002898
+=========================
+Starting lsq fit.
+Starting lnprob: -79857.30790486954
+Current lnprob =  10638.744140031826Current lnprob =  10656.288997829284Current lnprob =  10662.06527567957Current lnprob =  10662.451608367051
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -10662.470586544337
+       x: [ 1.450e-01  8.208e-01  8.772e+01  1.137e+01  1.006e+00
+            5.520e-05  3.574e-03  2.674e+01  3.810e-03 -1.705e-03
+            9.971e-01]
+     nit: 15
+   direc: [[ 1.451e-05  5.943e-07 ...  7.087e-05 -1.257e-04]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [ 1.310e-05 -7.893e-07 ...  3.130e-06 -1.163e-04]]
+    nfev: 2013
+
+Ending lnprob: 10662.470586544337
+Reduced Chi-squared: 1.0057628467446083
+
+LSQ RESULTS:
+rp: 0.14496779161152756
+t0: 0.8208239814056221
+inc: 87.71932613832702
+a: 11.365019925327688
+c0: 1.006114023628914
+c1: 5.5203371599942515e-05
+r0: 0.0035742098221395423
+r1: 26.740613153394772
+ypos: 0.003810279320995394
+ywidth: -0.0017053924601415499
+scatter_mult: 0.9970825332804998; 569.3040640538395 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Using generated limb-darkening coefficients with exotic-ld 
+
+
+Skipping Channel 0 as requested.
+
+
+Skipping Channel 1 as requested.
+
+
+Skipping Channel 2 as requested.
+
+
+Skipping Channel 3 as requested.
+
+
+Skipping Channel 4 as requested.
+
+
+Skipping Channel 5 as requested.
+
+
+Skipping Channel 6 as requested.
+
+
+Skipping Channel 7 as requested.
+
+
+Skipping Channel 8 as requested.
+
+
+Skipping Channel 9 as requested.
+
+
+Skipping Channel 10 as requested.
+
+
+Skipping Channel 11 as requested.
+
+
+Skipping Channel 12 as requested.
+
+
+Skipping Channel 13 as requested.
+
+
+Skipping Channel 14 as requested.
+
+
+Skipping Channel 15 as requested.
+
+
+Skipping Channel 16 as requested.
+
+
+Skipping Channel 17 as requested.
+
+
+Skipping Channel 18 as requested.
+
+
+Skipping Channel 19 as requested.
+
+
+Skipping Channel 20 as requested.
+
+
+Skipping Channel 21 as requested.
+
+
+Skipping Channel 22 as requested.
+
+
+Skipping Channel 23 as requested.
+
+
+Skipping Channel 24 as requested.
+
+
+Skipping Channel 25 as requested.
+
+
+Skipping Channel 26 as requested.
+
+
+Skipping Channel 27 as requested.
+
+
+Total time (min): 0.06
+== T_ours_ramp (ours_ramp + ypos, ywidth) lsq_white: channels none (white-light curve)
+T_ours_ramp S5 lsq_white: template value ncpu_fit = 1
+T_ours_ramp S5 lsq_white: template value manual_clip = None
+T_ours_ramp S5 lsq_white: template value fit_par = ./S5_fit_par.epf
+T_ours_ramp S5 lsq_white: template value run_myfuncs = [batman_tr, expramp, polynomial, ypos, ywidth]
+T_ours_ramp S5 lsq_white: template value nsteps = 1500
+T_ours_ramp S5 lsq_white: template value nwalkers = 50
+T_ours_ramp S5 lsq_white: template value nburn = 500
+T_ours_ramp S5 lsq_white: template value topdir = /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/
+T_ours_ramp S5 lsq_white: template value inputdir = Stage4_T_ours_ramp/
+T_ours_ramp S5 lsq_white: template value outputdir = T_ours_ramp/lsq_white/
+T_ours_ramp S5 lsq_white: template value period = 4.0552941
+T_ours_ramp S5 lsq_white: template value rp_start = 0.1457
+T_ours_ramp S5 lsq_white: template value rp_rs = 0.1457
+T_ours_ramp S5 lsq_white: template value orbit_ptype = 'white_fixed'
+T_ours_ramp S5 lsq_white: template value time_offset = 59989.0
+T_ours_ramp S5 lsq_white: template value t0_rel = 0.8361686001007911
+T_ours_ramp S5 lsq_white: template value t0_lo = 0.6609524127662182
+T_ours_ramp S5 lsq_white: template value t0_hi = 0.9314750938110054
+T_ours_ramp S5 lsq_white: template value inc_value = 87.32
+T_ours_ramp S5 lsq_white: template value inc_lo = 75.0
+T_ours_ramp S5 lsq_white: template value inc_hi = 90.0
+T_ours_ramp S5 lsq_white: template value a_value = 11.39
+T_ours_ramp S5 lsq_white: template value a_lo = 6.8340000000000005
+T_ours_ramp S5 lsq_white: template value a_hi = 15.946
+T_ours_ramp S5 lsq_white: skip_channels  []  ->  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]  (white-light fit only)
+T_ours_ramp S5 lsq_white: fit_method  [emcee]  ->  [lsq]  (FIT lsq)
+T_ours_ramp S5 lsq_white: added r1 25 'free' 5 100 U  (STEP ours_ramp: the template's commented ramp line, switched on)
+T_ours_ramp S5 lsq_white: added r0 0 'free' 0 0.1 N  (STEP ours_ramp: the template's commented ramp line, switched on)
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/Stage4_T_ours_ramp//S4_wasp39b_miri_lrs_LCData.h5
+
+Starting Stage 5: Light Curve Fitting
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/Stage4_T_ours_ramp/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run3/T_ours_ramp/lsq_white/S5_2026-12-21_wasp39b_miri_lrs_run1/ap5_bg11/
+Copying S5 control file
+Copying S5 parameter control file
+
+Using limb-darkening coefficients generated by exotic-ld 
+
+
+Starting Fit of White-light Light Curve
+
+Using the following limb-darkening values:
+u1: 0.05601011325921897
+u2: 0.0783289918045215
+=========================
+Starting lsq fit.
+Starting lnprob: -182973.9160683701
+Current lnprob =  10741.683416221853Current lnprob =  10776.718180924874Current lnprob =  10801.097013252782Current lnprob =  10802.22086436011
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -10802.691609095626
+       x: [ 1.455e-01  8.208e-01  8.768e+01  1.132e+01  1.006e+00
+           -1.481e-03  1.041e+00  3.646e+01  4.253e-03  4.140e-03
+           -1.140e-03]
+     nit: 18
+   direc: [[-3.279e-05 -4.331e-06 ...  4.183e-05  1.249e-04]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [ 3.062e-05 -2.427e-07 ...  1.131e-05 -3.542e-05]]
+    nfev: 2342
+
+Ending lnprob: 10802.691609095626
+Reduced Chi-squared: 1.0063574652580791
+
+LSQ RESULTS:
+rp: 0.1455390730136122
+t0: 0.8208385239708996
+inc: 87.67680838433358
+a: 11.322245699008073
+c0: 1.0062023945327432
+c1: -0.0014808452060215435
+scatter_mult: 1.0412957064933177; 515.1206465666806 ppm
+r1: 36.45742424732148
+r0: 0.004253243498433305
+ypos: 0.0041402974237388255
+ywidth: -0.001140359205925982
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Using generated limb-darkening coefficients with exotic-ld 
+
+
+Skipping Channel 0 as requested.
+
+
+Skipping Channel 1 as requested.
+
+
+Skipping Channel 2 as requested.
+
+
+Skipping Channel 3 as requested.
+
+
+Skipping Channel 4 as requested.
+
+
+Skipping Channel 5 as requested.
+
+
+Skipping Channel 6 as requested.
+
+
+Skipping Channel 7 as requested.
+
+
+Skipping Channel 8 as requested.
+
+
+Skipping Channel 9 as requested.
+
+
+Skipping Channel 10 as requested.
+
+
+Skipping Channel 11 as requested.
+
+
+Skipping Channel 12 as requested.
+
+
+Skipping Channel 13 as requested.
+
+
+Skipping Channel 14 as requested.
+
+
+Skipping Channel 15 as requested.
+
+
+Skipping Channel 16 as requested.
+
+
+Skipping Channel 17 as requested.
+
+
+Skipping Channel 18 as requested.
+
+
+Skipping Channel 19 as requested.
+
+
+Skipping Channel 20 as requested.
+
+
+Skipping Channel 21 as requested.
+
+
+Skipping Channel 22 as requested.
+
+
+Skipping Channel 23 as requested.
+
+
+Skipping Channel 24 as requested.
+
+
+Skipping Channel 25 as requested.
+
+
+Skipping Channel 26 as requested.
+
+
+Skipping Channel 27 as requested.
+
+
+Total time (min): 0.07

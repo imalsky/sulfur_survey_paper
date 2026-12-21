@@ -1492,8 +1492,17 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       all show the step.
     - Literature since 2024: no explanation found (Calamari et al. 2026, arXiv:2603.12479: "remains
       unexplained").
-  - Verdict on the step at 10.0 um: unexplained. Not tested: group trimming, a brighter-fatter correction, a
-    background residual diluting the star, the glow artifact.
+  - Third trace [M, `records/reduction_checks/baseline_miri/mismatch_trace/item1/`]: no trend with background over
+    star flux across the five visits (chi-square 16.1 and 57.7 for 4 dof); a uniform additive background at
+    10-10.5 um fits +0.4 +- 0.8 % of the flux (the step needs +4 to +4.7 %; method floor about 1 %); the CRDS flat
+    (0789) has no feature at row 242; raw ramps with no dark, linearity, reset, jump, flat or gain give the same
+    contrast (-1072 +- 423 against -1041 +- 314 ppm), which excludes a calibration effect of 500 ppm or more; late
+    groups 60-99 alone give -4 +- 604 (not significant either way). A change-point scan does not put the best edge
+    at 10.0 um (-741 +- 419 ppm at 10.03 um, delta chi-square 4.1 over a line), so abrupt at 10.0 um is weakly
+    established against a gradual decline.
+  - Verdict on the step at 10.0 um: unexplained. Not tested: a brighter-fatter correction, a source at the star's
+    position, the glow artifact; a second WASP-39b MIRI visit or Powell et al.'s Stage 1-3 products would settle
+    whether it is instrumental.
 - **MIRI pilot: WASP-39b LRS (2783/1) from raw data against the record of Powell et al. 2024 (Zenodo
   10055845)** [M, `records/reduction_checks/baseline_miri/pilot_w39/`: `scripts/`, `logs/`; the fit tables
   stay in the work folder].
@@ -1852,11 +1861,27 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     mean -78 ppm, median 0.40, largest 3.07 (the 8.875 um bin); SPARTA -29 ppm, 0.61, 2.06; Tiberius -13 ppm,
     0.47, 1.81. With one constant removed against Eureka!: offset -60.5 ppm, median 0.57, 1 bin of 20 beyond
     2 sigma. Without the ramp (`ours`) the spectrum is +377 ppm high, median 2.32.
-  - The single steps do not add up to `ours_ramp`: 56 ppm is left over. Not separated: the period, the priors
-    and start values, and one clipped white-light point.
+  - The single steps do not add up to `ours_ramp`, and the 56 ppm once called left over is explained [M,
+    `records/reduction_checks/baseline_miri/mismatch_trace/``item2/` (`logs/ladder_cmp.log`, `ladder_bins.log`, `r1start60_*.log`, `profile_r1_ch15_ours_ramp.log`,
+    `profile_all.log`)]: rerun with the committed code, `record`, `step_ld`, `step_orbit` and `step_band` reproduce
+    exactly, but `ours_ramp` gives -35.1 ppm, not -78.0. The 43 ppm gap sits in the bins at 8.375-9.375 um, whose
+    ramp rate has a flat valley with two least-squares branches (8.875 um: r1 8, depth 20449; r1 42.5, depth 20901;
+    delta chi-square about 6); starting r1 at 60 reproduces the logged run to 1-2 ppm per bin, starting at 25 or 8
+    gives -35. Eureka! also hands one channel's fitted values to the next, so the chunk layout moves the result
+    (-2.7 to -53.4 ppm against `record`). Steps re-optimised at the global r1 optimum add to -0.7 to +1.6 ppm
+    against a combined -19.8: they are not additive, because the white-light orbit depends on limb darkening,
+    band and ramp. Verdict: optimizer branch and orbit-source jitter of about +-40 ppm, no missing setting.
+    Production samples r1 with emcee (78 % of samples below 10 per day at 8.25-8.5 um), so its errors carry this,
+    and the free MIRI offset absorbs a mean shift.
   - Past 10 um every setup with a ramp is 520 to 650 ppm above the published Eureka! spectrum on its own light
     curves (0.6 to 0.9 of its error per bin), and `ours_ramp` is +332 ppm above SPARTA and +767 ppm above
-    Tiberius. The cause is not known. These bins enter no fit.
+    Tiberius. These bins enter no fit. The excess is stable at the global r1 optimum (+546 to +617), and limb
+    darkening, orbit, band, clip, priors, tolerance, r1 start and trace terms do not make it. About half is the
+    estimator: in 5 of 8 bins the least-squares r1 sits at its lower bound (5.0-5.4) while the posterior median is
+    8-83, and short emcee runs give posterior medians +265 +- 180 ppm above the published spectrum, against +565 +-
+    179 for least squares (below 10 um -36 against -25) [M, `records/reduction_checks/baseline_miri/mismatch_trace/``item2/logs/short_vs_lsq.log`]. The chains are not
+    converged in the red bins (no autocorrelation estimate, three bins with a negative-radius lobe), so the
+    remainder is not shown either way.
   - The 5 sigma clip masks no channel point beyond the record's own 4 sigma masks.
   - Not done: sampling (the errors of our fit are untested), and every stage before the light curves.
 - **The ramp choice: three test rounds, then one rule** [M, `records/reduction_checks/ramp_rule/` (`bic_ml.log`,
@@ -2602,7 +2627,9 @@ shown to be ours.
   FIREFLy column is not independent (`errors_found.md` item 32). Which step of their
   Eureka! run makes the tilt is not known ("HAT-P-1b NRS2 slope trace").
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
-  reductions and in ours, not in five other planets; cause unknown ("MIRI LRS past 10 um: the WASP-39b drop"). The
+  reductions and in ours; the other four survey MIRI visits through one recipe give 10-10.5 against 9-10 um of
+  -0.91 +- 0.21 % together and no step at 10.0 um, WASP-39b -4.01 +- 1.13 % (2.7 sigma apart; a step beats a line
+  by delta chi-square 7.3) [M, `records/reduction_checks/baseline_miri/mismatch_trace/item1/`]; cause unknown ("MIRI LRS past 10 um: the WASP-39b drop"). The
   survey fits MIRI from 5.0 to 10.0 um only.
 - **TrES-4b G395H, Meech et al. 2025 (Zenodo 15097695):** both spectroscopic fit files hold the planet radius under a
   prior N(0.09, 0.01) (`S5_fit_par_nrs1.epf:14`, `S5_fit_par_nrs2.epf:14`), the same line as the WASP-15b record
@@ -2629,9 +2656,11 @@ shown to be ours.
   `records/reduction_checks/baseline_prism/s5_short_chunk03.log`, `s5_lsq_chunk03.log`, at `442aa4b`]. That Eureka!
   hands one channel's parameters to the next is not traced in the code [I, "PRISM replica, first rung"]. The survey's
   driver deals channels to fixed chunks, so its order repeats.
-- **MIRI replica, light-curve fits (WASP-39b):** the single setting steps leave 56 ppm of the full change unassigned;
-  past 10 um every setup with a ramp is 520 to 650 ppm above the published Eureka! spectrum on its own light curves
-  [M, `records/reduction_checks/baseline_miri/`]. These bins enter no fit.
+- **MIRI replica, light-curve fits (WASP-39b):** past 10 um every setup with a ramp is 520 to 650 ppm above the
+  published Eureka! spectrum on its own light curves; about half is least squares against a posterior median, the
+  rest (+265 +- 180 from unconverged chains) is not shown [M, `records/reduction_checks/baseline_miri/`]. These bins
+  enter no fit. The 56 ppm once left over below 10 um is a least-squares branch ("MIRI: fits of the published light
+  curves").
 - **Kurucz grid, WASP-80b F322W2:** interpolated coefficients give +138 ppm against MPS-ATLAS set 1, the nearest node
   +9 ppm; its 8 surrounding nodes give +9 to +393 ppm, so the cause is the grid, not the code [M,
   `records/reduction_checks/ld_grids/review/s1_kurucz.log`]. The survey does not use Kurucz.

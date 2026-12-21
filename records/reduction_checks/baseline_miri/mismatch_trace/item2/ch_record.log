@@ -1,0 +1,1184 @@
+read: 28 channels x 1770 integrations; time = BJD_TDB - 2400000.5 (BMJD_TDB)
+read: NaN flux -> masked points: 88 in the channels, 10 in the white-light curve
+read: bin edges = centre -/+ half-width; the two time axes differ by at most 4.0e-05 s (spectroscopic used)
+check: the record's ephemeris gives mid-transit 59989.82099 BMJD, inside the data (59989.63175 to 59989.96068)
+== record (none (the record's files)) lsq_chunk00: channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+record S5 lsq_chunk00: tune 10000  (kept; Eureka! 1.4 does not read it)
+record S5 lsq_chunk00: draws 4000  (kept; Eureka! 1.4 does not read it)
+record S5 lsq_chunk00: chains 2  (kept; Eureka! 1.4 does not read it)
+record S5 lsq_chunk00: target_accept 0.85  (kept; Eureka! 1.4 does not read it)
+record S5 lsq_chunk00: rescale_err False  (kept; Eureka! 1.4 does not read it)
+record S5 lsq_chunk00: ncpu  2  ->  1  (one core)
+record S5 lsq_chunk00: ld_file  ./WASP39b_KippingLD_spectra.txt  ->  /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/frozen/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Eureka!_ECF_files/WASP39b_KippingLD_spectra.txt  (absolute path; the relative one reads the cwd)
+record S5 lsq_chunk00: fit_method  [nuts]  ->  [lsq]  (FIT lsq)
+record S5 lsq_chunk00: run_myfuncs  [starry, expramp, polynomial, ypos, ywidth]  ->  [batman_tr, expramp, polynomial]  (starry is not in Eureka! 1.4: batman_tr. ypos and ywidth dropped: the record publishes no trace position or width series)
+record S5 lsq_chunk00: manual_clip  [[None,9]]  ->  None  (the published curves already have the first 9 of 1779 integrations removed)
+record S5 lsq_chunk00: isplots_S5  5  ->  1  (plots only)
+record S5 lsq_chunk00: topdir  /Volumes/DataDrive/WASP39b_transit_MIRI  ->  /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run/  (this run)
+record S5 lsq_chunk00: inputdir  Stage4_dl025  ->  Stage4_record/  (this run)
+record S5 lsq_chunk00: outputdir  Stage5_dl025  ->  record/lsq_chunk00/  (this run)
+record S5 lsq_chunk00: added ld_file_white /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run/ecf/record_lsq_chunk00/ld_white.txt  (the record's table has no white-light row; mean of its 28 rows (q1, q2) = [0.01297 0.24897])
+record S5 lsq_chunk00: added lsq_method Powell  (the survey's lsq settings, also used for the record (its NUTS has none))
+record S5 lsq_chunk00: added skip_channels []  (chunk of channels)
+record S5 lsq_chunk00: added lsq_tol 1e-6  (the survey's lsq settings, also used for the record (its NUTS has none))
+record S5 lsq_chunk00: Rs and Ms of the record's epf are kept; batman_tr in 1.4 does not use them (compute_ltt applies to eclipses)
+record S5 lsq_chunk00: removed ypos 0.005 'free' 0.0 0.1 N  (the record publishes no trace position series)
+record S5 lsq_chunk00: removed ywidth 0.005 'free' 0.0 10 N  (the record publishes no trace width series)
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run/Stage4_record//S4_wasp39b_miri_lrs_LCData.h5
+
+Starting Stage 5: Light Curve Fitting
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run/Stage4_record/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run/record/lsq_chunk00/S5_2026-12-21_wasp39b_miri_lrs_run1/ap5_bg11/
+Copying S5 control file
+Copying S5 parameter control file
+
+Starting Channel 0 of 28
+
+Using the following limb-darkening values:
+u1: 0.02758
+u2: 0.233003
+=========================
+Starting lsq fit.
+Starting lnprob: 1597.381148410041
+Current lnprob =  8906.618366967503
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8908.780503615275
+       x: [ 1.450e-01  3.104e-02  2.183e-01  1.006e+00 -1.980e-03
+            6.090e-03  6.082e+01  1.004e+00]
+     nit: 8
+   direc: [[ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [-1.430e-05  9.418e-04 ...  1.056e+00 -1.331e-03]]
+    nfev: 766
+
+Ending lnprob: 8908.780503615275
+Reduced Chi-squared: 1.0038864315683391
+
+LSQ RESULTS:
+rp: 0.14499151307568528
+u1: 0.031042003616717183
+u2: 0.21827781039783703
+c0: 1.0062279612818192
+c1: -0.0019796538141067656
+r0: 0.006090477686090301
+r1: 60.81945835056821
+scatter_mult: 1.004299303954689; 1587.5180742472041 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 1 of 28
+
+Using the following limb-darkening values:
+u1: 0.025225
+u2: 0.235749
+=========================
+Starting lsq fit.
+Starting lnprob: 8969.143817810042
+Current lnprob =  8984.94004990791
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8985.01227184682
+       x: [ 1.458e-01  2.186e-02  2.586e-01  1.006e+00 -1.652e-03
+            5.379e-03  4.230e+01  1.001e+00]
+     nit: 7
+   direc: [[ 1.936e-04 -1.451e-03 ... -3.823e+00 -1.216e-03]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [-4.396e-05  2.179e-04 ... -1.034e+00 -6.736e-05]]
+    nfev: 708
+
+Ending lnprob: 8985.01227184682
+Reduced Chi-squared: 1.0039889702364704
+
+LSQ RESULTS:
+rp: 0.14584035805645368
+u1: 0.021862440085768188
+u2: 0.25863023919865485
+c0: 1.0062081616487553
+c1: -0.001651914354966044
+r0: 0.005379332349120214
+r1: 42.30181385307674
+scatter_mult: 1.000833050131407; 1524.9147785382324 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 2 of 28
+
+Using the following limb-darkening values:
+u1: 0.023163
+u2: 0.238352
+=========================
+Starting lsq fit.
+Starting lnprob: 8824.913067111496
+Current lnprob =  8832.43652659841
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8832.936616556182
+       x: [ 1.457e-01  1.443e-02  2.737e-01  1.006e+00 -9.110e-04
+            5.663e-03  3.212e+01  1.001e+00]
+     nit: 7
+   direc: [[ 1.024e-04 -1.841e-03 ... -1.833e+00 -7.154e-04]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [-3.043e-04  1.183e-03 ... -3.268e+00 -7.730e-04]
+           [ 1.456e-06 -1.148e-04 ... -1.102e-01  1.420e-05]]
+    nfev: 742
+
+Ending lnprob: 8832.936616556182
+Reduced Chi-squared: 1.0039697939347134
+
+LSQ RESULTS:
+rp: 0.1456976508181128
+u1: 0.014431089068318045
+u2: 0.2737374249212015
+c0: 1.0060302218822572
+c1: -0.0009109710588024328
+r0: 0.005662530674054903
+r1: 32.12348557671547
+scatter_mult: 1.0005350522715102; 1656.8953634325683 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 3 of 28
+
+Using the following limb-darkening values:
+u1: 0.021331
+u2: 0.244164
+=========================
+Starting lsq fit.
+Starting lnprob: 8655.389921048378
+Current lnprob =  8695.381924307205Current lnprob =  8701.899002309017
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8702.097399529895
+       x: [ 1.458e-01  1.221e-02  2.363e-01  1.006e+00 -2.261e-03
+            4.374e-03  5.776e+01  9.981e-01]
+     nit: 10
+   direc: [[ 2.582e-04 -1.303e-03 ...  4.162e+00 -8.660e-04]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 5.877e-05 -4.245e-04 ... -1.331e+00 -1.735e-03]
+           [-8.466e-05  3.085e-04 ...  4.388e+00 -6.057e-04]]
+    nfev: 1077
+
+Ending lnprob: 8702.097399529895
+Reduced Chi-squared: 1.0040166657571028
+
+LSQ RESULTS:
+rp: 0.14576840872164032
+u1: 0.012207349960344139
+u2: 0.23633511495105475
+c0: 1.0063549244438788
+c1: -0.002261053877351537
+r0: 0.004374025131408246
+r1: 57.756269073153234
+scatter_mult: 0.9981424967124635; 1783.9702491852797 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 4 of 28
+
+Using the following limb-darkening values:
+u1: 0.019694
+u2: 0.247034
+=========================
+Starting lsq fit.
+Starting lnprob: 8706.445990667604
+Current lnprob =  8716.092396530146
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8716.189284177599
+       x: [ 1.452e-01  7.190e-03  2.450e-01  1.006e+00 -3.501e-04
+            4.267e-03  4.159e+01  9.980e-01]
+     nit: 5
+   direc: [[ 1.306e-04 -1.087e-03 ... -3.354e+00 -6.028e-04]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [-1.339e-04  4.090e-04 ... -1.975e+00 -2.403e-04]]
+    nfev: 523
+
+Ending lnprob: 8716.189284177599
+Reduced Chi-squared: 1.0039954186813969
+
+LSQ RESULTS:
+rp: 0.14519578990264534
+u1: 0.007190245449860861
+u2: 0.2450128599107824
+c0: 1.0062135321980321
+c1: -0.00035008697383152464
+r0: 0.004266952939183732
+r1: 41.59361315748465
+scatter_mult: 0.9980137995919933; 1769.7436190941582 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 5 of 28
+
+Using the following limb-darkening values:
+u1: 0.018282
+u2: 0.248642
+=========================
+Starting lsq fit.
+Starting lnprob: 8798.9838632071
+Current lnprob =  8827.374206103812
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8827.388573539676
+       x: [ 1.448e-01  2.543e-02  2.464e-01  1.006e+00 -1.302e-03
+            5.144e-03  3.502e+01  9.977e-01]
+     nit: 7
+   direc: [[-2.227e-04  1.029e-03 ... -5.681e+00 -1.117e-03]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [-1.973e-04  1.019e-03 ... -2.768e-02 -1.022e-03]
+           [-2.407e-05  1.499e-04 ...  1.112e-02  1.147e-04]]
+    nfev: 754
+
+Ending lnprob: 8827.388573539676
+Reduced Chi-squared: 1.0039480236446663
+
+LSQ RESULTS:
+rp: 0.14477051226987991
+u1: 0.025432186552664743
+u2: 0.24640125655517517
+c0: 1.0060494070570605
+c1: -0.0013024701604933296
+r0: 0.005144195416161182
+r1: 35.01747773335006
+scatter_mult: 0.9977457484712932; 1657.1230364602422 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 6 of 28
+
+Using the following limb-darkening values:
+u1: 0.01716
+u2: 0.249146
+=========================
+Starting lsq fit.
+Starting lnprob: 8661.892806385587
+Current lnprob =  8671.326873319174
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8671.539412589775
+       x: [ 1.453e-01  1.957e-02  2.190e-01  1.006e+00  1.527e-03
+            5.031e-03  2.513e+01  9.977e-01]
+     nit: 8
+   direc: [[ 8.409e-05 -5.449e-04 ... -1.743e+00 -3.234e-04]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [-7.015e-05  2.477e-04 ... -7.740e-01 -5.007e-05]]
+    nfev: 855
+
+Ending lnprob: 8671.539412589775
+Reduced Chi-squared: 1.003972425856491
+
+LSQ RESULTS:
+rp: 0.1453479201509449
+u1: 0.019572833625157604
+u2: 0.21897118121638737
+c0: 1.005938780173963
+c1: 0.001526747059035863
+r0: 0.005030504495185894
+r1: 25.13452218987096
+scatter_mult: 0.9977012860649728; 1819.807043302874 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 7 of 28
+
+Using the following limb-darkening values:
+u1: 0.015998
+u2: 0.250327
+=========================
+Starting lsq fit.
+Starting lnprob: 8433.346910005337
+Current lnprob =  8452.082142959613Current lnprob =  8452.977231254577
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8453.225963957426
+       x: [ 1.452e-01  2.030e-02  2.515e-01  1.006e+00 -1.360e-03
+            3.024e-03  2.910e+01  9.977e-01]
+     nit: 13
+   direc: [[ 1.117e-04 -1.066e-03 ...  1.729e+00 -4.457e-05]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [-4.935e-05  8.184e-04 ...  1.711e+00 -6.004e-05]]
+    nfev: 1375
+
+Ending lnprob: 8453.225963957426
+Reduced Chi-squared: 1.003976074769091
+
+LSQ RESULTS:
+rp: 0.14522665822822006
+u1: 0.02029596350897255
+u2: 0.2514836082496266
+c0: 1.0062221810109762
+c1: -0.0013595755181387387
+r0: 0.0030244723748139527
+r1: 29.102811174614725
+scatter_mult: 0.9976784281394117; 2058.2902145681223 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 8 of 28
+
+Using the following limb-darkening values:
+u1: 0.014865
+u2: 0.251399
+=========================
+Starting lsq fit.
+Starting lnprob: 8386.49904075256
+Current lnprob =  8413.831868389801Current lnprob =  8415.74749096616
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8415.775593719387
+       x: [ 1.461e-01  1.495e-02  2.510e-01  1.006e+00  1.153e-03
+            4.647e-03  1.895e+01  9.973e-01]
+     nit: 9
+   direc: [[-1.298e-04  5.926e-04 ... -8.041e-01  6.776e-06]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 1.917e-04 -7.138e-04 ...  1.119e-01 -6.534e-04]
+           [ 3.322e-05 -2.171e-04 ... -5.478e-01 -1.112e-04]]
+    nfev: 1001
+
+Ending lnprob: 8415.775593719387
+Reduced Chi-squared: 1.0040955685499096
+
+LSQ RESULTS:
+rp: 0.14610234499971897
+u1: 0.014949212373128299
+u2: 0.2509986934554669
+c0: 1.005875501482149
+c1: 0.0011526496221962868
+r0: 0.00464734463326922
+r1: 18.945585747973055
+scatter_mult: 0.9972966089143953; 2096.617513383546 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 9 of 28
+
+Using the following limb-darkening values:
+u1: 0.013439
+u2: 0.250397
+=========================
+Starting lsq fit.
+Starting lnprob: 8375.405435425115
+Current lnprob =  8379.883860448432
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8379.999262177682
+       x: [ 1.472e-01  1.434e-02  2.498e-01  1.006e+00 -2.373e-04
+            4.754e-03  2.481e+01  9.974e-01]
+     nit: 8
+   direc: [[ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [-1.024e-05  1.222e-03 ...  1.117e+00  8.295e-05]
+           [ 9.977e-05 -8.061e-04 ...  7.172e-01 -1.340e-04]]
+    nfev: 822
+
+Ending lnprob: 8379.999262177682
+Reduced Chi-squared: 1.0040434138977237
+
+LSQ RESULTS:
+rp: 0.14723340893189002
+u1: 0.014343019042818478
+u2: 0.24976658896254103
+c0: 1.0061342776960933
+c1: -0.00023730241380645002
+r0: 0.004754236189996968
+r1: 24.811798730284995
+scatter_mult: 0.9974214971251496; 2139.166181624959 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 10 of 28
+
+Using the following limb-darkening values:
+u1: 0.013338
+u2: 0.251704
+=========================
+Starting lsq fit.
+Starting lnprob: 8191.5234994442135
+Current lnprob =  8206.639731820489Current lnprob =  8206.892873962692
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8206.941363380723
+       x: [ 1.460e-01  9.404e-03  2.397e-01  1.006e+00  4.541e-03
+            4.740e-03  1.346e+01  9.997e-01]
+     nit: 9
+   direc: [[ 1.020e-04 -8.642e-04 ... -2.516e+00 -1.069e-03]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [-1.016e-04 -7.547e-05 ... -1.029e+00 -3.628e-05]]
+    nfev: 982
+
+Ending lnprob: 8206.941363380723
+Reduced Chi-squared: 1.0039817688341661
+
+LSQ RESULTS:
+rp: 0.14595343481949122
+u1: 0.009404179557415121
+u2: 0.23966351725985188
+c0: 1.005536472902919
+c1: 0.004540807020849612
+r0: 0.004740341626869551
+r1: 13.464252641634674
+scatter_mult: 0.9996800847545005; 2358.7495341832214 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 11 of 28
+
+Using the following limb-darkening values:
+u1: 0.012762
+u2: 0.251944
+=========================
+Starting lsq fit.
+Starting lnprob: 8164.658882201165
+Current lnprob =  8168.147444449459
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -8168.147444449459
+       x: [ 1.454e-01  3.138e-03  2.504e-01  1.005e+00  4.104e-03
+            4.815e-03  1.392e+01  9.981e-01]
+     nit: 4
+   direc: [[ 1.000e+00  0.000e+00 ...  0.000e+00  0.000e+00]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [ 4.406e-06 -1.057e-04 ...  1.533e-01 -1.322e-05]]
+    nfev: 466
+
+Ending lnprob: 8168.147444449459
+Reduced Chi-squared: 1.003976892130354
+
+LSQ RESULTS:
+rp: 0.14537393031013737
+u1: 0.0031384589457389327
+u2: 0.25035762518580174
+c0: 1.0054920429975482
+c1: 0.004104294058930229
+r0: 0.004815083875428265
+r1: 13.918020528302701
+scatter_mult: 0.998085153729957; 2404.6591005789737 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 12 of 28
+
+Using the following limb-darkening values:
+u1: 0.012023
+u2: 0.252638
+=========================
+Starting lsq fit.
+Starting lnprob: 7890.416767975644
+
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -7910.374947002023
+       x: [ 1.433e-01  1.115e-02  2.596e-01  1.005e+00  6.847e-03
+            4.771e-03  1.391e+01  9.976e-01]
+     nit: 3
+   direc: [[ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [-1.226e-04  2.558e-04 ...  6.714e-03 -5.268e-05]]
+    nfev: 336
+
+Ending lnprob: 7910.374947002023
+Reduced Chi-squared: 1.0039793405573525
+
+LSQ RESULTS:
+rp: 0.1432878917351446
+u1: 0.011154739641461065
+u2: 0.2595613518362653
+c0: 1.0053260756307005
+c1: 0.006846754087884451
+r0: 0.004771291509460031
+r1: 13.90894724626767
+scatter_mult: 0.9975856026466174; 2774.2432813410014 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 13 of 28
+
+Using the following limb-darkening values:
+u1: 0.011449
+u2: 0.252828
+=========================
+Starting lsq fit.
+Starting lnprob: 7944.420123133255
+Current lnprob =  7967.631268771682
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -7967.631268771682
+       x: [ 1.452e-01  2.204e-02  2.760e-01  1.005e+00  3.677e-03
+            4.197e-03  9.562e+00  9.978e-01]
+     nit: 5
+   direc: [[ 5.343e-04 -7.794e-04 ... -1.732e+00 -1.478e-03]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [-1.039e-04  3.466e-04 ... -1.532e-01 -5.733e-05]]
+    nfev: 508
+
+Ending lnprob: 7967.631268771682
+Reduced Chi-squared: 1.003993490809021
+
+LSQ RESULTS:
+rp: 0.14523832059790592
+u1: 0.022044724912468366
+u2: 0.2759724368292789
+c0: 1.0052502062354893
+c1: 0.003677237385668423
+r0: 0.004197366661822367
+r1: 9.56167092197469
+scatter_mult: 0.9977656847562256; 2658.401135067499 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 14 of 28
+
+Using the following limb-darkening values:
+u1: 0.010911
+u2: 0.252676
+=========================
+Starting lsq fit.
+Starting lnprob: 7725.834887310445
+Current lnprob =  7737.089577673323Current lnprob =  7737.230162243349Current lnprob =  7737.546962755884
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -7737.576338099612
+       x: [ 1.447e-01  4.779e-03  2.546e-01  1.006e+00  3.511e-03
+            3.215e-03  1.495e+01  9.995e-01]
+     nit: 14
+   direc: [[ 9.857e-06  1.296e-04 ...  9.710e-02  9.375e-07]
+           [ 7.416e-05 -1.496e-03 ...  5.233e-01 -1.273e-04]
+           ...
+           [ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [ 1.930e-05 -4.098e-04 ...  2.698e-01 -1.594e-05]]
+    nfev: 1522
+
+Ending lnprob: 7737.576338099612
+Reduced Chi-squared: 1.0039692622118037
+
+LSQ RESULTS:
+rp: 0.14473486169156652
+u1: 0.004778634976352811
+u2: 0.2545578711327671
+c0: 1.0058330822564698
+c1: 0.0035111026940215927
+r0: 0.0032153069096426206
+r1: 14.945843555967551
+scatter_mult: 0.9994939956756803; 3081.8247106671233 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 15 of 28
+
+Using the following limb-darkening values:
+u1: 0.01033
+u2: 0.252458
+=========================
+Starting lsq fit.
+Starting lnprob: 7344.294595547125
+Current lnprob =  7350.20120382393
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -7350.406204496844
+       x: [ 1.438e-01  4.058e-02  2.724e-01  1.006e+00 -2.927e-04
+            3.820e-03  3.620e+01  1.008e+00]
+     nit: 8
+   direc: [[ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [-6.368e-04  5.133e-03 ...  1.714e+00 -7.129e-04]
+           [ 2.871e-04 -1.780e-03 ...  6.235e+00  5.019e-05]]
+    nfev: 827
+
+Ending lnprob: 7350.406204496844
+Reduced Chi-squared: 1.00392738648697
+
+LSQ RESULTS:
+rp: 0.14381955123592152
+u1: 0.040579149320706935
+u2: 0.27239896571203004
+c0: 1.0060933852427778
+c1: -0.00029265958945952136
+r0: 0.003820246598888061
+r1: 36.195228049440864
+scatter_mult: 1.007853194837341; 3825.399318510986 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 16 of 28
+
+Using the following limb-darkening values:
+u1: 0.009888
+u2: 0.252709
+=========================
+Starting lsq fit.
+Starting lnprob: 7477.544264158993
+Current lnprob =  7491.872357646236
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -7491.904098891339
+       x: [ 1.455e-01  7.558e-03  2.532e-01  1.006e+00  9.744e-04
+            1.961e-03  1.084e+01  9.987e-01]
+     nit: 5
+   direc: [[ 4.895e-04 -1.805e-03 ... -3.784e+00 -1.033e-03]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [-1.240e-04  3.188e-04 ... -3.330e-01 -3.272e-05]]
+    nfev: 559
+
+Ending lnprob: 7491.904098891339
+Reduced Chi-squared: 1.0039798543090914
+
+LSQ RESULTS:
+rp: 0.14548018581768785
+u1: 0.007557982469918584
+u2: 0.2531799795013138
+c0: 1.006008216806412
+c1: 0.000974423216676745
+r0: 0.0019607278907877337
+r1: 10.840754389894549
+scatter_mult: 0.9986707934264545; 3523.117098154996 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 17 of 28
+
+Using the following limb-darkening values:
+u1: 0.009467
+u2: 0.252632
+=========================
+Starting lsq fit.
+Starting lnprob: 7354.813273840169
+Current lnprob =  7357.658890449644Current lnprob =  7358.15316631146Current lnprob =  7358.320813619286
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -7358.343125233948
+       x: [ 1.453e-01  1.263e-04  2.528e-01  1.005e+00  6.042e-03
+            4.386e-03  8.686e+00  9.982e-01]
+     nit: 12
+   direc: [[-2.008e-04  7.374e-05 ... -1.185e+00 -7.549e-05]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 1.166e-04 -3.745e-05 ... -1.907e+00 -1.613e-04]
+           [ 4.092e-05 -3.975e-05 ... -5.332e-01 -3.027e-05]]
+    nfev: 1518
+
+Ending lnprob: 7358.343125233948
+Reduced Chi-squared: 1.0039782462172782
+
+LSQ RESULTS:
+rp: 0.14527339741073528
+u1: 0.00012633381375729206
+u2: 0.2528203863652505
+c0: 1.0050772182094048
+c1: 0.006042086977123806
+r0: 0.004385587056127923
+r1: 8.685788679612251
+scatter_mult: 0.998249790186944; 3780.867576797175 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 18 of 28
+
+Using the following limb-darkening values:
+u1: 0.009044
+u2: 0.252562
+=========================
+Starting lsq fit.
+Starting lnprob: 7284.212086665113
+Current lnprob =  7287.819654294174
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -7287.864019566754
+       x: [ 1.446e-01  2.820e-03  2.516e-01  1.005e+00  3.499e-03
+            4.066e-03  6.449e+00  9.975e-01]
+     nit: 5
+   direc: [[-2.615e-04 -4.261e-04 ... -6.245e-01 -3.003e-04]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [ 2.019e-04  1.231e-04 ... -4.727e-01  1.066e-05]]
+    nfev: 563
+
+Ending lnprob: 7287.864019566754
+Reduced Chi-squared: 1.0039738734173447
+
+LSQ RESULTS:
+rp: 0.14455101316940827
+u1: 0.0028195811180128684
+u2: 0.2516494099084666
+c0: 1.004750753802025
+c1: 0.0034985676295553143
+r0: 0.004065677032191191
+r1: 6.44874263681309
+scatter_mult: 0.9974584430392339; 3962.5327908331137 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 19 of 28
+
+Using the following limb-darkening values:
+u1: 0.008667
+u2: 0.252357
+=========================
+Starting lsq fit.
+Starting lnprob: 7037.210986384343
+Current lnprob =  7047.579084682582
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -7047.586687660158
+       x: [ 1.446e-01  4.913e-13  2.524e-01  1.005e+00  8.253e-03
+            4.051e-03  6.652e+00  9.989e-01]
+     nit: 5
+   direc: [[ 1.000e+00  0.000e+00 ...  0.000e+00  0.000e+00]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [ 9.370e-05  0.000e+00 ...  1.333e-02 -1.076e-05]]
+    nfev: 735
+
+Ending lnprob: 7047.586687660158
+Reduced Chi-squared: 1.0039816408159643
+
+LSQ RESULTS:
+rp: 0.14461414526497662
+u1: 4.912625818872148e-13
+u2: 0.2523568030050476
+c0: 1.0047837255132517
+c1: 0.008252603641866682
+r0: 0.004050859500071665
+r1: 6.6522641855583835
+scatter_mult: 0.9988551628071146; 4537.431305801997 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 20 of 28
+
+Using the following limb-darkening values:
+u1: 0.008326
+u2: 0.251156
+=========================
+Starting lsq fit.
+Starting lnprob: 6964.218118165615
+Current lnprob =  6972.805322926457
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -6972.811567844126
+       x: [ 1.411e-01  1.933e-02  2.485e-01  1.004e+00  5.395e-03
+            4.030e-03  6.600e+00  9.982e-01]
+     nit: 5
+   direc: [[ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [-1.026e-04  1.340e-03 ...  2.071e-02 -1.650e-04]]
+    nfev: 528
+
+Ending lnprob: 6972.811567844126
+Reduced Chi-squared: 1.0040421653537939
+
+LSQ RESULTS:
+rp: 0.14105056038633718
+u1: 0.019326286702337495
+u2: 0.2485232423940188
+c0: 1.0044986287143884
+c1: 0.005394583559369239
+r0: 0.004029791475804471
+r1: 6.599909447354367
+scatter_mult: 0.9981678115599224; 4660.081980559681 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 21 of 28
+
+Using the following limb-darkening values:
+u1: 0.007992
+u2: 0.2516
+=========================
+Starting lsq fit.
+Starting lnprob: 6518.265497509547
+Current lnprob =  6520.713466301541
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -6520.797271608186
+       x: [ 1.416e-01  7.206e-03  2.492e-01  1.005e+00  9.185e-03
+            4.260e-03  8.958e+00  1.001e+00]
+     nit: 5
+   direc: [[ 3.159e-04 -8.203e-04 ...  2.770e-01  8.849e-06]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [-3.234e-04  7.487e-04 ...  1.095e+00 -1.792e-04]]
+    nfev: 577
+
+Ending lnprob: 6520.797271608186
+Reduced Chi-squared: 1.0040252877809692
+
+LSQ RESULTS:
+rp: 0.14155989802189864
+u1: 0.007205712047196832
+u2: 0.24918788722909888
+c0: 1.0048117991104908
+c1: 0.009184685480895106
+r0: 0.004260154452338767
+r1: 8.95832053150861
+scatter_mult: 1.0006452482450952; 6007.955973517376 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 22 of 28
+
+Using the following limb-darkening values:
+u1: 0.007697
+u2: 0.251467
+=========================
+Starting lsq fit.
+Starting lnprob: 6307.7430314302255
+Current lnprob =  6327.4164398112725Current lnprob =  6327.905707413912
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -6327.905707413912
+       x: [ 1.417e-01  4.473e-12  2.515e-01  1.004e+00 -2.602e-03
+            3.585e-03  5.000e+00  9.979e-01]
+     nit: 7
+   direc: [[ 1.000e+00  0.000e+00 ...  0.000e+00  0.000e+00]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [ 9.922e-05  0.000e+00 ... -1.195e+00 -3.336e-04]]
+    nfev: 1124
+
+Ending lnprob: 6327.905707413912
+Reduced Chi-squared: 1.0039908705391294
+
+LSQ RESULTS:
+rp: 0.14174220377418031
+u1: 4.4733452171575844e-12
+u2: 0.25146676704855725
+c0: 1.0044059907587604
+c1: -0.0026018778887630578
+r0: 0.0035850924456039624
+r1: 5.0000000000013065
+scatter_mult: 0.9978616811737892; 6717.886038172334 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 23 of 28
+
+Using the following limb-darkening values:
+u1: 0.007395
+u2: 0.250295
+=========================
+Starting lsq fit.
+Starting lnprob: 5883.20237643558
+Current lnprob =  5913.3597150900905Current lnprob =  5914.219243836696
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -5915.2439589029755
+       x: [ 1.430e-01  9.529e-12  2.503e-01  1.008e+00 -1.205e-03
+           -3.036e-03  5.156e+00  9.995e-01]
+     nit: 8
+   direc: [[ 1.365e-03  0.000e+00 ...  0.000e+00 -2.303e-04]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [ 3.713e-04  0.000e+00 ...  0.000e+00 -5.693e-04]]
+    nfev: 1425
+
+Ending lnprob: 5915.2439589029755
+Reduced Chi-squared: 1.0039582245873544
+
+LSQ RESULTS:
+rp: 0.1429685268183359
+u1: 9.528667227232999e-12
+u2: 0.2502946671705978
+c0: 1.0077773393448315
+c1: -0.0012049126158443447
+r0: -0.003035683352772585
+r1: 5.155817501449751
+scatter_mult: 0.9995215206233045; 8619.429092322009 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 24 of 28
+
+Using the following limb-darkening values:
+u1: 0.007136
+u2: 0.249551
+=========================
+Starting lsq fit.
+Starting lnprob: 5559.979403107044
+Current lnprob =  5606.163436046326Current lnprob =  5607.054747969712Current lnprob =  5607.470606968524
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -5607.489547073185
+       x: [ 1.448e-01  4.694e-02  2.606e-01  1.012e+00  4.868e-03
+           -1.069e-02  5.450e+00  9.982e-01]
+     nit: 16
+   direc: [[ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 1.244e-03 -1.700e-03 ...  6.989e-01 -2.587e-04]
+           [ 1.307e-04 -1.369e-03 ... -1.315e-01 -1.124e-04]]
+    nfev: 1604
+
+Ending lnprob: 5607.489547073185
+Reduced Chi-squared: 1.0040010444178007
+
+LSQ RESULTS:
+rp: 0.1447992742446306
+u1: 0.04694259141785743
+u2: 0.26059773818836895
+c0: 1.0115169633259327
+c1: 0.0048678317875937216
+r0: -0.010694032421778656
+r1: 5.449555480486582
+scatter_mult: 0.9982060330256701; 10123.729841507973 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 25 of 28
+
+Using the following limb-darkening values:
+u1: 0.006872
+u2: 0.248765
+=========================
+Starting lsq fit.
+Starting lnprob: 5410.035839662117
+Current lnprob =  5419.2401552689025
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -5419.24324215377
+       x: [ 1.387e-01  5.280e-03  2.473e-01  1.011e+00  6.374e-03
+           -1.185e-02  6.875e+00  9.982e-01]
+     nit: 6
+   direc: [[ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [-1.095e-03  1.739e-03 ...  1.859e-01 -1.947e-04]
+           [ 9.414e-04 -7.295e-04 ...  7.582e-01 -3.764e-05]]
+    nfev: 641
+
+Ending lnprob: 5419.24324215377
+Reduced Chi-squared: 1.0039788176313231
+
+LSQ RESULTS:
+rp: 0.13865601793795737
+u1: 0.005279772333992558
+u2: 0.24730923760973555
+c0: 1.010652028144478
+c1: 0.006374035687432536
+r0: -0.011847274762125352
+r1: 6.875323396389881
+scatter_mult: 0.9981688581244663; 11264.69795934482 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 26 of 28
+
+Using the following limb-darkening values:
+u1: 0.006649
+u2: 0.248428
+=========================
+Starting lsq fit.
+Starting lnprob: 5104.462877859189
+Current lnprob =  5112.996669715995Current lnprob =  5113.095887135178
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -5113.348869259161
+       x: [ 1.427e-01  7.267e-12  2.484e-01  1.010e+00  9.184e-03
+           -7.663e-03  5.000e+00  9.977e-01]
+     nit: 9
+   direc: [[ 4.237e-04  0.000e+00 ...  0.000e+00 -3.092e-05]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  0.000e+00  1.000e+00]
+           [-1.147e-03  0.000e+00 ...  0.000e+00 -3.012e-04]]
+    nfev: 1670
+
+Ending lnprob: 5113.348869259161
+Reduced Chi-squared: 1.0039956441541107
+
+LSQ RESULTS:
+rp: 0.1426526692497775
+u1: 7.266627455319257e-12
+u2: 0.24842788398660093
+c0: 1.0100437933078203
+c1: 0.009183764904714377
+r0: -0.0076630893478553536
+r1: 5.000000000004372
+scatter_mult: 0.9977489928655261; 13354.614601971507 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Starting Channel 27 of 28
+
+Using the following limb-darkening values:
+u1: 0.0064
+u2: 0.247197
+=========================
+Starting lsq fit.
+Starting lnprob: 4649.49363794106
+Current lnprob =  4658.577951327342Current lnprob =  4659.379015351995
+Verbose lsq results:  message: Optimization terminated successfully.
+ success: True
+  status: 0
+     fun: -4659.380758500205
+       x: [ 1.451e-01  2.054e-12  2.472e-01  1.007e+00  4.984e-03
+           -1.905e-03  5.000e+00  9.998e-01]
+     nit: 7
+   direc: [[-2.959e-04  0.000e+00 ...  0.000e+00 -3.512e-04]
+           [ 0.000e+00  1.000e+00 ...  0.000e+00  0.000e+00]
+           ...
+           [ 0.000e+00  0.000e+00 ...  1.000e+00  0.000e+00]
+           [-2.032e-04  0.000e+00 ...  0.000e+00 -3.008e-07]]
+    nfev: 1353
+
+Ending lnprob: 4659.380758500205
+Reduced Chi-squared: 1.0039954359883156
+
+LSQ RESULTS:
+rp: 0.14511584748228476
+u1: 2.053744899482056e-12
+u2: 0.24719701600102384
+c0: 1.007391837950622
+c1: 0.004983665267280768
+r0: -0.0019054176337483823
+r1: 5.000000000004372
+scatter_mult: 0.9997591511467194; 17260.647245365955 ppm
+
+Completed lsq fit.
+-------------------------
+=========================
+Saving results
+
+Total time (min): 1.16

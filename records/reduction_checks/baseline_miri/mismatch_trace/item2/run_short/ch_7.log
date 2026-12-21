@@ -1,0 +1,12 @@
+read: 28 channels x 1770 integrations; time = BJD_TDB - 2400000.5 (BMJD_TDB)
+read: NaN flux -> masked points: 88 in the channels, 10 in the white-light curve
+read: bin edges = centre -/+ half-width; the two time axes differ by at most 4.0e-05 s (spectroscopic used)
+check: the record's ephemeris gives mid-transit 59989.82099 BMJD, inside the data (59989.63175 to 59989.96068)
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run_fit2.py", line 669, in <module>
+    main()
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run_fit2.py", line 665, in main
+    run_setup(run, name, fit, chunk, curves)
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run_fit2.py", line 642, in run_setup
+    raise FileExistsError(f"{run / name / tag} exists; remove it to fit again")
+FileExistsError: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2/run_short/record/short_chunk07 exists; remove it to fit again
