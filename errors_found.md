@@ -39,6 +39,8 @@ since other files cite items by number.
 | 29 | Chubb et al. 2026 (HD 209458b MIRI LRS, Fig. 3 and Sec. 3.3) | The main spectrum is labelled a 2,000 cut with an exponential; it is the 10,000 cut with a linear baseline [I] | A reduction following the text: median 0.56 of the bar's error against 0.19 | Their spectrum: no. A reproduction that follows the text: yes |
 | 30 | Beatty et al. 2024 (GJ 3470b F322W2, App. B.2) | Table 3 is said not to carry the 163 ppm offset; it does | 163 ppm, a constant | No |
 | 31 | Ashtari et al. 2026 (HAT-P-1b G395H) | Limb darkening of the spectroscopic fits stated two ways: model values as priors, and free in U(0, 1) | Depth errors 1.2-1.9 times theirs if fitted freely | No |
+| 32 | Ashtari et al. 2026 (HAT-P-1b G395H, journal table) | The FIREFLy errors copy the Eureka! lower errors (65 of 65 on NRS2); past 4.45 um the FIREFLy depths match Eureka! one bin bluer | Errors replaced; depths about one 20 nm bin off past 4.45 um [I] | Not the Eureka! spectrum; the FIREFLy column is not an independent check |
+| 33 | Xue et al. 2024 (HD 209458b NIRCam, Sec. 2) | Both visits said to use BRIGHT2; the F444W raw headers say BRIGHT1 | A wrong description | No |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 

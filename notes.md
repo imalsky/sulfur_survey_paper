@@ -1277,7 +1277,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Our data do not separate our coefficients from theirs (within 0.005; chi-square +0.4, 33 of 65 channels);
     freeing them lowers chi-square by 99.7 for 130 parameters. Injections show no estimator makes a slope near +52.
   - Against their other two reductions NRS2 passes: FIREFLy +15.3 (0.55), Tswift -11.4 (0.54); NRS1 against
-    FIREFLy 0.06. Their Eureka! against the mean of FIREFLy and Tswift -50.3 (2.77); Tswift minus Eureka! +64.2
+    FIREFLy 0.06. The FIREFLy column of their table is not independent: its errors copy the Eureka! lower errors,
+    and past 4.45 um its depths match Eureka! one bin bluer (`errors_found.md` item 32), so Tswift alone is the
+    independent check. Their Eureka! against the mean of FIREFLy and Tswift -50.3 (2.77); Tswift minus Eureka! +64.2
     (3.28). Ours, Tswift and FIREFLy minus their Eureka! each fit a single step best at 4.64-4.66 um, only slightly
     better than a line.
   - Verdict: INCONCLUSIVE on the cause; the tilt belongs to their published Eureka! NRS2 spectrum (Stages 1-4 tuned,
@@ -2524,7 +2526,8 @@ shown to be ours.
   ("WASP-107b G395H slope trace"). Being traced (`todo.md`).
 - **HAT-P-1b G395H NRS2:** Ashtari et al. 2026 find "no evidence for discrepancies between reductions", yet on NRS2
   their Tswift minus their Eureka! spectrum tilts by +64.2 ppm/um (3.28 scaled errors on our bar) and their Eureka!
-  against the mean of FIREFLy and Tswift by -50.3 (2.77). Ours agrees with FIREFLy and Tswift. Which step of their
+  against the mean of FIREFLy and Tswift by -50.3 (2.77). Ours agrees with Tswift (-11.4 +- 20.9 ppm/um); their
+  FIREFLy column is not independent (`errors_found.md` item 32). Which step of their
   Eureka! run makes the tilt is not known ("HAT-P-1b NRS2 slope trace").
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
   reductions and in ours, not in five other planets; cause unknown ("MIRI LRS past 10 um: the WASP-39b drop"). The
