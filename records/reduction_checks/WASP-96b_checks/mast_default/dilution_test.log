@@ -1,0 +1,12 @@
+  med = np.median(np.where(flag | nanpx, np.nan, sci).copy(), axis=0) if False else np.nanmedian(np.where(flag | nanpx, np.nan, sci), axis=0)
+nrs1 baseline (flagged pixels dropped in all ints): 14242.3
+  pixels flagged in any int inside aperture: 115 of 10566; their share of median flux 1.16 %
+  (a) flagged pixels -> time-constant median: 14073.9
+  (b) per-integration flagged -> time-constant median: 14241.7
+  (c) no exclusion: 14137.3
+  med = np.median(np.where(flag | nanpx, np.nan, sci).copy(), axis=0) if False else np.nanmedian(np.where(flag | nanpx, np.nan, sci), axis=0)
+nrs2 baseline (flagged pixels dropped in all ints): 14270.5
+  pixels flagged in any int inside aperture: 83 of 17775; their share of median flux 0.08 %
+  (a) flagged pixels -> time-constant median: 14259.3
+  (b) per-integration flagged -> time-constant median: 14269.9
+  (c) no exclusion: 14270.0

@@ -297,6 +297,18 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Our per-detector orbit against the paper's: -44.2 and -10.3 ppm; limb darkening -3.3 and +2.4 ppm.
   - The Zenodo NRS1 tables sit 70.0 ppm above the paper's figure and 62 +- 16 ppm above the record's own NRS1
     light curves (`errors_found.md` item 25); NRS2 agrees.
+  - A third, default reduction sides with ours [M, `records/reduction_checks/WASP-96b_checks/mast_default/`]:
+    STScI's archive `rateints` (jwst 3.0.0, CRDS 1584; no group background, superbias scaling or jump change),
+    summed over rows +-4 on our columns and fitted as ours, give white depths 14242 (NRS1) and 14271 ppm (NRS2);
+    ours 14262 and 14289, the paper's exoTEDRF 14141 and 14159. So our Stage 1 settings, the jwst version and the
+    newer reference files are ruled out, NRS2 included; the paper's light curves are the outlier.
+  - No dilution: the paper's 8-row box flux over the archive's same box is 0.9996 on both detectors, flat across
+    flux quartiles [M]. Flagged pixels move NRS2 by about 10 ppm, and a 10-integration pre-ingress dip seen only in
+    the paper's curves (integrations 41-50) moves the gap by about -17 ppm [M].
+  - Leading hypothesis [E]: the paper's PCA step for the y drift. A mean plus 1-2 component reconstruction of the
+    archive cube cuts the depth by 100-130 ppm (to 14120-14141), 3 or more components by only 20-35. exoTEDRF
+    2.0.0 uses PCA only as a diagnostic, and the paper's Eureka! (which agrees with its exoTEDRF) is not explained
+    by it. Open: the paper's exoTEDRF version and component count, from the authors or its Zenodo record.
 - **WASP-96b against the exoTEDRF table.** Failed (error ratios 1.48 and 1.59). Against the paper's Eureka! spectrum
   it passes, 0.08 and 0.39 sigma [M]. The paper's own two reductions fail against each other. An offset of 48 and 124
   ppm remained with the earlier limb darkening; traced in "WASP-96b G395H offsets". Record:
