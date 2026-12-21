@@ -1449,13 +1449,10 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - The main fit has no spot term and no cloud fraction.
   - The free offsets absorb the grey part of an unocculted-spot signal.
   - No JWST population study fits one either (Dubey et al. 2026; Ahrer et al. 2026) [M].
-- Every planet gets a spot sensitivity test beside its main fit (the maintainer decided, on an outside review:
-  `notes.md` "Outside reviews").
-  - The review advised against one spot parameter in every main fit: the G395-only planets cannot constrain
-    it, the 1.02 um blue cut removes most of the leverage, and the prior would set the answer.
-  - The form the review proposes, not yet adopted or built: one covering fraction per visit; the photosphere
-    fixed at Teff; the spot temperature 0.418 Teff + 1620 K (Rackham et al. 2019, equation 1); a half-normal
-    prior of scale 0.03 cut at 0.20, repeated at twice the scale.
+- No spot sensitivity test is run (decided by the maintainer). An outside review had advised one beside a spot-free
+  main fit, and against one spot parameter in every main fit: the G395-only planets cannot constrain it, the
+  1.02 um blue cut removes most of the leverage, and the prior would set the answer (`notes.md` "Outside reviews").
+  The survey instead drops a planet whose own JWST analysis prefers unocculted spots (`methods.md` "Starspots").
   - Owed before it runs: the choice between a second run and a reweighting of the main posterior, an
     injection test with a pass criterion, and the residual estimate for HAT-P-1b and WASP-80b.
   - The drop rule below is unchanged: a planet whose own paper prefers spots does not return on this test.
@@ -1664,7 +1661,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - These choices are settled:
   - the sampled mass, with the published error as its prior;
   - no error inflation in the retrieval;
-  - no spot term or cloud fraction in the main fit, and a spot sensitivity test for every planet;
+  - no spot term or cloud fraction, and no spot sensitivity test;
   - solar reference abundances;
   - one reduction framework (a second one is not planned for now);
   - the Guillot profile;
@@ -2216,8 +2213,8 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
   default [I]. Dubey et al. 2026 use SiO2 only for WASP-17b, radius fixed at 0.06 um [I].
 - **Spot term per visit or shared.** One shared heterogeneity with data offsets has most precedent for quiet FGK
   hosts (Kepler-12b, WASP-79b, KELT-7b); per-visit fits only for TRAPPIST-1c; the WASP-52b combined fit failed [I].
-  Common priors: f_het U(0, 0.5), T_het 0.5-1.2 T_phot (Pinhas et al. 2018), PHOENIX spectra [I]. For `todo.md`
-  item 7.
+  Common priors: f_het U(0, 0.5), T_het 0.5-1.2 T_phot (Pinhas et al. 2018), PHOENIX spectra [I]. Not used: no
+  spot term is fitted ("Starspots").
 - **Guillot priors in print** [I]: Line et al. 2013 kappa_IR 1e-4 to 10, Tint fixed 100 K; POSEIDON defaults log
   kappa [-5, 0], log gamma [-4, 1]; Grubel et al. 2026 (pRT, WASP-39b) [-6, 2], [-3, 3], Tint 100-2000 K;
   Lothringer et al. 2025 [-3, 2], [-2, 2].

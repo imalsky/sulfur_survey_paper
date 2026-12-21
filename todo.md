@@ -21,9 +21,6 @@ None open. Every small decision taken while unattended has been reviewed and con
    done for each mode; the outside review of the three modes is done (`notes.md` "Outside reviews: reductions"). Left:
    a SOSS trace check; for each MIRI planet, one retrieval with the cut at 9 um to show the result
    holds.
-6. **HAT-P-1b and WASP-80b:** a starspot estimate for each is left (their specs are built).
-7. **Starspot sensitivity test for every planet:** each final fit with and without a spot term, HD 189733b
-   first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
 8. **After the suite:** the change in S/O without CS2 for WASP-80b (the pre-launch gates all pass: notes
    "Pre-final review of the whole survey").
 12. **The review's should-fix list** (`notes.md` "Outside reviews"): orbit and limb-darkening errors, the S/H

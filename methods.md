@@ -285,11 +285,11 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 ## Starspots
 
 - The main fit has no spot term. The free offsets absorb the grey part of a spot signal.
-- Every planet also gets a sensitivity test: its fit is repeated with a spot term, and the change in each
-  result is reported. The main result stays the fit with no spot term.
+- No spot term is fitted or explored for any planet, in the main fit or as a sensitivity test (decided by the
+  maintainer). Spots are handled by the sample instead.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
 - No paper on the 13 planets that pass the cuts shows such a preference, but 8 of them never tested for it.
-  WASP-107b is in by the sulfur rule despite one: its spot test is its main limitation.
+  WASP-107b is in by the sulfur rule despite one: unmodelled spots are its main limitation.
 
 ## Reporting
 

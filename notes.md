@@ -435,8 +435,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   HD 189733b's H2S band moves -20 ppm against a 6 ppm error [M]. Kept HD 189733b with the shift stated. Not yet made
   for HAT-P-1b and WASP-80b. Record: `records/retrieval_method_checks/spots/starspots/`.
 - **A starspot term for every planet.** An outside review recommends no term in the main fit and a sensitivity
-  analysis for every planet; one parameter would not bring back the three dropped planets [I]. Adopted as reviewed:
-  no term in the main fit, a sensitivity test for every planet. The test is not designed or run yet. Record:
+  analysis for every planet; one parameter would not bring back the three dropped planets [I]. Adopted: no term in
+  the main fit. The sensitivity test was then dropped (decided by the maintainer): no spot term is explored. Record:
   `notes.md` "Outside reviews".
 - **A HAT-P-26 companion correction.** Not adopted: the candidate is unconfirmed and no paper corrects for it. Stated
   as a limitation. Record: `extensive_methods.md` "Notes on single visits".
@@ -3143,12 +3143,11 @@ transfer, sampled everywhere, or other.
 
 #### A starspot term for every planet? (review saved `27bde0c`)
 
-- Recommends no term in the main fit plus a sensitivity fit per planet. SETTLED: methods.md "Starspots".
-- Proposed form: covering fraction per visit, T_spot = 0.418 Teff + 1620 K, half-normal 0.03 cut at 0.20.
-  REAL and open: todo.md item 7 (design owed).
-- Acceptance: injected log S/O bias under 0.3 posterior sd. REAL and open: todo.md item 7.
-- Residual estimate missing for HAT-P-1b and WASP-80b. REAL and open: todo.md item 6.
-- HD 189733b: use the visit monitoring of Fu et al. 2024, no double correction. REAL and open: todo.md item 7.
+- Recommends no term in the main fit plus a sensitivity fit per planet. SETTLED: no term in the main fit, and the
+  sensitivity fit dropped by the maintainer (methods.md "Starspots").
+- Proposed form (covering fraction per visit, T_spot = 0.418 Teff + 1620 K, half-normal 0.03 cut at 0.20), its
+  injection acceptance, residual estimates for HAT-P-1b and WASP-80b, and HD 189733b's visit monitoring: SETTLED,
+  not needed once the sensitivity fit was dropped.
 
 #### Cold spot-check statistic (VR `b222a6c`; acted on in VR `7cca28e`)
 
@@ -3300,8 +3299,8 @@ Both say the inputs are ready and the run is not, until the items below are clos
   errors of the 13: WASP-39b 10.7 %, HAT-P-26b 11.9 %, NGTS-2b 16.9 %, the other ten 1.3 to 6.3 % [M,
   `records/planet_parameters/mass_most_precise.csv`].
 - 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.
-- Test the effect of spots in the retrievals. SETTLED: already a sensitivity test for every planet
-  (`methods.md` "Starspots").
+- Test the effect of spots in the retrievals. SETTLED: not explored; planets whose own JWST analysis prefers
+  spots are dropped instead (`methods.md` "Starspots").
 - Doubt about the stellar UV rule as a whole. SETTLED: the rule stays as it is (decided by the maintainer).
   The reviewer later named two options: the MUSCLES spectrum where the host has one and the nearest MUSCLES
   star where it has none, which is the survey's rule (`methods.md` "Stellar UV"); or that spectrum with a
@@ -3366,7 +3365,7 @@ readings [I].
 - WASP-94Ab grid point and midpoint; jump-rule injections; `minmu` through the full fit: not recorded.
 - Lost rows solved again, cold benchmark: todo.md item 10. S/O injections, frozen class thresholds: item 11.
 - S/H corner, UV and mass sensitivity, repeats at 3000 samples (conflicts with notes.md), Mie line: todo.md 12.
-- Spot sensitivity design, its injection criterion, HD 189733b first: todo.md item 7; HAT-P-1b, WASP-80b: item 6.
+- Spot sensitivity design and estimates: dropped by the maintainer (methods.md "Starspots").
 - S/O without CS2 for WASP-80b; absorber screen with C2H4: todo.md item 8.
 - Final specs rebuilt by the builder: todo.md item 11.
 - MIRI edge tolerance 1e-6 um; "same weights" wording of the cold check: no todo item.
