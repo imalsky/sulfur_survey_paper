@@ -1249,7 +1249,9 @@ measured; the HAT-P-30b file has 10).
 - TOI-1130b passes only against the published errors times the paper's own inflation of 1.38 (medians 0.41 and
   0.49 sigma). WASP-96b passes against the paper's own Eureka! reduction (medians 0.10 and 0.12 sigma), not its
   exoTEDRF table; the weighted offsets against that reduction are +64 ppm (NRS1) and +120 ppm (NRS2), absorbed
-  by the free offset [M, `compare.json`].
+  by the free offset [M, `compare.json`]. Our spectrum is used and the authors are not asked (decided by the
+  maintainer): a default archive reduction agrees with ours within 20 ppm, so the paper's light curves are the
+  outlier; the gap of about 100 ppm (0.8 % of the depth) is unexplained (`notes.md` "WASP-96b G395H offsets").
 - The driver handles G395H, G395M, F322W2, F444W, MIRI_LRS and SOSS (Stages 1-3 in exoTEDRF, `soss_stage123.py`).
 - HAT-P-1b's published G395H reduction is the Eureka! table of the journal's data behind Figure 2, AJ 172, 275 (106
   bins, 2.88-5.14 um) [M], `targets.toml` `[HAT-P-1b]`'s pass-bar reference; its system numbers are the archive

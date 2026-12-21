@@ -134,6 +134,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   its band at higher resolution, and its saturated columns need a rule that no other mode needs.
 - A mode's spectra enter a fit only after its known-answer visit passes. Each mode's visits have passed or are
   accepted on a traced cause (`accepted_comparisons.csv`), so every fit uses our own spectra.
+- WASP-96b G395H transits are about 100 ppm (0.8 %) deeper than both published reductions, for a reason not found.
+  A default archive reduction agrees with ours within 20 ppm, so ours is used (decided by the maintainer).
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never

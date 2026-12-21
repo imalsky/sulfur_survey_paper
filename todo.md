@@ -14,10 +14,6 @@ None open. Every small decision taken while unattended has been reviewed and con
 
 ## Work
 
-3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H
-   offsets"): a default archive reduction agrees with ours within 20 ppm, so the paper's curves are the outlier;
-   their PCA step is ruled out (-8 and -1 ppm). Cause unknown; only the authors' Stage 1-3 products could settle it.
-   Decide: ask the authors, or accept ours on the agreement with the default reduction.
 5. **NIRCam (11 visits), MIRI (5), SOSS (6).** All reduced and passed or accepted on a traced cause; raw-ramp injection
    done for each mode; the outside review of the three modes is done (`notes.md` "Outside reviews: reductions"). Left:
    a SOSS trace check; for each MIRI planet, one retrieval with the cut at 9 um to show the result
