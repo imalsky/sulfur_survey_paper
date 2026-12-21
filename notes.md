@@ -1358,8 +1358,12 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     darkening and epf orbit +22.9 (2.82).
   - A remainder of +23 to +25 +- 8 ppm/um is not explained (Pegasus' extraction, background and 1/f, jwst 1.10.2 are
     untested). It is within the 38-60 ppm/um seen between published reductions of the same visit (HD 189733b F444W,
-    WASP-80b F444W). Our background subtraction transits at 1.05 of the depth (stellar wings), which bounds a
-    background difference to 2.3 ppm/um [E].
+    WASP-80b F444W). Our background subtraction transits at 1.05 of the depth (stellar wings). The bound of 2.3
+    ppm/um once drawn from that is withdrawn: `s_remainder_bg.py` combined the 100 sky channels as independent, and
+    they are not (median correlation 0.80 between channels, an outside review's measurement), and the ratio bounds
+    only a static dilution. Re-extractions with other background treatments move the slope by -17 to +23 ppm/um,
+    paired block-bootstrap errors 13-45 [M, `scratch/nircam_miri_diffs/item2/logs/summary_full.log`,
+    `paired_err_main.log`], so background and row-noise removal is not ruled out as the remainder's cause.
   - Not the baseline form: Beatty et al. fit a linear trend (App. B.2: a quadratic rejected at delta BIC >= 6 in
     every channel; B.2.1 Pegasus linear). A quadratic term on ours moves the slope by +3 to +5 and is rejected by
     BIC (+7.3 white light, +650 over the 100 channels, none preferring it) [M, `logs/s_quad.log`].
