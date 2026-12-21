@@ -15,7 +15,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
 - Reductions, G395H and G395M: at Stage 3 revision 4, with the MPS-ATLAS limb darkening, the four-check bar and
   6000-step chains ("Refit with the MPS-ATLAS limb darkening"): WASP-15b, HAT-P-12b, WASP-39b, HAT-P-26b,
-  TOI-1130b, WASP-96b (offsets of +64 and +120 ppm not explained; ours used, decided) and NGTS-2b pass, and HAT-P-1b NRS1. WASP-166b,
+  TOI-1130b, WASP-96b (offsets of +64 and +120 ppm not explained) and NGTS-2b pass, and HAT-P-1b NRS1. WASP-166b,
   HAT-P-30b NRS2, HAT-P-1b NRS2 and WASP-107b NRS1 fail only the slope check, each slope assigned to a stated
   cause, and are used (decided); WASP-107b NRS2 is left out (`not_compared`, "WASP-107b G395H slope trace").
 - WASP-39b SOSS (3b6951e) and WASP-96b SOSS pass in both orders.
@@ -311,9 +311,6 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     NRS2 PC3, -0.74) moves the depth -8 and -1 ppm. NRS1 PC2 and PC3, not tied to y, would cut -69 and -109 ppm,
     achromatic, but nothing says the paper removed them and NRS2 has no such component [M]. An earlier rank-k
     reconstruction that kept k components is withdrawn. The gap stays unexplained; the paper's pixels are not public.
-  - Decided by the maintainer: our spectrum is used and the authors are not asked. The reason is the default
-    archive reduction's agreement with ours within 20 ppm; the gap of about 100 ppm (0.8 % of the depth) to both
-    published reductions stays unexplained and is stated as such.
 - **WASP-96b against the exoTEDRF table.** Failed (error ratios 1.48 and 1.59). Against the paper's Eureka! spectrum
   it passes, 0.08 and 0.39 sigma [M]. The paper's own two reductions fail against each other. An offset of 48 and 124
   ppm remained with the earlier limb darkening; traced in "WASP-96b G395H offsets". Record:
