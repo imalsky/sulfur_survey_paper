@@ -1671,7 +1671,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     with his fit choices too, offset +3 ppm and delta chi-square 0.8, but the slope fails (+36.6 ppm/um, 3.45),
     which production passed; his Stage 3 choices do not remove it.
   - So the curve comes from Stage 1, and the -141 ppm offset from Stage 1 and the fit together: the three Stage 1
-    choices bring it to -60 (+81), his free limb darkening with his orbit to -75 (+66), and both to +3. The linearity
+    choices bring it to -60 (+81), his three fit choices (c2 term, free limb darkening, orbit) to -75 (+66), and all
+    of them to +3. The linearity
     file moves our fitted 8.4-10 um depths by +141 ppm (the raw-flux diagnostic `lc_lin_vs_ctrl.log` gives +122 over
     7-10 um; 108 ppm rms over the band from the fits; Welbanks et al. found "no clear impact"), and the jump and
     linearity choices each turn the curve into a tilt. No mirror tilt event is involved: our screens find none
