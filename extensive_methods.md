@@ -1295,7 +1295,19 @@ Every planet is fitted with the same model. Its parameters and priors are:
     (ln B 17.89, arXiv:2604.13168) and one absorber list serves every planet. Its table (vulcan-retrieval
     `data/exomolop/CS2.ktable.h5`) is built from HITRAN lines, the same source the paper used; no hot line list
     exists [I, outside review `notes.md` "Outside reviews"]. A spec with CS2 loads and validates [M].
-- The model has one column at 83 deg at the terminator, with `f_diurnal` 1.0, for every planet.
+- The model has one column at 83 deg at the terminator, with `f_diurnal` 1.0, for every planet (decided by the
+  maintainer; no 58 deg or 60 deg run is planned).
+  - Sources: Tsai et al. 2023 (arXiv:2211.10490) used 83 deg and no diurnal factor in all four of its WASP-39b
+    photochemical models, as an effective angle for the terminator's mean actinic flux; upstream VULCAN's WASP-39b
+    example config carries the same pair. Crossfield 2023 (arXiv:2303.17622) and Crossfield et al. 2025
+    (arXiv:2509.14318) used one fixed 83 deg in VULCAN grids over many gas giants. Moses et al. 2011
+    (arXiv:1102.0063) used 48 deg for the dayside, the projected-area mean for secondary eclipse, and about
+    84-86 deg for its terminator models [I, a literature review; the angles were read through summaries of the
+    papers, not checked against each PDF].
+  - The angle sets how deep the direct beam reaches (slant optical depth tau / cos theta), not the photolysis rate at
+    the top: the slant tau = 1 level sits about 1.7 scale heights higher at 83 deg than at 48 deg [I, VULCAN
+    `op.py`]. Global-mean setups (PICASO 4.0: 60 deg with a factor 0.5) are the fast-mixing limit; the 83 deg
+    column is closer to the evening limb, and no 1D angle represents the morning limb [I].
 - The model has no H-, which is far too rare to matter below about 1800 K [E, Saha].
 - The temperature profile is the Guillot form, because Kzz is read where the chemistry freezes out.
   - A profile that leaves the opacity tables is rejected, never clipped: on the RT grid (10 bar to 1e-8 bar) the

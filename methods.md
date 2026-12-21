@@ -253,7 +253,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 | Metallicity | 0.1-300 x solar, log-uniform | Room for Neptune-mass planets |
 | C/O | 0.025-0.70, uniform | Prior shape of Ahrer et al. 2026; the edges are ours |
 | S/O | 0.01-100 x solar, log-uniform | The science target |
-| Kzz, constant with height | 1e7-1e12 cm^2/s, log-uniform | |
+| Kzz, constant with height | 1e7-1e12 cm^2/s, log-uniform | Kzz is poorly known; a profile adds parameters the data cannot constrain |
 | Guillot Tirr | 0.4-1.4 x sqrt(2) Teq | 1D limb fits run cooler than Teq |
 | Guillot log10 kappa_IR (cm^2/g) | -4 to 1 | The -4 floor of Line et al. 2013 |
 | Guillot log10 gamma | -3 to log10 2 | Allows mild inversions |
@@ -266,7 +266,11 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 
 - The chemistry is VULCAN 3 with the 2025 SNCHO network, from 100 bar to 1e-8 bar.
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar, with correlated-k opacity.
-- The model is one column at 83 deg at the terminator. It has no H-.
+- The model is one column at the terminator, with the star at 83 deg from the zenith and no day-night factor
+  (`f_diurnal` 1), for every planet (decided by the maintainer). This is the terminator convention of Tsai et al.
+  2023 for WASP-39b, also used for a grid of gas giants by Crossfield 2023 and Crossfield et al. 2025; the 48 deg of
+  Moses et al. 2011 and upstream VULCAN's HD 189733b and HD 209458b examples is a dayside mean for eclipses.
+- The model has no H-.
 - The sampler is nautilus with 1000 live points. A final run stops at 3000 effective samples.
 - Chemistry solves start warm. Each run ends with a cold check: a full batch of posterior rows is solved again
   from a cold start, and the run fails when the mean of the metallicity, C/O, Kzz or S/O shifts by more than
