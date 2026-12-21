@@ -48,3 +48,15 @@ None open. Every small decision taken while unattended has been reviewed and con
     asymmetry (`errors_found.md` item 14); with item 17, durable provenance.
 21. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.
+22. **Later, not to be built yet: average over radius and cloud after each chemistry solve.** The likelihood would
+    integrate the radius and the two power-law cloud numbers on a grid of spectra per solved column, so the sampler
+    has 9 dimensions in place of 12.
+    - Expected gain: about 1.5x in GPU time [E]. On a stand-in likelihood fitted to the WASP-15b spectra (no rejected
+      draws in it) the batches fall from 44-45 to 26, with means within 0.03 sigma and log Z within about 0.01 [M].
+    - Fits the 10 planets with the power-law cloud alone. The 5 with a Mie cloud (HAT-P-12b, HD 209458b, WASP-107b,
+      WASP-39b, WASP-80b) have two more cloud numbers to integrate and stay on the current method at first.
+    - Tried before: not this. The nearest is the integral over the offsets and noise factors, in use (retrieval notes
+      "Sampler": 158k to 121k calls on a stand-in).
+    - Needs: the radius and cloud posteriors drawn back after the run, the end-of-run checks and report changed to
+      match, and one WASP-15b run (about 10 h on one GPU [E], the maintainer's go-ahead first) compared with the
+      finished one.
