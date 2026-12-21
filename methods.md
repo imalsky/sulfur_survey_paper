@@ -331,11 +331,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - The mass is sampled, with a normal prior at the published value and error (decided). Most published
   retrievals fix it. A mass 1 sigma higher, with the chemistry held, moves the model's CO2 band by 131 ppm
   (3.9 sigma) on WASP-39b. The sampled mass sets the gravity of the chemistry and of the spectrum. The
-  temperature profile keeps the published mass, which equals a shift of its sampled opacity. The fits run so
-  far fixed the mass.
+  temperature profile keeps the published mass, which equals a shift of its sampled opacity.
 - S/O may be only a limit for the three planets above 1500 K.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
-- Until each mode's reduction passes, only the NIRSpec G395 spectra are reduced uniformly.
 - The sampler can miss a peak narrower than about 1 % of a prior's width.
 - HAT-P-26 has an unconfirmed candidate companion star (Piskorz et al. 2015). No correction is applied, as in
   every paper on the planet. If it is real, the depths near 4 um are diluted.
