@@ -1747,7 +1747,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     median |resid| 0.562 (limit 0.5), none beyond 2 sigma, error ratio 1.15, slope +51 ppm/um (2.0 scaled errors).
     It fails the median only. Against CASCADe: median 0.583 and slope +121 (3.5). CASCADe against TEATRO, with no
     fit: median 0.617, slope -80 (2.9). The two published reductions fail each other's bar.
-  - The CASCADe slope is the start of the visit. Our light curves sit 2000-4200 ppm below the late baseline in
+  - The CASCADe slope matches a different start-of-visit treatment (CASCADe's own treatment of this visit is not
+    published, so this is a match, not a demonstrated cause). Our light curves sit 2000-4200 ppm below the late baseline in
     integrations 6-50 redward of 6 um; our exponential ramp absorbs it, and its effect on the depths has a slope of
     +230 ppm/um. CASCADe's and TEATRO's documented recipe on WASP-107b MIRI (Dyrek et al.: a cut of 1.3-1.4 h and
     no exponential) applied to ours, a cut of 200 integrations with no ramp, brings the slope against CASCADe to
@@ -1768,6 +1769,40 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: the slope against CASCADe is a difference of the start-of-visit model, inferred from the same group's
     WASP-107b recipe, not stated for this visit; no error found in either reduction. It fails against both
     references on the median, so it goes to the maintainer (`todo.md`).
+- **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
+  `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
+  `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4
+  sci light curves, the ramp rate profiled over 21 values in 5-100 per day, orbit fixed at production (refitting it
+  moves the spectra by 0-9 ppm and under 0.6 ppm/um); cuts of 0 to 160 min, each with and without the ramp; a
+  treatment counts as admissible when the white light's first three 10-min residual bins are under 3 sigma, the
+  ramp rate is off its bounds, and a no-ramp fit is not rejected by BIC (over 10) nor still drifting]. Fitter floor
+  against production: HAT-P-12b 57 ppm rms, slope +9 +- 7; WASP-39b 23 ppm, -8.5 +- 2.8; the others 1-5 ppm.
+  - HAT-P-12b (cut 6 integrations, ramp): the white flux starts 3200 ppm low and rises (e-fold 72 min), still
+    above 100 ppm at ingress. BIC prefers the ramp by 599, 572, 355, 140 and 31 at cuts of 0, 2.4, 20, 40 and 80
+    min, and is level (-6) at 120 min. With the ramp the white depth is flat (18606-18645 ppm) from cut 0; without
+    it it climbs 18193 to 18510 ppm with no plateau. Admissible treatments (ramp, cuts 0-120 min) move the
+    spectrum by offset -61 to 0 ppm and slope -18 to +23 ppm/um against its own slope error of 25.5. Leaving the
+    ramp out, which the data reject, would move the slope by -279, -140 and -75 ppm/um at cuts of 2.4, 80 and 120
+    min; a quadratic baseline instead (rejected by 78.5 in BIC) by +186.
+  - WASP-39b (cut 9, ramp): starts high (+3990 ppm, e-fold 48-58 min); admissible slopes -32 to +22 against 23.4;
+    leaving the ramp out shifts the offset by +170 to +400 ppm.
+  - WASP-107b (cut 250, ramp): the ramp rate is at its bound for cuts under 20 min (the start-trim finding);
+    from 20 min the white depth is flat; admissible slopes -2.6 to +21.4 against 8.7.
+  - WASP-80b (cut 800, ramp): admissible slopes -29 to +3.5 against 12.8; the extremes are the short cuts (0 and
+    2.5 min, -25 to -29), and cuts of 20 min or more agree within 0.3 of the slope error.
+  - HD 209458b (cut 10,000, no ramp, partial transit): admissible slopes -6 to +6 against 8.4; without the ramp
+    the white depth reaches the ramped value only at 212-254 min, which supports the long cut.
+  - Verdict: WORKED. With each visit's production ramp choice, the start cut moves no visit's spectral shape by
+    more than about 2 of its slope errors, and mostly by what removing data does by chance. The one large
+    dependence is ramp against no ramp on HAT-P-12b and WASP-39b, and the data reject the no-ramp fits on both.
+  - Composition: the retrieval's free MIRI offset absorbs a constant, not a slope or a band. On HAT-P-12b's 19
+    retrieval bins, an outside review computed band contrasts (7.25-7.75 and 8.25-8.75 um, each against its
+    neighbouring half-microns) from `depth_changes_per_bin.csv`: ramped cuts of 50-200 integrations move them by
+    -3 to +76 ppm, a 300-integration cut by +162 and +114, and the rejected 200-integration fit without a ramp by
+    -86 and -169, against diagonal errors of 150 and 178 ppm [E]. No paired retrieval has been run.
+  - Open: an outside review finds a transient in the bluest HAT-P-12b bins in the first 20 integrations after the
+    cut (5.31 um: +14,627 ppm between the first two 10-integration means in `optspec`, +83 in `stdspec`), so it is
+    in the optimal extraction; its effect on the fitted depths is not measured [I, not yet checked here].
 - **MIRI: fits of the published light curves** (WASP-39b, 2783/1, Zenodo 10055845, Powell et al. 2024)
   [M, `records/reduction_checks/baseline_miri/`: `run_fit.py`, `compare_spectrum.py`, `bic_white.py`, `steps.log`,
   `compare_spectrum_lsq.log`; least squares only, no sampling]. The record holds its Eureka! light curves as

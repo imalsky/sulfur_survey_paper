@@ -1,0 +1,200 @@
+
+===== HAT-P-12b: cadence 24.014 s, production cut 6 integrations (2.4 min), ramp True; science per-bin error median 176 ppm
+  white, cut 0: free-rate ramp r0 -3182 ppm, r1 20/day (e-fold 71.5 min), falls below 100 ppm after 247 min; BIC(ramp)-BIC(no ramp) -599.1
+    10-min binned residuals, no ramp (ppm): [-1159, -827, -600, -329, -6, 69, 233, 127, 327] late-bin sigma 265
+    10-min binned residuals, ramp    (ppm): [9, 11, -42, -7, 119, 30, 60, -155, -43] late-bin sigma 132
+  white, cut 6: free-rate ramp r0 -3073 ppm, r1 20/day (e-fold 71.5 min), falls below 100 ppm after 245 min; BIC(ramp)-BIC(no ramp) -572.1
+    10-min binned residuals, no ramp (ppm): [-1054, -831, -601, -300, -39, 90, 167, 152, 333] late-bin sigma 259
+    10-min binned residuals, ramp    (ppm): [71, -25, -65, 8, 80, 50, -3, -123, -27] late-bin sigma 65
+  fitter floor (least-squares control minus the science emcee spectrum): offset +29 ppm, slope +9.0 +- 7.3 ppm/um, rms 57 ppm
+  treatment table (white: depth ppm, BIC ramp-no ramp at that cut, first-3-bin max |resid|/sigma, r1)
+        cut0_noramp    0.0 min  white    18193+- 38  dBIC   -598.8  early  8.7  r1   nan edge  nan  | spec dOff   -588+- 55 slope -283.9+-34.6 ppm/um (-11.1 sig_spec) curv +57.5+-22.9 shape-rms 2.80 err chi2/n(noise) 18.5 excess 667 ppm zr -15.1  --
+          cut0_ramp    0.0 min  white    18606+- 47  dBIC   -598.8  early  0.3  r1  19.3 edge 0.00  | spec dOff    -61+- 15 slope  -18.1+-10.5 ppm/um (-0.7 sig_spec) curv  -8.8+- 8.3 shape-rms 0.31 err chi2/n(noise) 3.8 excess 54 ppm zr -15.1  OK
+        cut6_noramp    2.4 min  white    18197+- 37  dBIC   -572.3  early 16.4  r1   nan edge  nan  | spec dOff   -571+- 55 slope -279.1+-34.8 ppm/um (-10.9 sig_spec) curv +57.2+-23.1 shape-rms 2.77 err chi2/n(noise) 24.9 excess 655 ppm zr -15.0  --
+          cut6_ramp    2.4 min  white    18624+- 47  dBIC   -572.3  early  1.0  r1  19.3 edge 0.00  | spec dOff     +0+-  0 slope   +0.0+- 0.0 ppm/um (+0.0 sig_spec) curv  +0.0+- 0.0 shape-rms 0.00 err chi2/n(noise) 0.0 excess 0 ppm zr -15.0  OK
+       cut50_noramp   20.0 min  white    18250+- 33  dBIC   -354.5  early 14.2  r1   nan edge  nan  | spec dOff   -495+- 48 slope -237.7+-30.2 ppm/um (-9.3 sig_spec) curv +36.6+-21.7 shape-rms 2.37 err chi2/n(noise) 10.5 excess 564 ppm zr -10.0  --
+         cut50_ramp   20.0 min  white    18623+- 50  dBIC   -354.5  early  2.4  r1  19.3 edge 0.00  | spec dOff    -23+- 16 slope  -12.0+-10.4 ppm/um (-0.5 sig_spec) curv  -6.9+- 8.2 shape-rms 0.33 err chi2/n(noise) 0.8 excess 0 ppm zr -10.0  OK
+      cut100_noramp   40.0 min  white    18315+- 29  dBIC   -139.9  early  6.5  r1   nan edge  nan  | spec dOff   -409+- 42 slope -200.4+-26.8 ppm/um (-7.9 sig_spec) curv +23.8+-20.0 shape-rms 2.02 err chi2/n(noise) 6.6 excess 467 ppm zr -9.2  --
+                    plateau vs previous cut (no ramp): mean change +81 ppm, |z|>2 in 17/20 bins, mean z +2.37; white z +4.59
+        cut100_ramp   40.0 min  white    18645+- 46  dBIC   -139.9  early  1.4  r1  12.3 edge 0.01  | spec dOff    -29+- 18 slope  -17.3+-12.2 ppm/um (-0.7 sig_spec) curv  +0.4+- 8.9 shape-rms 0.41 err chi2/n(noise) 1.0 excess 0 ppm zr -9.2  OK
+                    plateau vs previous cut (ramp): mean change -2 ppm, |z|>2 in 0/20 bins, mean z -0.10; white z +1.30
+      cut200_noramp   80.0 min  white    18409+- 29  dBIC    -31.0  early  3.9  r1   nan edge  nan  | spec dOff   -281+- 52 slope -140.1+-34.2 ppm/um (-5.5 sig_spec) curv  +4.3+-25.6 shape-rms 1.43 err chi2/n(noise) 2.0 excess 271 ppm zr -4.7  --
+                    plateau vs previous cut (no ramp): mean change +118 ppm, |z|>2 in 13/20 bins, mean z +2.28; white z +8.66
+        cut200_ramp   80.0 min  white    18637+- 57  dBIC    -31.0  early  1.1  r1  19.3 edge 0.01  | spec dOff    -40+- 30 slope   -5.1+-21.0 ppm/um (-0.2 sig_spec) curv +19.3+-15.7 shape-rms 0.72 err chi2/n(noise) 1.3 excess 0 ppm zr -4.7  OK
+                    plateau vs previous cut (ramp): mean change +7 ppm, |z|>2 in 0/20 bins, mean z -0.07; white z -0.24
+      cut300_noramp  120.1 min  white    18510+- 33  dBIC      6.2  early  1.9  r1   nan edge  nan  | spec dOff   -159+- 75 slope  -75.4+-54.4 ppm/um (-3.0 sig_spec) curv  +5.5+-42.2 shape-rms 1.04 err chi2/n(noise) 0.5 excess 0 ppm zr -2.2  --
+                    plateau vs previous cut (no ramp): mean change +135 ppm, |z|>2 in 7/20 bins, mean z +1.43; white z +6.24
+        cut300_ramp  120.1 min  white    18624+- 61  dBIC      6.2  early  1.6  r1  10.6 edge 0.09  | spec dOff    -22+- 54 slope  +23.4+-37.3 ppm/um (+0.9 sig_spec) curv +23.4+-29.2 shape-rms 1.30 err chi2/n(noise) 0.9 excess 0 ppm zr -2.2  OK
+                    plateau vs previous cut (ramp): mean change +32 ppm, |z|>2 in 0/20 bins, mean z +0.17; white z -0.55
+  orbit refit at cut 0 ramp True: t0 -0 s, a 11.706, inc 88.90; spectrum moves offset +1 ppm, slope -0.0 ppm/um vs fixed orbit
+  orbit refit at cut 6 ramp True: t0 -0 s, a 11.709, inc 88.91; spectrum moves offset +0 ppm, slope -0.2 ppm/um vs fixed orbit
+  orbit refit at cut 300 ramp False: t0 -2 s, a 11.723, inc 88.93; spectrum moves offset +1 ppm, slope +0.2 ppm/um vs fixed orbit
+  orbit refit at cut 300 ramp True: t0 -0 s, a 11.701, inc 88.90; spectrum moves offset +6 ppm, slope -0.6 ppm/um vs fixed orbit
+  admissible: ['cut0_ramp', 'cut6_ramp', 'cut50_ramp', 'cut100_ramp', 'cut200_ramp', 'cut300_ramp']
+  spread over admissible: offset -61 to +0 ppm; slope -18.1 to +23.4 ppm/um; curvature -8.8 to +23.4 ppm/um^2; shape rms up to 1.30 err; spectrum's own slope error 25.5 ppm/um
+  spread over admissible, production ramp setting only (True): offset -61 to +0 ppm; slope -18.1 to +23.4 ppm/um
+
+===== HD209458b: cadence 1.272 s, production cut 10000 integrations (212.1 min), ramp False; science per-bin error median 53 ppm
+  white, cut 0: free-rate ramp r0 +1200 ppm, r1 182/day (e-fold 7.9 min), falls below 100 ppm after 20 min; BIC(ramp)-BIC(no ramp) -1982.7
+    10-min binned residuals, no ramp (ppm): [522, 172, 26, 15, 0, 5, -76, -53, -45] late-bin sigma 62
+    10-min binned residuals, ramp    (ppm): [-65, 70, 58, 82, 74, 79, -5, 15, 19] late-bin sigma 40
+  white, cut 114: free-rate ramp r0 +537 ppm, r1 45/day (e-fold 32.1 min), falls below 100 ppm after 54 min; BIC(ramp)-BIC(no ramp) -957.1
+    10-min binned residuals, no ramp (ppm): [352, 123, 92, -9, 49, -26, -28, -26, -25] late-bin sigma 56
+    10-min binned residuals, ramp    (ppm): [45, -66, -12, -53, 47, 2, 21, 36, 44] late-bin sigma 36
+  fitter floor (least-squares control minus the science emcee spectrum): offset -0 ppm, slope +0.0 +- 0.2 ppm/um, rms 1 ppm
+  treatment table (white: depth ppm, BIC ramp-no ramp at that cut, first-3-bin max |resid|/sigma, r1)
+        cut0_noramp    0.0 min  white    14250+- 11  dBIC  -1931.5  early 14.7  r1   nan edge  nan  | spec dOff   -132+- 25 slope  +31.5+-16.9 ppm/um (+3.7 sig_spec) curv  -0.6+-13.6 shape-rms 2.09 err chi2/n(noise) 26.3 excess 161 ppm zr -31.9  --
+          cut0_ramp    0.0 min  white    14337+- 11  dBIC  -1931.5  early  1.2  r1 100.0 edge 1.00  | spec dOff    -29+- 22 slope   +0.6+-14.8 ppm/um (+0.1 sig_spec) curv  +7.8+-11.7 shape-rms 1.67 err chi2/n(noise) 5.5 excess 70 ppm zr -31.9  --
+      cut114_noramp    2.4 min  white    14270+- 11  dBIC   -957.5  early  9.8  r1   nan edge  nan  | spec dOff   -115+- 26 slope  +24.1+-17.5 ppm/um (+2.9 sig_spec) curv  -3.5+-13.9 shape-rms 2.07 err chi2/n(noise) 21.8 excess 146 ppm zr -17.0  --
+        cut114_ramp    2.4 min  white    14361+- 12  dBIC   -957.5  early  1.8  r1  47.3 edge 0.00  | spec dOff     -2+- 13 slope   +0.7+- 8.5 ppm/um (+0.1 sig_spec) curv  -2.1+- 6.8 shape-rms 0.96 err chi2/n(noise) 1.6 excess 0 ppm zr -17.0  OK
+      cut944_noramp   20.0 min  white    14309+- 11  dBIC   -254.1  early  3.5  r1   nan edge  nan  | spec dOff    -80+- 26 slope  +15.3+-17.3 ppm/um (+1.8 sig_spec) curv  -5.4+-13.8 shape-rms 1.99 err chi2/n(noise) 15.0 excess 116 ppm zr -8.6  --
+        cut944_ramp   20.0 min  white    14406+- 15  dBIC   -254.1  early  0.3  r1  14.3 edge 0.00  | spec dOff     +4+- 11 slope   -2.2+- 7.5 ppm/um (-0.3 sig_spec) curv  -3.3+- 6.0 shape-rms 0.81 err chi2/n(noise) 1.0 excess 0 ppm zr -8.6  OK
+     cut1887_noramp   40.0 min  white    14326+- 11  dBIC   -143.4  early  3.2  r1   nan edge  nan  | spec dOff    -65+- 23 slope  +10.3+-15.5 ppm/um (+1.2 sig_spec) curv  -6.5+-12.3 shape-rms 1.78 err chi2/n(noise) 11.5 excess 99 ppm zr -6.4  --
+                    plateau vs previous cut (no ramp): mean change +15 ppm, |z|>2 in 6/20 bins, mean z +1.75; white z +7.32
+       cut1887_ramp   40.0 min  white    14405+- 16  dBIC   -143.4  early  1.2  r1  16.6 edge 0.01  | spec dOff    +10+- 11 slope   -3.3+- 7.8 ppm/um (-0.4 sig_spec) curv  -6.5+- 6.1 shape-rms 0.71 err chi2/n(noise) 1.1 excess 0 ppm zr -6.4  OK
+                    plateau vs previous cut (ramp): mean change +6 ppm, |z|>2 in 1/20 bins, mean z +0.47; white z -0.15
+     cut2000_noramp   42.4 min  white    14327+- 11  dBIC   -147.4  early  3.5  r1   nan edge  nan  | spec dOff    -65+- 23 slope   +9.1+-15.4 ppm/um (+1.1 sig_spec) curv  -6.8+-12.2 shape-rms 1.76 err chi2/n(noise) 11.4 excess 98 ppm zr -6.0  --
+       cut2000_ramp   42.4 min  white    14399+- 16  dBIC   -147.4  early  0.8  r1  19.3 edge 0.00  | spec dOff    +11+- 10 slope   -0.9+- 7.6 ppm/um (-0.1 sig_spec) curv  -5.9+- 6.1 shape-rms 0.74 err chi2/n(noise) 1.1 excess 0 ppm zr -6.0  OK
+     cut3773_noramp   80.0 min  white    14353+- 11  dBIC    -31.7  early  2.1  r1   nan edge  nan  | spec dOff    -39+- 21 slope   +7.9+-14.5 ppm/um (+0.9 sig_spec) curv  -7.4+-11.4 shape-rms 1.65 err chi2/n(noise) 9.1 excess 83 ppm zr -4.3  --
+                    plateau vs previous cut (no ramp): mean change +26 ppm, |z|>2 in 8/20 bins, mean z +1.89; white z +7.47
+       cut3773_ramp   80.0 min  white    14408+- 17  dBIC    -31.7  early  0.9  r1  10.6 edge 0.09  | spec dOff     +8+- 11 slope   -3.9+- 7.4 ppm/um (-0.5 sig_spec) curv  -0.5+- 6.0 shape-rms 0.55 err chi2/n(noise) 0.6 excess 0 ppm zr -4.3  OK
+                    plateau vs previous cut (ramp): mean change -3 ppm, |z|>2 in 3/20 bins, mean z +0.03; white z +1.61
+     cut5659_noramp  120.0 min  white    14369+- 11  dBIC     -1.5  early  1.8  r1   nan edge  nan  | spec dOff    -25+- 17 slope   +5.1+-11.3 ppm/um (+0.6 sig_spec) curv  -4.3+- 8.9 shape-rms 1.28 err chi2/n(noise) 6.5 excess 56 ppm zr -2.6  --
+                    plateau vs previous cut (no ramp): mean change +14 ppm, |z|>2 in 8/20 bins, mean z +0.93; white z +4.08
+       cut5659_ramp  120.0 min  white    14405+- 18  dBIC     -1.5  early  1.1  r1  10.6 edge 0.09  | spec dOff     +7+- 11 slope   -3.3+- 7.7 ppm/um (-0.4 sig_spec) curv  +0.1+- 6.1 shape-rms 0.53 err chi2/n(noise) 0.3 excess 0 ppm zr -2.6  OK
+                    plateau vs previous cut (ramp): mean change -1 ppm, |z|>2 in 1/20 bins, mean z +0.03; white z -0.47
+     cut6000_noramp  127.2 min  white    14370+- 11  dBIC     -7.1  early  1.8  r1   nan edge  nan  | spec dOff    -25+- 16 slope   +4.9+-11.1 ppm/um (+0.6 sig_spec) curv  -4.6+- 8.9 shape-rms 1.27 err chi2/n(noise) 6.7 excess 55 ppm zr -2.1  --
+       cut6000_ramp  127.2 min  white    14393+- 16  dBIC     -7.1  early  1.0  r1 100.0 edge 0.28  | spec dOff     +9+- 11 slope   -3.4+- 7.7 ppm/um (-0.4 sig_spec) curv  +0.3+- 6.0 shape-rms 0.61 err chi2/n(noise) 0.4 excess 0 ppm zr -2.1  OK
+     cut7545_noramp  160.0 min  white    14376+- 12  dBIC      2.2  early  1.6  r1   nan edge  nan  | spec dOff    -19+- 12 slope   +4.3+- 8.2 ppm/um (+0.5 sig_spec) curv  -2.4+- 6.5 shape-rms 0.93 err chi2/n(noise) 5.4 excess 39 ppm zr -2.5  --
+                    plateau vs previous cut (no ramp): mean change +6 ppm, |z|>2 in 4/20 bins, mean z +0.36; white z +1.49
+       cut7545_ramp  160.0 min  white    14413+- 19  dBIC      2.2  early  1.0  r1  19.3 edge 0.07  | spec dOff    +10+- 11 slope   -6.0+- 8.0 ppm/um (-0.7 sig_spec) curv  -2.1+- 6.3 shape-rms 0.86 err chi2/n(noise) 0.6 excess 0 ppm zr -2.5  OK
+                    plateau vs previous cut (ramp): mean change +2 ppm, |z|>2 in 2/20 bins, mean z -0.01; white z +1.92
+     cut8000_noramp  169.7 min  white    14378+- 12  dBIC     -0.3  early  1.1  r1   nan edge  nan  | spec dOff    -19+- 10 slope   +1.7+- 6.9 ppm/um (+0.2 sig_spec) curv  -3.1+- 5.4 shape-rms 0.78 err chi2/n(noise) 4.6 excess 33 ppm zr -2.3  --
+       cut8000_ramp  169.7 min  white    14409+- 18  dBIC     -0.3  early  0.3  r1  47.3 edge 0.08  | spec dOff    +16+- 11 slope   -1.6+- 7.6 ppm/um (-0.2 sig_spec) curv  -2.0+- 5.7 shape-rms 0.75 err chi2/n(noise) 0.5 excess 0 ppm zr -2.3  OK
+    cut10000_noramp  212.1 min  white    14397+- 13  dBIC     17.9  early  0.3  r1   nan edge  nan  | spec dOff     +0+-  0 slope   +0.0+- 0.0 ppm/um (+0.0 sig_spec) curv  +0.0+- 0.0 shape-rms 0.00 err chi2/n(noise) 0.0 excess 0 ppm zr -0.5  OK
+                    plateau vs previous cut (no ramp): mean change +18 ppm, |z|>2 in 7/20 bins, mean z +0.89; white z +3.71
+      cut10000_ramp  212.1 min  white    14405+- 19  dBIC     17.9  early  0.3  r1   5.0 edge 0.15  | spec dOff     +9+- 15 slope   +0.6+-10.2 ppm/um (+0.1 sig_spec) curv  -4.5+- 8.1 shape-rms 1.16 err chi2/n(noise) 1.1 excess 0 ppm zr -0.5  OK
+                    plateau vs previous cut (ramp): mean change -5 ppm, |z|>2 in 0/20 bins, mean z -0.15; white z -0.56
+    cut12000_noramp  254.5 min  white    14407+- 15  dBIC     17.4  early  0.2  r1   nan edge  nan  | spec dOff    +11+- 12 slope   +2.9+- 7.9 ppm/um (+0.3 sig_spec) curv  -1.1+- 6.3 shape-rms 0.89 err chi2/n(noise) 2.7 excess 33 ppm zr +0.0  OK
+                    plateau vs previous cut (no ramp): mean change +11 ppm, |z|>2 in 4/20 bins, mean z +0.34; white z +1.27
+      cut12000_ramp  254.5 min  white    14406+- 24  dBIC     17.4  early  0.2  r1 100.0 edge 0.16  | spec dOff    +13+- 21 slope   +5.9+-14.2 ppm/um (+0.7 sig_spec) curv  -6.0+-11.2 shape-rms 1.61 err chi2/n(noise) 1.0 excess 0 ppm zr +0.0  OK
+                    plateau vs previous cut (ramp): mean change +7 ppm, |z|>2 in 3/20 bins, mean z -0.02; white z +0.09
+  orbit refit at cut 0 ramp False: t0 +6 s, a 8.796, inc 86.67; spectrum moves offset +42 ppm, slope -0.2 ppm/um vs fixed orbit
+  orbit refit at cut 10000 ramp False: t0 +57 s, a 8.724, inc 86.68; spectrum moves offset +23 ppm, slope -0.3 ppm/um vs fixed orbit
+  orbit refit at cut 12000 ramp False: t0 +58 s, a 8.723, inc 86.68; spectrum moves offset +17 ppm, slope -0.3 ppm/um vs fixed orbit
+  admissible: ['cut114_ramp', 'cut944_ramp', 'cut1887_ramp', 'cut2000_ramp', 'cut3773_ramp', 'cut5659_ramp', 'cut6000_ramp', 'cut7545_ramp', 'cut8000_ramp', 'cut10000_noramp', 'cut10000_ramp', 'cut12000_noramp', 'cut12000_ramp']
+  spread over admissible: offset -2 to +16 ppm; slope -6.0 to +5.9 ppm/um; curvature -6.5 to +0.3 ppm/um^2; shape rms up to 1.61 err; spectrum's own slope error 8.4 ppm/um
+  spread over admissible, production ramp setting only (False): offset +0 to +11 ppm; slope +0.0 to +2.9 ppm/um
+
+===== WASP-107b: cadence 6.521 s, production cut 250 integrations (27.2 min), ramp True; science per-bin error median 56 ppm
+  white, cut 0: free-rate ramp r0 +4492 ppm, r1 149/day (e-fold 9.7 min), falls below 100 ppm after 37 min; BIC(ramp)-BIC(no ramp) -4141.1
+    10-min binned residuals, no ramp (ppm): [2380, 685, 221, -103, -159, -238, -202, -290, -264] late-bin sigma 164
+    10-min binned residuals, ramp    (ppm): [-72, 36, 199, 92, 107, 46, 82, -12, 6] late-bin sigma 58
+  white, cut 23: free-rate ramp r0 +3390 ppm, r1 122/day (e-fold 11.8 min), falls below 100 ppm after 42 min; BIC(ramp)-BIC(no ramp) -3162.6
+    10-min binned residuals, no ramp (ppm): [1930, 638, 184, -44, -151, -141, -211, -233, -246] late-bin sigma 144
+    10-min binned residuals, ramp    (ppm): [-37, -25, 69, 71, 57, 102, 41, 19, 1] late-bin sigma 56
+  fitter floor (least-squares control minus the science emcee spectrum): offset -1 ppm, slope +0.3 +- 0.3 ppm/um, rms 2 ppm
+  treatment table (white: depth ppm, BIC ramp-no ramp at that cut, first-3-bin max |resid|/sigma, r1)
+        cut0_noramp    0.0 min  white    20569+- 18  dBIC  -4026.0  early 45.6  r1   nan edge  nan  | spec dOff   +106+-  9 slope   +0.8+- 6.1 ppm/um (+0.1 sig_spec) curv  +4.1+- 4.9 shape-rms 0.66 err chi2/n(noise) 15.9 excess 108 ppm zr +6.8  --
+          cut0_ramp    0.0 min  white    20475+- 11  dBIC  -4026.0  early  5.0  r1 100.0 edge 1.00  | spec dOff     -9+-  7 slope   -1.8+- 4.5 ppm/um (-0.2 sig_spec) curv  -8.4+- 3.2 shape-rms 0.49 err chi2/n(noise) 1.5 excess 12 ppm zr +6.8  --
+       cut23_noramp    2.5 min  white    20557+- 16  dBIC  -3129.9  early 35.9  r1   nan edge  nan  | spec dOff    +96+-  9 slope   +5.3+- 6.0 ppm/um (+0.6 sig_spec) curv  +3.6+- 4.8 shape-rms 0.66 err chi2/n(noise) 14.0 excess 101 ppm zr +7.0  --
+         cut23_ramp    2.5 min  white    20479+- 11  dBIC  -3129.9  early  2.5  r1 100.0 edge 1.00  | spec dOff     -3+-  6 slope   -2.3+- 3.8 ppm/um (-0.3 sig_spec) curv  -4.2+- 3.1 shape-rms 0.42 err chi2/n(noise) 0.7 excess 0 ppm zr +7.0  --
+      cut185_noramp   20.1 min  white    20509+- 12  dBIC   -312.4  early 10.4  r1   nan edge  nan  | spec dOff    +50+-  8 slope  +10.2+- 5.2 ppm/um (+1.2 sig_spec) curv  +5.0+- 4.1 shape-rms 0.63 err chi2/n(noise) 4.5 excess 57 ppm zr +14.2  --
+        cut185_ramp   20.1 min  white    20473+- 12  dBIC   -312.4  early  1.3  r1  63.8 edge 0.00  | spec dOff     -5+-  4 slope   -2.6+- 2.6 ppm/um (-0.3 sig_spec) curv  -0.4+- 2.2 shape-rms 0.26 err chi2/n(noise) 0.4 excess 0 ppm zr +14.2  OK
+      cut250_noramp   27.2 min  white    20500+- 11  dBIC   -140.6  early  6.2  r1   nan edge  nan  | spec dOff    +41+-  8 slope   +8.7+- 5.1 ppm/um (+1.0 sig_spec) curv  +5.6+- 3.9 shape-rms 0.60 err chi2/n(noise) 3.8 excess 51 ppm zr +6.4  --
+        cut250_ramp   27.2 min  white    20470+- 12  dBIC   -140.6  early  0.8  r1  54.9 edge 0.00  | spec dOff     +0+-  0 slope   +0.0+- 0.0 ppm/um (+0.0 sig_spec) curv  +0.0+- 0.0 shape-rms 0.00 err chi2/n(noise) 0.0 excess 0 ppm zr +6.4  OK
+      cut369_noramp   40.1 min  white    20492+- 11  dBIC    -43.2  early  3.4  r1   nan edge  nan  | spec dOff    +30+-  8 slope   +4.8+- 5.5 ppm/um (+0.6 sig_spec) curv  +5.2+- 4.4 shape-rms 0.51 err chi2/n(noise) 1.5 excess 28 ppm zr +3.6  --
+        cut369_ramp   40.1 min  white    20468+- 13  dBIC    -43.2  early  0.8  r1  47.3 edge 0.01  | spec dOff     +1+-  4 slope   +2.8+- 2.9 ppm/um (+0.3 sig_spec) curv  -2.3+- 2.1 shape-rms 0.29 err chi2/n(noise) 0.8 excess 0 ppm zr +3.6  OK
+      cut737_noramp   80.1 min  white    20478+- 11  dBIC      5.6  early  2.0  r1   nan edge  nan  | spec dOff    +14+- 12 slope   +1.2+- 7.1 ppm/um (+0.1 sig_spec) curv  +1.3+- 5.2 shape-rms 0.31 err chi2/n(noise) 0.3 excess 0 ppm zr +2.3  --
+                    plateau vs previous cut (no ramp): mean change -18 ppm, |z|>2 in 2/20 bins, mean z -1.00; white z -3.99
+        cut737_ramp   80.1 min  white    20467+- 12  dBIC      5.6  early  0.6  r1 100.0 edge 0.30  | spec dOff     +5+-  8 slope  +10.1+- 5.5 ppm/um (+1.2 sig_spec) curv  -3.7+- 4.4 shape-rms 0.66 err chi2/n(noise) 1.5 excess 9 ppm zr +2.3  OK
+                    plateau vs previous cut (ramp): mean change +1 ppm, |z|>2 in 1/20 bins, mean z -0.03; white z -0.23
+     cut1105_noramp  120.1 min  white    20469+- 12  dBIC     15.0  early  1.4  r1   nan edge  nan  | spec dOff     +9+- 17 slope   +4.1+-11.8 ppm/um (+0.5 sig_spec) curv  -3.4+- 9.0 shape-rms 0.26 err chi2/n(noise) 0.0 excess 0 ppm zr -0.7  OK
+                    plateau vs previous cut (no ramp): mean change -9 ppm, |z|>2 in 5/20 bins, mean z -0.53; white z -2.20
+       cut1105_ramp  120.1 min  white    20477+- 16  dBIC     15.0  early  1.2  r1  35.0 edge 0.13  | spec dOff    +29+- 12 slope  +21.4+- 8.2 ppm/um (+2.4 sig_spec) curv  +2.4+- 6.6 shape-rms 1.04 err chi2/n(noise) 1.5 excess 47 ppm zr -0.7  OK
+                    plateau vs previous cut (ramp): mean change +25 ppm, |z|>2 in 0/20 bins, mean z +0.48; white z +1.07
+     cut1473_noramp  160.1 min  white    20477+- 13  dBIC     15.6  early  0.4  r1   nan edge  nan  | spec dOff    +18+- 25 slope   +8.4+-17.6 ppm/um (+1.0 sig_spec) curv  +0.1+-13.7 shape-rms 0.78 err chi2/n(noise) 0.2 excess 0 ppm zr -0.1  OK
+                    plateau vs previous cut (no ramp): mean change +9 ppm, |z|>2 in 4/20 bins, mean z +0.28; white z +1.26
+       cut1473_ramp  160.1 min  white    20478+- 21  dBIC     15.6  early  0.5  r1   5.0 edge 0.15  | spec dOff    +21+- 22 slope  +14.4+-15.0 ppm/um (+1.6 sig_spec) curv +22.8+-10.9 shape-rms 1.67 err chi2/n(noise) 1.3 excess 53 ppm zr -0.1  OK
+                    plateau vs previous cut (ramp): mean change -3 ppm, |z|>2 in 2/20 bins, mean z -0.07; white z +0.06
+  orbit refit at cut 0 ramp True: t0 -0 s, a 18.014, inc 89.54; spectrum moves offset +0 ppm, slope +0.0 ppm/um vs fixed orbit
+  orbit refit at cut 250 ramp True: t0 -0 s, a 18.017, inc 89.54; spectrum moves offset +0 ppm, slope -0.0 ppm/um vs fixed orbit
+  orbit refit at cut 1473 ramp False: t0 -0 s, a 18.013, inc 89.54; spectrum moves offset +1 ppm, slope -0.0 ppm/um vs fixed orbit
+  orbit refit at cut 1473 ramp True: t0 -0 s, a 18.017, inc 89.54; spectrum moves offset +1 ppm, slope +0.1 ppm/um vs fixed orbit
+  admissible: ['cut185_ramp', 'cut250_ramp', 'cut369_ramp', 'cut737_ramp', 'cut1105_noramp', 'cut1105_ramp', 'cut1473_noramp', 'cut1473_ramp']
+  spread over admissible: offset -5 to +29 ppm; slope -2.6 to +21.4 ppm/um; curvature -3.7 to +22.8 ppm/um^2; shape rms up to 1.67 err; spectrum's own slope error 8.7 ppm/um
+  spread over admissible, production ramp setting only (True): offset -5 to +29 ppm; slope -2.6 to +21.4 ppm/um
+
+===== WASP-39b: cadence 16.065 s, production cut 9 integrations (2.4 min), ramp True; science per-bin error median 161 ppm
+  white, cut 0: free-rate ramp r0 +3989 ppm, r1 25/day (e-fold 58.5 min), falls below 100 ppm after 216 min; BIC(ramp)-BIC(no ramp) -1296.6
+    10-min binned residuals, no ramp (ppm): [2106, 1579, 998, 426, 417, 57, -70, -180, -328] late-bin sigma 356
+    10-min binned residuals, ramp    (ppm): [91, 98, -40, -245, 45, -69, 6, 56, 39] late-bin sigma 89
+  white, cut 9: free-rate ramp r0 +3922 ppm, r1 30/day (e-fold 47.9 min), falls below 100 ppm after 176 min; BIC(ramp)-BIC(no ramp) -1346.2
+    10-min binned residuals, no ramp (ppm): [2225, 1534, 922, 383, 358, -6, -50, -204, -302] late-bin sigma 346
+    10-min binned residuals, ramp    (ppm): [75, 17, -90, -226, 68, -47, 107, 103, 123] late-bin sigma 86
+  fitter floor (least-squares control minus the science emcee spectrum): offset -17 ppm, slope -8.5 +- 2.8 ppm/um, rms 23 ppm
+  treatment table (white: depth ppm, BIC ramp-no ramp at that cut, first-3-bin max |resid|/sigma, r1)
+        cut0_noramp    0.0 min  white    21521+- 41  dBIC  -1298.1  early 23.7  r1   nan edge  nan  | spec dOff   +396+- 41 slope  +18.1+-25.3 ppm/um (+0.8 sig_spec) curv -43.3+-16.9 shape-rms 1.04 err chi2/n(noise) 118.2 excess 403 ppm zr +20.1  --
+          cut0_ramp    0.0 min  white    21105+- 35  dBIC  -1298.1  early  1.0  r1  26.0 edge 0.00  | spec dOff    -14+- 10 slope   +5.8+- 5.4 ppm/um (+0.2 sig_spec) curv +11.7+- 4.2 shape-rms 0.23 err chi2/n(noise) 1.7 excess 18 ppm zr +20.1  OK
+        cut9_noramp    2.4 min  white    21516+- 40  dBIC  -1346.3  early 25.7  r1   nan edge  nan  | spec dOff   +396+- 41 slope  +24.5+-25.2 ppm/um (+1.0 sig_spec) curv -44.0+-16.6 shape-rms 1.05 err chi2/n(noise) 8831.4 excess 404 ppm zr +15.5  --
+          cut9_ramp    2.4 min  white    21140+- 32  dBIC  -1346.3  early  1.0  r1  30.2 edge 0.00  | spec dOff     +0+-  0 slope   +0.0+- 0.0 ppm/um (+0.0 sig_spec) curv  +0.0+- 0.0 shape-rms 0.00 err chi2/n(noise) 0.0 excess 0 ppm zr +15.5  OK
+       cut75_noramp   20.1 min  white    21438+- 33  dBIC   -676.2  early 15.3  r1   nan edge  nan  | spec dOff   +331+- 40 slope  +49.0+-24.6 ppm/um (+2.1 sig_spec) curv -46.0+-15.8 shape-rms 1.10 err chi2/n(noise) 11.5 excess 333 ppm zr +16.1  --
+         cut75_ramp   20.1 min  white    21107+- 39  dBIC   -676.2  early  1.9  r1  26.0 edge 0.00  | spec dOff    -12+- 17 slope  +14.7+-10.5 ppm/um (+0.6 sig_spec) curv -15.9+- 8.0 shape-rms 0.45 err chi2/n(noise) 0.9 excess 0 ppm zr +16.1  OK
+      cut150_noramp   40.2 min  white    21376+- 31  dBIC   -340.7  early 10.3  r1   nan edge  nan  | spec dOff   +276+- 36 slope  +60.1+-23.5 ppm/um (+2.6 sig_spec) curv -40.1+-17.6 shape-rms 1.07 err chi2/n(noise) 6.1 excess 267 ppm zr +9.1  --
+        cut150_ramp   40.2 min  white    21115+- 42  dBIC   -340.7  early  0.7  r1  30.2 edge 0.00  | spec dOff     -5+- 25 slope  +21.8+-15.0 ppm/um (+0.9 sig_spec) curv -28.3+-10.9 shape-rms 0.64 err chi2/n(noise) 1.8 excess 29 ppm zr +9.1  OK
+      cut299_noramp   80.1 min  white    21272+- 29  dBIC    -50.4  early  4.8  r1   nan edge  nan  | spec dOff   +168+- 38 slope  +56.6+-24.6 ppm/um (+2.4 sig_spec) curv -36.5+-18.1 shape-rms 0.98 err chi2/n(noise) 1.7 excess 138 ppm zr +3.3  --
+                    plateau vs previous cut (no ramp): mean change -108 ppm, |z|>2 in 14/20 bins, mean z -2.83; white z -9.72
+        cut299_ramp   80.1 min  white    21159+- 45  dBIC    -50.4  early  1.3  r1  47.3 edge 0.02  | spec dOff     +1+- 27 slope  +15.7+-16.8 ppm/um (+0.7 sig_spec) curv -28.7+-11.7 shape-rms 0.70 err chi2/n(noise) 1.4 excess 0 ppm zr +3.3  OK
+                    plateau vs previous cut (ramp): mean change +9 ppm, |z|>2 in 0/20 bins, mean z +0.17; white z +2.91
+      cut449_noramp  120.2 min  white    21207+- 30  dBIC      8.6  early  2.0  r1   nan edge  nan  | spec dOff    +98+- 53 slope  +41.9+-33.4 ppm/um (+1.8 sig_spec) curv -39.2+-25.2 shape-rms 0.87 err chi2/n(noise) 0.6 excess 0 ppm zr +1.7  --
+                    plateau vs previous cut (no ramp): mean change -71 ppm, |z|>2 in 9/20 bins, mean z -1.53; white z -6.70
+        cut449_ramp  120.2 min  white    21148+- 46  dBIC      8.6  early  0.6  r1  63.8 edge 0.14  | spec dOff    +12+- 39 slope  +17.0+-24.0 ppm/um (+0.7 sig_spec) curv -15.4+-18.5 shape-rms 0.99 err chi2/n(noise) 1.2 excess 0 ppm zr +1.7  OK
+                    plateau vs previous cut (ramp): mean change +13 ppm, |z|>2 in 0/20 bins, mean z +0.01; white z -0.71
+      cut598_noramp  160.1 min  white    21177+- 35  dBIC     13.4  early  2.2  r1   nan edge  nan  | spec dOff    +70+- 80 slope  +50.8+-52.9 ppm/um (+2.2 sig_spec) curv -20.8+-39.5 shape-rms 0.93 err chi2/n(noise) 0.2 excess 0 ppm zr +0.6  OK
+                    plateau vs previous cut (no ramp): mean change -23 ppm, |z|>2 in 4/20 bins, mean z -0.43; white z -1.76
+        cut598_ramp  160.1 min  white    21152+- 56  dBIC     13.4  early  2.2  r1 100.0 edge 0.17  | spec dOff     -7+- 70 slope  -31.8+-42.7 ppm/um (-1.4 sig_spec) curv -17.3+-33.2 shape-rms 1.76 err chi2/n(noise) 1.3 excess 75 ppm zr +0.6  OK
+                    plateau vs previous cut (ramp): mean change -20 ppm, |z|>2 in 2/20 bins, mean z -0.01; white z +0.12
+  orbit refit at cut 0 ramp True: t0 +0 s, a 11.373, inc 87.73; spectrum moves offset -3 ppm, slope -0.4 ppm/um vs fixed orbit
+  orbit refit at cut 9 ramp True: t0 -0 s, a 11.365, inc 87.73; spectrum moves offset -0 ppm, slope -0.0 ppm/um vs fixed orbit
+  orbit refit at cut 598 ramp False: t0 +0 s, a 11.361, inc 87.72; spectrum moves offset +1 ppm, slope -0.0 ppm/um vs fixed orbit
+  orbit refit at cut 598 ramp True: t0 +1 s, a 11.368, inc 87.73; spectrum moves offset -9 ppm, slope +0.5 ppm/um vs fixed orbit
+  admissible: ['cut0_ramp', 'cut9_ramp', 'cut75_ramp', 'cut150_ramp', 'cut299_ramp', 'cut449_ramp', 'cut598_noramp', 'cut598_ramp']
+  spread over admissible: offset -14 to +70 ppm; slope -31.8 to +50.8 ppm/um; curvature -28.7 to +11.7 ppm/um^2; shape rms up to 1.76 err; spectrum's own slope error 23.4 ppm/um
+  spread over admissible, production ramp setting only (True): offset -14 to +12 ppm; slope -31.8 to +21.8 ppm/um
+
+===== WASP-80b: cadence 4.771 s, production cut 800 integrations (63.6 min), ramp True; science per-bin error median 79 ppm
+  white, cut 0: free-rate ramp r0 +2251 ppm, r1 82/day (e-fold 17.6 min), falls below 100 ppm after 55 min; BIC(ramp)-BIC(no ramp) -2080.0
+    10-min binned residuals, no ramp (ppm): [1338, 448, 104, 48, -73, -220, -227, -203, -253] late-bin sigma 160
+    10-min binned residuals, ramp    (ppm): [46, -121, -59, 109, 107, 20, 41, 74, 22] late-bin sigma 43
+  white, cut 31: free-rate ramp r0 +1986 ppm, r1 82/day (e-fold 17.6 min), falls below 100 ppm after 53 min; BIC(ramp)-BIC(no ramp) -1770.4
+    10-min binned residuals, no ramp (ppm): [1142, 367, 146, 67, -50, -219, -203, -161, -250] late-bin sigma 147
+    10-min binned residuals, ramp    (ppm): [1, -130, 8, 126, 113, -2, 38, 87, -4] late-bin sigma 45
+  fitter floor (least-squares control minus the science emcee spectrum): offset +0 ppm, slope +0.4 +- 0.7 ppm/um, rms 5 ppm
+  treatment table (white: depth ppm, BIC ramp-no ramp at that cut, first-3-bin max |resid|/sigma, r1)
+        cut0_noramp    0.0 min  white    29470+- 20  dBIC  -2079.5  early 29.8  r1   nan edge  nan  | spec dOff   +168+- 18 slope  -41.8+-12.0 ppm/um (-3.3 sig_spec) curv  -4.3+- 9.5 shape-rms 1.15 err chi2/n(noise) 17.3 excess 184 ppm zr +10.4  --
+          cut0_ramp    0.0 min  white    29343+- 16  dBIC  -2079.5  early  2.4  r1  86.1 edge 0.00  | spec dOff    +30+- 14 slope  -24.8+- 9.8 ppm/um (-1.9 sig_spec) curv  +2.5+- 7.7 shape-rms 0.84 err chi2/n(noise) 2.8 excess 55 ppm zr +10.4  OK
+       cut31_noramp    2.5 min  white    29458+- 19  dBIC  -1770.6  early 24.5  r1   nan edge  nan  | spec dOff   +159+- 18 slope  -37.2+-11.9 ppm/um (-2.9 sig_spec) curv  -1.5+- 9.4 shape-rms 1.09 err chi2/n(noise) 14.5 excess 172 ppm zr +10.8  --
+         cut31_ramp    2.5 min  white    29343+- 16  dBIC  -1770.6  early  2.5  r1  86.1 edge 0.01  | spec dOff    +31+- 15 slope  -28.7+- 9.9 ppm/um (-2.2 sig_spec) curv  +3.2+- 7.9 shape-rms 0.89 err chi2/n(noise) 3.0 excess 61 ppm zr +10.8  OK
+      cut252_noramp   20.0 min  white    29398+- 16  dBIC   -338.4  early  9.5  r1   nan edge  nan  | spec dOff   +106+- 17 slope  -21.2+-11.8 ppm/um (-1.7 sig_spec) curv  +3.4+- 9.4 shape-rms 0.95 err chi2/n(noise) 5.7 excess 117 ppm zr +9.9  --
+                    plateau vs previous cut (no ramp): mean change -51 ppm, |z|>2 in 14/20 bins, mean z -3.37; white z -5.66
+        cut252_ramp   20.0 min  white    29278+- 20  dBIC   -338.4  early  1.3  r1  35.0 edge 0.00  | spec dOff     -3+-  9 slope   +3.5+- 5.6 ppm/um (+0.3 sig_spec) curv  -5.3+- 4.7 shape-rms 0.42 err chi2/n(noise) 0.7 excess 0 ppm zr +9.9  OK
+                    plateau vs previous cut (ramp): mean change -38 ppm, |z|>2 in 4/20 bins, mean z -1.05; white z -5.44
+      cut504_noramp   40.1 min  white    29364+- 15  dBIC    -97.3  early  6.4  r1   nan edge  nan  | spec dOff    +74+- 16 slope  -18.8+-11.2 ppm/um (-1.5 sig_spec) curv  +4.2+- 8.8 shape-rms 0.89 err chi2/n(noise) 4.0 excess 86 ppm zr +5.2  --
+                    plateau vs previous cut (no ramp): mean change -32 ppm, |z|>2 in 9/20 bins, mean z -2.02; white z -8.02
+        cut504_ramp   40.1 min  white    29290+- 21  dBIC    -97.3  early  1.5  r1  40.7 edge 0.00  | spec dOff     +2+-  8 slope   +0.5+- 5.0 ppm/um (+0.0 sig_spec) curv  -3.7+- 3.9 shape-rms 0.33 err chi2/n(noise) 0.6 excess 0 ppm zr +5.2  OK
+                    plateau vs previous cut (ramp): mean change +6 ppm, |z|>2 in 0/20 bins, mean z +0.27; white z +1.94
+      cut800_noramp   63.6 min  white    29338+- 15  dBIC    -18.0  early  1.0  r1   nan edge  nan  | spec dOff    +52+- 15 slope  -12.8+-10.4 ppm/um (-1.0 sig_spec) curv  -0.3+- 8.3 shape-rms 0.80 err chi2/n(noise) 2.7 excess 65 ppm zr +3.6  --
+                    plateau vs previous cut (no ramp): mean change -23 ppm, |z|>2 in 5/20 bins, mean z -1.26; white z -5.35
+        cut800_ramp   63.6 min  white    29287+- 21  dBIC    -18.0  early  0.5  r1  47.3 edge 0.02  | spec dOff     +0+-  0 slope   +0.0+- 0.0 ppm/um (+0.0 sig_spec) curv  +0.0+- 0.0 shape-rms 0.00 err chi2/n(noise) 0.0 excess 0 ppm zr +3.6  OK
+                    plateau vs previous cut (ramp): mean change +2 ppm, |z|>2 in 1/20 bins, mean z -0.08; white z -0.46
+     cut1007_noramp   80.1 min  white    29323+- 16  dBIC     -3.2  early  2.2  r1   nan edge  nan  | spec dOff    +36+- 18 slope  -10.0+-11.5 ppm/um (-0.8 sig_spec) curv  +1.4+- 9.5 shape-rms 0.70 err chi2/n(noise) 1.0 excess 0 ppm zr +3.4  --
+                    plateau vs previous cut (no ramp): mean change -13 ppm, |z|>2 in 4/20 bins, mean z -0.90; white z -3.85
+       cut1007_ramp   80.1 min  white    29286+- 19  dBIC     -3.2  early  0.5  r1 100.0 edge 0.31  | spec dOff     +2+- 10 slope   +2.3+- 6.4 ppm/um (+0.2 sig_spec) curv  -1.9+- 5.2 shape-rms 0.48 err chi2/n(noise) 2.2 excess 0 ppm zr +3.4  OK
+                    plateau vs previous cut (ramp): mean change +2 ppm, |z|>2 in 2/20 bins, mean z -0.17; white z -0.12
+  orbit refit at cut 0 ramp True: t0 -1 s, a 12.573, inc 88.86; spectrum moves offset +0 ppm, slope +0.4 ppm/um vs fixed orbit
+  orbit refit at cut 800 ramp True: t0 +0 s, a 12.585, inc 88.88; spectrum moves offset +0 ppm, slope -0.0 ppm/um vs fixed orbit
+  orbit refit at cut 1007 ramp False: t0 -0 s, a 12.578, inc 88.87; spectrum moves offset -0 ppm, slope -0.1 ppm/um vs fixed orbit
+  orbit refit at cut 1007 ramp True: t0 +0 s, a 12.584, inc 88.88; spectrum moves offset +0 ppm, slope -0.0 ppm/um vs fixed orbit
+  admissible: ['cut0_ramp', 'cut31_ramp', 'cut252_ramp', 'cut504_ramp', 'cut800_ramp', 'cut1007_ramp']
+  spread over admissible: offset -3 to +31 ppm; slope -28.7 to +3.5 ppm/um; curvature -5.3 to +3.2 ppm/um^2; shape rms up to 0.89 err; spectrum's own slope error 12.8 ppm/um
+  spread over admissible, production ramp setting only (True): offset -3 to +31 ppm; slope -28.7 to +3.5 ppm/um
