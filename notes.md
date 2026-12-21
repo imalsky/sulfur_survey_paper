@@ -1769,6 +1769,35 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: the slope against CASCADe is a difference of the start-of-visit model, inferred from the same group's
     WASP-107b recipe, not stated for this visit; no error found in either reduction. It fails against both
     references on the median, so it goes to the maintainer (`todo.md`).
+- **A common depth shift of NIRCam and SOSS against published reductions** [M,
+  `records/reduction_checks/shared_shift/` (`survey_after_recipe.py` and `.log`, `white.py` and `.log`,
+  `w39_soss.py`, `soss_bgform.py`, `hd209_kappa.log`); the per-visit refits with each paper's orbit and limb
+  darkening are in `records/reduction_checks/depth_offsets/` (`all_visits.csv`, `round2/`)]. Before those refits,
+  NIRCam and SOSS order 1 sit 30 and 16 ppm shallower than the papers on average (inverse-variance means; reduced
+  chi-square 209 and 140 about them, so no single shift fits). After them, the residuals by mode are NIRCam -3.6 +-
+  4.9 ppm (11 detectors, 7 negative, rms 18), SOSS +1.5 +- 7.8 (5, rms 19), NIRSpec +3.3 +- 1.5 (10, rms 7), the
+  errors scaled by the scatter. WASP-96b SOSS order 1 (-24.3 before) goes to +20.0 with the published orbit alone
+  (inclination 85.343 against our 85.365), an outside review's refit [E]; that visit's 1.27-1.75 um bins sit about
+  35 ppm below the rest either way, the band where a field star's first order falls (`extensive_methods.md` "Companions and field stars of
+  the 15 hosts screened", WASP-96), which the paper removes and we do not.
+  - Three light-curve-level comparisons (one fit for both reductions, error from the white residuals): HD 209458b
+    F444W against the second Eureka! reduction (Zenodo 22896242) -19.8 +- 5.1 ppm, -16.6 +- 6.9 with a quadratic
+    baseline; HD 209458b F322W2 -13.8 +- 7.0 and -1.3 +- 9.2 (a baseline-curvature difference, not transit-shaped);
+    WASP-39b SOSS order 1 against the ERS box -23.9 +- 6.8 and -14.2 +- 9.0, with -68.7 +- 19.4 ppm in the faintest
+    flux quartile (2.07-2.80 um) and -6 to -11 in the others. Our two exoTEDRF passes differ by +1.1 +- 1.1 ppm.
+  - Background, HD 209458b: our fitted background is 1.06 % (F444W) and 1.48 % (F322W2) of the aperture flux and
+    transits at 0.94 and 0.997 of the star's depth; adding all of it back moves the depths -10.4 and -0.7 ppm, so no
+    plausible background error makes -20. On WASP-39b SOSS an additive term fits the faint-end pattern better than
+    a constant (chi-square 126.9 against 132.6, 107 dof); read as background it is 1.07 +- 0.31 % of our own [E].
+  - Verdict: no common shift. The survey-wide means are consistent with zero once each paper's orbit and limb
+    darkening are used; what remains is per visit, of both signs, at 15-20 ppm. The free detector offsets of the
+    retrieval absorb a constant per detector in any case. Open per visit: HD 209458b F444W (-17 to -20 ppm against
+    an independent reduction) and WASP-39b SOSS (a faint-end additive term).
+  - Corrected in `survey_after_recipe.py`: WASP-107b F444W was entered as +29.0, the recipe's change; its residual is
+    +44.7 (linear recipe) or -26.4 (quadratic) [M, `depth_offsets/nircam/out/w107_f444w.log`]. Superseded lines in
+    the logs: in `hd209_kappa.log` the "kappa ... e-3" line is the absolute depth change (-17 ppm); in
+    `ratio_time.log` the "depth-equivalent" values lack the depth factor; in `hd209_flux.log` the blue/red halves
+    and the "predicted -8.3 ppm".
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
   `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4

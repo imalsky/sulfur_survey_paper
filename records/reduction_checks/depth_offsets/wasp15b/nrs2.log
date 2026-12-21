@@ -1,0 +1,16 @@
+WASP-15b nrs2: 30 bins; table offset -71.8; model residual max 3.06e-13; recovered rp^2 - their table: max 0.00 ppm
+  pass-bar reference minus their .dat: max 0.00 ppm
+  our orbit a 7.5583 inc 86.2559 t0 60336.166424; theirs {'t0': 60336.166484176654, 'per': 3.7520997, 'a': 7.545291555281626, 'inc': 86.21717256981422}
+  LD ours-theirs median du1 +0.0121 du2 +0.0103; their u2 range 0.084-0.099
+  rung                                     offset vs table (ppm)   change vs rung 1 (ppm)
+  0 production emcee                          -71.8 +-  6.1           +1.1 +-  0.2
+  1 ours: our orbit, our LD                   -72.9 +-  6.1           +0.0 +-  0.0
+  2 ours: their orbit, our LD                 -68.3 +-  6.1           +4.6 +-  0.0
+  3 ours: our orbit, their LD                 -55.2 +-  6.4          +17.7 +-  0.7
+  4 ours: their orbit, their LD               -50.8 +-  6.4          +22.1 +-  0.7
+  T1 their LCs: their orbit, their LD          +0.7 +-  0.3          +73.6 +-  6.0
+  T2 their LCs: our orbit, our LD             -21.6 +-  0.7          +51.3 +-  6.3
+  6 ours: their orbit+LD, last 165 ints cut    -27.1 +- 22.2          +45.7 +- 19.8
+  T3 their LCs: their orbit+LD, last 165 ints cut    -42.4 +- 24.7          +30.4 +- 23.0
+  with the last 165 integrations cut on both, ours minus theirs (same recipe): +15.3 +- 8.4 ppm
+  median per-bin (production - pub) -73.9 ppm

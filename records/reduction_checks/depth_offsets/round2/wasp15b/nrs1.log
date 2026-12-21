@@ -1,0 +1,33 @@
+WASP-15b nrs1: 30 bins, 685 integrations; max |t_theirs - t_ours| 0.0 s
+  transit integrations 205-535
+  1. their/ours - 1 (ppm), channel-weighted; per window mean +- error of the channel mean:
+     pre (0-first-1)        median     +8.2 +-   4.9   mean     +9.5 +-   5.1
+     in transit             median    +16.3 +-   6.8   mean    +19.1 +-   6.8
+     post (last+1-684)      median    +26.8 +-   7.1   mean    +82.3 +-   8.5
+     post minus pre: +18.7 +- 4.7 ppm (errors_found item 1 predicts +53 +- 4 NRS1, +148 +- 15 NRS2)
+     ints   0- 99: channel-median ratio, window mean    +0.9 ppm (sd/sqrt(n) 2.7)
+     ints 100-204: channel-median ratio, window mean    +8.8 ppm (sd/sqrt(n) 2.5)
+     ints 205-369: channel-median ratio, window mean    +8.0 ppm (sd/sqrt(n) 2.0)
+     ints 370-535: channel-median ratio, window mean   +17.5 ppm (sd/sqrt(n) 1.7)
+     ints 536-599: channel-median ratio, window mean   +20.9 ppm (sd/sqrt(n) 3.6)
+     ints 600-684: channel-median ratio, window mean   +23.0 ppm (sd/sqrt(n) 2.8)
+  2. their published residuals: fraction beyond +3 / -3 robust sigma (per channel), mean over channels:
+     ints 0-519     +3: 0.096 %   -3: 0.096 %   mean residual -4.1 ppm   skew -0.015
+     ints 520-684   +3: 0.566 %   -3: 0.101 %   mean residual +13.9 ppm   skew +0.267
+     pre-transit    +3: 0.098 %   -3: 0.114 %   mean residual -5.4 ppm   skew -0.050
+     in-transit     +3: 0.121 %   -3: 0.101 %   mean residual -1.1 ppm   skew +0.022
+     post-transit   +3: 0.559 %   -3: 0.067 %   mean residual +11.1 ppm   skew +0.263
+     mean-based post minus pre: +72.8 +- 6.8 ppm
+  3. depth changes (pass-bar weighted, ppm):
+     their LCs + free step at 520, minus T1             -68.4 +- 14.9
+     their LCs / measured ratio step, minus T1           -9.7 +-  2.4
+     ours + free step at 520, minus ours (rung 4)       -36.3 +- 15.7
+     ours (rung 4) minus T1  [the remainder]            -29.0 +-  3.7
+     ours (rung 4) minus their LCs / ratio step         -19.3 +-  3.9
+     their LCs / mean ratio step after egress, minus T1   -36.0 +-  3.3
+     ours (rung 4) minus their LCs / mean ratio step     +7.0 +-  4.3
+     ours + step minus their LCs + step                  +3.1 +-  6.9
+   k=None: clipped theirs 0 (ints 0-519) / 0 (520-684); ours 0; mean post-transit brightness theirs-ours (pre-normalised) +78.3 +- 9.0 ppm; theirs moves +0.0 +- 0.0, ours +0.0 +- 0.0; ours minus theirs -29.0 +- 3.7
+   k=5: clipped theirs 29 (ints 0-519) / 1 (520-684); ours 0; mean post-transit brightness theirs-ours (pre-normalised) +77.1 +- 8.2 ppm; theirs moves -0.1 +- 0.3, ours +0.0 +- 0.0; ours minus theirs -28.9 +- 3.7
+   k=4: clipped theirs 29 (ints 0-519) / 4 (520-684); ours 4; mean post-transit brightness theirs-ours (pre-normalised) +74.5 +- 7.0 ppm; theirs moves -0.8 +- 0.7, ours -0.4 +- 0.3; ours minus theirs -28.7 +- 3.6
+   k=3: clipped theirs 57 (ints 0-519) / 58 (520-684); ours 69; mean post-transit brightness theirs-ours (pre-normalised) +57.7 +- 5.8 ppm; theirs moves -7.6 +- 1.9, ours -0.0 +- 1.5; ours minus theirs -21.4 +- 4.2

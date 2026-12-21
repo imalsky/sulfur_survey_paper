@@ -1,0 +1,16 @@
+WASP-39b nrs2: 29 bins; table offset -69.4 ppm; funcs ['batman_tr', 'polynomial', 'step']; steps [59791.12067872683]; clip [(270, 273)]
+  our orbit  a 11.4336 inc 87.8169 t0 59791.112126
+  Carter     a 11.3905 inc 87.7369 t0 59791.112068
+  LD ours-Carter median du1 +0.0028 du2 +0.0073
+  rung                                             offset vs table (ppm)   change vs rung 1 (ppm)
+  0 production emcee                                  -69.4 +-  5.8           -0.8 +-  0.4
+  1 ours: our orbit, our LD                           -68.6 +-  5.9           +0.0 +-  0.0
+  2 ours: Carter orbit, our LD                        -10.5 +-  5.8          +58.1 +-  0.3
+  3 ours: our orbit, Carter LD                        -49.6 +-  5.9          +19.0 +-  1.0
+  4 ours: Carter orbit, Carter LD                      +7.9 +-  5.9          +76.5 +-  1.1
+  5 ours: Carter orbit+LD, no step, no clip          -348.8 +-  8.7         -280.2 +-  7.2
+  T1 record LCs: Carter orbit, Carter LD             -272.8 +-  5.2         -204.2 +-  7.4
+  T2 record LCs: our orbit, our LD                   -340.5 +-  5.4         -271.9 +-  7.4
+  T3 record LCs: our orbit+LD, our step               -83.3 +-  2.6          -14.7 +-  6.0
+  T4 record LCs: Carter orbit+LD, our step             -8.3 +-  2.0          +60.3 +-  5.9
+  median per-bin (production - pub) -70.7 ppm
