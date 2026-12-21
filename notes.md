@@ -416,6 +416,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **A forked nautilus with spreading.** the stock package needs 62 % more calls, but the fork biases lnZ about 0.02
   low and overstates n_eff [M]. Not
   adopted: the stock package. Record: same.
+  - The same idea replayed from the saved points of three finished runs, 400 replays each, one shell a batch against
+    three (WASP-15b, HD 189733b, WASP-39b) [M]: batches 27 to 15, 33 to 12, 77 to 47; lnZ bias -0.007 to -0.016,
+    -0.001 to -0.006, -0.019 to -0.028; true n_eff 2356 to 2072, 4874 to 2702, 2952 to 2865, with about 3000
+    reported. Fewer batches, but more bias and a lower true n_eff, as with the fork. Not pursued.
 - **Live points 1000, 2000, 3000.** A narrow peak under about 1 % of a prior width was missed at all three [M]. 1000
   adopted. Record: `extensive_methods.md` "Sampler and warm starts".
 - **n_eff 5000.** Interim specs. Final runs stop at 3000, the low edge of 142 published posteriors [M]. Commit
