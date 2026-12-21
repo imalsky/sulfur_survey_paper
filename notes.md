@@ -312,12 +312,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     NRS2 PC3, -0.74) moves the depth -8 and -1 ppm. The -69 and -109 ppm once read from NRS1 PC2 and PC3 were one
     integration's NaN-filled DO_NOT_USE pixels (97-99 % of their power); with that integration masked they move the
     depth -2.6 and -3.4 ppm, and exoTEDRF's full-frame PCA gives y drift (NRS1 PC2, PC3) and trace width (NRS2 PC2),
-    each moving the depth at most 8 ppm [M, `scratch/wasp96b_gap/` `pca_spike_check.log`, `pca_remove_full_*`]. An
-    earlier rank-k reconstruction that kept k components is withdrawn.
+    each moving the depth at most 8 ppm [M, `records/reduction_checks/WASP-96b_checks/gap_windows/`
+    `pca_spike_check.log`, `pca_remove_full_*`]. An earlier rank-k reconstruction that kept k components is withdrawn.
   - Half the gap sits in two out-of-transit windows where the paper's curves fall below ours, the archive's and a
     from-raw exoTEDRF-like rerun: integrations about 38-53, which track the NIRSpec reset artifact crossing the
     trace row by row, and 140-151 after egress, unexplained. Dropping both leaves +61 +- 26 (NRS1) and +62 +- 26 ppm
-    (NRS2) from +128 and +124 [M, `scratch/wasp96b_gap/out/ratio_masked.log`, `artifact_track.log`]. No single
+    (NRS2) from +128 and +124 [M, `gap_windows/` `ratio_masked.log`, `artifact_track.log`]. No single
     exoTEDRF Stage 1-2 step, the background level (0.004-0.04 % of the box), saturation or the baseline form moves
     the depth more than about 11 ppm toward the paper [M]. Not demonstrated; under test: the record's header points
     to exoTEDRF <= 2.3, whose 1/f step does not mask the reset artifact.
