@@ -294,6 +294,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 ## Reporting
 
 - Each planet's report gives its abundances, the cold-check numbers and chi-square by instrument.
+- Each planet's Kzz and S/O are reported beside the share of the prior its chemistry rejected, by fifth of the
+  Kzz, S/O, metallicity and C/O priors (the certificate's `prior_batch` block, from the run's first batch).
+  A deficit of posterior weight at low Kzz, where that share is largest, is not read as a measurement.
 - A fit with MIRI also gives S/O from the part of its own posterior where the Mie cloud is negligible. No
   second fit without the Mie cloud is run.
 - Each planet runs as its own NAS job on one GPU, one planet at a time, and its result is read before the next
