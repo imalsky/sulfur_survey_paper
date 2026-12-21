@@ -250,7 +250,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 
 | Parameter | Prior | Basis |
 | --- | --- | --- |
-| Metallicity | 0.1-300 x solar, log-uniform | Room for Neptune-mass planets |
+| Metallicity | 0.1-300 x solar, log-uniform, scaling O and N together (N/O fixed) | Room for Neptune-mass planets; NH3 and HCN barely constrain N |
 | C/O | 0.025-0.70, uniform | Prior shape of Ahrer et al. 2026; the edges are ours |
 | S/O | 0.01-100 x solar, log-uniform | The science target |
 | Kzz, constant with height | 1e7-1e12 cm^2/s, log-uniform | Kzz is poorly known; a profile adds parameters the data cannot constrain |
