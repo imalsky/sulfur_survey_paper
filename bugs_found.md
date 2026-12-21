@@ -434,6 +434,13 @@ The driver is not edited while the queue runs; each product is checked by hand f
 - **`records/reduction_checks/baseline_w166/orbit_step.py` no longer runs** [M, code read]: it reads `a_rs`, `inc`
   and `t0_bmjd` at the top of `orbit.json`, which now holds them per detector. Its log, with the +18.5 ppm that
   `notes.md` "WASP-166b replicas" quotes, was made from an older survey orbit (a/R* 11.366, inc 88.105).
+- **`records/reduction_checks/WASP-96b_checks/mast_default/ratio_series.py` scaled its transit term by the depth
+  twice** [M, code read, found by an outside review]: the regressor already has unit amplitude, and the printed
+  coefficient was multiplied by the depth again, so its logs read -0 and -2 ppm for the transit-shaped part of each
+  ratio. Fixed and rerun: ours over the paper's exoTEDRF light curves -128.4 (NRS1) and -124.4 ppm (NRS2), the
+  archive's default over theirs -106.0 and -114.0, ours over the archive's -21.0 and -13.3 (a negative term is a
+  deeper transit in the numerator). No result changes: `notes.md` quotes the white depths and `white_ratio.log`,
+  which were right.
 - **Record scripts that read live products** (`baseline_w166/offset_ladder.py`, `baseline_w15/driver_offset.py`,
   `eccentricity/ecc_bias.py`, and `screens/` through `white_fit.py`): run again, they read today's products, not
   those their logs used. The earlier-limb-darkening entries in `notes.md` now name commit `fb124ad`, where their

@@ -281,7 +281,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   native-then-bin fitting are ruled out as causes [M]. Record: `records/reduction_checks/TOI-1130b_checks/`.
 - **WASP-96b G395H offsets** [M, `records/reduction_checks/WASP-96b_checks/offsets_trace/`; the record's own
   exoTEDRF light curves (Zenodo 17065171) and ours refitted with one model; bin errors 209 and 303 ppm]. Our
-  depths sit +63.5 (NRS1) and +119.9 ppm (NRS2) above the published table. Verdict: partly explained.
+  depths sit +63.5 (NRS1) and +119.9 ppm (NRS2) above the paper's Eureka! spectrum (its figure data), and +69.6 and
+  +118.3 above its exoTEDRF spectrum; against the Zenodo NRS1 table, which carries the 70 ppm offset of
+  `errors_found.md` item 25, NRS1 is -0.4 [M, `out/compare_now.log`]. Verdict: partly explained.
   - Our light curves give deeper transits under one fit: +112.8 +- 12.7 and +123.4 +- 18.3 ppm (0.80 and 0.87 %
     of the depth, 0.54 and 0.41 of an error), transit-shaped and achromatic. Not the file-boundary step (+1 +- 48
     ppm fitted jointly), an additive term (no 1/flux trend), nonlinearity (no trend with peak counts 7.5k-66k
@@ -2514,7 +2516,8 @@ Differences and suspicions met in published work, public code or our replicas wh
 to `errors_found.md` only when it is shown to be an error of the published work, and to `bugs_found.md` when it is
 shown to be ours.
 
-- **WASP-96b G395H:** our depths sit +63.5 (NRS1) and +119.9 ppm (NRS2) above the published table, and the paper's own
+- **WASP-96b G395H:** our depths sit +63.5 (NRS1) and +119.9 ppm (NRS2) above the paper's Eureka! spectrum (+69.6
+  and +118.3 above its exoTEDRF spectrum), and the paper's own
   two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60). Being traced (`todo.md`;
   "WASP-96b G395H offsets"). The 70 ppm offset of the NRS1 tables alone is shown (`errors_found.md` item 25).
 - **WASP-107b G395H NRS2:** a slope of +82.1 ppm/um against Sing et al. 2024 that no stated choice explains

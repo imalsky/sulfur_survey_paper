@@ -50,8 +50,8 @@ def ratio_fit(a, b, name, skip0=True):
     c, *_ = np.linalg.lstsq(X[k], r[k], rcond=None)
     r = np.where(np.isfinite(r), r, 1.0)
     res = r - X @ c
-    # transit term in ppm of flux (full depth ~ 14000)
-    print(f"{name}: transit-shaped term {c[2]*1e6/ (1)* (1-tm.min()):+.0f} ppm of depth-like scaling (coef*{(1-tm.min())*1e6:.0f}); residual rms {np.nanstd(res[k])*1e6:.0f} ppm")
+    # the transit regressor has unit amplitude at mid-transit, so c[2] is the depth change itself
+    print(f"{name}: transit-shaped term {c[2]*1e6:+.1f} ppm of depth; residual rms {np.nanstd(res[k])*1e6:.0f} ppm")
     nb = 12
     idx = np.array_split(np.arange(len(r)), nb)
     print("   12-bin ratio residual (after c0+c1 t+transit) ppm:", " ".join(f"{np.nanmean(res[i])*1e6:+.0f}" for i in idx))
