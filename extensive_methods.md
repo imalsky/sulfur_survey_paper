@@ -1598,8 +1598,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The WASP-39 proxy (TOI-193) has 2.4 x at 10-121 nm and about 0.65 x at Lyman alpha and 122-200 nm [M].
 - HSO has no line list. It reached 2.4e-4 in a withdrawn WASP-39b fit.
 - CS2 is in every fit, but its table uses 296 K HITRAN lines with air broadening and has no hot bands. Its
-  opacity at 800-2000 K is therefore incomplete, and a CS2 abundance is less certain than the others. The
-  change in S/O when CS2 is left out is reported for WASP-80b.
+  opacity at 800-2000 K is therefore incomplete, and a CS2 abundance is less certain than the others.
   - The run report's 1e-4 check for unmodelled species is too loose for CS2: a mixing ratio of 1e-5 adds about
     420 ppm at 4.5-4.7 um [M, vulcan-forward].
 - The UV cross sections are for room temperature.

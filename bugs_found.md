@@ -3,7 +3,7 @@
 - Defects of our own reductions, code, checks and records. Errors in published and public work are in
   `errors_found.md`.
 - Each entry: what it is, whether it changes a result, and its status (fixed with the commit, or open). An open
-  entry that waits on a run or a decision names its `todo.md` item.
+  entry that waits on a run or a decision names its `todo.md` item; "not planned" means no work on it is scheduled.
 - Tags: [M] measured or read in the code, [E] estimated, [I] inferred. CONFIRMED means shown by a run or an
   unambiguous code read; PLAUSIBLE means read in the code and not yet shown.
 
@@ -290,7 +290,7 @@ show the named fixes].
     silently ignored.
   - A raw segment under the 100 MB floor of `query_mast.py` would be dropped with no count check (the smallest
     on disk is 343 MB).
-  Open: `todo.md` item 17.
+  Open, not planned.
 - **WASP-107b MIRI reference edges were approximate** [M, read of the pin log]: the pinned Dyrek et al. reference
   (`data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv`) took the table's rounded
   centres +- 0.075 um, leaving 0.01 um gaps no real grid has (5.585 to 5.595 um). Changes a result: the pass-bar
@@ -299,7 +299,7 @@ show the named fixes].
   (`records/reduction_checks/baseline_miri/pin_WASP-107b.log`); in the fit band the last two bins change by one
   detector row each.
 
-The driver is not edited while the queue runs; each product is checked by hand first (`todo.md` item 17).
+The driver is not edited while the queue runs; each product is checked by hand first.
 
 - **Stage 5 does not repeat with the same seed:** the cause is not known. An earlier diagnosis (the seed sets only
   the walkers' start, not emcee's moves) is wrong: emcee 3 draws its moves from numpy's global state, which the
@@ -307,9 +307,9 @@ The driver is not edited while the queue runs; each product is checked by hand f
   files with the same seed gives bit-identical samples [M, a review's run], so the difference enters upstream (the
   white-light fit, Stage 4, or the multiprocessing of Stages 1-3). A repeat of WASP-15b differs by up to 4.2 ppm
   (NRS1) and 5.6 ppm (NRS2), 0.08 of a bin error [M, `notes.md` "WASP-15b through the driver again, at Stage 1-3
-  revision 4"]. `todo.md` item 17.
+  revision 4"]. Open, not planned.
 - **A failed detector lookup reaches the raw-file delete; a `.done` marker skips the revision check.**
-  `todo.md` item 17. (The edge-join test that passed with the join removed is fixed.)
+  Open, not planned. (The edge-join test that passed with the join removed is fixed.)
 - **The phase guard adds 2400000.5 to an MJD in UTC and compares it with a BJD in TDB**
   (`code/reduction_pipeline/manifest.py`, `BJD_MINUS_MJD` in `main`) [M, code read]: the scales differ by up to
   about 10 min [E: the barycentric light time, up to 8.3 min, plus 69 s]. It matters only for a transit centre
@@ -348,7 +348,7 @@ The driver is not edited while the queue runs; each product is checked by hand f
   established default are accepted. The WASP-39b F322W2 known-answer visit passed all four checks with these
   files [M, `data/inhouse_reductions/WASP-39b_F322W2/compare.json`]. Still open: `bg_thresh` [5,5] and
   `window_len` 13 against the pilot's [7,7] and 7, and the dropped trace terms, are unmeasured; F444W passed on
-  WASP-107b. `todo.md` item 5.
+  WASP-107b. Not planned.
 - **The MIRI known-answer comparison bins on our wavelength map, not the record's** [M, code read and
   `baseline_miri/pilot_w39/logs/wavelength_shift.log`: 8 of 28 bins share their rows]: `write_bins` takes the
   published bin edges but our Stage 3 wavelengths, so the pass bar compares different detector rows. The MIRI
