@@ -94,6 +94,7 @@
   0.746 MJ for HAT-P-30b and 0.059 for HAT-P-26b.
 - The 13 planets, each with a row in that file, pass the cut on both values (0.059-1.15 against 0.062-1.13 MJ) [M].
 - WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b have no row yet.
+- GJ 3470b's prior is Fukui et al. 2013, 0.0444 +- 0.0041 MJ, the most precise Archive row, by the rule [M].
 
 ### Search
 
@@ -236,7 +237,7 @@
   HAT-P-30b, NGTS-2b and HAT-P-1b.
 - The reductions' start values (ephemeris, orbit, host) of every sample planet, the two sulfur-rule planets
   included, are in `records/planet_parameters/reduction_params.csv`. HAT-P-1b, WASP-80b, WASP-107b and
-  GJ 3470b do not yet have UV files, fit inputs or specs. GJ 3470b has no row in `mass_most_precise.csv`.
+  GJ 3470b do not yet have UV files, fit inputs or specs.
 - The visits of every mode, the two sulfur-rule planets included, are listed with their transit test, reference
   file, trims, tilt and spot settings in `records/planet_selection/visit_plan/visits.csv`.
 
@@ -255,7 +256,7 @@
   MIRI 1177/1 spectrum (arXiv:2604.13168) was a figure only until its authors released it: 28 bins from 5 to 12 um, with
   the control files (Zenodo 25105532) [M, the file on disk]. It is the comparison for our reduction, cut to 5-10 um like
   every MIRI spectrum. Its paper fits three spot crossings in this visit. For WASP-80b SOSS 5924/3 only the morning and
-  evening limb spectra are public (Fu et al. 2025).
+  evening limb spectra are public (Fu et al. 2025), and the visit covers no sulfur band; it stays out (decided).
 
 ### Notes on single visits
 
@@ -1016,10 +1017,10 @@ measured; the HAT-P-30b file has 10).
   - It needed a rule that no other mode needs, for the partly saturated 0.63-2.06 um range (Carter, May et al.
     2024).
   - The baseline-form test on its light curves also found that a ramp left free in every channel is not
-    pinned down by least squares (`notes.md` "PRISM baseline form"). The survey's rule now fits a listed ramp
+    pinned down by least squares (`notes.md` "PRISM baseline form and why PRISM was left out"). The survey's rule now fits a listed ramp
     free in every channel, as the compared reductions that fit one do ("Light curves").
   - The replica of the published PRISM reduction and the baseline-form test stay as records
-    (`records/reduction_checks/baseline_prism/`). The test script's counted fallback for a batman failure is
+    (removed; `git show 442aa4b:records/reduction_checks/baseline_prism/`). The test script's counted fallback for a batman failure is
     part of that record and runs in no survey reduction.
   - HATS-72b, WASP-6b, TOI-4010c and HAT-P-65b have only PRISM. Adding one of them means bringing the mode
     back, with its saturation rule written and reviewed first.
@@ -1238,6 +1239,12 @@ measured; the HAT-P-30b file has 10).
   accepted: seven pass the bar, and WASP-166b (G395M) and HAT-P-30b NRS2 fail only the slope check, each slope
   assigned to stated choices and accepted (`data/inhouse_reductions/accepted_comparisons.csv`). WASP-94Ab, out
   of the sample, stopped at the chain floor [M, each `data/inhouse_reductions/<Planet>/compare.json`].
+- NIRCam visits accepted on a traced cause (decided): WASP-80b F444W (slope 1.9 scaled errors against the paper's
+  fiducial Pegasus spectrum; the failed slope against its Eureka! table is their shifted limb darkening and spot
+  model), WASP-80b F322W2 (7.3 against the Eureka! table, 1.1 with their limb darkening; 2.6 against Pegasus), and
+  HD 189733b F322W2 (21 ppm/um of the slope against Zhang et al. 2025 is their stated choices, the rest a +40 ppm
+  step at 3.05 um in Zhang's spectrum only; ours minus Fu et al. 2024 passes) [M, `accepted_comparisons.csv`;
+  `notes.md` "WASP-80b F444W slope trace", "WASP-80b F322W2 slope trace", "HD 189733b F322W2 slope trace"].
 - The WASP-15b baseline passes on both detectors from raw data ("Where a setting comes from").
 - TOI-1130b passes only against the published errors times the paper's own inflation of 1.38 (medians 0.41 and
   0.49 sigma). WASP-96b passes against the paper's own Eureka! reduction (medians 0.10 and 0.12 sigma), not its
@@ -1376,6 +1383,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - A fit that includes MIRI adds one Mie condensate (`powerlaw_mie`): the material named by the MIRI paper, or
   MgSiO3 if it names none.
   - These are MgSiO3 for WASP-39b, HAT-P-12b, WASP-80b and WASP-107b, and Mg2SiO4 for HD 209458b.
+  - WASP-107b: Dyrek et al. 2024 prefer every silicate cloud they tried, MgSiO3 alone over a parametrised cloud at
+    6.6 sigma (their SI Table 3; `records/planet_papers/pdf/`).
   - This follows Dubey et al. 2026.
 - Cloud freedom moves S/O. On WASP-39b, changing only the cloud law from a deck to the power law moved S/O from
   0.17 to 2.70 x solar [M, vulcan-retrieval notes "Runs"].
@@ -2079,7 +2088,7 @@ written; its published grid is not run (Eureka!'s bin reader fails on a one-bin 
   entered from the results page: NIRCam Stage 4 of both replica records matches to rounding (flux ratio spread
   3.17e-16, F444W; commit `25cb1d4`) [M, `baseline_nircam/compare_f444w_lc.log`]; PRISM rung 0 least squares,
   293 channels, mean +0.32 ppm, rms 23.36 ppm, median 0.053 errors [M,
-  `baseline_prism/compare_fit_rung0_lsq.log`].
+  `baseline_prism/compare_fit_rung0_lsq.log` at `442aa4b`].
 - (Reduction: detector processing) Ahsoka made Stages 1-3 of the two public Eureka! SOSS records with
   SOSS fits (14503925, 14193061) [M, old page].
 

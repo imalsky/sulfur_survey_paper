@@ -9,40 +9,8 @@ None open.
 
 ## Small decisions taken, for review
 
-Confirmed by the maintainer and removed from this list: HD 209458b MIRI's baseline and cut, HAT-P-12b MIRI
-accepted on its traced cause, WASP-39b SOSS's own mid-transit time (each follows its paper, a traced cause or a
-clear error).
-
-3. Download check: a raw file whose size differs from MAST's listing by at most one FITS block is kept when it is
-   structurally whole (uncal files carry no checksums, so the earlier checksum test refused every one) (c02a19f).
-4. The limb-darkening integration is repaired for every mode: each band whole, rows held over their intervals
-   (91a095b).
-5. The four register rows left open for NIRSpec PRISM are marked not used: PRISM is not in the survey.
-6. WASP-80b F444W is accepted against Triantafillides et al.'s fiducial Pegasus spectrum (slope 1.9 scaled
-   errors), as HD 189733b F444W was against Fu et al.: the failed slope against their Eureka! table is their shifted
-   limb darkening and spot model (notes "WASP-80b F444W slope trace").
-8. WASP-80b MIRI runs 12000 steps: one channel's depth chain stayed just under the 20-autocorrelation-time floor
-   at 9000.
-9. Any integration whose error collapses to near zero (under 0.5 of its channel's median) is removed for every
-   visit, and more than 3 stop the visit (5105675, 8834282). Only WASP-107b SOSS integration 443 is affected: a
-   whole-frame jump that biased bins by up to 4100 ppm (notes "SOSS pass-bar trace: WASP-107b").
-10. WASP-80b F322W2 is accepted on its traced cause, as WASP-80b F444W was: the slope against the paper's Eureka!
-    table (7.3 scaled errors) is their shifted limb darkening (with it, 1.1), and against their fiducial Pegasus
-    spectrum it passes (2.6) (notes "WASP-80b F322W2 slope trace").
-11. WASP-107b's Mie cloud is MgSiO3, the survey default: Dyrek et al. 2024 (saved, `records/planet_papers/pdf/`)
-    prefer every silicate cloud they tried, MgSiO3 alone over a parametrised cloud at 6.6 sigma (their SI Table 3).
-12. GJ 3470b's mass prior is Fukui et al. 2013 (0.0444 +- 0.0041 MJ), the most precise Archive row, by the rule.
-14. HD 189733b F322W2 is accepted as F444W was: it fails median and slope against Zhang et al. 2025, 21 ppm/um is
-    their stated choices and the rest a +40 ppm step at 3.05 um in Zhang's spectrum only; ours minus Fu et al. 2024
-    passes (notes.md "HD 189733b F322W2 slope trace").
-15. WASP-80b SOSS 5924/3 stays out: its team published only the morning and evening limb spectra (Fu et al. 2025),
-    not the transit spectrum the survey would fit, and it covers no sulfur band.
-16. NIRCam keeps no common-mode term: on GJ 3470b F322W2 it moves no depth (at most 3.9 ppm, 0.07 of an error) and
-    only shrinks the errors to 0.76-0.85, so our errors stay conservative; no rerun (notes "Outside reviews:
-    reductions").
-17. A kept bin may be partly masked, as in the published reductions: up to 91 % of a WASP-107b SOSS bin near 1.10 um
-    and 80 % of a WASP-39b bin near 2.54 um; its depth samples part of the bin (`extensive_methods.md` "Limitations
-    to state in the paper").
+None open. Every small decision taken while unattended has been reviewed and confirmed, and each is recorded in
+`methods.md`, `extensive_methods.md` or `notes.md`; git history holds the list.
 
 ## Work
 
@@ -58,19 +26,13 @@ clear error).
    first. Owed first: the design (the term's settings; a second run or a reweighting of the posterior).
 8. **After the suite:** the change in S/O without CS2 for WASP-80b (the pre-launch gates all pass: notes
    "Pre-final review of the whole survey").
-9. **Before the first final run:** the NAS checkouts are at the current pins, the env is rebuilt and
-   `tools/submit.py runs/survey/hd189733b_all.yaml --dry-run` passes there (1 GH200 node, 54 h). Pull again only if
-   a repo moves (the absorber-gate commit touches no run input). The first planet's run is the end-to-end test of
-   the final path (second cold build and solve, certificate); a code fix after it lands before the next planet.
-   No checkout changes while a planet runs or waits to resume. NAS commands go to you.
-10. **Cold check, second solve of lost rows** (decided, built): runs inside the full suite, not as its own job
-   (no GPU job over about an hour before the suite, the maintainer's rule).
 12. **The review's should-fix list** (`notes.md` "Outside reviews"): orbit and limb-darkening errors, the S/H
     corner, UV and mass sensitivity, S/O without the Mie cloud, the audits' extra pass-bar checks.
 13. **The full suite:** one planet at a time, each its own job on one GPU (46 h + 8 h), read before the next
-    starts; move the old `wasp39b_all` and `hd189733b_all` NAS folders aside first. A result is copied only when
-    finished, n_eff >= 3000 and the cold check done with no warning (the governor can exit 0 unfinished). Hard
-    planets need a chained job.
+    starts, HD 189733b first as the end-to-end test of the final path; a code fix after it lands before the next
+    planet, and no checkout changes while a planet runs or waits to resume. A result is copied only when
+    finished, n_eff >= 3000 and the cold check (with its second solve of lost rows) done with no warning (the
+    governor can exit 0 unfinished). Hard planets need a chained job. Read the sampled mass's cost from the runs.
 14. **Docs:** move the survey sections out of the retrieval notes; retire the old WASP-39b case. After the suite (the
     maintainer's choice): trim this notes.md (about 3900 lines) and the retrieval notes (about 2200) under 2000.
 15. **Old scratch:** one held folder in the JWST tool; the survey reports still to move.
@@ -84,7 +46,5 @@ clear error).
 18. **Review findings for the next Stage 1-3 change** (`notes.md` "Outside reviews: findings of our own work that
     are still open"): `p7thresh` 60 against smaller values, the stcal 1.22.1 jump fix, the one-row background
     asymmetry (`errors_found.md` item 14); with item 17, durable provenance.
-20. **Sampled planet mass** (decided, coded, in every rebuilt spec): its cost is read from the suite's runs; no
-    separate paired fits.
 21. **Low priority, for later:** look at the limb-asymmetry cut again (published one-column biases do not
     follow the limb temperature difference); rerun the planet search with the temperature floor near 400 K.

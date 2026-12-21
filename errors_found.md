@@ -690,9 +690,9 @@ issue trackers"; not re-read].
 - **PRISM replica, Stage 5:** 5 of 12 channels of the short emcee run stopped in Eureka!'s least-squares start,
   when batman's non-linear limb-darkening model raised "convergence failure in calculation of scale factor".
   Channel 75 started at ln probability 59,828 there and at 70,952 in the every-channel run, where it converged
-  [M, `records/reduction_checks/baseline_prism/s5_short_chunk03.log`, `s5_lsq_chunk03.log`].
+  [M, `records/reduction_checks/baseline_prism/s5_short_chunk03.log`, `s5_lsq_chunk03.log`, at `442aa4b`].
   The cause given, that Eureka! hands one channel's parameters to the next, is not traced in the code [I,
-  `notes.md` "PRISM replica"]. The survey's driver deals channels to fixed chunks, so its order repeats.
+  `notes.md` "PRISM replica, first rung"]. The survey's driver deals channels to fixed chunks, so its order repeats.
 - **MIRI replica, light-curve fits (WASP-39b):** the single setting steps leave 56 ppm of the full change
   unassigned; past 10 um every setup with a ramp is 520 to 650 ppm above the published Eureka! spectrum on its own
   light curves [M, `records/reduction_checks/baseline_miri/`]. These bins enter no fit.

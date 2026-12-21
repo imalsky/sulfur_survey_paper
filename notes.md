@@ -35,7 +35,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   on its 10,000-integration cut (median 0.26, slope 0.87) with the stale catalogue mid-transit; it now holds the
   mid-transit of our NIRCam fits (decided) and passes on it (offset -47.7 ppm, median 0.19, error ratio 0.97,
   slope 0.89, `d95db28`). WASP-166b SOSS passes (`d95db28`).
-  PRISM is dropped ("PRISM baseline form").
+  PRISM is dropped ("PRISM baseline form and why PRISM was left out").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
   removes a constant offset. The cause is the jwst cosmic-ray step at threshold 15: what it flags depends on the
@@ -1026,36 +1026,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - A rerun needs one edit: the drivers call every script from the work folder given as their argument,
     while two scripts here import the shared comparison code from `replica/`. The run of record had all
     scripts in one folder.
-- **PRISM replica, first rung: the record's own Stage 4 and Stage 5 files on its own Stage 3 spectra**
-  (Zenodo 17295045, Schleich et al. 2025, WASP-39b 1366/4; 293 detector columns from 2.2 to 5.3 um, 21,500
-  integrations) [M, `records/reduction_checks/baseline_prism/`].
-  - Stage 4 under Eureka! 1.4: all 293 spectroscopic light curves are identical to the published ones (6,297,069
-    finite points; errors agree to 1.5e-16) (`compare_lc_rung0.log`). Changes to the control file, all printed:
-    two renamed limb-darkening keys, `filter PRISM` and `mad_sigma None` added, ExoTiC-LD's own throughput file
-    in place of the authors' copy.
-  - The white light curve differs: -1.27 % in flux, and 906 points are masked only in the published file. The
-    record's Eureka! is modified: it drops five hand-picked columns from the white light curve
-    (`whitelc_mask`) and clips it at 3 sigma (`clip_white`, `sigma_whitelc`); Eureka! 1.4 has neither key.
-  - Stage 5, least squares, every channel, with the orbit held at the record's white-light values: our depth
-    minus the record's has mean +0.3 ppm, rms 23 ppm, median 0.05 and largest 0.91 of the record's emcee error
-    (median error 180 ppm) (`compare_fit_rung0_lsq.log`).
-  - Cause of the 23 ppm scatter: where the Powell minimiser stops, not the inputs. The limb-darkening tables of
-    the two Stage 4 files agree to 1.5e-4 (median 6e-7), and the depth difference follows the difference of the
-    baseline terms (correlation +0.93 with c0, +0.86 with c1, -0.82 with c2)
-    (`fit_difference_cause_rung0.log`) [M for the numbers, I for the cause].
-  - Stage 5, emcee (the record's file with 1500 steps, 500 of them burn-in), every 25th channel: 7 channels
-    finished. Our median depth minus the record's has mean +3.9 ppm, rms 11 ppm, median 0.03 and largest 0.10 of
-    the record's error (median 144 ppm); our error over the record's is 0.98 (0.96 to 1.04)
-    (`compare_fit_rung0_short.log`). So the posteriors agree, and the 23 ppm of the least-squares run is the
-    minimiser's stopping point.
-  - The other 5 of the 12 channels stopped in the least-squares step that Eureka! runs before emcee: batman's
-    non-linear limb-darkening model raised "convergence failure in calculation of scale factor" during a Powell
-    line search. Each failed channel started from the control file's values (ln probability 59,828 for channel
-    75); in the every-channel run the same channel started at 70,952 and converged. Eureka! hands one channel's
-    parameter object to the next (`s5_fit.py`), so a channel's start depends on the channel fitted before it
-    [M for the numbers, I for the cause]. Not rerun: the 7 channels answer the question.
-  - Owed: Stage 3 from the record's Stage 2 files, then raw data. The record covers only 2.2 to 5.3 um; the blue
-    half of the band has no replica yet.
+- **PRISM replica, first rung** (Zenodo 17295045, Schleich et al. 2025): the record's Stage 4 reproduces its 293
+  light curves exactly, and least-squares Stage 5 matches its depths to 23 ppm rms (0.05 of an error), the
+  minimiser's stopping point; emcee agrees to 11 ppm rms [M]. Not taken further: PRISM was dropped ("PRISM
+  baseline form and why PRISM was left out"). Record in git history (`git show 442aa4b:records/reduction_checks/baseline_prism/`).
 - **Bin width: fits at about R = 200 binned down, against the direct R = 100 fits** [M,
   `records/reduction_checks/r100_binning/`]. The published-bin fits of the two G395M visits are 2 to 2.2 times
   finer than the science bins and come from the same Stage 3 spectra.
@@ -1102,31 +1076,14 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     are shared. The survey keeps fits at R = 100. Not shown: the other modes, and free limb darkening, where
     Carter, May et al. 2024 find 110 +- 29 ppm between the two orders on G395H and 37 +- 27 ppm with fixed
     coefficients (`extensive_methods.md` "Notes from the published recipes").
-- **PRISM baseline form: line, ramp or quadratic on the record's light curves** (Zenodo 17295045, WASP-39b
-  1366/4; least squares only) [M, `records/reduction_checks/baseline_prism/steps/`].
-  - White light curve, 20,594 points (`bic_white.log`): BIC(line) - BIC(line + ramp) is 546 with the record's
-    errors and 193 with errors scaled to each fit's scatter, so the survey's rule adds the ramp. The line with a
-    ramp beats the record's quadratic by 41 in chi-square with one more parameter. The quadratic with a ramp has
-    at least three minima, depending on the start.
-  - 25 channels, every 12th from 2.24 to 5.27 um, each setup's orbit held at its own white-light fit
-    (`steps.log`). A line alone, against our fit of the record's quadratic: +138 +- 49 ppm at 2.2-3.0 um and
-    -39 +- 35 ppm past 4.5 um, a slope of -68 +- 22 ppm/um. The orbit accounts for +2.6 ppm and -1.8 +- 1.4
-    ppm/um of it; the rest is the channel baseline.
-  - A ramp free in every channel is not pinned down by least squares. The chi-square drop from line to line with
-    ramp has median 1.95 for two parameters. Two runs that differ only in the ramp's start and the chunk layout
-    disagree per channel by 155 ppm rms and up to 634 ppm, and their slopes are -13 and +40 ppm/um
-    (`ramp_start_check.log`, `steps_template_start.log`). Eureka! 1.4 starts each channel from the previous
-    channel's solution, so a result depends on the order of the channels.
-  - batman's scale-factor search cannot end below Rp/R* of about 0.0102 with this limb darkening
-    (`batman_fac_check.log`); the first Powell line search of a white fit goes there. `run_steps.py` then takes
-    batman's finest step and counts each use (once per white fit, never in a channel fit). This is a fallback,
-    against the workspace's error rule. It stays in the record script only: no survey reduction runs it.
-  - Verdict: the rule's white-light test works; how the ramp is then fitted per channel was left open (emcee, a
-    fresh start per channel, or the ramp time scale held at its white-light value). The maintainer then dropped
-    the mode: it was one visit, WASP-39b 1366/4, whose band SOSS, F322W2 and G395H cover (`methods.md`
-    "Data"). No full 293-channel run was made. The per-channel question was not PRISM's alone; the ramp rule
-    now settles it for every mode: a listed ramp is free in every channel ("The ramp choice: three test rounds,
-    then one rule").
+- **PRISM baseline form and why PRISM was left out** (Zenodo 17295045, WASP-39b 1366/4; least squares only) [M].
+  The record's quadratic time baseline against a line with a ramp: the white light curve prefers the ramp (BIC
+  193-546), but a ramp free in every channel is not pinned down by least squares (two starts disagree by 155 ppm
+  rms per channel), and a line alone shifts the blue depths by +138 +- 49 ppm. Verdict: the maintainer dropped
+  the mode. It was one visit, whose band SOSS, F322W2 and G395H cover at higher resolution, and its saturated
+  0.63-2.06 um columns need a rule no other mode needs (`methods.md` "Data"). The ramp question is settled
+  for every mode by the ramp rule ("The ramp choice: three test rounds, then one rule"). The check folder
+  and the register's PRISM rows were removed; both are in git history (`git show 442aa4b:records/reduction_checks/baseline_prism/`).
 - **NIRCam pilot: WASP-39b F322W2 (1366/2) from raw data against the ERS record (Zenodo 10161743)** [M,
   `records/reduction_checks/baseline_nircam/pilot_f322w2/`: `scripts/`, `logs/`, `results/`]. Eureka! 1.4 with the
   ERS control files, Stages 1-4 from the uncal files; depths by least squares on the record's 49 bins with the
@@ -1437,7 +1394,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     extraction. The raw files are on disk.
   - Verdict: partly explained, as F444W: 21 ppm/um to stated choices, the rest a step that is in Zhang's
     reduction and not in ours or Fu's. Accepted on agreement with Fu et al. 2024 by the F444W precedent
-    (`accepted_comparisons.csv`; `todo.md` small decision 14, for review). No error found in Zhang's record.
+    (`accepted_comparisons.csv`; confirmed by the maintainer). No error found in Zhang's record.
 - **HD 189733b F444W slope trace** [M, `records/reduction_checks/HD189733b_checks/f444w_slope/`: `fitlib.py`,
   `s1_baseline.py` to `s9_bg.py`, `s4run.py`, `run_s4.sh`, `logs/`]. The pass bar's only failure against Zhang et
   al. 2025: slope of ours minus theirs -48.3 +- 8.5 ppm/um with the scaled error (5.7 errors; 1.7 with the unscaled
@@ -2549,7 +2506,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
 - **17295045**, Schleich et al. 2025 (folder name), WASP-39b PRISM: Eureka! S1-S6 with fit priors and products of
   every stage (293 channels, chains, logs), a Stage 1 pixel mask (`nirspec_SUB512_mask.dat`) and the Stage 4
   flagged-column list. Only control files, logs and Stage 6 are unpacked; the 17 GB of stage archives were
-  deleted once PRISM was dropped (the scripts in `records/reduction_checks/baseline_prism/` need them again from
+  deleted once PRISM was dropped (the PRISM check scripts, in git history at `442aa4b`, need them again from
   Zenodo). The PRISM baseline; rung 0 there [M].
 - **10055845**, Powell et al. 2024 (folder name), WASP-39b MIRI LRS: Eureka! S1-S6 with fit priors; white and
   28-channel light curves of Eureka!, Tiberius and SPARTA; spectra; background models. No Stage 3 spectra, no
@@ -3828,7 +3785,7 @@ is named. Each finding is OPEN until the mode is built; the full reviews are not
 - Time baseline: the record fits a quadratic in time; the white-light curvature is 0.0108 per day squared
   (23 sigma) and falls with wavelength. Projected size of a line alone: +141 ppm (2.2-2.5 um), +157 (2.5-3.0),
   +109 (3.0-3.5), +63 (3.5-4.0), +23 (4.0-4.5), under 10 past 4.5 um. The measured test is
-  `records/reduction_checks/baseline_prism/` (see "Reduction checks: results").
+  `records/reduction_checks/baseline_prism/` at `442aa4b` (see "Reduction checks: results").
 - The background outlier rejection of the record (`bg_method std`, `p3thresh 5`) can never reject a pixel:
   with 11 to 13 background pixels in a column the largest possible deviation is 3.2 to 3.5 standard
   deviations. The record's hand mask covered for it. Recommended: match the record with `std`, then move to
