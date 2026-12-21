@@ -617,3 +617,26 @@ issue trackers"; not re-read].
   coefficients, so their table reads as a fixed or tight-prior fit [I;
   `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/logs/`].
 - **Changes a result?** No: it is the description of the fit that is wrong in one of the two places.
+
+## 32. Ashtari et al. 2026, HAT-P-1b G395H: the FIREFLy columns of the journal table
+
+- **Who:** Ashtari et al. 2026 (AJ 172, 275; arXiv:2608.28538), the data behind Figure 2
+  (`data/published_spectra/raw/aj172_275_HAT-P-1b/dbf2.txt`), FIREFLy columns.
+- **What:** every NRS2 FIREFLy error (65 of 65) and 29 of 41 NRS1 errors equal the Eureka! lower error exactly,
+  against 3 and 11 for the Tswift errors [M]. Past 4.45 um the FIREFLy depths match the Eureka! depths one bin
+  bluer: the scatter of FIREFLy minus Eureka! is 127.8 ppm in the same bin and 57.5 ppm with FIREFLy one bin
+  redder, while blueward of 4.44 um it is 22.3 ppm in the same bin and 86.6 ppm shifted [M]. The change sits at the
+  two 30 nm bins at 4.418 and 4.448 um. Record: `records/reduction_checks/HAT-P-1b_checks/firefly_table/`.
+- **How big:** FIREFLy errors replaced by another reduction's; FIREFLy depths past 4.45 um about one 20 nm bin
+  off in wavelength [I from the scatter].
+- **Changes a result?** Not the paper's Eureka! spectrum. It weakens any comparison that uses the FIREFLy column as
+  an independent check, ours included.
+
+## 33. Xue et al. 2024, HD 209458b NIRCam: the F444W readout pattern
+
+- **Who:** Xue et al. 2024 (ApJL 963, L5), Sec. 2 (`records/planet_papers/pdf/xue24_hd209.txt:166`).
+- **What:** the paper says both visits used BRIGHT2. The raw headers of all 10 F444W files say BRIGHT1 (NFRAMES 1,
+  GROUPGAP 1, 6 groups); the 13 F322W2 files say BRIGHT2 (NFRAMES 2, GROUPGAP 0, 4 groups) [M,
+  `records/reduction_checks/HD209458b_checks/readout_pattern/`].
+- **How big:** a wrong description of the observation.
+- **Changes a result?** No sign of it: their SPARTA code reads the readout from the headers.
