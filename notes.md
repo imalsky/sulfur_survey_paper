@@ -305,10 +305,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - No dilution: the paper's 8-row box flux over the archive's same box is 0.9996 on both detectors, flat across
     flux quartiles [M]. Flagged pixels move NRS2 by about 10 ppm, and a 10-integration pre-ingress dip seen only in
     the paper's curves (integrations 41-50) moves the gap by about -17 ppm [M].
-  - Leading hypothesis [E]: the paper's PCA step for the y drift. A mean plus 1-2 component reconstruction of the
-    archive cube cuts the depth by 100-130 ppm (to 14120-14141), 3 or more components by only 20-35. exoTEDRF
-    2.0.0 uses PCA only as a diagnostic, and the paper's Eureka! (which agrees with its exoTEDRF) is not explained
-    by it. Open: the paper's exoTEDRF version and component count, from the authors or its Zenodo record.
+  - The paper's PCA step is not the cause [M, `pca_remove.py`, `pca_remove.log`]. Its exoTEDRF reduction removes one
+    component, the y drift, from the cube before extraction (arXiv:2604.05049 section II.1; its Eureka! has no PCA).
+    Emulated with exoTEDRF's own routine on the archive cube, removing the y-drift component (NRS1 PC6, r(y) -0.83;
+    NRS2 PC3, -0.74) moves the depth -8 and -1 ppm. NRS1 PC2 and PC3, not tied to y, would cut -69 and -109 ppm,
+    achromatic, but nothing says the paper removed them and NRS2 has no such component [M]. An earlier rank-k
+    reconstruction that kept k components is withdrawn. The gap stays unexplained; the paper's pixels are not public.
 - **WASP-96b against the exoTEDRF table.** Failed (error ratios 1.48 and 1.59). Against the paper's Eureka! spectrum
   it passes, 0.08 and 0.39 sigma [M]. The paper's own two reductions fail against each other. An offset of 48 and 124
   ppm remained with the earlier limb darkening; traced in "WASP-96b G395H offsets". Record:
