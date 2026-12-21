@@ -36,6 +36,9 @@ maintainer's rule):
 
 Rules:
 
+- Nothing is added to `todo.md` unless the maintainer asks for that specific item: no new item, and no new work
+  added to an existing one. An open finding goes to `notes.md` and is reported to the maintainer. Closing or
+  correcting an item is fine.
 - Create no other Markdown file: no `README.md`, no `docs/` folder, no page in `code/`, `data/` or `records/`.
   New content goes into one of the eight. This replaces the workspace and global rules on README and `docs/`
   for this folder. The session-start check flags the layout; the maintainer decided to leave the check as it is.
