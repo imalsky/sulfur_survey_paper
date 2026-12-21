@@ -251,7 +251,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 | Parameter | Prior | Basis |
 | --- | --- | --- |
 | Metallicity | 0.1-300 x solar, log-uniform, scaling O and N together (N/O fixed) | Room for Neptune-mass planets; NH3 and HCN barely constrain N |
-| C/O | 0.025-0.70, uniform | Prior shape of Ahrer et al. 2026; the edges are ours |
+| C/O | 0.025-1.20, uniform | Prior shape of Ahrer et al. 2026; the edges are ours. Above 1 it is the gas-phase ratio, with no graphite |
 | S/O | 0.01-100 x solar, log-uniform | The science target |
 | Kzz, constant with height | 1e7-1e12 cm^2/s, log-uniform | Kzz is poorly known; a profile adds parameters the data cannot constrain |
 | Guillot Tirr | 0.4-1.4 x sqrt(2) Teq | 1D limb fits run cooler than Teq |
@@ -324,6 +324,15 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   sulfur rule, and every result is given with and without them.
 - TOI-1130b's three exposures are the baseline before, the transit and the baseline after. An offset between
   them of up to about 30 ppm (60 ppm on NRS1) cannot be told from depth; no step is fitted (decided).
+- The chemistry is gas-phase and holds no graphite. At a bulk C/O of 1.2, equilibrium with graphite keeps the gas
+  at C/O 1.00-1.08 at 1 mbar and 1000-1400 K (Tsai et al. 2017; Moses et al. 2013). So the C/O above 1 is a
+  gas-phase ratio, and a posterior above 1 is reported only as carbon-rich, never as a value (decided by the
+  maintainer).
+- Near C/O 1.2 about a quarter of the prior draws that solve at solar C/O do not converge within the step cap
+  and are rejected, mostly at low Kzz, so the prior is thinner there than its stated uniform shape [M, 52 of 70
+  draws on four planets].
+- C6H6 and C2H6 reach mixing ratios of 1e-3 and 3e-4 at C/O above 0.9 in some draws and have no opacity table.
+  C2H4 was added to the absorbers for the wider prior (up to 268 ppm near 9.9 um at C/O 1.2 on WASP-39b) [M].
 - HSO has no line list. CS2 is in every fit, because WASP-80b's paper detects it. Its table is built from HITRAN
   lines and has no hot bands, so a CS2 abundance is less certain than the others.
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's. Host sulfur is measured for
