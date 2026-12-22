@@ -1,0 +1,9 @@
+Tue Dec 22 12:37:24 PM PST 2026
+Rule for choosing the misfit term, written before any parameter shift of these versions was computed from the 2708 rows
+(the reviewer's 100-draw shifts for both terms had been seen; they agree with each other within their noise).
+Candidates, one free value per detector: (J) an independent variance s^2 per bin added to the matrix, s uniform on
+0-60 ppm; (B) one factor b on the whole matrix's errors, log-uniform on 0.5-2.
+Score: for each detector, the likelihood of the depth residual with the offset and the first 12 principal components of
+the control rows' model spectra integrated out under flat priors, averaged over the term's prior. No parameter value enters.
+Choose the higher score summed over the detectors. If they differ by less than 1 in ln, choose J: the light curves
+measure the shared part of the noise and the fake dips support its size, so nothing calls for enlarging it.

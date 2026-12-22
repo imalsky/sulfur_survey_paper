@@ -224,6 +224,18 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   review; WASP-166b's white-light ratio is 1.67 and would stop [M]. Not adopted: the ratio is listed only, as in the
   papers the recipe follows. Record: `records/reduction_checks/red_noise/white_beta.log`;
   `register/outside_choices.csv`.
+- **Noise shared between wavelength bins (HD 189733b, NIRCam).** The likelihood treats bins as independent. A joint block
+  bootstrap of the light curves (5 min blocks) gives neighbouring bins a correlation of 0.51 (F322W2) and 0.60 (F444W), and
+  a slope error, with slow drifts added from transit-shaped dips fitted elsewhere in the visit, of 35 and 47 ppm/um where
+  the quoted errors give 12 and 18 [M]; the drift part is uncertain by about 2, from about 3 independent dips [E].
+  - The finished posterior reweighted to the full matrix, in its own sigma (width ratio): C/O +0.69 (1.38), O/H -0.16
+    (1.19), S/H -0.69 (1.25), S/O -0.64 (1.27), sampling error about 0.10 [M, effective draws 201; the simplest form
+    of the estimate was repeated independently]. Half or twice the drift moves C/O by +0.31 or +0.93.
+  - These include an independent 20 ppm per bin in F322W2: the depths scatter more than the matrix allows (chi-square
+    84 for 45 against the mean model spectrum), and the pattern is the same in both halves of the transit. Limb darkening
+    does not explain it, and spots remove at most 8 of the 84 [M]. Cause OPEN.
+  - Not adopted; the survey likelihood is unchanged. A full retrieval (about 19.5 h on one GPU [E]) would add the tails and
+    any solution outside the finished posterior. Record: `records/retrieval_method_checks/shared_noise/`.
 - **No error multiplier.** The HAT-P-30b run without one; adding a free multiplier gave 0.25 and 0.32 sigma from the
   published bins [M]. Worked: a multiplier on every light curve. Record: `records/reduction_checks/HAT-P-30b_checks/`.
 - **Chain length 50 x 3000.** Kept chains are 26-31 autocorrelation times (white light) and at least 36 (channels)
