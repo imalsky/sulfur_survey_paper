@@ -1,0 +1,13 @@
+Tue Dec 22 01:49:39 PM PST 2026
+Written before running the pixel-row, group and model tests.
+Known so far: excess 0.38-0.40 % of the depth per column in both stars and both filters, lag-1 of the excess ~0.
+P1 rows: split the 19-row aperture into two sets of independent pixels (even/odd rows; upper/lower half), same column, same wavelength.
+  atmosphere or star: excess of the two sets fully shared, covariance = full column excess (about 0.15 %^2), cross/auto = 1.
+  detector pixel response: independent pixels, covariance ~0 and each set's own excess larger than the full aperture's.
+P2 groups: depth from the first difference against the last difference (HD 209458b has 4 groups).
+  atmosphere or star: same excess pattern and size in both. detector linearity: excess differs, pattern may change with fill level.
+P3 brightness/filter: atmosphere scales with scale height (WASP-107b, HD209458b, HD189733b differ in H/R* terms); a response-slope error is a fixed fraction of depth.
+P4 lag: atmosphere/stellar lines pass through the LSF (FWHM about 1.4-2 px), lag-1 correlation of excess must be >= about +0.4. pixel response: 0.
+M1 (written after the model, before the regression): R=1e6 (POKAZATEL, HITEMP CO/CO2) column sd after a 41-column high-pass, FWHM 1.5-2 px: HD189733b F322W2 20-35 ppm
+  (4-13% of the measured excess variance), HD209458b F322W2 26-42 ppm (25-75%). lag-1 +0.6..0.7. If the atmosphere is the whole cause the
+  regression slope must be ~3 for HD189733b and the residual excess must vanish; if the model is right and the rest is detector the slope is ~1 and the excess falls by <13%.

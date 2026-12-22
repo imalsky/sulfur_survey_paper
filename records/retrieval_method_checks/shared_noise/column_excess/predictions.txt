@@ -1,0 +1,52 @@
+Tue Dec 22 01:03:49 PM PST 2026
+Question: what makes the F322W2 depths of HD 189733b scatter about 20 ppm per bin more than their noise, the same in both halves of the transit?
+Template T: the F322W2 residual (depth minus control-posterior mean spectrum, offset removed), sd 26 ppm, of which about 20 ppm is the excess.
+
+Predictions, written before each test
+1  Pipelines (Zhang et al. 2025 table and Fu et al. 2024 table, against our depths refitted on their bins).
+   Ours only: ours minus theirs, about a line, has sd >= 20/sqrt(our bins per bin) ppm beyond what the shared photons leave.
+   In the photons (star, planet, detector, model): ours minus theirs is far below that, and THEIR residual against the model shows the same excess.
+2  Same columns in other F322W2 visits. Detector gain or bias pattern: residuals regress on T with a slope of 1 in fractional depth
+   (or falling with counts); planet, star or HD 189-only cause: slope 0. Decisive only if the slope's error is under 0.3.
+2b Nonlinearity or charge migration (3 groups, very bright): the depth from the last group pair minus that from the first group pair carries T
+   (slope of order 1); a planet or model cause gives slope 0.
+2c A few bad columns: dropping or median-combining columns inside a bin removes the excess; the excess sits in few columns.
+3a Wavelength zero point or stretch: a shift/stretch template lowers chi2 by >> 2 at a shift of a sizeable part of a pixel (1 nm).
+3b Bin weighting by stellar flux, opacity sampling: the change of the binned model has sd of order 20 ppm and correlates with T.
+3c Missing or wrong absorber: one absorber's template lowers chi2 by more than the best of the same number of random templates (p < 0.05), at a
+   physical abundance; a line-list error follows the H2O or CH4 band structure.
+4  Star: the spot contrast at free temperature lowers chi2 by > 20 of the 40 in excess; limb darkening already bounded.
+Trials: with about 25 templates, a drop in chi2 of about 10 is expected by chance to be the 5 % level; anything below is not a finding.
+
+Tue Dec 22 01:08:44 PM PST 2026: column test, added after the first result (each single column carries a constant excess of about 120 ppm for HD 189733b and 76 ppm for
+HD 209458b, falling as 1/N with the columns averaged). Predictions for what follows:
+C1 lag: a star or planet line pattern passes through the line-spread function (about 2 columns wide), so neighbouring columns correlate positively
+   (about +0.5 at lag 1). A pixel-level detector or extraction cause has none, or negative (charge migration).
+C2 other visits, same columns: a fixed pixel property repeats (correlation of the fractional excess near its reliability); per-visit noise does not.
+C3 the sum of columns over a bin then carries 120/sqrt(30) = 22 ppm: the whole 20 ppm excess, in every visit in proportion to the depth.
+
+Tue Dec 22 01:09:55 PM PST 2026: next round. Seen so far: excess white across columns, about 0.5 % of the depth in HD 189733b, HD 209458b and WASP-80b; HD 189733b and HD 209458b
+share 0.28 +- 0.04 of it at zero column shift only.
+D1 fake dips per column: if the excess is a response to the star's dimming (nonlinear pixels, an additive level), dips with no dimming have white variance;
+   if it is slow drifts of single columns, fake dips carry the same excess.
+D2 residual nonlinearity: for signal x + a x^2 after the pipeline's linearity step, a 3-group ramp gives (g3-g2)/(g2-g1) = 1 + 2 a F and a depth error
+   (fractional) of 4 a F: the column excess regresses on the flux-weighted group-ratio pattern with slope about +2 and explains most of the variance.
+   An additive level (bias, background) gives no relation to the ratio; its depth error is -level/F.
+D3 the shared fraction between visits falls with the difference in trace row (different pixels) and rises with similar counts.
+
+Tue Dec 22 01:24:02 PM PST 2026: D1 held (fake dips 0.98-1.16 of white, the real transit 1.78). D2 half held: bright pixels' depths follow their ramp shape with slope +1.46 +- 0.05,
+but the column sums only +0.39 +- 0.06, which removes 650 of about 9200 ppm2. Next: E1 the box spectrum of the same frames carries the same column
+excess (in the pixels) or not (made by the optimal weights). E2 native model lines at column scale: below 9200 ppm2 by an order of magnitude and correlated at lag 1.
+
+Tue Dec 22 01:24:33 PM PST 2026: E1 done: the box spectrum carries the same column excess (correlation of the excesses 0.90, 0.87): it is in the pixels, not in the weights.
+F1 rebuild the column depths from the raw ramps with cosmic-ray clipping, three times: no linearity step, the pipeline's per-pixel polynomial, and one
+   mean polynomial for all pixels. If the excess is noise in the reference file's per-pixel coefficients, the mean polynomial has less excess than the
+   per-pixel one; if it is true pixel-to-pixel nonlinearity the file does not know, the two are alike and both carry it.
+
+Tue Dec 22 01:28:07 PM PST 2026: Test 1, 2, 3 done (pub.py, size.py, model.py). The column term, measured without any atmosphere model, is 17 ppm a bin and brings chi2 from 84.1/45 to 49.9/45
+and 63.9/33 to 38.7/33. Still running: F1 (linearity file against true pixel nonlinearity).
+F2 the reference polynomial's own pixel pattern: regress the column excess on the depth change the per-pixel polynomial makes relative to a mean
+   polynomial. Slope +1: the file's pixel scatter is noise and makes the excess. Slope 0: the file's scatter is right and something else makes it.
+
+Tue Dec 22 01:42:19 PM PST 2026
+F1/F2 result: slope on the file's pattern +0.45 +- 0.04 (HD 189733b), +0.62 +- 0.07 (HD 209458b): part of the file's scatter is wrong, and the raw ramps with a mean polynomial carry the excess too.

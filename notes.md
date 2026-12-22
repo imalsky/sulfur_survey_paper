@@ -233,10 +233,25 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     of the estimate was repeated independently]. Half or twice the drift moves C/O by +0.31 or +0.93.
   - These include an independent 20 ppm per bin in F322W2: the depths scatter more than the matrix allows (chi-square
     84 for 45 against the mean model spectrum), and the pattern is the same in both halves of the transit. Limb darkening
-    does not explain it, and spots remove at most 8 of the 84 [M]. Cause OPEN.
+    does not explain it, and spots remove at most 8 of the 84 [M]. Cause: the detector, next entry.
   - Not adopted; the survey likelihood is unchanged. A full retrieval (about 19.5 h on one GPU [E]) would add the tails and
     any solution outside the finished posterior; the maintainer decided not to run it. Record:
     `records/retrieval_method_checks/shared_noise/`.
+- **NIRCam depth errors of single detector columns.** A depth fitted to each column scatters by about 0.4 % of the depth
+  beyond its noise: 98 +- 4 ppm on HD 189733b F322W2, 56 +- 3 on HD 209458b F322W2, 91 and 56 in F444W [M, two separate
+  codes, `records/retrieval_method_checks/shared_noise/column_excess/` and `column_excess_check/`].
+  - It is the pixels, not light from the planet or star. Even and odd rows of one column do not share it (covariance
+    -0.07 +- 0.02 %^2, +0.15 expected for light); it grows from the first to the last group; HD 189733b and
+    HD 209458b share about 40 % of it on the same columns only (6.2 sigma). Fake dips do not show it.
+  - Lines of H2O, CO and CO2 at R = 1e6 are seen at the expected strength but carry 2-3 % (HD 189733b) and 8-10 %
+    (HD 209458b) of the variance.
+  - Pixel-to-pixel noise in the linearity reference file (`jwst_nircam_linearity_0052`) makes about 20-25 %. The
+    mechanism of the rest is OPEN (another nonlinearity is likely [I]; charge migration not tested). No correction was found.
+  - Size in an R = 100 bin, by the square root of its columns: 17 and 14 ppm (HD 189733b F322W2 and F444W), 9-10 (HD 209458b),
+    12-16 (WASP-80b, WASP-107b), against bin errors of 21-58 ppm in F322W2 [E]. It accounts for the F322W2 misfit above:
+    chi-square 84.1 to 49.9 for 45.
+  - Effect: 17 and 14 ppm added to the quoted errors move HD 189733b's C/O by +0.18 sigma and O/H, S/H and S/O by at most
+    0.09, and widen them by 13-23 % [M, `column_excess/fixed_term.log`]. Not in the fits.
 - **No error multiplier.** The HAT-P-30b run without one; adding a free multiplier gave 0.25 and 0.32 sigma from the
   published bins [M]. Worked: a multiplier on every light curve. Record: `records/reduction_checks/HAT-P-30b_checks/`.
 - **Chain length 50 x 3000.** Kept chains are 26-31 autocorrelation times (white light) and at least 36 (channels)
@@ -3132,7 +3147,8 @@ shown to be ours.
   the outlier: their own ATOCA extraction minus their box is +148 +- 38, ours minus ATOCA +33 +- 50, and five other
   published spectra lie on our side (they share photons, and each has an error of 226-347). Not the cause: box edges, a
   wavelength shift, order 1 light (+5 +- 3), a shared column level, or their October 2022 code run in full (+179 +- 83 left).
-  Lead, not tested with their own flags: that code replaces flagged pixels before the box sum and not before ATOCA. Missing: their Stage 2
+  That run includes its replacement of flagged pixels before the box sum, which it does not do for ATOCA, but with
+  our flags (4.4 % of the pixels), not theirs. Missing: their Stage 2
   files with the pixel flags. OPEN.
 - **TrES-4b G395H, Meech et al. 2025 (Zenodo 15097695):** both spectroscopic fit files hold the planet radius under a
   prior N(0.09, 0.01) (`S5_fit_par_nrs1.epf:14`, `S5_fit_par_nrs2.epf:14`), the same line as the WASP-15b record

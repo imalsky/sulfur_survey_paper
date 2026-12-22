@@ -1215,6 +1215,9 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   ppm/um (F444W), against 12 and 18 quoted [M], the slow-drift part uncertain by about 2 [E]. The finished posterior reweighted to that error matrix moves C/O by
   +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. A full retrieval with it was
   decided against. Record: `notes.md` "Noise shared between wavelength bins".
+- **Column errors on NIRCam.** Each detector column's depth is off by about 0.4 % of the depth, from the pixels' response and not
+  from the planet. In an R = 100 bin this is 9 to 17 ppm of independent error that the quoted errors lack. Alone it moves HD 189733b's
+  abundances by at most 0.18 sigma and widens them by 13-23 %. Record: `notes.md` "NIRCam depth errors of single detector columns". Not used.
 - **Row-by-row 1/f noise on NIRCam.** The baseline has no such step. On HD 189733b F444W a row median lowers
   the bootstrap error of the offset from 26 to 22 ppm, of the slope from 34 to 31 ppm/um and of the SO2 band from 18 to 16
   ppm, and leaves that of the CO2 band at 10 ppm [M]. Eureka!'s own version failed the injection test. Open: HD 209458b
