@@ -947,7 +947,7 @@ measured; the HAT-P-30b file has 10).
     fitted spectrum to our own choices"]. On the cool hosts the sign is shared, so if those grids are right our
     C/O reads slightly high and O/H slightly low on all of them, which matters for population claims [I, from the
     WASP-15b map]. On WASP-15b a slope moves O/H and C/O by about 0.008 sigma per ppm/um, in opposite directions,
-    and S/O by at most 0.08 sigma [M, `notes.md` "How far a limb-darkening slope moves the composition
+    and S/O by at most 0.09 sigma, and the radius absorbs a flat shift [M, `notes.md` "How far a limb-darkening slope moves the composition
     (WASP-15b)"]. The systematic is computed after each run by reweighting the finished posterior with that
     visit's measured grid-minus-ours depths, about one GPU-hour a planet. Rejected: fitting several grids (doubles
     a planet's GPU time) and a free slope per detector (more sampler time, and it can absorb a real molecular

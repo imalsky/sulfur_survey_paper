@@ -432,19 +432,24 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 - **How far a limb-darkening slope moves the composition (WASP-15b).** The finished WASP-15b posterior (G395H,
   free NRS2 offset) reweighted by exp(dlogL) for a depth change added to the data; each row's spectrum recomputed
-  from its certified anchor reproduces the stored log L to 1.1e-7. Covers the 10,496 highest-weight rows, 87 % of the
-  weight; shifts in units of half the 16-84 % width [M, `records/retrieval_method_checks/ld_composition/result_snap_b.txt`, `results_10496.npz`].
-  - A flat +100 ppm on NRS2 moves nothing (the offset takes it). A linear slope pivoted at NRS1's mean moves O/H and
-    C/O by about 0.008 sigma per ppm/um, in opposite directions, and S/O by at most 0.08: +-20 ppm/um gives 0.15-0.22
-    sigma, +-40 gives 0.22-0.45, +-60 gives 0.26-0.71 (ESS fraction 0.12-0.18 there, at the edge of validity).
-  - The limb darkening actually measured for this planet, Kirk et al.'s against ours refit on our light curves
-    (about -10 ppm/um), moves every parameter by at most 0.13 sigma once NRS1's flat part is removed. The flat part
-    (+44 to +60 ppm on NRS1) collapses the reweighting (ESS 7-16) and needs the radius to move, which reweighting
-    cannot do; that the radius absorbs it is argued, not measured.
-  - Verdict: WORKED for slopes, inconclusive for flat shifts. A slope of the size met on cool hosts (-36 to -55
-    ppm/um) would move O/H and C/O by 0.3-0.45 sigma on WASP-15b: not a false detection, but a visible shift. One
-    planet with G395H only; SOSS and MIRI lever arms are not tested. The run copy on this machine was lost in the
-    disk cleanup, so the last 13 % of the weight and the radius-transport test are not done.
+  from its certified anchor reproduces the stored log L to 1.1e-7. All 23,040 finite rows (all of the weight); shifts
+  of the weighted median in units of half the 16-84 % width, with bootstrap errors of 0.01-0.06 [M,
+  `records/retrieval_method_checks/ld_composition/result_23040.txt`]. A flat change on the detector tied to the radius needs the radius to move, which
+  reweighting cannot do, so those cases also carry each row's radius moved by d mu / d lnR0 (finite difference on
+  the 3000 highest-weight rows, 54 % of the weight) [M, `records/retrieval_method_checks/ld_composition/result_full.txt`, the rows marked T].
+  - A flat +100 ppm on NRS2 moves nothing (the offset takes it); on both detectors, with the radius moved, every
+    parameter moves by at most 0.05 sigma (ESS fraction 0.96). The radius absorbs a flat shift.
+  - A linear slope moves O/H and C/O in opposite directions by about 0.008 sigma per ppm/um: +-20 ppm/um gives
+    0.14-0.22 sigma, +-40 gives 0.24-0.45, +-60 gives 0.28-0.66 (ESS fraction 0.11-0.17 there, at the edge of
+    validity). S/O moves by at most 0.09 sigma and Kzz by 0.06-0.41 sigma. A positive slope (deeper to the red)
+    raises C/O and lowers O/H.
+  - The limb darkening measured for this planet, Kirk et al.'s against ours refit on our light curves (NRS1 +44
+    ppm and -11 ppm/um, NRS2 -9 ppm/um), moves every parameter by at most 0.17 sigma, flat part included with the
+    radius moved. WASP-80b's F322W2 grid shape (-55 ppm/um) stretched onto G395H moves O/H +0.32, C/O -0.45, Kzz
+    +0.22 and S/O 0.03 sigma.
+  - Verdict: WORKED. The grid systematic on a cool host is a 0.3-0.65 sigma shift in O/H and C/O and under 0.1 in
+    S/O on this planet; the maintainer decided to quote it per planet (`extensive_methods.md`, limb-darkening grid).
+    One planet with G395H only; SOSS and MIRI lever arms are not tested.
 
 ## Retrieval: sampler and warm starts
 
