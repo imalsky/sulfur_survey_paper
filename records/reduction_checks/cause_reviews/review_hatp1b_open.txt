@@ -1,0 +1,43 @@
+## 1. Independent measurement
+
+**[Measured]** I reproduce **+52.0 ± 14 ppm/µm**, ours minus published Eureka!, using all 65 matched NRS2 channels, squaring the posterior median radius ratios. I estimated uncertainty from the paired differences, allowing wavelength-dependent variance and checking four- and eight-channel blocks. The published-grid edges agree to numerical precision.
+
+The best weighted step is **+52.9 ± 12.1 ppm at 4.643 µm**. In 200,000 sign-randomizations of the centered differences, searching every split with at least five channels on either side and including the slope, the global false-alarm probability is 0.0027 with independent signs and 0.003–0.016 with blocks of 2–8 channels. These are conditional on this detector being selected. I would report approximately **1%**, without claiming a physical discontinuity.
+
+Sources: `dbf2.txt:79–143`, `Stage5_pub/**/S5_emcee_fitparams_ch*.csv:rp,50th`, `Stage4_pub/**/*LCData.h5:wave_low,wave_hi`, `compare.py:185–205`.
+
+## 2. Explanation and revised ranking
+
+Before reading the record, I ranked extraction/background interacting with detector noise first, followed by light-curve modeling, chance, published table error, and in-house fitting error.
+
+**[Inferred] My revised ranking is**
+
+1. **65% — An extraction or calibration difference affecting Ashtari’s Eureka! light curves**, potentially an ordinary analysis choice interacting with this visit’s instrumental noise.
+2. **15% — Correlated noise or chance**, including selection across survey comparisons.
+3. **12% — A modeling choice shared by their spectroscopic fits.**
+4. **6% — An unidentified in-house bias.**
+5. **2% — Published depth assembly error.**
+
+These are judgment probabilities. I cannot identify the exact processing operation from the available products.
+
+**[Measured]** The strongest evidence is their independent limb-spectrum fit. Its mean reproduces the table’s wavelength dependence to 6.4 ppm rms. Tswift and STScI independently give red-minus-blue differences against Eureka! of +61 ± 17 and +44 ± 19 ppm. FIREFLy is compromised by its wavelength shift and duplicated uncertainties. (`findings.md:7–13,130–135,482–490`; `dbf2.txt:79–143`.)
+
+**[Measured]** Fixed limb darkening, orbit, wavelength registration, ordinary aperture changes, trace centering, superbias scaling and the tested repairs fail to reproduce the effect. The stochastic-rounding injections substantially weaken an in-house multiplicative-bias explanation. (`notes.md:1327–1332,2900–2911`; `findings.md:380–397`.)
+
+## 3. Decisive tests, in priority order
+
+**1. Match the actual published white-light realization. Already run.** I matched Figure 1’s vector-extracted fluxes to 1,317 NRS2 integrations and refitted both curves with identical orbit, limb darkening and linear baseline. **[Measured]** Published minus ours is **−114 ± 31 ppm**, versus **−4 ± 4 ppm on NRS1**, using paired 40-integration uncertainty blocks. The flux-weighted published limb mean minus ours is −111 ppm. A purely spectroscopic table error predicts approximately zero white-light difference.
+
+Score the pending historical-version and full-window replicas against this additional target and the spectral step simultaneously. Require errors below 25 and 10 ppm respectively. (`r8/wlc_fig_nrs2.csv:mjd_minus_60632,flux`; `r8/limb_fig.csv:mean`; `orbit.json:6–9,89–92`; `findings.md:499–515`.)
+
+**2. Test whether an ingress disturbance explains the color. Already run.** Removing integrations 560–601 reduces that white-light discrepancy to −85 ± 17 ppm. A linearized two-limb catwoman fit predicts an evening-minus-morning slope discrepancy near −600 ppm/µm if this interval alone generates the measured spectral tilt. **[Measured]** I obtain −21 ± 109 ppm/µm across 63 common channels. This disfavors that specific mechanism. (`r8/limb_fig.csv:evening,morning`; `Stage4_pub/**/*LCData.h5:data,err,time,exotic-ld_quad`.)
+
+**3. Compare replica directly with publication. Already run.** The stock replica leaves **+43.6 ± 8.5 ppm/µm** and **+39.2 ± 8.5 ppm** against Eureka! A successful reconstruction should leave both within approximately 10 of zero. (`logs/boot_summary.log:10`, corresponding LCData `data,mask,err`.)
+
+## 4. Mistakes and weak exclusions
+
+- **[Measured]** The dilution calculation misidentifies units. Stage 4 flux is mean electrons per spectral column, not DN/s per bin. A constant additive explanation requires approximately **152 electrons per column** from the two-band contrast. (`trace/dilution.py:8–25`; `findings.md:244–247`; LCData `data:flux_units`.)
+- The claimed 4.43× free-LD uncertainty uses unconstrained local covariance at bounded solutions. Actual posterior sampling gives 1.343×. Its exclusion by error size is overstated. (`fitlib.py:181–185`; `logs/s3_sampler.log:2`.)
+- The GLBS-off experiment is too noisy, the hybrid flat does not test the historical full calibration, and pre-ingress injections cannot exclude disturbances during the real transit. (`findings.md:107–119,143–154,269–275`.)
+
+**I found no demonstrated production-code error causing the slope.**
