@@ -264,6 +264,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 | Offsets | +-600 ppm per group, integrated out | Measured JWST offsets reach 282-482 ppm |
 | Mass | Normal in the mass, the most precise published value and its error, cut at zero | Sets the gravity of the chemistry and of the spectrum |
 
+- The four Guillot numbers, each with a uniform prior, are the whole sampled temperature profile. The temperature at
+  1 bar is not sampled.
 - The chemistry is VULCAN 3 with the 2025 SNCHO network, from 100 bar to 1e-8 bar.
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar, with correlated-k opacity.
 - The model is one column at the terminator, with the star at 83 deg from the zenith and no day-night factor
