@@ -58,7 +58,10 @@ def test_conversion_round_trip(tmp_path):
             want_x = sorted(set(range(N_COL)) - set(dropped), key=lambda c: wave[c])
             assert ds.x.values.tolist() == want_x  # the detector column, not the position after sorting
             assert np.all(np.diff(ds.wave_1d.values) > 0)
-            np.testing.assert_array_equal(ds.wave_1d.values, wave[want_x] + 0.5)  # -2 x the last logged shift
+            pixel = {o: np.nanmedian(h[f"Wave Up O{o}"].data[0] - h[f"Wave Low O{o}"].data[0]) for o in (1, 2)}
+            shift = 0.25 * (1 + pixel[order] / pixel[1])  # the last logged shift, -0.25, taken out and added as pixels
+            assert shift == pytest.approx({1: 0.5, 2: 0.25 * (1 + 0.8 / 1.95)}[order])
+            np.testing.assert_allclose(ds.wave_1d.values, wave[want_x] + shift, rtol=0, atol=1e-12)
             np.testing.assert_array_equal(ds.optspec.values, h[f"Flux O{order}"].data[:, want_x])
             np.testing.assert_array_equal(ds.opterr.values, h[f"Flux Err O{order}"].data[:, want_x])
             np.testing.assert_array_equal(ds.time.values, h["Time"].data)
@@ -70,12 +73,12 @@ def test_conversion_round_trip(tmp_path):
             assert out.name == f"S3_hatp12b_soss_order{order}_ap0_bg0_SpecData.h5"
             rec = json.loads((out.parents[1] / reduce.STAGE3_COMPLETE).read_text())
             assert rec == {"target": "HAT-P-12b_SOSS", "detector": f"order{order}", "stage": 3, "variant": "",
-                           "stage3_revision": 1, "masked_columns": [], "wave_correction_um": 0.5}  # fmt: skip
+                           "stage3_revision": 1, "masked_columns": [], "wave_correction_um": pytest.approx(shift)}  # fmt: skip
     full_bjd = exotedrf_file(tmp_path / "bjd.fits", T0_BMJD + 2400000.5 + 0.001 * np.arange(N_INT))
     with pytest.raises(ValueError, match="BMJD"):
         soss_to_specdata.read_order(full_bjd, 1, 0.0)
     with pytest.raises(ValueError, match="no wavelength shift"):
-        soss_to_specdata.wave_correction(stage3_log(tmp_path / "none.log"))
+        soss_to_specdata.wave_correction(stage3_log(tmp_path / "none.log"), spectra, 1)
 
 
 def test_rendered_yaml_is_complete(tmp_path, monkeypatch):

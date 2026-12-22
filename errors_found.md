@@ -357,6 +357,8 @@ issue trackers"; not re-read].
   labels 1 nm too blue end 2.01 nm off, 3 nm end 6.01 nm off]. Releases 2.1.0 and 2.3.0 have a rewritten `do_ccf` and add
   the shift; they leave 0.02-0.07 nm on the same tests. Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/` (`sign.py`,
   `results/sign.txt`).
+  - The one shift, found on order 1, is also applied to order 2 in full. It is an offset of the trace in pixels, so order 2, with pixels
+    half as wide, needs about half [M, `results/all_visits.txt`]. 2.1.0 and 2.3.0 do the same (`stage3.py:1106`, `:1249`) [M, code read].
   - Changes a published result? Heinke et al. 2026's HAT-P-12b record carries it: a rerun of 2.0.0 that logs a shift of 0.19 nm gives the
     record's labels exactly, so they are 0.38 nm too red [M]. That is far below its R = 100 bins. Other papers that used 2.0.0 were not checked.
 

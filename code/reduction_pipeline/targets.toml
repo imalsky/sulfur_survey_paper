@@ -875,8 +875,8 @@ masked_wavelengths_um = [[1.2547, 1.2565], [1.9965, 2.0209], [2.2384, 2.2403], [
 masked_wavelengths_source = "the columns left out of every light-curve grid of Carter et al. 2024's record (Nat. Astron. 8, 1008; arXiv:2407.13893; Zenodo 10161743), whose Methods exclude about 100 SOSS columns for zeroth-order contamination without listing them. The record's time-series spectra keep every column; each range is a gap of its finest grid (bins_scale1, the same gaps as this pub_file) rounded inward to 0.1 nm: 80 order-1 columns. The four wide ones hold 66 columns flagged in Feinstein et al. 2023's supreme-SPOON pixel spectrum; the six of one or two columns are not flagged there and their reason is not stated. The ranges are on our wavelengths: the record's labels are exoTEDRF's uncorrected solution, 0.911 nm bluer than ours, so 0.9 nm is added and each range covers the record's own columns. Decided by the maintainer: the range near 2 um also covers columns 841-846, beside the record's gap (822-840), where the transit reads about 900 ppm shallow in our light curves and in the record's (records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign)"
 ["WASP-39b_SOSS".order2]
 pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order2_Carter.csv"
-masked_wavelengths_um = [[0.7207, 0.7313]]
-masked_wavelengths_source = "as order 1: the columns left out of every order-2 light-curve grid of Carter et al.'s record (one gap, 24 columns, 22 of them flagged by Feinstein et al. 2023), with the same 0.9 nm added"
+masked_wavelengths_um = [[0.7202, 0.7308]]
+masked_wavelengths_source = "as order 1: the columns left out of every order-2 light-curve grid of Carter et al.'s record (one gap, 24 columns, 22 of them flagged by Feinstein et al. 2023), with 0.4 nm added: our order-2 labels sit 0.43 nm redder than the record's"
 
 # SUBSTRIP96 (Mayo et al. 2025 Sec. 2, App. B): order 1 only. soss_stage123.py cuts the background model to the
 # subarray's rows and converts only the orders listed here.

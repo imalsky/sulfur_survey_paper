@@ -44,10 +44,10 @@
 
 - **SOSS wavelength labels carry exoTEDRF 2.0.0's sign error** (`errors_found.md` 15) [M]: our WASP-39b labels are 1.82 nm
   too blue. Correlation with the stellar model is 0.287 as shipped, 0.553 with no correction and 0.741 with the sign
-  reversed. To add on the others: WASP-96b +0.54, WASP-107b -1.02, TOI-1130b +0.62, HAT-P-12b -0.38, WASP-166b -0.86 nm; a scan against
-  each host's model agrees in sign on every order.
+  reversed. To add on the others: WASP-96b +0.54, WASP-107b -1.02, TOI-1130b +0.62, HAT-P-12b -0.38, WASP-166b -0.86 nm; order 2 needs
+  about three quarters of each, its own shift being half of order 1's. A scan against each host's model agrees within 0.23 nm.
   - **Changes a result?** Yes: every SOSS bin's wavelength, and on WASP-39b the 1.989-2.009 um bin by +232 ppm.
-  - **Status:** fixed in the code (`4cef1c5`); the six visits are being refitted. Spectra of `stage3_revision` 1 carry it.
+  - **Status:** fixed in the code (`4cef1c5`, order 2 in the commit after its review); the six visits are being refitted. Spectra of `stage3_revision` 1 carry it.
   - Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
 - **WASP-39b SOSS order 1 mask stops short of the contaminated columns** [M]: the mask copies Carter et al.'s gap and
   covers columns 821-839, but columns 840-846 read low as well. Masking them moves the 1.989-2.009 um bin from

@@ -44,16 +44,21 @@ class OrderSpectra(NamedTuple):
     x: np.ndarray  # [nx] detector column of each spectrum point
 
 
-def wave_correction(log: Path) -> float:
-    """Return what to add to exoTEDRF 2.0.0's wavelengths, um: minus twice the shift its Stage 3 applied.
+def wave_correction(log: Path, spectra: Path, order: int) -> float:
+    """Return what to add to one order's exoTEDRF 2.0.0 wavelengths, um.
 
-    That release applies its stellar-model shift with the wrong sign (errors_found.md item 15); this gives the
-    wavelengths of the right sign. The log is appended to by a rerun, so its last shift is the one in the spectra.
+    That release finds one shift on order 1 and applies it to both orders with the wrong sign (errors_found.md item
+    15). This removes it and adds it with the right sign, scaled by the order's pixel size over order 1's: the shift
+    is an offset of the trace in pixels. For order 1 that is minus twice the applied shift. The log is appended to by
+    a rerun, so its last shift is the one in the spectra.
     """
     found = SHIFT_LINE.findall(log.read_text())
     if not found:
         raise ValueError(f"{log}: no wavelength shift logged; exoTEDRF's Stage 3 must run with its stellar model")
-    return -2.0 * float(found[-1])
+    applied = float(found[-1])
+    with fits.open(spectra) as h:
+        pixel = {o: float(np.nanmedian(h[f"Wave Up O{o}"].data[0] - h[f"Wave Low O{o}"].data[0])) for o in {1, order}}
+    return -applied * (1.0 + pixel[order] / pixel[1])
 
 
 def read_order(spectra: Path, order: int, correction: float) -> OrderSpectra:
@@ -114,10 +119,10 @@ def convert_visit(spectra: Path, topdir: Path, target: str, revision: int, dets:
     """
     if not dets or not set(dets) <= set(ORDERS):
         raise ValueError(f"{target}: SOSS detectors {dets} must be among {sorted(ORDERS)}")
-    correction = wave_correction(log)
     written = []
     for det in dets:
         order = ORDERS[det]
+        correction = wave_correction(log, spectra, order)
         label = f"{target.lower().replace('-', '')}_{det}"  # reduce.py load_settings names a detector's runs so
         stage3 = topdir / det / "Stage3"
         k = 1
