@@ -236,6 +236,7 @@ process() {
     # This run's lines only (the log is appended to); one line per detector, then PASS or FAIL, also on a failure
     tail -n +$((n0 + 1)) "$R/$t/logs/compare.log" | grep -E '^([a-z0-9]+ \{|PASS|FAIL)' | sed "s/^/    $t /" >> "$LOG"
     [ "$rc" -eq 0 ] || return 1
+    step "$t" extra_errors 10m "$PY" -E -s "$D/extra_errors.py" "$t" || return 1
     date '+%F %T' > "$M/$t.done"
 }
 

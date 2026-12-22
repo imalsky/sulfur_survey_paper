@@ -612,6 +612,10 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
     if stage == 3 and s["eureka_repairs"]:  # the two repairs are proven on NIRSpec only (extensive_methods.md)
         repair_gain_map_cut()
         repair_median_frame_clip()
+    if stage == 3 and s["mode"] == "MIRI_LRS":
+        from miri_sky import repair_miri_background  # noqa: PLC0415  (as ld_repairs below)
+
+        repair_miri_background()
     if stage == 4:
         # Imported here, not at the top: the Stage 5 chunks run this file with -I, which leaves its folder off sys.path.
         from ld_repairs import repair_ld_bands, repair_ld_integration  # noqa: PLC0415  (see above)

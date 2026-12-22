@@ -2,7 +2,8 @@
 
 A product is (group, visit, file written in the case folder, source). The visits are those of methods.md "The 13
 planets". Sources:
-  ("inhouse", "<target>/<stem>")      our reduction: data/inhouse_reductions/<target>/spectrum/<stem>_R100.csv, with
+  ("inhouse", "<target>/<stem>")      our reduction: data/inhouse_reductions/<target>/spectrum/<stem>_R100.csv
+                                      (NIRCam and MIRI: <stem>_R100_total_err.csv, see `fit_suffix`), with
                                       the driver's target (targets.toml: the planet for NIRSpec G395, else
                                       <Planet>_<mode>) and stem <mode>_<DETECTOR> (compare.py)
   ("tbl" | "chubb" | "radica" | "bell", path under RAW, lo, hi, keep)   a published NIRISS SOSS or MIRI LRS spectrum
@@ -16,15 +17,21 @@ from typing import Any
 
 RAW = Path(__file__).resolve().parents[2] / "data/published_spectra/raw"
 MGSIO3 = "MgSiO3_amorph_sol-gel"
+TOTAL_ERROR = "_total_err"  # file ending of the driver's extra_errors.py
 
 Source = tuple[Any, ...]  # ("inhouse", ...), ("csv", ...) or (reader, path, lo, hi, keep): see the module docstring
 Product = tuple[str, str, str, Source]  # (group, visit, file written, source)
 Triple = tuple[str, str, str]  # (group, visit, file stem)
 
 
+def fit_suffix(stem: str) -> str:
+    """Return the ending of the file a fit reads: NIRCam and MIRI carry errors added to the light-curve fit's."""
+    return TOTAL_ERROR if stem.startswith(("F322W2", "F444W", "MIRI_LRS")) else ""
+
+
 def _ih(target: str, *products: Triple) -> list[Product]:
     """In-house products of one driver target: (group, visit, file stem) triples, one file each."""
-    return [(g, v, f"{stem}_R100.csv", ("inhouse", f"{target}/{stem}")) for g, v, stem in products]
+    return [(g, v, f"{stem}_R100{fit_suffix(stem)}.csv", ("inhouse", f"{target}/{stem}")) for g, v, stem in products]
 
 
 def _g395h(visit: str) -> tuple[Triple, Triple]:

@@ -69,10 +69,10 @@ def test_overlap_rule_cuts_every_shared_bin_and_nothing_else(case: str) -> None:
     assert len(after) < len(before)
 
 
-def write_product(path: Path, edges: list[float]) -> None:
+def write_product(path: Path, edges: list[float], err: float = 1e-4) -> None:
     lo, hi = np.array(edges[:-1]), np.array(edges[1:])
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(b._csv_text(0.5 * (lo + hi), lo, hi, np.full(lo.size, 0.01), np.full(lo.size, 1e-4)))
+    path.write_text(b._csv_text(0.5 * (lo + hi), lo, hi, np.full(lo.size, 0.01), np.full(lo.size, err)))
 
 
 @pytest.fixture
@@ -257,11 +257,19 @@ def test_a_planet_with_products_of_several_modes_reads_each_target_and_refuses_a
     assert written(repo) == []
 
     write_product(nircam / "spectrum/F322W2_NRCALONG_R100.csv", [2.5, 2.6, 2.7])
+    (refusal,) = b.build(planet, *tables)
+    assert "extra_errors.py" in refusal  # NIRCam enters a fit only with its column error added
+    total = nircam / "spectrum/F322W2_NRCALONG_R100_total_err.csv"
+    write_product(total, [2.5, 2.6, 2.7], err=5e-5)
+    (refusal,) = b.build(planet, *tables)
+    assert "larger errors" in refusal
+    write_product(total, [2.5, 2.6, 2.7], err=2e-4)
     assert b.build(planet, *tables) == []
     spec = (repo / "runs/survey/planet_all.yaml").read_text()
     assert "combo: [G395M, MIRI, F322W2]" in spec
     assert "# Groups reduced in house: G395M, F322W2; used as published: MIRI." in spec
-    assert np.loadtxt(repo / "data/survey/planet/F322W2_NRCALONG_R100.csv", delimiter=",", skiprows=1).shape[0] == 2
+    fitted = np.loadtxt(repo / "data/survey/planet/F322W2_NRCALONG_R100_total_err.csv", delimiter=",", skiprows=1)
+    assert np.allclose(fitted[:, 5], 2e-4 / (2 * 0.1))
 
 
 def test_the_checks_required_of_a_comparison_are_the_checks_the_driver_makes() -> None:

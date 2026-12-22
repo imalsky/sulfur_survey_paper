@@ -94,8 +94,8 @@ sci_bins = "R100:2.88:5.17"
 [defaults.MIRI_LRS]
 ld_mode = "JWST_MIRI_LRS"
 template_set = "miri"
-# 2: static_flag_neighbours 0. The Stage 3 spectra do not depend on it, so kept output was moved to 2 with its row list.
-stage3_revision = 2
+# 2: static_flag_neighbours 0. 3: the sky light under the trace is subtracted (miri_sky.py).
+stage3_revision = 3
 # A bin holds 4 to 11 rows, so masking the good rows beside a flagged one costs up to half of a bin (notes.md "MIRI
 # neighbour rows of the static-flag rule").
 static_flag_neighbours = 0

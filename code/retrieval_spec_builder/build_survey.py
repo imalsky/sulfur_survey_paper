@@ -21,7 +21,7 @@ import nominal
 import numpy as np
 import uv
 from numpy.typing import NDArray
-from planets import PLANETS, RAW
+from planets import PLANETS, RAW, fit_suffix
 
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1]
@@ -223,6 +223,17 @@ def _inhouse_path(target: str, stem: str) -> Path:
             f"{target} {name}: reduced under Stage 1-3 revision {rec.get('stage3_revision')}, the driver "
             f"is at {_driver_revision(target)}: reduce it again"
         )
+    return _with_extra_error(path, stem) if fit_suffix(stem) else path
+
+
+def _with_extra_error(accepted: Path, stem: str) -> Path:
+    """Return the file with the errors the driver's extra_errors.py adds, checked against the accepted spectrum."""
+    path = accepted.with_name(f"{accepted.stem}{fit_suffix(stem)}.csv")
+    if not path.exists():
+        raise NotAcceptedError(f"{path} is missing: run the driver's extra_errors.py for the target")
+    ours, total = (np.loadtxt(p, delimiter=",", skiprows=1, ndmin=2) for p in (accepted, path))
+    if ours.shape != total.shape or not np.array_equal(ours[:, :5], total[:, :5]) or np.any(total[:, 5:] < ours[:, 5:]):
+        raise NotAcceptedError(f"{path} is not {accepted.name} with larger errors: run extra_errors.py again")
     return path
 
 
