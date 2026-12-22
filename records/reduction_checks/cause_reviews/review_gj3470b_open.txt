@@ -1,0 +1,44 @@
+## 1. Independent measurement
+
+**Measured — ours minus Beatty is +66.62 ppm/µm**, with a weighted mean offset of +64.84 ppm. I squared the 100 fitted radius-ratio medians and compared them directly with Table 3 over 2.450–3.950 µm. The unweighted slope is +64.22.
+
+My paired delete-block jackknife gives **±15.1 ppm/µm** using ten contiguous wavelength blocks, versus ±11.2 with twenty and ±28.1 with five. These estimate uncertainty conditional on this visit. The actual time-correlated uncertainty remains less certain. I used the entire predefined passband, with no wavelength search.
+
+Sources: `S5_emcee_fitparams_ch*.csv:rp,50th,16th,84th`; `apjlad55e9t3_mrt.txt:21–120`; `compare.py:172–205`.
+
+## 2. Explanation and confidence
+
+**Inferred — 90% confidence that different fixed limb darkening explains most of the discrepancy.** My initial ranking was limb darkening, extraction-dependent detector noise, published-product error, in-house reduction error, then chance alone. The prior checks strengthen the first explanation.
+
+**Measured independently**, holding your extraction, orbit, trimming and baseline fixed:
+
+| Limb darkening | Remaining slope, ppm/µm |
+|---|---:|
+| Your MPS-ATLAS coefficients | +66.37 |
+| Zenodo ATLAS coefficients converted from Kipping q | +24.72 |
+| Zenodo numbers interpreted directly as quadratic u | +11.8 |
+
+The first change is **−41.66 ± 0.98 ppm/µm**, obtained by resampling the same residuals in 20-integration blocks through both linearized transit fits. Blocks of 10–80 give errors of 0.98–1.03.
+
+Sources: `*LCData.h5:data,err,mask,time,exotic-ld_quad`; `S5_fit_par.epf:9–26`; `LDCoeffs_ATLAS_F322W2_nl100.txt:1–100`; Zenodo `S5_*fitpar.epf:17–19`; `f322w2_slope/logs/summary.log:5–7`.
+
+The F444W control independently moves from +87.1 to +39.8 with ATLAS and the published orbit, supporting a common explanation across visits (`apjlad55e9t4_mrt.txt:18–89`; `notes.md:1403–1407`).
+
+**Against certainty:** Zenodo documents Eureka!, whereas Table 3 comes from Pegasus. Their exact coefficient implementation is unverified (`beatty.txt:1437–1479`). I cannot confidently distinguish correlated extraction noise from a further modeling difference in the remaining +25.
+
+## 3. Decisive tests, ranked
+
+1. **Transit-shape discrimination — run.** Project the residuals onto the difference between the two fitted transit shapes after removing the common wavelength-independent signal at each integration. Your coefficients predict amplitude 0, ATLAS predicts 1. I measure **0.09 ± 0.27** using shared 20-integration blocks. Precision below 0.33 discriminates these predictions. This favors your coefficients under the adopted baseline. Same `LCData.h5` columns as above.
+
+2. **Check the published product independently — run.** I digitized the dark-blue Pegasus points in `NiceComp.png` using its axis ticks. Across the previously identified 3.500–3.800 µm interval, Figure 2 is **20.0 ppm shallower** than Table 3, relative to surrounding channels. Agreement predicts zero, the Figure 7 discrepancy predicts −20, and ±5 ppm digitization suffices. Substituting that block increases your slope by **10.48 ppm/µm**. This is a document consistency check, with no post-selection astrophysical significance assigned (`ms.tex:146–149`; Table 3:91–110; `fig7_deconv.log:5–24`).
+
+3. **Reproduce Pegasus reference correction in the stated order.** Apply hxrg after spline subtraction to genuine historical rateints, retaining their actual reference pixels. Compare against the identical extraction without that step. A complete explanation of the remainder predicts approximately −25 ppm/µm, versus zero for an irrelevant correction. Require paired uncertainty below 8 ppm/µm (`beatty.txt:1085–1118`).
+
+## 4. Mistakes and exclusions
+
+- **Measured:** The hxrg group replacement tests a different operation from the published sequence. The alternative rate-image simulation explicitly replaces reference pixels with zeros (`stage1_hxrg.py:1–9`; `arms3.py:176–179`). Neither excludes the actual correction.
+- The reported +11.1 Eureka! reproduction is approximate. It uses modern calibration, substituted centroids and different clipping boundaries (`stage1_cache.py:57–71`; `s_ladder.py:40–45,83`; Zenodo `S4*.ecf:24–30`).
+- The nominal 8σ overstates confidence under wavelength covariance. Also, 0.165 is reduced χ², not the scatter ratio. The latter is 0.406 (`compare.py:197–205`; `notes.md:1421`).
+- Sound tests exclude bin mismatch, constant offset, ordinary wavelength shifts, orbit, trimming and quadratic detrending as dominant causes (`s0_tables.log:1–15`; `s_wave.log:9–12`; `summary.log:12–18`; `s_quad.log:2–10`).
+
+**I found no demonstrated production reduction bug.** I would retain your limb darkening and describe the residual as unresolved.

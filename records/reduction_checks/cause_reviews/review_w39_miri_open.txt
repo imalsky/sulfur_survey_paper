@@ -1,0 +1,58 @@
+## 1. Independent measurement
+
+**Measured.** I get a **1,043 ± 233 ppm decrease** from 9–10 to 10–11 µm. The decrease is already **787 ± 259 ppm at 10–10.5 µm**.
+
+I fitted the difference of the log light curves, averaging four equal-width channels per micron, using the white-light orbit, quadratic limb darkening, a linear baseline and a 30/day exponential. Errors use paired 32-integration blocks. A 100,000-draw wild bootstrap, searching all 21 quarter-micron boundaries admitting adjacent 1 µm bands, gives **p = 0.0026** against zero contrast, or 0.0058 with 64-integration blocks.
+
+However, fitting a local wavelength slope alongside a discontinuity gives only **384 ± 488 ppm** for the discontinuity. The evidence for a decline is much stronger than for an abrupt edge.
+
+Sources below use `S3` for `*SpecData.h5` in Stage3, `A` for `baseline_miri/red_drop`, and `B` for `paper_differences/wasp39b_miri_step`.
+
+`S3:optspec,wave_1d,x,time` · `orbit.json:5–10,69–72`
+
+| Independent measurement | Decrease (ppm) |
+|---|---:|
+| Published Eureka! | 1,093 |
+| Published SPARTA | 1,062 |
+| Published Tiberius | 1,002 |
+| Our box extraction | 1,141 ± 271 |
+| Raw ramps, no calibration, 11 columns | 1,117 ± 312 |
+
+The published values are equal-weight means. They share photons. Refitting the released Eureka! light curves and ours on matched detector bins gives a **paired difference of 130 ± 45 ppm**, insufficient to explain the feature.
+
+`Figure2_Spectra/spectra/*.h5:wavelength,dppm` · `Eureka!_reduction-spectroscopic-light-curves.h5:time,f_0016–0023` · `MIRI_LRS_Eureka_pinned.csv:18–25` · `uncal/*fits:SCI`
+
+## 2. Revised explanation
+
+**Inferred, subjective probabilities.** Visit-specific detector or background response **45%**, planetary spectrum **30%**, noise superposed on a genuine gradual decline **20%**, stellar contamination or remaining analysis errors **5%**. I would retain the 10 µm cutoff.
+
+**Measured evidence for an instrumental contribution.** I found a new interaction between detector groups, wavelength and distance from the trace, detailed below. The sky ramp also reverses near row 218. WASP-80b shows a similar decline concentrated beyond 10.5 µm. HAT-P-12b, WASP-107b and HD209458b lack a comparable full-band decline in my common-fit analysis.
+
+**Against.** WASP-39b’s decline begins around row 243, before the background reversal. Odd and even rows give 1,084 ± 285 and 1,055 ± 312 ppm. Removing 300 integrations and fitting only a line changes the result by +86 ± 57 ppm. Neither reduction alone, ordinary group trimming, nor the initial ramp explains it.
+
+`A/logs/rowramp.log:9–23,58–67` · `S3:optspec,skylev,x` for all five planets.
+
+**Measured.** Powell’s best-fit PICASO model with SO₂ predicts a 256 ppm decline. Testing the remaining 787 ppm against that fixed spectrum gives wavelength-search-corrected **p = 0.047–0.071** across the two block lengths. Chance consequently deserves serious consideration. This is conditional on that model.
+
+`models_with_SO2_Fig_ED3a.txt:columns 1–2` · `powell.txt:172–186`
+
+## 3. Most decisive tests
+
+**1. Cancel diffuse light spatially. Ran.** From raw groups 5–98, subtract three-eighths of columns 31–34 and 38–41 from columns 35–37. This cancels a spatially uniform additive residual. A stellar-profile signal predicts approximately 1,100 ppm remaining, pure uniform contamination approximately zero.
+
+**Measured:** 700 ± 380 ppm remaining. At 10–10.5 µm alone, the decrease changes from 1,131 to 307 ppm, a paired change of **−824 ± 425 ppm**. Aim for ≤200 ppm using a simultaneous spatial-profile fit.
+
+**2. Test charge redistribution. Ran.** Difference the wing-minus-core depths between groups 5–35 and 67–98, then difference 10–10.5 against 10.5–11 µm. Astrophysics predicts zero.
+
+**Measured:** **−12,329 ± 3,545 ppm**, with wavelength-scan p = 0.043. Both wings agree in sign. This exploratory anomaly largely cancels across 10–11 µm. Repeat with the alternative linearity correction, targeting ≤2,000 ppm. Successful correction should remove the interaction and recover consistent core and wing depths.
+
+`uncal/*fits:SCI` · `B/rawcube.py:7–21`
+
+## 4. Problems in the existing tests
+
+- `B/s3boot.py:20–25` searches ten boundaries, despite claiming any row, and assumes a straight spectrum across molecular features. Its chance probability is too strong for the physical question.
+- `B/rawstep2.py:55–59` measures ramp curvature. That does not measure the derivative of detector response to a transit. The brighter-fatter exclusion is overstated.
+- `B/exact.py:13–29` uses coarse limb-darkening quadrature and fixes noise scaling. Its posterior is approximate.
+- The injection recovery is sound for incremental extraction bias, but cannot exclude an existing additive residual or Stage 1 effect (`A/scripts/inject.py:60–68`). The steady-blend exclusion is persuasive (`B/logs/fluxratio.log:1–5`).
+
+I found no demonstrated production-code error responsible for the full decline.

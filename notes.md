@@ -1548,12 +1548,20 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     for our products through the same fit. Split of the step: their calibrated images -8 +- 5, their background and row 1/f
     subtraction about -5 to -9, our test chain against production -12 +- 5, their extraction +1 +- 15; no single stage passes about 2
     sigma. Emulating single steps on our own images (two-pass ramp fit, reference files, row subtraction, windows) moves it
-    by 5 at most. SPARTA's own coded fit gives errors 2.3-2.6 times the published ones, so it did not make the table.
+    by 5 at most. Withdrawn: "SPARTA's own coded fit gives errors 2.3-2.6 times the published ones". That test freed both
+    limb-darkening coefficients; the code at that commit fixes both (`emcee_methods.py` `lnprob_transit_limited`), and then
+    the errors are 0.99 of the published ones.
     An outside review (`records/reduction_checks/cause_reviews/review_nircam_round4.txt`) confirms the numbers: every bin agrees within its error, a coherent remainder
     survives (slope 3.1 and step 4.0 on bin scatter, 16 and 14 on the independent errors), and with `X_MIN` at the coded
     50 the first bin moves by +91 ppm and the remainder falls to +13.8, +12.1 and 18.6.
-  - Verdict: more than half of what the fit choices leave comes from running their pipeline instead of ours, spread over
-    several small steps; the last +14 to +20 ppm/um is not traced. No error shown on either side. Accepted on agreement with Fu et al. 2024 by the F444W precedent
+  - The last +20 ppm/um is how the ramp timescale is handled [M, `records/reduction_checks/paper_differences/hd189733b/ramp_sampling/`, predicted by an
+    outside review, `records/reduction_checks/cause_reviews/review_hd189733b_open.txt`, before it was run]. The scores above take the best-fitting
+    timescale, up to 0.2 d. SPARTA samples it uniformly in 0 to 0.1 d and quotes posterior medians. On the end-to-end SPARTA light curves,
+    against Zhang's table (slope, mean, rms, error ratio): best fit to 0.2 d +19.8, -17.7, 13.3, 0.98; best fit to 0.1 d
+    +10.5, -7.3, 8.7, 0.96; posterior median +4.1 +- 2.1, -1.9, 5.1, 1.02. A 1122-integration start trim gives +3.5, and
+    both limb-darkening coefficients fixed +2.5. Our own light curves through the same sampling keep +33.3.
+  - Verdict: TRACED. Their pipeline and their stated fit, sampled as their code samples it, give their table to 5 ppm rms. The
+    slope splits into about 22 ppm/um from the fit and 29 from the pipeline (several small steps). No error shown on either side. Accepted on agreement with Fu et al. 2024 by the F444W precedent
     (`accepted_comparisons.csv`; confirmed by the maintainer). No error found in Zhang's record.
 - **HD 189733b F444W slope trace** [M, `records/reduction_checks/HD189733b_checks/f444w_slope/`: `fitlib.py`,
   `s1_baseline.py` to `s9_bg.py`, `s4run.py`, `run_s4.sh`, `logs/`]. The pass bar's only failure against Zhang et
@@ -1601,13 +1609,16 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     table [M, `records/reduction_checks/paper_differences/hd189733b/sparta444/`; the slope change of +27 to +36 was written down before
     the run]: published-grid slope left +2.3 ppm/um and rms 5.5 ppm with Zhang's fit, against -45.0 and 16.3 for our
     products through the same fit; with our fit +5.1 against -46.6. SPARTA minus ours, paired: +44 +- 24. It does not
-    reproduce the level (+32.5 ppm with Zhang's fit, against +4.7 for ours), which a detector offset absorbs.
+    reproduce the level (+32.5 ppm with Zhang's fit, against +4.7 for ours), which a detector offset absorbs. With the ramp
+    timescale sampled as SPARTA samples it (F322W2 entry above, `records/reduction_checks/paper_differences/hd189733b/ramp_sampling/`) the slope left is -2.1 +- 3.9, the errors are 0.99
+    of theirs and the level is +24.6 ppm; their averaged transit time (3.75 s either way) makes it +21 to +28. Their exact
+    first limb-darkening coefficients are not published, and 0.01 in u1 moves the level by 13 ppm (outside review).
     By stage: calibration +7 to +28 and background with row 1/f +16 to +37 (the split depends on the order, errors 15-24);
     extraction -6 +- 14. SPARTA's reference-pixel step also corrects row by row, so the two overlap [I].
     An outside review (`records/reduction_checks/cause_reviews/review_f444w_sparta.txt`) reproduces these numbers from the light curves and
     finds nothing tuned to the table; the paired change has a 95 % interval of -4 to +91 ppm/um.
   - Verdict: their pipeline largely gives the published shape and ours does not, so the tilt is a difference between the two pipelines
-    before the fit, on this visit's noise. Which step makes it is not separated, and the level gets worse. No error shown on either side.
+    before the fit, on this visit's noise. Which step makes it is not separated, and a flat +21 to +28 ppm is left. No error shown on either side.
     Accepted by the maintainer on agreement with Fu et al. 2024
     (`data/inhouse_reductions/accepted_comparisons.csv`).
 - **MIRI LRS past 10 um: the WASP-39b drop** [M, `records/reduction_checks/baseline_miri/red_drop/`; our Stage 2-3
@@ -2046,7 +2057,21 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     Singly, their group 1/f method, jumps, hot-pixel fill and 2022 reference files move it by under 7. Switching off
     our second, integration-level 1/f step moves it +21 +- 3, but not once their other choices are applied: a one-knob
     match. The four main ERS reductions agree within 11 ppm/um; two others are 84-108 steeper. Not the same as the
-    paper: background-scale columns 250-500 for 300-500, and its two-pixel fits with limb-darkening priors. NOT EXPLAINED.
+    paper: background-scale columns 250-500 for 300-500, and its two-pixel fits with limb-darkening priors.
+  - WASP-39b SOSS, order 1: the tilt is where the ERS box sits, strongly supported [M,
+    `records/reduction_checks/paper_differences/wasp39b_soss/aperture/`; outside review,
+    `records/reduction_checks/cause_reviews/review_soss_aperture.txt`]. The 25-row box follows the CRDS reference trace (spectrace 0023, soss_transform
+    0), up to 1.64 rows off the real trace in the red. Found from flux, not depth: their own median frame summed there returns their box flux to
+    0.035 % (their published trace 0.21 %), and a free scan of the position lands within 0.03 rows of the CRDS trace in both orders.
+    - Their full stated recipe (background columns 300-500), ours minus ERS, linear baseline: box on our trace slope -42.2 +- 12.6, mean
+      +8.0; on the CRDS trace -4.9 +- 4.0, -3.8; with their wavelength per column as well -2.1 +- 3.8, -3.6. With the paper's fit: -37.9
+      +- 8.5, +19.9 +- 6.0, -6.6 +- 3.5. The position alone makes 26-30 of it, exoTEDRF's edge rule (`errors_found.md` item 15) about 12. The
+      wavelength match was added after depths were seen.
+    - Order 2 is open: the mean goes to +1.2 +- 3.6 ppm, but a slope of +180 +- 51 ppm/um is left (-35 +- 63 with the paper's fit).
+    - Ours: the 35-row production box moves by at most 5 ppm in the mean for a one-row shift (slope +2.6 to +4.6 ppm/um on the CRDS
+      trace); a 25-row box moves by about 60.
+    - The integration-level 1/f step is kept. A flat 10,225 ppm transit put into the raw ramps comes back -5.5 +- 0.5 ppm (slope -5.9 +- 1.8 ppm/um)
+      with it and -16.3 +- 0.5 (-3.9 +- 1.5) without it.
   - WASP-107b F444W: Welbanks et al.'s released spectrum is a quadratic baseline under the record's prior
     (`errors_found.md`, "WASP-107b NIRCam, Welbanks et al. 2024"); with it the residual is -0.6 +- 4.9 ppm. The quadratic
     is stated in the paper and the duplicate c1 is in the file; that the prior width applied to c2 is inferred from

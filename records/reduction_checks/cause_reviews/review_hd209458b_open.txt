@@ -1,0 +1,54 @@
+## 1. Independent measurement
+
+**Measured.** Across all 25 matched F444W channels, using squared radius-ratio posterior quantiles for our depths and the authors’ original depth columns for theirs:
+
+| Quantity | Result |
+|---|---:|
+| Median uncertainty, ours | 27.26 ppm |
+| Median uncertainty, Xue Eureka! | 41.00 ppm |
+| Median uncertainty ratio | **0.6605 ± 0.003** |
+| Weighted depth difference | **−10.47 ± 2.6 ppm** |
+| Standard deviation of paired differences | 13.48 ppm |
+
+Errors above are paired wavelength-block bootstrap estimates, conditional on this visit. No wavelength was singled out. The reference conversion is correct to better than 0.001 ppm.
+
+Sources: `Stage5_pub/**/S5_emcee_fitparams_ch*.csv:2`, `spectra_v1.csv:46–70`, `F444W_Xue_pinned.csv:2–26`.
+
+**Important qualification.** Propagating simultaneous 150–450-integration residual blocks through both production and reconstructed Xue fits gives **14–15 ppm** uncertainty on their mean difference. That is a proxy for repeated-observation uncertainty, since Xue’s actual light curves are unavailable. I would not claim a significant absolute offset. (`Stage4_pub/*/*/*LCData.h5:data,time`, `scratch/overnight/item2/s4/xue_sig9/*/*/*LCData.h5:data,time`.)
+
+## 2. Which error is right?
+
+**Measured independently**, using the extracted electrons, actual masks and a batman transit derivative projected against a constant and linear baseline:
+
+| Noise quantity | Median |
+|---|---:|
+| Electrons per retained channel per integration | 2.16 million |
+| Nominal photon limit | 680 ppm |
+| Photon-limited depth precision | 18.8 ppm |
+| First-difference white noise | 985 ppm |
+| Residual RMS | 982 ppm |
+| White-noise depth precision | **27.2 ppm** |
+| Ten-minute residual RMS | 96 ppm |
+| Ten-minute excess red noise | approximately 53 ppm |
+
+Sources: `Stage4_pub/*/*/*SpecData.h5:optspec,optmask,wave_1d`, `*LCData.h5:data,exotic-ld_quad`, `S5_fit_par.epf:11–29`.
+
+**Inferred.** Your 27 ppm is correct conditional on fixed geometry, fixed limb darkening and white noise. Average interchannel residual correlation is 0.41. With overlapping 300-integration blocks I obtain **34.5 ppm absolute depth uncertainty and 19.6 ppm differential uncertainty** after removing the common component. A fitted exponential covariance model gives roughly 49 ppm absolute, sensitive to trimming. One visit poorly constrains that component. I recommend a covariance matrix, with approximately 20 ppm differential precision and a separately modeled shared uncertainty. Neither published diagonal alone describes these data adequately.
+
+## 3. Cause ranking
+
+**Before reading the record:** limb-darkening treatment plus extraction or noise scaling, underestimated shared noise locally, published reporting error, then instrument alone or chance.
+
+**After reading it: 90% confidence that legitimate analysis choices explain most of the discrepancy.** The wider aperture raises scatter by 13%, free Kipping limb darkening adds approximately 14%, and the joint dynamic nested replay reaches **0.855 ± 0.004**, with offset −19.85 ppm. Trim, orbit, sampler, ordinary error conventions and quadratic baseline cannot individually explain the remainder. (`scatter_xue.log:27`, `ld_posterior_all.log:1–25`, `e_fits.jsonl:1–25`, `err_defs.log:1–8`, `b_fits2.jsonl:label,e_ppm`.)
+
+**The remaining factor 1.17 is unidentified.** I slightly favor undocumented uncertainty treatment or correlated extraction noise over a publication error. Independent extra noise predicts 22.2 ppm paired dispersion versus 11.9 measured, inconsistent under independence (p=0.00016). Shared noise escapes that test. The available products cannot distinguish these explanations uniquely.
+
+## 4. Decisive tests and mistakes
+
+1. **Recover Xue’s actual residual RMS if publicly archived.** Approximately 1,300 ppm predicts extraction noise versus 1,110 ppm for subsequent uncertainty inflation. Precision of 40 ppm suffices. (`scatter_xue.log:2–27`, `e_fits.jsonl:e_ppm`.)
+
+2. **Ran the exponential-ramp test across all 25 channels**, extending the four recorded fits with linearized transit-depth marginalization. The ratio reaches 0.992, but paired dispersion worsens from 12.0 to 20.2 ppm. Predicted versus observed depth-shift regression gives −0.06 ± 0.17, versus unity expected. Strongly disfavored. (`fit_recipe.py:39–65`, `ramp_pred.py:11–18`.)
+
+3. **Ran the Maguire comparison on identical edges.** Our scatter is **1.141 ± 0.009** times theirs, contradicting the recorded 0.994. Square-root bandwidth scaling fails with shared noise. (`scatter_vs_maguire.py:39–61`, `HD209_f444w_Eureka_spectroscopic_light_curves.h5:data,wave_low,wave_hi`.)
+
+**Other mistakes.** `notes.md:1496–1500` overstates the replay. Seventeen channels exceed the 1.6 multiplier, and `run_e.sh:3–15` does not apply that cut. `summarize_a.py:33–36` uses independent errors. `spec_chi2_ours.py:17–24` treats a fitted retrieval as independent and ignores covariance. Finally, raw `seg001_nrcalong_uncal.fits:READPATT` says BRIGHT1, contradicting `hd209pub.tex:241`. I found no production depth-conversion bug.

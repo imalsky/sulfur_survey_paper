@@ -466,3 +466,8 @@ The driver is not edited while the queue runs; each product is checked by hand f
   boundaries (4 to 31 ppm, not 6 to 27; not larger than the steps elsewhere in two rows), the share of pixels
   flagged when clipping at 10 (0.0036 to 0.0042), and the published side's red excess (within about 8 ppm of
   the estimator's shift, not exactly it).
+- **`paper_differences/hd189733b/fit_coded.py` freed limb darkening that SPARTA's code fixes** [M, code read, found by an
+  outside review]: it varied both coefficients where the code at that commit keeps both fixed, so its depth errors came out 2.3-2.6 times
+  the published ones and a wrong exclusion was drawn. The end-to-end scores also took the best-fitting ramp timescale up to 0.2 d where SPARTA
+  samples it up to 0.1 d, which left +20 ppm/um unexplained on HD 189733b F322W2. Replaced by `ramp_sampling/marg_tau.py`; no
+  production number changes.

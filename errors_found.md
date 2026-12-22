@@ -24,7 +24,7 @@ since other files cite items by number.
 | 11 | Six published records | Text and files disagree, or a setting does nothing | Not measured; none moves a published result found | No |
 | 13 | Old CRDS NIRSpec bad-pixel masks | One hot pixel per detector not flagged | Two bins 130 and 64 ppm | Ours: no (current masks). Theirs: possibly one bin of error 2 [I] |
 | 14 | Eureka! 1.4 and stcal 1.22.0 | Defects the driver does not repair, most fixed upstream since | Two sized: read-noise term, errors up to 17 % too small; MIRI gain, 12 % | Read-noise term: no; the rest not known |
-| 15 | exoTEDRF | Code defects that break or mislabel a run; one integration per file left unmasked; a 96-row background model 10 rows off | Not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
+| 15 | exoTEDRF | Code defects that break or mislabel a run; one integration per file left unmasked; a 96-row background model 10 rows off; the box extraction adds the wrong lower pixel | Box edge: 23 ppm with 25 rows, 1.6 ppm with ours. The rest not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Not known to: the SOSS replica works around two and matches its record |
 | 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | No: the spec builder detects both |
 | 17 | Published WASP-166b spectrum (Eureka!, Mayo et al. 2025) | Posterior median with limb darkening free in 0-1 reads low where the coefficients are near zero | About 3 ppm at 3 um to 28 ppm at 5 um | Theirs: a tilt of about -13 ppm/um, under half a bin error at 5 um. Ours: no |
 | 18 | ExoTiC-LD 3.2.1 with the MPS-ATLAS grids | Coarse model rows are treated as points, and a narrow bin takes one row | Up to 20 ppm in one G395 bin, 14 ppm in one NIRCam science bin | Ours: repaired by the driver with item 23 (`ld_repairs.py`). Theirs: not measured |
@@ -42,6 +42,7 @@ since other files cite items by number.
 | 32 | Ashtari et al. 2026 (HAT-P-1b G395H, journal table) | The FIREFLy errors copy the Eureka! lower errors (65 of 65 on NRS2); past 4.45 um the FIREFLy depths match Eureka! one bin bluer | Errors replaced; depths about one 20 nm bin off past 4.45 um [I] | Not the Eureka! spectrum; the FIREFLy column is not an independent check |
 | 33 | Xue et al. 2024 (HD 209458b NIRCam, Sec. 2) | Both visits said to use BRIGHT2; the F444W raw headers say BRIGHT1 | A wrong description | No |
 | 34 | exoTEDRF 2.3.0 Stage 3 light-curve clip; Radica et al. 2026 WASP-96b G395H light curves | A 3-sigma running-median clip replaces real transit-edge points, and the last 5 integrations get a median taken across egress | Transits about 96 (NRS1) and 83 ppm (NRS2) too shallow | Theirs: the exoTEDRF depths, about half an error on average, with bin-to-bin scatter of 100-130 ppm. Ours: our pass-bar gap against it |
+| 35 | Feinstein et al. 2023 (WASP-39b NIRISS SOSS, supreme-SPOON box spectrum) | The extraction box follows a reference trace said to match the measured one "to within a pixel"; it is up to 1.6 pixels off in the red | Order 1 depths about 10 ppm in the mean and 38 ppm past 2.07 um | No: the paper's atmospheric results use another reduction |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -390,6 +391,11 @@ issue trackers"; not re-read].
   the transit depth for any trace brighter than 250 DN/s per column [E]. The survey cuts the 256-row model itself
   and does not use the file.
 
+- **exoTEDRF 2.0.0, the box extraction adds the wrong lower pixel:** `do_box_extraction` sums whole pixels from row
+  ceil(lower edge) and then adds the lower partial pixel from that same row, not from the row below (`stage3.py:715-727`)
+  [M, code read; copying the rule reproduces our Stage 3 to 0.4 ppm]. Size on WASP-39b order 1: 23 ppm in the mean and 12
+  ppm/um with a 25-row box, 1.6 ppm with the survey's 35 rows [M, `records/reduction_checks/paper_differences/wasp39b_soss/aperture/`].
+
 ## 16. NASA Exoplanet Archive spectra tables: `BANDWIDTH` has two meanings
 
 - **What:** in 15 of the 65 tables on disk that fill the column, `BANDWIDTH` is half the spacing of the bin
@@ -682,3 +688,16 @@ issue trackers"; not re-read].
   signature (correlation -0.05 and +0.05, against 0.90 and 0.86 for the exoTEDRF tables, an outside review [M]), so
   its shallowness has another cause: its points equal ours minus a flat 110 (NRS1) and 128 ppm (NRS2), most likely a
   shift made when plotting, which is not demonstrated (`notes.md` "WASP-96b G395H offsets").
+
+## 35. Feinstein et al. 2023, WASP-39b NIRISS SOSS: the box spectrum is extracted off the trace
+
+- **What:** the Methods say the measured centroids "match to within a pixel" with the CRDS reference trace
+  (spectrace 0023), so `soss_transform` is fixed to [0, 0, 0] and a 25-pixel box is used. The reference trace is up to 1.64 rows
+  from the measured one in order 1, past 2 um, and 0.52 in order 2.
+- **Evidence [M, `records/reduction_checks/paper_differences/wasp39b_soss/aperture/`; an outside review recomputed it]:** their own
+  median frame summed over 25 rows on the reference trace returns their box flux to 0.035 %; on their published trace it misses by 0.21 % in the
+  median and by 1.8 % at 2.76 um.
+- **How big:** moving the box to their measured trace changes order 1 by about -10 ppm in the mean and -38 ppm past 2.07 um, by emulation
+  on our images [E]. It makes most of the slope between their box spectrum and ours (`notes.md`, "A common depth shift of NIRCam
+  and SOSS against published reductions").
+- **Changes a result?** No: the paper's atmospheric analysis uses its nirHiss reduction. A user of the box spectrum: yes.

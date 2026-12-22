@@ -1,0 +1,46 @@
+## 1. Independent measurement
+
+I find **two different mechanisms in the two filters**, and a previously untested explanation for much of the remaining F322W2 discrepancy.
+
+**[M]** I squared the Stage 5 posterior median radius ratios, matched the archive’s 50 nm bins, and used your comparison weights. I kept the two 3.925 µm measurements separate.
+
+| Reduction minus Zhang | Slope (ppm/µm) | Weighted mean (ppm) |
+|---|---:|---:|
+| F322W2 production | +55.5 | −45.9 |
+| F322W2 SPARTA, your Zhang fit | +19.9 | −16.4 |
+| F322W2 SPARTA, my marginal fit | **+4.0** | **−1.3** |
+| F444W production | −47.6 | −43.2 |
+| F444W SPARTA, your Zhang fit | +2.2 | +32.0 |
+| F444W SPARTA, my marginal fit | **−2.0** | **+24.7** |
+
+Sources are `Stage5_pub/**/S5_emcee_fitparams_ch*.csv:2`, `HD_189733_b_3.11185_5532_1.tbl:14–65`, `compare.py:150–198`, both `score_bins_sparta.csv:d_sparta_zhang`, and both `work/p2/data.pkl:data,times,x,y`.
+
+**[M/I] Uncertainty.** I used 600 paired wild-bootstrap realizations, perturbing the same time blocks across wavelengths and reductions and refitting the ramp. With 30–300 integration blocks, production versus my SPARTA reconstruction gives slope uncertainties of **12–16 and 25–29 ppm/µm**, respectively, and mean uncertainties of 14–16 and 15–17 ppm. These are proxies for the published comparison because Zhang’s actual intermediate products are missing. Their remaining reconstruction differences have bin-scatter slope errors of 2.3 and 4.7, excluding common systematic uncertainty.
+
+The F322W2 step is +56 ppm at 3.05 µm. My paired simulation gives a simultaneous 95% half-width of 26 ppm across 28 candidate breaks, increasing to 32 with the alternative fit. Its interpretation remains model-dependent (`s11_step.py:29–49`; `notes.md:1543–1544`).
+
+## 2. Revised explanation
+
+**F322W2 — 85% confidence [I].** My initial ranking favored fitting and extraction over detector calibration, chance and table error. The record supports that ranking.
+
+- **[M]** Production least squares gives +56.7. Changing the limb prescription and orbit individually moves it −8.4 and −7.7, respectively. The combined Zhang recipe gives +35.7, then SPARTA extraction/calibration gives +19.9 (`f322w2_slope/logs/s2_ld.log:4`, `s3_sys.log:10`; `sparta322/score_sparta.csv:2–8`).
+- **[M]** The extraction contribution is substantially clearer than your summary suggests. Merely shifting the optimal profile changes +37.2 to +19.9 (`score_optw_dqclip.csv:3`, `score_optw_shift.csv:3`). SPARTA normalizes before cubic interpolation but does not renormalize afterward (`optimal_extract.py:70–76,111–122`).
+- **[M]** Marginalizing the ramp instead of maximizing likelihood removes another 16 ppm/µm. The residual scatter falls from 13.3 to 5.2 ppm.
+
+**F444W — 90% confidence [I]** that the shape comes principally from calibration/background interacting with this visit’s correlated detector noise. The fit changes the slope by only approximately +1. The background alone gives +27 ±17 or +36 ±17 depending on implementation (`outopt444/fitopt_summary.csv:5–8`). The entire upstream change is approximately +46 ±21 in my matched marginal fit. Calibration and background overlap, preventing a unique allocation.
+
+The remaining **+25 ppm level is unresolved**. Geometry, limb coefficients and shared noise remain plausible. I find no persuasive evidence of a published table error. Fu supports the existence of a pipeline difference but shares these photons (`notes.md:1536–1539,1570–1577`).
+
+## 3. Decisive tests
+
+1. **Ramp posterior — performed.** I integrated a linearized transit likelihood over uniform τ from zero to 0.1 day, using Stagger fixed \(u_1\), free \(u_2\), and posterior medians. This predicts the table above and median error ratios of 0.985 in both filters. Uniform inverse-timescale instead leaves +14.2 and +2.6. Confirm with full nonlinear MCMC to ≤2 ppm/µm (`emcee_methods.py:190–245`; `zhang25_hd189.txt:312–320`). The actual prior remains unconfirmed.
+2. **Profile normalization — performed approximately.** Correcting the extracted flux by shifted profile area, including finite-aperture throughput from the wider median image, changes F322W2 by **+23.3 ±9.3** and F444W by approximately zero. Repeat inside extraction before clipping. Require ≤5 ppm/µm to distinguish this from negligible influence (`median_image.npy:rows 10–20`; `optimal_extract.py:114`).
+3. **F444W level.** Recover the exact adopted limb coefficients and geometry if publicly available. Decreasing \(u_1\) by 0.01 predicts −13 ppm, decreasing \(b\) by 0.0005 predicts −7.5 ppm. Require ≤5 ppm precision. Neither alone presently explains the level (`s2_ld.py:49–66`).
+
+## 4. Mistakes and exclusions
+
+**[M] Your “coded fit” is incorrect.** `fit_coded.py:61–68` varies both coefficients. Archived `emcee_methods.py:223–243` leaves both fixed and includes a conditional spot mask. My corrected approximation gives F322W2 error ratio 0.96, invalidating the claimed 2.3–2.6 exclusion.
+
+The ramp recalibration, wavelength and spot-window tests exclude those as dominant explanations (`notes.md:1530–1533,1563–1567,1578–1579`). The whole-frame injection cannot exclude chromatic scattered-light bias (`process_cal444.py:10–13`). Fixed-τ bootstraps cannot establish a unique F322W2 stage allocation (`boot_sparta.py:45,89–100`).
+
+I found no demonstrated production reduction failure. All work was read-only.

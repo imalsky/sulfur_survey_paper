@@ -1,0 +1,47 @@
+**−42.2 ± 12.3 → −4.9 ± 5.2 ppm/µm** for order 1 in the ERS emulation. Moving the centre alone explains roughly **26–30 ppm/µm**. The distinction matters.
+
+I independently extracted the saved cubes and refitted the archived light curves. My linear-fit uncertainties use a paired, 27-block time jackknife, linearized about the fitted solution. Slopes below are ours minus ERS, in ppm/µm. File references are relative to `scratch/overnight/soss` unless specified.
+
+### 1. Where was the ERS box?
+
+**CRDS is strongly preferred.** I scanned ±4 rows in 0.01-row increments, using fractional pixels and allowing one flux normalization per trial. The metric is median absolute fractional residual against the out-of-transit ERS box spectrum.
+
+| Order / wavelength (µm) | Best offset from CRDS | CRDS residual | Published-trace residual |
+|---|---:|---:|---:|
+| 1, 0.87–2.81 | +0.03 | 0.035% | 0.207% |
+| 1, 0.87–1.10 | +0.01 | 0.015% | 0.037% |
+| 1, 1.60–2.00 | −0.01 | 0.022% | 0.098% |
+| 1, 2.40–2.81 | +0.02 | 0.055% | 0.141% |
+| 2, 0.60–0.85 | 0.00 | 0.026% | 0.073% |
+| 2, 0.65–0.70 | −0.01 | 0.022% | 0.028% |
+| 2, 0.80–0.85 | −0.01 | 0.030% | 0.135% |
+
+Both orders independently require a scale near **70.425**. With that scale fixed, approximately 88% of columns in either order admit multiple flux-matching positions. The wavelength-coherent solution is compelling. Individual columns are ambiguous. Maximum CRDS displacement is 1.64 and 0.52 rows respectively. (`deficit.py:5–18`, `deficit_o2.py:5–16`, `trace_ext.py:4–8`)
+
+### 2. Does position alone remove the slope?
+
+| Fixed extraction convention | Measured centre | CRDS centre |
+|---|---:|---:|
+| emul7, fractional edges | −30.4 ± 9.7 | −4.9 ± 5.2 |
+| emul6, fractional edges | −28.6 ± 8.0 | −2.2 ± 4.7 |
+| emul7, exoTEDRF edges | −42.2 ± 12.3 | −12.3 ± 6.5 |
+
+The paired fractional-edge shift is **+25.8 ± 7.8**. Another approximately 12 ppm/µm comes from the edge convention. exoTEDRF double-counts the lower whole pixel when adding its fractional contribution. (`aperture.py:10–21`, installed `exotedrf/stage3.py:715–727`, `bootlib.py:8–18,25–28`)
+
+I count **at least four exploratory choices** after depths were available — upstream processing/bad pixels, aperture convention, fit prescription and wavelength matching. Their exact selection history is unknowable. The position effect survives without wavelength matching. Exact cancellation does not consistently survive. Removing integration-level 1/f correction leaves +18.6 ± 5.5. The paper-like fit changes from +19.9 to −6.6 after wavelength matching. (`logs/crds.log:3–9`, `logs/crds7.log:53–56`, `logs/crds_wl.log:2–9`, `wl_match.py:4–10`)
+
+### 3. Order 2
+
+**+180 ± 39** independently, versus −35 with the approximate paper fit. This counts against complete causal closure. Moving to CRDS actually worsens linear agreement. Moreover, globally pairing adjacent detector columns starting on even versus odd columns gives +149 versus +10 with the paper-like fit. Its apparent cancellation is fragile. (`boot_soss4.py:30–42`, `logs/crds7.log:25–27`, `logs/crds_wl.log:13–20`)
+
+### 4. Published error?
+
+**A stated choice.** Feinstein reports centroids “found to match to within a pixel” and “We therefore fix the ‘soss_transform’ parameter to [0, 0, 0], and perform the extraction with a box size of 25 pixels.” They never promise extraction centred on measured centroids. The one-pixel assertion fails in the red. (`feinstein23_w39soss.txt:491–500`)
+
+Recentring the emulated box on their published trace changes order 1 depths by **−10 ppm weighted mean, −38 ppm above 2.07 µm**, approximately −13 and −32 ppm with matched wavelengths and paper-like fitting. These are counterfactual estimates. Their atmospheric interpretation uses nirHiss, and Table 1 lists ATOCA for supreme-SPOON. (`trace_ext.py:11–14`, `boot_soss4.py:37–43`, paper:110–112,1328–1341)
+
+### 5. Production safety
+
+**Substantially safer, with residual sensitivity.** On production science bins, moving the 35-row exoTEDRF box gives +4.6 ± 2.3 and +28 ± 19 respectively on emul6, approximately 9 and 6 ppm end-to-end. Individual bins can move more. Neither saved cube exactly reproduces production background processing. (`ecf/soss/secondpass.yaml:38,95–102,128`, `emul6.py:117`, `../../flat_offsets/soss/V5_ers_order_box25.yaml:38,95–102`)
+
+**Verdict — strongly supported.** The strongest objection is that the full −40 slope requires additional extraction choices, and order 2 independently fails causal closure.
