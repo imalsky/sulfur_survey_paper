@@ -15,9 +15,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
 - Reductions, G395H and G395M: at Stage 3 revision 4, with the MPS-ATLAS limb darkening, the four-check bar and
   6000-step chains ("Refit with the MPS-ATLAS limb darkening"): WASP-15b, HAT-P-12b, WASP-39b, HAT-P-26b,
-  TOI-1130b, WASP-96b (offsets of +64 and +120 ppm not explained) and NGTS-2b pass, and HAT-P-1b NRS1. WASP-166b,
-  HAT-P-30b NRS2, HAT-P-1b NRS2 and WASP-107b NRS1 fail only the slope check, each slope assigned to a stated
-  cause, and are used (decided); WASP-107b NRS2 is left out (`not_compared`, "WASP-107b G395H slope trace").
+  TOI-1130b, WASP-96b (offsets of +64 and +120 ppm against the paper, mostly traced to it) and NGTS-2b pass, and HAT-P-1b NRS1. WASP-166b,
+  HAT-P-30b NRS2, HAT-P-1b NRS2 and WASP-107b NRS1 fail only the slope check and are used (decided); each slope is
+  assigned to a stated cause except HAT-P-1b NRS2, where the published column is the outlier of five for no known cause; WASP-107b NRS2 is left out (`not_compared`, "WASP-107b G395H slope trace").
 - WASP-39b SOSS (3b6951e) and WASP-96b SOSS pass in both orders.
 - Reductions, other modes, through the driver on the limb-darkening step repair: WASP-39b NIRCam F322W2 and MIRI
   LRS, WASP-107b F444W and TOI-1130b SOSS order 1 (median 0.27, ratio 1.38, slope 0.33; order 2 has no published

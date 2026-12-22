@@ -17,7 +17,8 @@ None open. Every small decision taken while unattended has been reviewed and con
 3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H
    offsets"): a default archive reduction agrees with ours within 20 ppm, so the paper's curves are the outlier;
    their PCA step is ruled out (-8 and -1 ppm). Most of the gap is now shown: exoTEDRF 2.3.0's Stage 3 clip
-   (`errors_found.md` item 34). Left: +24/+55 ppm at the reset artifact, and the paper's Eureka! spectrum.
+   (`errors_found.md` item 34). The paper's Eureka! points equal ours minus a flat shift, most
+   likely made in plotting. Left: +24/+55 ppm at the reset artifact. The other visits: `notes.md`, each trace entry.
    The maintainer decided it must be explained, not accepted: trace the gap to a demonstrated cause. With it,
    compare every in-house visit with its published spectrum (offset, slope, scatter) and explain each significant
    difference, ranked by its effect on C/O, S/O and metallicity. No author is contacted.
