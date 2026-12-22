@@ -610,6 +610,9 @@ issue trackers"; not re-read].
   Table 2 (14.05, 88.7, 347) with the same e cos omega, perhaps a best-fit point rather than the medians; it moves
   the slope against ours by -0.2 ppm/um. Their limb-darkening file holds its end rows constant [M,
   `records/reduction_checks/GJ3470b_checks/f444w_slope/logs/summary.log`].
+- **Also, Fig. 7's caption:** it says the curves are smoothed over 3 points; the F444W Pegasus curve is a 7-point running mean of
+  Table 4 (rms 0.004 ppm against 36 ppm for 3 points; 66 plotted points from 72 bins) [M,
+  `records/reduction_checks/paper_differences/gj3470b/`]. Display only.
 - **How big:** 163 ppm, a constant.
 - **Changes a result?** No: a constant offset, removed by any comparison or retrieval that fits one; a user who
   applies the offset again from the text shifts F322W2 by 163 ppm against F444W.

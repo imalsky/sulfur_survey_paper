@@ -1435,6 +1435,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Not the baseline form: Beatty et al. fit a linear trend (App. B.2: a quadratic rejected at delta BIC >= 6 in
     every channel; B.2.1 Pegasus linear). A quadratic term on ours moves the slope by +3 to +5 and is rejected by
     BIC (+7.3 white light, +650 over the 100 channels, none preferring it) [M, `logs/s_quad.log`].
+  - Their full Eureka! recipe from our raw files leaves +11.1 +- 7.7 ppm/um against Table 3 (Pegasus) and +7.3 against
+    their own Eureka! curve digitised from Fig. 7; their two pipelines differ by +9.1 [M,
+    `records/reduction_checks/paper_differences/gj3470b/`]. The group-level reference-pixel correction (hxrg) that Pegasus states moves our slope by -29
+    to -37 +- 21, and about 25 readings of the Pegasus background give -36 +- 21 (named before the run): no step
+    is significant. So what is left is the size of the difference between the paper's own two pipelines.
   - Their record: App. B.2 says Table 3 is not offset, note G1 and the overlap say it is (`errors_found.md` item 30).
   - Verdict: limb darkening for -42 of +67 ppm/um; accepted by the maintainer on that cause
     (`accepted_comparisons.csv`).
@@ -1485,9 +1490,28 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     limb darkening only: on the same light curves an outside review's joint posterior fit with free limb darkening
     gives -4.3 ppm, and with their orbit and trim as well -19.1, with their errors still 1.18 and 1.16 of the refit's
     [M]. So the offset is not explained.
-  - Verdict: their stated aperture and free limb darkening bring the ratio to about 0.85; a factor of about 1.16
+  - All 25 channels sampled with every stated Xue choice together (their Stages 1-3, orbit, trim, free Kipping
+    limb darkening, dynamic nested sampling, 9 sigma clip, 1.6 times photon noise cut) [M, `records/reduction_checks/paper_differences/hd209458b/`]: ratio
+    0.852-0.855, offset -19 +- 10 ppm. Error conventions (half width, larger side, standard deviation, both sides in
+    quadrature) and a quadratic baseline do not give the last factor 1.17. Their channel scatter equals ours, so it is in
+    their error bars. Missing: their Stage 5 fit tables.
+  - Offset against Maguire et al. 2026 (Zenodo 22896242), -20.0 +- 5.0 ppm: demonstrated as their background window. Moving
+    ours from beyond 15 rows to their stated 8 moves F444W by +35 +- 2 ppm; the F322W2 shift, predicted beforehand as +23
+    (+15 to +30), came out +26.7 +- 2.4. With all their stated Stage 3 settings +8.3 +- 1.1 (F444W) and -8.8 +- 1.5 ppm
+    (F322W2) are left, not traced [M, the same folder].
+  - Verdict: their stated aperture and free limb darkening bring the ratio to about 0.85; a factor of about 1.17
     stays unexplained, and the evidence puts it in their fit, not our data. Accepted by the maintainer on that
     cause (`accepted_comparisons.csv`).
+- **NIRCam row-by-row 1/f subtraction, measured on three visits** [M, `records/reduction_checks/paper_differences/hd189733b/item4_rowstep.py`,
+  `logs/item4_*.log`]. The median of each row's unlit columns, subtracted per integration before our column background
+  (SPARTA's step; Eureka!'s `bg_row_by_row`, off in our control files). Visits: HD 189733b F444W and F322W2, HD 209458b F444W.
+  - White-light scatter falls by 32-37 % (HD 189733b F444W 561 to 356 ppm, F322W2 616 to 391; HD 209458b F444W 664 to
+    449), per-bin scatter by 11-18 %, and the noise shared across channels from 0.45-0.61 to 0.29-0.50 of the variance.
+  - The spectrum moves smoothly: mean -11 to +9 ppm, slope -4 to +27 +- 18 ppm/um, bin to bin 2-3 ppm.
+  - It takes no transit signal: a 1 % transit injected into HD 209458b's frames comes back to 0.2 ppm; the
+    transit-shaped part over the three visits is +0.1 +- 10.1 ppm.
+  - Not tested: GJ 3470b and WASP-107b (no Stage 2 products on disk). Production is unchanged; adopting it is the
+    maintainer's decision.
 - **HD 189733b F322W2 slope trace** [M, `records/reduction_checks/HD189733b_checks/f322w2_slope/`: `fitlib322.py`,
   `s1_baseline.py` to `s12_r1fixed.py`, `s4run.py`, `run_s4.sh`, `summarize.py`, `logs/`; products of `b3d73cc`].
   Against Zhang et al. 2025 the visit fails two checks: median 0.81 and slope +55.5 +- 8.9 ppm/um (6.2 scaled
@@ -1506,10 +1530,17 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The median fails for the same reason: 0.26 after the fitted line is removed. Our errors over theirs, 1.22, come
     from our scatter multiplier (median 1.67): channel residuals share 0.63-0.75 of their noise across wavelength
     (the NIRCam limitation in `extensive_methods.md`).
-  - Not tested, all upstream of Stage 4: SPARTA's second ramp fit, their 1/f row subtraction, background rows and
-    extraction. The raw files are on disk.
-  - Verdict: partly explained, as F444W: 21 ppm/um to stated choices, the rest a step that is in Zhang's
-    reduction and not in ours or Fu's. Accepted on agreement with Fu et al. 2024 by the F444W precedent
+  - A break at 3.05 um is significant against a constant (global p 0.0013 over 28 breaks) but not against a straight
+    line (p 0.48), so it is "a slope or a step" (outside review, `records/reduction_checks/cause_reviews/review_nircam_round3.txt`).
+  - SPARTA run end to end from the raw files (commit 5254ab5, the last before the paper; `X_MIN` 4, because the
+    coded 50 cannot fill Zhang's bluest bin) with the paper's stated fit reproduces Zhang's table [M,
+    `records/reduction_checks/paper_differences/hd189733b/`]: slope left +19.9 ppm/um, step +15.6 ppm, rms 13.3 ppm, against +35.7, +41.8 and 27.8
+    for our products through the same fit. Split of the step: their calibrated images -8 +- 5, their background and row 1/f
+    subtraction about -5 to -9, our test chain against production -12 +- 5, their extraction +1 +- 15; no single stage passes about 2
+    sigma. Emulating single steps on our own images (two-pass ramp fit, reference files, row subtraction, windows) moves it
+    by 5 at most. SPARTA's own coded fit gives errors 2.3-2.6 times the published ones, so it did not make the table.
+  - Verdict: explained as the sum of small differences between the two pipelines, on top of 21 ppm/um from stated fit
+    choices; no error shown on either side. Accepted on agreement with Fu et al. 2024 by the F444W precedent
     (`accepted_comparisons.csv`; confirmed by the maintainer). No error found in Zhang's record.
 - **HD 189733b F444W slope trace** [M, `records/reduction_checks/HD189733b_checks/f444w_slope/`: `fitlib.py`,
   `s1_baseline.py` to `s9_bg.py`, `s4run.py`, `run_s4.sh`, `logs/`]. The pass bar's only failure against Zhang et
@@ -1550,7 +1581,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     cause: with the pass bar's own weights the change is +40.0; its 95 % bootstrap interval is +4.7 to +73.7 (blocks
     of 20; -0.7 to +79.6 with blocks of 100); the coding choice itself (the double subtraction) is only +11 +- 13;
     and the emulation masks flagged pixels and uses a box where SPARTA interpolates and Zhang extracts optimally [M].
-  - Verdict: SPARTA's background step matches the tilt on this visit's data; not demonstrated as the cause.
+  - Repeated through the production optimal extraction [M, `records/reduction_checks/paper_differences/hd189733b/`; outside review, `records/reduction_checks/cause_reviews/review_nircam_round3.txt`]: +36 +- 17
+    as coded and +27 +- 17 in the paper's reading, 56-75 % of the -48; the row 1/f subtraction alone gives +25. With
+    Fu's stated 2.7 % dimming and amplifier common mode the Fu check neither contradicts nor supports it.
+  - Verdict: a substantial part is SPARTA's row 1/f subtraction, a stated step that we do not do, acting on this visit's
+    noise; that it is the larger part is not certain. No error on either side.
     Accepted by the maintainer on agreement with Fu et al. 2024
     (`data/inhouse_reductions/accepted_comparisons.csv`).
 - **MIRI LRS past 10 um: the WASP-39b drop** [M, `records/reduction_checks/baseline_miri/red_drop/`; our Stage 2-3
@@ -3069,7 +3104,8 @@ The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.m
 - Answers as received: `records/reduction_checks/cause_reviews/review_*.txt`. Each reviewer recomputed the key numbers.
 - WASP-96b, the exoTEDRF clip (`errors_found.md` item 34): REAL, reproduced (-96 and -83 ppm). Our "same in every bin"
   was WRONG (`bugs_found.md`); corrected. The paper's Eureka! spectrum lacks the clip's signature: its cause is OPEN.
-- HD 189733b F444W, SPARTA's background step: numbers reproduced; "mostly explained" was too strong; now a match. OPEN.
+- HD 189733b F444W, SPARTA's background step: numbers reproduced; "mostly explained" was too strong. A second review
+  confirmed a substantial part (56-75 %) through optimal extraction. Kept with that wording.
 - HAT-P-12b MIRI, CASCADe's method: "explained" was too strong; now a match. The box-extraction part was later
   withdrawn by a blind test. OPEN.
 - WASP-107b F444W, a quadratic baseline under a prior: numbers reproduced; the prior width is inferred. Kept as inferred.
