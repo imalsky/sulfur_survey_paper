@@ -289,7 +289,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   3. the spectrum is scaled to the host's sigma Teff^4, with a blackbody tail.
 - The papers' own composites are not used: they are proxies too.
 - Below about 175-250 nm, where SO2 is broken up, most files hold a proxy star (`extensive_methods.md` "Stellar UV").
-- Another star's UV moves S/O by at most 0.15 sigma on the eight planets tested; WASP-39b is open.
+- Another star's UV moves S/O by at most 0.15 sigma on eight planets; WASP-39b is open.
 
 ## Starspots
 
