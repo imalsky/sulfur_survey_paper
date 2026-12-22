@@ -637,6 +637,27 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   `records/retrieval_method_checks/reweighting/`]. WASP-96b: O/H +0.29, S/O -0.25. Unfinished HAT-P-30b: S/O +0.26+-0.08;
   NGTS-2b: S/O +0.20, C/O +0.23. ln B is -0.7 to +0.9, so no run prefers the wider prior. Verdict: only WASP-96b's rerun is
   a question; repeat on HAT-P-30b and NGTS-2b when they finish.
+- **TOI-1130b's pile-ups at the prior edges: not an error, too little signal.** O/H piles up at the 300 x solar ceiling
+  (weight above 150 x is 3.3 times the prior's), C/O at the 0.025 floor (below 0.1: 3.2 times), and S/O and Kzz are nearly flat
+  [M, `records/retrieval_method_checks/reweighting/`, `toi1130b_fakes.py`; the run's saved rows, reweighted].
+  - Signal: a flat line per detector gives chi-square 174 for 159 bins, the best model 153; WASP-166b's flat line gives 820
+    against 157. The best ln L in eight equal steps of log O/H from 0.1 to 300 x solar differs by at most 1.4.
+  - Fakes: spectra of known rows with the real errors, 60 noise draws each. True O/H of 1.1, 3.6 and 10.8 x solar piles up at
+    the ceiling at least as strongly as the data in 43-49 % of the usable draws; 32 and 57 x solar in 9 and 22 %. Over 261 of 400
+    random fakes with an effective sample above 25 the 16-84 % O/H range holds the truth in 67 %. The C/O pile-up of the data is
+    matched in 9-12 % of fakes with true C/O 0.3-0.6 (two seeds), so it is a hint at most. The fakes and the fit share one forward
+    model, so an error in it would not show.
+  - Causes: the high-O/H side fits under almost any cloud, the low side only with the right haze (pile-up 5.2 with a weak
+    cloud, 1.2 with a strong one). The 4.3 um CO2 bump (58 +- 23 ppm) with no clear CO drives both edges: without 4.2-5.1 um
+    they fall to 1.5 and 1.4 (effective sample 87). No single bin does, nor the offsets (held at 0: 5.2 and 2.4).
+  - SO2: Barat et al. 2026 claim 3.6 sigma (their delta chi-square 14). Depth at 3.98-4.12 um over its sides: 41 +- 27 ppm ours,
+    40 +- 25 theirs with their inflated errors. In our model SO2 at 1e-4 gains 2 d ln L of 1.5 on our spectrum, 2.8 on theirs with
+    inflated errors and 5.3 without, over 200 rows (a lower bound on the best fit). No conflict with our low S/O; how they reach 3.6 is
+    not reproduced.
+  - Their fit: H2O and CO2 "pushed towards their upper bounds" in the free retrieval and C/O piles up low (their Figure C11). Their
+    metallicity is narrower, 63 [32, 158] x solar; they also fit data below 1.02 um and a haze slope to about 12 [I: the reason].
+  - Verdict: keep the run, no refit and no wider metallicity prior. Report C/O below 0.8 (95 %) and O/H, S/O and Kzz as
+    unconstrained. The 95 % lower bound on O/H is 0.9 x solar, set by the prior as much as by the data.
 - **S/O without the Mie cloud, power-law cloud free.** WASP-39b (older run): S/O +0.19+-0.05, O/H -0.15, ln B -0.1, so its
   sulfur does not rest on the Mie cloud [M]. HD 209458b (unfinished run): ln B -82, so the MIRI data need the Mie cloud
   and it has no answer without one.
