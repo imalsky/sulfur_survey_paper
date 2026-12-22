@@ -306,8 +306,6 @@ show the named fixes].
   (`records/reduction_checks/baseline_miri/pin_WASP-107b.log`); in the fit band the last two bins change by one
   detector row each.
 
-The driver is not edited while the queue runs; each product is checked by hand first.
-
 - **Stage 5 does not repeat with the same seed:** the cause is not known. An earlier diagnosis (the seed sets only
   the walkers' start, not emcee's moves) is wrong: emcee 3 draws its moves from numpy's global state, which the
   seed sets [M, code read by a review]. One Stage 5 channel of WASP-96b NRS1 fitted twice from the same Stage 4
@@ -320,13 +318,14 @@ The driver is not edited while the queue runs; each product is checked by hand f
 - **The phase guard adds 2400000.5 to an MJD in UTC and compares it with a BJD in TDB**
   (`code/reduction_pipeline/manifest.py`, `BJD_MINUS_MJD` in `main`) [M, code read]: the scales differ by up to
   about 10 min [E: the barycentric light time, up to 8.3 min, plus 69 s]. It matters only for a transit centre
-  within minutes of a visit edge. Left as it is: the closest transit centre of the 11 visits in the manifest is
-  1.37 h from an edge (WASP-96b; the next is 2.26 h) [M, `data/inhouse_reductions/manifest.csv`].
+  within minutes of a visit edge. Left as it is: the closest transit centre inside a visit, of the 34 in the
+  manifest, is 1.37 h from an edge (WASP-96b G395H; the next is 2.06 h, HD 189733b F322W2). HD 209458b MIRI's centre
+  is outside its visit (a partial transit, orbit fixed) [M, `data/inhouse_reductions/manifest.csv`].
 - **An empty `pub_file` is not supported** [M]: `write_bins` and `compare.py` assume a reference, so a visit with
-  no published spectrum fails late. Fix: refuse it in `load_settings`, or give such a visit a no-comparison
-  path.
-- **A tilt event in the first 15 integrations gives an empty slice** in `white_start` [PLAUSIBLE]. Fix: refuse
-  it with the integration named.
+  no published spectrum fails late. A detector can now be marked `not_compared` (`c503669`);
+  an empty path itself is still not refused.
+- **A tilt event in the first 15 integrations gives an empty slice** in `white_start`. Fixed
+  (`5a66731`): an event within the screen window of either end is refused.
 - **White-light fits are left running after the other detector fails or times out** [PLAUSIBLE]. Fix: render
   both before starting either, and stop both in a `finally`.
 - **A resumed target keeps old Stage 1 and Stage 2 folders** beside the new ones [PLAUSIBLE].
@@ -344,7 +343,7 @@ The driver is not edited while the queue runs; each product is checked by hand f
 - **WASP-96b G395H (76 integrations a file) runs jwst's two-point jump method** below the default
   `minimum_sigclip_groups` of 100, and no record measures it there; the NIRCam F322W2 case is measured
   (`notes.md`). Fix: measure it, or set `minimum_sigclip_groups` with a source.
-- **Test gaps** [M]: no test covers `query_mast.py`, none renders the NIRSpec Stage 1-3 templates, and two
+- **Test gaps** [M]: `query_mast.py` has a test of its file check only (`c02a19f`), and two
   limb-darkening tests skip silently where `data/reduction_reference_files/` is absent.
 - **Spec builder: the pass-bar-reference guard in `build()` cannot fire**; `EDGE_TOL` (1e-6 um) is tighter than
   the 5-decimal widths of some published tables; the fit window is chosen by bin centre, while the model band
@@ -358,10 +357,11 @@ The driver is not edited while the queue runs; each product is checked by hand f
   WASP-107b. Not planned.
 - **The MIRI known-answer comparison bins on our wavelength map, not the record's** [M, code read and
   `baseline_miri/pilot_w39/logs/wavelength_shift.log`: 8 of 28 bins share their rows]: `write_bins` takes the
-  published bin edges but our Stage 3 wavelengths, so the pass bar compares different detector rows. The MIRI
-  builder is told.
+  published bin edges but our Stage 3 wavelengths, so the pass bar compared different detector rows. Fixed:
+  every MIRI reference is re-placed on the current map (`*_pinned.csv`; `5decc9f` for WASP-39b, `c905526` for the rest).
 - **NIRCam's jump-step method depends on file length and is not logged**: F322W2 files of about 92 integrations
-  run the two-point method (measured, 2.5 ppm rms); F444W files of other lengths run clipping, unmeasured.
+  run the two-point method (measured, 2.5 ppm rms), and so do WASP-107b F444W's (89-90); the other F444W files run
+  clipping, unmeasured.
 - **`query_mast.py` verifies the files it downloads, but Stage 1 reads every `*_<det>_uncal.fits` in the folder**
   [M, code read]: a leftover file of another visit would enter Stage 1. Fix: record the verified names and
   require Stage 1's set to match.
@@ -400,9 +400,9 @@ The driver is not edited while the queue runs; each product is checked by hand f
   - **Full-batch check of the saved WASP-39b posterior, two seeds:** the shift from the log-likelihood change
     passes (worst 0.077 and 0.091 sigma, lnKzz, against 0.1), but 316 and 285 of 1484 rows are lost (21.3 % and
     19.2 %, against the 15 % limit). The lost rows alone would shift lnKzz by 0.120 and 0.100 sigma [M,
-    `records/retrieval_method_checks/starts/cold_check/decompose.log`]. Open: a
-    row counts as lost only after a second cold solve at a higher step cap: built, first run in the suite
-    (`todo.md` items 9 and 10).
+    `records/retrieval_method_checks/starts/cold_check/decompose.log`]. Since: a
+    row counts as lost only after a second cold solve at a higher step cap, which has run in three finished runs that
+    passed (vulcan-retrieval notes "Runs"). Open: WASP-39b with it (`todo.md` item 13).
 
 ## Records
 
@@ -478,3 +478,14 @@ The driver is not edited while the queue runs; each product is checked by hand f
   the published ones and a wrong exclusion was drawn. The end-to-end scores also took the best-fitting ramp timescale up to 0.2 d where SPARTA
   samples it up to 0.1 d, which left +20 ppm/um unexplained on HD 189733b F322W2. Replaced by `ramp_sampling/marg_tau.py`; no
   production number changes.
+- **Four readings of our own trace logs were wrong or too strong** [M, found by outside reviews; each checked here]. No
+  production number changes. Fixed: `notes.md` is corrected.
+  - HD 209458b F444W: the scatter ratio 0.994 against Maguire et al. scaled by the square root of the bandwidth; on
+    identical edges ours is 1.13-1.14 times theirs. The rerun with every stated Xue et al. choice did not apply the cut at
+    1.6 times photon noise (17 of 25 channels exceed it).
+  - GJ 3470b F322W2: the reduced chi-square 0.165 was called a scatter ratio (0.41), and the hxrg test is not the
+    operation the paper describes.
+  - HAT-P-1b NRS2: "4.4 times their errors" with free limb darkening came from a local covariance at solutions on the
+    bounds; sampled, it is 1.34.
+  - WASP-39b MIRI: the brighter-fatter test measured ramp curvature, not the response to a transit, and the chance
+    probability of the step held against a straight line only.

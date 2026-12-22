@@ -188,9 +188,9 @@ since other files cite items by number.
   threshold 6 (`code/reduction_pipeline/templates/nirspec/S1.ecf`), where the smallest hit flagged does not depend on
   the file length ("The rule taken" below).
 - **The survey's files:** they hold from 76 to 5827 integrations each [M, the archive's keywords,
-  `records/reduction_checks/nints_per_file/nints_per_file.csv`]. Four visits have files under 100, where the
-  step uses its other method: WASP-39b F322W2 (92), HAT-P-12b SOSS (84-86), WASP-96b G395H (76) and WASP-96b
-  SOSS (92-96). Three more are under 150: WASP-39b SOSS (134), HAT-P-12b MIRI (116) and WASP-80b F444W (106).
+  `records/reduction_checks/nints_per_file/nints_per_file.csv`]. Five visits have files under 100, where the
+  step uses its other method: WASP-39b F322W2 (92), HAT-P-12b SOSS (84-86), WASP-96b G395H (76), WASP-96b
+  SOSS (92-96) and WASP-107b F444W (89-90, from its file headers; the table predates that visit). Three more are under 150: WASP-39b SOSS (134), HAT-P-12b MIRI (116) and WASP-80b F444W (106).
   So with the pipeline's defaults the survey would mix two methods, and at threshold 10 the smallest hit
   flagged would differ by visit.
 - **Settled:** WASP-15b was reduced with its 685 integrations cut into files four ways (230/230/225, 343/342,
@@ -683,7 +683,8 @@ issue trackers"; not re-read].
   outside review's replay; a cruder fit of ours also finds large scatter and 12 and 22 deepening bins) [M].
 - **Changes a result?** The exoTEDRF depths of the paper, by about half an error on average. Its retrievals fit
   free offsets, which absorb the mean but not the bin-to-bin scatter. The rest, +24 and +55 ppm, sits where the reset artifact crosses
-  the extraction box and is not explained ("WASP-96b G395H offsets" in `notes.md`). The paper's Eureka! spectrum
+  the extraction box; it depends on how the time-domain jump step treats the artifact, and the release that did it is
+  not settled ("WASP-96b G395H offsets" in `notes.md`). The paper's Eureka! spectrum
   agrees with its exoTEDRF one on average and does not use this clip. It does not carry the clip's bin-by-bin
   signature (correlation -0.05 and +0.05, against 0.90 and 0.86 for the exoTEDRF tables, an outside review [M]), so
   its shallowness has another cause: its points equal ours minus a flat 110 (NRS1) and 128 ppm (NRS2), most likely a
