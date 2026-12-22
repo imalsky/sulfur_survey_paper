@@ -1471,17 +1471,32 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     trim +1.1 to +2.6; x and y position terms -0.4; their wavelength map (SPARTA 2024) +1.4 (the pre-September-2023
     map would give +7.6). All of their fit recipe at once: +1.2.
   - Background: the fitted background at the trace is mostly the star's wings (its in-transit dip is close to the
-    planet's depth); a non-stellar part left in whole by one reduction gives at most about 9 ppm/um [E].
+    planet's depth). The bound of about 9 ppm/um once estimated for a background difference is withdrawn (below).
   - Fu et al. 2024 analysis A of the same visit (Zenodo 11459715), rebinned to Zhang's 50 nm bins: Fu minus Zhang
     -38.0 +- 13.1 (2.9 errors; about -63 +- 13 with Fu's nightside and spot corrections removed [E]). Ours minus Fu:
     -9.5 +- 11.4, inside the slope limit (about +15.7 +- 11.4 against Fu without its corrections [E]). The two [E]
     numbers use Fu's 2.7 % dimming for this visit; `s5_fu.py` used 1 % (-54 and +6.3; `bugs_found.md`).
     Per-bin rms: ours-Fu 15.9 ppm, ours-Zhang 18.0, Fu-Zhang 21.0.
   - So the tilt is upstream of Stage 4 and lies between Zhang's reduction and the two that share the default jwst
-    Stage 1 ramp fit (ours and Fu A). Leading candidate: Zhang et al. refit the ramps a second time for residual
-    non-linearity. Not tested: it needs a Stage 1 rerun from the raw files (8.3 GB from MAST); the difference fits
-    a line in column flux as well as in wavelength (chi2/dof 0.094 against 0.093).
-  - Verdict: partly explained; accepted by the maintainer on agreement with Fu et al. 2024
+    Stage 1 ramp fit (ours and Fu A). The difference fits a line in column flux as well as in wavelength (chi2/dof
+    0.094 against 0.093).
+  - The ramp refit is ruled out: Stage 1 rerun from the raw files on all 11 segments, Zhang's second ramp fit moves
+    the slope -0.9 +- 1.9 ppm/um and SPARTA's one-pass fit -5.0 +- 2.7 [M, `records/reduction_checks/HD189733b_checks/f444w_background/`].
+  - SPARTA's background step, applied to our own frames, makes most of it. As coded (`remove_bkd_nircam`,
+    unchanged since February 2023; the column median is taken before the row 1/f median is removed, and both are
+    subtracted) it moves the slope +41.8 +- 4.1, leaving ours minus Zhang -8.4 +- 9.7 (0.87 errors, passes); read
+    as the paper describes it, +31.7 +- 4.8 (left -19.5 +- 10.3). Parts: the row 1/f offsets from columns 4-599
+    about +25, the double subtraction in the code about +10, their column median about -5 [M, `records/reduction_checks/HD189733b_checks/f444w_background/outbg/`
+    `fit_bg_summary.csv`, `logs/fit_bg_11seg.log`]. It is not a background level (a level that does not transit
+    predicts +3.4 for the row step): the row offsets change from integration to integration (common-mode 1/f
+    noise), and removing them changes every column alike, which becomes a depth change as 1/flux, largest at the
+    faint red end, as on GJ 3470b. So its size belongs to this visit's noise: a block bootstrap of the integrations
+    gives a spread of about 18 ppm/um (`outbg/bootstrap_summary_eu_b20.csv`), and the paper reading gave +14 on
+    the first 9 segments. The emulation fills flagged pixels by scaling and uses box extraction; Zhang used optimal
+    extraction. Open: by the same recipe, Fu A (a row offset from columns 0-512, no column background) would sit
+    about -17 from Zhang, against -38 +- 13 in their tables.
+  - Verdict: mostly explained by SPARTA's background step on this visit's data; the remainder is not significant.
+    Accepted by the maintainer on agreement with Fu et al. 2024
     (`data/inhouse_reductions/accepted_comparisons.csv`).
 - **MIRI LRS past 10 um: the WASP-39b drop** [M, `records/reduction_checks/baseline_miri/red_drop/`; our Stage 2-3
   products of WASP-39b, HAT-P-12b and WASP-80b and 20 published spectra]. Two effects. Verdict: partly
