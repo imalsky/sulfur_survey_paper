@@ -1805,6 +1805,40 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: the slope against CASCADe is a difference of the start-of-visit model, inferred from the same group's
     WASP-107b recipe, not stated for this visit; no error found in either reduction. It fails against both
     references on the median, so it goes to the maintainer (`todo.md`).
+- **Robustness of every fitted spectrum to our own choices (26 visits)** [M, `records/reduction_checks/robustness/` (`nircam/final/`,
+  `nirspec_a/summary.log`, `nirspec_b/out/verdict_table.csv`, `soss/category.log` and `soss/csv/`)]. Each visit's
+  Stage 4 science light curves refitted by least squares (matching production to 0.4-1.8 ppm rms, WASP-96b 5-6 ppm
+  and HD 189733b F322W2 3.7 with its ramp rate held), one choice changed at a time: limb-darkening grid (Stagger,
+  Kurucz, MPS-ATLAS set 2 and node), free or prior-widened limb darkening, orbit (joint, literature, catalogue),
+  baseline (quadratic, cubic, ramp, position terms), start trim, clipping, box against optimal extraction, spot and
+  removed windows. A change counts when it moves the offset-removed shape by 0.3 of a median bin error or the
+  errors by 10 %.
+  - Every visit fails that rule as written, through the alternatives that add parameters: a quadratic baseline adds
+    18-69 % to the errors on every visit and free limb darkening 7-550 %, mostly as scatter; the data do not prefer
+    the quadratic (per-channel BIC prefers linear in most channels, except HD 189733b F444W). Coherent exceptions:
+    the quadratic baseline on HAT-P-26b NRS1 (curvature 105 ppm) and WASP-166b (+30 +- 10 ppm/um, while the paper's
+    own position-and-width baseline moves it 0.06), and free limb darkening on HD 189733b F444W, WASP-80b and
+    WASP-107b F444W, where the data pull the same way as the cool-star grids.
+  - With the same number of parameters, error bars move by at most 6 % (10 % for a 60 min trim or an orbit the data
+    reject). Orbit choices the data accept move shapes by at most 0.11 of an error; the catalogue and literature
+    orbits that move more are rejected by the white light (delta chi2 165 to 37,000), except HAT-P-12b SOSS (+6).
+    Clipping, extraction, spot windows (except HD 189733b F322W2 and WASP-80b F444W unmasked) and trims of 15-30
+    min stay inside the rule.
+  - The limb-darkening grid is the one deterministic driver, and it is largest on the cool hosts. Grid minus MPS-ATLAS
+    set 1, as a slope: WASP-107b NRS2 Stagger -78 ppm/um, NRS1 Kurucz -52 and Stagger -25, SOSS Stagger -46, F444W
+    Stagger 1.8 errors across the band; WASP-80b F322W2 Kurucz 4.3 errors (+190 ppm offset); HAT-P-12b SOSS Stagger
+    -31 and G395M Stagger curvature -37 ppm; HAT-P-30b NRS2 Stagger +28 (a hot host, 3D against 1D models, not the
+    node); WASP-15b NRS2 Stagger -13; HAT-P-1b NRS1 Stagger -18. Elsewhere the grids move shapes by under 0.3.
+    GJ 3470b has no other grid with a node near the star, so its grid choice is untested.
+  - Robust in every fixed-parameter alternative: WASP-39b NIRSpec, HAT-P-26b NRS2, TOI-1130b NRS1 and SOSS,
+    WASP-96b NIRSpec, WASP-166b SOSS, WASP-15b NRS1, HAT-P-1b NRS2 (one marginal trim), NGTS-2b NRS1, GJ 3470b
+    F444W. Sensitive to a start trim or baseline at 0.38-0.69 errors, scatter-like: HAT-P-26b NRS1, TOI-1130b NRS2,
+    WASP-166b G395M, NGTS-2b NRS2.
+  - The retrieval copies of the NIRCam spectra carry the same depths as the science files (to 1e-10) but per-bin
+    errors that differ by up to 13 % (mean about 1.0); not traced. SOSS copies carry the mean of the two errors.
+  - Verdict: WORKED. No choice of ours that the data accept changes a spectrum beyond its errors except the
+    limb-darkening grid on cool hosts, which the survey fixes to MPS-ATLAS set 1 for every planet. What that grid
+    choice does to the composition is in "How far a limb-darkening slope moves the composition (WASP-15b)".
 - **A common depth shift of NIRCam and SOSS against published reductions** [M,
   `records/reduction_checks/shared_shift/` (`survey_after_recipe.py` and `.log`, `white.py` and `.log`,
   `w39_soss.py`, `soss_bgform.py`, `hd209_kappa.log`); the per-visit refits with each paper's orbit and limb

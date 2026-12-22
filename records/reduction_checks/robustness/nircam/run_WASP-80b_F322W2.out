@@ -1,0 +1,43 @@
+WASP-80b_F322W2: 47 bins, dt 17.53 s, clips [(0, 103)], white clips [(0, 103)], ramp False, partner WASP-80b_F444W, spot 0, removed []
+LD: max |production u - mps1_tri (no repairs)| per coefficient: [0.0031 0.0029]
+LD alternatives available: ['ld_mps1_nearest', 'ld_kurucz_tri', 'ld_mps2_tri', 'ld_stagger']
+white base LSQ vs production: t0 -2.82e-06 d, a -0.0031, inc -0.0054
+literature a/R*, inc (reduction_params.csv): (12.63, 89.02)  production: (12.636759388830669, 89.016312807111)
+  base: 0.1 s  {'kpar': 3, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.101, 0.221], 'nmed': 1124}
+BASE check: LSQ - production depth: mean +0.12 ppm, rms 0.87 ppm = 0.015 sigma, max 1.83; median LSQ err / production err = 1.010; median prod sigma 54.1 ppm
+  pre-ingress integrations kept (base): 359, post-egress: 327, in transit 438
+  pre-ingress integrations kept (trim_long): 308, post-egress: 327, in transit 438
+  ld_mps1_nearest: 0.1 s  {'kpar': 3, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.094, 0.223], 'nmed': 1124}
+  -> ld_mps1_nearest: offset +39.0 ppm, slope +9.9 ppm/um (err 20.3; band +0.26 sig_bin), rms shape 0.130 sig_bin, curv +0.29, contrast -0.19 @ 3.11, err +0.1 %
+  ld_kurucz_tri: 0.1 s  {'kpar': 3, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.094, 0.19], 'nmed': 1124}
+  -> ld_kurucz_tri: offset +190.2 ppm, slope -162.0 ppm/um (err 20.3; band -4.30 sig_bin), rms shape 1.386 sig_bin, curv -1.77, contrast +1.30 @ 3.01, err +0.6 %
+  ld_mps2_tri: 0.1 s  {'kpar': 3, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.104, 0.217], 'nmed': 1124}
+  -> ld_mps2_tri: offset -6.3 ppm, slope -11.6 ppm/um (err 20.3; band -0.31 sig_bin), rms shape 0.163 sig_bin, curv -0.40, contrast +0.24 @ 3.11, err +0.0 %
+  ld_stagger: 0.1 s  {'kpar': 3, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.106, 0.202], 'nmed': 1124}
+  -> ld_stagger: offset +44.1 ppm, slope -120.8 ppm/um (err 20.3; band -3.21 sig_bin), rms shape 1.035 sig_bin, curv -1.03, contrast +0.96 @ 3.01, err +0.3 %
+  ld_nl4: 3.2 s  {'kpar': 3, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.679, -0.316, 0.135, -0.028], 'nmed': 1124}
+  -> ld_nl4: offset +39.8 ppm, slope -9.4 ppm/um (err 20.3; band -0.25 sig_bin), rms shape 0.072 sig_bin, curv -0.06, contrast +0.04 @ 3.11, err +0.3 %
+  ld_free: 0.2 s  {'kpar': 5, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.1, 0.217], 'nmed': 1124}
+  -> ld_free: offset +11.6 ppm, slope -71.7 ppm/um (err 20.3; band -1.90 sig_bin), rms shape 0.713 sig_bin, curv +0.48, contrast -0.27 @ 2.91, err +26.4 %
+  ld_prior0.1: 0.2 s  {'kpar': 5, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.1, 0.218], 'nmed': 1124}
+  -> ld_prior0.1: offset +11.5 ppm, slope -70.8 ppm/um (err 20.3; band -1.88 sig_bin), rms shape 0.702 sig_bin, curv +0.45, contrast -0.24 @ 2.91, err +26.0 %
+  ld_prior0.03: 0.2 s  {'kpar': 5, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.099, 0.219], 'nmed': 1124}
+  -> ld_prior0.03: offset +10.8 ppm, slope -67.2 ppm/um (err 20.3; band -1.79 sig_bin), rms shape 0.668 sig_bin, curv +0.38, contrast -0.20 @ 3.11, err +24.4 %
+  orbit_lit: 0.1 s  {'kpar': 3, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.101, 0.221], 'nmed': 1124}
+  -> orbit_lit: offset -6.5 ppm, slope +0.3 ppm/um (err 20.3; band +0.01 sig_bin), rms shape 0.003 sig_bin, curv +0.00, contrast -0.00 @ 2.91, err +0.0 %
+  joint white fit: a 12.6285 inc 88.9995; separate a 12.6337 inc 89.0109 (partner separate a 12.5946 inc 88.9339)
+  orbit_joint: 0.1 s  {'kpar': 3, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.101, 0.221], 'nmed': 1124}
+  -> orbit_joint: offset +4.3 ppm, slope -0.8 ppm/um (err 20.3; band -0.02 sig_bin), rms shape 0.006 sig_bin, curv -0.00, contrast +0.00 @ 3.01, err +0.0 %
+  base_quad: 0.1 s  {'kpar': 4, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.101, 0.221], 'nmed': 1124}
+  -> base_quad: offset +27.9 ppm, slope +21.6 ppm/um (err 20.3; band +0.57 sig_bin), rms shape 0.740 sig_bin, curv -0.32, contrast +0.27 @ 3.01, err +44.8 %
+  base_ramp: 0.5 s  {'kpar': 5, 'n_bound': 28, 'nclip': 0, 'u_mean': [0.101, 0.221], 'nmed': 1124}
+  -> base_ramp: offset -0.3 ppm, slope +5.0 ppm/um (err 20.3; band +0.13 sig_bin), rms shape 0.629 sig_bin, curv -0.42, contrast +0.21 @ 3.11, err +32.9 %
+  trim_short: 0.1 s  {'kpar': 3, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.101, 0.221], 'nmed': 1175}
+  -> trim_short: offset -6.2 ppm, slope -3.8 ppm/um (err 20.3; band -0.10 sig_bin), rms shape 0.106 sig_bin, curv -0.08, contrast +0.07 @ 2.90, err -1.0 %
+  trim_long: 0.1 s  {'kpar': 3, 'n_bound': 0, 'nclip': 0, 'u_mean': [0.101, 0.221], 'nmed': 1073}
+  -> trim_long: offset -7.3 ppm, slope -7.7 ppm/um (err 20.3; band -0.20 sig_bin), rms shape 0.128 sig_bin, curv -0.13, contrast +0.08 @ 3.11, err +1.2 %
+  clip_sigma4: 0.1 s  {'kpar': 3, 'n_bound': 0, 'nclip': 3, 'u_mean': [0.101, 0.221], 'nmed': 1124}
+  -> clip_sigma4: offset -0.4 ppm, slope +0.7 ppm/um (err 20.3; band +0.02 sig_bin), rms shape 0.026 sig_bin, curv +0.00, contrast -0.02 @ 3.01, err -0.1 %
+  clip_sigma3: 0.2 s  {'kpar': 3, 'n_bound': 0, 'nclip': 147, 'u_mean': [0.101, 0.221], 'nmed': 1121}
+  -> clip_sigma3: offset -3.6 ppm, slope -5.0 ppm/um (err 20.3; band -0.13 sig_bin), rms shape 0.180 sig_bin, curv +0.02, contrast +0.12 @ 3.01, err -1.1 %
+done

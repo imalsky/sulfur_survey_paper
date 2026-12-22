@@ -1,0 +1,71 @@
+      planet   det headline_verdict worst_shape_alt  worst_shape worst_shape_driver worst_shape_kind   worst_err_alt  worst_err_change core_verdict core_worst_shape_alt  core_worst_shape core_worst_shape_kind  core_worst_err_change
+0   WASP-39b  nrs1        SENSITIVE  base_quadratic        0.971               curv     scatter-like  base_quadratic             0.285       ROBUST          clip_noclip             0.165          scatter-like                 -0.010
+1   WASP-39b  nrs2        SENSITIVE  base_quadratic        0.541               tilt     scatter-like  base_quadratic             0.288       ROBUST           ld_stagger             0.139              coherent                 -0.020
+2  HAT-P-26b  nrs1        SENSITIVE  base_quadratic        2.153               curv         coherent  base_quadratic             0.540    SENSITIVE     trim_start_3600s             0.436          scatter-like                  0.079
+3  HAT-P-26b  nrs2        SENSITIVE  base_quadratic        0.311               band     scatter-like  base_quadratic             0.542       ROBUST     trim_start_3600s             0.182          scatter-like                  0.081
+4  TOI-1130b  nrs1        SENSITIVE  base_quadratic        0.377               curv     scatter-like  base_quadratic             0.371       ROBUST     trim_start_1800s             0.244          scatter-like                  0.081
+5  TOI-1130b  nrs2        SENSITIVE  base_quadratic        0.823               band     scatter-like  base_quadratic             0.370    SENSITIVE     trim_start_1800s             0.382          scatter-like                  0.081
+6   WASP-96b  nrs1        SENSITIVE       ld_free01        0.325               tilt     scatter-like       ld_free01             2.108       ROBUST            clip_sig3             0.151          scatter-like                 -0.012
+7   WASP-96b  nrs2        SENSITIVE  base_quadratic        0.657               tilt     scatter-like       ld_free01             2.271       ROBUST            clip_sig3             0.171          scatter-like                  0.008
+8  HAT-P-12b  nrs1        SENSITIVE  base_quadratic        0.598               tilt     scatter-like  base_quadratic             0.366    SENSITIVE           ld_stagger             0.533              coherent                  0.039
+9  WASP-166b  nrs1        SENSITIVE  base_quadratic        2.183               tilt         coherent  base_quadratic             0.439    SENSITIVE     trim_start_3600s             0.383          scatter-like                  0.022
+
+      planet   det                      core_shape_fail_list                                                                                                                                    shape_fail_list                                                                                                extras_shape_ge_0p3                   disfavoured
+0   WASP-39b  nrs1                                                                                 ld_prior0.1[tilt 0.48 scatter-like];ld_free01[tilt 0.70 scatter-like];base_quadratic[curv 0.97 scatter-like]       base_flat[tilt 0.57 scatter-like];base_linear_ramp[curv 0.49 scatter-like];orb_catalogue[tilt 0.89 coherent]                 orb_catalogue
+1   WASP-39b  nrs2                                                                                                                     ld_free01[tilt 0.35 scatter-like];base_quadratic[tilt 0.54 scatter-like]                                                                                  orb_catalogue[curv 0.32 coherent]  orb_catalogue;orb_literature
+2  HAT-P-26b  nrs1  trim_start_3600s[curv 0.44 scatter-like]                                      ld_free01[tilt 0.39 scatter-like];base_quadratic[curv 2.15 coherent];trim_start_3600s[curv 0.44 scatter-like]  base_linear_ramp[curv 1.19 scatter-like];trim_end_1800s[curv 0.48 scatter-like];orb_catalogue[tilt 0.40 coherent]                 orb_catalogue
+3  HAT-P-26b  nrs2                                                                                                                                                       base_quadratic[band 0.31 scatter-like]                                                                           base_linear_ramp[curv 0.40 scatter-like]                 orb_catalogue
+4  TOI-1130b  nrs1                                                                                                                                                       base_quadratic[curv 0.38 scatter-like]                                          base_linear_ramp[curv 0.30 scatter-like];s3_oldS3[curv 0.37 scatter-like]       base_flat;orb_catalogue
+5  TOI-1130b  nrs2  trim_start_1800s[tilt 0.38 scatter-like]                                                                    base_quadratic[band 0.82 scatter-like];trim_start_1800s[tilt 0.38 scatter-like]                                          base_linear_ramp[band 0.73 scatter-like];s3_oldS3[curv 0.59 scatter-like]                     base_flat
+6   WASP-96b  nrs1                                                                                                                                                            ld_free01[tilt 0.32 scatter-like]                                                                             trim_end_1800s[curv 0.80 scatter-like]                              
+7   WASP-96b  nrs2                                                                                                                     ld_free01[tilt 0.57 scatter-like];base_quadratic[tilt 0.66 scatter-like]                                                                             trim_end_1800s[tilt 0.75 scatter-like]                              
+8  HAT-P-12b  nrs1            ld_stagger[curv 0.53 coherent]                                                                              ld_stagger[curv 0.53 coherent];base_quadratic[tilt 0.60 scatter-like]                                             base_flat[tilt 0.55 coherent];base_linear_ramp[tilt 0.56 scatter-like]                orb_literature
+9  WASP-166b  nrs1  trim_start_3600s[tilt 0.38 scatter-like]  ld_prior0.1[curv 0.42 scatter-like];ld_free01[curv 0.44 scatter-like];base_quadratic[tilt 2.18 coherent];trim_start_3600s[tilt 0.38 scatter-like]                                            base_flat[tilt 10.25 coherent];base_linear_ramp[tilt 1.30 scatter-like]                     base_flat
+
+planet                         WASP-39b       HAT-P-26b       TOI-1130b       WASP-96b       HAT-P-12b WASP-166b
+det                                nrs1  nrs2      nrs1  nrs2      nrs1  nrs2     nrs1  nrs2      nrs1      nrs1
+alternative                                                                                                     
+base_quadratic                     0.97  0.54      2.15  0.31      0.38  0.82     0.22  0.66      0.60      2.18
+base_stated_linear_ypos_ywidth      NaN   NaN       NaN   NaN       NaN   NaN      NaN   NaN       NaN      0.06
+clip_box20                         0.02  0.05      0.00  0.04      0.01  0.00     0.00  0.00      0.01      0.00
+clip_noclip                        0.16  0.06      0.12  0.05      0.10  0.02     0.00  0.13      0.07      0.01
+clip_sig3                          0.14  0.08      0.11  0.10      0.20  0.08     0.15  0.17      0.15      0.13
+clip_sig4                          0.02  0.12      0.05  0.04      0.01  0.01     0.05  0.00      0.02      0.01
+clip_sig7                          0.02  0.03      0.03  0.00      0.00  0.02     0.00  0.13      0.01      0.01
+clip_unbin                         0.04  0.04      0.11  0.08      0.05  0.05     0.03  0.03      0.01      0.01
+ld_free01                          0.70  0.35      0.39  0.05      0.16  0.16     0.32  0.57      0.26      0.44
+ld_kurucz_tri                      0.09  0.13      0.02  0.04      0.08  0.02     0.03  0.01      0.23      0.07
+ld_mps2_tri                        0.02  0.02      0.00  0.03      0.01  0.02     0.01  0.01      0.16      0.02
+ld_prior0.1                        0.48  0.23      0.23  0.02      0.12  0.06     0.16  0.07      0.27      0.42
+ld_stagger                         0.07  0.14      0.02  0.02      0.06  0.06     0.10  0.01      0.53      0.05
+orb_joint_nrs1_nrs2                0.00  0.00      0.04  0.01      0.02  0.01     0.02  0.00       NaN       NaN
+orb_literature                     0.11  0.03      0.02  0.02       NaN   NaN      NaN   NaN      0.11      0.07
+s3_std                             0.08  0.02      0.06  0.03      0.06  0.04     0.04  0.03      0.27      0.09
+trim_start_1800s                   0.03  0.05      0.24  0.17      0.24  0.38     0.02  0.01      0.12      0.23
+trim_start_3600s                   0.16  0.08      0.44  0.18      0.09  0.26     0.04  0.06      0.11      0.38
+trim_start_900s                    0.04  0.03      0.20  0.09      0.13  0.25     0.01  0.01      0.11      0.13
+trim_start_paper_15ints             NaN   NaN      0.12  0.10       NaN   NaN      NaN   NaN       NaN       NaN
+
+planet                         WASP-39b       HAT-P-26b       TOI-1130b       WASP-96b       HAT-P-12b WASP-166b
+det                                nrs1  nrs2      nrs1  nrs2      nrs1  nrs2     nrs1  nrs2      nrs1      nrs1
+alternative                                                                                                     
+base_quadratic                     0.28  0.29      0.54  0.54      0.37  0.37     0.18  0.18      0.37      0.44
+base_stated_linear_ypos_ywidth      NaN   NaN       NaN   NaN       NaN   NaN      NaN   NaN       NaN      0.00
+clip_box20                         0.00  0.00      0.00  0.00      0.00  0.00     0.00  0.00      0.00      0.00
+clip_noclip                        0.00  0.00      0.00  0.00      0.00  0.00     0.00  0.00      0.00      0.00
+clip_sig3                         -0.01 -0.02     -0.01 -0.01     -0.01 -0.01    -0.00  0.00     -0.01     -0.01
+clip_sig4                          0.00  0.00      0.00  0.00      0.00  0.00     0.00  0.00      0.00      0.00
+clip_sig7                          0.00  0.00      0.00  0.00      0.00  0.00     0.00  0.00      0.00      0.00
+clip_unbin                         0.00 -0.00      0.00  0.00      0.00 -0.00     0.00  0.00      0.00      0.00
+ld_free01                          0.22  0.22      0.15  0.18      0.24  0.28     2.11  2.27      0.22      0.09
+ld_kurucz_tri                      0.00  0.00      0.00  0.00      0.00  0.00     0.00  0.00     -0.00     -0.00
+ld_mps2_tri                        0.00  0.00      0.00 -0.00      0.00 -0.00     0.00  0.00      0.00      0.00
+ld_prior0.1                        0.16  0.14      0.06  0.05      0.03  0.02     0.20  0.12      0.21      0.08
+ld_stagger                         0.00  0.00      0.00  0.00      0.00 -0.00    -0.00 -0.00     -0.00      0.00
+orb_joint_nrs1_nrs2                0.00  0.00      0.00 -0.00      0.00 -0.00     0.00 -0.00       NaN       NaN
+orb_literature                     0.01  0.01      0.00 -0.00       NaN   NaN      NaN   NaN      0.02      0.01
+s3_std                             0.00  0.00      0.00 -0.00      0.01  0.04    -0.00 -0.00      0.00      0.02
+trim_start_1800s                   0.00  0.00      0.02  0.02      0.03  0.03    -0.00 -0.00      0.01      0.01
+trim_start_3600s                   0.01  0.01      0.08  0.08      0.08  0.08    -0.01  0.01      0.04      0.02
+trim_start_900s                   -0.00 -0.00      0.01  0.01      0.01  0.01    -0.01 -0.00      0.00      0.00
+trim_start_paper_15ints             NaN   NaN      0.00  0.00       NaN   NaN      NaN   NaN       NaN       NaN

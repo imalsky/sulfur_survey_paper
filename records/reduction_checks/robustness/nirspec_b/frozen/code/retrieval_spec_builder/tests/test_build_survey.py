@@ -1,0 +1,341 @@
+"""Tests of the spec builder's own rules: the overlap cut, the accepted-reduction gate and what a refusal writes."""
+
+import json
+import re
+import subprocess
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+import build_survey as b
+import numpy as np
+import planets
+import pytest
+import uv
+from astropy.io import fits  # type: ignore[import-not-found,unused-ignore]  # astropy is not in the lint env
+
+# The pass bar's checks, as the driver's compare.py names them, read before any test points b.DRIVER elsewhere.
+_CHECKS_BLOCK = (b.DRIVER / "compare.py").read_text().split("checks = {")[1].split("}")[0]
+DRIVER_CHECKS = set(re.findall(r'"([^"]+)":', _CHECKS_BLOCK))
+
+Survey = tuple[b.Planet, tuple[b.Table, b.Table, b.Table, b.Table], Path, Path, Path]  # + repo, record, driver
+
+
+def product(group: str, edges: list[float], err: float) -> b.Product:
+    lo, hi = np.array(edges[:-1], float), np.array(edges[1:], float)
+    return [group, "visit", (0.5 * (lo + hi), lo, hi, np.full(lo.size, 0.01), np.full(lo.size, err)), group + ".csv"]
+
+
+def with_gap(group: str, edges: list[float], err: float, gap: int) -> b.Product:
+    d = product(group, edges, err)
+    keep = np.array([i != gap for i in range(len(edges) - 1)])
+    d[2] = tuple(x[keep] for x in d[2])
+    return d
+
+
+def bins(data: list[b.Product]) -> list[tuple[str, float, float]]:
+    return [(b._mode_of(d[0]), lo, hi) for d in data for lo, hi in zip(d[2][1], d[2][2], strict=True)]
+
+
+def touches_other_mode(one: tuple[str, float, float], every: list[tuple[str, float, float]]) -> bool:
+    return any(m != one[0] and min(hi, one[2]) - max(lo, one[1]) > b.EDGE_TOL for m, lo, hi in every)
+
+
+OVERLAP_CASES: dict[str, list[b.Product]] = {
+    # the precise mode has a gap at 2.533-2.553 um: the other mode's bin inside the gap must stay
+    "gap": [
+        with_gap("NIRISS", [2.40, 2.50, 2.533, 2.553, 2.60], 1e-4, gap=2),
+        product("PRISM", [2.45, 2.534, 2.552, 2.62], 3e-4),
+    ],
+    # the first cut empties F322W2 before it is compared with NRS2
+    "emptied": [
+        product("F322W2", [2.95, 3.05, 3.15], 3e-4),
+        product("NRS1", [2.9, 3.0, 3.1, 3.2], 1e-4),
+        product("NRS2", [3.95, 4.05, 4.15], 1e-4),
+    ],
+    # two bins overlap by 0.03 um and neither centre is inside the shared range
+    "partial": [product("NRS1", [3.05, 3.15, 3.25], 1e-4), product("F322W2", [3.22, 3.32, 3.42], 3e-4)],
+}
+
+
+@pytest.mark.parametrize("case", OVERLAP_CASES)
+def test_overlap_rule_cuts_every_shared_bin_and_nothing_else(case: str) -> None:
+    data = OVERLAP_CASES[case]
+    before = bins(data)
+    b.overlap_rule(data)
+    after = bins(data)
+    assert not any(touches_other_mode(one, after) for one in after)
+    assert all(one in after for one in before if not touches_other_mode(one, before))
+    assert len(after) < len(before)
+
+
+def write_product(path: Path, edges: list[float]) -> None:
+    lo, hi = np.array(edges[:-1]), np.array(edges[1:])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(b._csv_text(0.5 * (lo + hi), lo, hi, np.full(lo.size, 0.01), np.full(lo.size, 1e-4)))
+
+
+@pytest.fixture
+def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
+    """Build a one-planet survey in a temporary folder: an accepted in-house G395M spectrum and a published MIRI one."""
+    repo, reduced, driver = tmp_path / "repo", tmp_path / "reduced", tmp_path / "driver"
+    driver.mkdir()
+    (driver / "reduce.py").write_text("def revision_of(target):\n    return 7\n")
+    (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/published/G395M.csv"\n')
+    write_product(reduced / "Planet/spectrum/G395M_NRS1_R100.csv", [3.0, 3.1, 3.2, 3.3])
+    record = reduced / "Planet/compare.json"
+    groups = {"nrs1": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS, True)}}
+    accepted = {"pass_all": True, "science_files": ["G395M_NRS1_R100.csv"], "stage3_revision": 7, "groups": groups}
+    record.write_text(json.dumps(accepted))
+    (reduced / b.ACCEPTED_FAILURES).write_text("target,detector,check,reason,commit\n")
+    write_product(repo / "data/miri_source.csv", [9.0, 9.4, 9.8, 10.2, 10.6])
+    (repo / "runs/survey").mkdir(parents=True)
+    for name, value in (("REPO", repo), ("REDUCED", reduced), ("DRIVER", driver)):
+        monkeypatch.setattr(b, name, value)
+    monkeypatch.setattr(uv, "muscles_text", lambda _path, _teff: "uv\n")
+    monkeypatch.setattr(b, "_muscles_file", lambda u: u["file_path"])
+    planet = {
+        "case": "planet",
+        "spec": "planet_all",
+        "label": "Planet",
+        "pl_name": "Planet b",
+        "host": "Planet",
+        "mie": ("MgSiO3_amorph_sol-gel", "the default"),
+        "products": [
+            ("G395M", "v1", "G395M_NRS1_R100.csv", ("inhouse", "Planet/G395M_NRS1")),
+            ("MIRI", "v2", "MIRI_LRS.csv", ("csv", "data/miri_source.csv")),
+        ],
+    }
+    tables = (
+        {
+            "Planet b": {
+                "st_rad": "1.0",
+                "st_teff": "5000",
+                "st_logg": "4.5",
+                "st_tefferr1": "50",
+                "st_tefferr2": "-50",
+            }
+        },
+        {"Planet b": {"mass_mjup": "0.3", "frac_err": "0.05", "reference": "a paper"}},
+        {"Planet b": {"ratdor": "10.0", "reference": "a paper"}},
+        {
+            "Planet": {
+                "file_path": "none",
+                "own_or_nearest": "own",
+                "muscles_teff_K": "5000",
+                "muscles_star": "a star",
+            }
+        },
+    )
+    return planet, tables, repo, record, driver
+
+
+def written(repo: Path) -> list[str]:
+    return sorted(str(p.relative_to(repo)) for p in repo.rglob("*") if p.is_file() and p.name != "miri_source.csv")
+
+
+def test_build_writes_the_case_and_keeps_mie_only_with_a_miri_bin(survey: Survey) -> None:
+    planet, tables, repo, _, _ = survey
+    assert b.build(planet, *tables) == []
+    spec = (repo / "runs/survey/planet_all.yaml").read_text()
+    assert "cloud_model: powerlaw_mie" in spec
+    assert "combo: [G395M, MIRI]" in spec
+    assert "infer_lnM: true" in spec  # the mass is sampled, with its fractional error as the prior's sigma
+    assert "prior_lnM_sigma: 0.0500 " in spec
+    assert np.loadtxt(repo / "data/survey/planet/MIRI_LRS.csv", delimiter=",", skiprows=1).shape[0] == 2
+
+    write_product(repo / "data/miri_source.csv", [10.2, 10.6, 11.0])  # no bin wholly inside 5-10 um
+    assert b.build(planet, *tables) == []
+    spec = (repo / "runs/survey/planet_all.yaml").read_text()
+    assert "cloud_model: powerlaw\n" in spec
+    assert "mie_species" not in spec
+    assert "combo: [G395M]" in spec
+
+
+REFUSALS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
+    "failed comparison": lambda rec: rec | {"pass_all": False},
+    "older Stage 1-3 recipe": lambda rec: rec | {"stage3_revision": 6},
+    "no revision recorded": lambda rec: {k: v for k, v in rec.items() if k != "stage3_revision"},
+    "not a science file": lambda rec: rec | {"science_files": []},
+    "detector not compared": lambda rec: (
+        rec | {"not_compared": {"nrs1": {"reason": "t", "science_file": "G395M_NRS1_R100.csv"}}}
+    ),
+    "judged before the slope check": lambda rec: (
+        rec
+        | {"groups": {"nrs1": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS - {"slope_within_3_scaled_errors"}, True)}}}
+    ),
+    "no group judged": lambda rec: rec | {"groups": {}},
+    "its detector not judged": lambda rec: rec | {"groups": {"nrs2": rec["groups"]["nrs1"]}},
+    "pass_all set over a failed check": lambda rec: (
+        rec
+        | {
+            "groups": {
+                "nrs1": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS, True) | {"slope_within_3_scaled_errors": False}}
+            }
+        }
+    ),
+}
+
+
+@pytest.mark.parametrize("why", REFUSALS)
+def test_a_reduction_that_is_not_accepted_is_refused_and_nothing_is_written(survey: Survey, why: str) -> None:
+    planet, tables, repo, record, _ = survey
+    record.write_text(json.dumps(REFUSALS[why](json.loads(record.read_text()))))
+    assert len(b.build(planet, *tables)) == 1
+    assert written(repo) == []
+
+
+SLOPE = "slope_within_3_scaled_errors"
+
+
+def fail_nrs2_slope_and_accept(record: Path, accepted: tuple[str, str]) -> None:
+    """Make `record` fail like HAT-P-30b (nrs1 passes, nrs2 fails the slope), commit it and accept `accepted`.
+
+    The record is committed in a git repository of its own; the acceptance row names that commit.
+    """
+    rec = json.loads(record.read_text())
+    rec["pass_all"] = False
+    rec["groups"]["nrs2"] = {"checks": dict.fromkeys(b.PASS_BAR_CHECKS, True) | {SLOPE: False}}
+    record.write_text(json.dumps(rec))
+    reduced = record.parents[1]
+    git = ["git", "-C", str(reduced), "-c", "user.name=test", "-c", "user.email=test@example.org"]
+    git += ["-c", f"core.hooksPath={reduced / 'no_hooks'}", "-c", "commit.gpgsign=false"]
+    for args in (["init", "-q"], ["add", "Planet/compare.json"], ["commit", "-q", "-m", "x"]):
+        subprocess.run([*git, *args], check=True, capture_output=True)
+    commit = subprocess.run([*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+    with (reduced / b.ACCEPTED_FAILURES).open("a") as fh:
+        fh.write(f"Planet,{accepted[0]},{accepted[1]},a stated choice,{commit}\n")
+
+
+def test_a_failed_check_with_a_matching_acceptance_row_is_built(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE))
+    assert b.build(planet, *tables) == []
+    assert (repo / "data/survey/planet/G395M_NRS1_R100.csv").exists()
+
+
+def test_a_failed_check_with_no_matching_acceptance_row_is_refused(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    fail_nrs2_slope_and_accept(record, ("nrs1", SLOPE))  # the row names the detector that passed
+    assert len(b.build(planet, *tables)) == 1
+    assert written(repo) == []
+
+
+def test_an_acceptance_made_on_an_earlier_comparison_is_refused(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE))
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"rerun": True}))  # a rerun, not yet accepted
+    (refusal,) = b.build(planet, *tables)
+    assert "accept it again" in refusal
+    assert written(repo) == []
+
+
+def test_an_acceptance_that_names_a_branch_and_not_a_commit_is_refused(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE))
+    table = record.parents[1] / b.ACCEPTED_FAILURES
+    table.write_text(re.sub(r"[0-9a-f]{40}", "HEAD", table.read_text()))
+    (refusal,) = b.build(planet, *tables)
+    assert "full commit hash" in refusal
+    assert written(repo) == []
+
+
+def test_a_planet_with_products_of_several_modes_reads_each_target_and_refuses_a_missing_one(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    nircam = record.parents[1] / "Planet_F322W2"
+    nircam.mkdir()
+    rec = json.loads(record.read_text())
+    groups = {"nrcalong": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS, True)}}
+    (nircam / "compare.json").write_text(
+        json.dumps(rec | {"science_files": ["F322W2_NRCALONG_R100.csv"], "groups": groups})
+    )
+    planet["products"] += planets._nircam("Planet", "F322W2", "v3")
+    (refusal,) = b.build(planet, *tables)  # the F322W2 spectrum is not there yet
+    assert "Planet_F322W2" in refusal
+    assert written(repo) == []
+
+    write_product(nircam / "spectrum/F322W2_NRCALONG_R100.csv", [2.5, 2.6, 2.7])
+    assert b.build(planet, *tables) == []
+    spec = (repo / "runs/survey/planet_all.yaml").read_text()
+    assert "combo: [G395M, MIRI, F322W2]" in spec
+    assert "# Groups reduced in house: G395M, F322W2; used as published: MIRI." in spec
+    assert np.loadtxt(repo / "data/survey/planet/F322W2_NRCALONG_R100.csv", delimiter=",", skiprows=1).shape[0] == 2
+
+
+def test_the_checks_required_of_a_comparison_are_the_checks_the_driver_makes() -> None:
+    assert DRIVER_CHECKS == b.PASS_BAR_CHECKS
+
+
+def test_a_case_that_would_overwrite_a_pass_bar_reference_is_refused(survey: Survey) -> None:
+    planet, tables, repo, _, driver = survey
+    (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/survey/planet/G395M_NRS1_R100.csv"\n')
+    assert len(b.build(planet, *tables)) == 1
+    assert written(repo) == []
+
+
+def test_a_product_cut_to_one_bin_is_refused_and_nothing_is_written(survey: Survey) -> None:
+    planet, tables, repo, _, _ = survey
+    write_product(repo / "data/miri_source.csv", [9.0, 9.8, 10.6])  # one bin inside the window
+    with pytest.raises(ValueError, match=r"MIRI_LRS\.csv"):
+        b.build(planet, *tables)
+    assert written(repo) == []
+
+
+@pytest.mark.parametrize("columns", [(4,), (5, 6)])  # Rp/Rs, then both its errors
+def test_a_source_with_a_zero_depth_or_error_is_refused(survey: Survey, columns: tuple[int, ...]) -> None:
+    _, _, repo, _, _ = survey
+    path = repo / "data/miri_source.csv"
+    rows = path.read_text().splitlines()
+    cells = rows[2].split(",")
+    for column in columns:
+        cells[column] = "0"
+    path.write_text("\n".join([*rows[:2], ",".join(cells), *rows[3:]]) + "\n")
+    with pytest.raises(ValueError, match="non-positive depth or error"):
+        b.load(("csv", "data/miri_source.csv"))
+
+
+@pytest.mark.parametrize(
+    ("want", "message"),
+    [(["nonesuch"], r"unknown case\(s\) \['nonesuch'\]"), (["planet"], None)],
+    ids=["unknown", "refused"],
+)
+def test_an_unknown_or_refused_case_exits_non_zero_and_writes_nothing(
+    survey: Survey, monkeypatch: pytest.MonkeyPatch, want: list[str], message: str | None
+) -> None:
+    planet, (comp, mass, ars, uvt), repo, record, _ = survey
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"pass_all": False}))  # the case is refused
+    by_name = {"pscomppars.csv": comp, "mass_most_precise.csv": mass, "uv_assignment.csv": uvt}
+    monkeypatch.setattr(b, "_table", lambda name, _key: by_name.get(name, ars))
+    monkeypatch.setattr(b, "PLANETS", [planet])
+    with pytest.raises(SystemExit) as stop:
+        b.main(want)
+    if message is None:
+        assert stop.value.code == 1
+    else:
+        assert re.search(message, str(stop.value.code))
+    assert written(repo) == []
+
+
+@pytest.mark.parametrize(
+    ("wavelength_aa", "flux"),
+    [([1000.0, 2000.0, 3000.0], [1.0, -1.0, 1.0]), ([1000.0, 3000.0, 2000.0], [1.0, 1.0, 1.0])],
+)
+def test_a_uv_sed_with_negative_flux_or_unsorted_wavelength_is_refused(
+    tmp_path: Path, wavelength_aa: list[float], flux: list[float]
+) -> None:
+    columns = [
+        fits.Column(name="WAVELENGTH", format="D", array=wavelength_aa),
+        fits.Column(name="FLUX", format="D", array=flux),
+    ]
+    fits.HDUList([fits.PrimaryHDU(), fits.BinTableHDU.from_columns(columns)]).writeto(tmp_path / "sed.fits")
+    with pytest.raises(ValueError, match="negative flux or unsorted wavelength"):
+        uv.muscles_text(str(tmp_path / "sed.fits"), 5000.0)
+
+
+def test_the_chemistry_template_has_every_key_vulcan3_requires() -> None:
+    """vulcan3 refuses a configuration that omits any key of its default.yaml."""
+    yaml = pytest.importorskip("yaml")
+    vulcan3 = pytest.importorskip("vulcan3")
+    default = yaml.safe_load((Path(vulcan3.__file__).parent / "configs/default.yaml").read_text())
+    template = yaml.safe_load((Path(b.__file__).parent / "vulcan_template.yaml").read_text())
+    assert sorted(set(default) - set(template)) == []

@@ -1,0 +1,1020 @@
+# One table per target (one transit visit each, of one mode); detector sub-tables hold the per-detector
+# settings. Paths are relative to the paper folder.
+# System and stellar parameters: NASA Exoplanet Archive pscomppars; for the sample planets, their rows in
+# records/planet_parameters/reduction_params.csv. t14_h: pl_trandur of the same archive table.
+# Orbit priors (C): a/R* uniform over 0.6-1.4 x the catalogue value, inclination uniform 75-90 deg,
+# mid-transit time uniform over the span of the data less a quarter transit duration at each end.
+# tilt_events: mirror tilt events of a visit. Each is the first integration it affects (0-based), the number of
+# integrations removed from there on, and its source. The flux steps at the first one. white_fit.py stops on a
+# step in the trace width or in the white-light residuals that is not listed here.
+# sci_bins: the science grid. pub_file: the published spectrum the pass bar compares with, as a path from the
+# paper folder (a copy under data/published_spectra/pass_bar_references/, never a retrieval input); Stage 4-5 are
+# run a second time on its bin edges.
+
+[defaults]
+uncal_dir = "uncal"
+ncpu = 18                    # CPUs of one queue lane (LANES in queue.sh)
+exotic_ld_direc = "data/reduction_reference_files/exotic_ld_data"
+nwalkers = 50
+# Walkers, steps and burn-in of the white-light and channel fits: the HAT-P-30b paper's 50 walkers, with twice its
+# 3000 steps (ours), so that every kept chain is over 20 autocorrelation times (WASP-94Ab NRS2 was 15 at 2000 kept).
+nsteps = 6000
+nburn = 2000
+tilt_events = []
+spot_windows = []            # spot-crossing windows to remove, each {start_bmjd, end_bmjd, source} (BMJD_TDB)
+screen_cleared = []          # white-light screen steps inspected and kept, each {bmjd, max_sigma, source}
+removed_integrations = []    # integrations a paper removed for another reason: {first_integration, n_removed, source}
+not_compared = ""            # a detector's reason to skip the pass bar (its spectrum is still fitted and written)
+# Wavelengths a visit's paper or record masks ([lowest, highest] um pairs, per detector, with the source): their
+# columns are masked at Stage 4 and a bin that holds no other column is dropped, on both grids.
+masked_wavelengths_um = []
+masked_wavelengths_source = ""
+# Published bins the pass bar may lack because the mask above removed them ([lowest, highest] um, with the source):
+# compare.py refuses any other such bin.
+pass_bar_excluded_um = []
+pass_bar_excluded_source = ""
+a_lo_frac = 0.6
+a_hi_frac = 1.4
+inc_lo = 75.0
+inc_hi = 90.0
+rp_check_frac = 0.3          # white-light Rp/R* must be within this fraction of the catalogue value
+fit_band_um = []             # [lowest, highest] um: bins outside are cut from both grids and the pass bar; [] cuts none
+min_file_integrations = 0    # a Stage 1 file with fewer integrations is refused (reduce.py); 0 refuses none
+gain_from_stage1 = false     # Stage 3 names the gain file jwst used in Stage 1 (R_GAIN); false leaves it to Eureka!
+fixed_orbit = false          # true: a/R*, inclination and mid-transit held at this table's values in white light too
+# Exponential ramp (Eureka! expramp), fitted in white light and every channel with r0 and r1 free, only on a visit
+# whose paper fits one; never chosen from our data. ramp = true needs ramp_source: that paper's section or file line.
+ramp = false
+ramp_source = ""
+
+# Mode settings: the limb-darkening throughput (ExoTiC-LD mode name), the template folder, the mode's Stage 1-3
+# revision (raise it with every change that alters the mode's Stage 3 products) and whether the two Eureka! 1.4
+# repairs run (proven on NIRSpec only; extensive_methods.md "Reduction settings and their sources").
+[defaults.G395H]
+ld_mode = "JWST_NIRSpec_G395H"
+template_set = "nirspec"
+stage3_revision = 4
+eureka_repairs = true
+start_trim_s = 0             # elapsed time removed from the start of the light curve; none on G395 (as published)
+
+[defaults.G395M]
+ld_mode = "JWST_NIRSpec_G395M"
+template_set = "nirspec"
+stage3_revision = 4
+eureka_repairs = true
+start_trim_s = 0
+
+[defaults.G395H.nrs1]
+xwindow = [600, 2040]
+ywindow = [1, 30]
+bg_hw = 8
+ignore_low = 600
+sci_bins = "data/published_spectra/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_nrs1.txt"
+
+[defaults.G395H.nrs2]
+xwindow = [5, 2040]
+ywindow = [1, 30]
+bg_hw = 8
+ignore_low = -1
+sci_bins = "data/published_spectra/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_nrs2.txt"
+
+# G395M (NRS1 only). Columns from the jwst 2.0.1 WCS of 1281 obs 2 (S1600A1 box starts at column 750;
+# 2.88 um falls on column 766, 5.17 um on 2040). Bins: constant R = 100 over 2.88-5.17 um (C).
+[defaults.G395M.nrs1]
+xwindow = [766, 2040]
+ywindow = [1, 30]
+bg_hw = 8
+ignore_low = 766
+sci_bins = "R100:2.88:5.17"
+
+# MIRI LRS slitless. Baseline: Powell et al. 2024, WASP-39b (Zenodo 10055845); every setting and its source is in
+# extensive_methods.md "Where a setting comes from". Bins of 0.25 um, the baseline paper's (methods.md "Light
+# curves"), kept only inside 5.0-10.0 um for every planet (methods.md "Data"); Stage 3 still extracts 5-12 um.
+[defaults.MIRI_LRS]
+ld_mode = "JWST_MIRI_LRS"
+template_set = "miri"
+stage3_revision = 1
+eureka_repairs = false
+# Start trim: the baseline's Stage 5 file removes 9 integrations (manual_clip [[None,9]]); at the 16.065 s cadence
+# of 2783/1 the 10th starts 144.58 s after the first, so 144 s removes those 9 and 145 s would remove 10.
+start_trim_s = 144
+fit_band_um = [5.0, 10.0]
+# jwst's minimum_sigclip_groups: below it the jump step falls back to the two-point difference
+min_file_integrations = 100
+# The baseline's scalar gain cannot run in Eureka! 1.4, and its own lookup finds another file.
+gain_from_stage1 = true
+
+[defaults.MIRI_LRS.mirimage]
+xwindow = [11, 60]           # detector columns (cross-dispersion), as the baseline
+ywindow = [140, 393]         # detector rows (dispersion), as the baseline
+bg_hw = 11
+ignore_low = -1              # not read: MIRI Stage 1 masks no trace
+sci_bins = "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka.csv"
+
+# NIRCam grism, long-wave channel. Baseline: the WASP-80b Eureka! files of Triantafillides et al. 2026 (Zenodo
+# 25105532); choices closed on the WASP-39b F322W2 pilot (extensive_methods.md "Where a setting comes from").
+# The two Eureka! repairs are off: the gain-map repair changes nothing here, the median-frame repair harms one bin.
+# Start trim 30 min, no end trim, for both filters.
+[defaults.F322W2]
+ld_mode = "JWST_NIRCam_F322W2"
+template_set = "nircam"
+stage3_revision = 1
+eureka_repairs = false
+start_trim_s = 1800
+
+[defaults.F444W]
+ld_mode = "JWST_NIRCam_F444"     # the ExoTiC-LD throughput file name
+template_set = "nircam"
+stage3_revision = 1
+eureka_repairs = false
+start_trim_s = 1800
+# The science grid's range: the published grid is cut at 4.998 um too, the last row of the ExoTiC-LD F444
+# throughput file (the WASP-80b and WASP-107b references run to 5.045 um, the HD 189733b and HD 209458b ones to 5.0).
+fit_band_um = [3.89, 4.998]
+
+# Windows, bg_hw and spec_hw: the baseline's files of each filter. ignore_low is not read (no group-level
+# background). Bins: constant R = 100 over the baseline paper's wavelength ranges (Triantafillides et al. 2026
+# section 3.2.1, their Pegasus reduction: 2.45-3.95 um, 47 bins to 3.920 um; 3.89-5.06 um), F444W cut at 4.998 um,
+# the last row of the ExoTiC-LD F444 throughput file (25 bins to 4.995 um).
+[defaults.F322W2.nrcalong]
+xwindow = [15, 1709]
+ywindow = [5, 64]
+bg_hw = 14
+spec_hw = 9
+ignore_low = -1
+sci_bins = "R100:2.45:3.95"
+
+[defaults.F444W.nrcalong]
+xwindow = [738, 2000]
+ywindow = [5, 64]
+bg_hw = 15
+spec_hw = 5
+ignore_low = -1
+sci_bins = "R100:3.89:4.998"
+
+# NIRISS SOSS (SUBSTRIP256: both orders; SUBSTRIP96: order 1). Stages 1-3 run in soss_stage123.py: exoTEDRF 2.0.0
+# with jwst 1.12.5 and the SOSS baseline record's configuration (Heinke et al. 2026, Zenodo 19356398;
+# templates/SOSS/run_DMS.yaml), a first pass then the standard pass. The out-of-transit integrations exoTEDRF
+# normalises by are set in code from the ephemeris (soss_stage123.py); they also set the background scale and the
+# 1/f median frame. Every setting and its source: extensive_methods.md "Reduction settings and their sources",
+# NIRISS SOSS. Start trim 87 s: the record's fit_lcurves.py drops integration 0 (cadence 87.9 s).
+[defaults.SOSS]
+template_set = "SOSS"
+stage3_revision = 1  # not raised for the SUBSTRIP96 path: a SUBSTRIP256 visit renders byte-identical files
+eureka_repairs = false
+start_trim_s = 87
+crds_context = "jwst_1293.pmap"  # the record's run_DMS.py
+soss_background_file = "data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy"
+
+# Orders: the record's wavelength ranges (Heinke et al. 2026 section 3.1: order 1 0.85-2.83 um, order 2
+# 0.6-0.85 um), cut to the ExoTiC-LD SOSS throughput files (order 1 to 2.81 um, order 2 from 0.63 um). Bins:
+# constant R = 100. fit_band_um keeps only the bins of each order's range, on both grids and in the pass bar.
+[defaults.SOSS.order1]
+ld_mode = "JWST_NIRISS_SOSSo1"
+s4_order = 1
+sci_bins = "R100:0.85:2.81"
+fit_band_um = [0.85, 2.81]
+
+[defaults.SOSS.order2]
+ld_mode = "JWST_NIRISS_SOSSo2"
+s4_order = 2
+sci_bins = "R100:0.63:0.85"
+fit_band_um = [0.63, 0.85]
+
+[WASP-39b]
+program = "1366"
+obs = 3
+mode = "G395H"
+period = 4.0552941
+t0_bjd = 2455342.96913
+t14_h = 2.8032
+a_rs = 11.39
+inc = 87.32
+rp_rs = 0.1457
+teff = 5485
+logg = 4.453
+feh = 0.01
+# Alderson et al. give no integration number: 270 is where this reduction's white light curve drops.
+tilt_events = [{first_integration = 270, n_removed = 3, source = "Alderson et al. 2023 (arXiv:2211.10488): a tilt event mid-transit over about 3 integrations; their Eureka! fit removes the three"}]
+pub_label = "Carter et al. 2024 (CM24), G395H R100"
+[WASP-39b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/G395H_NRS1_R100.csv"
+[WASP-39b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/G395H_NRS2_R100.csv"
+
+[HAT-P-26b]
+program = "1312"
+obs = 3
+mode = "G395H"
+period = 4.23452
+t0_bjd = 2456901.059458
+t14_h = 2.4552
+a_rs = 13.09
+inc = 88.6
+rp_rs = 0.0732
+teff = 5079
+logg = 4.56
+feh = -0.04
+transit_evidence = "Gressier et al. 2025 PL_TRANMID 2460110.810782 lies inside the visit"
+pub_label = "Gressier et al. 2025, transitspectroscopy, R~400"
+[HAT-P-26b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-26b/G395H_NRS1.csv"
+[HAT-P-26b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-26b/G395H_NRS2.csv"
+
+[TOI-1130b]
+program = "3385"
+obs = 2
+mode = "G395H"
+period = 4.074554
+t0_bjd = 2458658.74627
+t14_h = 1.8374
+a_rs = 13.77
+inc = 87.49
+rp_rs = 0.048
+teff = 4360
+logg = 4.55
+feh = 0.11
+# The catalogue ephemeris (Korth et al. 2023) predicts phase +0.45 for this visit; it is stale for this TTV
+# system. The mid-transit start value is measured from the MAST x1dints (ephem_check/TOI-1130b_3385_o002).
+t0_start_bjd = 2460543.0656
+transit_evidence = "x1dints white flux: 2600-3300 ppm dip (b, not c) centred at 2460543.0656 BJD_TDB; Barat et al. 2026 G395H transit of b dated 2460542.5 and SOSS transit of b (obs 4) 2460546.5, one b period later"
+pub_label = "Barat et al. 2026, G395H, errors times sqrt(1.9)"
+[TOI-1130b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/G395H_NRS1_errors_inflated.csv"
+[TOI-1130b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/G395H_NRS2_errors_inflated.csv"
+
+# A reserve, not in the sample: listed under [[excluded]], so the manifest marks it reduce = no and the queue
+# refuses it.
+[WASP-127b]
+program = "2437"
+obs = 1
+mode = "G395H"
+period = 4.17806203
+t0_bjd = 2456776.62124
+t14_h = 4.35288
+a_rs = 7.81
+inc = 87.84
+rp_rs = 0.10103
+teff = 5620
+logg = 4.18
+feh = -0.193
+pub_label = "Fu et al. 2025, G395H"
+[WASP-127b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-127b/G395H_NRS1.csv"
+[WASP-127b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-127b/G395H_NRS2.csv"
+
+[WASP-96b]
+program = "4082"
+obs = 1
+mode = "G395H"
+period = 3.4252602
+t0_bjd = 2456258.0621
+t14_h = 2.4264
+a_rs = 9.255
+inc = 85.6
+rp_rs = 0.11986
+teff = 5540
+logg = 4.42
+feh = 0.14
+pub_label = "arXiv:2604.05049 Eureka! R300, read from its figure"
+[WASP-96b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-96b/G395H_NRS1_R300_eureka_from_figure.csv"
+[WASP-96b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-96b/G395H_NRS2_R300_eureka_from_figure.csv"
+
+[HAT-P-12b]
+program = "1281"
+obs = 2
+mode = "G395M"
+period = 3.2130598
+t0_bjd = 2454419.19556
+t14_h = 2.3376
+a_rs = 11.77
+inc = 89.0
+rp_rs = 0.1406
+teff = 4650
+logg = 4.61
+feh = -0.29
+transit_evidence = "Crouzet et al. 2025 PL_TRANMID 2459987.425609 lies inside the visit"
+pub_label = "Crouzet et al. 2025, CASCADe"
+[HAT-P-12b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/G395M_CASCADe.csv"
+
+[WASP-166b]
+program = "2062"
+obs = 3
+mode = "G395M"
+period = 5.44354
+t0_bjd = 2457664.3289
+t14_h = 3.6
+a_rs = 11.3
+inc = 88.0
+rp_rs = 0.05301
+teff = 6050
+logg = 4.34
+feh = 0.19
+transit_evidence = "Mayo et al. 2025 PL_TRANMID 2460326.2213 lies inside the visit"
+pub_label = "Mayo et al. 2025, G395M 0.018 um bins"
+[WASP-166b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-166b/G395M_0p018um.csv"
+
+[HAT-P-30b]
+program = "3838"
+obs = 5
+mode = "G395H"
+period = 2.8106
+t0_bjd = 2457775.212778
+t14_h = 2.2499
+a_rs = 7.43
+inc = 83.6
+rp_rs = 0.1109
+teff = 6304
+logg = 4.36
+feh = 0.13
+pub_label = "Claringbold et al. 2026 (arXiv:2601.13104), Eureka! R100"
+[HAT-P-30b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-30b/G395H_NRS1_R100.csv"
+[HAT-P-30b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-30b/G395H_NRS2_R100.csv"
+
+# The baseline visit: the driver's G395H recipe is this reduction's (extensive_methods.md "Reduction settings
+# and their sources", source key B).
+[WASP-15b]
+program = "3838"
+obs = 4
+mode = "G395H"
+period = 3.7521
+t0_bjd = 2456036.76051
+t14_h = 3.7128
+a_rs = 7.29
+inc = 85.96
+rp_rs = 0.09842
+teff = 6300
+logg = 4.35
+feh = -0.17
+pub_label = "Kirk et al. 2025 (MNRAS 537, 3027), Eureka! R100"
+[WASP-15b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-15b/G395H_NRS1_R100.csv"
+[WASP-15b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-15b/G395H_NRS2_R100.csv"
+
+[WASP-94Ab]
+program = "3154"
+obs = 1
+mode = "G395H"
+period = 3.95019
+t0_bjd = 2458300.64763
+t14_h = 4.488
+a_rs = 8.44
+inc = 88.7
+rp_rs = 0.1094
+teff = 6170
+logg = 4.27
+feh = 0.26
+pub_label = "Ahrer et al. 2025 (BOWIE-ALIGN), Eureka! R100"
+[WASP-94Ab.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-94Ab/G395H_NRS1_R100.csv"
+[WASP-94Ab.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-94Ab/G395H_NRS2_R100.csv"
+
+# The record holds no Eureka! spectrum of this visit: the reference is the Tiberius reduction.
+[NGTS-2b]
+program = "3838"
+obs = 3
+mode = "G395H"
+period = 4.511164
+t0_bjd = 2457759.1261
+t14_h = 4.651
+a_rs = 7.714
+inc = 88.5
+rp_rs = 0.09619
+teff = 6478
+logg = 4.197
+feh = -0.06
+pub_label = "Fairman et al. 2026 (BOWIE-ALIGN), Tiberius R100"
+[NGTS-2b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS1_R100.csv"
+[NGTS-2b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS2_R100.csv"
+
+[HAT-P-1b]
+program = "5924"
+obs = 8
+mode = "G395H"
+period = 4.46529976
+t0_bjd = 2453979.93202
+t14_h = 2.85
+a_rs = 9.853
+inc = 85.634
+rp_rs = 0.11802
+teff = 5980
+logg = 4.359
+feh = 0.13
+transit_evidence = "Ashtari et al. 2026 Eureka! T0 2460633.22878 BJD_TDB (Table A1) lies inside the visit"
+pub_label = "Ashtari et al. 2026 (AJ 172, 275; arXiv:2608.28538), Eureka!"
+[HAT-P-1b.nrs1]
+# The Eureka! columns of the journal's Figure 2 table, split at the detector gap
+# (records/reduction_checks/hatp1b_reference).
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-1b/G395H_NRS1_Ashtari.csv"
+[HAT-P-1b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-1b/G395H_NRS2_Ashtari.csv"
+
+[WASP-107b_G395H]
+planet = "WASP-107b"
+program = "1224"
+obs = 3
+mode = "G395H"
+period = 5.7214875
+t0_bjd = 2457584.329899
+t14_h = 2.73864
+a_rs = 18.164
+inc = 89.57
+rp_rs = 0.1462
+teff = 4425
+logg = 4.633
+feh = 0.02
+# Spot window: integrations 800-836 of the Sing et al. record (records/reduction_checks/wasp107b_spot_window/run.log),
+# by the survey's spot-window rule, edges halfway between integrations.
+spot_windows = [{start_bmjd = 60118.457165, end_bmjd = 60118.465285, source = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), Methods 'Stellar Spot Crossing': a spot crossing shortly after mid-transit in both NRS1 and NRS2, masked in their transit fits (their window is not given); window set here from their white-light record (Zenodo 10891400) by the survey's spot-window rule (190 s smoothed residual above 1.5x its out-of-transit scatter, one refit, free orbit) where both detectors are above threshold: integrations 800-836, +0.20 to +0.39 h after mid-transit (records/reduction_checks/wasp107b_spot_window)"}]
+pub_label = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), FIREFLy"
+[WASP-107b_G395H.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-107b/G395H_NRS1_Sing.csv"
+[WASP-107b_G395H.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-107b/G395H_NRS2_Sing.csv"
+not_compared = "left out by the maintainer: fails the slope against Sing et al. 2024 (+82 ppm/um, 4.5 scaled errors) with no stated cause, until their TEATRO spectrum or the authors settle it (notes.md 'WASP-107b G395H slope trace')"
+
+# The NIRCam known-answer visit (the pilot's). System numbers as [WASP-39b]. ncpu: this run's 16 CPUs.
+[WASP-39b_F322W2]
+planet = "WASP-39b"
+program = "1366"
+obs = 2
+mode = "F322W2"
+period = 4.0552941
+t0_bjd = 2455342.96913
+t14_h = 2.8032
+a_rs = 11.39
+inc = 87.32
+rp_rs = 0.1457
+teff = 5485
+logg = 4.453
+feh = 0.01
+ncpu = 16
+pub_label = "Carter et al. 2024 (CM24), F322W2 R100"
+[WASP-39b_F322W2.nrcalong]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/F322W2_R100.csv"
+
+[HD209458b_F322W2]
+planet = "HD209458b"
+program = "1274"
+obs = 2
+mode = "F322W2"
+period = 3.52474859
+t0_bjd = 2451659.93742
+t14_h = 3.072
+a_rs = 8.81
+inc = 86.71
+rp_rs = 0.12086
+teff = 6091
+logg = 4.45
+feh = 0.01
+pub_label = "Xue et al. 2024 (ApJL 963, L5; arXiv:2310.03245)"
+[HD209458b_F322W2.nrcalong]
+pub_file = "data/published_spectra/pass_bar_references/HD209458b/F322W2_Xue_pinned.csv"
+
+[HD209458b_F444W]
+planet = "HD209458b"
+program = "1274"
+obs = 3
+mode = "F444W"
+period = 3.52474859
+t0_bjd = 2451659.93742
+t14_h = 3.072
+a_rs = 8.81
+inc = 86.71
+rp_rs = 0.12086
+teff = 6091
+logg = 4.45
+feh = 0.01
+pub_label = "Xue et al. 2024 (ApJL 963, L5; arXiv:2310.03245)"
+[HD209458b_F444W.nrcalong]
+pub_file = "data/published_spectra/pass_bar_references/HD209458b/F444W_Xue_pinned.csv"
+
+[HD189733b_F322W2]
+planet = "HD189733b"
+program = "1633"
+obs = 4
+mode = "F322W2"
+period = 2.21857567
+t0_bjd = 2453955.5255511
+t14_h = 1.8233621
+a_rs = 8.84
+inc = 85.71
+rp_rs = 0.15534
+teff = 5052
+logg = 4.49
+feh = -0.02
+# Spot window: Fu et al.'s analysis D integrations 6500-7200, converted with the visit's integration times
+# (records/reduction_checks/hd189733b_spot_window), edges halfway between integrations.
+spot_windows = [{start_bmjd = 59820.936584, end_bmjd = 59820.953207, source = "Fu et al. 2024 (Nature 632, 752; arXiv:2407.06163), Methods, analysis D: mask-out integrations 6500-7200 where a spot crossing occurs (about 30 min in analysis A; analysis C uses phases -0.000519 to +0.00695). Integrations counted from 0, converted to BMJD_TDB with the MAST white-light table of 1633/4 (records/reduction_checks/hd189733b_spot_window/window.log)"}]
+pub_label = "Zhang et al. 2025 (AJ 169, 38; arXiv:2410.22398), uncorrected"
+ramp = true
+ramp_source = "Zhang et al. 2025 (arXiv:2410.22398) Sec. 3: F (1 + A exp(-t/tau) + ...) in the white light and every channel, 'the same systematics model with the same priors'; r1 prior not given"
+nsteps = 26000  # white-light depth chain 18 autocorrelation times at 6000; science channels 16-19 at 9000, one 18 at
+# 14000; at 20000 one science channel 19.9 and one published-grid channel 18.9 (depth), median 41-44
+[HD189733b_F322W2.nrcalong]
+# The archive table of Zhang et al., split by filter (records/reduction_checks/hd189733b_reference):
+# not corrected for nightside or stellar contamination, as ours.
+pub_file = "data/published_spectra/pass_bar_references/HD189733b/F322W2_Zhang.csv"
+
+# The second NIRCam known-answer visit (F444W). No spot window: Fu et al. 2024 see "no visible starspot crossing
+# during the F444W visit". ncpu: this run's 12 CPUs.
+[HD189733b_F444W]
+planet = "HD189733b"
+program = "1633"
+obs = 5
+mode = "F444W"
+period = 2.21857567
+t0_bjd = 2453955.5255511
+t14_h = 1.8233621
+a_rs = 8.84
+inc = 85.71
+rp_rs = 0.15534
+teff = 5052
+logg = 4.49
+feh = -0.02
+ncpu = 12
+pub_label = "Zhang et al. 2025 (AJ 169, 38; arXiv:2410.22398), uncorrected"
+ramp = true
+ramp_source = "Zhang et al. 2025 (arXiv:2410.22398) Sec. 3: F (1 + A exp(-t/tau) + ...) in the white light and every channel, 'the same systematics model with the same priors'; r1 prior not given"
+[HD189733b_F444W.nrcalong]
+# The archive table of Zhang et al., split by filter (records/reduction_checks/hd189733b_reference):
+# not corrected for nightside or stellar contamination, as ours.
+pub_file = "data/published_spectra/pass_bar_references/HD189733b/F444W_Zhang.csv"
+
+[WASP-80b_F322W2]
+planet = "WASP-80b"
+program = "1185"
+obs = 2
+mode = "F322W2"
+period = 3.06785234
+t0_bjd = 2456487.425006
+t14_h = 2.131
+a_rs = 12.63
+inc = 89.02
+rp_rs = 0.17137
+teff = 4143
+logg = 4.663
+feh = -0.13
+pub_label = "Triantafillides et al. 2026 (arXiv:2604.13168), Eureka! reduction"
+[WASP-80b_F322W2.nrcalong]
+# Their Eureka! spectrum of this visit (Zenodo 25105532), one reduction like ours. Bell et al. 2023 average
+# Eureka! and tshirt with errors inflated by their difference (extensive_methods.md "Accepting a spectrum").
+pub_file = "data/published_spectra/pass_bar_references/WASP-80b/F322W2_Triantafillides.csv"
+
+[WASP-80b_F444W]
+planet = "WASP-80b"
+program = "1185"
+obs = 103
+spot_windows = [{start_bmjd = 60223.553942, end_bmjd = 60223.557841, source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.5: occulted spot before egress, located with the simultaneous F210M photometry (no times given); window set here from their F210M white-light record (Zenodo 24953069) by the survey's spot-window rule (190 s smoothed residual above 1.5x its out-of-transit scatter, one refit, free orbit): integrations 321-330, -0.35 to -0.26 h after mid-transit (records/reduction_checks/wasp80b_spot_window)"}, {start_bmjd = 60223.567978, end_bmjd = 60223.604626, source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.5: as above, integrations 357-450, -0.02 to +0.86 h after mid-transit (records/reduction_checks/wasp80b_spot_window)"}]
+mode = "F444W"
+period = 3.06785234
+t0_bjd = 2456487.425006
+t14_h = 2.131
+a_rs = 12.63
+inc = 89.02
+rp_rs = 0.17137
+teff = 4143
+logg = 4.663
+feh = -0.13
+pub_label = "Triantafillides et al. 2026 (arXiv:2604.13168)"
+[WASP-80b_F444W.nrcalong]
+pub_file = "data/published_spectra/pass_bar_references/WASP-80b/F444W_Triantafillides.csv"
+
+[WASP-107b_F322W2]
+planet = "WASP-107b"
+program = "1185"
+obs = 8
+mode = "F322W2"
+period = 5.7214875
+t0_bjd = 2457584.329899
+t14_h = 2.73864
+a_rs = 18.164
+inc = 89.57
+rp_rs = 0.1462
+teff = 4425
+logg = 4.633
+feh = 0.02
+pub_label = "Welbanks et al. 2024 (Nature 630, 836; arXiv:2405.11018), fiducial Eureka!"
+[WASP-107b_F322W2.nrcalong]
+pub_file = "data/published_spectra/pass_bar_references/WASP-107b/F322W2_Welbanks.csv"
+
+[WASP-107b_F444W]
+planet = "WASP-107b"
+program = "1185"
+obs = 9
+mode = "F444W"
+period = 5.7214875
+t0_bjd = 2457584.329899
+t14_h = 2.73864
+a_rs = 18.164
+inc = 89.57
+rp_rs = 0.1462
+teff = 4425
+logg = 4.633
+feh = 0.02
+# Welbanks et al.'s Stage 5 control file (Zenodo 10780449, S5_WASP107b_transit_F444W.ecf) has manual_clip
+# [[475,490]]: integrations 475-489, counted from 0 on their Stage 4 light curve, which keeps every integration.
+removed_integrations = [{first_integration = 475, n_removed = 15, source = "Welbanks et al. 2024 (Nature 630, 836; arXiv:2405.11018), Methods: integrations 475-490 removed from the F444W observations, which exhibited a brief spike in noise; their Eureka! Stage 5 file (Zenodo 10780449) clips [[475,490]], integrations 475-489"}]
+pub_label = "Welbanks et al. 2024 (Nature 630, 836; arXiv:2405.11018), fiducial Eureka!"
+[WASP-107b_F444W.nrcalong]
+pub_file = "data/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv"
+
+[GJ3470b_F322W2]
+nsteps = 9000  # the white-light inclination chain reached 16 autocorrelation times at 6000
+planet = "GJ3470b"
+program = "1185"
+obs = 16
+mode = "F322W2"
+period = 3.3366496
+t0_bjd = 2455983.70421
+t14_h = 1.8984
+a_rs = 13.98
+inc = 89.13
+rp_rs = 0.07642
+teff = 3600
+logg = 4.695
+feh = 0.2
+# Beatty et al. mask rows 130-140 of the 256-row images in their Pegasus background fit, for a background
+# star. Our Stage 3 crops to ywindow [5, 64] before its column-by-column background (no row-by-row or
+# group-level background), so those rows are never read: no exclusion is needed.
+pub_label = "Beatty et al. 2024 (arXiv:2406.04450), Pegasus reduction (their fiducial)"
+[GJ3470b_F322W2.nrcalong]
+pub_file = "data/published_spectra/pass_bar_references/GJ3470b/F322W2_R100.csv"
+
+[GJ3470b_F444W]
+planet = "GJ3470b"
+program = "1185"
+obs = 17
+mode = "F444W"
+period = 3.3366496
+t0_bjd = 2455983.70421
+t14_h = 1.8984
+a_rs = 13.98
+inc = 89.13
+rp_rs = 0.07642
+teff = 3600
+logg = 4.695
+feh = 0.2
+pub_label = "Beatty et al. 2024 (arXiv:2406.04450), Pegasus reduction (their fiducial)"
+[GJ3470b_F444W.nrcalong]
+pub_file = "data/published_spectra/pass_bar_references/GJ3470b/F444W_R100.csv"
+
+# The MIRI LRS known-answer visit (the pilot's). System numbers as [WASP-39b]. ncpu: this run's 12 CPUs.
+[WASP-39b_MIRI_LRS]
+planet = "WASP-39b"
+program = "2783"
+obs = 1
+mode = "MIRI_LRS"
+period = 4.0552941
+t0_bjd = 2455342.96913
+t14_h = 2.8032
+a_rs = 11.39
+inc = 87.32
+rp_rs = 0.1457
+teff = 5485
+logg = 4.453
+feh = 0.01
+ncpu = 12
+pub_label = "Powell et al. 2024 (Zenodo 10055845), Eureka! 0.25 um"
+ramp = true
+ramp_source = "Powell et al. 2024 (arXiv:2407.07965) Methods, Eureka!: expramp in the white light and every channel, r0 and r1 free, r1 U(5, 100) per day (Zenodo 10055845, S5_wasp39b_transit_lrs_fitpar.epf:33-34)"
+[WASP-39b_MIRI_LRS.mirimage]
+# The published edges carried to the same detector rows on the pinned map (the record binned on specwcs_0006;
+# records/reduction_checks/baseline_miri/pin_reference_edges.py). Rerun that script after a Stage 3 rerun.
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv"
+
+[HAT-P-12b_MIRI_LRS]
+nsteps = 9000  # the white-light depth chain reached 17 autocorrelation times at 6000
+planet = "HAT-P-12b"
+program = "1281"
+obs = 1
+mode = "MIRI_LRS"
+period = 3.2130598
+t0_bjd = 2454419.19556
+t14_h = 2.3376
+a_rs = 11.77
+inc = 89.0
+rp_rs = 0.1406
+teff = 4650
+logg = 4.61
+feh = -0.29
+pub_label = "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), CASCADe reduction (Bouwman et al. in prep.)"
+ramp = true
+ramp_source = "Wu et al. (ExoEcho III) public Stage 5 file for this visit fits an exponential ramp, r1 U(1, 150) per day; Heinke et al. 2026 (arXiv:2604.01219) Sec. 2 leave their MIRI fit to Bouwman et al. (in prep.) (records/planet_selection/ramp_by_paper/)"
+[HAT-P-12b_MIRI_LRS.mirimage]
+# The published edges carried to the same detector rows on the specwcs_0006 map
+# (records/reduction_checks/baseline_miri/pin_HAT-P-12b.log): the table cut to 4.95-12.0 um; the map is inferred,
+# as the reduction states none.
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
+
+[WASP-80b_MIRI_LRS]
+nsteps = 12000  # one channel's depth chain on the published bins reached 18 autocorrelation times at 6000 and
+# just under 20 at 9000
+planet = "WASP-80b"
+program = "1177"
+obs = 1
+spot_windows = [{start_bmjd = 59846.202213, end_bmjd = 59846.207459, source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.5 and 3.8.1: three occulted spots in the MIRI LRS broadband light curve (no times given); window set here from their MIRI white-light record (Zenodo 24953069) by the survey's spot-window rule (190 s smoothed residual above 1.5x its out-of-transit scatter, one refit, free orbit): integrations 2232-2326, -0.50 to -0.37 h after mid-transit (records/reduction_checks/wasp80b_spot_window)"}, {start_bmjd = 59846.227504, end_bmjd = 59846.255334, source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.5 and 3.8.1: as above, integrations 2690-3193, +0.11 to +0.78 h after mid-transit (records/reduction_checks/wasp80b_spot_window)"}]
+mode = "MIRI_LRS"
+period = 3.06785234
+t0_bjd = 2456487.425006
+t14_h = 2.131
+a_rs = 12.63
+inc = 89.02
+rp_rs = 0.17137
+teff = 4143
+logg = 4.663
+feh = -0.13
+pub_label = "Triantafillides et al. 2026 (arXiv:2604.13168), Eureka! reduction"
+ramp = true
+ramp_source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.6 and 3.8.1: an exponential ramp in the broadband and every LRS channel, r0 and r1 free; their file bounds r1 at 5-500 per day (Zenodo 25105532, LRS_ECFs/S5_wasp80b_transit_white_fitpar.epf:56-57), the survey's 5-100 is used"
+# MIRI settling (methods.md "Data"): the compared reduction's start trim, its record over its text (as for
+# WASP-39b). The paper's Sec. 3.8.1 says 200 integrations; its record's Stage 5 files clip 800
+# (Zenodo 25105532, LRS_ECFs/S5_wasp80b_transit.ecf:28, manual_clip [[None,800]]). At the 4.77093 s cadence of
+# 1177/1 the 801st starts 3816.74 s after the first, so 3816 s removes those 800.
+start_trim_s = 3816
+[WASP-80b_MIRI_LRS.mirimage]
+# The published edges carried to the same detector rows on the specwcs_0006 map
+# (records/reduction_checks/baseline_miri/pin_WASP-80b.log).
+pub_file = "data/published_spectra/pass_bar_references/WASP-80b/MIRI_LRS_Triantafillides_pinned.csv"
+
+[WASP-107b_MIRI_LRS]
+nsteps = 9000  # one channel's depth chain on the published bins reached 18 autocorrelation times at 6000
+planet = "WASP-107b"
+program = "1280"
+obs = 1
+mode = "MIRI_LRS"
+period = 5.7214875
+t0_bjd = 2457584.329899
+t14_h = 2.73864
+a_rs = 18.164
+inc = 89.57
+rp_rs = 0.1462
+teff = 4425
+logg = 4.633
+feh = 0.02
+pub_label = "Dyrek et al. 2024 (Nature 625, 51; arXiv:2311.12515), Eureka! reduction"
+ramp = true
+ramp_source = "Dyrek et al. 2024 (arXiv:2311.12515) Methods 1.2: exponential and second-order polynomial systematics, free in the white light and every channel; r1 prior not given"
+# MIRI settling (methods.md "Data"): the paper's own start trim. Dyrek et al. 2024 Methods 1.2, the compared Eureka!
+# reduction, "trimmed the 250 first integrations"; at the 6.5214 s cadence of 1280/1 the 251st starts 1630.35 s after
+# the first, so 1630 s removes those 250. With the mode's 144 s the white ramp rate sits at its bound
+# (notes.md "MIRI start trim: WASP-107b").
+start_trim_s = 1630
+[WASP-107b_MIRI_LRS.mirimage]
+# The published edges carried to the same detector rows on the specwcs_0006 map
+# (records/reduction_checks/baseline_miri/pin_WASP-107b.log).
+pub_file = "data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv"
+
+# A partial transit: the exposure holds the ingress and 0.87 h of the 3.07 h transit, so the white-light fit holds
+# the orbit (methods.md "Data"; extensive_methods.md "A visit without a complete transit": Chubb et al. 2026 fix it
+# too). The values are ours (records/planet_parameters/reduction_params.csv), not Chubb's unsourced a/R* 8.78 and
+# mid-transit 2460140.48408 (2.2 min after ours).
+[HD209458b_MIRI_LRS]
+planet = "HD209458b"
+program = "2667"
+obs = 51
+mode = "MIRI_LRS"
+period = 3.52474859
+# A partial transit holds the mid-transit of our own full transits of the planet (methods.md "Data"): the
+# weighted mean of HD209458b_F322W2 and HD209458b_F444W (orbit.json; +94.3 +- 1.9 and +93.8 +- 2.4 s after the
+# catalogue ephemeris T0 2451659.93742), at the F322W2 epoch, with the catalogue period (notes.md "MIRI pass-bar
+# traces: HD 209458b").
+t0_bjd = 2459893.751216
+t14_h = 3.072
+a_rs = 8.81
+inc = 86.71
+rp_rs = 0.12086
+teff = 6091
+logg = 4.45
+feh = 0.01
+fixed_orbit = true
+transit_evidence = "partial transit (0.27 of T1-T4 covered): predicted mid-transit 2460140.48362 BJD_TDB (our NIRCam mid-transit plus 70 periods), +4.26 h from the exposure mid; the ingress is inside the exposure"
+pub_label = "Chubb et al. 2026 (arXiv:2606.00177; Zenodo 20089901), ExoTiC-MIRI 1-leaf spectrum"
+# No ramp: the compared spectrum is Chubb et al.'s short-baseline branch, fitted with a linear baseline only
+# (errors_found.md item 29). With a 2000 cut a free ramp sat at the 5 per day bound and traded with the slope on
+# this partial transit (records/reduction_checks/miri_hd209458b_ramp).
+ramp = false
+# MIRI settling (methods.md "Data"): the compared reduction's start trim. The compared spectrum (column 3 of the
+# released table, the paper's main result) is the short-baseline branch, a 10,000-integration cut with a linear
+# baseline (Chubb et al. 2026 Sec. 3.3 and App. A), not the 2,000 cut the paper's Fig. 3 labels it with
+# (errors_found.md item 29). At the 1.27243 s cadence of 2667/51 the 10,001st starts 12724.30 s after the first,
+# so 12724 s removes those 10,000 (records/reduction_checks/miri_pass_bar_traces/hd209458b).
+start_trim_s = 12724
+[HD209458b_MIRI_LRS.mirimage]
+# The published edges carried to the same detector rows on the specwcs_0006 map
+# (records/reduction_checks/baseline_miri/pin_HD209458b.log).
+pub_file = "data/published_spectra/pass_bar_references/HD209458b/MIRI_LRS_Chubb_pinned.csv"
+
+# NIRISS SOSS visits (Stages 1-3 by exoTEDRF, soss_stage123.py).
+["HAT-P-12b_SOSS"]
+planet = "HAT-P-12b"
+mode = "SOSS"
+program = "1281"
+obs = 3
+period = 3.2130598
+t0_bjd = 2454419.19556
+t14_h = 2.3376
+a_rs = 11.77
+inc = 89.0
+rp_rs = 0.1406
+teff = 4650
+logg = 4.61
+feh = -0.29
+transit_evidence = "transit (full): predicted mid-transit 2460115.95059 BJD_TDB, +0.59 h from the exposure mid (2460115.79667-2460116.05513); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid; published PL_TRANMID 2460115.94794 (inside the visit: yes)"
+# Window: 0.4-0.8 h after the record's fitted mid-transit 60115.447938 BMJD (Heinke et al. 2026 Table A.1).
+spot_windows = [{start_bmjd = 60115.464605, end_bmjd = 60115.481271, source = "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219) section 5.1: a localized deviation in both orders from about 25 min after mid-transit for about 25 min (integrations 164-179), possibly a spot crossing; their record's plots.ipynb and tweaks/spot_model/fit_lcurves.ipynb mark it as 0.4-0.8 h after their fitted mid-transit. Their standard spectrum keeps these integrations (spotless fit)"}]
+pub_label = "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), exoTEDRF"
+["HAT-P-12b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order1_Heinke.csv"
+["HAT-P-12b_SOSS".order2]
+pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order2_Heinke.csv"
+
+["WASP-39b_SOSS"]
+planet = "WASP-39b"
+mode = "SOSS"
+program = "1366"
+obs = 1
+period = 4.0552941
+t0_bjd = 2455342.96913
+# t0_start_bjd: the mid-transit of our white-light fit of this visit (orbit.json, 59787.05673 BMJD). The catalogue
+# epoch falls 21.2 min after this visit's transit, which puts the out-of-transit baseline (soss_stage123.py) about
+# 5 min into ingress.
+t0_start_bjd = 2459787.55673
+t14_h = 2.8032
+a_rs = 11.39
+inc = 87.32
+rp_rs = 0.1457
+teff = 5485
+logg = 4.453
+feh = 0.01
+transit_evidence = "transit (full): predicted mid-transit 2459787.57146 BJD_TDB, +0.84 h from the exposure mid (2459787.36581-2459787.70737); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid"
+pub_label = "Carter et al. 2024 (Nat. Astron. 8, 1008), SOSS R=100"
+# Grid exclusions, not contaminant masks: the columns left out of every light-curve grid of Carter et al.'s record.
+["WASP-39b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order1_Carter.csv"
+masked_wavelengths_um = [[1.2538, 1.2556], [2.0015, 2.0200], [2.2375, 2.2394], [2.2966, 2.3112], [2.4306, 2.4325],
+                         [2.4830, 2.4838], [2.4938, 2.5086], [2.5334, 2.5531], [2.7045, 2.7064], [2.7998, 2.8018]]
+masked_wavelengths_source = "the columns left out of every light-curve grid of Carter et al. 2024's record (Nat. Astron. 8, 1008; arXiv:2407.13893; Zenodo 10161743), whose Methods exclude about 100 SOSS columns for zeroth-order contamination without listing them. The record's time-series spectra keep every column; each range is a gap of its finest grid (bins_scale1, the same gaps as this pub_file) rounded inward to 0.1 nm: 80 order-1 columns. The four wide ones hold 66 columns flagged in Feinstein et al. 2023's supreme-SPOON pixel spectrum; the six of one or two columns are not flagged there and their reason is not stated"
+["WASP-39b_SOSS".order2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order2_Carter.csv"
+masked_wavelengths_um = [[0.7198, 0.7304]]
+masked_wavelengths_source = "as order 1: the columns left out of every order-2 light-curve grid of Carter et al.'s record (one gap, 24 columns, 22 of them flagged by Feinstein et al. 2023)"
+
+# SUBSTRIP96 (Mayo et al. 2025 Sec. 2, App. B): order 1 only. soss_stage123.py cuts the background model to the
+# subarray's rows and converts only the orders listed here.
+["WASP-166b_SOSS"]
+planet = "WASP-166b"
+mode = "SOSS"
+program = "2062"
+obs = 4
+period = 5.44354
+t0_bjd = 2457664.3289
+t14_h = 3.6
+a_rs = 11.3
+inc = 88.0
+rp_rs = 0.05301
+teff = 6050
+logg = 4.34
+feh = 0.19
+transit_evidence = "transit (full): predicted mid-transit 2460309.88934 BJD_TDB, +0.82 h from the exposure mid (2460309.66858-2460310.04153); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid; published PL_TRANMID 2460309.89093 (inside the visit: yes)"
+pub_label = "Mayo et al. 2025 (AJ 170, 50; arXiv:2501.00609), Ahsoka + Eureka!"
+["WASP-166b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-166b/SOSS_order1_Mayo.csv"
+
+# No tilt step: Radica et al. 2023 (Sec. 3.1) see the tilt event about integration 200 in the trace width but no
+# discontinuity in their 25-pixel box, and a jump term is disfavoured (Delta ln Z 9.2); Radica et al. 2026 remove
+# it by PCA, which this recipe does not run. The event is identified, but no paper finds a step in the light curve.
+["WASP-96b_SOSS"]
+planet = "WASP-96b"
+mode = "SOSS"
+program = "2734"
+obs = 2
+period = 3.4252602
+t0_bjd = 2456258.0621
+t14_h = 2.4264
+a_rs = 9.255
+inc = 85.6
+rp_rs = 0.11986
+teff = 5540
+logg = 4.42
+feh = 0.14
+transit_evidence = "transit (full): predicted mid-transit 2459751.82750 BJD_TDB, +0.49 h from the exposure mid (2459751.67342-2459751.94057); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid"
+pub_label = "Radica et al. 2026 (arXiv:2604.05049), exoTEDRF SOSS R=300"
+["WASP-96b_SOSS".order1]
+pass_bar_excluded_um = [[2.0451, 2.0589]]
+pass_bar_excluded_source = "Radica et al. 2023 sec. 2.2.4: the reference corrects these bins for a ~750 ppm zeroth-order dilution that we mask instead"
+pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order1_Radica.csv"
+masked_wavelengths_um = [[2.0437, 2.0584]]
+masked_wavelengths_source = "Radica et al. 2023 (MNRAS; arXiv:2305.17001), sec. 2.2.4: a field-star zeroth order centred at column ~790 dilutes ~15 columns by ~750 ppm, which they subtract and we mask. The paper gives no exact columns: the range is columns 783-797 (790 -+ 7) on exoTEDRF 2.0.0's default order-1 solution (column mean of the CRDS jwst_1293 SUBSTRIP256 wavemap jwst_niriss_wavemap_0022.fits, 20-pixel padding removed), pixel edges rounded inward. The first-order field star (up to ~100 ppm) is not corrected"
+["WASP-96b_SOSS".order2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order2_Radica.csv"
+
+["TOI-1130b_SOSS"]
+planet = "TOI-1130b"
+mode = "SOSS"
+program = "3385"
+obs = 4
+period = 4.074554
+t0_bjd = 2458658.74627
+t14_h = 1.8373729
+a_rs = 13.77
+inc = 87.49
+rp_rs = 0.048
+teff = 4360
+logg = 4.55
+feh = 0.11
+t0_start_bjd = 2460547.14015
+# Kink: integration 217 is nearest 60546.56 read as BMJD_TDB on the MAST integration times (240 if UTC); provisional
+# (records/reduction_checks/TOI-1130b_checks/soss_kink.log). Check it against this reduction's white light curve.
+tilt_events = [{first_integration = 217, n_removed = 1, source = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), Sec. 3 and App. B.2: a 'kink' in the pre-transit baseline of both orders around 60546.56 MJD, likely a mirror tilt or high-gain antenna move; they trim the integrations before it, or detrend with a common-mode model (their published spectrum). Provisional integration: the paper gives a time to 0.01 d and no time system; 217 is the integration nearest 60546.56 BMJD_TDB (exoTEDRF's time column), 240 if UTC, and the MAST order-1 white light shows no clear step within 0.01 d (largest statistic 3.1). n_removed 1 is our choice: the paper removes no integration at the kink"}]
+transit_evidence = "transit (full): predicted mid-transit 2460547.14015 BJD_TDB, -0.10 h from the exposure mid (2460547.01830-2460547.27040); ephemeris measured from 3385/2 (code/reduction_pipeline/targets.toml); published PL_TRANMID 2460546.50000 (inside the visit: no)"
+pub_label = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), exoTEDRF"
+["TOI-1130b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order1_Barat.csv"
+["TOI-1130b_SOSS".order2]
+nsteps = 14000  # the white-light inclination chain reached 17 autocorrelation times at 6000 and 18 at 9000
+pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order2_Barat.csv"
+not_compared = "Barat et al. 2026 bin order 2 into two channels, one inside the order-2 fit band; the pass bar needs 4 bins"
+
+["WASP-107b_SOSS"]
+planet = "WASP-107b"
+screen_cleared = [{bmjd = 60106.95943, max_sigma = 8.0, source = "A dip of about -200 ppm for about 8 min at second contact in both orders, with no change of the trace on the detector (no tilt). Krishnamurthy et al. 2026 (Nat. Astron. 10, 258; arXiv:2505.20588), Sec. 2.2 and Fig. 4, the reduction compared, keep every integration and fit nothing for it; Murphy et al. 2025 note 'potential spot crossings' with no times (records/reduction_checks/wasp107b_soss_screen)"}]
+mode = "SOSS"
+program = "1201"
+obs = 8
+period = 5.7214875
+t0_bjd = 2457584.329899
+t14_h = 2.73864
+a_rs = 18.164
+inc = 89.57
+rp_rs = 0.1462
+teff = 4425
+logg = 4.633
+feh = 0.02
+transit_evidence = "transit (full): predicted mid-transit 2460107.50589 BJD_TDB, +0.76 h from the exposure mid (2460107.34498-2460107.60380); ephemeris records/planet_parameters/downloads/nasa/all.csv (pscomppars) pl_tranmid; published PL_TRANMID 2460107.50585;2460107.50587 (inside the visit: yes;yes)"
+pub_label = "Krishnamurthy et al. 2026 (Nat. Astron. 10, 258; arXiv:2505.20588), exoTEDRF"
+["WASP-107b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/WASP-107b/SOSS_order1_Krishnamurthy.csv"
+masked_wavelengths_um = [[0.935, 0.945], [1.098, 1.112], [1.775, 1.785], [1.834, 1.844]]
+masked_wavelengths_source = "Krishnamurthy et al. 2026 (Nat. Astron. 10, 258; arXiv:2505.20588), Sec. 2.2: four zeroth-order contaminants on the target trace, masked in the rest of their analysis"
+["WASP-107b_SOSS".order2]
+pub_file = "data/published_spectra/pass_bar_references/WASP-107b/SOSS_order2_Krishnamurthy.csv"
+
+[[excluded]]
+planet = "WASP-39b"
+program = "5634"
+obs = 1
+reason = "eclipse"
+[[excluded]]
+planet = "HAT-P-26b"
+program = "1312"
+obs = 104
+reason = "eclipse"
+[[excluded]]
+planet = "TOI-1130b"
+program = "3385"
+obs = 1
+reason = "transit of TOI-1130 c, not b"
+[[excluded]]
+planet = "TOI-1130b"
+program = "3385"
+obs = 3
+reason = "SOSS: not a transit of TOI-1130 b; 3.54 periods of b after 3385/4 and 25.00 periods of c before 3385/1, so taken as a visit of planet c; no published spectrum"
+[[excluded]]
+planet = "WASP-127b"
+program = "2437"
+obs = 1
+reason = "G395H: a reserve, not in the sample (methods.md, reserves: about 10 % of the star's flux is in the slit); its target table is kept for a later addition"
+[[excluded]]
+planet = "WASP-39b"
+program = "1366"
+obs = 4
+reason = "NIRSpec PRISM transit; PRISM is not used (methods.md \"Data\")"
+[[excluded]]
+planet = "WASP-107b"
+program = "1201"
+obs = 502
+reason = "G395M: not a transit of WASP-107 b (eclipse (circular-orbit phase 0.5)); no published transmission spectrum: an eclipse visit (Wu et al. 2026, arXiv:2601.00640, list 1201/502 as their one eclipse); no transmission spectrum"
+[[excluded]]
+planet = "GJ3470b"
+program = "1201"
+obs = 10
+reason = "G395H: not a transit of GJ 3470 b (eclipse (circular-orbit phase 0.5)); no published transmission spectrum: an eclipse visit: Flagg et al. 2026 (arXiv:2612.25669) report no eclipse in this G395H visit of 4 Nov 2023; no transmission spectrum"
+[[excluded]]
+planet = "GJ3470b"
+program = "4536"
+obs = 1
+reason = "G395H: no published transmission spectrum: no paper found (arXiv search for GJ 3470 b, 17 Dec 2026: only Beatty et al. 2024 and the eclipse paper Flagg et al. 2026 use JWST)"
