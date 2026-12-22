@@ -42,6 +42,19 @@
   - **Changes a result?** No: every spectrum on disk has its detector judged.
   - **Status:** fixed (the builder refuses a product whose detector has no pass-bar group; a test case added).
 
+- **SOSS wavelength labels carry exoTEDRF 2.0.0's sign error** (`errors_found.md` 15) [M on WASP-39b]: our labels are 1.82 nm
+  too blue. Correlation with the stellar model is 0.287 as shipped, 0.553 with no correction and 0.741 with the sign
+  reversed. The other five SOSS visits carry it too, at about 0.4 to 1.0 nm [E, from their logged shifts, not refitted].
+  - **Changes a result?** Yes: every SOSS bin's wavelength, and on WASP-39b the 1.989-2.009 um bin by +232 ppm.
+  - **Status:** open. The fix is proposed to the maintainer: reverse the shift in the conversion step and refit.
+  - Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
+- **WASP-39b SOSS order 1 mask stops short of the contaminated columns** [M]: the mask copies Carter et al.'s gap and
+  covers columns 821-839, but columns 840-846 read low as well. Masking them moves the 1.989-2.009 um bin from
+  20649 +- 110 to 21145 +- 162 ppm. The label error above shifts the mask by 1-2 columns and is not the main cause: the same
+  columns read 891 +- 142 ppm low in Carter et al.'s own light curves, just outside their gap.
+  - **Changes a result?** That bin.
+  - **Status:** open. Following their gap is a recorded choice, so widening it is the maintainer's decision.
+  - Record: `refit.py` and `results/mask_refit.txt` in the same folder.
 - **WASP-39b SOSS out-of-transit baseline ran into ingress** [M, CONFIRMED by arithmetic from its `orbit.json`
   and saved `baseline_ints`]: the catalogue epoch of WASP-39b falls 21.2 min after this visit's transit, so the
   baseline window [214, -105] ended about 5 min after first contact. It sets the background scale and the 1/f

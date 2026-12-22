@@ -3146,6 +3146,7 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
   - 96-row background model: the survey cuts the 256-row model itself and does not use the file.
   - Box edge: 1.6 ppm with the survey's 35 rows.
   - The SOSS replica works around two of these defects and matches its record.
+  - Wavelength sign: not avoided; see `bugs_found.md` "SOSS wavelength labels". Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
 - **Item 16, Archive `BANDWIDTH`:** No effect: the spec builder takes the median width over spacing, doubles a half width and refuses anything else
   (`code/retrieval_spec_builder/build_survey.py` `_edges`, `WIDTH_RATIO_TOL`).
 - **Item 17, WASP-166b posterior median:** No effect: the survey holds the coefficients at the model. It is two fifths of the slope between the two spectra
