@@ -3116,6 +3116,32 @@ shown to be ours.
     dimmed, -1.5 +- 1.5 with the off-trace level held and unbiased rounding). Rounding the injected ramps to the nearest
     integer makes a false step of +49 ppm: an injection into raw ramps needs dithered rounding.
   - Cause not found. Missing: their Eureka! control files, Stage 4 light curves and Stage 5 fits.
+- **MIRI sky light under the trace** (our own error, CONFIRMED by an independent check from the raw files) [M,
+  `records/reduction_checks/miri_sky_shape/`: `first/`, `check/`]. On 28 usable blank-sky LRS exposures the sky under the
+  trace is brighter than the mean of our two side columns, by 0.77-1.11 % of the sky in long ramps. The side-column
+  background leaves that light in the spectrum; it does not dim in transit, so the depth is too small by about d f / (1 - f),
+  with f the leftover over the star. It is also there before a star is observed, so it is not persistence.
+  - Depth to add, in ppm. Long ramps, plain: WASP-39b, HAT-P-12b. Short ramps, with the measured per-ramp term:
+    WASP-107b, WASP-80b, HD 209458b (`check/final.txt`):
+
+    | um | WASP-39b | HAT-P-12b | WASP-107b | WASP-80b | HD 209458b |
+    |---|---|---|---|---|---|
+    | 5-6 | 38 +- 9 | 23 +- 6 | 10 +- 3 | 8 +- 4 | 2 |
+    | 6-7 | 93 +- 17 | 53 +- 10 | 26 +- 6 | 23 +- 6 | 2 |
+    | 7-8 | 121 +- 23 | 68 +- 13 | 31 +- 7 | 24 +- 7 | -1 |
+    | 8-9 | 217 +- 35 | 119 +- 20 | 55 +- 11 | 44 +- 10 | 0 |
+    | 9-10 | 281 +- 61 | 148 +- 32 | 39 +- 19 | 10 +- 22 | -13 +- 7 |
+
+  - The first analysis, from other blanks, gives 36, 101, 139, 239 and 304 ppm for WASP-39b. For WASP-39b it is 1 to 2
+    times the fit error of each 1 um band, and it tilts the spectrum, which the MIRI offset cannot absorb.
+  - Confidence [E]: about 90 % for WASP-39b and HAT-P-12b, 75 % for WASP-107b, lower for WASP-80b at 9-10 um (67 ppm
+    without the per-ramp term). Not known: the origin of the shape, light from field stars in each visit, the effect on
+    the abundances.
+  - Agreement with published spectra does not argue against it: SPARTA and CASCADe also take the sky from side columns.
+  - Proposed correction, not applied: reduce each clean blank like the visit, form e = (sky - side mean) / side mean per
+    pixel, take the median over blanks of similar ramp length, and subtract e times the visit's own row background before
+    the optimal extraction. Carry a 15 % scale error shared by all bins and the blanks' scatter per bin. It waits for the
+    maintainer; the survey spectra are unchanged.
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
   reductions and in ours; the other four survey MIRI visits through one recipe give 10-10.5 against 9-10 um of
   -0.91 +- 0.21 % together and no step at 10.0 um, WASP-39b -4.01 +- 1.13 % (2.7 sigma apart; a step beats a line
@@ -3139,9 +3165,8 @@ shown to be ours.
   - Against Powell et al.'s model with SO2 the odd part is 9-10 um being high (+649 ppm; 10-11 um -122). SO, of 27 gases and
     4 condensates, removes most of the fall (-771 +- 231 to -306 +- 261 ppm) at SO/SO2 = 4.7, inside the range of their
     photochemical models. A lead only [I]: the base model fits poorly and its scale height is fixed [E].
-  - The blank sky is 0.4-0.7 % brighter under the trace than beside it. If that light is additive in the transit data our
-    depths are low by about 35 ppm at 5-7 um, 90 at 7-8, 215 at 8-9 and 460 at 9-10 [E]; over five visits the depths
-    respond by 0.34 +- 0.21 of that. OPEN, under test; the survey spectra are unchanged.
+  - The sky left under the trace ("MIRI sky light under the trace") is a separate error of our own; it does not explain the
+    fall.
 - **WASP-39b SOSS order 2** (Feinstein et al. 2023): ours minus their box light curves tilts by +170 to +204 ppm/um in all
   eight versions with a linear trend [M, `records/reduction_checks/paper_differences/wasp39b_soss/order2/`]. Their box curves are
   the outlier: their own ATOCA extraction minus their box is +148 +- 38, ours minus ATOCA +33 +- 50, and five other

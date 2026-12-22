@@ -57,6 +57,11 @@
   - **Status:** fixed in the settings: MIRI masks only the flagged row (`static_flag_neighbours` 0). The five MIRI
     products and their retrievals still carry the old mask; their reruns wait for the maintainer (`notes.md` "MIRI
     neighbour rows of the static-flag rule").
+- **The MIRI background leaves sky light under the trace** [M, CONFIRMED by an independent check]: the sky under the trace is
+  about 1 % brighter than the mean of the side columns we subtract, so transit depths come out too small.
+  - **Changes a result?** Yes: depths low by 38 (5-6 um) to 281 ppm (9-10 um) on WASP-39b, 23 to 148 on HAT-P-12b, 10 to 55
+    on WASP-107b, 8 to 44 on WASP-80b; about zero on HD 209458b. The effect on the abundances is not measured.
+  - **Status:** open. The correction and the reruns wait for the maintainer (`notes.md` "MIRI sky light under the trace").
 - **Our first six reductions: two outlier bins**
   - **What:** HAT-P-12b at 4.160-4.180 um (-3.8 sigma against Crouzet et al. 2025) and WASP-166b at
     3.465-3.483 um (+5.8 sigma against Mayo et al. 2025), from `errors_found.md` items 5 and 6 and from bad columns that

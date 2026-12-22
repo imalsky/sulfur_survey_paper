@@ -238,15 +238,16 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 
 Detail: `extensive_methods.md`.
 
-- **WASP-107b G395H NRS2:** its slope fails against Sing et al. 2024 and no stated choice explains it (open).
+- **WASP-107b G395H NRS2:** its slope fails against Sing et al. 2024, unexplained (open).
 - **Noise shared between bins:** the fit treats bins as independent. On HD 189733b, including it moves C/O by +0.7
-  and S/O by -0.6 sigma, with wider errors.
+  and S/O by -0.6 sigma.
 - **Row-by-row 1/f noise on NIRCam:** not removed. On HD 189733b F444W it is mostly a flat shift, which the
-  offset absorbs. Open: a second visit is being tested.
-- **Wider MIRI errors:** slow row drifts make them about 1.1 to 1.8 times too small [E]. Open.
+  offset absorbs. Open.
+- **Wider MIRI errors:** slow row drifts make them 1.1 to 1.8 times too small [E]. Open.
+- **MIRI sky under the trace:** depths are up to 281 ppm low (WASP-39b, 9-10 um) [M]. Open.
 - **Free limb darkening:** no uniform rule passed its test. Fixed values may move C/O and O/H by 0.2-0.45 sigma on cool
   hosts [E].
-- **Per-planet tuning** (start-of-visit drifts, spots): not done, one method for all.
+- **Per-planet tuning** (start-of-visit drifts, spots): not done.
 
 ### Building the fit input
 

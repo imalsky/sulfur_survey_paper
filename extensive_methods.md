@@ -1225,6 +1225,10 @@ Reduction changes that were tested or proposed and are not in the survey spectra
 - **Wider MIRI errors.** Single detector rows drift slowly and the light-curve fit absorbs the drift, so the quoted bin
   errors are too small by about 1.1 (HD 209458b), 1.25 (HAT-P-12b), 1.5 (WASP-39b), 1.65 (WASP-80b) and 1.8 (WASP-107b)
   [E: the ramp rate was held fixed]. No factor is applied. Record: `notes.md` "MIRI neighbour rows of the static-flag rule". Open.
+- **Sky light under the MIRI trace.** The sky under the trace is about 1 % brighter than in the side columns, so the
+  depths are too small: by 38 ppm at 5-6 um to 281 at 9-10 um on WASP-39b, up to 148 on HAT-P-12b, about 55 on WASP-107b and
+  44 on WASP-80b, and about zero on HD 209458b [M]. A correction from blank-sky exposures is proposed and not applied.
+  Record: `notes.md` "MIRI sky light under the trace". Open.
 - **Free or drifting limb darkening.** Uniform rules were tested on WASP-80b and WASP-107b against limits set beforehand,
   and none passed. The fixed values are probably slightly off for cool hosts: 0.2-0.45 sigma in C/O and O/H [E]. Record:
   `notes.md` "Limb-darkening drift". Settled: fixed.

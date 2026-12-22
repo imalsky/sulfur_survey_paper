@@ -1,0 +1,1034 @@
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:25: RuntimeWarning: Mean of empty slice
+  with fits.open(f,memmap=False) as h: x=h["SCI"].data.astype(float); q=h["DQ"].data; x[(q&1)>0]=np.nan; acc.append((np.nanmean(x,0),len(x)))
+WARNING: Unable to find an output metadata file from Eureka!'s S2 in the folder:
+"/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/"
+Assuming this S2 data was produced by another pipeline.
+
+Starting Stage 3 Reduction
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/
+  Found 9 data file(s) ending in mirimage_calints.fits
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Using ap=5, bg=11, expand=1
+Copying S3 control file
+Starting batch 1 of 1 with 9 files
+  Reading file 1...  Reading file 2...  Reading file 3...  Reading file 4...  Reading file 5...  Reading file 6...  Reading file 7...  Reading file 8...  Reading file 9...
+  Concatenating files...
+  Masking NaNs/infs in data arrays...
+    FLUX has 179679 NaNs/infs, which is 0.81% of all pixels.
+    ERR has 179679 NaNs/infs, which is 0.81% of all pixels.
+    V0 has 179679 NaNs/infs, which is 0.81% of all pixels.
+  Locating source position...
+    Source position on detector is row 25.
+  Converting from data numbers per second (DN/s) to electrons...
+  Using provided gainfile=/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_gain_0042.fits to convert units to DN...
+  Computing clean median frame...
+  Performing background outlier rejection...
+    Flagged 0.001306% of pixels as bad.
+  Performing CxC background subtraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  1%|▏         | 24/1779 [00:00<00:07, 234.26it/s]  3%|▎         | 48/1779 [00:00<00:16, 104.37it/s]  4%|▎         | 63/1779 [00:00<00:18, 91.12it/s]   4%|▍         | 74/1779 [00:00<00:20, 83.63it/s]  5%|▍         | 84/1779 [00:00<00:20, 81.79it/s]  5%|▌         | 93/1779 [00:01<00:21, 77.97it/s]  6%|▌         | 102/1779 [00:01<00:21, 78.34it/s]  6%|▌         | 111/1779 [00:01<00:21, 76.93it/s]  7%|▋         | 121/1779 [00:01<00:20, 81.54it/s]  7%|▋         | 130/1779 [00:01<00:20, 79.51it/s]  8%|▊         | 140/1779 [00:01<00:21, 77.58it/s]  8%|▊         | 149/1779 [00:01<00:21, 77.60it/s]  9%|▉         | 157/1779 [00:01<00:21, 75.86it/s]  9%|▉         | 165/1779 [00:01<00:21, 74.64it/s] 10%|▉         | 173/1779 [00:02<00:21, 74.50it/s] 10%|█         | 181/1779 [00:02<00:21, 75.61it/s] 11%|█         | 189/1779 [00:02<00:21, 73.33it/s] 11%|█         | 199/1779 [00:02<00:19, 80.11it/s] 12%|█▏        | 208/1779 [00:02<00:19, 82.15it/s] 12%|█▏        | 217/1779 [00:02<00:18, 83.67it/s] 13%|█▎        | 226/1779 [00:02<00:19, 78.35it/s] 13%|█▎        | 235/1779 [00:02<00:19, 79.86it/s] 14%|█▎        | 244/1779 [00:02<00:19, 79.97it/s] 14%|█▍        | 253/1779 [00:03<00:19, 76.96it/s] 15%|█▍        | 262/1779 [00:03<00:20, 72.87it/s] 15%|█▌        | 273/1779 [00:03<00:18, 80.09it/s] 16%|█▌        | 282/1779 [00:03<00:19, 78.16it/s] 16%|█▋        | 290/1779 [00:03<00:18, 78.43it/s] 17%|█▋        | 299/1779 [00:03<00:18, 80.23it/s] 17%|█▋        | 308/1779 [00:03<00:18, 80.41it/s] 18%|█▊        | 317/1779 [00:03<00:17, 81.40it/s] 18%|█▊        | 326/1779 [00:04<00:18, 78.00it/s] 19%|█▉        | 334/1779 [00:04<00:18, 77.84it/s] 19%|█▉        | 342/1779 [00:04<00:18, 77.85it/s] 20%|█▉        | 351/1779 [00:04<00:18, 79.07it/s] 20%|██        | 359/1779 [00:04<00:18, 76.68it/s] 21%|██        | 367/1779 [00:04<00:19, 73.84it/s] 21%|██        | 376/1779 [00:04<00:18, 76.05it/s] 22%|██▏       | 384/1779 [00:04<00:19, 71.41it/s] 22%|██▏       | 393/1779 [00:04<00:18, 74.92it/s] 23%|██▎       | 403/1779 [00:05<00:18, 75.25it/s] 23%|██▎       | 413/1779 [00:05<00:18, 72.90it/s] 24%|██▍       | 424/1779 [00:05<00:18, 74.83it/s] 24%|██▍       | 434/1779 [00:05<00:16, 79.89it/s] 25%|██▍       | 443/1779 [00:05<00:16, 80.66it/s] 25%|██▌       | 452/1779 [00:05<00:16, 81.83it/s] 26%|██▌       | 461/1779 [00:05<00:15, 83.01it/s] 26%|██▋       | 470/1779 [00:05<00:15, 83.47it/s] 27%|██▋       | 479/1779 [00:05<00:16, 80.59it/s] 27%|██▋       | 488/1779 [00:06<00:15, 81.16it/s] 28%|██▊       | 497/1779 [00:06<00:16, 79.03it/s] 28%|██▊       | 505/1779 [00:06<00:16, 75.91it/s] 29%|██▉       | 513/1779 [00:06<00:18, 68.70it/s] 29%|██▉       | 524/1779 [00:06<00:16, 77.22it/s] 30%|██▉       | 533/1779 [00:06<00:16, 77.25it/s] 30%|███       | 541/1779 [00:06<00:17, 70.66it/s] 31%|███       | 550/1779 [00:06<00:17, 69.93it/s] 31%|███▏      | 558/1779 [00:07<00:17, 69.13it/s] 32%|███▏      | 568/1779 [00:07<00:15, 76.63it/s] 32%|███▏      | 576/1779 [00:07<00:16, 73.42it/s] 33%|███▎      | 585/1779 [00:07<00:15, 77.52it/s] 33%|███▎      | 594/1779 [00:07<00:15, 75.83it/s] 34%|███▍      | 604/1779 [00:07<00:15, 77.84it/s] 34%|███▍      | 613/1779 [00:07<00:15, 74.11it/s] 35%|███▍      | 621/1779 [00:07<00:15, 74.60it/s] 35%|███▌      | 629/1779 [00:08<00:15, 75.86it/s] 36%|███▌      | 637/1779 [00:08<00:14, 76.22it/s] 36%|███▋      | 647/1779 [00:08<00:13, 81.42it/s] 37%|███▋      | 656/1779 [00:08<00:14, 76.59it/s] 37%|███▋      | 664/1779 [00:08<00:14, 74.82it/s] 38%|███▊      | 674/1779 [00:08<00:14, 76.78it/s] 38%|███▊      | 684/1779 [00:08<00:13, 79.46it/s] 39%|███▉      | 692/1779 [00:08<00:14, 75.22it/s] 39%|███▉      | 702/1779 [00:08<00:13, 77.23it/s] 40%|███▉      | 710/1779 [00:09<00:14, 73.96it/s] 40%|████      | 718/1779 [00:09<00:14, 73.78it/s] 41%|████      | 727/1779 [00:09<00:13, 75.64it/s] 41%|████▏     | 735/1779 [00:09<00:14, 73.25it/s] 42%|████▏     | 744/1779 [00:09<00:13, 74.74it/s] 42%|████▏     | 752/1779 [00:09<00:13, 74.20it/s] 43%|████▎     | 760/1779 [00:09<00:13, 72.95it/s] 43%|████▎     | 769/1779 [00:09<00:14, 69.95it/s] 44%|████▎     | 777/1779 [00:10<00:14, 68.84it/s] 44%|████▍     | 784/1779 [00:10<00:14, 68.77it/s] 44%|████▍     | 791/1779 [00:10<00:14, 68.21it/s] 45%|████▍     | 798/1779 [00:10<00:14, 67.22it/s] 45%|████▌     | 806/1779 [00:10<00:13, 70.21it/s] 46%|████▌     | 814/1779 [00:10<00:13, 70.00it/s] 46%|████▌     | 822/1779 [00:10<00:13, 70.41it/s] 47%|████▋     | 830/1779 [00:10<00:13, 71.19it/s] 47%|████▋     | 838/1779 [00:10<00:13, 72.32it/s] 48%|████▊     | 846/1779 [00:10<00:13, 71.58it/s] 48%|████▊     | 854/1779 [00:11<00:13, 70.17it/s] 49%|████▊     | 865/1779 [00:11<00:12, 71.60it/s] 49%|████▉     | 873/1779 [00:11<00:12, 72.77it/s] 50%|████▉     | 882/1779 [00:11<00:11, 76.58it/s] 50%|█████     | 890/1779 [00:11<00:11, 74.72it/s] 50%|█████     | 898/1779 [00:11<00:11, 75.35it/s] 51%|█████     | 907/1779 [00:11<00:11, 78.77it/s] 51%|█████▏    | 916/1779 [00:11<00:11, 74.95it/s] 52%|█████▏    | 926/1779 [00:12<00:11, 77.28it/s] 53%|█████▎    | 934/1779 [00:12<00:11, 74.14it/s] 53%|█████▎    | 942/1779 [00:12<00:11, 75.22it/s] 53%|█████▎    | 950/1779 [00:12<00:11, 74.66it/s] 54%|█████▍    | 959/1779 [00:12<00:10, 76.42it/s] 54%|█████▍    | 968/1779 [00:12<00:10, 77.91it/s] 55%|█████▍    | 977/1779 [00:12<00:10, 76.64it/s] 55%|█████▌    | 985/1779 [00:12<00:10, 76.52it/s] 56%|█████▌    | 993/1779 [00:12<00:10, 75.97it/s] 56%|█████▋    | 1002/1779 [00:13<00:10, 75.50it/s] 57%|█████▋    | 1010/1779 [00:13<00:10, 74.30it/s] 57%|█████▋    | 1018/1779 [00:13<00:10, 72.10it/s] 58%|█████▊    | 1027/1779 [00:13<00:10, 73.53it/s] 58%|█████▊    | 1035/1779 [00:13<00:10, 74.38it/s] 59%|█████▊    | 1043/1779 [00:13<00:10, 70.53it/s] 59%|█████▉    | 1052/1779 [00:13<00:10, 66.09it/s] 60%|█████▉    | 1062/1779 [00:13<00:09, 74.28it/s] 60%|██████    | 1070/1779 [00:13<00:09, 74.43it/s] 61%|██████    | 1078/1779 [00:14<00:09, 72.37it/s] 61%|██████    | 1086/1779 [00:14<00:09, 74.21it/s] 61%|██████▏   | 1094/1779 [00:14<00:09, 72.93it/s] 62%|██████▏   | 1102/1779 [00:14<00:09, 72.52it/s] 62%|██████▏   | 1110/1779 [00:14<00:09, 72.98it/s] 63%|██████▎   | 1118/1779 [00:14<00:09, 68.77it/s] 63%|██████▎   | 1125/1779 [00:14<00:09, 68.62it/s] 64%|██████▎   | 1134/1779 [00:14<00:08, 73.88it/s] 64%|██████▍   | 1142/1779 [00:14<00:08, 73.41it/s] 65%|██████▍   | 1150/1779 [00:15<00:08, 74.83it/s] 65%|██████▌   | 1158/1779 [00:15<00:08, 75.86it/s] 66%|██████▌   | 1166/1779 [00:15<00:08, 75.84it/s] 66%|██████▌   | 1174/1779 [00:15<00:08, 72.04it/s] 66%|██████▋   | 1182/1779 [00:15<00:08, 73.48it/s] 67%|██████▋   | 1190/1779 [00:15<00:08, 69.72it/s] 67%|██████▋   | 1198/1779 [00:15<00:08, 66.58it/s] 68%|██████▊   | 1208/1779 [00:15<00:08, 70.90it/s] 68%|██████▊   | 1216/1779 [00:16<00:08, 69.79it/s] 69%|██████▉   | 1224/1779 [00:16<00:07, 70.98it/s] 69%|██████▉   | 1233/1779 [00:16<00:07, 74.49it/s] 70%|██████▉   | 1241/1779 [00:16<00:07, 69.95it/s] 70%|███████   | 1249/1779 [00:16<00:07, 72.19it/s] 71%|███████   | 1257/1779 [00:16<00:07, 73.04it/s] 71%|███████   | 1265/1779 [00:16<00:06, 74.63it/s] 72%|███████▏  | 1273/1779 [00:16<00:06, 74.66it/s] 72%|███████▏  | 1282/1779 [00:16<00:06, 74.78it/s] 73%|███████▎  | 1290/1779 [00:17<00:06, 72.29it/s] 73%|███████▎  | 1300/1779 [00:17<00:06, 76.67it/s] 74%|███████▎  | 1309/1779 [00:17<00:06, 75.73it/s] 74%|███████▍  | 1317/1779 [00:17<00:06, 76.65it/s] 74%|███████▍  | 1325/1779 [00:17<00:06, 72.39it/s] 75%|███████▍  | 1333/1779 [00:17<00:06, 70.66it/s] 75%|███████▌  | 1341/1779 [00:17<00:06, 65.26it/s] 76%|███████▌  | 1352/1779 [00:17<00:05, 71.56it/s] 77%|███████▋  | 1361/1779 [00:18<00:05, 73.37it/s] 77%|███████▋  | 1369/1779 [00:18<00:05, 73.75it/s] 77%|███████▋  | 1377/1779 [00:18<00:05, 73.73it/s] 78%|███████▊  | 1386/1779 [00:18<00:05, 77.92it/s] 78%|███████▊  | 1395/1779 [00:18<00:05, 73.37it/s] 79%|███████▉  | 1403/1779 [00:18<00:05, 74.28it/s] 79%|███████▉  | 1411/1779 [00:18<00:04, 74.37it/s] 80%|███████▉  | 1420/1779 [00:18<00:05, 70.80it/s] 80%|████████  | 1429/1779 [00:18<00:04, 71.83it/s] 81%|████████  | 1439/1779 [00:19<00:04, 77.98it/s] 81%|████████▏ | 1448/1779 [00:19<00:04, 76.58it/s] 82%|████████▏ | 1459/1779 [00:19<00:03, 80.34it/s] 83%|████████▎ | 1468/1779 [00:19<00:03, 79.44it/s] 83%|████████▎ | 1476/1779 [00:19<00:03, 77.58it/s] 84%|████████▎ | 1486/1779 [00:19<00:03, 83.31it/s] 84%|████████▍ | 1495/1779 [00:19<00:03, 82.19it/s] 85%|████████▍ | 1504/1779 [00:19<00:03, 80.97it/s] 85%|████████▌ | 1513/1779 [00:20<00:03, 72.71it/s] 85%|████████▌ | 1521/1779 [00:20<00:03, 70.37it/s] 86%|████████▌ | 1532/1779 [00:20<00:03, 73.82it/s] 87%|████████▋ | 1540/1779 [00:20<00:03, 74.37it/s] 87%|████████▋ | 1550/1779 [00:20<00:02, 80.69it/s] 88%|████████▊ | 1559/1779 [00:20<00:02, 78.09it/s] 88%|████████▊ | 1569/1779 [00:20<00:02, 80.98it/s] 89%|████████▊ | 1578/1779 [00:20<00:02, 76.17it/s] 89%|████████▉ | 1587/1779 [00:20<00:02, 79.72it/s] 90%|████████▉ | 1596/1779 [00:21<00:02, 75.25it/s] 90%|█████████ | 1605/1779 [00:21<00:02, 77.05it/s] 91%|█████████ | 1613/1779 [00:21<00:02, 77.64it/s] 91%|█████████ | 1621/1779 [00:21<00:02, 78.18it/s] 92%|█████████▏| 1629/1779 [00:21<00:01, 77.20it/s] 92%|█████████▏| 1637/1779 [00:21<00:01, 77.09it/s] 92%|█████████▏| 1645/1779 [00:21<00:01, 75.13it/s] 93%|█████████▎| 1653/1779 [00:21<00:01, 70.75it/s] 93%|█████████▎| 1661/1779 [00:21<00:01, 72.15it/s] 94%|█████████▍| 1669/1779 [00:22<00:01, 72.32it/s] 94%|█████████▍| 1677/1779 [00:22<00:01, 72.00it/s] 95%|█████████▍| 1685/1779 [00:22<00:01, 72.07it/s] 95%|█████████▌| 1694/1779 [00:22<00:01, 72.23it/s] 96%|█████████▌| 1703/1779 [00:22<00:00, 76.40it/s] 96%|█████████▌| 1712/1779 [00:22<00:00, 76.04it/s] 97%|█████████▋| 1722/1779 [00:22<00:00, 77.18it/s] 97%|█████████▋| 1732/1779 [00:22<00:00, 83.14it/s] 98%|█████████▊| 1741/1779 [00:22<00:00, 81.82it/s] 98%|█████████▊| 1750/1779 [00:23<00:00, 75.41it/s] 99%|█████████▉| 1760/1779 [00:23<00:00, 80.54it/s] 99%|█████████▉| 1769/1779 [00:23<00:00, 77.44it/s]100%|█████████▉| 1777/1779 [00:23<00:00, 73.84it/s]100%|██████████| 1779/1779 [00:23<00:00, 75.82it/s]
+  Recording y position and width for all integrations...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 34/1779 [00:00<00:05, 327.75it/s]  4%|▍         | 72/1779 [00:00<00:04, 356.77it/s]  6%|▌         | 110/1779 [00:00<00:04, 350.81it/s]  9%|▊         | 153/1779 [00:00<00:04, 378.59it/s] 11%|█         | 192/1779 [00:00<00:04, 379.13it/s] 13%|█▎        | 230/1779 [00:00<00:04, 354.07it/s] 15%|█▍        | 266/1779 [00:00<00:04, 349.88it/s] 17%|█▋        | 302/1779 [00:00<00:04, 346.01it/s] 19%|█▉        | 337/1779 [00:00<00:04, 339.29it/s] 21%|██▏       | 379/1779 [00:01<00:03, 360.03it/s] 23%|██▎       | 417/1779 [00:01<00:03, 354.08it/s] 26%|██▌       | 458/1779 [00:01<00:03, 368.13it/s] 28%|██▊       | 497/1779 [00:01<00:03, 363.24it/s] 30%|███       | 534/1779 [00:01<00:03, 362.56it/s] 32%|███▏      | 576/1779 [00:01<00:03, 376.46it/s] 35%|███▍      | 614/1779 [00:01<00:03, 369.73it/s] 37%|███▋      | 652/1779 [00:01<00:03, 362.17it/s] 39%|███▉      | 691/1779 [00:01<00:02, 366.88it/s] 41%|████      | 729/1779 [00:02<00:02, 368.64it/s] 43%|████▎     | 766/1779 [00:02<00:02, 367.69it/s] 46%|████▌     | 810/1779 [00:02<00:02, 382.78it/s] 48%|████▊     | 849/1779 [00:02<00:02, 370.32it/s] 50%|████▉     | 887/1779 [00:02<00:02, 351.90it/s] 52%|█████▏    | 923/1779 [00:02<00:02, 336.47it/s] 54%|█████▍    | 965/1779 [00:02<00:02, 359.29it/s] 56%|█████▋    | 1004/1779 [00:02<00:02, 367.78it/s] 59%|█████▊    | 1045/1779 [00:02<00:01, 375.24it/s] 61%|██████    | 1083/1779 [00:02<00:01, 364.55it/s] 63%|██████▎   | 1120/1779 [00:03<00:01, 344.92it/s] 65%|██████▌   | 1157/1779 [00:03<00:01, 343.97it/s] 67%|██████▋   | 1192/1779 [00:03<00:01, 343.20it/s] 69%|██████▉   | 1230/1779 [00:03<00:01, 352.54it/s] 71%|███████   | 1266/1779 [00:03<00:01, 339.85it/s] 73%|███████▎  | 1306/1779 [00:03<00:01, 352.00it/s] 76%|███████▌  | 1344/1779 [00:03<00:01, 359.68it/s] 78%|███████▊  | 1391/1779 [00:03<00:01, 376.43it/s] 80%|████████  | 1431/1779 [00:03<00:00, 382.22it/s] 83%|████████▎ | 1470/1779 [00:04<00:00, 374.05it/s] 85%|████████▍ | 1509/1779 [00:04<00:00, 374.26it/s] 87%|████████▋ | 1547/1779 [00:04<00:00, 370.38it/s] 89%|████████▉ | 1590/1779 [00:04<00:00, 383.28it/s] 92%|█████████▏| 1629/1779 [00:04<00:00, 383.20it/s] 94%|█████████▍| 1668/1779 [00:04<00:00, 365.93it/s] 96%|█████████▌| 1705/1779 [00:04<00:00, 364.32it/s] 98%|█████████▊| 1749/1779 [00:04<00:00, 382.88it/s]100%|██████████| 1779/1779 [00:04<00:00, 363.87it/s]
+  Extracting aperture region...
+  Computing standard spectrum...
+  Performing optimal spectral extraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 37/1779 [00:00<00:05, 344.15it/s]  4%|▍         | 72/1779 [00:00<00:06, 256.87it/s]  6%|▌         | 99/1779 [00:00<00:07, 219.78it/s]  7%|▋         | 122/1779 [00:00<00:07, 210.21it/s]  8%|▊         | 144/1779 [00:00<00:07, 204.47it/s]  9%|▉         | 167/1779 [00:00<00:08, 195.67it/s] 11%|█         | 194/1779 [00:00<00:07, 215.91it/s] 12%|█▏        | 217/1779 [00:00<00:07, 214.01it/s] 13%|█▎        | 239/1779 [00:01<00:07, 212.31it/s] 15%|█▍        | 261/1779 [00:01<00:07, 209.16it/s] 16%|█▌        | 283/1779 [00:01<00:07, 199.27it/s] 17%|█▋        | 307/1779 [00:01<00:07, 209.56it/s] 19%|█▊        | 330/1779 [00:01<00:07, 188.70it/s] 20%|█▉        | 354/1779 [00:01<00:07, 196.00it/s] 21%|██        | 375/1779 [00:01<00:07, 195.41it/s] 22%|██▏       | 396/1779 [00:01<00:07, 194.76it/s] 23%|██▎       | 416/1779 [00:02<00:07, 194.27it/s] 25%|██▍       | 436/1779 [00:02<00:07, 190.78it/s] 26%|██▌       | 456/1779 [00:02<00:06, 190.81it/s] 27%|██▋       | 481/1779 [00:02<00:06, 207.46it/s] 28%|██▊       | 502/1779 [00:02<00:06, 193.59it/s] 30%|██▉       | 528/1779 [00:02<00:06, 206.56it/s] 31%|███       | 549/1779 [00:02<00:05, 206.67it/s] 32%|███▏      | 570/1779 [00:02<00:06, 193.71it/s] 33%|███▎      | 592/1779 [00:02<00:05, 199.06it/s] 35%|███▍      | 614/1779 [00:03<00:05, 201.83it/s] 36%|███▌      | 638/1779 [00:03<00:05, 209.14it/s] 37%|███▋      | 661/1779 [00:03<00:05, 208.11it/s] 39%|███▊      | 685/1779 [00:03<00:05, 211.40it/s] 40%|███▉      | 711/1779 [00:03<00:04, 224.85it/s] 41%|████▏     | 734/1779 [00:03<00:04, 219.09it/s] 43%|████▎     | 758/1779 [00:03<00:04, 219.67it/s] 44%|████▍     | 781/1779 [00:03<00:04, 200.40it/s] 45%|████▌     | 802/1779 [00:03<00:04, 202.56it/s] 46%|████▋     | 824/1779 [00:03<00:04, 201.85it/s] 47%|████▋     | 845/1779 [00:04<00:04, 204.05it/s] 49%|████▉     | 869/1779 [00:04<00:04, 207.19it/s] 50%|█████     | 893/1779 [00:04<00:04, 207.69it/s] 52%|█████▏    | 917/1779 [00:04<00:03, 216.64it/s] 53%|█████▎    | 939/1779 [00:04<00:03, 210.02it/s] 54%|█████▍    | 962/1779 [00:04<00:03, 207.87it/s] 55%|█████▌    | 983/1779 [00:04<00:03, 203.89it/s] 57%|█████▋    | 1008/1779 [00:04<00:03, 211.13it/s] 58%|█████▊    | 1030/1779 [00:05<00:03, 192.72it/s] 59%|█████▉    | 1052/1779 [00:05<00:03, 199.53it/s] 60%|██████    | 1076/1779 [00:05<00:03, 193.99it/s] 62%|██████▏   | 1101/1779 [00:05<00:03, 202.56it/s] 63%|██████▎   | 1122/1779 [00:05<00:03, 203.50it/s] 64%|██████▍   | 1146/1779 [00:05<00:03, 208.40it/s] 66%|██████▌   | 1169/1779 [00:05<00:02, 212.02it/s] 67%|██████▋   | 1192/1779 [00:05<00:02, 208.50it/s] 68%|██████▊   | 1213/1779 [00:05<00:02, 204.69it/s] 69%|██████▉   | 1234/1779 [00:05<00:02, 204.40it/s] 71%|███████   | 1255/1779 [00:06<00:02, 203.73it/s] 72%|███████▏  | 1276/1779 [00:06<00:02, 194.89it/s] 73%|███████▎  | 1296/1779 [00:06<00:02, 186.77it/s] 74%|███████▍  | 1315/1779 [00:06<00:02, 186.99it/s] 75%|███████▌  | 1336/1779 [00:06<00:02, 189.25it/s] 76%|███████▌  | 1356/1779 [00:06<00:02, 190.17it/s] 77%|███████▋  | 1377/1779 [00:06<00:02, 193.78it/s] 79%|███████▉  | 1403/1779 [00:06<00:01, 196.56it/s] 80%|████████  | 1427/1779 [00:06<00:01, 202.66it/s] 82%|████████▏ | 1451/1779 [00:07<00:01, 204.32it/s] 83%|████████▎ | 1477/1779 [00:07<00:01, 206.02it/s] 84%|████████▍ | 1498/1779 [00:07<00:01, 206.48it/s] 86%|████████▌ | 1523/1779 [00:07<00:01, 206.82it/s] 87%|████████▋ | 1544/1779 [00:07<00:01, 206.45it/s] 88%|████████▊ | 1565/1779 [00:07<00:01, 188.99it/s] 89%|████████▉ | 1590/1779 [00:07<00:00, 204.89it/s] 91%|█████████ | 1613/1779 [00:07<00:00, 210.72it/s] 92%|█████████▏| 1635/1779 [00:07<00:00, 211.83it/s] 93%|█████████▎| 1657/1779 [00:08<00:00, 208.71it/s] 94%|█████████▍| 1681/1779 [00:08<00:00, 213.92it/s] 96%|█████████▌| 1703/1779 [00:08<00:00, 204.42it/s] 97%|█████████▋| 1724/1779 [00:08<00:00, 201.46it/s] 98%|█████████▊| 1745/1779 [00:08<00:00, 201.15it/s] 99%|█████████▉| 1766/1779 [00:08<00:00, 201.23it/s]100%|██████████| 1779/1779 [00:08<00:00, 204.72it/s]
+Stage 3 MAD = 17277 ppm
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Generating figures
+
+Total time (min): 1.02
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 3, 'variant': '', 'wall_s': 61.9, 'peak_topdir_bytes': 1305192116, 'end_topdir_bytes': 1305192116}
+WASP-39b_MIRI_LRS mirimage: the static-flag rule masks 2 columns (detector rows on MIRI): [193, 352]
+PREFETCH_OK /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/ecf/mirimage/s4_sci/S4_mps1_interpolated_intensity.txt
+mirimage sci: dropped bin 10.0000-10.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.2500-10.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.5000-10.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.7500-11.0000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.0000-11.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.2500-11.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.5000-11.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.7500-12.0000 um, outside the fit band [5.0, 10.0]
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+
+Starting Stage 4: Generate Light Curves
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Copying S4 control file
+Loading S3 save file:
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+  Using input file to create 20 channels.
+No identified outlier columns.
+  Masking detector pixel column 193.
+  Masking detector pixel column 352.
+Computing drift/jitter
+  0%|          | 0/1779 [00:00<?, ?it/s]  1%|▏         | 26/1779 [00:00<00:07, 248.96it/s]  3%|▎         | 51/1779 [00:00<00:08, 196.13it/s]  4%|▍         | 77/1779 [00:00<00:07, 220.54it/s]  6%|▌         | 107/1779 [00:00<00:06, 247.68it/s]  7%|▋         | 133/1779 [00:00<00:06, 245.44it/s]  9%|▉         | 160/1779 [00:00<00:06, 251.65it/s] 11%|█         | 188/1779 [00:00<00:06, 260.40it/s] 12%|█▏        | 215/1779 [00:00<00:06, 258.07it/s] 14%|█▎        | 243/1779 [00:00<00:05, 262.81it/s] 15%|█▌        | 271/1779 [00:01<00:05, 267.41it/s] 17%|█▋        | 298/1779 [00:01<00:05, 267.77it/s] 18%|█▊        | 325/1779 [00:01<00:06, 239.61it/s] 20%|█▉        | 354/1779 [00:01<00:05, 252.14it/s] 22%|██▏       | 385/1779 [00:01<00:05, 264.36it/s] 23%|██▎       | 417/1779 [00:01<00:04, 278.50it/s] 25%|██▌       | 448/1779 [00:01<00:04, 286.10it/s] 27%|██▋       | 477/1779 [00:01<00:04, 284.64it/s] 28%|██▊       | 507/1779 [00:01<00:04, 288.58it/s] 30%|███       | 537/1779 [00:02<00:04, 289.94it/s] 32%|███▏      | 567/1779 [00:02<00:04, 269.58it/s] 34%|███▎      | 600/1779 [00:02<00:04, 286.15it/s] 36%|███▌      | 632/1779 [00:02<00:03, 294.60it/s] 37%|███▋      | 663/1779 [00:02<00:03, 297.67it/s] 39%|███▉      | 694/1779 [00:02<00:03, 301.18it/s] 41%|████      | 726/1779 [00:02<00:03, 306.10it/s] 43%|████▎     | 757/1779 [00:02<00:03, 299.91it/s] 44%|████▍     | 788/1779 [00:02<00:03, 292.83it/s] 46%|████▌     | 818/1779 [00:02<00:03, 285.50it/s] 48%|████▊     | 847/1779 [00:03<00:03, 286.01it/s] 49%|████▉     | 878/1779 [00:03<00:03, 292.64it/s] 51%|█████     | 908/1779 [00:03<00:02, 292.75it/s] 53%|█████▎    | 938/1779 [00:03<00:02, 289.05it/s] 54%|█████▍    | 967/1779 [00:03<00:02, 285.75it/s] 56%|█████▌    | 997/1779 [00:03<00:02, 289.29it/s] 58%|█████▊    | 1026/1779 [00:03<00:02, 283.86it/s] 59%|█████▉    | 1055/1779 [00:03<00:02, 285.60it/s] 61%|██████    | 1084/1779 [00:03<00:02, 283.93it/s] 63%|██████▎   | 1113/1779 [00:04<00:02, 284.09it/s] 64%|██████▍   | 1142/1779 [00:04<00:02, 273.41it/s] 66%|██████▌   | 1170/1779 [00:04<00:02, 250.97it/s] 67%|██████▋   | 1196/1779 [00:04<00:02, 249.97it/s] 69%|██████▊   | 1223/1779 [00:04<00:02, 254.92it/s] 70%|███████   | 1249/1779 [00:04<00:02, 254.91it/s] 72%|███████▏  | 1276/1779 [00:04<00:01, 258.33it/s] 73%|███████▎  | 1303/1779 [00:04<00:01, 260.16it/s] 75%|███████▍  | 1330/1779 [00:04<00:01, 259.78it/s] 76%|███████▋  | 1359/1779 [00:04<00:01, 268.13it/s] 78%|███████▊  | 1390/1779 [00:05<00:01, 278.68it/s] 80%|███████▉  | 1420/1779 [00:05<00:01, 283.71it/s] 82%|████████▏ | 1452/1779 [00:05<00:01, 294.27it/s] 83%|████████▎ | 1484/1779 [00:05<00:00, 299.59it/s] 85%|████████▌ | 1514/1779 [00:05<00:00, 283.72it/s] 87%|████████▋ | 1543/1779 [00:05<00:00, 276.34it/s] 88%|████████▊ | 1572/1779 [00:05<00:00, 277.89it/s] 90%|████████▉ | 1600/1779 [00:05<00:00, 278.25it/s] 92%|█████████▏| 1628/1779 [00:05<00:00, 264.78it/s] 93%|█████████▎| 1655/1779 [00:06<00:00, 218.34it/s] 95%|█████████▍| 1686/1779 [00:06<00:00, 240.64it/s] 97%|█████████▋| 1717/1779 [00:06<00:00, 257.47it/s] 98%|█████████▊| 1745/1779 [00:06<00:00, 262.99it/s]100%|█████████▉| 1773/1779 [00:06<00:00, 261.59it/s]100%|██████████| 1779/1779 [00:06<00:00, 271.28it/s]
+Stage 4 MAD = 6784.38 ppm
+Generating light curves
+  Bandpass 0 = 5.000 - 5.250
+    indices 4 - 7, 4 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 1283 ppm
+  Bandpass 1 = 5.250 - 5.500
+    indices 8 - 11, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1355 ppm
+  Bandpass 2 = 5.500 - 5.750
+    indices 12 - 15, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1489 ppm
+  Bandpass 3 = 5.750 - 6.000
+    indices 16 - 20, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1452 ppm
+  Bandpass 4 = 6.000 - 6.250
+    indices 21 - 25, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1538 ppm
+  Bandpass 5 = 6.250 - 6.500
+    indices 26 - 31, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1470 ppm
+  Bandpass 6 = 6.500 - 6.750
+    indices 32 - 37, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1597 ppm
+  Bandpass 7 = 6.750 - 7.000
+    indices 38 - 43, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1940 ppm
+  Bandpass 8 = 7.000 - 7.250
+    indices 44 - 50, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1783 ppm
+  Bandpass 9 = 7.250 - 7.500
+    indices 51 - 57, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2050 ppm
+  Bandpass 10 = 7.500 - 7.750
+    indices 58 - 64, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2175 ppm
+  Bandpass 11 = 7.750 - 8.000
+    indices 65 - 72, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2327 ppm
+  Bandpass 12 = 8.000 - 8.250
+    indices 73 - 80, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2581 ppm
+  Bandpass 13 = 8.250 - 8.500
+    indices 81 - 89, 9 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2395 ppm
+  Bandpass 14 = 8.500 - 8.750
+    indices 90 - 98, 9 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 2614 ppm
+  Bandpass 15 = 8.750 - 9.000
+    indices 99 - 107, 9 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 3029 ppm
+  Bandpass 16 = 9.000 - 9.250
+    indices 108 - 117, 10 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 3126 ppm
+  Bandpass 17 = 9.250 - 9.500
+    indices 118 - 127, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3545 ppm
+  Bandpass 18 = 9.500 - 9.750
+    indices 128 - 137, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3801 ppm
+  Bandpass 19 = 9.750 - 10.000
+    indices 138 - 148, 11 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 4120 ppm
+Generating white-light light curve
+  White-light Bandpass = 5.000 - 10.000
+  Sigma clipped 2 outliers in time  series
+    MAD = 478 ppm
+Computing ExoTiC limb-darkening coefficients...
+Saving results...
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/a/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_LCData.h5
+
+Total time (min): 0.64
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 4, 'variant': 'sci', 'wall_s': 38.4, 'peak_topdir_bytes': 1354220785, 'end_topdir_bytes': 1354220785}
+== a done Tue Dec 22 12:57:53 PM PST 2026
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:14: RuntimeWarning: All-NaN slice encountered
+  x[(q&1)>0]=np.nan; md=np.nanmedian(x,0); s=1.4826*np.nanmedian(abs(x-md),0); x[abs(x-md)>5*s]=np.nan; return np.nanmean(x if k is None else x[k],0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:14: RuntimeWarning: Mean of empty slice
+  x[(q&1)>0]=np.nan; md=np.nanmedian(x,0); s=1.4826*np.nanmedian(abs(x-md),0); x[abs(x-md)>5*s]=np.nan; return np.nanmean(x if k is None else x[k],0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:10: RuntimeWarning: All-NaN slice encountered
+  w=z[max(0,r-10):r+11]; m=np.nanmedian(w,0); d=abs(w-m); w=np.where(d>4*1.4826*np.nanmedian(d,0),np.nan,w); o[r]=np.nanmean(w,0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:10: RuntimeWarning: Mean of empty slice
+  w=z[max(0,r-10):r+11]; m=np.nanmedian(w,0); d=abs(w-m); w=np.where(d>4*1.4826*np.nanmedian(d,0),np.nan,w); o[r]=np.nanmean(w,0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:25: RuntimeWarning: Mean of empty slice
+  with fits.open(f,memmap=False) as h: x=h["SCI"].data.astype(float); q=h["DQ"].data; x[(q&1)>0]=np.nan; acc.append((np.nanmean(x,0),len(x)))
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py", line 36, in <module>
+    for a,b in ((222,242),(242,262),(262,290),(290,320),(320,380)): print(arm,"rows",a,b-1,"subtracted light in the box, % of the star: %.2f"%(100*np.nansum(sub[a:b][:,AP])/np.nansum(F[a:b])))
+                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: %o format: an integer is required, not numpy.float64
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:14: RuntimeWarning: All-NaN slice encountered
+  x[(q&1)>0]=np.nan; md=np.nanmedian(x,0); s=1.4826*np.nanmedian(abs(x-md),0); x[abs(x-md)>5*s]=np.nan; return np.nanmean(x if k is None else x[k],0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:14: RuntimeWarning: Mean of empty slice
+  x[(q&1)>0]=np.nan; md=np.nanmedian(x,0); s=1.4826*np.nanmedian(abs(x-md),0); x[abs(x-md)>5*s]=np.nan; return np.nanmean(x if k is None else x[k],0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:10: RuntimeWarning: All-NaN slice encountered
+  w=z[max(0,r-10):r+11]; m=np.nanmedian(w,0); d=abs(w-m); w=np.where(d>4*1.4826*np.nanmedian(d,0),np.nan,w); o[r]=np.nanmean(w,0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:10: RuntimeWarning: Mean of empty slice
+  w=z[max(0,r-10):r+11]; m=np.nanmedian(w,0); d=abs(w-m); w=np.where(d>4*1.4826*np.nanmedian(d,0),np.nan,w); o[r]=np.nanmean(w,0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:25: RuntimeWarning: Mean of empty slice
+  with fits.open(f,memmap=False) as h: x=h["SCI"].data.astype(float); q=h["DQ"].data; x[(q&1)>0]=np.nan; acc.append((np.nanmean(x,0),len(x)))
+b rows 222 241 subtracted light in the box, pct of the star: 2.75
+b rows 242 261 subtracted light in the box, pct of the star: 2.24
+b rows 262 289 subtracted light in the box, pct of the star: 2.14
+b rows 290 319 subtracted light in the box, pct of the star: 1.49
+b rows 320 379 subtracted light in the box, pct of the star: 0.69
+WARNING: Unable to find an output metadata file from Eureka!'s S2 in the folder:
+"/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/"
+Assuming this S2 data was produced by another pipeline.
+
+Starting Stage 3 Reduction
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/
+  Found 9 data file(s) ending in mirimage_calints.fits
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Using ap=5, bg=11, expand=1
+Copying S3 control file
+Starting batch 1 of 1 with 9 files
+  Reading file 1...  Reading file 2...  Reading file 3...  Reading file 4...  Reading file 5...  Reading file 6...  Reading file 7...  Reading file 8...  Reading file 9...
+  Concatenating files...
+  Masking NaNs/infs in data arrays...
+    FLUX has 179679 NaNs/infs, which is 0.81% of all pixels.
+    ERR has 179679 NaNs/infs, which is 0.81% of all pixels.
+    V0 has 179679 NaNs/infs, which is 0.81% of all pixels.
+  Locating source position...
+    Source position on detector is row 25.
+  Converting from data numbers per second (DN/s) to electrons...
+  Using provided gainfile=/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_gain_0042.fits to convert units to DN...
+  Computing clean median frame...
+  Performing background outlier rejection...
+    Flagged 0.001306% of pixels as bad.
+  Performing CxC background subtraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  1%|▏         | 26/1779 [00:00<00:07, 222.16it/s]  3%|▎         | 49/1779 [00:00<00:18, 91.84it/s]   3%|▎         | 62/1779 [00:00<00:19, 88.85it/s]  4%|▍         | 73/1779 [00:00<00:20, 83.12it/s]  5%|▍         | 83/1779 [00:00<00:22, 74.14it/s]  5%|▌         | 92/1779 [00:01<00:22, 74.68it/s]  6%|▌         | 100/1779 [00:01<00:23, 71.99it/s]  6%|▌         | 108/1779 [00:01<00:23, 71.45it/s]  7%|▋         | 116/1779 [00:01<00:22, 72.84it/s]  7%|▋         | 124/1779 [00:01<00:22, 74.14it/s]  7%|▋         | 132/1779 [00:01<00:24, 67.90it/s]  8%|▊         | 141/1779 [00:01<00:22, 71.25it/s]  8%|▊         | 149/1779 [00:01<00:24, 67.52it/s]  9%|▉         | 157/1779 [00:02<00:24, 67.19it/s]  9%|▉         | 164/1779 [00:02<00:24, 66.76it/s] 10%|▉         | 171/1779 [00:02<00:25, 63.17it/s] 10%|█         | 179/1779 [00:02<00:24, 65.56it/s] 10%|█         | 186/1779 [00:02<00:24, 65.00it/s] 11%|█         | 195/1779 [00:02<00:23, 66.71it/s] 11%|█▏        | 202/1779 [00:02<00:23, 67.30it/s] 12%|█▏        | 212/1779 [00:02<00:21, 72.88it/s] 12%|█▏        | 221/1779 [00:02<00:21, 71.98it/s] 13%|█▎        | 229/1779 [00:03<00:21, 70.88it/s] 13%|█▎        | 239/1779 [00:03<00:21, 71.40it/s] 14%|█▍        | 248/1779 [00:03<00:20, 75.42it/s] 14%|█▍        | 256/1779 [00:03<00:21, 70.44it/s] 15%|█▍        | 264/1779 [00:03<00:21, 70.31it/s] 15%|█▌        | 272/1779 [00:03<00:24, 62.57it/s] 16%|█▌        | 279/1779 [00:03<00:24, 60.74it/s] 16%|█▌        | 286/1779 [00:04<00:26, 57.37it/s] 17%|█▋        | 296/1779 [00:04<00:23, 63.08it/s] 17%|█▋        | 306/1779 [00:04<00:22, 66.23it/s] 18%|█▊        | 314/1779 [00:04<00:22, 65.71it/s] 18%|█▊        | 323/1779 [00:04<00:20, 69.37it/s] 19%|█▊        | 332/1779 [00:04<00:20, 71.70it/s] 19%|█▉        | 340/1779 [00:04<00:25, 57.21it/s] 20%|█▉        | 350/1779 [00:04<00:22, 62.92it/s] 20%|██        | 357/1779 [00:05<00:22, 63.91it/s] 21%|██        | 365/1779 [00:05<00:21, 66.08it/s] 21%|██        | 374/1779 [00:05<00:20, 70.07it/s] 21%|██▏       | 382/1779 [00:05<00:19, 70.33it/s] 22%|██▏       | 390/1779 [00:05<00:20, 68.04it/s] 22%|██▏       | 398/1779 [00:05<00:20, 67.01it/s] 23%|██▎       | 406/1779 [00:05<00:20, 65.38it/s] 23%|██▎       | 415/1779 [00:05<00:19, 70.77it/s] 24%|██▍       | 423/1779 [00:06<00:20, 67.66it/s] 24%|██▍       | 430/1779 [00:06<00:20, 65.18it/s] 25%|██▍       | 437/1779 [00:06<00:20, 64.43it/s] 25%|██▍       | 444/1779 [00:06<00:21, 62.84it/s] 25%|██▌       | 453/1779 [00:06<00:19, 66.46it/s] 26%|██▌       | 461/1779 [00:06<00:19, 68.66it/s] 26%|██▋       | 470/1779 [00:06<00:18, 71.65it/s] 27%|██▋       | 478/1779 [00:06<00:18, 71.82it/s] 27%|██▋       | 488/1779 [00:06<00:17, 73.69it/s] 28%|██▊       | 497/1779 [00:07<00:17, 72.59it/s] 28%|██▊       | 507/1779 [00:07<00:17, 73.80it/s] 29%|██▉       | 517/1779 [00:07<00:16, 76.60it/s] 30%|██▉       | 526/1779 [00:07<00:17, 72.18it/s] 30%|███       | 536/1779 [00:07<00:16, 77.07it/s] 31%|███       | 544/1779 [00:07<00:17, 72.08it/s] 31%|███       | 552/1779 [00:07<00:18, 68.13it/s] 31%|███▏      | 559/1779 [00:07<00:18, 67.19it/s] 32%|███▏      | 566/1779 [00:08<00:18, 65.19it/s] 32%|███▏      | 574/1779 [00:08<00:18, 66.63it/s] 33%|███▎      | 583/1779 [00:08<00:17, 69.09it/s] 33%|███▎      | 593/1779 [00:08<00:15, 76.37it/s] 34%|███▍      | 601/1779 [00:08<00:17, 68.21it/s] 34%|███▍      | 610/1779 [00:08<00:16, 72.83it/s] 35%|███▍      | 618/1779 [00:08<00:16, 69.09it/s] 35%|███▌      | 628/1779 [00:08<00:16, 71.14it/s] 36%|███▌      | 637/1779 [00:09<00:15, 73.20it/s] 36%|███▋      | 645/1779 [00:09<00:15, 74.53it/s] 37%|███▋      | 653/1779 [00:09<00:15, 75.04it/s] 37%|███▋      | 662/1779 [00:09<00:15, 72.54it/s] 38%|███▊      | 672/1779 [00:09<00:14, 77.20it/s] 38%|███▊      | 680/1779 [00:09<00:14, 73.36it/s] 39%|███▊      | 689/1779 [00:09<00:15, 71.78it/s] 39%|███▉      | 699/1779 [00:09<00:14, 75.78it/s] 40%|███▉      | 707/1779 [00:09<00:14, 74.22it/s] 40%|████      | 717/1779 [00:10<00:14, 71.23it/s] 41%|████      | 725/1779 [00:10<00:14, 73.25it/s] 41%|████▏     | 735/1779 [00:10<00:14, 70.57it/s] 42%|████▏     | 747/1779 [00:10<00:14, 73.15it/s] 43%|████▎     | 758/1779 [00:10<00:14, 71.38it/s] 43%|████▎     | 769/1779 [00:10<00:12, 77.80it/s] 44%|████▎     | 777/1779 [00:10<00:12, 77.87it/s] 44%|████▍     | 785/1779 [00:11<00:13, 75.35it/s] 45%|████▍     | 794/1779 [00:11<00:13, 75.07it/s] 45%|████▌     | 803/1779 [00:11<00:13, 70.65it/s] 46%|████▌     | 811/1779 [00:11<00:14, 68.85it/s] 46%|████▌     | 818/1779 [00:11<00:13, 69.01it/s] 46%|████▋     | 827/1779 [00:11<00:13, 72.02it/s] 47%|████▋     | 835/1779 [00:11<00:12, 73.63it/s] 47%|████▋     | 843/1779 [00:11<00:12, 72.18it/s] 48%|████▊     | 852/1779 [00:11<00:13, 71.23it/s] 48%|████▊     | 862/1779 [00:12<00:12, 71.64it/s] 49%|████▉     | 870/1779 [00:12<00:13, 66.17it/s] 49%|████▉     | 880/1779 [00:12<00:13, 67.81it/s] 50%|█████     | 890/1779 [00:12<00:11, 75.43it/s] 50%|█████     | 898/1779 [00:12<00:12, 70.46it/s] 51%|█████     | 908/1779 [00:12<00:11, 76.36it/s] 51%|█████▏    | 916/1779 [00:12<00:12, 71.54it/s] 52%|█████▏    | 927/1779 [00:13<00:10, 77.82it/s] 53%|█████▎    | 935/1779 [00:13<00:11, 70.85it/s] 53%|█████▎    | 946/1779 [00:13<00:10, 79.87it/s] 54%|█████▎    | 955/1779 [00:13<00:10, 77.15it/s] 54%|█████▍    | 964/1779 [00:13<00:11, 72.16it/s] 55%|█████▍    | 975/1779 [00:13<00:10, 78.30it/s] 55%|█████▌    | 984/1779 [00:13<00:10, 76.32it/s] 56%|█████▌    | 993/1779 [00:13<00:11, 71.45it/s] 56%|█████▋    | 1001/1779 [00:14<00:10, 71.00it/s] 57%|█████▋    | 1011/1779 [00:14<00:10, 72.58it/s] 57%|█████▋    | 1019/1779 [00:14<00:10, 70.57it/s] 58%|█████▊    | 1027/1779 [00:14<00:11, 64.30it/s] 58%|█████▊    | 1037/1779 [00:14<00:10, 71.61it/s] 59%|█████▊    | 1045/1779 [00:14<00:10, 69.05it/s] 59%|█████▉    | 1054/1779 [00:14<00:09, 73.79it/s] 60%|█████▉    | 1062/1779 [00:14<00:10, 67.64it/s] 60%|██████    | 1069/1779 [00:15<00:11, 62.03it/s] 60%|██████    | 1076/1779 [00:15<00:11, 63.68it/s] 61%|██████    | 1084/1779 [00:15<00:10, 66.20it/s] 61%|██████▏   | 1093/1779 [00:15<00:09, 69.75it/s] 62%|██████▏   | 1101/1779 [00:15<00:11, 60.87it/s] 62%|██████▏   | 1110/1779 [00:15<00:09, 67.67it/s] 63%|██████▎   | 1118/1779 [00:15<00:09, 66.73it/s] 63%|██████▎   | 1126/1779 [00:15<00:09, 65.76it/s] 64%|██████▎   | 1134/1779 [00:16<00:09, 68.68it/s] 64%|██████▍   | 1142/1779 [00:16<00:09, 70.56it/s] 65%|██████▍   | 1150/1779 [00:16<00:09, 69.53it/s] 65%|██████▌   | 1159/1779 [00:16<00:09, 66.47it/s] 66%|██████▌   | 1169/1779 [00:16<00:08, 74.24it/s] 66%|██████▌   | 1178/1779 [00:16<00:07, 75.90it/s] 67%|██████▋   | 1187/1779 [00:16<00:07, 75.15it/s] 67%|██████▋   | 1195/1779 [00:16<00:08, 68.61it/s] 68%|██████▊   | 1205/1779 [00:16<00:07, 74.15it/s] 68%|██████▊   | 1213/1779 [00:17<00:07, 72.24it/s] 69%|██████▊   | 1221/1779 [00:17<00:07, 71.15it/s] 69%|██████▉   | 1229/1779 [00:17<00:07, 68.88it/s] 70%|██████▉   | 1237/1779 [00:17<00:09, 59.55it/s] 70%|███████   | 1246/1779 [00:17<00:08, 62.20it/s] 70%|███████   | 1254/1779 [00:17<00:08, 63.80it/s] 71%|███████   | 1263/1779 [00:17<00:07, 69.31it/s] 71%|███████▏  | 1271/1779 [00:17<00:07, 68.60it/s] 72%|███████▏  | 1278/1779 [00:18<00:07, 65.95it/s] 72%|███████▏  | 1285/1779 [00:18<00:07, 61.85it/s] 73%|███████▎  | 1292/1779 [00:18<00:07, 61.11it/s] 73%|███████▎  | 1300/1779 [00:18<00:07, 65.00it/s] 73%|███████▎  | 1307/1779 [00:18<00:07, 65.93it/s] 74%|███████▍  | 1316/1779 [00:18<00:06, 70.49it/s] 74%|███████▍  | 1324/1779 [00:18<00:07, 64.12it/s] 75%|███████▌  | 1335/1779 [00:18<00:06, 64.95it/s] 76%|███████▌  | 1344/1779 [00:19<00:06, 69.85it/s] 76%|███████▌  | 1352/1779 [00:19<00:06, 68.60it/s] 77%|███████▋  | 1361/1779 [00:19<00:05, 70.62it/s] 77%|███████▋  | 1370/1779 [00:19<00:05, 74.99it/s] 77%|███████▋  | 1378/1779 [00:19<00:05, 75.03it/s] 78%|███████▊  | 1386/1779 [00:19<00:05, 72.21it/s] 78%|███████▊  | 1395/1779 [00:19<00:05, 71.15it/s] 79%|███████▉  | 1404/1779 [00:19<00:05, 73.90it/s] 79%|███████▉  | 1412/1779 [00:20<00:05, 71.98it/s] 80%|███████▉  | 1420/1779 [00:20<00:05, 67.05it/s] 80%|████████  | 1427/1779 [00:20<00:05, 65.60it/s] 81%|████████  | 1434/1779 [00:20<00:05, 61.75it/s] 81%|████████  | 1442/1779 [00:20<00:05, 60.98it/s] 81%|████████▏ | 1449/1779 [00:20<00:05, 58.48it/s] 82%|████████▏ | 1456/1779 [00:20<00:05, 59.05it/s] 82%|████████▏ | 1465/1779 [00:20<00:04, 64.74it/s] 83%|████████▎ | 1472/1779 [00:21<00:04, 64.08it/s] 83%|████████▎ | 1482/1779 [00:21<00:04, 71.96it/s] 84%|████████▍ | 1490/1779 [00:21<00:04, 69.92it/s] 84%|████████▍ | 1498/1779 [00:21<00:04, 68.49it/s] 85%|████████▍ | 1505/1779 [00:21<00:04, 68.12it/s] 85%|████████▌ | 1514/1779 [00:21<00:03, 72.27it/s] 86%|████████▌ | 1522/1779 [00:21<00:03, 68.96it/s] 86%|████████▌ | 1529/1779 [00:21<00:03, 69.22it/s] 86%|████████▋ | 1536/1779 [00:21<00:03, 64.46it/s] 87%|████████▋ | 1543/1779 [00:22<00:03, 63.89it/s] 87%|████████▋ | 1551/1779 [00:22<00:03, 66.41it/s] 88%|████████▊ | 1559/1779 [00:22<00:03, 68.76it/s] 88%|████████▊ | 1567/1779 [00:22<00:03, 69.03it/s] 89%|████████▊ | 1576/1779 [00:22<00:02, 73.91it/s] 89%|████████▉ | 1584/1779 [00:22<00:02, 66.82it/s] 89%|████████▉ | 1592/1779 [00:22<00:02, 66.18it/s] 90%|████████▉ | 1599/1779 [00:22<00:02, 66.38it/s] 90%|█████████ | 1606/1779 [00:22<00:02, 63.60it/s] 91%|█████████ | 1614/1779 [00:23<00:02, 62.28it/s] 91%|█████████ | 1623/1779 [00:23<00:02, 63.75it/s] 92%|█████████▏| 1633/1779 [00:23<00:02, 67.08it/s] 92%|█████████▏| 1641/1779 [00:23<00:02, 68.48it/s] 93%|█████████▎| 1648/1779 [00:23<00:01, 67.31it/s] 93%|█████████▎| 1655/1779 [00:23<00:01, 67.54it/s] 93%|█████████▎| 1662/1779 [00:23<00:01, 64.92it/s] 94%|█████████▍| 1671/1779 [00:23<00:01, 70.63it/s] 94%|█████████▍| 1679/1779 [00:24<00:01, 71.99it/s] 95%|█████████▍| 1687/1779 [00:24<00:01, 70.69it/s] 95%|█████████▌| 1695/1779 [00:24<00:01, 66.93it/s] 96%|█████████▌| 1703/1779 [00:24<00:01, 69.89it/s] 96%|█████████▌| 1712/1779 [00:24<00:00, 72.61it/s] 97%|█████████▋| 1720/1779 [00:24<00:00, 68.88it/s] 97%|█████████▋| 1729/1779 [00:24<00:00, 70.63it/s] 98%|█████████▊| 1737/1779 [00:24<00:00, 65.71it/s] 98%|█████████▊| 1744/1779 [00:25<00:00, 63.95it/s] 98%|█████████▊| 1752/1779 [00:25<00:00, 67.60it/s] 99%|█████████▉| 1759/1779 [00:25<00:00, 67.96it/s] 99%|█████████▉| 1766/1779 [00:25<00:00, 64.71it/s]100%|█████████▉| 1776/1779 [00:25<00:00, 63.50it/s]100%|██████████| 1779/1779 [00:25<00:00, 69.70it/s]
+  Recording y position and width for all integrations...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 35/1779 [00:00<00:05, 331.37it/s]  4%|▍         | 71/1779 [00:00<00:04, 341.97it/s]  6%|▋         | 112/1779 [00:00<00:04, 370.86it/s]  9%|▉         | 157/1779 [00:00<00:04, 374.16it/s] 11%|█         | 195/1779 [00:00<00:04, 366.78it/s] 13%|█▎        | 232/1779 [00:00<00:04, 353.96it/s] 16%|█▌        | 280/1779 [00:00<00:03, 388.29it/s] 18%|█▊        | 319/1779 [00:00<00:03, 384.23it/s] 20%|██        | 359/1779 [00:00<00:03, 386.90it/s] 22%|██▏       | 398/1779 [00:01<00:03, 371.99it/s] 25%|██▍       | 437/1779 [00:01<00:03, 374.92it/s] 27%|██▋       | 482/1779 [00:01<00:03, 394.66it/s] 30%|██▉       | 526/1779 [00:01<00:03, 404.96it/s] 32%|███▏      | 567/1779 [00:01<00:02, 405.76it/s] 34%|███▍      | 608/1779 [00:01<00:02, 406.22it/s] 36%|███▋      | 649/1779 [00:01<00:02, 404.59it/s] 39%|███▉      | 690/1779 [00:01<00:02, 392.68it/s] 41%|████      | 730/1779 [00:01<00:02, 385.30it/s] 43%|████▎     | 770/1779 [00:02<00:02, 382.83it/s] 45%|████▌     | 809/1779 [00:02<00:02, 379.21it/s] 48%|████▊     | 850/1779 [00:02<00:02, 382.54it/s] 50%|████▉     | 889/1779 [00:02<00:02, 380.62it/s] 52%|█████▏    | 928/1779 [00:02<00:02, 366.82it/s] 54%|█████▍    | 965/1779 [00:02<00:02, 366.19it/s] 57%|█████▋    | 1006/1779 [00:02<00:02, 377.07it/s] 59%|█████▊    | 1044/1779 [00:02<00:01, 369.28it/s] 61%|██████    | 1082/1779 [00:02<00:01, 362.26it/s] 63%|██████▎   | 1119/1779 [00:02<00:01, 357.29it/s] 65%|██████▍   | 1155/1779 [00:03<00:01, 352.01it/s] 67%|██████▋   | 1191/1779 [00:03<00:01, 348.65it/s] 69%|██████▉   | 1234/1779 [00:03<00:01, 371.82it/s] 72%|███████▏  | 1272/1779 [00:03<00:01, 360.08it/s] 74%|███████▍  | 1314/1779 [00:03<00:01, 350.11it/s] 76%|███████▋  | 1360/1779 [00:03<00:01, 378.24it/s] 79%|███████▊  | 1399/1779 [00:03<00:01, 377.26it/s] 81%|████████  | 1437/1779 [00:03<00:00, 376.58it/s] 83%|████████▎ | 1478/1779 [00:03<00:00, 384.12it/s] 85%|████████▌ | 1517/1779 [00:04<00:00, 371.06it/s] 88%|████████▊ | 1558/1779 [00:04<00:00, 373.03it/s] 90%|█████████ | 1604/1779 [00:04<00:00, 394.41it/s] 92%|█████████▏| 1644/1779 [00:04<00:00, 393.95it/s] 95%|█████████▍| 1686/1779 [00:04<00:00, 398.53it/s] 97%|█████████▋| 1730/1779 [00:04<00:00, 398.71it/s]100%|██████████| 1779/1779 [00:04<00:00, 381.19it/s]
+  Extracting aperture region...
+  Computing standard spectrum...
+  Performing optimal spectral extraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 40/1779 [00:00<00:04, 390.26it/s]  4%|▍         | 80/1779 [00:00<00:07, 232.25it/s]  6%|▌         | 107/1779 [00:00<00:07, 219.23it/s]  7%|▋         | 131/1779 [00:00<00:08, 203.88it/s]  9%|▊         | 153/1779 [00:00<00:07, 204.87it/s] 10%|▉         | 175/1779 [00:00<00:08, 182.29it/s] 11%|█         | 197/1779 [00:00<00:08, 190.85it/s] 12%|█▏        | 217/1779 [00:01<00:08, 186.91it/s] 13%|█▎        | 237/1779 [00:01<00:08, 185.93it/s] 14%|█▍        | 256/1779 [00:01<00:08, 181.19it/s] 15%|█▌        | 275/1779 [00:01<00:08, 183.28it/s] 17%|█▋        | 294/1779 [00:01<00:08, 172.02it/s] 18%|█▊        | 313/1779 [00:01<00:08, 171.23it/s] 19%|█▊        | 331/1779 [00:01<00:08, 173.02it/s] 20%|█▉        | 352/1779 [00:01<00:07, 178.43it/s] 21%|██        | 371/1779 [00:01<00:07, 179.45it/s] 22%|██▏       | 390/1779 [00:02<00:07, 178.01it/s] 23%|██▎       | 410/1779 [00:02<00:07, 172.64it/s] 24%|██▍       | 435/1779 [00:02<00:07, 186.16it/s] 26%|██▌       | 454/1779 [00:02<00:07, 173.74it/s] 27%|██▋       | 475/1779 [00:02<00:07, 176.11it/s] 28%|██▊       | 494/1779 [00:02<00:07, 173.42it/s] 29%|██▉       | 514/1779 [00:02<00:07, 177.76it/s] 30%|███       | 534/1779 [00:02<00:07, 171.93it/s] 31%|███▏      | 558/1779 [00:02<00:06, 183.14it/s] 32%|███▏      | 577/1779 [00:03<00:06, 184.92it/s] 34%|███▎      | 599/1779 [00:03<00:06, 187.58it/s] 35%|███▍      | 622/1779 [00:03<00:05, 195.98it/s] 36%|███▌      | 643/1779 [00:03<00:05, 198.85it/s] 37%|███▋      | 663/1779 [00:03<00:05, 194.07it/s] 39%|███▊      | 687/1779 [00:03<00:05, 199.47it/s] 40%|███▉      | 709/1779 [00:03<00:05, 205.04it/s] 41%|████      | 730/1779 [00:03<00:05, 189.80it/s] 42%|████▏     | 750/1779 [00:03<00:05, 184.61it/s] 43%|████▎     | 769/1779 [00:04<00:05, 175.08it/s] 44%|████▍     | 787/1779 [00:04<00:05, 167.46it/s] 45%|████▌     | 804/1779 [00:04<00:06, 155.58it/s] 46%|████▌     | 822/1779 [00:04<00:06, 152.83it/s] 47%|████▋     | 839/1779 [00:04<00:06, 148.27it/s] 48%|████▊     | 857/1779 [00:04<00:05, 155.05it/s] 49%|████▉     | 873/1779 [00:04<00:06, 150.12it/s] 50%|█████     | 890/1779 [00:04<00:06, 146.85it/s] 51%|█████     | 905/1779 [00:05<00:05, 146.26it/s] 52%|█████▏    | 924/1779 [00:05<00:05, 155.15it/s] 53%|█████▎    | 940/1779 [00:05<00:06, 137.84it/s] 54%|█████▍    | 962/1779 [00:05<00:05, 156.17it/s] 55%|█████▌    | 981/1779 [00:05<00:04, 164.02it/s] 56%|█████▌    | 1000/1779 [00:05<00:04, 170.48it/s] 57%|█████▋    | 1021/1779 [00:05<00:04, 180.10it/s] 58%|█████▊    | 1040/1779 [00:05<00:04, 181.01it/s] 60%|█████▉    | 1059/1779 [00:05<00:04, 173.16it/s] 61%|██████    | 1077/1779 [00:06<00:04, 169.86it/s] 62%|██████▏   | 1096/1779 [00:06<00:03, 173.64it/s] 63%|██████▎   | 1117/1779 [00:06<00:03, 179.69it/s] 64%|██████▍   | 1136/1779 [00:06<00:03, 173.41it/s] 65%|██████▍   | 1156/1779 [00:06<00:03, 179.51it/s] 66%|██████▌   | 1175/1779 [00:06<00:03, 171.49it/s] 67%|██████▋   | 1193/1779 [00:06<00:03, 172.44it/s] 68%|██████▊   | 1211/1779 [00:06<00:03, 169.91it/s] 69%|██████▉   | 1231/1779 [00:06<00:03, 169.61it/s] 70%|███████   | 1251/1779 [00:07<00:03, 174.67it/s] 72%|███████▏  | 1272/1779 [00:07<00:02, 176.20it/s] 73%|███████▎  | 1291/1779 [00:07<00:02, 178.69it/s] 74%|███████▎  | 1309/1779 [00:07<00:02, 168.65it/s] 75%|███████▍  | 1332/1779 [00:07<00:02, 183.06it/s] 76%|███████▌  | 1352/1779 [00:07<00:02, 184.92it/s] 77%|███████▋  | 1371/1779 [00:07<00:02, 181.05it/s] 78%|███████▊  | 1390/1779 [00:07<00:02, 179.86it/s] 79%|███████▉  | 1410/1779 [00:07<00:01, 185.16it/s] 80%|████████  | 1432/1779 [00:08<00:01, 190.60it/s] 82%|████████▏ | 1455/1779 [00:08<00:01, 200.73it/s] 83%|████████▎ | 1476/1779 [00:08<00:01, 193.71it/s] 84%|████████▍ | 1496/1779 [00:08<00:01, 191.32it/s] 85%|████████▌ | 1517/1779 [00:08<00:01, 196.16it/s] 86%|████████▋ | 1537/1779 [00:08<00:01, 189.26it/s] 88%|████████▊ | 1558/1779 [00:08<00:01, 192.85it/s] 89%|████████▊ | 1578/1779 [00:08<00:01, 190.89it/s] 90%|████████▉ | 1599/1779 [00:08<00:00, 191.74it/s] 91%|█████████ | 1619/1779 [00:09<00:00, 188.91it/s] 92%|█████████▏| 1638/1779 [00:09<00:00, 187.62it/s] 93%|█████████▎| 1657/1779 [00:09<00:00, 186.64it/s] 94%|█████████▍| 1676/1779 [00:09<00:00, 183.38it/s] 95%|█████████▌| 1698/1779 [00:09<00:00, 184.37it/s] 97%|█████████▋| 1717/1779 [00:09<00:00, 180.40it/s] 98%|█████████▊| 1737/1779 [00:09<00:00, 184.44it/s] 99%|█████████▉| 1760/1779 [00:09<00:00, 195.17it/s]100%|██████████| 1779/1779 [00:09<00:00, 180.69it/s]
+Stage 3 MAD = 17868 ppm
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Generating figures
+
+Total time (min): 1.03
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 3, 'variant': '', 'wall_s': 63.0, 'peak_topdir_bytes': 1305163340, 'end_topdir_bytes': 1305163340}
+WASP-39b_MIRI_LRS mirimage: the static-flag rule masks 2 columns (detector rows on MIRI): [193, 352]
+PREFETCH_OK /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/ecf/mirimage/s4_sci/S4_mps1_interpolated_intensity.txt
+mirimage sci: dropped bin 10.0000-10.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.2500-10.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.5000-10.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.7500-11.0000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.0000-11.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.2500-11.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.5000-11.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.7500-12.0000 um, outside the fit band [5.0, 10.0]
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+
+Starting Stage 4: Generate Light Curves
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Copying S4 control file
+Loading S3 save file:
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+  Using input file to create 20 channels.
+No identified outlier columns.
+  Masking detector pixel column 193.
+  Masking detector pixel column 352.
+Computing drift/jitter
+  0%|          | 0/1779 [00:00<?, ?it/s]  1%|▏         | 23/1779 [00:00<00:07, 222.50it/s]  3%|▎         | 46/1779 [00:00<00:09, 188.45it/s]  4%|▍         | 71/1779 [00:00<00:08, 212.60it/s]  6%|▌         | 98/1779 [00:00<00:07, 229.99it/s]  7%|▋         | 125/1779 [00:00<00:06, 242.78it/s]  8%|▊         | 150/1779 [00:00<00:06, 242.80it/s] 10%|█         | 178/1779 [00:00<00:06, 254.31it/s] 12%|█▏        | 206/1779 [00:00<00:06, 260.13it/s] 13%|█▎        | 236/1779 [00:00<00:05, 267.36it/s] 15%|█▍        | 266/1779 [00:01<00:05, 276.93it/s] 17%|█▋        | 294/1779 [00:01<00:05, 275.45it/s] 18%|█▊        | 322/1779 [00:01<00:05, 247.71it/s] 20%|█▉        | 348/1779 [00:01<00:06, 231.54it/s] 21%|██        | 376/1779 [00:01<00:05, 243.25it/s] 23%|██▎       | 404/1779 [00:01<00:05, 253.21it/s] 24%|██▍       | 431/1779 [00:01<00:05, 257.54it/s] 26%|██▌       | 460/1779 [00:01<00:04, 264.26it/s] 27%|██▋       | 488/1779 [00:01<00:04, 266.05it/s] 29%|██▉       | 516/1779 [00:02<00:04, 268.03it/s] 31%|███       | 545/1779 [00:02<00:04, 273.76it/s] 32%|███▏      | 573/1779 [00:02<00:04, 250.57it/s] 34%|███▍      | 602/1779 [00:02<00:04, 260.39it/s] 35%|███▌      | 631/1779 [00:02<00:04, 267.27it/s] 37%|███▋      | 659/1779 [00:02<00:04, 265.10it/s] 39%|███▊      | 686/1779 [00:02<00:04, 264.61it/s] 40%|████      | 713/1779 [00:02<00:04, 250.62it/s] 42%|████▏     | 739/1779 [00:02<00:04, 239.37it/s] 43%|████▎     | 764/1779 [00:03<00:04, 229.47it/s] 44%|████▍     | 788/1779 [00:03<00:04, 223.12it/s] 46%|████▌     | 811/1779 [00:03<00:04, 218.88it/s] 47%|████▋     | 833/1779 [00:03<00:04, 213.37it/s] 48%|████▊     | 855/1779 [00:03<00:04, 209.00it/s] 49%|████▉     | 876/1779 [00:03<00:04, 207.97it/s] 51%|█████     | 899/1779 [00:03<00:04, 212.31it/s] 52%|█████▏    | 922/1779 [00:03<00:04, 213.31it/s] 53%|█████▎    | 944/1779 [00:03<00:03, 214.71it/s] 55%|█████▍    | 971/1779 [00:04<00:03, 227.40it/s] 56%|█████▋    | 1001/1779 [00:04<00:03, 247.19it/s] 58%|█████▊    | 1026/1779 [00:04<00:03, 244.15it/s] 59%|█████▉    | 1051/1779 [00:04<00:03, 240.57it/s] 61%|██████    | 1081/1779 [00:04<00:02, 257.55it/s] 62%|██████▏   | 1111/1779 [00:04<00:02, 268.83it/s] 64%|██████▍   | 1139/1779 [00:04<00:02, 271.56it/s] 66%|██████▌   | 1170/1779 [00:04<00:02, 281.06it/s] 67%|██████▋   | 1199/1779 [00:04<00:02, 282.37it/s] 69%|██████▉   | 1228/1779 [00:04<00:01, 280.79it/s] 71%|███████   | 1259/1779 [00:05<00:01, 288.65it/s] 72%|███████▏  | 1288/1779 [00:05<00:01, 283.63it/s] 74%|███████▍  | 1317/1779 [00:05<00:01, 283.49it/s] 76%|███████▌  | 1346/1779 [00:05<00:01, 280.56it/s] 77%|███████▋  | 1375/1779 [00:05<00:01, 276.35it/s] 79%|███████▉  | 1403/1779 [00:05<00:01, 271.45it/s] 80%|████████  | 1432/1779 [00:05<00:01, 276.25it/s] 82%|████████▏ | 1460/1779 [00:05<00:01, 267.94it/s] 84%|████████▎ | 1487/1779 [00:05<00:01, 259.16it/s] 85%|████████▌ | 1513/1779 [00:06<00:01, 251.41it/s] 87%|████████▋ | 1539/1779 [00:06<00:00, 247.28it/s] 88%|████████▊ | 1565/1779 [00:06<00:00, 249.66it/s] 90%|████████▉ | 1593/1779 [00:06<00:00, 257.05it/s] 91%|█████████ | 1620/1779 [00:06<00:00, 258.22it/s] 93%|█████████▎| 1646/1779 [00:06<00:00, 228.45it/s] 94%|█████████▍| 1676/1779 [00:06<00:00, 246.87it/s] 96%|█████████▌| 1703/1779 [00:06<00:00, 252.02it/s] 97%|█████████▋| 1729/1779 [00:06<00:00, 251.31it/s] 99%|█████████▉| 1758/1779 [00:06<00:00, 261.65it/s]100%|██████████| 1779/1779 [00:07<00:00, 252.24it/s]
+Stage 4 MAD = 6844.54 ppm
+Generating light curves
+  Bandpass 0 = 5.000 - 5.250
+    indices 4 - 7, 4 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 1260 ppm
+  Bandpass 1 = 5.250 - 5.500
+    indices 8 - 11, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1320 ppm
+  Bandpass 2 = 5.500 - 5.750
+    indices 12 - 15, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1464 ppm
+  Bandpass 3 = 5.750 - 6.000
+    indices 16 - 20, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1420 ppm
+  Bandpass 4 = 6.000 - 6.250
+    indices 21 - 25, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1513 ppm
+  Bandpass 5 = 6.250 - 6.500
+    indices 26 - 31, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1459 ppm
+  Bandpass 6 = 6.500 - 6.750
+    indices 32 - 37, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1588 ppm
+  Bandpass 7 = 6.750 - 7.000
+    indices 38 - 43, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1947 ppm
+  Bandpass 8 = 7.000 - 7.250
+    indices 44 - 50, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1771 ppm
+  Bandpass 9 = 7.250 - 7.500
+    indices 51 - 57, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2052 ppm
+  Bandpass 10 = 7.500 - 7.750
+    indices 58 - 64, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2200 ppm
+  Bandpass 11 = 7.750 - 8.000
+    indices 65 - 72, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2334 ppm
+  Bandpass 12 = 8.000 - 8.250
+    indices 73 - 80, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2598 ppm
+  Bandpass 13 = 8.250 - 8.500
+    indices 81 - 89, 9 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2419 ppm
+  Bandpass 14 = 8.500 - 8.750
+    indices 90 - 98, 9 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 2641 ppm
+  Bandpass 15 = 8.750 - 9.000
+    indices 99 - 107, 9 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 3060 ppm
+  Bandpass 16 = 9.000 - 9.250
+    indices 108 - 117, 10 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 3155 ppm
+  Bandpass 17 = 9.250 - 9.500
+    indices 118 - 127, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3593 ppm
+  Bandpass 18 = 9.500 - 9.750
+    indices 128 - 137, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3836 ppm
+  Bandpass 19 = 9.750 - 10.000
+    indices 138 - 148, 11 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 4150 ppm
+Generating white-light light curve
+  White-light Bandpass = 5.000 - 10.000
+  Sigma clipped 2 outliers in time  series
+    MAD = 475 ppm
+Computing ExoTiC limb-darkening coefficients...
+Saving results...
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_LCData.h5
+
+Total time (min): 0.54
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 4, 'variant': 'sci', 'wall_s': 32.3, 'peak_topdir_bytes': 1354087546, 'end_topdir_bytes': 1354087546}
+== b done Tue Dec 22 12:59:59 PM PST 2026
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:16: RuntimeWarning: Mean of empty slice
+  J=json.load(open(B+"blank/res.json")); Z=np.load(B+"blank/mean.npz"); return np.nanmean([Z[d["file"]]/np.nanmean(Z[d["file"]][:,BG],1)[:,None] for d in J if d["tint"]>8 and "KELT" not in d["target"] and d["target"]!="WASP-39"],0)/fl
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:10: RuntimeWarning: All-NaN slice encountered
+  w=z[max(0,r-10):r+11]; m=np.nanmedian(w,0); d=abs(w-m); w=np.where(d>4*1.4826*np.nanmedian(d,0),np.nan,w); o[r]=np.nanmean(w,0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:10: RuntimeWarning: Mean of empty slice
+  w=z[max(0,r-10):r+11]; m=np.nanmedian(w,0); d=abs(w-m); w=np.where(d>4*1.4826*np.nanmedian(d,0),np.nan,w); o[r]=np.nanmean(w,0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:25: RuntimeWarning: Mean of empty slice
+  with fits.open(f,memmap=False) as h: x=h["SCI"].data.astype(float); q=h["DQ"].data; x[(q&1)>0]=np.nan; acc.append((np.nanmean(x,0),len(x)))
+b2 rows 222 241 subtracted light in the box, pct of the star: 2.87
+b2 rows 242 261 subtracted light in the box, pct of the star: 2.02
+b2 rows 262 289 subtracted light in the box, pct of the star: 2.05
+b2 rows 290 319 subtracted light in the box, pct of the star: 1.57
+b2 rows 320 379 subtracted light in the box, pct of the star: 0.70
+WARNING: Unable to find an output metadata file from Eureka!'s S2 in the folder:
+"/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/"
+Assuming this S2 data was produced by another pipeline.
+
+Starting Stage 3 Reduction
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/
+  Found 9 data file(s) ending in mirimage_calints.fits
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Using ap=5, bg=11, expand=1
+Copying S3 control file
+Starting batch 1 of 1 with 9 files
+  Reading file 1...  Reading file 2...  Reading file 3...  Reading file 4...  Reading file 5...  Reading file 6...  Reading file 7...  Reading file 8...  Reading file 9...
+  Concatenating files...
+  Masking NaNs/infs in data arrays...
+    FLUX has 179679 NaNs/infs, which is 0.81% of all pixels.
+    ERR has 179679 NaNs/infs, which is 0.81% of all pixels.
+    V0 has 179679 NaNs/infs, which is 0.81% of all pixels.
+  Locating source position...
+    Source position on detector is row 25.
+  Converting from data numbers per second (DN/s) to electrons...
+  Using provided gainfile=/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_gain_0042.fits to convert units to DN...
+  Computing clean median frame...
+  Performing background outlier rejection...
+    Flagged 0.001306% of pixels as bad.
+  Performing CxC background subtraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  1%|▏         | 26/1779 [00:00<00:08, 209.50it/s]  3%|▎         | 47/1779 [00:00<00:16, 104.33it/s]  3%|▎         | 60/1779 [00:00<00:21, 80.78it/s]   4%|▍         | 70/1779 [00:00<00:23, 73.05it/s]  4%|▍         | 79/1779 [00:00<00:24, 69.92it/s]  5%|▍         | 87/1779 [00:01<00:25, 65.23it/s]  5%|▌         | 95/1779 [00:01<00:25, 65.66it/s]  6%|▌         | 102/1779 [00:01<00:25, 65.84it/s]  6%|▌         | 109/1779 [00:01<00:26, 64.08it/s]  7%|▋         | 116/1779 [00:01<00:26, 62.75it/s]  7%|▋         | 123/1779 [00:01<00:28, 59.05it/s]  7%|▋         | 131/1779 [00:01<00:25, 64.13it/s]  8%|▊         | 138/1779 [00:01<00:25, 64.46it/s]  8%|▊         | 145/1779 [00:02<00:26, 62.21it/s]  9%|▊         | 152/1779 [00:02<00:25, 63.87it/s]  9%|▉         | 159/1779 [00:02<00:29, 55.36it/s]  9%|▉         | 165/1779 [00:02<00:29, 55.32it/s] 10%|▉         | 174/1779 [00:02<00:26, 60.89it/s] 10%|█         | 181/1779 [00:02<00:28, 55.78it/s] 11%|█         | 187/1779 [00:02<00:29, 54.14it/s] 11%|█         | 197/1779 [00:02<00:25, 62.22it/s] 11%|█▏        | 204/1779 [00:03<00:25, 62.56it/s] 12%|█▏        | 211/1779 [00:03<00:25, 61.44it/s] 12%|█▏        | 219/1779 [00:03<00:25, 61.00it/s] 13%|█▎        | 228/1779 [00:03<00:24, 64.15it/s] 13%|█▎        | 235/1779 [00:03<00:23, 64.70it/s] 14%|█▎        | 242/1779 [00:03<00:24, 63.46it/s] 14%|█▍        | 249/1779 [00:03<00:23, 64.98it/s] 14%|█▍        | 256/1779 [00:03<00:25, 60.58it/s] 15%|█▍        | 265/1779 [00:03<00:22, 66.02it/s] 15%|█▌        | 272/1779 [00:04<00:24, 61.66it/s] 16%|█▌        | 279/1779 [00:04<00:26, 56.25it/s] 16%|█▌        | 288/1779 [00:04<00:24, 59.84it/s] 17%|█▋        | 295/1779 [00:04<00:23, 62.03it/s] 17%|█▋        | 302/1779 [00:04<00:24, 60.22it/s] 17%|█▋        | 309/1779 [00:04<00:23, 62.22it/s] 18%|█▊        | 316/1779 [00:04<00:23, 62.34it/s] 18%|█▊        | 323/1779 [00:05<00:26, 55.54it/s] 19%|█▊        | 332/1779 [00:05<00:25, 56.67it/s] 19%|█▉        | 340/1779 [00:05<00:23, 60.17it/s] 20%|█▉        | 347/1779 [00:05<00:24, 59.55it/s] 20%|█▉        | 354/1779 [00:05<00:23, 60.06it/s] 20%|██        | 362/1779 [00:05<00:22, 62.10it/s] 21%|██        | 369/1779 [00:05<00:23, 61.05it/s] 21%|██        | 376/1779 [00:05<00:24, 57.40it/s] 22%|██▏       | 384/1779 [00:06<00:23, 58.25it/s] 22%|██▏       | 392/1779 [00:06<00:22, 62.23it/s] 22%|██▏       | 399/1779 [00:06<00:22, 61.91it/s] 23%|██▎       | 406/1779 [00:06<00:22, 59.80it/s] 23%|██▎       | 413/1779 [00:06<00:22, 61.97it/s] 24%|██▎       | 420/1779 [00:06<00:30, 45.16it/s] 24%|██▍       | 434/1779 [00:06<00:20, 64.39it/s] 25%|██▍       | 442/1779 [00:06<00:20, 66.18it/s] 25%|██▌       | 450/1779 [00:07<00:20, 63.76it/s] 26%|██▌       | 457/1779 [00:07<00:20, 63.04it/s] 26%|██▌       | 464/1779 [00:07<00:22, 59.09it/s] 26%|██▋       | 471/1779 [00:07<00:23, 55.92it/s] 27%|██▋       | 478/1779 [00:07<00:23, 55.23it/s] 27%|██▋       | 486/1779 [00:07<00:23, 55.90it/s] 28%|██▊       | 496/1779 [00:07<00:22, 56.57it/s] 28%|██▊       | 503/1779 [00:08<00:22, 57.55it/s] 29%|██▊       | 511/1779 [00:08<00:20, 61.50it/s] 29%|██▉       | 518/1779 [00:08<00:20, 62.52it/s] 30%|██▉       | 525/1779 [00:08<00:21, 59.68it/s] 30%|██▉       | 532/1779 [00:08<00:23, 54.19it/s] 30%|███       | 540/1779 [00:08<00:20, 60.27it/s] 31%|███       | 547/1779 [00:08<00:20, 60.73it/s] 31%|███       | 554/1779 [00:08<00:20, 60.09it/s] 32%|███▏      | 561/1779 [00:09<00:22, 54.73it/s] 32%|███▏      | 569/1779 [00:09<00:20, 59.43it/s] 32%|███▏      | 576/1779 [00:09<00:20, 59.03it/s] 33%|███▎      | 583/1779 [00:09<00:19, 60.62it/s] 33%|███▎      | 590/1779 [00:09<00:21, 56.54it/s] 34%|███▎      | 596/1779 [00:09<00:21, 55.28it/s] 34%|███▍      | 603/1779 [00:09<00:21, 54.07it/s] 34%|███▍      | 611/1779 [00:09<00:19, 59.91it/s] 35%|███▍      | 620/1779 [00:10<00:18, 62.78it/s] 35%|███▌      | 629/1779 [00:10<00:17, 63.95it/s] 36%|███▌      | 636/1779 [00:10<00:17, 65.09it/s] 36%|███▌      | 644/1779 [00:10<00:17, 63.18it/s] 37%|███▋      | 651/1779 [00:10<00:18, 61.89it/s] 37%|███▋      | 658/1779 [00:10<00:18, 61.95it/s] 37%|███▋      | 665/1779 [00:10<00:19, 57.47it/s] 38%|███▊      | 673/1779 [00:10<00:18, 60.96it/s] 38%|███▊      | 680/1779 [00:11<00:18, 58.19it/s] 39%|███▊      | 687/1779 [00:11<00:17, 60.83it/s] 39%|███▉      | 694/1779 [00:11<00:19, 56.83it/s] 39%|███▉      | 700/1779 [00:11<00:19, 54.18it/s] 40%|███▉      | 706/1779 [00:11<00:21, 50.07it/s] 40%|████      | 712/1779 [00:11<00:23, 45.74it/s] 40%|████      | 717/1779 [00:11<00:23, 44.85it/s] 41%|████      | 723/1779 [00:11<00:24, 43.47it/s] 41%|████      | 731/1779 [00:12<00:21, 49.79it/s] 42%|████▏     | 740/1779 [00:12<00:18, 57.54it/s] 42%|████▏     | 746/1779 [00:12<00:21, 48.66it/s] 42%|████▏     | 756/1779 [00:12<00:18, 56.30it/s] 43%|████▎     | 762/1779 [00:12<00:18, 55.00it/s] 43%|████▎     | 770/1779 [00:12<00:16, 59.70it/s] 44%|████▎     | 777/1779 [00:12<00:17, 56.69it/s] 44%|████▍     | 783/1779 [00:12<00:17, 55.86it/s] 44%|████▍     | 790/1779 [00:13<00:18, 54.86it/s] 45%|████▍     | 799/1779 [00:13<00:16, 60.04it/s] 45%|████▌     | 806/1779 [00:13<00:15, 61.04it/s] 46%|████▌     | 813/1779 [00:13<00:15, 62.78it/s] 46%|████▌     | 820/1779 [00:13<00:15, 62.66it/s] 46%|████▋     | 827/1779 [00:13<00:15, 60.88it/s] 47%|████▋     | 834/1779 [00:13<00:15, 60.32it/s] 47%|████▋     | 841/1779 [00:13<00:15, 60.74it/s] 48%|████▊     | 849/1779 [00:14<00:15, 61.12it/s] 48%|████▊     | 856/1779 [00:14<00:15, 59.93it/s] 49%|████▊     | 863/1779 [00:14<00:15, 59.94it/s] 49%|████▉     | 870/1779 [00:14<00:15, 60.22it/s] 49%|████▉     | 877/1779 [00:14<00:15, 56.65it/s] 50%|████▉     | 884/1779 [00:14<00:14, 59.75it/s] 50%|█████     | 891/1779 [00:14<00:14, 61.08it/s] 50%|█████     | 898/1779 [00:14<00:15, 58.66it/s] 51%|█████     | 904/1779 [00:14<00:14, 58.83it/s] 51%|█████     | 911/1779 [00:15<00:14, 59.27it/s] 52%|█████▏    | 917/1779 [00:15<00:15, 56.74it/s] 52%|█████▏    | 925/1779 [00:15<00:14, 59.97it/s] 52%|█████▏    | 932/1779 [00:15<00:13, 61.49it/s] 53%|█████▎    | 939/1779 [00:15<00:14, 58.24it/s] 53%|█████▎    | 947/1779 [00:15<00:13, 60.30it/s] 54%|█████▎    | 955/1779 [00:15<00:12, 65.10it/s] 54%|█████▍    | 962/1779 [00:15<00:12, 65.04it/s] 54%|█████▍    | 969/1779 [00:16<00:14, 57.06it/s] 55%|█████▍    | 976/1779 [00:16<00:13, 59.65it/s] 55%|█████▌    | 983/1779 [00:16<00:13, 58.48it/s] 56%|█████▌    | 989/1779 [00:16<00:13, 57.44it/s] 56%|█████▌    | 997/1779 [00:16<00:12, 61.10it/s] 56%|█████▋    | 1004/1779 [00:16<00:12, 62.43it/s] 57%|█████▋    | 1013/1779 [00:16<00:11, 67.34it/s] 57%|█████▋    | 1020/1779 [00:16<00:11, 65.42it/s] 58%|█████▊    | 1028/1779 [00:16<00:11, 64.79it/s] 58%|█████▊    | 1036/1779 [00:17<00:11, 66.18it/s] 59%|█████▊    | 1044/1779 [00:17<00:10, 67.70it/s] 59%|█████▉    | 1051/1779 [00:17<00:11, 64.53it/s] 60%|█████▉    | 1059/1779 [00:17<00:11, 63.83it/s] 60%|██████    | 1068/1779 [00:17<00:11, 63.69it/s] 60%|██████    | 1076/1779 [00:17<00:10, 66.93it/s] 61%|██████    | 1084/1779 [00:17<00:10, 64.49it/s] 61%|██████▏   | 1091/1779 [00:17<00:10, 64.89it/s] 62%|██████▏   | 1098/1779 [00:18<00:11, 61.67it/s] 62%|██████▏   | 1105/1779 [00:18<00:10, 61.58it/s] 63%|██████▎   | 1112/1779 [00:18<00:10, 62.40it/s] 63%|██████▎   | 1120/1779 [00:18<00:11, 59.09it/s] 63%|██████▎   | 1129/1779 [00:18<00:10, 63.40it/s] 64%|██████▍   | 1136/1779 [00:18<00:10, 59.89it/s] 64%|██████▍   | 1144/1779 [00:18<00:10, 60.97it/s] 65%|██████▍   | 1151/1779 [00:18<00:10, 60.65it/s] 65%|██████▌   | 1158/1779 [00:19<00:10, 62.08it/s] 66%|██████▌   | 1166/1779 [00:19<00:09, 64.82it/s] 66%|██████▌   | 1173/1779 [00:19<00:09, 63.86it/s] 66%|██████▋   | 1180/1779 [00:19<00:09, 61.08it/s] 67%|██████▋   | 1187/1779 [00:19<00:09, 59.41it/s] 67%|██████▋   | 1195/1779 [00:19<00:09, 60.21it/s] 68%|██████▊   | 1204/1779 [00:19<00:09, 60.14it/s] 68%|██████▊   | 1213/1779 [00:19<00:09, 60.64it/s] 69%|██████▊   | 1220/1779 [00:20<00:09, 60.84it/s] 69%|██████▉   | 1228/1779 [00:20<00:08, 63.23it/s] 69%|██████▉   | 1235/1779 [00:20<00:08, 63.52it/s] 70%|██████▉   | 1242/1779 [00:20<00:08, 61.91it/s] 70%|███████   | 1249/1779 [00:20<00:08, 59.52it/s] 71%|███████   | 1258/1779 [00:20<00:08, 58.53it/s] 71%|███████   | 1267/1779 [00:20<00:08, 60.32it/s] 72%|███████▏  | 1277/1779 [00:20<00:08, 61.94it/s] 72%|███████▏  | 1284/1779 [00:21<00:08, 59.67it/s] 73%|███████▎  | 1291/1779 [00:21<00:08, 59.69it/s] 73%|███████▎  | 1299/1779 [00:21<00:07, 61.65it/s] 73%|███████▎  | 1306/1779 [00:21<00:08, 59.08it/s] 74%|███████▎  | 1312/1779 [00:21<00:09, 50.98it/s] 74%|███████▍  | 1323/1779 [00:21<00:07, 63.05it/s] 75%|███████▍  | 1331/1779 [00:21<00:07, 63.46it/s] 75%|███████▌  | 1338/1779 [00:21<00:06, 64.55it/s] 76%|███████▌  | 1345/1779 [00:22<00:06, 62.45it/s] 76%|███████▌  | 1353/1779 [00:22<00:07, 56.65it/s] 77%|███████▋  | 1364/1779 [00:22<00:06, 67.53it/s] 77%|███████▋  | 1372/1779 [00:22<00:06, 67.14it/s] 78%|███████▊  | 1379/1779 [00:22<00:06, 58.27it/s] 78%|███████▊  | 1387/1779 [00:22<00:06, 62.43it/s] 79%|███████▊  | 1397/1779 [00:22<00:05, 69.59it/s] 79%|███████▉  | 1405/1779 [00:23<00:05, 63.08it/s] 79%|███████▉  | 1413/1779 [00:23<00:05, 62.92it/s] 80%|███████▉  | 1420/1779 [00:23<00:05, 63.59it/s] 80%|████████  | 1427/1779 [00:23<00:05, 61.67it/s] 81%|████████  | 1435/1779 [00:23<00:05, 59.77it/s] 81%|████████  | 1444/1779 [00:23<00:05, 57.60it/s] 82%|████████▏ | 1453/1779 [00:23<00:05, 59.10it/s] 82%|████████▏ | 1462/1779 [00:24<00:05, 60.00it/s] 83%|████████▎ | 1470/1779 [00:24<00:05, 58.90it/s] 83%|████████▎ | 1479/1779 [00:24<00:04, 63.76it/s] 84%|████████▎ | 1486/1779 [00:24<00:04, 60.84it/s] 84%|████████▍ | 1493/1779 [00:24<00:04, 62.58it/s] 84%|████████▍ | 1500/1779 [00:24<00:04, 62.60it/s] 85%|████████▍ | 1507/1779 [00:24<00:04, 61.44it/s] 85%|████████▌ | 1514/1779 [00:24<00:04, 58.75it/s] 86%|████████▌ | 1523/1779 [00:24<00:04, 63.12it/s] 86%|████████▌ | 1530/1779 [00:25<00:04, 58.65it/s] 87%|████████▋ | 1540/1779 [00:25<00:03, 64.19it/s] 87%|████████▋ | 1548/1779 [00:25<00:03, 65.35it/s] 87%|████████▋ | 1555/1779 [00:25<00:03, 61.81it/s] 88%|████████▊ | 1563/1779 [00:25<00:03, 60.45it/s] 88%|████████▊ | 1570/1779 [00:25<00:03, 58.91it/s] 89%|████████▊ | 1578/1779 [00:25<00:03, 62.87it/s] 89%|████████▉ | 1585/1779 [00:26<00:03, 61.23it/s] 90%|████████▉ | 1593/1779 [00:26<00:03, 61.10it/s] 90%|████████▉ | 1601/1779 [00:26<00:02, 63.10it/s] 90%|█████████ | 1608/1779 [00:26<00:03, 56.28it/s] 91%|█████████ | 1617/1779 [00:26<00:02, 61.12it/s] 91%|█████████▏| 1624/1779 [00:26<00:02, 61.15it/s] 92%|█████████▏| 1631/1779 [00:26<00:02, 50.25it/s] 92%|█████████▏| 1638/1779 [00:26<00:02, 51.77it/s] 92%|█████████▏| 1645/1779 [00:27<00:02, 55.11it/s] 93%|█████████▎| 1651/1779 [00:27<00:02, 49.17it/s] 93%|█████████▎| 1660/1779 [00:27<00:02, 56.53it/s] 94%|█████████▍| 1668/1779 [00:27<00:01, 60.45it/s] 94%|█████████▍| 1675/1779 [00:27<00:01, 54.95it/s] 94%|█████████▍| 1681/1779 [00:27<00:01, 54.98it/s] 95%|█████████▍| 1689/1779 [00:27<00:01, 60.06it/s] 95%|█████████▌| 1696/1779 [00:27<00:01, 62.38it/s] 96%|█████████▌| 1703/1779 [00:28<00:01, 61.72it/s] 96%|█████████▌| 1710/1779 [00:28<00:01, 57.99it/s] 97%|█████████▋| 1720/1779 [00:28<00:00, 61.69it/s] 97%|█████████▋| 1730/1779 [00:28<00:00, 67.30it/s] 98%|█████████▊| 1738/1779 [00:28<00:00, 68.11it/s] 98%|█████████▊| 1745/1779 [00:28<00:00, 64.30it/s] 99%|█████████▊| 1753/1779 [00:28<00:00, 64.73it/s] 99%|█████████▉| 1760/1779 [00:28<00:00, 62.45it/s] 99%|█████████▉| 1767/1779 [00:29<00:00, 62.76it/s]100%|█████████▉| 1774/1779 [00:29<00:00, 58.02it/s]100%|██████████| 1779/1779 [00:29<00:00, 60.70it/s]
+  Recording y position and width for all integrations...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 34/1779 [00:00<00:05, 330.63it/s]  4%|▍         | 76/1779 [00:00<00:04, 373.56it/s]  6%|▋         | 115/1779 [00:00<00:04, 378.93it/s]  9%|▊         | 153/1779 [00:00<00:04, 352.67it/s] 11%|█         | 189/1779 [00:00<00:04, 339.05it/s] 13%|█▎        | 229/1779 [00:00<00:04, 354.87it/s] 15%|█▌        | 267/1779 [00:00<00:04, 358.78it/s] 17%|█▋        | 306/1779 [00:00<00:04, 356.84it/s] 20%|█▉        | 348/1779 [00:00<00:03, 369.52it/s] 22%|██▏       | 386/1779 [00:01<00:03, 366.35it/s] 24%|██▍       | 423/1779 [00:01<00:03, 353.67it/s] 26%|██▌       | 460/1779 [00:01<00:03, 353.27it/s] 28%|██▊       | 496/1779 [00:01<00:03, 355.17it/s] 30%|██▉       | 532/1779 [00:01<00:03, 336.74it/s] 32%|███▏      | 572/1779 [00:01<00:03, 352.47it/s] 34%|███▍      | 608/1779 [00:01<00:03, 321.12it/s] 36%|███▌      | 643/1779 [00:01<00:03, 319.36it/s] 38%|███▊      | 676/1779 [00:01<00:03, 317.91it/s] 40%|████      | 713/1779 [00:02<00:03, 328.92it/s] 42%|████▏     | 749/1779 [00:02<00:03, 335.58it/s] 44%|████▍     | 787/1779 [00:02<00:02, 345.24it/s] 47%|████▋     | 830/1779 [00:02<00:02, 362.93it/s] 49%|████▊     | 867/1779 [00:02<00:02, 358.60it/s] 51%|█████     | 903/1779 [00:02<00:02, 333.65it/s] 53%|█████▎    | 938/1779 [00:02<00:02, 328.17it/s] 55%|█████▍    | 973/1779 [00:02<00:02, 332.07it/s] 57%|█████▋    | 1007/1779 [00:02<00:02, 330.32it/s] 59%|█████▊    | 1041/1779 [00:03<00:02, 330.76it/s] 60%|██████    | 1075/1779 [00:03<00:02, 325.96it/s] 62%|██████▏   | 1110/1779 [00:03<00:02, 331.56it/s] 64%|██████▍   | 1144/1779 [00:03<00:01, 332.17it/s] 66%|██████▌   | 1178/1779 [00:03<00:01, 327.19it/s] 68%|██████▊   | 1213/1779 [00:03<00:01, 326.85it/s] 70%|███████   | 1247/1779 [00:03<00:01, 324.97it/s] 72%|███████▏  | 1284/1779 [00:03<00:01, 329.04it/s] 74%|███████▍  | 1321/1779 [00:03<00:01, 331.22it/s] 76%|███████▋  | 1359/1779 [00:03<00:01, 344.95it/s] 78%|███████▊  | 1396/1779 [00:04<00:01, 348.52it/s] 80%|████████  | 1431/1779 [00:04<00:01, 345.91it/s] 82%|████████▏ | 1466/1779 [00:04<00:00, 342.75it/s] 84%|████████▍ | 1501/1779 [00:04<00:00, 336.47it/s] 86%|████████▋ | 1536/1779 [00:04<00:00, 339.93it/s] 88%|████████▊ | 1572/1779 [00:04<00:00, 343.72it/s] 91%|█████████ | 1614/1779 [00:04<00:00, 364.58it/s] 93%|█████████▎| 1651/1779 [00:04<00:00, 349.44it/s] 95%|█████████▍| 1687/1779 [00:04<00:00, 347.13it/s] 97%|█████████▋| 1723/1779 [00:05<00:00, 349.57it/s] 99%|█████████▉| 1765/1779 [00:05<00:00, 367.53it/s]100%|██████████| 1779/1779 [00:05<00:00, 344.22it/s]
+  Extracting aperture region...
+  Computing standard spectrum...
+  Performing optimal spectral extraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 31/1779 [00:00<00:05, 299.91it/s]  3%|▎         | 61/1779 [00:00<00:10, 168.65it/s]  5%|▍         | 86/1779 [00:00<00:08, 191.15it/s]  6%|▌         | 108/1779 [00:00<00:08, 194.63it/s]  7%|▋         | 130/1779 [00:00<00:08, 194.15it/s]  8%|▊         | 151/1779 [00:00<00:08, 183.83it/s] 10%|▉         | 171/1779 [00:00<00:10, 158.69it/s] 11%|█         | 192/1779 [00:01<00:09, 171.20it/s] 12%|█▏        | 214/1779 [00:01<00:08, 174.78it/s] 13%|█▎        | 234/1779 [00:01<00:08, 178.20it/s] 14%|█▍        | 254/1779 [00:01<00:08, 180.40it/s] 15%|█▌        | 273/1779 [00:01<00:08, 179.92it/s] 16%|█▋        | 292/1779 [00:01<00:08, 172.26it/s] 18%|█▊        | 312/1779 [00:01<00:08, 174.90it/s] 19%|█▊        | 330/1779 [00:01<00:08, 164.36it/s] 20%|█▉        | 349/1779 [00:01<00:08, 161.02it/s] 21%|██        | 367/1779 [00:02<00:09, 153.48it/s] 22%|██▏       | 384/1779 [00:02<00:09, 151.91it/s] 23%|██▎       | 402/1779 [00:02<00:08, 153.81it/s] 23%|██▎       | 418/1779 [00:02<00:08, 154.08it/s] 24%|██▍       | 434/1779 [00:02<00:08, 150.71it/s] 25%|██▌       | 450/1779 [00:02<00:09, 146.65it/s] 26%|██▌       | 465/1779 [00:02<00:09, 145.75it/s] 27%|██▋       | 480/1779 [00:02<00:08, 145.96it/s] 28%|██▊       | 495/1779 [00:02<00:08, 142.89it/s] 29%|██▉       | 515/1779 [00:03<00:08, 152.47it/s] 30%|██▉       | 533/1779 [00:03<00:08, 152.97it/s] 31%|███       | 549/1779 [00:03<00:08, 147.13it/s] 32%|███▏      | 570/1779 [00:03<00:07, 156.07it/s] 33%|███▎      | 588/1779 [00:03<00:07, 155.38it/s] 34%|███▍      | 604/1779 [00:03<00:07, 152.22it/s] 35%|███▌      | 623/1779 [00:03<00:07, 156.95it/s] 36%|███▌      | 639/1779 [00:03<00:07, 155.41it/s] 37%|███▋      | 655/1779 [00:04<00:07, 150.91it/s] 38%|███▊      | 674/1779 [00:04<00:06, 160.12it/s] 39%|███▉      | 691/1779 [00:04<00:07, 153.52it/s] 40%|███▉      | 707/1779 [00:04<00:07, 149.86it/s] 41%|████      | 724/1779 [00:04<00:07, 148.63it/s] 42%|████▏     | 743/1779 [00:04<00:06, 159.70it/s] 43%|████▎     | 760/1779 [00:04<00:06, 154.99it/s] 44%|████▎     | 777/1779 [00:04<00:06, 157.83it/s] 45%|████▍     | 793/1779 [00:04<00:06, 153.05it/s] 45%|████▌     | 809/1779 [00:05<00:06, 150.38it/s] 46%|████▋     | 825/1779 [00:05<00:06, 150.69it/s] 47%|████▋     | 845/1779 [00:05<00:06, 155.45it/s] 48%|████▊     | 862/1779 [00:05<00:05, 154.91it/s] 49%|████▉     | 880/1779 [00:05<00:05, 153.41it/s] 50%|█████     | 897/1779 [00:05<00:05, 154.81it/s] 51%|█████▏    | 915/1779 [00:05<00:05, 157.59it/s] 52%|█████▏    | 931/1779 [00:05<00:05, 156.95it/s] 53%|█████▎    | 947/1779 [00:05<00:05, 154.67it/s] 54%|█████▍    | 965/1779 [00:06<00:05, 158.24it/s] 55%|█████▌    | 984/1779 [00:06<00:04, 165.73it/s] 56%|█████▋    | 1001/1779 [00:06<00:04, 157.45it/s] 57%|█████▋    | 1019/1779 [00:06<00:04, 163.22it/s] 58%|█████▊    | 1037/1779 [00:06<00:04, 166.06it/s] 59%|█████▉    | 1056/1779 [00:06<00:04, 172.62it/s] 60%|██████    | 1075/1779 [00:06<00:04, 174.09it/s] 62%|██████▏   | 1096/1779 [00:06<00:03, 184.28it/s] 63%|██████▎   | 1115/1779 [00:06<00:03, 183.29it/s] 64%|██████▎   | 1134/1779 [00:06<00:03, 183.62it/s] 65%|██████▍   | 1153/1779 [00:07<00:03, 176.73it/s] 66%|██████▌   | 1171/1779 [00:07<00:03, 175.71it/s] 67%|██████▋   | 1191/1779 [00:07<00:03, 178.18it/s] 68%|██████▊   | 1209/1779 [00:07<00:03, 176.91it/s] 69%|██████▉   | 1229/1779 [00:07<00:03, 178.20it/s] 70%|███████   | 1249/1779 [00:07<00:02, 176.83it/s] 71%|███████▏  | 1269/1779 [00:07<00:02, 176.84it/s] 73%|███████▎  | 1292/1779 [00:07<00:02, 189.81it/s] 74%|███████▎  | 1312/1779 [00:07<00:02, 182.21it/s] 75%|███████▍  | 1331/1779 [00:08<00:02, 182.37it/s] 76%|███████▌  | 1352/1779 [00:08<00:02, 179.10it/s] 77%|███████▋  | 1374/1779 [00:08<00:02, 178.78it/s] 78%|███████▊  | 1393/1779 [00:08<00:02, 176.12it/s] 79%|███████▉  | 1411/1779 [00:08<00:02, 169.74it/s] 80%|████████  | 1430/1779 [00:08<00:02, 171.91it/s] 81%|████████▏ | 1448/1779 [00:08<00:01, 169.91it/s] 82%|████████▏ | 1466/1779 [00:08<00:01, 163.67it/s] 83%|████████▎ | 1483/1779 [00:08<00:01, 157.69it/s] 84%|████████▍ | 1500/1779 [00:09<00:01, 160.15it/s] 85%|████████▌ | 1517/1779 [00:09<00:01, 145.97it/s] 86%|████████▋ | 1535/1779 [00:09<00:01, 152.36it/s] 87%|████████▋ | 1551/1779 [00:09<00:01, 148.83it/s] 88%|████████▊ | 1567/1779 [00:09<00:01, 151.42it/s] 89%|████████▉ | 1583/1779 [00:09<00:01, 151.71it/s] 90%|████████▉ | 1599/1779 [00:09<00:01, 149.31it/s] 91%|█████████ | 1615/1779 [00:09<00:01, 148.01it/s] 92%|█████████▏| 1630/1779 [00:09<00:01, 147.01it/s] 93%|█████████▎| 1649/1779 [00:10<00:00, 156.45it/s] 94%|█████████▍| 1668/1779 [00:10<00:00, 165.39it/s] 95%|█████████▍| 1686/1779 [00:10<00:00, 158.70it/s] 96%|█████████▌| 1703/1779 [00:10<00:00, 161.22it/s] 97%|█████████▋| 1722/1779 [00:10<00:00, 152.52it/s] 98%|█████████▊| 1742/1779 [00:10<00:00, 162.44it/s] 99%|█████████▉| 1761/1779 [00:10<00:00, 162.21it/s]100%|██████████| 1779/1779 [00:10<00:00, 163.62it/s]
+Stage 3 MAD = 17752 ppm
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Generating figures
+
+Total time (min): 1.15
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 3, 'variant': '', 'wall_s': 69.9, 'peak_topdir_bytes': 1305168254, 'end_topdir_bytes': 1305168254}
+WASP-39b_MIRI_LRS mirimage: the static-flag rule masks 2 columns (detector rows on MIRI): [193, 352]
+PREFETCH_OK /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/ecf/mirimage/s4_sci/S4_mps1_interpolated_intensity.txt
+mirimage sci: dropped bin 10.0000-10.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.2500-10.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.5000-10.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.7500-11.0000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.0000-11.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.2500-11.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.5000-11.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.7500-12.0000 um, outside the fit band [5.0, 10.0]
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+
+Starting Stage 4: Generate Light Curves
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Copying S4 control file
+Loading S3 save file:
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+  Using input file to create 20 channels.
+No identified outlier columns.
+  Masking detector pixel column 193.
+  Masking detector pixel column 352.
+Computing drift/jitter
+  0%|          | 0/1779 [00:00<?, ?it/s]  1%|▏         | 25/1779 [00:00<00:07, 245.38it/s]  3%|▎         | 50/1779 [00:00<00:10, 170.27it/s]  4%|▍         | 69/1779 [00:00<00:10, 164.45it/s]  5%|▍         | 87/1779 [00:00<00:10, 160.52it/s]  6%|▌         | 104/1779 [00:00<00:10, 159.56it/s]  7%|▋         | 121/1779 [00:00<00:10, 157.91it/s]  8%|▊         | 137/1779 [00:00<00:10, 153.07it/s]  9%|▉         | 160/1779 [00:00<00:09, 174.35it/s] 11%|█         | 192/1779 [00:01<00:07, 213.16it/s] 12%|█▏        | 222/1779 [00:01<00:06, 235.31it/s] 14%|█▍        | 253/1779 [00:01<00:06, 252.77it/s] 16%|█▌        | 283/1779 [00:01<00:05, 264.35it/s] 17%|█▋        | 310/1779 [00:01<00:05, 246.85it/s] 19%|█▉        | 336/1779 [00:01<00:07, 203.11it/s] 20%|██        | 358/1779 [00:01<00:07, 191.05it/s] 21%|██▏       | 379/1779 [00:01<00:07, 188.78it/s] 23%|██▎       | 404/1779 [00:02<00:06, 202.11it/s] 24%|██▍       | 425/1779 [00:02<00:07, 179.54it/s] 25%|██▌       | 450/1779 [00:02<00:06, 196.57it/s] 27%|██▋       | 481/1779 [00:02<00:05, 225.26it/s] 29%|██▉       | 514/1779 [00:02<00:05, 251.99it/s] 31%|███       | 547/1779 [00:02<00:04, 272.33it/s] 32%|███▏      | 576/1779 [00:02<00:05, 240.56it/s] 34%|███▍      | 608/1779 [00:02<00:04, 259.69it/s] 36%|███▌      | 639/1779 [00:02<00:04, 272.10it/s] 38%|███▊      | 670/1779 [00:03<00:03, 280.72it/s] 39%|███▉      | 700/1779 [00:03<00:03, 284.07it/s] 41%|████      | 730/1779 [00:03<00:03, 288.42it/s] 43%|████▎     | 760/1779 [00:03<00:03, 290.67it/s] 44%|████▍     | 790/1779 [00:03<00:03, 253.53it/s] 46%|████▌     | 817/1779 [00:03<00:04, 225.07it/s] 47%|████▋     | 841/1779 [00:03<00:04, 207.47it/s] 49%|████▊     | 863/1779 [00:03<00:04, 196.09it/s] 50%|████▉     | 884/1779 [00:04<00:04, 186.84it/s] 51%|█████     | 904/1779 [00:04<00:04, 181.04it/s] 52%|█████▏    | 923/1779 [00:04<00:04, 175.52it/s] 53%|█████▎    | 941/1779 [00:04<00:04, 173.34it/s] 54%|█████▍    | 959/1779 [00:04<00:04, 172.79it/s] 55%|█████▍    | 977/1779 [00:04<00:04, 167.92it/s] 56%|█████▌    | 995/1779 [00:04<00:04, 170.82it/s] 57%|█████▋    | 1013/1779 [00:04<00:04, 169.85it/s] 58%|█████▊    | 1031/1779 [00:04<00:04, 167.16it/s] 59%|█████▉    | 1049/1779 [00:05<00:04, 166.59it/s] 60%|█████▉    | 1066/1779 [00:05<00:04, 167.36it/s] 61%|██████    | 1084/1779 [00:05<00:04, 167.81it/s] 62%|██████▏   | 1101/1779 [00:05<00:04, 167.18it/s] 63%|██████▎   | 1118/1779 [00:05<00:04, 164.84it/s] 64%|██████▍   | 1135/1779 [00:05<00:03, 163.81it/s] 65%|██████▍   | 1152/1779 [00:05<00:03, 163.09it/s] 66%|██████▌   | 1171/1779 [00:05<00:03, 168.29it/s] 67%|██████▋   | 1190/1779 [00:05<00:03, 171.29it/s] 68%|██████▊   | 1208/1779 [00:06<00:03, 167.60it/s] 69%|██████▉   | 1225/1779 [00:06<00:03, 165.86it/s] 70%|██████▉   | 1242/1779 [00:06<00:03, 161.31it/s] 71%|███████   | 1259/1779 [00:06<00:03, 162.52it/s] 72%|███████▏  | 1281/1779 [00:06<00:02, 178.85it/s] 74%|███████▎  | 1309/1779 [00:06<00:02, 207.64it/s] 75%|███████▌  | 1340/1779 [00:06<00:01, 236.15it/s] 77%|███████▋  | 1370/1779 [00:06<00:01, 253.25it/s] 78%|███████▊  | 1396/1779 [00:06<00:01, 244.50it/s] 80%|████████  | 1426/1779 [00:06<00:01, 259.54it/s] 82%|████████▏ | 1459/1779 [00:07<00:01, 277.94it/s] 84%|████████▍ | 1491/1779 [00:07<00:00, 288.75it/s] 86%|████████▌ | 1523/1779 [00:07<00:00, 297.32it/s] 87%|████████▋ | 1555/1779 [00:07<00:00, 303.55it/s] 89%|████████▉ | 1586/1779 [00:07<00:00, 304.36it/s] 91%|█████████ | 1618/1779 [00:07<00:00, 307.58it/s] 93%|█████████▎| 1649/1779 [00:07<00:00, 281.09it/s] 94%|█████████▍| 1678/1779 [00:07<00:00, 278.35it/s] 96%|█████████▌| 1710/1779 [00:07<00:00, 287.40it/s] 98%|█████████▊| 1739/1779 [00:08<00:00, 285.96it/s] 99%|█████████▉| 1770/1779 [00:08<00:00, 290.84it/s]100%|██████████| 1779/1779 [00:08<00:00, 218.60it/s]
+Stage 4 MAD = 6839.51 ppm
+Generating light curves
+  Bandpass 0 = 5.000 - 5.250
+    indices 4 - 7, 4 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 1262 ppm
+  Bandpass 1 = 5.250 - 5.500
+    indices 8 - 11, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1326 ppm
+  Bandpass 2 = 5.500 - 5.750
+    indices 12 - 15, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1463 ppm
+  Bandpass 3 = 5.750 - 6.000
+    indices 16 - 20, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1424 ppm
+  Bandpass 4 = 6.000 - 6.250
+    indices 21 - 25, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1514 ppm
+  Bandpass 5 = 6.250 - 6.500
+    indices 26 - 31, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1462 ppm
+  Bandpass 6 = 6.500 - 6.750
+    indices 32 - 37, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1592 ppm
+  Bandpass 7 = 6.750 - 7.000
+    indices 38 - 43, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1946 ppm
+  Bandpass 8 = 7.000 - 7.250
+    indices 44 - 50, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1778 ppm
+  Bandpass 9 = 7.250 - 7.500
+    indices 51 - 57, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2050 ppm
+  Bandpass 10 = 7.500 - 7.750
+    indices 58 - 64, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2197 ppm
+  Bandpass 11 = 7.750 - 8.000
+    indices 65 - 72, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2336 ppm
+  Bandpass 12 = 8.000 - 8.250
+    indices 73 - 80, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2594 ppm
+  Bandpass 13 = 8.250 - 8.500
+    indices 81 - 89, 9 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2417 ppm
+  Bandpass 14 = 8.500 - 8.750
+    indices 90 - 98, 9 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 2641 ppm
+  Bandpass 15 = 8.750 - 9.000
+    indices 99 - 107, 9 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 3059 ppm
+  Bandpass 16 = 9.000 - 9.250
+    indices 108 - 117, 10 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 3156 ppm
+  Bandpass 17 = 9.250 - 9.500
+    indices 118 - 127, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3584 ppm
+  Bandpass 18 = 9.500 - 9.750
+    indices 128 - 137, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3825 ppm
+  Bandpass 19 = 9.750 - 10.000
+    indices 138 - 148, 11 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 4137 ppm
+Generating white-light light curve
+  White-light Bandpass = 5.000 - 10.000
+  Sigma clipped 2 outliers in time  series
+    MAD = 474 ppm
+Computing ExoTiC limb-darkening coefficients...
+Saving results...
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/b2/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_LCData.h5
+
+Total time (min): 0.54
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 4, 'variant': 'sci', 'wall_s': 32.3, 'peak_topdir_bytes': 1354088922, 'end_topdir_bytes': 1354088922}
+== b2 done Tue Dec 22 01:02:04 PM PST 2026
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:14: RuntimeWarning: All-NaN slice encountered
+  x[(q&1)>0]=np.nan; md=np.nanmedian(x,0); s=1.4826*np.nanmedian(abs(x-md),0); x[abs(x-md)>5*s]=np.nan; return np.nanmean(x if k is None else x[k],0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:14: RuntimeWarning: Mean of empty slice
+  x[(q&1)>0]=np.nan; md=np.nanmedian(x,0); s=1.4826*np.nanmedian(abs(x-md),0); x[abs(x-md)>5*s]=np.nan; return np.nanmean(x if k is None else x[k],0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:10: RuntimeWarning: All-NaN slice encountered
+  w=z[max(0,r-10):r+11]; m=np.nanmedian(w,0); d=abs(w-m); w=np.where(d>4*1.4826*np.nanmedian(d,0),np.nan,w); o[r]=np.nanmean(w,0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:10: RuntimeWarning: Mean of empty slice
+  w=z[max(0,r-10):r+11]; m=np.nanmedian(w,0); d=abs(w-m); w=np.where(d>4*1.4826*np.nanmedian(d,0),np.nan,w); o[r]=np.nanmean(w,0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:25: RuntimeWarning: Mean of empty slice
+  with fits.open(f,memmap=False) as h: x=h["SCI"].data.astype(float); q=h["DQ"].data; x[(q&1)>0]=np.nan; acc.append((np.nanmean(x,0),len(x)))
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:31: RuntimeWarning: Mean of empty slice
+  z=np.nanmean(M[a:a+14]/L[a:a+14,None],0); sm=s[a:a+14].mean(0); r=abs(c-36.); A=np.column_stack([np.ones(72),sm,(12/r.clip(1))**2])[FR]; y=z[FR]; g=np.isfinite(y); q=np.linalg.lstsq(A[g],y[g],rcond=None)[0]; e=np.sqrt((y[g]-A[g]@q).var(ddof=3)*np.linalg.inv(A[g].T@A[g])[1,1]); k[a:a+14]=q[1]; out.append((a,round(q[1],2),round(e,2)))
+arm c scale by row block (start, k, err): [(140, 0.39, 0.29), (154, 0.61, 0.19), (168, 0.71, 0.12), (182, 0.76, 0.12), (196, 0.7, 0.1), (210, 0.62, 0.1), (224, 0.67, 0.09), (238, 0.73, 0.1), (252, 0.93, 0.07), (266, 1.0, 0.07), (280, 1.09, 0.07), (294, 1.14, 0.09), (308, 1.3, 0.13), (322, 1.32, 0.15), (336, 0.78, 0.11), (350, 0.76, 0.12), (364, 0.96, 0.13), (378, 0.66, 0.06), (392, 0.66, 0.09)]
+c rows 222 241 subtracted light in the box, pct of the star: 1.87
+c rows 242 261 subtracted light in the box, pct of the star: 1.85
+c rows 262 289 subtracted light in the box, pct of the star: 2.21
+c rows 290 319 subtracted light in the box, pct of the star: 1.79
+c rows 320 379 subtracted light in the box, pct of the star: 0.66
+WARNING: Unable to find an output metadata file from Eureka!'s S2 in the folder:
+"/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/"
+Assuming this S2 data was produced by another pipeline.
+
+Starting Stage 3 Reduction
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/
+  Found 9 data file(s) ending in mirimage_calints.fits
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Using ap=5, bg=11, expand=1
+Copying S3 control file
+Starting batch 1 of 1 with 9 files
+  Reading file 1...  Reading file 2...  Reading file 3...  Reading file 4...  Reading file 5...  Reading file 6...  Reading file 7...  Reading file 8...  Reading file 9...
+  Concatenating files...
+  Masking NaNs/infs in data arrays...
+    FLUX has 179679 NaNs/infs, which is 0.81% of all pixels.
+    ERR has 179679 NaNs/infs, which is 0.81% of all pixels.
+    V0 has 179679 NaNs/infs, which is 0.81% of all pixels.
+  Locating source position...
+    Source position on detector is row 25.
+  Converting from data numbers per second (DN/s) to electrons...
+  Using provided gainfile=/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_gain_0042.fits to convert units to DN...
+  Computing clean median frame...
+  Performing background outlier rejection...
+    Flagged 0.001306% of pixels as bad.
+  Performing CxC background subtraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 32/1779 [00:00<00:09, 186.62it/s]  3%|▎         | 51/1779 [00:00<00:17, 101.37it/s]  4%|▎         | 63/1779 [00:00<00:20, 83.22it/s]   4%|▍         | 72/1779 [00:00<00:22, 76.96it/s]  4%|▍         | 80/1779 [00:00<00:24, 68.09it/s]  5%|▍         | 87/1779 [00:01<00:25, 66.20it/s]  5%|▌         | 94/1779 [00:01<00:27, 61.09it/s]  6%|▌         | 101/1779 [00:01<00:28, 58.11it/s]  6%|▌         | 108/1779 [00:01<00:29, 56.70it/s]  6%|▋         | 114/1779 [00:01<00:33, 50.11it/s]  7%|▋         | 121/1779 [00:01<00:31, 51.91it/s]  7%|▋         | 130/1779 [00:01<00:27, 60.41it/s]  8%|▊         | 137/1779 [00:02<00:30, 54.72it/s]  8%|▊         | 145/1779 [00:02<00:28, 57.79it/s]  9%|▊         | 154/1779 [00:02<00:27, 60.08it/s]  9%|▉         | 161/1779 [00:02<00:31, 51.65it/s] 10%|▉         | 171/1779 [00:02<00:28, 57.37it/s] 10%|█         | 181/1779 [00:02<00:24, 64.02it/s] 11%|█         | 188/1779 [00:02<00:25, 63.12it/s] 11%|█         | 196/1779 [00:02<00:24, 64.32it/s] 11%|█▏        | 204/1779 [00:03<00:24, 63.76it/s] 12%|█▏        | 211/1779 [00:03<00:25, 62.35it/s] 12%|█▏        | 218/1779 [00:03<00:31, 49.83it/s] 13%|█▎        | 229/1779 [00:03<00:24, 62.07it/s] 13%|█▎        | 236/1779 [00:03<00:26, 58.24it/s] 14%|█▎        | 243/1779 [00:03<00:26, 59.01it/s] 14%|█▍        | 250/1779 [00:03<00:25, 60.42it/s] 14%|█▍        | 257/1779 [00:04<00:24, 62.27it/s] 15%|█▍        | 264/1779 [00:04<00:28, 52.71it/s] 15%|█▌        | 270/1779 [00:04<00:28, 52.63it/s] 16%|█▌        | 277/1779 [00:04<00:27, 54.88it/s] 16%|█▌        | 283/1779 [00:04<00:28, 52.81it/s] 16%|█▌        | 289/1779 [00:04<00:29, 50.33it/s] 17%|█▋        | 295/1779 [00:04<00:28, 52.47it/s] 17%|█▋        | 302/1779 [00:04<00:26, 55.09it/s] 17%|█▋        | 308/1779 [00:05<00:27, 52.77it/s] 18%|█▊        | 314/1779 [00:05<00:27, 53.80it/s] 18%|█▊        | 320/1779 [00:05<00:28, 50.38it/s] 18%|█▊        | 327/1779 [00:05<00:26, 54.40it/s] 19%|█▊        | 333/1779 [00:05<00:27, 52.20it/s] 19%|█▉        | 339/1779 [00:05<00:29, 48.82it/s] 19%|█▉        | 346/1779 [00:05<00:27, 52.00it/s] 20%|██        | 356/1779 [00:05<00:26, 54.09it/s] 20%|██        | 363/1779 [00:06<00:24, 56.99it/s] 21%|██        | 370/1779 [00:06<00:23, 58.77it/s] 21%|██        | 376/1779 [00:06<00:23, 59.06it/s] 22%|██▏       | 384/1779 [00:06<00:23, 59.04it/s] 22%|██▏       | 392/1779 [00:06<00:24, 57.60it/s] 22%|██▏       | 400/1779 [00:06<00:23, 59.33it/s] 23%|██▎       | 407/1779 [00:06<00:24, 57.02it/s] 23%|██▎       | 413/1779 [00:06<00:24, 56.22it/s] 24%|██▎       | 419/1779 [00:07<00:23, 56.95it/s] 24%|██▍       | 425/1779 [00:07<00:23, 56.97it/s] 24%|██▍       | 432/1779 [00:07<00:25, 51.86it/s] 25%|██▍       | 438/1779 [00:07<00:27, 49.10it/s] 25%|██▍       | 444/1779 [00:07<00:26, 51.26it/s] 25%|██▌       | 450/1779 [00:07<00:25, 52.34it/s] 26%|██▌       | 456/1779 [00:07<00:25, 52.53it/s] 26%|██▌       | 462/1779 [00:07<00:24, 53.95it/s] 26%|██▋       | 469/1779 [00:07<00:23, 55.13it/s] 27%|██▋       | 477/1779 [00:08<00:23, 55.03it/s] 27%|██▋       | 485/1779 [00:08<00:23, 56.18it/s] 28%|██▊       | 493/1779 [00:08<00:22, 57.64it/s] 28%|██▊       | 499/1779 [00:08<00:22, 57.81it/s] 28%|██▊       | 505/1779 [00:08<00:22, 56.87it/s] 29%|██▉       | 512/1779 [00:08<00:22, 55.35it/s] 29%|██▉       | 519/1779 [00:08<00:21, 58.69it/s] 30%|██▉       | 526/1779 [00:08<00:21, 57.97it/s] 30%|██▉       | 532/1779 [00:09<00:21, 58.10it/s] 30%|███       | 538/1779 [00:09<00:22, 54.82it/s] 31%|███       | 544/1779 [00:09<00:24, 50.03it/s] 31%|███       | 550/1779 [00:09<00:23, 52.07it/s] 31%|███▏      | 556/1779 [00:09<00:23, 53.11it/s] 32%|███▏      | 562/1779 [00:09<00:24, 49.40it/s] 32%|███▏      | 568/1779 [00:09<00:26, 46.38it/s] 32%|███▏      | 573/1779 [00:09<00:25, 47.24it/s] 32%|███▏      | 578/1779 [00:10<00:25, 47.19it/s] 33%|███▎      | 583/1779 [00:10<00:27, 43.31it/s] 33%|███▎      | 590/1779 [00:10<00:24, 48.14it/s] 33%|███▎      | 595/1779 [00:10<00:24, 47.43it/s] 34%|███▍      | 602/1779 [00:10<00:24, 48.27it/s] 34%|███▍      | 609/1779 [00:10<00:22, 51.23it/s] 35%|███▍      | 615/1779 [00:10<00:22, 52.47it/s] 35%|███▍      | 621/1779 [00:10<00:24, 47.82it/s] 35%|███▌      | 629/1779 [00:11<00:21, 52.34it/s] 36%|███▌      | 635/1779 [00:11<00:22, 51.78it/s] 36%|███▌      | 642/1779 [00:11<00:21, 53.03it/s] 36%|███▋      | 648/1779 [00:11<00:21, 52.19it/s] 37%|███▋      | 654/1779 [00:11<00:22, 50.43it/s] 37%|███▋      | 661/1779 [00:11<00:20, 55.04it/s] 38%|███▊      | 668/1779 [00:11<00:19, 56.96it/s] 38%|███▊      | 676/1779 [00:11<00:19, 55.16it/s] 38%|███▊      | 683/1779 [00:12<00:19, 57.67it/s] 39%|███▉      | 690/1779 [00:12<00:23, 47.00it/s] 39%|███▉      | 699/1779 [00:12<00:19, 55.63it/s] 40%|███▉      | 706/1779 [00:12<00:18, 58.45it/s] 40%|████      | 713/1779 [00:12<00:19, 56.02it/s] 40%|████      | 719/1779 [00:12<00:20, 52.23it/s] 41%|████      | 725/1779 [00:12<00:22, 47.59it/s] 41%|████      | 731/1779 [00:13<00:21, 49.02it/s] 41%|████▏     | 737/1779 [00:13<00:23, 44.87it/s] 42%|████▏     | 743/1779 [00:13<00:22, 46.03it/s] 42%|████▏     | 748/1779 [00:13<00:22, 45.57it/s] 42%|████▏     | 754/1779 [00:13<00:22, 46.52it/s] 43%|████▎     | 760/1779 [00:13<00:22, 45.24it/s] 43%|████▎     | 765/1779 [00:13<00:22, 45.75it/s] 43%|████▎     | 771/1779 [00:13<00:21, 46.87it/s] 44%|████▎     | 777/1779 [00:14<00:21, 47.23it/s] 44%|████▍     | 783/1779 [00:14<00:20, 49.01it/s] 44%|████▍     | 788/1779 [00:14<00:21, 47.16it/s] 45%|████▍     | 795/1779 [00:14<00:18, 51.98it/s] 45%|████▌     | 801/1779 [00:14<00:20, 46.90it/s] 45%|████▌     | 807/1779 [00:14<00:19, 49.70it/s] 46%|████▌     | 815/1779 [00:14<00:17, 56.11it/s] 46%|████▌     | 822/1779 [00:14<00:16, 56.79it/s] 47%|████▋     | 828/1779 [00:14<00:17, 55.71it/s] 47%|████▋     | 834/1779 [00:15<00:18, 51.73it/s] 47%|████▋     | 842/1779 [00:15<00:16, 57.23it/s] 48%|████▊     | 848/1779 [00:15<00:17, 53.08it/s] 48%|████▊     | 854/1779 [00:15<00:17, 52.58it/s] 48%|████▊     | 860/1779 [00:15<00:17, 51.84it/s] 49%|████▊     | 866/1779 [00:15<00:21, 42.86it/s] 49%|████▉     | 878/1779 [00:15<00:14, 60.11it/s] 50%|████▉     | 885/1779 [00:16<00:15, 58.05it/s] 50%|█████     | 892/1779 [00:16<00:14, 60.00it/s] 51%|█████     | 899/1779 [00:16<00:16, 52.00it/s] 51%|█████     | 906/1779 [00:16<00:15, 56.09it/s] 51%|█████▏    | 913/1779 [00:16<00:15, 54.40it/s] 52%|█████▏    | 919/1779 [00:16<00:16, 51.38it/s] 52%|█████▏    | 926/1779 [00:16<00:15, 54.33it/s] 52%|█████▏    | 932/1779 [00:16<00:15, 54.77it/s] 53%|█████▎    | 938/1779 [00:17<00:16, 51.65it/s] 53%|█████▎    | 944/1779 [00:17<00:15, 53.31it/s] 53%|█████▎    | 950/1779 [00:17<00:17, 47.73it/s] 54%|█████▎    | 956/1779 [00:17<00:16, 49.54it/s] 54%|█████▍    | 962/1779 [00:17<00:15, 51.18it/s] 54%|█████▍    | 968/1779 [00:17<00:16, 50.45it/s] 55%|█████▍    | 975/1779 [00:17<00:14, 54.71it/s] 55%|█████▌    | 981/1779 [00:17<00:14, 53.98it/s] 55%|█████▌    | 987/1779 [00:17<00:15, 52.22it/s] 56%|█████▌    | 993/1779 [00:18<00:16, 47.45it/s] 56%|█████▌    | 999/1779 [00:18<00:15, 50.35it/s] 56%|█████▋    | 1005/1779 [00:18<00:15, 48.51it/s] 57%|█████▋    | 1011/1779 [00:18<00:15, 49.79it/s] 57%|█████▋    | 1018/1779 [00:18<00:14, 50.85it/s] 58%|█████▊    | 1024/1779 [00:18<00:14, 52.13it/s] 58%|█████▊    | 1030/1779 [00:18<00:14, 51.59it/s] 58%|█████▊    | 1037/1779 [00:18<00:14, 51.58it/s] 59%|█████▊    | 1043/1779 [00:19<00:13, 53.44it/s] 59%|█████▉    | 1049/1779 [00:19<00:14, 49.74it/s] 59%|█████▉    | 1056/1779 [00:19<00:14, 48.36it/s] 60%|█████▉    | 1064/1779 [00:19<00:13, 51.64it/s] 60%|██████    | 1071/1779 [00:19<00:13, 53.49it/s] 61%|██████    | 1077/1779 [00:19<00:13, 51.90it/s] 61%|██████    | 1084/1779 [00:19<00:12, 54.57it/s] 61%|██████▏   | 1090/1779 [00:19<00:13, 51.43it/s] 62%|██████▏   | 1096/1779 [00:20<00:12, 52.80it/s] 62%|██████▏   | 1103/1779 [00:20<00:12, 54.57it/s] 62%|██████▏   | 1109/1779 [00:20<00:12, 51.80it/s] 63%|██████▎   | 1115/1779 [00:20<00:12, 51.09it/s] 63%|██████▎   | 1123/1779 [00:20<00:11, 54.88it/s] 64%|██████▎   | 1131/1779 [00:20<00:11, 54.16it/s] 64%|██████▍   | 1139/1779 [00:20<00:11, 53.36it/s] 65%|██████▍   | 1148/1779 [00:21<00:10, 59.80it/s] 65%|██████▍   | 1155/1779 [00:21<00:10, 60.69it/s] 65%|██████▌   | 1162/1779 [00:21<00:10, 58.87it/s] 66%|██████▌   | 1168/1779 [00:21<00:11, 54.35it/s] 66%|██████▌   | 1176/1779 [00:21<00:11, 53.28it/s] 66%|██████▋   | 1182/1779 [00:21<00:11, 53.72it/s] 67%|██████▋   | 1188/1779 [00:21<00:13, 45.08it/s] 67%|██████▋   | 1197/1779 [00:21<00:10, 53.73it/s] 68%|██████▊   | 1203/1779 [00:22<00:11, 50.65it/s] 68%|██████▊   | 1209/1779 [00:22<00:11, 51.55it/s] 68%|██████▊   | 1216/1779 [00:22<00:10, 56.12it/s] 69%|██████▊   | 1222/1779 [00:22<00:10, 54.99it/s] 69%|██████▉   | 1228/1779 [00:22<00:10, 55.00it/s] 69%|██████▉   | 1234/1779 [00:22<00:10, 53.14it/s] 70%|██████▉   | 1242/1779 [00:22<00:09, 54.52it/s] 70%|███████   | 1249/1779 [00:22<00:09, 54.81it/s] 71%|███████   | 1259/1779 [00:23<00:08, 61.96it/s] 71%|███████   | 1266/1779 [00:23<00:08, 63.72it/s] 72%|███████▏  | 1273/1779 [00:23<00:08, 58.53it/s] 72%|███████▏  | 1280/1779 [00:23<00:08, 58.64it/s] 72%|███████▏  | 1288/1779 [00:23<00:07, 63.78it/s] 73%|███████▎  | 1295/1779 [00:23<00:07, 60.52it/s] 73%|███████▎  | 1302/1779 [00:23<00:08, 56.15it/s] 74%|███████▎  | 1308/1779 [00:23<00:08, 54.00it/s] 74%|███████▍  | 1315/1779 [00:24<00:09, 49.63it/s] 74%|███████▍  | 1324/1779 [00:24<00:07, 57.77it/s] 75%|███████▍  | 1331/1779 [00:24<00:08, 55.24it/s] 75%|███████▌  | 1337/1779 [00:24<00:07, 56.35it/s] 75%|███████▌  | 1343/1779 [00:24<00:07, 57.00it/s] 76%|███████▌  | 1349/1779 [00:24<00:07, 57.18it/s] 76%|███████▌  | 1356/1779 [00:24<00:07, 56.68it/s] 77%|███████▋  | 1362/1779 [00:24<00:07, 53.50it/s] 77%|███████▋  | 1369/1779 [00:24<00:07, 57.80it/s] 77%|███████▋  | 1376/1779 [00:25<00:07, 54.51it/s] 78%|███████▊  | 1384/1779 [00:25<00:06, 56.84it/s] 78%|███████▊  | 1391/1779 [00:25<00:06, 56.20it/s] 79%|███████▊  | 1397/1779 [00:25<00:06, 54.78it/s] 79%|███████▉  | 1404/1779 [00:25<00:06, 56.80it/s] 79%|███████▉  | 1410/1779 [00:25<00:06, 55.73it/s] 80%|███████▉  | 1417/1779 [00:25<00:06, 58.04it/s] 80%|████████  | 1424/1779 [00:25<00:06, 58.68it/s] 80%|████████  | 1430/1779 [00:26<00:05, 58.27it/s] 81%|████████  | 1438/1779 [00:26<00:05, 58.59it/s] 81%|████████▏ | 1446/1779 [00:26<00:05, 60.72it/s] 82%|████████▏ | 1454/1779 [00:26<00:05, 60.83it/s] 82%|████████▏ | 1462/1779 [00:26<00:05, 60.49it/s] 83%|████████▎ | 1470/1779 [00:26<00:05, 56.61it/s] 83%|████████▎ | 1478/1779 [00:26<00:05, 57.92it/s] 84%|████████▎ | 1487/1779 [00:27<00:04, 60.76it/s] 84%|████████▍ | 1494/1779 [00:27<00:04, 60.78it/s] 84%|████████▍ | 1501/1779 [00:27<00:04, 58.03it/s] 85%|████████▍ | 1507/1779 [00:27<00:04, 55.19it/s] 85%|████████▌ | 1513/1779 [00:27<00:04, 55.06it/s] 85%|████████▌ | 1519/1779 [00:27<00:04, 55.19it/s] 86%|████████▌ | 1525/1779 [00:27<00:05, 49.25it/s] 86%|████████▌ | 1532/1779 [00:27<00:04, 51.23it/s] 86%|████████▋ | 1538/1779 [00:27<00:04, 53.31it/s] 87%|████████▋ | 1544/1779 [00:28<00:04, 52.05it/s] 87%|████████▋ | 1550/1779 [00:28<00:04, 53.30it/s] 87%|████████▋ | 1556/1779 [00:28<00:04, 48.43it/s] 88%|████████▊ | 1562/1779 [00:28<00:04, 51.22it/s] 88%|████████▊ | 1568/1779 [00:28<00:04, 51.65it/s] 89%|████████▊ | 1576/1779 [00:28<00:03, 52.76it/s] 89%|████████▉ | 1583/1779 [00:28<00:03, 50.60it/s] 89%|████████▉ | 1591/1779 [00:28<00:03, 55.61it/s] 90%|████████▉ | 1598/1779 [00:29<00:03, 52.33it/s] 90%|█████████ | 1605/1779 [00:29<00:03, 55.37it/s] 91%|█████████ | 1611/1779 [00:29<00:03, 53.07it/s] 91%|█████████ | 1618/1779 [00:29<00:03, 51.86it/s] 91%|█████████▏| 1624/1779 [00:29<00:02, 52.19it/s] 92%|█████████▏| 1630/1779 [00:29<00:02, 51.79it/s] 92%|█████████▏| 1636/1779 [00:29<00:02, 48.54it/s] 92%|█████████▏| 1644/1779 [00:30<00:02, 49.23it/s] 93%|█████████▎| 1651/1779 [00:30<00:02, 52.47it/s] 93%|█████████▎| 1658/1779 [00:30<00:02, 54.62it/s] 94%|█████████▎| 1664/1779 [00:30<00:02, 49.04it/s] 94%|█████████▍| 1671/1779 [00:30<00:02, 53.63it/s] 94%|█████████▍| 1678/1779 [00:30<00:01, 52.16it/s] 95%|█████████▍| 1684/1779 [00:30<00:01, 51.90it/s] 95%|█████████▍| 1690/1779 [00:30<00:01, 53.29it/s] 95%|█████████▌| 1696/1779 [00:31<00:01, 52.83it/s] 96%|█████████▌| 1702/1779 [00:31<00:01, 54.46it/s] 96%|█████████▌| 1708/1779 [00:31<00:01, 51.68it/s] 96%|█████████▋| 1714/1779 [00:31<00:01, 52.04it/s] 97%|█████████▋| 1720/1779 [00:31<00:01, 53.28it/s] 97%|█████████▋| 1726/1779 [00:31<00:00, 54.48it/s] 97%|█████████▋| 1732/1779 [00:31<00:00, 50.40it/s] 98%|█████████▊| 1741/1779 [00:31<00:00, 53.12it/s] 98%|█████████▊| 1749/1779 [00:32<00:00, 53.47it/s] 99%|█████████▉| 1757/1779 [00:32<00:00, 54.89it/s] 99%|█████████▉| 1763/1779 [00:32<00:00, 50.80it/s] 99%|█████████▉| 1769/1779 [00:32<00:00, 52.38it/s]100%|█████████▉| 1776/1779 [00:32<00:00, 52.21it/s]100%|██████████| 1779/1779 [00:32<00:00, 54.60it/s]
+  Recording y position and width for all integrations...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 37/1779 [00:00<00:05, 324.58it/s]  4%|▍         | 73/1779 [00:00<00:05, 314.06it/s]  6%|▌         | 105/1779 [00:00<00:05, 298.11it/s]  8%|▊         | 138/1779 [00:00<00:05, 297.04it/s] 10%|▉         | 171/1779 [00:00<00:05, 307.64it/s] 11%|█▏        | 202/1779 [00:00<00:05, 299.48it/s] 13%|█▎        | 239/1779 [00:00<00:04, 313.33it/s] 15%|█▌        | 273/1779 [00:00<00:04, 317.46it/s] 18%|█▊        | 312/1779 [00:00<00:04, 326.85it/s] 20%|█▉        | 350/1779 [00:01<00:04, 337.61it/s] 22%|██▏       | 384/1779 [00:01<00:04, 335.98it/s] 23%|██▎       | 418/1779 [00:01<00:04, 320.18it/s] 25%|██▌       | 451/1779 [00:01<00:04, 316.13it/s] 27%|██▋       | 483/1779 [00:01<00:04, 311.24it/s] 29%|██▉       | 520/1779 [00:01<00:03, 317.32it/s] 31%|███       | 554/1779 [00:01<00:03, 319.00it/s] 33%|███▎      | 586/1779 [00:01<00:03, 314.64it/s] 35%|███▍      | 618/1779 [00:01<00:03, 312.41it/s] 37%|███▋      | 661/1779 [00:02<00:03, 332.99it/s] 39%|███▉      | 695/1779 [00:02<00:03, 328.21it/s] 41%|████      | 728/1779 [00:02<00:03, 326.31it/s] 43%|████▎     | 764/1779 [00:02<00:03, 331.87it/s] 45%|████▍     | 798/1779 [00:02<00:03, 322.55it/s] 47%|████▋     | 834/1779 [00:02<00:02, 317.71it/s] 49%|████▉     | 868/1779 [00:02<00:02, 322.15it/s] 51%|█████     | 901/1779 [00:02<00:02, 312.77it/s] 53%|█████▎    | 935/1779 [00:02<00:02, 312.88it/s] 55%|█████▍    | 973/1779 [00:03<00:02, 329.35it/s] 57%|█████▋    | 1011/1779 [00:03<00:02, 336.29it/s] 59%|█████▊    | 1045/1779 [00:03<00:02, 329.44it/s] 61%|██████    | 1078/1779 [00:03<00:02, 316.45it/s] 62%|██████▏   | 1110/1779 [00:03<00:02, 316.38it/s] 64%|██████▍   | 1144/1779 [00:03<00:01, 322.52it/s] 66%|██████▌   | 1178/1779 [00:03<00:01, 326.80it/s] 68%|██████▊   | 1213/1779 [00:03<00:01, 326.12it/s] 70%|███████   | 1253/1779 [00:03<00:01, 338.16it/s] 72%|███████▏  | 1288/1779 [00:04<00:01, 330.22it/s] 74%|███████▍  | 1322/1779 [00:04<00:01, 329.20it/s] 76%|███████▌  | 1355/1779 [00:04<00:01, 314.60it/s] 78%|███████▊  | 1391/1779 [00:04<00:01, 324.71it/s] 80%|████████  | 1426/1779 [00:04<00:01, 328.14it/s] 82%|████████▏ | 1460/1779 [00:04<00:00, 330.30it/s] 84%|████████▍ | 1494/1779 [00:04<00:00, 324.10it/s] 86%|████████▌ | 1527/1779 [00:04<00:00, 315.05it/s] 88%|████████▊ | 1561/1779 [00:04<00:00, 321.20it/s] 90%|████████▉ | 1600/1779 [00:04<00:00, 340.69it/s] 92%|█████████▏| 1635/1779 [00:05<00:00, 331.38it/s] 94%|█████████▍| 1669/1779 [00:05<00:00, 325.64it/s] 96%|█████████▌| 1703/1779 [00:05<00:00, 329.65it/s] 98%|█████████▊| 1737/1779 [00:05<00:00, 316.81it/s]100%|█████████▉| 1772/1779 [00:05<00:00, 320.11it/s]100%|██████████| 1779/1779 [00:05<00:00, 322.67it/s]
+  Extracting aperture region...
+  Computing standard spectrum...
+  Performing optimal spectral extraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 32/1779 [00:00<00:05, 299.36it/s]  3%|▎         | 62/1779 [00:00<00:07, 231.96it/s]  5%|▍         | 87/1779 [00:00<00:08, 188.51it/s]  6%|▌         | 107/1779 [00:00<00:09, 178.70it/s]  7%|▋         | 127/1779 [00:00<00:09, 178.56it/s]  8%|▊         | 146/1779 [00:00<00:08, 181.47it/s]  9%|▉         | 165/1779 [00:00<00:09, 171.86it/s] 10%|█         | 184/1779 [00:00<00:09, 173.91it/s] 11%|█▏        | 202/1779 [00:01<00:09, 166.36it/s] 12%|█▏        | 220/1779 [00:01<00:09, 166.68it/s] 14%|█▎        | 242/1779 [00:01<00:08, 174.47it/s] 15%|█▍        | 263/1779 [00:01<00:08, 181.75it/s] 16%|█▌        | 282/1779 [00:01<00:08, 174.93it/s] 17%|█▋        | 301/1779 [00:01<00:08, 168.61it/s] 18%|█▊        | 322/1779 [00:01<00:08, 179.64it/s] 19%|█▉        | 341/1779 [00:01<00:08, 176.88it/s] 20%|██        | 359/1779 [00:02<00:08, 161.83it/s] 22%|██▏       | 384/1779 [00:02<00:07, 180.59it/s] 23%|██▎       | 403/1779 [00:02<00:07, 180.29it/s] 24%|██▎       | 422/1779 [00:02<00:07, 177.08it/s] 25%|██▍       | 440/1779 [00:02<00:07, 170.34it/s] 26%|██▌       | 459/1779 [00:02<00:07, 171.57it/s] 27%|██▋       | 481/1779 [00:02<00:07, 179.98it/s] 28%|██▊       | 500/1779 [00:02<00:07, 172.35it/s] 29%|██▉       | 518/1779 [00:02<00:07, 167.97it/s] 30%|███       | 535/1779 [00:03<00:07, 167.08it/s] 31%|███       | 552/1779 [00:03<00:07, 161.98it/s] 32%|███▏      | 570/1779 [00:03<00:07, 166.11it/s] 33%|███▎      | 590/1779 [00:03<00:06, 169.97it/s] 34%|███▍      | 609/1779 [00:03<00:06, 173.84it/s] 35%|███▌      | 627/1779 [00:03<00:06, 171.78it/s] 36%|███▋      | 645/1779 [00:03<00:06, 167.93it/s] 37%|███▋      | 662/1779 [00:03<00:06, 163.10it/s] 38%|███▊      | 681/1779 [00:03<00:06, 166.60it/s] 39%|███▉      | 699/1779 [00:04<00:06, 167.67it/s] 40%|████      | 716/1779 [00:04<00:06, 166.37it/s] 41%|████▏     | 737/1779 [00:04<00:06, 171.97it/s] 42%|████▏     | 756/1779 [00:04<00:05, 174.96it/s] 44%|████▎     | 774/1779 [00:04<00:06, 163.99it/s] 45%|████▍     | 792/1779 [00:04<00:06, 164.41it/s] 45%|████▌     | 809/1779 [00:04<00:05, 165.12it/s] 46%|████▋     | 826/1779 [00:04<00:06, 154.52it/s] 48%|████▊     | 846/1779 [00:04<00:05, 156.51it/s] 49%|████▊     | 863/1779 [00:05<00:05, 159.18it/s] 49%|████▉     | 880/1779 [00:05<00:05, 158.84it/s] 51%|█████     | 901/1779 [00:05<00:05, 167.70it/s] 52%|█████▏    | 923/1779 [00:05<00:04, 175.88it/s] 53%|█████▎    | 941/1779 [00:05<00:04, 168.19it/s] 54%|█████▍    | 963/1779 [00:05<00:04, 176.66it/s] 55%|█████▌    | 981/1779 [00:05<00:04, 172.95it/s] 56%|█████▌    | 1000/1779 [00:05<00:04, 172.61it/s] 57%|█████▋    | 1019/1779 [00:05<00:04, 176.55it/s] 58%|█████▊    | 1038/1779 [00:06<00:04, 172.34it/s] 59%|█████▉    | 1056/1779 [00:06<00:04, 171.92it/s] 60%|██████    | 1074/1779 [00:06<00:04, 168.55it/s] 61%|██████▏   | 1091/1779 [00:06<00:04, 164.31it/s] 62%|██████▏   | 1108/1779 [00:06<00:04, 156.99it/s] 63%|██████▎   | 1125/1779 [00:06<00:04, 160.24it/s] 64%|██████▍   | 1142/1779 [00:06<00:03, 160.46it/s] 65%|██████▌   | 1159/1779 [00:06<00:03, 160.04it/s] 66%|██████▌   | 1176/1779 [00:06<00:03, 151.78it/s] 67%|██████▋   | 1192/1779 [00:07<00:03, 149.83it/s] 68%|██████▊   | 1208/1779 [00:07<00:03, 150.58it/s] 69%|██████▉   | 1224/1779 [00:07<00:03, 146.46it/s] 70%|██████▉   | 1240/1779 [00:07<00:03, 145.63it/s] 71%|███████   | 1259/1779 [00:07<00:03, 153.25it/s] 72%|███████▏  | 1275/1779 [00:07<00:03, 145.91it/s] 73%|███████▎  | 1292/1779 [00:07<00:03, 152.35it/s] 74%|███████▎  | 1308/1779 [00:07<00:03, 145.76it/s] 75%|███████▍  | 1328/1779 [00:07<00:02, 156.99it/s] 76%|███████▌  | 1344/1779 [00:08<00:02, 156.73it/s] 76%|███████▋  | 1360/1779 [00:08<00:02, 152.54it/s] 78%|███████▊  | 1379/1779 [00:08<00:02, 160.11it/s] 78%|███████▊  | 1396/1779 [00:08<00:02, 150.37it/s] 80%|███████▉  | 1416/1779 [00:08<00:02, 155.82it/s] 81%|████████  | 1434/1779 [00:08<00:02, 162.14it/s] 82%|████████▏ | 1451/1779 [00:08<00:02, 161.03it/s] 83%|████████▎ | 1468/1779 [00:08<00:02, 154.06it/s] 84%|████████▎ | 1488/1779 [00:08<00:01, 162.22it/s] 85%|████████▍ | 1507/1779 [00:09<00:01, 163.08it/s] 86%|████████▌ | 1525/1779 [00:09<00:01, 166.50it/s] 87%|████████▋ | 1545/1779 [00:09<00:01, 166.76it/s] 88%|████████▊ | 1562/1779 [00:09<00:01, 166.21it/s] 89%|████████▉ | 1579/1779 [00:09<00:01, 166.57it/s] 90%|████████▉ | 1596/1779 [00:09<00:01, 159.13it/s] 91%|█████████ | 1613/1779 [00:09<00:01, 153.01it/s] 92%|█████████▏| 1633/1779 [00:09<00:00, 164.50it/s] 93%|█████████▎| 1652/1779 [00:09<00:00, 169.04it/s] 94%|█████████▍| 1671/1779 [00:10<00:00, 169.42it/s] 95%|█████████▍| 1689/1779 [00:10<00:00, 169.61it/s] 96%|█████████▌| 1707/1779 [00:10<00:00, 164.66it/s] 97%|█████████▋| 1724/1779 [00:10<00:00, 165.84it/s] 98%|█████████▊| 1742/1779 [00:10<00:00, 164.48it/s] 99%|█████████▉| 1760/1779 [00:10<00:00, 167.45it/s]100%|█████████▉| 1778/1779 [00:10<00:00, 165.58it/s]100%|██████████| 1779/1779 [00:10<00:00, 166.57it/s]
+Stage 3 MAD = 17626 ppm
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Generating figures
+
+Total time (min): 1.15
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 3, 'variant': '', 'wall_s': 69.9, 'peak_topdir_bytes': 1305176424, 'end_topdir_bytes': 1305176424}
+WASP-39b_MIRI_LRS mirimage: the static-flag rule masks 2 columns (detector rows on MIRI): [193, 352]
+PREFETCH_OK /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/ecf/mirimage/s4_sci/S4_mps1_interpolated_intensity.txt
+mirimage sci: dropped bin 10.0000-10.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.2500-10.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.5000-10.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.7500-11.0000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.0000-11.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.2500-11.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.5000-11.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.7500-12.0000 um, outside the fit band [5.0, 10.0]
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+
+Starting Stage 4: Generate Light Curves
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Copying S4 control file
+Loading S3 save file:
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+  Using input file to create 20 channels.
+No identified outlier columns.
+  Masking detector pixel column 193.
+  Masking detector pixel column 352.
+Computing drift/jitter
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 31/1779 [00:00<00:05, 304.08it/s]  3%|▎         | 62/1779 [00:00<00:09, 175.64it/s]  5%|▍         | 83/1779 [00:00<00:10, 163.71it/s]  6%|▌         | 101/1779 [00:00<00:10, 154.22it/s]  7%|▋         | 118/1779 [00:00<00:11, 150.46it/s]  8%|▊         | 134/1779 [00:00<00:10, 152.59it/s]  9%|▉         | 162/1779 [00:00<00:08, 185.59it/s] 11%|█         | 194/1779 [00:01<00:07, 222.34it/s] 13%|█▎        | 226/1779 [00:01<00:06, 248.31it/s] 15%|█▍        | 258/1779 [00:01<00:05, 267.37it/s] 16%|█▋        | 290/1779 [00:01<00:05, 281.23it/s] 18%|█▊        | 319/1779 [00:01<00:05, 263.53it/s] 19%|█▉        | 346/1779 [00:01<00:06, 224.68it/s] 21%|██        | 377/1779 [00:01<00:05, 244.85it/s] 23%|██▎       | 408/1779 [00:01<00:05, 258.94it/s] 24%|██▍       | 435/1779 [00:01<00:05, 251.55it/s] 26%|██▌       | 465/1779 [00:02<00:04, 263.31it/s] 28%|██▊       | 497/1779 [00:02<00:04, 277.05it/s] 30%|██▉       | 530/1779 [00:02<00:04, 290.46it/s] 32%|███▏      | 561/1779 [00:02<00:04, 293.26it/s] 33%|███▎      | 591/1779 [00:02<00:04, 273.12it/s] 35%|███▌      | 624/1779 [00:02<00:04, 286.99it/s] 37%|███▋      | 657/1779 [00:02<00:03, 296.33it/s] 39%|███▉      | 690/1779 [00:02<00:03, 305.48it/s] 41%|████      | 721/1779 [00:02<00:03, 306.16it/s] 42%|████▏     | 754/1779 [00:03<00:03, 311.11it/s] 44%|████▍     | 786/1779 [00:03<00:03, 310.17it/s] 46%|████▌     | 819/1779 [00:03<00:03, 315.53it/s] 48%|████▊     | 851/1779 [00:03<00:02, 315.87it/s] 50%|████▉     | 883/1779 [00:03<00:02, 315.77it/s] 51%|█████▏    | 915/1779 [00:03<00:02, 314.66it/s] 53%|█████▎    | 947/1779 [00:03<00:02, 313.86it/s] 55%|█████▌    | 979/1779 [00:03<00:02, 313.03it/s] 57%|█████▋    | 1012/1779 [00:03<00:02, 316.16it/s] 59%|█████▊    | 1044/1779 [00:03<00:02, 314.80it/s] 60%|██████    | 1076/1779 [00:04<00:02, 316.02it/s] 62%|██████▏   | 1109/1779 [00:04<00:02, 318.94it/s] 64%|██████▍   | 1141/1779 [00:04<00:02, 318.13it/s] 66%|██████▌   | 1175/1779 [00:04<00:01, 324.05it/s] 68%|██████▊   | 1209/1779 [00:04<00:01, 327.40it/s] 70%|██████▉   | 1242/1779 [00:04<00:01, 325.56it/s] 72%|███████▏  | 1275/1779 [00:04<00:01, 324.54it/s] 74%|███████▎  | 1308/1779 [00:04<00:01, 323.78it/s] 75%|███████▌  | 1342/1779 [00:04<00:01, 326.68it/s] 77%|███████▋  | 1375/1779 [00:05<00:01, 266.66it/s] 79%|███████▉  | 1404/1779 [00:05<00:01, 250.30it/s] 81%|████████  | 1438/1779 [00:05<00:01, 270.66it/s] 83%|████████▎ | 1469/1779 [00:05<00:01, 279.66it/s] 84%|████████▍ | 1503/1779 [00:05<00:00, 294.47it/s] 86%|████████▋ | 1536/1779 [00:05<00:00, 303.36it/s] 88%|████████▊ | 1567/1779 [00:05<00:00, 254.22it/s] 90%|████████▉ | 1595/1779 [00:05<00:00, 259.31it/s] 92%|█████████▏| 1628/1779 [00:05<00:00, 274.25it/s] 93%|█████████▎| 1657/1779 [00:06<00:00, 262.02it/s] 95%|█████████▍| 1688/1779 [00:06<00:00, 274.65it/s] 97%|█████████▋| 1719/1779 [00:06<00:00, 283.33it/s] 98%|█████████▊| 1752/1779 [00:06<00:00, 293.70it/s]100%|██████████| 1779/1779 [00:06<00:00, 275.94it/s]
+Stage 4 MAD = 6844.87 ppm
+Generating light curves
+  Bandpass 0 = 5.000 - 5.250
+    indices 4 - 7, 4 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 1260 ppm
+  Bandpass 1 = 5.250 - 5.500
+    indices 8 - 11, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1327 ppm
+  Bandpass 2 = 5.500 - 5.750
+    indices 12 - 15, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1475 ppm
+  Bandpass 3 = 5.750 - 6.000
+    indices 16 - 20, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1420 ppm
+  Bandpass 4 = 6.000 - 6.250
+    indices 21 - 25, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1515 ppm
+  Bandpass 5 = 6.250 - 6.500
+    indices 26 - 31, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1481 ppm
+  Bandpass 6 = 6.500 - 6.750
+    indices 32 - 37, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1583 ppm
+  Bandpass 7 = 6.750 - 7.000
+    indices 38 - 43, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1939 ppm
+  Bandpass 8 = 7.000 - 7.250
+    indices 44 - 50, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1770 ppm
+  Bandpass 9 = 7.250 - 7.500
+    indices 51 - 57, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2054 ppm
+  Bandpass 10 = 7.500 - 7.750
+    indices 58 - 64, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2200 ppm
+  Bandpass 11 = 7.750 - 8.000
+    indices 65 - 72, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2337 ppm
+  Bandpass 12 = 8.000 - 8.250
+    indices 73 - 80, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2596 ppm
+  Bandpass 13 = 8.250 - 8.500
+    indices 81 - 89, 9 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2423 ppm
+  Bandpass 14 = 8.500 - 8.750
+    indices 90 - 98, 9 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 2644 ppm
+  Bandpass 15 = 8.750 - 9.000
+    indices 99 - 107, 9 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 3060 ppm
+  Bandpass 16 = 9.000 - 9.250
+    indices 108 - 117, 10 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 3153 ppm
+  Bandpass 17 = 9.250 - 9.500
+    indices 118 - 127, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3594 ppm
+  Bandpass 18 = 9.500 - 9.750
+    indices 128 - 137, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3833 ppm
+  Bandpass 19 = 9.750 - 10.000
+    indices 138 - 148, 11 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 4142 ppm
+Generating white-light light curve
+  White-light Bandpass = 5.000 - 10.000
+  Sigma clipped 2 outliers in time  series
+    MAD = 474 ppm
+Computing ExoTiC limb-darkening coefficients...
+Saving results...
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/c/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_LCData.h5
+
+Total time (min): 0.55
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 4, 'variant': 'sci', 'wall_s': 33.0, 'peak_topdir_bytes': 1354091155, 'end_topdir_bytes': 1354091155}
+== c done Tue Dec 22 01:04:06 PM PST 2026
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:25: RuntimeWarning: Mean of empty slice
+  with fits.open(f,memmap=False) as h: x=h["SCI"].data.astype(float); q=h["DQ"].data; x[(q&1)>0]=np.nan; acc.append((np.nanmean(x,0),len(x)))
+WARNING: Unable to find an output metadata file from Eureka!'s S2 in the folder:
+"/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/"
+Assuming this S2 data was produced by another pipeline.
+
+Starting Stage 3 Reduction
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/
+  Found 9 data file(s) ending in mirimage_calints.fits
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Using ap=5, bg=11, expand=1
+Copying S3 control file
+Starting batch 1 of 1 with 9 files
+  Reading file 1...  Reading file 2...  Reading file 3...  Reading file 4...  Reading file 5...  Reading file 6...  Reading file 7...  Reading file 8...  Reading file 9...
+  Concatenating files...
+  Masking NaNs/infs in data arrays...
+    FLUX has 179679 NaNs/infs, which is 0.81% of all pixels.
+    ERR has 179679 NaNs/infs, which is 0.81% of all pixels.
+    V0 has 179679 NaNs/infs, which is 0.81% of all pixels.
+  Locating source position...
+    Source position on detector is row 25.
+  Converting from data numbers per second (DN/s) to electrons...
+  Using provided gainfile=/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_gain_0042.fits to convert units to DN...
+  Computing clean median frame...
+  Performing background outlier rejection...
+    Flagged 0.001306% of pixels as bad.
+  Performing CxC background subtraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 27/1779 [00:00<00:07, 236.79it/s]  3%|▎         | 51/1779 [00:00<00:16, 106.49it/s]  4%|▎         | 66/1779 [00:00<00:17, 100.75it/s]  4%|▍         | 78/1779 [00:00<00:18, 92.87it/s]   5%|▌         | 89/1779 [00:00<00:18, 90.80it/s]  6%|▌         | 99/1779 [00:01<00:20, 82.11it/s]  6%|▌         | 108/1779 [00:01<00:20, 81.04it/s]  7%|▋         | 117/1779 [00:01<00:20, 81.68it/s]  7%|▋         | 126/1779 [00:01<00:20, 79.79it/s]  8%|▊         | 135/1779 [00:01<00:20, 80.77it/s]  8%|▊         | 145/1779 [00:01<00:21, 74.79it/s]  9%|▊         | 155/1779 [00:01<00:21, 76.47it/s]  9%|▉         | 164/1779 [00:01<00:20, 78.60it/s] 10%|▉         | 172/1779 [00:01<00:20, 78.31it/s] 10%|█         | 180/1779 [00:02<00:20, 77.64it/s] 11%|█         | 188/1779 [00:02<00:25, 63.00it/s] 11%|█▏        | 203/1779 [00:02<00:19, 79.64it/s] 12%|█▏        | 212/1779 [00:02<00:20, 78.01it/s] 12%|█▏        | 221/1779 [00:02<00:20, 77.24it/s] 13%|█▎        | 229/1779 [00:02<00:20, 76.89it/s] 13%|█▎        | 237/1779 [00:02<00:20, 76.00it/s] 14%|█▍        | 245/1779 [00:02<00:19, 76.73it/s] 14%|█▍        | 253/1779 [00:03<00:20, 72.83it/s] 15%|█▍        | 261/1779 [00:03<00:20, 73.65it/s] 15%|█▌        | 269/1779 [00:03<00:20, 72.54it/s] 16%|█▌        | 279/1779 [00:03<00:19, 75.91it/s] 16%|█▌        | 287/1779 [00:03<00:19, 75.52it/s] 17%|█▋        | 295/1779 [00:03<00:20, 72.26it/s] 17%|█▋        | 304/1779 [00:03<00:19, 74.01it/s] 18%|█▊        | 312/1779 [00:03<00:19, 74.84it/s] 18%|█▊        | 322/1779 [00:03<00:17, 81.13it/s] 19%|█▊        | 331/1779 [00:04<00:19, 74.60it/s] 19%|█▉        | 340/1779 [00:04<00:19, 74.74it/s] 20%|█▉        | 348/1779 [00:04<00:18, 75.81it/s] 20%|██        | 356/1779 [00:04<00:19, 73.00it/s] 21%|██        | 366/1779 [00:04<00:19, 74.36it/s] 21%|██        | 375/1779 [00:04<00:18, 76.05it/s] 22%|██▏       | 383/1779 [00:04<00:18, 75.91it/s] 22%|██▏       | 391/1779 [00:04<00:19, 70.71it/s] 23%|██▎       | 401/1779 [00:05<00:19, 69.40it/s] 23%|██▎       | 411/1779 [00:05<00:19, 69.48it/s] 24%|██▎       | 422/1779 [00:05<00:17, 78.89it/s] 24%|██▍       | 431/1779 [00:05<00:17, 76.01it/s] 25%|██▍       | 440/1779 [00:05<00:17, 76.49it/s] 25%|██▌       | 448/1779 [00:05<00:18, 72.62it/s] 26%|██▌       | 457/1779 [00:05<00:20, 65.55it/s] 26%|██▋       | 469/1779 [00:05<00:16, 77.70it/s] 27%|██▋       | 479/1779 [00:06<00:18, 68.80it/s] 28%|██▊       | 492/1779 [00:06<00:16, 77.16it/s] 28%|██▊       | 503/1779 [00:06<00:15, 82.06it/s] 29%|██▉       | 512/1779 [00:06<00:15, 79.85it/s] 29%|██▉       | 521/1779 [00:06<00:15, 80.77it/s] 30%|██▉       | 530/1779 [00:06<00:23, 53.82it/s] 31%|███       | 549/1779 [00:07<00:18, 65.34it/s] 32%|███▏      | 570/1779 [00:07<00:13, 89.43it/s] 33%|███▎      | 581/1779 [00:07<00:13, 89.19it/s] 33%|███▎      | 592/1779 [00:07<00:14, 84.22it/s] 34%|███▍      | 602/1779 [00:07<00:16, 73.16it/s] 35%|███▍      | 615/1779 [00:07<00:14, 78.89it/s] 35%|███▌      | 624/1779 [00:07<00:14, 79.21it/s] 36%|███▌      | 634/1779 [00:08<00:14, 78.05it/s] 36%|███▌      | 643/1779 [00:08<00:14, 80.13it/s] 37%|███▋      | 652/1779 [00:08<00:14, 78.32it/s] 37%|███▋      | 660/1779 [00:08<00:14, 78.69it/s] 38%|███▊      | 668/1779 [00:08<00:14, 77.30it/s] 38%|███▊      | 676/1779 [00:08<00:14, 76.70it/s] 38%|███▊      | 684/1779 [00:08<00:14, 77.60it/s] 39%|███▉      | 693/1779 [00:08<00:13, 79.58it/s] 39%|███▉      | 701/1779 [00:08<00:14, 76.40it/s] 40%|███▉      | 709/1779 [00:09<00:15, 70.69it/s] 40%|████      | 717/1779 [00:09<00:14, 72.73it/s] 41%|████      | 727/1779 [00:09<00:13, 76.89it/s] 41%|████▏     | 735/1779 [00:09<00:14, 73.89it/s] 42%|████▏     | 743/1779 [00:09<00:13, 74.68it/s] 42%|████▏     | 753/1779 [00:09<00:13, 74.17it/s] 43%|████▎     | 761/1779 [00:09<00:14, 70.33it/s] 43%|████▎     | 769/1779 [00:09<00:13, 72.34it/s] 44%|████▎     | 777/1779 [00:10<00:14, 68.65it/s] 44%|████▍     | 787/1779 [00:10<00:14, 67.19it/s] 45%|████▍     | 800/1779 [00:10<00:12, 77.67it/s] 45%|████▌     | 808/1779 [00:10<00:15, 63.03it/s] 46%|████▋     | 825/1779 [00:10<00:11, 86.10it/s] 47%|████▋     | 835/1779 [00:10<00:11, 84.74it/s] 47%|████▋     | 845/1779 [00:10<00:11, 84.12it/s] 48%|████▊     | 854/1779 [00:11<00:11, 80.97it/s] 49%|████▊     | 863/1779 [00:11<00:11, 81.63it/s] 49%|████▉     | 873/1779 [00:11<00:11, 79.11it/s] 50%|████▉     | 882/1779 [00:11<00:10, 81.83it/s] 50%|█████     | 891/1779 [00:11<00:11, 76.01it/s] 51%|█████     | 899/1779 [00:11<00:11, 76.47it/s] 51%|█████     | 907/1779 [00:11<00:12, 72.56it/s] 51%|█████▏    | 916/1779 [00:11<00:11, 75.59it/s] 52%|█████▏    | 925/1779 [00:11<00:11, 75.96it/s] 52%|█████▏    | 933/1779 [00:12<00:11, 74.02it/s] 53%|█████▎    | 941/1779 [00:12<00:11, 75.30it/s] 53%|█████▎    | 949/1779 [00:12<00:12, 66.37it/s] 54%|█████▍    | 961/1779 [00:12<00:10, 79.32it/s] 55%|█████▍    | 970/1779 [00:12<00:10, 75.53it/s] 55%|█████▌    | 979/1779 [00:12<00:10, 77.38it/s] 55%|█████▌    | 987/1779 [00:12<00:10, 72.98it/s] 56%|█████▌    | 996/1779 [00:12<00:10, 76.04it/s] 57%|█████▋    | 1006/1779 [00:13<00:11, 69.51it/s] 57%|█████▋    | 1018/1779 [00:13<00:09, 80.74it/s] 58%|█████▊    | 1027/1779 [00:13<00:09, 81.89it/s] 58%|█████▊    | 1036/1779 [00:13<00:09, 80.49it/s] 59%|█████▊    | 1045/1779 [00:13<00:09, 74.33it/s] 59%|█████▉    | 1056/1779 [00:13<00:08, 81.66it/s] 60%|█████▉    | 1065/1779 [00:13<00:09, 75.87it/s] 60%|██████    | 1076/1779 [00:13<00:08, 83.20it/s] 61%|██████    | 1085/1779 [00:14<00:08, 78.82it/s] 61%|██████▏   | 1094/1779 [00:14<00:08, 80.58it/s] 62%|██████▏   | 1103/1779 [00:14<00:08, 79.57it/s] 63%|██████▎   | 1112/1779 [00:14<00:09, 71.29it/s] 63%|██████▎   | 1124/1779 [00:14<00:08, 79.47it/s] 64%|██████▎   | 1133/1779 [00:14<00:08, 80.00it/s] 64%|██████▍   | 1142/1779 [00:14<00:08, 79.34it/s] 65%|██████▍   | 1151/1779 [00:14<00:07, 78.70it/s] 65%|██████▌   | 1159/1779 [00:14<00:07, 78.30it/s] 66%|██████▌   | 1167/1779 [00:15<00:07, 78.64it/s] 66%|██████▌   | 1175/1779 [00:15<00:08, 71.97it/s] 67%|██████▋   | 1186/1779 [00:15<00:07, 82.07it/s] 67%|██████▋   | 1195/1779 [00:15<00:07, 79.95it/s] 68%|██████▊   | 1204/1779 [00:15<00:07, 77.64it/s] 68%|██████▊   | 1213/1779 [00:15<00:07, 73.74it/s] 69%|██████▊   | 1221/1779 [00:15<00:07, 74.44it/s] 69%|██████▉   | 1229/1779 [00:15<00:07, 72.82it/s] 70%|██████▉   | 1240/1779 [00:16<00:07, 76.50it/s] 70%|███████   | 1250/1779 [00:16<00:07, 74.01it/s] 71%|███████   | 1258/1779 [00:16<00:06, 75.35it/s] 71%|███████▏  | 1269/1779 [00:16<00:06, 79.23it/s] 72%|███████▏  | 1277/1779 [00:16<00:06, 76.58it/s] 72%|███████▏  | 1286/1779 [00:16<00:06, 77.34it/s] 73%|███████▎  | 1295/1779 [00:16<00:06, 78.58it/s] 73%|███████▎  | 1303/1779 [00:16<00:06, 78.41it/s] 74%|███████▎  | 1311/1779 [00:17<00:07, 63.90it/s] 74%|███████▍  | 1324/1779 [00:17<00:05, 79.82it/s] 75%|███████▍  | 1333/1779 [00:17<00:05, 77.00it/s] 75%|███████▌  | 1342/1779 [00:17<00:05, 75.87it/s] 76%|███████▌  | 1351/1779 [00:17<00:05, 73.13it/s] 76%|███████▋  | 1360/1779 [00:17<00:05, 76.05it/s] 77%|███████▋  | 1368/1779 [00:17<00:05, 76.34it/s] 77%|███████▋  | 1377/1779 [00:17<00:05, 72.08it/s] 78%|███████▊  | 1385/1779 [00:17<00:05, 71.34it/s] 78%|███████▊  | 1395/1779 [00:18<00:04, 78.44it/s] 79%|███████▉  | 1404/1779 [00:18<00:05, 64.16it/s] 80%|███████▉  | 1418/1779 [00:18<00:04, 79.54it/s] 80%|████████  | 1427/1779 [00:18<00:04, 80.04it/s] 81%|████████  | 1436/1779 [00:18<00:04, 80.05it/s] 81%|████████  | 1445/1779 [00:18<00:04, 81.13it/s] 82%|████████▏ | 1454/1779 [00:18<00:04, 78.96it/s] 82%|████████▏ | 1463/1779 [00:18<00:04, 78.75it/s] 83%|████████▎ | 1472/1779 [00:19<00:03, 77.94it/s] 83%|████████▎ | 1480/1779 [00:19<00:03, 77.15it/s] 84%|████████▎ | 1488/1779 [00:19<00:04, 72.34it/s] 84%|████████▍ | 1496/1779 [00:19<00:04, 70.44it/s] 85%|████████▍ | 1508/1779 [00:19<00:03, 73.99it/s] 85%|████████▌ | 1518/1779 [00:19<00:03, 80.29it/s] 86%|████████▌ | 1527/1779 [00:19<00:03, 72.11it/s] 87%|████████▋ | 1540/1779 [00:19<00:02, 83.46it/s] 87%|████████▋ | 1549/1779 [00:20<00:02, 84.72it/s] 88%|████████▊ | 1558/1779 [00:20<00:02, 79.92it/s] 88%|████████▊ | 1567/1779 [00:20<00:02, 74.87it/s] 89%|████████▊ | 1576/1779 [00:20<00:02, 75.19it/s] 89%|████████▉ | 1584/1779 [00:20<00:02, 75.31it/s] 90%|████████▉ | 1593/1779 [00:20<00:02, 67.53it/s] 90%|█████████ | 1602/1779 [00:20<00:02, 71.80it/s] 91%|█████████ | 1613/1779 [00:20<00:02, 71.80it/s] 91%|█████████ | 1621/1779 [00:21<00:02, 68.06it/s] 92%|█████████▏| 1635/1779 [00:21<00:01, 82.06it/s] 92%|█████████▏| 1644/1779 [00:21<00:01, 77.56it/s] 93%|█████████▎| 1654/1779 [00:21<00:01, 82.64it/s] 93%|█████████▎| 1663/1779 [00:21<00:01, 76.00it/s] 94%|█████████▍| 1671/1779 [00:21<00:01, 74.72it/s] 95%|█████████▍| 1684/1779 [00:21<00:01, 84.04it/s] 95%|█████████▌| 1693/1779 [00:21<00:01, 79.41it/s] 96%|█████████▌| 1702/1779 [00:22<00:00, 80.68it/s] 96%|█████████▌| 1711/1779 [00:22<00:00, 75.15it/s] 97%|█████████▋| 1719/1779 [00:22<00:00, 70.45it/s] 97%|█████████▋| 1727/1779 [00:22<00:00, 66.44it/s] 98%|█████████▊| 1740/1779 [00:22<00:00, 79.09it/s] 98%|█████████▊| 1749/1779 [00:22<00:00, 79.90it/s] 99%|█████████▉| 1758/1779 [00:22<00:00, 77.81it/s] 99%|█████████▉| 1770/1779 [00:22<00:00, 83.26it/s]100%|██████████| 1779/1779 [00:23<00:00, 84.27it/s]100%|██████████| 1779/1779 [00:23<00:00, 77.09it/s]
+  Recording y position and width for all integrations...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 39/1779 [00:00<00:04, 383.20it/s]  5%|▍         | 87/1779 [00:00<00:03, 431.29it/s]  8%|▊         | 137/1779 [00:00<00:03, 460.28it/s] 10%|█         | 185/1779 [00:00<00:03, 464.52it/s] 13%|█▎        | 233/1779 [00:00<00:03, 465.05it/s] 16%|█▌        | 280/1779 [00:00<00:03, 462.13it/s] 18%|█▊        | 327/1779 [00:00<00:03, 461.51it/s] 21%|██▏       | 380/1779 [00:00<00:02, 475.24it/s] 24%|██▍       | 433/1779 [00:00<00:02, 484.13it/s] 27%|██▋       | 483/1779 [00:01<00:02, 488.86it/s] 30%|███       | 534/1779 [00:01<00:02, 482.92it/s] 33%|███▎      | 583/1779 [00:01<00:02, 458.14it/s] 36%|███▌      | 638/1779 [00:01<00:02, 480.67it/s] 39%|███▊      | 687/1779 [00:01<00:02, 472.06it/s] 41%|████▏     | 735/1779 [00:01<00:02, 452.24it/s] 44%|████▍     | 785/1779 [00:01<00:02, 460.40it/s] 47%|████▋     | 832/1779 [00:01<00:02, 403.36it/s] 49%|████▉     | 874/1779 [00:01<00:02, 391.10it/s] 52%|█████▏    | 923/1779 [00:02<00:02, 416.06it/s] 55%|█████▍    | 971/1779 [00:02<00:01, 433.22it/s] 57%|█████▋    | 1018/1779 [00:02<00:01, 435.78it/s] 60%|██████    | 1073/1779 [00:02<00:01, 462.08it/s] 63%|██████▎   | 1120/1779 [00:02<00:01, 463.30it/s] 66%|██████▌   | 1168/1779 [00:02<00:01, 467.14it/s] 68%|██████▊   | 1215/1779 [00:02<00:01, 464.47it/s] 71%|███████   | 1266/1779 [00:02<00:01, 471.21it/s] 74%|███████▍  | 1316/1779 [00:02<00:00, 470.31it/s] 77%|███████▋  | 1368/1779 [00:02<00:00, 484.63it/s] 80%|███████▉  | 1417/1779 [00:03<00:00, 460.81it/s] 82%|████████▏ | 1464/1779 [00:03<00:00, 458.49it/s] 85%|████████▍ | 1512/1779 [00:03<00:00, 455.24it/s] 88%|████████▊ | 1558/1779 [00:03<00:00, 455.13it/s] 90%|█████████ | 1608/1779 [00:03<00:00, 465.56it/s] 93%|█████████▎| 1655/1779 [00:03<00:00, 459.08it/s] 96%|█████████▌| 1704/1779 [00:03<00:00, 464.84it/s] 98%|█████████▊| 1751/1779 [00:03<00:00, 457.38it/s]100%|██████████| 1779/1779 [00:03<00:00, 457.61it/s]
+  Extracting aperture region...
+  Computing standard spectrum...
+  Performing optimal spectral extraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  3%|▎         | 50/1779 [00:00<00:03, 491.12it/s]  6%|▌         | 100/1779 [00:00<00:06, 279.39it/s]  7%|▋         | 133/1779 [00:00<00:06, 236.97it/s]  9%|▉         | 160/1779 [00:00<00:06, 237.08it/s] 10%|█         | 186/1779 [00:00<00:06, 228.47it/s] 12%|█▏        | 210/1779 [00:00<00:07, 223.08it/s] 13%|█▎        | 233/1779 [00:00<00:07, 214.55it/s] 14%|█▍        | 255/1779 [00:01<00:07, 197.37it/s] 16%|█▌        | 279/1779 [00:01<00:07, 206.51it/s] 17%|█▋        | 300/1779 [00:01<00:07, 205.21it/s] 18%|█▊        | 321/1779 [00:01<00:07, 203.34it/s] 19%|█▉        | 342/1779 [00:01<00:07, 200.52it/s] 21%|██        | 365/1779 [00:01<00:06, 204.74it/s] 22%|██▏       | 388/1779 [00:01<00:06, 201.96it/s] 23%|██▎       | 412/1779 [00:01<00:06, 200.02it/s] 24%|██▍       | 434/1779 [00:01<00:06, 202.89it/s] 26%|██▌       | 458/1779 [00:02<00:06, 207.71it/s] 27%|██▋       | 482/1779 [00:02<00:06, 208.17it/s] 28%|██▊       | 503/1779 [00:02<00:06, 206.40it/s] 30%|██▉       | 527/1779 [00:02<00:05, 214.88it/s] 31%|███       | 549/1779 [00:02<00:05, 215.49it/s] 32%|███▏      | 571/1779 [00:02<00:05, 212.05it/s] 34%|███▎      | 596/1779 [00:02<00:05, 209.99it/s] 35%|███▍      | 621/1779 [00:02<00:05, 217.30it/s] 36%|███▌      | 643/1779 [00:02<00:05, 216.42it/s] 37%|███▋      | 665/1779 [00:03<00:05, 216.82it/s] 39%|███▊      | 687/1779 [00:03<00:05, 210.42it/s] 40%|████      | 712/1779 [00:03<00:05, 208.06it/s] 41%|████▏     | 734/1779 [00:03<00:04, 210.03it/s] 42%|████▏     | 756/1779 [00:03<00:04, 211.52it/s] 44%|████▎     | 778/1779 [00:03<00:04, 204.62it/s] 45%|████▍     | 799/1779 [00:03<00:04, 203.40it/s] 46%|████▋     | 824/1779 [00:03<00:04, 207.70it/s] 48%|████▊     | 847/1779 [00:03<00:04, 208.64it/s] 49%|████▉     | 871/1779 [00:04<00:04, 204.87it/s] 50%|█████     | 895/1779 [00:04<00:04, 213.19it/s] 52%|█████▏    | 917/1779 [00:04<00:04, 214.24it/s] 53%|█████▎    | 939/1779 [00:04<00:04, 204.83it/s] 54%|█████▍    | 962/1779 [00:04<00:03, 207.80it/s] 55%|█████▌    | 983/1779 [00:04<00:03, 207.05it/s] 57%|█████▋    | 1007/1779 [00:04<00:03, 212.41it/s] 58%|█████▊    | 1030/1779 [00:04<00:03, 213.64it/s] 59%|█████▉    | 1053/1779 [00:04<00:03, 217.39it/s] 60%|██████    | 1076/1779 [00:05<00:03, 213.62it/s] 62%|██████▏   | 1100/1779 [00:05<00:03, 209.88it/s] 63%|██████▎   | 1122/1779 [00:05<00:03, 200.61it/s] 64%|██████▍   | 1143/1779 [00:05<00:03, 195.09it/s] 65%|██████▌   | 1165/1779 [00:05<00:03, 190.54it/s] 67%|██████▋   | 1188/1779 [00:05<00:02, 200.98it/s] 68%|██████▊   | 1209/1779 [00:05<00:03, 189.59it/s] 69%|██████▉   | 1234/1779 [00:05<00:02, 199.56it/s] 71%|███████   | 1256/1779 [00:05<00:02, 200.95it/s] 72%|███████▏  | 1277/1779 [00:06<00:02, 196.29it/s] 73%|███████▎  | 1301/1779 [00:06<00:02, 207.93it/s] 74%|███████▍  | 1323/1779 [00:06<00:02, 207.92it/s] 76%|███████▌  | 1346/1779 [00:06<00:02, 207.77it/s] 77%|███████▋  | 1368/1779 [00:06<00:02, 205.36it/s] 78%|███████▊  | 1393/1779 [00:06<00:01, 208.62it/s] 79%|███████▉  | 1414/1779 [00:06<00:01, 200.13it/s] 81%|████████  | 1436/1779 [00:06<00:01, 191.75it/s] 82%|████████▏ | 1460/1779 [00:06<00:01, 198.33it/s] 83%|████████▎ | 1484/1779 [00:07<00:01, 203.81it/s] 85%|████████▍ | 1508/1779 [00:07<00:01, 208.21it/s] 86%|████████▌ | 1530/1779 [00:07<00:01, 209.35it/s] 87%|████████▋ | 1551/1779 [00:07<00:01, 199.04it/s] 88%|████████▊ | 1571/1779 [00:07<00:01, 198.16it/s] 90%|████████▉ | 1596/1779 [00:07<00:00, 211.99it/s] 91%|█████████ | 1618/1779 [00:07<00:00, 206.90it/s] 92%|█████████▏| 1639/1779 [00:07<00:00, 200.01it/s] 93%|█████████▎| 1660/1779 [00:07<00:00, 200.94it/s] 94%|█████████▍| 1681/1779 [00:08<00:00, 200.74it/s] 96%|█████████▌| 1704/1779 [00:08<00:00, 207.20it/s] 97%|█████████▋| 1725/1779 [00:08<00:00, 205.91it/s] 98%|█████████▊| 1746/1779 [00:08<00:00, 193.75it/s] 99%|█████████▉| 1769/1779 [00:08<00:00, 203.31it/s]100%|██████████| 1779/1779 [00:08<00:00, 209.01it/s]
+Stage 3 MAD = 17316 ppm
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Generating figures
+
+Total time (min): 0.86
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 3, 'variant': '', 'wall_s': 52.3, 'peak_topdir_bytes': 1305204082, 'end_topdir_bytes': 1305204082}
+WASP-39b_MIRI_LRS mirimage: the static-flag rule masks 2 columns (detector rows on MIRI): [193, 352]
+PREFETCH_OK /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/ecf/mirimage/s4_sci/S4_mps1_interpolated_intensity.txt
+mirimage sci: dropped bin 10.0000-10.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.2500-10.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.5000-10.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.7500-11.0000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.0000-11.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.2500-11.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.5000-11.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.7500-12.0000 um, outside the fit band [5.0, 10.0]
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+
+Starting Stage 4: Generate Light Curves
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Copying S4 control file
+Loading S3 save file:
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+  Using input file to create 20 channels.
+No identified outlier columns.
+  Masking detector pixel column 193.
+  Masking detector pixel column 352.
+Computing drift/jitter
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 30/1779 [00:00<00:06, 286.61it/s]  4%|▎         | 64/1779 [00:00<00:05, 316.37it/s]  6%|▌         | 98/1779 [00:00<00:05, 323.98it/s]  7%|▋         | 131/1779 [00:00<00:05, 322.49it/s]  9%|▉         | 164/1779 [00:00<00:05, 320.76it/s] 11%|█         | 197/1779 [00:00<00:04, 323.27it/s] 13%|█▎        | 230/1779 [00:00<00:04, 320.35it/s] 15%|█▍        | 264/1779 [00:00<00:04, 324.84it/s] 17%|█▋        | 297/1779 [00:00<00:04, 320.69it/s] 19%|█▊        | 330/1779 [00:01<00:04, 315.29it/s] 20%|██        | 364/1779 [00:01<00:04, 322.02it/s] 22%|██▏       | 397/1779 [00:01<00:04, 321.36it/s] 24%|██▍       | 430/1779 [00:01<00:04, 315.24it/s] 26%|██▌       | 462/1779 [00:01<00:04, 315.41it/s] 28%|██▊       | 494/1779 [00:01<00:04, 316.17it/s] 30%|██▉       | 526/1779 [00:01<00:03, 313.28it/s] 31%|███▏      | 559/1779 [00:01<00:03, 316.87it/s] 33%|███▎      | 594/1779 [00:01<00:03, 324.68it/s] 35%|███▌      | 630/1779 [00:01<00:03, 333.51it/s] 37%|███▋      | 667/1779 [00:02<00:03, 342.76it/s] 40%|███▉      | 703/1779 [00:02<00:03, 347.05it/s] 41%|████▏     | 738/1779 [00:02<00:03, 338.83it/s] 43%|████▎     | 772/1779 [00:02<00:03, 332.03it/s] 45%|████▌     | 806/1779 [00:02<00:02, 326.52it/s] 47%|████▋     | 840/1779 [00:02<00:02, 330.19it/s] 49%|████▉     | 874/1779 [00:02<00:02, 332.12it/s] 51%|█████     | 908/1779 [00:02<00:02, 332.50it/s] 53%|█████▎    | 942/1779 [00:02<00:02, 331.31it/s] 55%|█████▍    | 976/1779 [00:02<00:02, 329.43it/s] 57%|█████▋    | 1011/1779 [00:03<00:02, 333.06it/s] 59%|█████▉    | 1047/1779 [00:03<00:02, 340.42it/s] 61%|██████    | 1082/1779 [00:03<00:02, 341.92it/s] 63%|██████▎   | 1117/1779 [00:03<00:01, 341.26it/s] 65%|██████▍   | 1152/1779 [00:03<00:01, 330.68it/s] 67%|██████▋   | 1186/1779 [00:03<00:01, 328.94it/s] 69%|██████▊   | 1219/1779 [00:03<00:01, 318.04it/s] 70%|███████   | 1251/1779 [00:03<00:01, 313.60it/s] 72%|███████▏  | 1283/1779 [00:03<00:01, 297.25it/s] 74%|███████▍  | 1313/1779 [00:04<00:01, 289.38it/s] 75%|███████▌  | 1343/1779 [00:04<00:01, 287.59it/s] 77%|███████▋  | 1375/1779 [00:04<00:01, 295.09it/s] 79%|███████▉  | 1407/1779 [00:04<00:01, 300.54it/s] 81%|████████  | 1439/1779 [00:04<00:01, 305.41it/s] 83%|████████▎ | 1473/1779 [00:04<00:00, 313.78it/s] 85%|████████▍ | 1505/1779 [00:04<00:00, 313.17it/s] 86%|████████▋ | 1538/1779 [00:04<00:00, 315.79it/s] 88%|████████▊ | 1571/1779 [00:04<00:00, 318.58it/s] 90%|█████████ | 1604/1779 [00:04<00:00, 320.56it/s] 92%|█████████▏| 1637/1779 [00:05<00:00, 320.34it/s] 94%|█████████▍| 1670/1779 [00:05<00:00, 319.22it/s] 96%|█████████▌| 1702/1779 [00:05<00:00, 307.96it/s] 97%|█████████▋| 1733/1779 [00:05<00:00, 292.82it/s] 99%|█████████▉| 1763/1779 [00:05<00:00, 293.10it/s]100%|██████████| 1779/1779 [00:05<00:00, 318.76it/s]
+Stage 4 MAD = 6773.99 ppm
+Generating light curves
+  Bandpass 0 = 5.000 - 5.250
+    indices 4 - 7, 4 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 1259 ppm
+  Bandpass 1 = 5.250 - 5.500
+    indices 8 - 11, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1319 ppm
+  Bandpass 2 = 5.500 - 5.750
+    indices 12 - 15, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1472 ppm
+  Bandpass 3 = 5.750 - 6.000
+    indices 16 - 20, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1442 ppm
+  Bandpass 4 = 6.000 - 6.250
+    indices 21 - 25, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1519 ppm
+  Bandpass 5 = 6.250 - 6.500
+    indices 26 - 31, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1470 ppm
+  Bandpass 6 = 6.500 - 6.750
+    indices 32 - 37, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1592 ppm
+  Bandpass 7 = 6.750 - 7.000
+    indices 38 - 43, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1948 ppm
+  Bandpass 8 = 7.000 - 7.250
+    indices 44 - 50, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1796 ppm
+  Bandpass 9 = 7.250 - 7.500
+    indices 51 - 57, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2040 ppm
+  Bandpass 10 = 7.500 - 7.750
+    indices 58 - 64, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2193 ppm
+  Bandpass 11 = 7.750 - 8.000
+    indices 65 - 72, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2337 ppm
+  Bandpass 12 = 8.000 - 8.250
+    indices 73 - 80, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2552 ppm
+  Bandpass 13 = 8.250 - 8.500
+    indices 81 - 89, 9 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2418 ppm
+  Bandpass 14 = 8.500 - 8.750
+    indices 90 - 98, 9 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 2614 ppm
+  Bandpass 15 = 8.750 - 9.000
+    indices 99 - 107, 9 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 3032 ppm
+  Bandpass 16 = 9.000 - 9.250
+    indices 108 - 117, 10 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 3130 ppm
+  Bandpass 17 = 9.250 - 9.500
+    indices 118 - 127, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3525 ppm
+  Bandpass 18 = 9.500 - 9.750
+    indices 128 - 137, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3772 ppm
+  Bandpass 19 = 9.750 - 10.000
+    indices 138 - 148, 11 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 4100 ppm
+Generating white-light light curve
+  White-light Bandpass = 5.000 - 10.000
+  Sigma clipped 2 outliers in time  series
+    MAD = 474 ppm
+Computing ExoTiC limb-darkening coefficients...
+Saving results...
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/d/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_LCData.h5
+
+Total time (min): 0.49
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 4, 'variant': 'sci', 'wall_s': 29.6, 'peak_topdir_bytes': 1354156480, 'end_topdir_bytes': 1354156480}
+== d done Tue Dec 22 01:05:45 PM PST 2026
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:14: RuntimeWarning: All-NaN slice encountered
+  x[(q&1)>0]=np.nan; md=np.nanmedian(x,0); s=1.4826*np.nanmedian(abs(x-md),0); x[abs(x-md)>5*s]=np.nan; return np.nanmean(x if k is None else x[k],0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:14: RuntimeWarning: Mean of empty slice
+  x[(q&1)>0]=np.nan; md=np.nanmedian(x,0); s=1.4826*np.nanmedian(abs(x-md),0); x[abs(x-md)>5*s]=np.nan; return np.nanmean(x if k is None else x[k],0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:10: RuntimeWarning: All-NaN slice encountered
+  w=z[max(0,r-10):r+11]; m=np.nanmedian(w,0); d=abs(w-m); w=np.where(d>4*1.4826*np.nanmedian(d,0),np.nan,w); o[r]=np.nanmean(w,0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:10: RuntimeWarning: Mean of empty slice
+  w=z[max(0,r-10):r+11]; m=np.nanmedian(w,0); d=abs(w-m); w=np.where(d>4*1.4826*np.nanmedian(d,0),np.nan,w); o[r]=np.nanmean(w,0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/mk.py:25: RuntimeWarning: Mean of empty slice
+  with fits.open(f,memmap=False) as h: x=h["SCI"].data.astype(float); q=h["DQ"].data; x[(q&1)>0]=np.nan; acc.append((np.nanmean(x,0),len(x)))
+db rows 222 241 subtracted light in the box, pct of the star: 3.32
+db rows 242 261 subtracted light in the box, pct of the star: 3.02
+db rows 262 289 subtracted light in the box, pct of the star: 2.20
+db rows 290 319 subtracted light in the box, pct of the star: 1.27
+db rows 320 379 subtracted light in the box, pct of the star: 0.42
+WARNING: Unable to find an output metadata file from Eureka!'s S2 in the folder:
+"/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/"
+Assuming this S2 data was produced by another pipeline.
+
+Starting Stage 3 Reduction
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage2/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/
+  Found 9 data file(s) ending in mirimage_calints.fits
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Using ap=5, bg=11, expand=1
+Copying S3 control file
+Starting batch 1 of 1 with 9 files
+  Reading file 1...  Reading file 2...  Reading file 3...  Reading file 4...  Reading file 5...  Reading file 6...  Reading file 7...  Reading file 8...  Reading file 9...
+  Concatenating files...
+  Masking NaNs/infs in data arrays...
+    FLUX has 179679 NaNs/infs, which is 0.81% of all pixels.
+    ERR has 179679 NaNs/infs, which is 0.81% of all pixels.
+    V0 has 179679 NaNs/infs, which is 0.81% of all pixels.
+  Locating source position...
+    Source position on detector is row 25.
+  Converting from data numbers per second (DN/s) to electrons...
+  Using provided gainfile=/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_gain_0042.fits to convert units to DN...
+  Computing clean median frame...
+  Performing background outlier rejection...
+    Flagged 0.001306% of pixels as bad.
+  Performing CxC background subtraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  1%|          | 22/1779 [00:00<00:09, 194.62it/s]  2%|▏         | 42/1779 [00:00<00:16, 104.38it/s]  3%|▎         | 55/1779 [00:00<00:18, 94.85it/s]   4%|▎         | 66/1779 [00:00<00:18, 91.06it/s]  4%|▍         | 76/1779 [00:00<00:19, 87.86it/s]  5%|▍         | 86/1779 [00:00<00:20, 80.84it/s]  5%|▌         | 95/1779 [00:01<00:22, 74.92it/s]  6%|▌         | 105/1779 [00:01<00:22, 73.39it/s]  6%|▋         | 113/1779 [00:01<00:24, 66.65it/s]  7%|▋         | 123/1779 [00:01<00:22, 74.38it/s]  7%|▋         | 131/1779 [00:01<00:22, 74.68it/s]  8%|▊         | 141/1779 [00:01<00:20, 79.24it/s]  8%|▊         | 150/1779 [00:01<00:21, 75.18it/s]  9%|▉         | 159/1779 [00:01<00:21, 74.98it/s]  9%|▉         | 167/1779 [00:02<00:21, 73.82it/s] 10%|▉         | 175/1779 [00:02<00:23, 69.40it/s] 10%|█         | 183/1779 [00:02<00:22, 71.22it/s] 11%|█         | 192/1779 [00:02<00:21, 74.92it/s] 11%|█         | 200/1779 [00:02<00:21, 72.02it/s] 12%|█▏        | 208/1779 [00:02<00:22, 69.38it/s] 12%|█▏        | 219/1779 [00:02<00:22, 69.79it/s] 13%|█▎        | 227/1779 [00:02<00:23, 67.35it/s] 13%|█▎        | 235/1779 [00:03<00:23, 66.60it/s] 14%|█▎        | 242/1779 [00:03<00:23, 66.03it/s] 14%|█▍        | 249/1779 [00:03<00:23, 64.46it/s] 14%|█▍        | 256/1779 [00:03<00:23, 64.94it/s] 15%|█▍        | 263/1779 [00:03<00:23, 65.29it/s] 15%|█▌        | 272/1779 [00:03<00:22, 68.12it/s] 16%|█▌        | 283/1779 [00:03<00:19, 78.15it/s] 16%|█▋        | 291/1779 [00:03<00:20, 72.94it/s] 17%|█▋        | 299/1779 [00:03<00:21, 69.45it/s] 17%|█▋        | 308/1779 [00:04<00:21, 69.24it/s] 18%|█▊        | 316/1779 [00:04<00:20, 69.79it/s] 18%|█▊        | 324/1779 [00:04<00:21, 68.69it/s] 19%|█▊        | 331/1779 [00:04<00:22, 65.27it/s] 19%|█▉        | 340/1779 [00:04<00:20, 69.92it/s] 20%|█▉        | 348/1779 [00:04<00:19, 72.26it/s] 20%|██        | 356/1779 [00:04<00:19, 73.91it/s] 20%|██        | 364/1779 [00:04<00:19, 71.32it/s] 21%|██        | 372/1779 [00:05<00:20, 68.23it/s] 21%|██▏       | 381/1779 [00:05<00:18, 73.80it/s] 22%|██▏       | 389/1779 [00:05<00:18, 73.22it/s] 22%|██▏       | 397/1779 [00:05<00:21, 63.66it/s] 23%|██▎       | 405/1779 [00:05<00:20, 66.33it/s] 23%|██▎       | 415/1779 [00:05<00:18, 74.11it/s] 24%|██▍       | 423/1779 [00:05<00:19, 67.85it/s] 24%|██▍       | 434/1779 [00:05<00:17, 75.48it/s] 25%|██▍       | 442/1779 [00:05<00:17, 75.93it/s] 25%|██▌       | 451/1779 [00:06<00:18, 70.63it/s] 26%|██▌       | 461/1779 [00:06<00:18, 71.84it/s] 26%|██▋       | 470/1779 [00:06<00:17, 76.18it/s] 27%|██▋       | 480/1779 [00:06<00:16, 80.15it/s] 27%|██▋       | 489/1779 [00:06<00:16, 76.12it/s] 28%|██▊       | 497/1779 [00:06<00:16, 76.95it/s] 28%|██▊       | 505/1779 [00:06<00:19, 64.30it/s] 29%|██▉       | 512/1779 [00:07<00:19, 64.75it/s] 29%|██▉       | 520/1779 [00:07<00:18, 66.78it/s] 30%|██▉       | 528/1779 [00:07<00:18, 68.96it/s] 30%|███       | 536/1779 [00:07<00:17, 71.71it/s] 31%|███       | 546/1779 [00:07<00:16, 76.88it/s] 31%|███       | 555/1779 [00:07<00:17, 71.71it/s] 32%|███▏      | 566/1779 [00:07<00:15, 78.95it/s] 32%|███▏      | 575/1779 [00:07<00:17, 70.55it/s] 33%|███▎      | 584/1779 [00:07<00:17, 69.56it/s] 33%|███▎      | 594/1779 [00:08<00:16, 71.37it/s] 34%|███▍      | 603/1779 [00:08<00:15, 75.75it/s] 34%|███▍      | 613/1779 [00:08<00:15, 75.87it/s] 35%|███▍      | 622/1779 [00:08<00:15, 76.41it/s] 36%|███▌      | 632/1779 [00:08<00:14, 81.02it/s] 36%|███▌      | 641/1779 [00:08<00:14, 80.86it/s] 37%|███▋      | 650/1779 [00:08<00:14, 79.48it/s] 37%|███▋      | 659/1779 [00:08<00:14, 78.31it/s] 37%|███▋      | 667/1779 [00:09<00:15, 72.95it/s] 38%|███▊      | 677/1779 [00:09<00:14, 77.25it/s] 39%|███▊      | 685/1779 [00:09<00:14, 77.05it/s] 39%|███▉      | 695/1779 [00:09<00:14, 77.03it/s] 40%|███▉      | 704/1779 [00:09<00:13, 79.65it/s] 40%|████      | 713/1779 [00:09<00:12, 82.19it/s] 41%|████      | 722/1779 [00:09<00:13, 77.45it/s] 41%|████      | 731/1779 [00:09<00:13, 80.54it/s] 42%|████▏     | 740/1779 [00:09<00:12, 81.15it/s] 42%|████▏     | 749/1779 [00:10<00:13, 78.23it/s] 43%|████▎     | 758/1779 [00:10<00:12, 80.98it/s] 43%|████▎     | 767/1779 [00:10<00:13, 77.65it/s] 44%|████▎     | 777/1779 [00:10<00:12, 77.83it/s] 44%|████▍     | 785/1779 [00:10<00:13, 73.63it/s] 45%|████▍     | 793/1779 [00:10<00:13, 72.82it/s] 45%|████▌     | 802/1779 [00:10<00:12, 76.26it/s] 46%|████▌     | 810/1779 [00:10<00:13, 73.12it/s] 46%|████▌     | 818/1779 [00:11<00:13, 68.79it/s] 46%|████▋     | 827/1779 [00:11<00:13, 69.82it/s] 47%|████▋     | 835/1779 [00:11<00:13, 69.25it/s] 47%|████▋     | 842/1779 [00:11<00:13, 68.88it/s] 48%|████▊     | 852/1779 [00:11<00:12, 76.95it/s] 48%|████▊     | 860/1779 [00:11<00:13, 66.01it/s] 49%|████▉     | 868/1779 [00:11<00:13, 69.05it/s] 49%|████▉     | 878/1779 [00:11<00:12, 72.18it/s] 50%|████▉     | 887/1779 [00:11<00:12, 72.80it/s] 50%|█████     | 896/1779 [00:12<00:11, 74.63it/s] 51%|█████     | 905/1779 [00:12<00:11, 74.27it/s] 51%|█████▏    | 915/1779 [00:12<00:11, 73.81it/s] 52%|█████▏    | 925/1779 [00:12<00:11, 71.83it/s] 53%|█████▎    | 935/1779 [00:12<00:10, 77.56it/s] 53%|█████▎    | 944/1779 [00:12<00:10, 80.38it/s] 54%|█████▎    | 953/1779 [00:12<00:10, 77.61it/s] 54%|█████▍    | 961/1779 [00:12<00:10, 76.94it/s] 54%|█████▍    | 969/1779 [00:13<00:10, 74.78it/s] 55%|█████▍    | 977/1779 [00:13<00:10, 73.74it/s] 55%|█████▌    | 985/1779 [00:13<00:10, 74.32it/s] 56%|█████▌    | 994/1779 [00:13<00:10, 73.70it/s] 56%|█████▋    | 1002/1779 [00:13<00:10, 72.79it/s] 57%|█████▋    | 1010/1779 [00:13<00:11, 67.88it/s] 57%|█████▋    | 1019/1779 [00:13<00:11, 69.03it/s] 58%|█████▊    | 1026/1779 [00:13<00:10, 68.50it/s] 58%|█████▊    | 1035/1779 [00:13<00:10, 73.62it/s] 59%|█████▊    | 1044/1779 [00:14<00:09, 75.58it/s] 59%|█████▉    | 1053/1779 [00:14<00:09, 76.98it/s] 60%|█████▉    | 1061/1779 [00:14<00:09, 76.64it/s] 60%|██████    | 1071/1779 [00:14<00:09, 78.16it/s] 61%|██████    | 1080/1779 [00:14<00:08, 78.19it/s] 61%|██████    | 1089/1779 [00:14<00:08, 80.42it/s] 62%|██████▏   | 1098/1779 [00:14<00:08, 76.76it/s] 62%|██████▏   | 1107/1779 [00:14<00:08, 78.83it/s] 63%|██████▎   | 1116/1779 [00:15<00:08, 81.23it/s] 63%|██████▎   | 1125/1779 [00:15<00:08, 79.81it/s] 64%|██████▎   | 1134/1779 [00:15<00:08, 77.49it/s] 64%|██████▍   | 1143/1779 [00:15<00:07, 80.76it/s] 65%|██████▍   | 1152/1779 [00:15<00:07, 80.78it/s] 65%|██████▌   | 1161/1779 [00:15<00:07, 80.25it/s] 66%|██████▌   | 1170/1779 [00:15<00:07, 81.46it/s] 66%|██████▋   | 1179/1779 [00:15<00:07, 80.00it/s] 67%|██████▋   | 1188/1779 [00:15<00:07, 81.20it/s] 67%|██████▋   | 1198/1779 [00:16<00:06, 83.36it/s] 68%|██████▊   | 1207/1779 [00:16<00:06, 84.42it/s] 68%|██████▊   | 1216/1779 [00:16<00:06, 81.52it/s] 69%|██████▉   | 1225/1779 [00:16<00:07, 78.16it/s] 69%|██████▉   | 1233/1779 [00:16<00:06, 78.05it/s] 70%|██████▉   | 1242/1779 [00:16<00:06, 81.15it/s] 70%|███████   | 1251/1779 [00:16<00:06, 77.33it/s] 71%|███████   | 1259/1779 [00:16<00:07, 70.92it/s] 71%|███████▏  | 1269/1779 [00:16<00:06, 75.31it/s] 72%|███████▏  | 1278/1779 [00:17<00:06, 78.60it/s] 72%|███████▏  | 1287/1779 [00:17<00:06, 79.12it/s] 73%|███████▎  | 1297/1779 [00:17<00:06, 75.51it/s] 73%|███████▎  | 1307/1779 [00:17<00:06, 77.66it/s] 74%|███████▍  | 1317/1779 [00:17<00:05, 80.46it/s] 75%|███████▍  | 1326/1779 [00:17<00:05, 79.28it/s] 75%|███████▍  | 1334/1779 [00:17<00:06, 71.37it/s] 75%|███████▌  | 1342/1779 [00:17<00:06, 67.72it/s] 76%|███████▌  | 1350/1779 [00:18<00:06, 67.88it/s] 76%|███████▋  | 1360/1779 [00:18<00:05, 75.45it/s] 77%|███████▋  | 1368/1779 [00:18<00:05, 75.38it/s] 77%|███████▋  | 1378/1779 [00:18<00:05, 79.27it/s] 78%|███████▊  | 1387/1779 [00:18<00:05, 73.26it/s] 79%|███████▊  | 1397/1779 [00:18<00:04, 76.49it/s] 79%|███████▉  | 1406/1779 [00:18<00:04, 78.37it/s] 79%|███████▉  | 1414/1779 [00:18<00:04, 75.64it/s] 80%|████████  | 1424/1779 [00:18<00:04, 77.20it/s] 80%|████████  | 1432/1779 [00:19<00:04, 74.32it/s] 81%|████████  | 1441/1779 [00:19<00:04, 75.89it/s] 82%|████████▏ | 1451/1779 [00:19<00:04, 79.80it/s] 82%|████████▏ | 1460/1779 [00:19<00:03, 81.25it/s] 83%|████████▎ | 1469/1779 [00:19<00:04, 71.15it/s] 83%|████████▎ | 1478/1779 [00:19<00:03, 75.60it/s] 84%|████████▎ | 1488/1779 [00:19<00:03, 77.60it/s] 84%|████████▍ | 1496/1779 [00:19<00:03, 75.21it/s] 85%|████████▍ | 1505/1779 [00:20<00:03, 79.13it/s] 85%|████████▌ | 1514/1779 [00:20<00:03, 81.09it/s] 86%|████████▌ | 1523/1779 [00:20<00:03, 76.21it/s] 86%|████████▌ | 1533/1779 [00:20<00:03, 78.29it/s] 87%|████████▋ | 1542/1779 [00:20<00:02, 79.62it/s] 87%|████████▋ | 1551/1779 [00:20<00:02, 79.27it/s] 88%|████████▊ | 1560/1779 [00:20<00:02, 78.95it/s] 88%|████████▊ | 1569/1779 [00:20<00:02, 79.80it/s] 89%|████████▊ | 1578/1779 [00:20<00:02, 81.10it/s] 89%|████████▉ | 1587/1779 [00:21<00:02, 75.95it/s] 90%|████████▉ | 1597/1779 [00:21<00:02, 77.85it/s] 90%|█████████ | 1606/1779 [00:21<00:02, 79.96it/s] 91%|█████████ | 1616/1779 [00:21<00:02, 80.47it/s] 91%|█████████▏| 1625/1779 [00:21<00:01, 79.49it/s] 92%|█████████▏| 1634/1779 [00:21<00:01, 79.71it/s] 92%|█████████▏| 1643/1779 [00:21<00:01, 79.66it/s] 93%|█████████▎| 1651/1779 [00:21<00:01, 79.31it/s] 93%|█████████▎| 1661/1779 [00:22<00:01, 77.15it/s] 94%|█████████▍| 1672/1779 [00:22<00:01, 84.97it/s] 94%|█████████▍| 1681/1779 [00:22<00:01, 80.69it/s] 95%|█████████▍| 1690/1779 [00:22<00:01, 76.39it/s] 96%|█████████▌| 1699/1779 [00:22<00:01, 76.73it/s] 96%|█████████▌| 1709/1779 [00:22<00:00, 78.03it/s] 97%|█████████▋| 1719/1779 [00:22<00:00, 78.14it/s] 97%|█████████▋| 1728/1779 [00:22<00:00, 80.95it/s] 98%|█████████▊| 1737/1779 [00:22<00:00, 77.26it/s] 98%|█████████▊| 1746/1779 [00:23<00:00, 76.74it/s] 99%|█████████▊| 1755/1779 [00:23<00:00, 78.05it/s] 99%|█████████▉| 1763/1779 [00:23<00:00, 72.85it/s]100%|█████████▉| 1773/1779 [00:23<00:00, 74.47it/s]100%|██████████| 1779/1779 [00:23<00:00, 75.63it/s]
+  Recording y position and width for all integrations...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 38/1779 [00:00<00:04, 372.97it/s]  4%|▍         | 77/1779 [00:00<00:04, 374.87it/s]  7%|▋         | 120/1779 [00:00<00:04, 389.84it/s]  9%|▉         | 162/1779 [00:00<00:04, 395.18it/s] 11%|█▏        | 202/1779 [00:00<00:04, 389.75it/s] 14%|█▎        | 243/1779 [00:00<00:03, 384.31it/s] 16%|█▋        | 293/1779 [00:00<00:03, 413.18it/s] 19%|█▉        | 341/1779 [00:00<00:03, 433.49it/s] 22%|██▏       | 391/1779 [00:00<00:03, 443.97it/s] 25%|██▍       | 440/1779 [00:01<00:02, 456.89it/s] 27%|██▋       | 486/1779 [00:01<00:02, 440.00it/s] 30%|██▉       | 532/1779 [00:01<00:02, 444.41it/s] 33%|███▎      | 579/1779 [00:01<00:02, 447.03it/s] 35%|███▌      | 624/1779 [00:01<00:02, 436.71it/s] 38%|███▊      | 670/1779 [00:01<00:02, 442.45it/s] 40%|████      | 715/1779 [00:01<00:02, 431.47it/s] 43%|████▎     | 762/1779 [00:01<00:02, 440.52it/s] 45%|████▌     | 807/1779 [00:01<00:02, 430.10it/s] 48%|████▊     | 851/1779 [00:02<00:02, 404.15it/s] 50%|█████     | 896/1779 [00:02<00:02, 413.58it/s] 53%|█████▎    | 941/1779 [00:02<00:01, 422.33it/s] 55%|█████▌    | 986/1779 [00:02<00:01, 421.20it/s] 58%|█████▊    | 1033/1779 [00:02<00:01, 433.92it/s] 61%|██████    | 1077/1779 [00:02<00:01, 420.86it/s] 63%|██████▎   | 1122/1779 [00:02<00:01, 414.71it/s] 65%|██████▌   | 1164/1779 [00:02<00:01, 392.62it/s] 68%|██████▊   | 1204/1779 [00:02<00:01, 390.89it/s] 70%|███████   | 1249/1779 [00:02<00:01, 403.63it/s] 73%|███████▎  | 1290/1779 [00:03<00:01, 399.82it/s] 75%|███████▍  | 1331/1779 [00:03<00:01, 400.36it/s] 77%|███████▋  | 1374/1779 [00:03<00:00, 407.27it/s] 80%|███████▉  | 1421/1779 [00:03<00:00, 422.98it/s] 82%|████████▏ | 1465/1779 [00:03<00:00, 426.47it/s] 85%|████████▍ | 1511/1779 [00:03<00:00, 429.39it/s] 87%|████████▋ | 1554/1779 [00:03<00:00, 407.37it/s] 90%|████████▉ | 1595/1779 [00:03<00:00, 406.42it/s] 92%|█████████▏| 1639/1779 [00:03<00:00, 414.11it/s] 95%|█████████▍| 1682/1779 [00:04<00:00, 414.49it/s] 97%|█████████▋| 1727/1779 [00:04<00:00, 419.90it/s] 99%|█████████▉| 1770/1779 [00:04<00:00, 401.38it/s]100%|██████████| 1779/1779 [00:04<00:00, 416.69it/s]
+  Extracting aperture region...
+  Computing standard spectrum...
+  Performing optimal spectral extraction...
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 32/1779 [00:00<00:05, 293.64it/s]  3%|▎         | 62/1779 [00:00<00:06, 250.83it/s]  5%|▍         | 88/1779 [00:00<00:07, 235.48it/s]  6%|▋         | 112/1779 [00:00<00:07, 214.35it/s]  8%|▊         | 134/1779 [00:00<00:07, 207.19it/s]  9%|▊         | 155/1779 [00:00<00:07, 205.81it/s] 10%|█         | 178/1779 [00:00<00:07, 212.70it/s] 11%|█         | 200/1779 [00:00<00:07, 209.80it/s] 12%|█▏        | 222/1779 [00:01<00:07, 207.40it/s] 14%|█▍        | 245/1779 [00:01<00:07, 211.20it/s] 15%|█▌        | 267/1779 [00:01<00:07, 209.17it/s] 16%|█▌        | 288/1779 [00:01<00:07, 208.12it/s] 17%|█▋        | 309/1779 [00:01<00:07, 196.17it/s] 19%|█▊        | 330/1779 [00:01<00:07, 181.51it/s] 20%|██        | 359/1779 [00:01<00:06, 209.22it/s] 22%|██▏       | 385/1779 [00:01<00:06, 218.37it/s] 23%|██▎       | 409/1779 [00:01<00:06, 216.75it/s] 24%|██▍       | 432/1779 [00:02<00:06, 216.59it/s] 26%|██▌       | 454/1779 [00:02<00:06, 200.53it/s] 27%|██▋       | 484/1779 [00:02<00:05, 220.66it/s] 29%|██▊       | 508/1779 [00:02<00:05, 217.14it/s] 30%|██▉       | 530/1779 [00:02<00:05, 212.35it/s] 31%|███       | 552/1779 [00:02<00:05, 214.19it/s] 32%|███▏      | 574/1779 [00:02<00:05, 209.67it/s] 34%|███▎      | 596/1779 [00:02<00:05, 210.96it/s] 35%|███▍      | 618/1779 [00:02<00:05, 205.31it/s] 36%|███▌      | 639/1779 [00:03<00:05, 206.24it/s] 37%|███▋      | 661/1779 [00:03<00:05, 206.74it/s] 38%|███▊      | 682/1779 [00:03<00:05, 196.30it/s] 40%|███▉      | 704/1779 [00:03<00:05, 199.87it/s] 41%|████      | 727/1779 [00:03<00:05, 206.17it/s] 42%|████▏     | 749/1779 [00:03<00:04, 209.72it/s] 43%|████▎     | 773/1779 [00:03<00:04, 216.20it/s] 45%|████▍     | 795/1779 [00:03<00:04, 204.60it/s] 46%|████▌     | 816/1779 [00:03<00:04, 203.94it/s] 47%|████▋     | 839/1779 [00:03<00:04, 210.63it/s] 49%|████▊     | 864/1779 [00:04<00:04, 210.78it/s] 50%|█████     | 890/1779 [00:04<00:04, 215.79it/s] 51%|█████▏    | 915/1779 [00:04<00:03, 224.04it/s] 53%|█████▎    | 938/1779 [00:04<00:03, 215.87it/s] 54%|█████▍    | 960/1779 [00:04<00:03, 212.96it/s] 55%|█████▌    | 982/1779 [00:04<00:03, 213.99it/s] 56%|█████▋    | 1004/1779 [00:04<00:03, 208.61it/s] 58%|█████▊    | 1025/1779 [00:04<00:03, 203.71it/s] 59%|█████▉    | 1048/1779 [00:04<00:03, 208.59it/s] 60%|██████    | 1070/1779 [00:05<00:03, 206.80it/s] 61%|██████▏   | 1091/1779 [00:05<00:03, 205.43it/s] 63%|██████▎   | 1112/1779 [00:05<00:03, 203.51it/s] 64%|██████▎   | 1133/1779 [00:05<00:03, 204.45it/s] 65%|██████▍   | 1154/1779 [00:05<00:03, 198.06it/s] 66%|██████▌   | 1174/1779 [00:05<00:03, 193.97it/s] 67%|██████▋   | 1197/1779 [00:05<00:02, 197.94it/s] 69%|██████▊   | 1221/1779 [00:05<00:02, 200.73it/s] 70%|██████▉   | 1244/1779 [00:05<00:02, 208.84it/s] 71%|███████   | 1267/1779 [00:06<00:02, 211.06it/s] 72%|███████▏  | 1289/1779 [00:06<00:02, 202.65it/s] 74%|███████▎  | 1312/1779 [00:06<00:02, 203.15it/s] 75%|███████▌  | 1337/1779 [00:06<00:02, 214.12it/s] 76%|███████▋  | 1359/1779 [00:06<00:01, 214.24it/s] 78%|███████▊  | 1381/1779 [00:06<00:01, 209.31it/s] 79%|███████▉  | 1402/1779 [00:06<00:01, 199.20it/s] 80%|████████  | 1427/1779 [00:06<00:01, 207.78it/s] 81%|████████▏ | 1448/1779 [00:06<00:01, 207.69it/s] 83%|████████▎ | 1469/1779 [00:07<00:01, 203.73it/s] 84%|████████▍ | 1490/1779 [00:07<00:01, 204.41it/s] 85%|████████▍ | 1511/1779 [00:07<00:01, 200.48it/s] 86%|████████▌ | 1533/1779 [00:07<00:01, 199.27it/s] 87%|████████▋ | 1553/1779 [00:07<00:01, 196.04it/s] 88%|████████▊ | 1573/1779 [00:07<00:01, 179.56it/s] 89%|████████▉ | 1592/1779 [00:07<00:01, 176.44it/s] 91%|█████████ | 1616/1779 [00:07<00:00, 193.71it/s] 92%|█████████▏| 1636/1779 [00:07<00:00, 188.22it/s] 93%|█████████▎| 1657/1779 [00:08<00:00, 192.74it/s] 94%|█████████▍| 1677/1779 [00:08<00:00, 180.36it/s] 95%|█████████▌| 1696/1779 [00:08<00:00, 171.11it/s] 97%|█████████▋| 1720/1779 [00:08<00:00, 185.92it/s] 98%|█████████▊| 1739/1779 [00:08<00:00, 180.75it/s] 99%|█████████▉| 1760/1779 [00:08<00:00, 188.03it/s]100%|██████████| 1779/1779 [00:08<00:00, 205.02it/s]
+Stage 3 MAD = 17858 ppm
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Generating figures
+
+Total time (min): 1.0
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 3, 'variant': '', 'wall_s': 60.9, 'peak_topdir_bytes': 1305167772, 'end_topdir_bytes': 1305167772}
+WASP-39b_MIRI_LRS mirimage: the static-flag rule masks 2 columns (detector rows on MIRI): [193, 352]
+PREFETCH_OK /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/ecf/mirimage/s4_sci/S4_mps1_interpolated_intensity.txt
+mirimage sci: dropped bin 10.0000-10.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.2500-10.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.5000-10.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 10.7500-11.0000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.0000-11.2500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.2500-11.5000 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.5000-11.7500 um, outside the fit band [5.0, 10.0]
+mirimage sci: dropped bin 11.7500-12.0000 um, outside the fit band [5.0, 10.0]
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+
+Starting Stage 4: Generate Light Curves
+
+Input directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Output directory: /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/
+Copying S4 control file
+Loading S3 save file:
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished loading parameters from /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage3/S3_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S3_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+  Using input file to create 20 channels.
+No identified outlier columns.
+  Masking detector pixel column 193.
+  Masking detector pixel column 352.
+Computing drift/jitter
+  0%|          | 0/1779 [00:00<?, ?it/s]  2%|▏         | 28/1779 [00:00<00:06, 279.10it/s]  3%|▎         | 58/1779 [00:00<00:05, 290.11it/s]  5%|▌         | 89/1779 [00:00<00:05, 298.64it/s]  7%|▋         | 121/1779 [00:00<00:05, 302.86it/s]  9%|▊         | 153/1779 [00:00<00:05, 303.00it/s] 10%|█         | 185/1779 [00:00<00:05, 305.72it/s] 12%|█▏        | 218/1779 [00:00<00:05, 308.50it/s] 14%|█▍        | 250/1779 [00:00<00:04, 311.34it/s] 16%|█▌        | 282/1779 [00:00<00:04, 313.19it/s] 18%|█▊        | 315/1779 [00:01<00:04, 315.55it/s] 20%|█▉        | 348/1779 [00:01<00:04, 317.28it/s] 21%|██▏       | 380/1779 [00:01<00:04, 307.72it/s] 23%|██▎       | 411/1779 [00:01<00:04, 301.77it/s] 25%|██▍       | 442/1779 [00:01<00:04, 302.05it/s] 27%|██▋       | 473/1779 [00:01<00:04, 297.81it/s] 28%|██▊       | 503/1779 [00:01<00:04, 291.39it/s] 30%|██▉       | 533/1779 [00:01<00:04, 285.28it/s] 32%|███▏      | 564/1779 [00:01<00:04, 290.70it/s] 33%|███▎      | 594/1779 [00:01<00:04, 287.57it/s] 35%|███▌      | 624/1779 [00:02<00:04, 288.16it/s] 37%|███▋      | 653/1779 [00:02<00:04, 279.44it/s] 38%|███▊      | 681/1779 [00:02<00:04, 272.11it/s] 40%|███▉      | 709/1779 [00:02<00:03, 273.26it/s] 41%|████▏     | 737/1779 [00:02<00:03, 273.57it/s] 43%|████▎     | 768/1779 [00:02<00:03, 283.58it/s] 45%|████▍     | 800/1779 [00:02<00:03, 292.62it/s] 47%|████▋     | 830/1779 [00:02<00:03, 292.75it/s] 48%|████▊     | 860/1779 [00:02<00:03, 288.12it/s] 50%|████▉     | 889/1779 [00:03<00:03, 286.67it/s] 52%|█████▏    | 918/1779 [00:03<00:03, 281.52it/s] 53%|█████▎    | 949/1779 [00:03<00:02, 288.80it/s] 55%|█████▌    | 979/1779 [00:03<00:02, 289.82it/s] 57%|█████▋    | 1012/1779 [00:03<00:02, 300.03it/s] 59%|█████▊    | 1045/1779 [00:03<00:02, 304.49it/s] 61%|██████    | 1077/1779 [00:03<00:02, 307.86it/s] 62%|██████▏   | 1109/1779 [00:03<00:02, 308.30it/s] 64%|██████▍   | 1141/1779 [00:03<00:02, 307.30it/s] 66%|██████▌   | 1172/1779 [00:03<00:02, 300.35it/s] 68%|██████▊   | 1203/1779 [00:04<00:01, 298.24it/s] 69%|██████▉   | 1233/1779 [00:04<00:01, 290.78it/s] 71%|███████   | 1263/1779 [00:04<00:01, 288.85it/s] 73%|███████▎  | 1292/1779 [00:04<00:01, 287.73it/s] 74%|███████▍  | 1323/1779 [00:04<00:01, 292.49it/s] 76%|███████▌  | 1353/1779 [00:04<00:01, 280.84it/s] 78%|███████▊  | 1382/1779 [00:04<00:01, 279.31it/s] 79%|███████▉  | 1411/1779 [00:04<00:01, 278.06it/s] 81%|████████  | 1439/1779 [00:04<00:01, 268.99it/s] 83%|████████▎ | 1468/1779 [00:05<00:01, 272.86it/s] 84%|████████▍ | 1499/1779 [00:05<00:00, 282.16it/s] 86%|████████▌ | 1528/1779 [00:05<00:00, 280.35it/s] 88%|████████▊ | 1557/1779 [00:05<00:00, 278.50it/s] 89%|████████▉ | 1587/1779 [00:05<00:00, 283.15it/s] 91%|█████████ | 1616/1779 [00:05<00:00, 283.81it/s] 93%|█████████▎| 1646/1779 [00:05<00:00, 286.66it/s] 94%|█████████▍| 1675/1779 [00:05<00:00, 279.57it/s] 96%|█████████▌| 1704/1779 [00:05<00:00, 263.24it/s] 97%|█████████▋| 1731/1779 [00:05<00:00, 260.24it/s] 99%|█████████▉| 1761/1779 [00:06<00:00, 269.98it/s]100%|██████████| 1779/1779 [00:06<00:00, 289.42it/s]
+Stage 4 MAD = 6841.24 ppm
+Generating light curves
+  Bandpass 0 = 5.000 - 5.250
+    indices 4 - 7, 4 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 1266 ppm
+  Bandpass 1 = 5.250 - 5.500
+    indices 8 - 11, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1326 ppm
+  Bandpass 2 = 5.500 - 5.750
+    indices 12 - 15, 4 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1471 ppm
+  Bandpass 3 = 5.750 - 6.000
+    indices 16 - 20, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1436 ppm
+  Bandpass 4 = 6.000 - 6.250
+    indices 21 - 25, 5 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1513 ppm
+  Bandpass 5 = 6.250 - 6.500
+    indices 26 - 31, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1464 ppm
+  Bandpass 6 = 6.500 - 6.750
+    indices 32 - 37, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1602 ppm
+  Bandpass 7 = 6.750 - 7.000
+    indices 38 - 43, 6 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1951 ppm
+  Bandpass 8 = 7.000 - 7.250
+    indices 44 - 50, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 1789 ppm
+  Bandpass 9 = 7.250 - 7.500
+    indices 51 - 57, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2046 ppm
+  Bandpass 10 = 7.500 - 7.750
+    indices 58 - 64, 7 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2200 ppm
+  Bandpass 11 = 7.750 - 8.000
+    indices 65 - 72, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2341 ppm
+  Bandpass 12 = 8.000 - 8.250
+    indices 73 - 80, 8 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2576 ppm
+  Bandpass 13 = 8.250 - 8.500
+    indices 81 - 89, 9 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 2420 ppm
+  Bandpass 14 = 8.500 - 8.750
+    indices 90 - 98, 9 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 2630 ppm
+  Bandpass 15 = 8.750 - 9.000
+    indices 99 - 107, 9 in total
+  Sigma clipped 2 outliers in time series
+    MAD = 3072 ppm
+  Bandpass 16 = 9.000 - 9.250
+    indices 108 - 117, 10 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 3167 ppm
+  Bandpass 17 = 9.250 - 9.500
+    indices 118 - 127, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3575 ppm
+  Bandpass 18 = 9.500 - 9.750
+    indices 128 - 137, 10 in total
+  Sigma clipped 0 outliers in time series
+    MAD = 3830 ppm
+  Bandpass 19 = 9.750 - 10.000
+    indices 138 - 148, 11 in total
+  Sigma clipped 1 outliers in time series
+    MAD = 4156 ppm
+Generating white-light light curve
+  White-light Bandpass = 5.000 - 10.000
+  Sigma clipped 2 outliers in time  series
+    MAD = 472 ppm
+Computing ExoTiC limb-darkening coefficients...
+Saving results...
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_SpecData.h5
+Finished writing to /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w39bg/db/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/Stage4_sci/S4_2026-12-22_wasp39b_miri_lrs_mirimage_run1/ap5_bg11/S4_wasp39b_miri_lrs_mirimage_ap5_bg11_LCData.h5
+
+Total time (min): 0.55
+STAGE_DONE {'target': 'WASP-39b_MIRI_LRS', 'detector': 'mirimage', 'stage': 4, 'variant': 'sci', 'wall_s': 32.9, 'peak_topdir_bytes': 1354121637, 'end_topdir_bytes': 1354121637}
+== db done Tue Dec 22 01:07:41 PM PST 2026
