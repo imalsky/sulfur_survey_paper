@@ -2097,8 +2097,13 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     al. 2024 all dip there on WASP-107b, so part of that dip is in the data.
   - Other detectors: leaving the neighbours in moves NIRCam and NIRSpec bins by 0.16-0.36 of their error (rms), without
     a preferred sign; WASP-166b NRS1 0.95, at most 2.2 (Stage 3 sums, not refits).
-  - OPEN: six-row MIRI bins scatter 1.15-2.3 times their quoted error about a 15-row mean (`excess.log`); real
-    spectral features can add to it. The fit residuals show little time-correlated noise (`red.log`).
+  - Cause of the row scatter: slow drifts of single rows over the visit, not the transit or the planet. A second,
+    transit-shaped dip fitted elsewhere in the visit scatters from row to row by 1.3-2.7 times its error, against
+    1.6-3.2 for the real transit (`fake.log`). The fit absorbs such drifts, so its residuals look white (`red.log`).
+  - In the 0.25 um bins the same fake dips scatter by about 1.25 (HAT-P-12b), 1.1 (HD 209458b), 1.8 (WASP-107b), 1.6
+    (WASP-39b) and 1.65 (WASP-80b) times their white error, the median over the dip positions (`fakebin.log`; ramp rate
+    held at its median, so a part can be the ramp's shape) [M]. The quoted MIRI bin errors are then too small by
+    about these factors [I]. OPEN: a test with the ramp rate free.
   - Verdict: the neighbour rows are good on MIRI and should be kept. Changing the rule waits for the maintainer.
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
