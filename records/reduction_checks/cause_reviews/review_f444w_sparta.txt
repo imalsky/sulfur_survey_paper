@@ -1,0 +1,12 @@
+| Reduction | Slope (ppm/µm) | RMS (ppm) | Mean (ppm) |
+|---|---:|---:|---:|
+| SPARTA | +2.249 ± 3.785 | 5.490 | +32.471 |
+| Production | −44.994 ± 7.331 | 16.285 | +4.664 |
+
+**1. Reproduced.** I independently refit both light-curve sets and verified all 7,877 extracted spectra against the FITS files. The 21 published depths match `HD_189733_b_3.11185_5532_1.tbl:45–65`. Errors above are residual-scaled weighted regression errors. Unscaled errors are ±27.95 for both. Neither accounts fully for shared observations (`fitlib.py:190–206`). Current Stage 5 weights differ slightly from the saved baseline, yielding +2.239 and −44.867.
+
+**2. No evidence of depth tuning.** Published depths enter comparison only. Published binning and uncertainties feed scoring weights alongside production uncertainties (`s1_baseline.py:33–44`, `score444.py:75–99`). Unweighted slopes are +5.32 and −43.15. The fit approximates Zhang’s prescription using least squares, production transit time and trimming, and no production x regressor (`score444.py:31–54,82–87`, `zhang25_hd189.txt:245–258,310–320`). Removing SPARTA’s x term gives −2.05.
+
+**3. “Explained” overstates the evidence.** The fitted slope change is +47.24. I independently reproduced the paired linearized bootstrap at +44.17 ± 24.26, percentile 95% interval [−3.86,+90.96] (`boot444.py:79–103`). The centered RMS improves, but absolute RMS worsens from 16.94 to 32.93 ppm. Say **SPARTA largely reproduces the published spectral shape while worsening the absolute offset.**
+
+**4. Stage split is suggestive.** Calibration first gives +27.5 ± 14.5, background +16.2 ± 21.9, optimal extraction −5.7 ± 13.8. Background first gives +37.3 ± 23.8, leaving +0.8 ± 18.3 including extraction (`score_all.sh:12–19`, `order2.sh:10–13`). The coded column median uses pre-row-subtraction data (`code_cal/remove_bkd.py:29–46`). Order dependence, differing masks and substantial uncertainties preclude unique causal attribution to row 1/f.

@@ -1601,8 +1601,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     reproduce the level (+32.5 ppm with Zhang's fit, against +4.7 for ours), which a detector offset absorbs.
     By stage: calibration +7 to +28 and background with row 1/f +16 to +37 (the split depends on the order, errors 15-24);
     extraction -6 +- 14. SPARTA's reference-pixel step also corrects row by row, so the two overlap [I].
-  - Verdict: explained. The tilt comes from running SPARTA's calibration and row-by-row noise removal instead of ours, on
-    this visit's noise; the share of each is not separated. No error on either side.
+    An outside review (`records/reduction_checks/cause_reviews/review_f444w_sparta.txt`) reproduces these numbers from the light curves and
+    finds nothing tuned to the table; the paired change has a 95 % interval of -4 to +91 ppm/um.
+  - Verdict: their pipeline largely gives the published shape and ours does not, so the tilt is a difference between the two pipelines
+    before the fit, on this visit's noise. Which step makes it is not separated, and the level gets worse. No error shown on either side.
     Accepted by the maintainer on agreement with Fu et al. 2024
     (`data/inhouse_reductions/accepted_comparisons.csv`).
 - **MIRI LRS past 10 um: the WASP-39b drop** [M, `records/reduction_checks/baseline_miri/red_drop/`; our Stage 2-3
