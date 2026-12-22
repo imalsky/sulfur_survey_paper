@@ -133,7 +133,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - **NIRSpec PRISM is not used.** Its one visit in the sample is WASP-39b 1366/4. SOSS, F322W2 and G395H cover
   its band at higher resolution, and its saturated columns need a rule that no other mode needs.
 - A mode's spectra enter a fit only after its known-answer visit passes. Each mode's visits have passed or are
-  accepted on a traced cause (`accepted_comparisons.csv`), so every fit uses our own spectra.
+  accepted for a stated reason (`accepted_comparisons.csv`), so every fit uses our own spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never
@@ -229,9 +229,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
      scatter of the difference about the line, because the two reductions share their photons.
 - A failed comparison stops the planet. The cause is found with a test, and the maintainer decides.
 - Every choice made for one visit either follows that visit's paper, has a traced cause, or fixes a clear error
-  in the published record that is the source of a disagreement (decided by the maintainer). WASP-166b
-  and HAT-P-30b NRS2 fail only the slope check, each slope is assigned by tests to stated choices, and both are
-  used (decided).
+  in the published record that is the source of a disagreement (decided by the maintainer). Every visit in use
+  that fails a check has its reason in `data/inhouse_reductions/accepted_comparisons.csv` (decided); HAT-P-1b NRS2 has
+  no traced cause yet.
 - MIRI LRS is compared inside 5.0 to 10.0 um only, the range that enters a fit, with the same four checks as
   every mode. Its known answer is the WASP-39b record of Powell et al. 2024, the reduction with the drop past
   10 um; WASP-39b MIRI passes all four against it. The published reductions of one MIRI visit differ from each

@@ -134,7 +134,7 @@ stage3_revision = 1
 eureka_repairs = false
 start_trim_s = 1800
 # The science grid's range: the published grid is cut at 4.998 um too, the last row of the ExoTiC-LD F444
-# throughput file (the WASP-80b and WASP-107b references run to 5.045 um, the HD 189733b and HD 209458b ones to 5.0).
+# throughput file (the WASP-80b and WASP-107b references run to 5.045 um, the HD 189733b one to 5.0 and the HD 209458b one to 4.971).
 fit_band_um = [3.89, 4.998]
 
 # Windows, bg_hw and spec_hw: the baseline's files of each filter. ignore_low is not read (no group-level
@@ -943,7 +943,7 @@ logg = 4.55
 feh = 0.11
 t0_start_bjd = 2460547.14015
 # Kink: integration 217 is nearest 60546.56 read as BMJD_TDB on the MAST integration times (240 if UTC); provisional
-# (records/reduction_checks/TOI-1130b_checks/soss_kink.log). Check it against this reduction's white light curve.
+# (records/reduction_checks/TOI-1130b_checks/soss_kink.log).
 tilt_events = [{first_integration = 217, n_removed = 1, source = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), Sec. 3 and App. B.2: a 'kink' in the pre-transit baseline of both orders around 60546.56 MJD, likely a mirror tilt or high-gain antenna move; they trim the integrations before it, or detrend with a common-mode model (their published spectrum). Provisional integration: the paper gives a time to 0.01 d and no time system; 217 is the integration nearest 60546.56 BMJD_TDB (exoTEDRF's time column), 240 if UTC, and the MAST order-1 white light shows no clear step within 0.01 d (largest statistic 3.1). n_removed 1 is our choice: the paper removes no integration at the kink"}]
 transit_evidence = "transit (full): predicted mid-transit 2460547.14015 BJD_TDB, -0.10 h from the exposure mid (2460547.01830-2460547.27040); ephemeris measured from 3385/2 (code/reduction_pipeline/targets.toml); published PL_TRANMID 2460546.50000 (inside the visit: no)"
 pub_label = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), exoTEDRF"

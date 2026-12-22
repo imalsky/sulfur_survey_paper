@@ -34,7 +34,7 @@ PAPER = DRIVER.parents[1]
 PRODUCTS = PAPER / "data" / "inhouse_reductions"  # one folder per planet
 LD_PREFETCH_TIMEOUT_S = 900
 # Limb darkening of every target: this ExoTiC-LD grid, interpolated to the host star by prefetch_ld.py and read by
-# Eureka! as its custom model (templates/S4.ecf). MPS-ATLAS set 1 (notes.md "Limb-darkening grid").
+# Eureka! as its custom model (templates/<template_set>/S4.ecf). MPS-ATLAS set 1 (notes.md "Limb-darkening grid").
 LD_GRID = "mps1"
 LD_MODEL_FILE = f"S4_{LD_GRID}_interpolated_intensity.txt"  # written beside the Stage 4 control file
 DISK_POLL_S = 20
@@ -42,8 +42,7 @@ MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must 
 BIN_EDGE_DECIMALS = 6  # decimals of the bin edges, in um, as written for Eureka!
 # Kept steps per autocorrelation time below which a fit is refused as not sampled. emcee's estimate saturates:
 # a chain that does not mix at all (a random walk of 200 steps) still scores 9.5, so the floor is twice that.
-# The published chain length (targets.toml) gives 26-31 for the white-light fits and at least 36 for the channel
-# fits of the driver check.
+# On the products in use the white-light fits have 22-92 and the channels at least 20.6.
 MIN_CHAIN_OVER_TAU = 20.0
 # The Eureka! parameters the floor gates, by fit: Rp/R*, plus the orbit where the white light fits it. Every one
 # must be in the samples file. The ramp, baseline, step and error-multiplier chains are reported, not gated: on
