@@ -1886,8 +1886,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     +130 +- 26; the channels change nothing in it (0 +- 15). Held-out prediction prefers our ramp to it (1.57 against 1.81, +0.24 +- 0.12).
     Box minus optimal is -51 +- 12 with the ramp but +33 +- 12 in the frozen model, so the earlier "box extraction for
     about 50 ppm/um" is withdrawn.
-    Verdict: the gap is the start-of-visit model (cut and line against exponential ramp), chosen blind and still a match,
-    not a demonstrated cause, because CASCADe's recipe is unpublished. Not shown: the exact time order, cut and version CASCADe used, or which model is closer to
+    With the channels off, the same test chooses a quadratic time term, and that frozen model fails (+145 +- 35 box,
+    +194 +- 35 optimal).
+    Verdict: the gap is the start-of-visit model. The blind test supports CASCADe's channel regression, but it stays a
+    match, not a demonstrated cause, because CASCADe's recipe is unpublished. Not shown: the exact time order, cut and version CASCADe used, or which model is closer to
     the truth; an injection of the measured settling into transit-free data would decide the second.
   - The median is the start of the visit too [M, `start_treatment_spread.py`]. The pass bar applied between our own
     spectra from the same light curves, differing only in the start-of-visit treatment: ramp with 6 integrations cut
