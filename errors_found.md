@@ -45,6 +45,7 @@ items by number.
 | 33 | Xue et al. 2024 (HD 209458b NIRCam, Sec. 2) | Both visits said to use BRIGHT2; the F444W raw headers say BRIGHT1 | A wrong description | No |
 | 34 | exoTEDRF 2.3.0 Stage 3 light-curve clip; Radica et al. 2026 WASP-96b G395H light curves | A 3-sigma running-median clip replaces real transit-edge points, and the last 5 integrations get a median taken across egress | Transits about 96 (NRS1) and 83 ppm (NRS2) too shallow | The exoTEDRF depths, about half an error on average, with bin-to-bin scatter of 100-130 ppm |
 | 35 | Feinstein et al. 2023 (WASP-39b NIRISS SOSS, supreme-SPOON box spectrum) | The extraction box follows a reference trace said to match the measured one "to within a pixel"; it is up to 1.6 pixels off in the red | Order 1 depths about 10 ppm in the mean and 38 ppm past 2.07 um | No: the paper's atmospheric results use another reduction |
+| 36 | Powell et al. 2024 (WASP-39b MIRI LRS), all three reductions | The background subtracted under the trace is about 1 % lower than the signal there in blank exposures, and that light does not dim in transit | Depths too small: about 40 ppm at 5-6 um to 260 +- 60 ppm at 9-10 um (Eureka!, SPARTA); 140 to 250 ppm past 8 um (Tiberius) | At most about one bin error; no sign that it weakens the SO2 detection. Retrievals not repeated |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -646,3 +647,31 @@ issue trackers"; not re-read].
   on our images [E]. It makes most of the slope between their box spectrum and ours (`notes.md`, "A common depth shift of NIRCam
   and SOSS against published reductions").
 - **Changes a result?** No: the paper's atmospheric analysis uses its nirHiss reduction. A user of the box spectrum: yes.
+
+## 36. Powell et al. 2024, WASP-39b MIRI LRS: steady signal left under the trace
+
+- **What:** Eureka! and SPARTA subtract one value per row, the mean of the side columns; Tiberius subtracts a straight line
+  and applies no flat field. In blank-sky exposures the signal under the trace is 0.7-1.2 % above the side columns' mean, in
+  proportion to the sky. It stays under the star and does not dim in transit, so the depths come out too small. What makes
+  the excess is not known.
+- **Evidence [M, `records/reduction_checks/paper_differences/wasp39b_miri_sky/`; `second_check/` is an independent repeat with its own code]:**
+  - The record's own background images (Extended Data Fig. 1) are constant across the columns of every row (Eureka!, SPARTA) or a straight
+    line to 1e-7 (Tiberius). None holds the shape of the sky.
+  - A plain ten-column extraction of the raw data matches the level of their Eureka! light curves to 0.02 % with 0.025 % scatter over 5-10 um.
+    With the excess removed the scatter is 0.6 %. The code cuts ten columns where the text reads as eleven.
+  - The visit's own background exposure gives the same sizes as the other blanks.
+  - Star on: the measured depth falls away from the trace. The steady light that needs is 1.21 +- 0.12 of the blanks' value at 6-10 um
+    (0.92 +- 0.10 with the trace position and width fitted too; honest errors about +- 0.2). It says nothing at 5-6 um.
+- **How big:** depth to add, in ppm, at 5-6, 6-7, 7-8, 8-9 and 9-10 um [M; the errors are the scatter of single blanks and are shared between bins]:
+
+| Reduction | First measurement | Independent repeat | Shown |
+| --- | --- | --- | --- |
+| Eureka! | 42, 85, 132, 217, 265 | 35+-8, 83+-15, 124+-23, 216+-29, 255+-60 | 5-10 um |
+| SPARTA | 44, 90, 134, 221, 263 | 37+-9, 87+-15, 129+-24, 221+-30, 258+-60 | 5-10 um |
+| Tiberius | 26, 21, 68, 148, 263 | 17+-7, 10+-16, 58+-23, 131+-36, 244+-67 | 8-10 um; likely at 7-8, not shown below |
+
+- **Limits:** ramps under about 20 groups show the opposite sign, so part of the excess is the detector settling. It is stable at 80-144
+  groups (this visit has 100), but how it settles under a bright star is not measured. The shape of the excess is not confirmed with the star on.
+- **Changes a result?** Each shift is at most about one published bin error (0.9 Eureka!, 1.1 SPARTA, 0.65 Tiberius). Against the
+  record's two models, with and without SO2, at a free offset and no refit, the correction moves chi-square toward SO2 in all three;
+  with a free slope the preference is weak with or without it. The significance and the abundance need the retrievals.

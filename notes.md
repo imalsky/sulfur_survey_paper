@@ -3174,6 +3174,9 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
   files are deleted), so the cause there is inferred from the stand-in [I].
 - **Item 32, HAT-P-1b FIREFLy columns:** It weakens our own comparison with the FIREFLy column as an independent check.
 - **Item 34, exoTEDRF light-curve clip:** It makes most of our pass-bar gap against the WASP-96b exoTEDRF spectrum.
+- **Item 36, steady signal under the MIRI trace:** our MIRI reductions had the same defect; Stage 3 now subtracts the measured excess
+  (`code/reduction_pipeline/miri_sky.py`). Part of the side columns' level dims with the star (6.7, 5.7, 3.8, 2.4 and 1.3 % at 5-6 to 9-10 um on
+  WASP-39b), so scaling the excess to it corrects too much by those fractions of the correction, inside its error [M, `records/reduction_checks/paper_differences/wasp39b_miri_sky/second_check/`].
 
 ## Mismatches not shown to be errors
 

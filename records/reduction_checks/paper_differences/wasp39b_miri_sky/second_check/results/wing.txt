@@ -1,0 +1,95 @@
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/powell_check/wing.py:43: RuntimeWarning: All-NaN slice encountered
+  blk = np.nanmedian(v[: n - n % 21].reshape(-1, 21, v.shape[1]), axis=1)
+/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/powell_check/wing.py:81: RuntimeWarning: All-NaN slice encountered
+  e = np.nanmedian(sky / np.nanmean(sky[:, :, side], axis=2, keepdims=True) - 1, axis=0)
+cube (1779, 253, 52) 59989.63007898263 59989.96067509736
+trace centre 36.18353856108453 scatter 0.0024777473055799253 width scatter 0.002179993944781596
+mid-transit 4.578514645399991 h after start; in transit 538
+
+== base
+depth by distance from column 36 (ppm), sum over the columns at that distance; 6-10 um rows combined by band
+(5, 6)  20371+-94    22604+-82    22415+-122   21909+-266   22128+-418   20773+-533   21859+-794   18849+-1175  20504+-2632
+(6, 7)  21262+-101   21891+-109   21750+-186   21987+-219   20911+-286   20245+-881   18197+-1384  17601+-1096  15571+-1397
+(7, 8)  21737+-108   22118+-117   21917+-175   21869+-284   22140+-284   18989+-778   19007+-1389  18888+-2193  15307+-1831
+(8, 9)  21538+-136   21784+-141   20298+-237   21154+-567   19665+-420   18622+-777   12417+-2238  22458+-2325  17719+-3189
+(9, 10)  21708+-198   21517+-197   21859+-421   20563+-802   20659+-1004  19527+-820   16922+-1747  13099+-3162   4787+-4225
+steady light predicted: depth deficit (ppm) of 21500 at each distance
+(5, 6)    -22           28          155          179          525         1016          837         2231         3514      
+(6, 7)    -17           72          272          413          642         1837         1506         2459         2982      
+(7, 8)     39           72          404          400          839         1544         3356         3201         3805      
+(8, 9)     80          184          466         1135          960         1669         3411         5337         5720      
+(9, 10)    106          212          529         1369         1445         1392         2890         6551         7638      
+  blank median               6-10, spreading              k =  1.21 +- 0.12  chi2  227.1/59
+  blank median               6-10, no spreading           k =  1.04 +- 0.12  chi2  270.0/63
+  blank median               6-10, spreading+shift        k =  1.19 +- 0.13  chi2  172.0/55
+  blank median               6-10, spreading+shift+width  k =  1.22 +- 0.15  chi2  167.5/51
+  blank median               8-10, spreading              k =  1.15 +- 0.17  chi2  123.1/29
+  blank median               8-10, no spreading           k =  1.18 +- 0.16  chi2  127.7/31
+  obs 2                      6-10, spreading              k =  1.36 +- 0.13  chi2  221.6/59
+  obs 2                      6-10, no spreading           k =  1.12 +- 0.12  chi2  269.5/63
+  obs 2                      6-10, spreading+shift        k =  1.30 +- 0.14  chi2  172.7/55
+  obs 2                      6-10, spreading+shift+width  k =  1.37 +- 0.16  chi2  167.2/51
+  obs 2                      8-10, spreading              k =  1.33 +- 0.19  chi2  122.9/29
+  obs 2                      8-10, no spreading           k =  1.32 +- 0.18  chi2  127.2/31
+  flat bump (mean e, 28-44)  6-10, spreading              k =  1.34 +- 0.14  chi2  210.1/59
+  flat bump (mean e, 28-44)  6-10, no spreading           k =  1.24 +- 0.13  chi2  246.1/63
+  flat bump (mean e, 28-44)  6-10, spreading+shift        k =  1.31 +- 0.14  chi2  156.9/55
+  flat bump (mean e, 28-44)  6-10, spreading+shift+width  k =  1.37 +- 0.16  chi2  152.2/51
+  flat bump (mean e, 28-44)  8-10, spreading              k =  1.29 +- 0.17  chi2  109.4/29
+  flat bump (mean e, 28-44)  8-10, no spreading           k =  1.33 +- 0.17  chi2  114.4/31
+  per band (blank median), with and without spreading:
+   (5, 6) k  0.89 +- 0.34 (spreading 0.038 +- 0.002; depth 21607 +- 45, chi2 83/14)  | none: -0.59 +- 0.34 chi2 330/15
+   (6, 7) k  1.32 +- 0.23 (spreading 0.016 +- 0.004; depth 21839 +- 71, chi2 53/14)  | none:  0.90 +- 0.23 chi2 81/15
+   (7, 8) k  1.20 +- 0.24 (spreading 0.010 +- 0.004; depth 22137 +- 75, chi2 51/14)  | none:  0.97 +- 0.23 chi2 60/15
+   (8, 9) k  1.05 +- 0.22 (spreading -0.009 +- 0.005; depth 21658 +- 93, chi2 81/14)  | none:  1.20 +- 0.22 chi2 85/15
+   (9, 10) k  1.29 +- 0.30 (spreading 0.012 +- 0.009; depth 21931 +- 177, chi2 41/14)  | none:  1.15 +- 0.27 chi2 43/15
+
+== +position,width
+depth by distance from column 36 (ppm), sum over the columns at that distance; 6-10 um rows combined by band
+(5, 6)  20421+-96    22570+-80    22281+-117   21976+-247   22302+-433   21296+-552   22844+-755   18887+-1189  21353+-2457
+(6, 7)  21310+-103   21897+-106   21646+-176   22074+-221   21156+-282   20905+-771   19784+-1119  18116+-1134  15942+-1425
+(7, 8)  21765+-113   22130+-118   21897+-204   21960+-306   22431+-281   19893+-683   20973+-1335  19367+-2224  15817+-1902
+(8, 9)  21560+-148   21825+-124   20297+-253   21159+-563   19659+-399   18716+-830   12800+-2427  22498+-2332  17656+-3185
+(9, 10)  21684+-207   21519+-189   21898+-413   20554+-913   20768+-1049  19686+-817   17091+-1911  13600+-3051   5073+-4254
+steady light predicted: depth deficit (ppm) of 21500 at each distance
+(5, 6)    -22           28          155          179          525         1016          837         2231         3515      
+(6, 7)    -17           72          272          413          642         1838         1507         2459         2983      
+(7, 8)     39           72          404          400          839         1544         3358         3202         3806      
+(8, 9)     80          184          466         1135          960         1669         3411         5337         5721      
+(9, 10)    106          212          529         1369         1445         1392         2890         6552         7638      
+  blank median               6-10, spreading              k =  0.92 +- 0.10  chi2  177.9/59
+  blank median               6-10, no spreading           k =  0.80 +- 0.10  chi2  209.2/63
+  blank median               6-10, spreading+shift        k =  0.93 +- 0.10  chi2  170.7/55
+  blank median               6-10, spreading+shift+width  k =  0.93 +- 0.12  chi2  164.2/51
+  blank median               8-10, spreading              k =  1.13 +- 0.16  chi2  103.1/29
+  blank median               8-10, no spreading           k =  1.13 +- 0.17  chi2  107.4/31
+  obs 2                      6-10, spreading              k =  1.00 +- 0.11  chi2  178.8/59
+  obs 2                      6-10, no spreading           k =  0.83 +- 0.11  chi2  212.2/63
+  obs 2                      6-10, spreading+shift        k =  1.00 +- 0.11  chi2  172.8/55
+  obs 2                      6-10, spreading+shift+width  k =  1.02 +- 0.13  chi2  165.8/51
+  obs 2                      8-10, spreading              k =  1.28 +- 0.19  chi2  104.6/29
+  obs 2                      8-10, no spreading           k =  1.24 +- 0.19  chi2  108.9/31
+  flat bump (mean e, 28-44)  6-10, spreading              k =  1.07 +- 0.11  chi2  162.5/59
+  flat bump (mean e, 28-44)  6-10, no spreading           k =  0.99 +- 0.11  chi2  190.0/63
+  flat bump (mean e, 28-44)  6-10, spreading+shift        k =  1.07 +- 0.11  chi2  156.7/55
+  flat bump (mean e, 28-44)  6-10, spreading+shift+width  k =  1.09 +- 0.13  chi2  150.2/51
+  flat bump (mean e, 28-44)  8-10, spreading              k =  1.25 +- 0.17  chi2   91.9/29
+  flat bump (mean e, 28-44)  8-10, no spreading           k =  1.26 +- 0.18  chi2   96.4/31
+  per band (blank median), with and without spreading:
+   (5, 6) k  0.64 +- 0.29 (spreading 0.039 +- 0.003; depth 21646 +- 40, chi2 89/14)  | none: -0.72 +- 0.29 chi2 363/15
+   (6, 7) k  0.91 +- 0.22 (spreading 0.013 +- 0.004; depth 21763 +- 71, chi2 30/14)  | none:  0.61 +- 0.20 chi2 49/15
+   (7, 8) k  0.64 +- 0.21 (spreading 0.007 +- 0.004; depth 22050 +- 77, chi2 42/14)  | none:  0.51 +- 0.21 chi2 46/15
+   (8, 9) k  1.03 +- 0.21 (spreading -0.008 +- 0.005; depth 21714 +- 93, chi2 67/14)  | none:  1.14 +- 0.22 chi2 70/15
+   (9, 10) k  1.28 +- 0.28 (spreading 0.014 +- 0.010; depth 21943 +- 171, chi2 35/14)  | none:  1.12 +- 0.27 chi2 38/15
+
+ramp amplitude (tau 0.03 d), % of level, core 34-38 and wings 28-32+40-44:
+(5, 6) 0.47 -0.30
+(6, 7) 0.39 -0.26
+(7, 8) 0.27 -0.41
+(8, 9) 0.19 0.02
+(9, 10) 0.05 -0.36
+with a lagged-transit term tau 0.01 d: k = 1.22 +- 0.13 chi2 225/59
+with a lagged-transit term tau 0.03 d: k = 1.37 +- 0.16 chi2 173/59
+with a lagged-transit term tau 0.06 d: k = 1.55 +- 0.24 chi2 136/59

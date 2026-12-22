@@ -1,0 +1,37 @@
+Written before any reduction, fit or test of this folder was run (22 Dec 2026).
+Known beforehand: the notes' sizes for our geometry (38, 93, 121, 217, 281 ppm at 5-6 ... 9-10 um), and that the other
+checks found light that does not dim at 0.9 +- 0.1 of the blank value in our Stage 2 data (columns 28-44, with a
+charge-spreading term).
+P1 ED1 images. bkd equals the row mean of the stated columns (Eureka!, SPARTA) or a straight line through two
+   10-column windows (Tiberius); sci + bkd = one calints frame or a median. No term for the sky shape in any of them.
+P2 Leftover, same blanks: SPARTA within 10 % of ours; Eureka! (one column closer) 5-10 % smaller; Tiberius: a line
+   through two symmetric windows has the same value at the centre as their mean, so NOT removed; no flat step, so its
+   sky shape differs, expected smaller below 9 um and larger above. A box of 8 pixels weighs the wings more than optimal: larger.
+P3 Absolute Eureka! light-curve level: ours with the plain side mean over theirs is flat with wavelength to 0.3 % below
+   10 um. If they had removed the leftover, the ratio would rise by about 1 % from 5 to 9.5 um.
+P4 Null: a transit injected into star model + a real blank and reduced with the plain background comes back shallow by
+   d f; with the correction from the OTHER blanks it comes back within the blank scatter; with a flat sky, 0 ppm.
+P5 Transit image: per-column drop / depth against out-of-transit level gives steady light k x (blank shape x sky):
+   k = 1 if there, 0 if not, in each reduction's own geometry. HD-star-like regions: rows below 6 um and row window
+   with little sky must give no significant depth change.
+Falsifiers: k consistent with 0 in 6-10 um; blanks of other dates disagree with the visit's own background exposure
+   (obs 2) by more than their scatter; the leftover for a geometry < 0.2 %.
+Added after the first level test failed (ratio rose 1.8 % at 10 um where P3 said flat): Eureka! 0.9's code (tag v0.9, nircam.py:289-291)
+cuts columns src-5 to src+4, ten columns (31-40), where 1.4 takes eleven (31-41). P3b: with ten columns the plain ratio on the
+record's own calints is flat to 0.3 % at 5-10 um and to 1 % at 10-12; if not, the level test is void.
+P3b came out: dead pixels filled, the plain level agrees with the published one to 0.1 % in all 28 channels; with the leftover taken out it is off by up to 1.2 % at 5-10 um and 4.8 % at 12 um.
+Before the fits: P6 (same photons) depth of [published curve - our plain curve] is 0 within its error for each reduction; if a reduction had removed the
+   leftover it would be +38, 89, 125, 208, 267 ppm (Eureka!, SPARTA) or +25, 24, 66, 139, 273 (Tiberius).
+P7 refits: depth change = d f/(1-f) of leftover.py to 10 % when only the sky correction changes; the same on their own curves.
+Change of estimator, asked for during the work (miri_sky.py at 2db1988): the size is now the fit a + b/groups of the 7 blanks of 50-200 groups at 100 groups,
+   and its error is that of one new exposure. The sizes above came from medians. Obs 2 (this visit's own background exposure, 100 groups) is in neither fit:
+P8 obs 2 lies within the stated one-exposure error of the fit in each 1 um band, for each geometry (chi-square of the 5 bands below 11).
+P9 our geometry (11-24 and 49-59, aperture 31-41) through this folder's code gives 41, 88, 121, 227, 278 ppm as the module does.
+Fixed before running ktest.py: primary = columns 28-44, 6-10 um, charge-spreading term on (it needs one at 5-6 um, known from the earlier check), shape = the 7-blank fit
+   (obs 2 not used). Decision rule: k > 0 at 4 sigma and within 2 sigma of 1 = light is there at the blank size. Checks: known light E added: k rises by 1.00;
+   a WRONG shape (the map mirrored about the trace, or that of rows 60 away) fits worse; a two-column odd term (trace shift) does not change k by 1 sigma.
+ktest.py came out: k 1.04, 0.97, 0.75 (+- 0.10 from the time blocks) but the pixel chi-square is 3.2 per degree of freedom and the mirrored shape fits
+   almost as well: so the test shows steady light near the trace, not the exact shape, and its error must be larger. Follow-ups, predicted before running:
+   (a) depth by distance from the trace (|dx| = 0 ... 8), 6-10 um: core depth equal to d; wings shallower by d K/P of the blanks; a no-leftover sky gives the same depth at every distance.
+   (b) injection repeated with every blank integration used equally in and out of transit, no photon noise for the flat sky: flat sky 0 +- 5 ppm; blanks -40 ... -290 (Tiberius -25 ... -290).
+   (c) record images: left-right slope of the sky outside the trace equals the blanks' slope, with and without the flat (3 % over 44 columns in the Tiberius file).
