@@ -336,7 +336,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   and are rejected, mostly at low Kzz, so the prior is thinner there than its stated uniform shape [M, 52 of 70
   draws on four planets].
 - C6H6 and C2H6 reach mixing ratios of 1e-3 and 3e-4 at C/O above 0.9 in some draws and have no opacity table.
-  C2H4 was added to the absorbers for the wider prior (up to 268 ppm near 9.9 um at C/O 1.2 on WASP-39b) [M].
+  C2H4, CN and C2 were added for the wider prior (at most 268, 334, 115 ppm); CH3 and CH (27, 15) stay out [M].
 - HSO has no line list. CS2 is in every fit, because WASP-80b's paper detects it. Its table is built from HITRAN
   lines and has no hot bands, so a CS2 abundance is less certain than the others.
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's. Host sulfur is measured for

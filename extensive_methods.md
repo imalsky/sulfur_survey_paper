@@ -1296,7 +1296,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
     Kzz. On `wasp39b_all`, 7.1 % of warm draws ran to the 10000 cap [M, vulcan-retrieval notes "Design records",
     the chemistry bottom].
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar. It uses correlated-k opacity on ExoMolOP
-  tables for 16 molecules: H2O, CO2, CO, CH4, SO2, HCN, C2H2, C2H4, H2S, NH3, OCS, SH, SO, H2CO, CS and CS2 [M,
+  tables for 18 molecules: H2O, CO2, CO, CH4, SO2, HCN, C2H2, C2H4, H2S, NH3, OCS, SH, SO, H2CO, CS, CS2, CN and
+  C2 [M,
   `code/retrieval_spec_builder/spec_template.yaml`; all 15 specs in vulcan-retrieval `runs/survey/`].
   - H2CO and CS were added for every planet after a leave-one-out screen on six planets (the gate then was
     min(5 ppm, 0.1 sigma) per bin): H2CO reached 6.39 ppm on WASP-107b and CS 3.18 ppm on HD 189733b [M,
@@ -1304,7 +1305,12 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The gate is now a flat 10 ppm per bin (decided by the maintainer). On the 15 final specs no left-out species
     reaches it: the largest are NS 5.46 ppm on HAT-P-12b and CN 4.66 ppm on WASP-107b, one bin each [M,
     `notes.md` "Pre-final review of the whole survey"]. That screen drew C/O up to 0.70, before the prior was
-    widened to 1.20 and C2H4 was added.
+    widened to 1.20.
+  - C2H4, CN and C2 were added for the wider prior (decided by the maintainer). On hot, clear-sky columns at C/O 1.05
+    and 1.20, picked as the worst cases on WASP-39b, WASP-15b and HD 209458b, CN reaches 334 ppm at 1.10 um (6.6 bin
+    errors, WASP-39b) and C2 115 ppm at 2.78 um (1.6 bin errors, WASP-15b). CH3 (27 ppm, 0.15 bin errors) and CH
+    (15 ppm, 0.3) are over the gate there and stay out. No screen has run above C/O 0.70 on the other 12 planets [M,
+    vulcan-retrieval notes "Design records", absorber screen].
   - CS2 is in every fit (decided by the maintainer), because the WASP-80b paper detects it at 4.6 and 6.5 um
     (ln B 17.89, arXiv:2604.13168) and one absorber list serves every planet. Its table (vulcan-retrieval
     `data/exomolop/CS2.ktable.h5`) is built from HITRAN lines, the same source the paper used; no hot line list
@@ -1580,8 +1586,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
     vulcan-retrieval notes "Design records"]. 100 against 150 layers moves the binned depth by at most 8.94 ppm
     (HAT-P-26b). A model top one decade higher moves it by at most 19.44 ppm (WASP-39b).
   - The leave-one-out absorber screen ran on six planets and added H2CO and CS, then on all 15 final specs over
-    the full band at C/O up to 0.70, with C2H4 (since added to every fit): all pass the 10 ppm gate
-    ("Chemistry, radiative transfer, temperature").
+    the full band at C/O up to 0.70: all pass the 10 ppm gate. Above C/O 1 it failed on hot columns, and CN and C2
+    were added ("Chemistry, radiative transfer, temperature").
   - The RT test to 12 um has not been run. There are no S/O injection runs (decided by the maintainer).
 
 ## Reporting
