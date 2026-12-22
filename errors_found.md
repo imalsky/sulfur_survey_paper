@@ -41,6 +41,7 @@ since other files cite items by number.
 | 31 | Ashtari et al. 2026 (HAT-P-1b G395H) | Limb darkening of the spectroscopic fits stated two ways: model values as priors, and free in U(0, 1) | Depth errors 1.2-1.9 times theirs if fitted freely | No |
 | 32 | Ashtari et al. 2026 (HAT-P-1b G395H, journal table) | The FIREFLy errors copy the Eureka! lower errors (65 of 65 on NRS2); past 4.45 um the FIREFLy depths match Eureka! one bin bluer | Errors replaced; depths about one 20 nm bin off past 4.45 um [I] | Not the Eureka! spectrum; the FIREFLy column is not an independent check |
 | 33 | Xue et al. 2024 (HD 209458b NIRCam, Sec. 2) | Both visits said to use BRIGHT2; the F444W raw headers say BRIGHT1 | A wrong description | No |
+| 34 | exoTEDRF 2.3.0 Stage 3 light-curve clip; Radica et al. 2026 WASP-96b G395H light curves | A 3-sigma running-median clip replaces real transit-edge points, and the last 5 integrations get a median taken across egress | Transits about 96 (NRS1) and 83 ppm (NRS2) too shallow | Theirs: the exoTEDRF depths, about half an error, achromatic. Ours: our pass-bar gap against it |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -642,3 +643,29 @@ issue trackers"; not re-read].
   `records/reduction_checks/HD209458b_checks/readout_pattern/`].
 - **How big:** a wrong description of the observation.
 - **Changes a result?** No sign of it: their SPARTA code reads the readout from the headers.
+
+## 34. exoTEDRF 2.3.0: the Stage 3 light-curve clip makes transits shallower
+
+- **Who:** exoTEDRF 2.3.0, `stage3.py:1109` (NIRSpec box extraction), which calls
+  `utils.sigma_clip_lightcurves(flux, window=11, thresh=3)` before the spectra are written; the WASP-96b G395H
+  light curves of Radica et al. 2026 (Zenodo 17065171).
+- **What:** the clip compares every pixel light curve with an 11-integration running median and replaces points
+  beyond 3 sigma with that median. On a transit the median lags the curve at the contacts, and for the last 5
+  integrations it is one value, the median of integrations 135-145, which include egress (`utils.py:1597-1598`). It
+  replaces real points near egress and at the end of the visit with lower ones, so the baseline after the transit
+  falls and the fitted transit is shallower. Release 2.5.0 calls it at 10 sigma.
+- **Evidence [M, `records/reduction_checks/WASP-96b_checks/exotedrf_clip/`]:** 3.8 % of the pixels of the Zenodo light curves repeat a neighbour's value exactly;
+  unclipped reductions have at most 0.04 %, and the clip replayed on them gives 3.6 %. Replayed on our curves it
+  makes the white transit 90 (NRS1) and 109 ppm (NRS2) shallower (`out/clip_replay_nrs*.log`). exoTEDRF 2.3.0 run
+  end to end from raw data (median spectra correlate with the record's at 0.99983 and 0.99998) gives +120 and
+  +141 ppm against the paper unclipped and +24 and +58 clipped, its clip replaces 42-44 % of the record's repeated
+  pixels (50 % is the ceiling, chance 2 %), and it reproduces the record's low residuals after egress (NRS1 -23
+  against -30, NRS2 -98 against -97 ppm) and in the last 5 integrations (-75 against -76, -170 against -176 ppm)
+  (`out/clip_replay_t230_nrs*.log`). Masking the repeated pixels and the reset-artifact crossings brings our
+  curves to -7 +- 17 and -15 +- 19 ppm of the record's; the same mask shifted 25 integrations leaves +124 and +131.
+- **How big:** about 96 of the 120 ppm (NRS1) and 83 of the 141 ppm (NRS2) by which the record's transits are
+  shallower than an unclipped reduction, 0.4-0.5 of a bin error, achromatic.
+- **Changes a result?** The exoTEDRF depths of the paper, by about half an error, the same in every bin; its
+  retrievals fit free offsets, so the shape is kept. The rest, +24 and +55 ppm, sits where the reset artifact crosses
+  the extraction box and is not explained ("WASP-96b G395H offsets" in `notes.md`). The paper's Eureka! spectrum
+  agrees with its exoTEDRF one and does not use this clip; why it is shallow too is not shown.

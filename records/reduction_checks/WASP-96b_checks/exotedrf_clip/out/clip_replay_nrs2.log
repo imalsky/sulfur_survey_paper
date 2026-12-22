@@ -1,0 +1,28 @@
+nrs2: 1975 columns, 152 integrations
+repeats: 3.79% of paper pixels; per integration (count of columns) first 8: [47, 54, 64, 56, 62, 54, 66, 90] last 8: [71, 83, 58, 59, 69, 71, 61, 48]
+  separations of repeated pairs (integrations: count): {1: 1168, 2: 1134, 3: 1187, 4: 1020, 5: 999, 6: 38, 7: 44, 8: 37, 9: 38, 10: 25, 11: 39, 12: 22}
+  integrations with the most repeated columns: [142, 140, 9, 56, 14, 37, 141, 137, 89, 39, 44, 16, 7, 54, 43]
+  repeats in ours: 0.033%
+  repeats in E: 0.037%
+  repeats in mast: 0.000%
+  clip applied again to the paper's curves changes 0.84% of pixels
+replay (white depth ppm; clip = exoTEDRF 2.3.0 sigma_clip_lightcurves window 11 thresh 3 on the columns):
+  paper  unclipped  14168.9 (-paper    +0.0) | clipped  14133.3 (-paper   -35.6) | clip effect   -35.6 | clipped pixels 0.84% | repeats after clip 5.29%
+  ours   unclipped  14299.6 (-paper  +130.6) | clipped  14190.9 (-paper   +22.0) | clip effect  -108.7 | clipped pixels 1.85% | repeats after clip 3.65%
+          repeated pixels of the paper that the replay also clips: 31.1% (vs 1.9% overall)
+  E      unclipped  14305.8 (-paper  +136.9) | clipped  14214.7 (-paper   +45.7) | clip effect   -91.1 | clipped pixels 1.82% | repeats after clip 3.60%
+          repeated pixels of the paper that the replay also clips: 27.8% (vs 1.8% overall)
+  mast   unclipped  14271.0 (-paper  +102.1) | clipped  14189.1 (-paper   +20.1) | clip effect   -82.0 | clipped pixels 1.74% | repeats after clip 3.41%
+          repeated pixels of the paper that the replay also clips: 29.7% (vs 1.7% overall)
+k = depth(curve) - depth(paper), ppm, from the ratio paper/curve (MC error; rms; min kept weight):
+  ours   none +130.7+-26.2 | repeats  +37.4+-25.8 | artifact  +80.3+-22.3 [5 ints <30% kept, dropped] | rep+art  -14.7+-18.8 [5 ints <30% kept, dropped] | shift25 +131.2+-27.9 [5 ints <30% kept, dropped] | dropA+B  +59.9+-27.4 | rep+art,dropB  -12.3+-26.5 [5 ints <30% kept, dropped]
+  ours+clip  none  +21.1+-23.5 rms   114 | rep+art  -40.0+-16.3 rms    75
+  E      none +135.2+-24.5 | repeats  +35.6+-21.8 | artifact  +91.5+-18.6 [5 ints <30% kept, dropped] | rep+art  -11.3+-12.6 [5 ints <30% kept, dropped] | shift25 +140.5+-25.6 [5 ints <30% kept, dropped] | dropA+B  +35.4+-22.7 | rep+art,dropB  -26.6+-17.4 [5 ints <30% kept, dropped]
+  E+clip     none  +41.6+-21.7 rms   103 | rep+art  -37.2+-13.0 rms    61
+  mast   none +115.6+-32.3 | repeats  +16.2+-27.5 | artifact  +70.2+-28.7 [5 ints <30% kept, dropped] | rep+art  -30.6+-22.8 [5 ints <30% kept, dropped] | shift25 +119.9+-32.8 [5 ints <30% kept, dropped] | dropA+B  +38.6+-35.9 | rep+art,dropB  -51.5+-32.8 [5 ints <30% kept, dropped]
+  mast+clip  none  +18.2+-24.2 rms   113 | rep+art  -49.2+-18.9 rms    89
+per-curve residual (ppm) in A and B, fit (transit depth free via k-term, linear baseline) outside A and B:
+  paper  A    -99+- 30  B    -97+- 46  last5   -176  B-first7    -41  rms  159
+  ours   A    +35+- 35  B    -26+- 53  last5    -35  B-first7    -19  rms  183
+  E      A    +41+- 34  B    +38+- 52  last5    +80  B-first7     +9  rms  181
+  mast   A    -65+- 33  B    +23+- 51  last5    +58  B-first7     -2  rms  176

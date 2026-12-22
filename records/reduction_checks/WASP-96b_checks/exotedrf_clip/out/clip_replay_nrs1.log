@@ -1,0 +1,30 @@
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/wasp96b_gap/round2/clip_replay.py:185: RuntimeWarning: invalid value encountered in divide
+  ratio = num / den
+nrs1: 1174 columns, 152 integrations
+repeats: 3.80% of paper pixels; per integration (count of columns) first 8: [25, 26, 29, 29, 40, 35, 38, 40] last 8: [60, 50, 47, 51, 43, 56, 55, 39]
+  separations of repeated pairs (integrations: count): {1: 711, 2: 683, 3: 622, 4: 629, 5: 602, 6: 19, 7: 19, 8: 28, 9: 30, 10: 33, 11: 23, 12: 21}
+  integrations with the most repeated columns: [13, 136, 140, 135, 138, 144, 110, 18, 63, 149, 142, 14, 139, 61, 83]
+  repeats in ours: 0.044%
+  repeats in E: 0.041%
+  repeats in mast: 0.000%
+  clip applied again to the paper's curves changes 0.78% of pixels
+replay (white depth ppm; clip = exoTEDRF 2.3.0 sigma_clip_lightcurves window 11 thresh 3 on the columns):
+  paper  unclipped  14135.5 (-paper    +0.0) | clipped  14099.8 (-paper   -35.7) | clip effect   -35.7 | clipped pixels 0.78% | repeats after clip 5.21%
+  ours   unclipped  14251.0 (-paper  +115.5) | clipped  14160.8 (-paper   +25.3) | clip effect   -90.2 | clipped pixels 1.82% | repeats after clip 3.61%
+          repeated pixels of the paper that the replay also clips: 33.6% (vs 1.8% overall)
+  E      unclipped  14269.0 (-paper  +133.5) | clipped  14163.4 (-paper   +27.9) | clip effect  -105.5 | clipped pixels 1.81% | repeats after clip 3.58%
+          repeated pixels of the paper that the replay also clips: 27.2% (vs 1.8% overall)
+  mast   unclipped  14139.8 (-paper    +4.3) | clipped  14153.2 (-paper   +17.7) | clip effect   +13.4 | clipped pixels 1.83% | repeats after clip 3.59%
+          repeated pixels of the paper that the replay also clips: 33.4% (vs 1.8% overall)
+k = depth(curve) - depth(paper), ppm, from the ratio paper/curve (MC error; rms; min kept weight):
+  ours   none +118.6+-20.5 | repeats  +13.0+-19.0 | artifact +100.7+-19.5 [8 ints <30% kept, dropped] | rep+art   -7.1+-17.4 [8 ints <30% kept, dropped] | shift25 +123.7+-21.3 [8 ints <30% kept, dropped] | dropA+B  +62.7+-25.4 | rep+art,dropB  -25.9+-23.8 [8 ints <30% kept, dropped]
+  ours+clip  none  +25.8+-16.8 rms    81 | rep+art  -16.7+-16.2 rms    77
+  E      none +135.1+-16.4 | repeats  +27.8+-11.5 | artifact +123.9+-15.3 [8 ints <30% kept, dropped] | rep+art  +13.5+- 9.0 [8 ints <30% kept, dropped] | shift25 +135.1+-16.8 [8 ints <30% kept, dropped] | dropA+B  +96.0+-19.2 | rep+art,dropB  +16.5+-12.3 [8 ints <30% kept, dropped]
+  E+clip     none  +29.4+-12.7 rms    58 | rep+art  -18.7+- 9.9 rms    46
+  mast   none -1124.7+-980.4 | repeats -678.0+-577.2 | artifact -1214.1+-978.2 [8 ints <30% kept, dropped] | rep+art -740.8+-600.8 [8 ints <30% kept, dropped] | shift25 -1171.5+-1004.6 [8 ints <30% kept, dropped] | dropA+B -1144.0+-1285.1 | rep+art,dropB -512.7+-755.5 [8 ints <30% kept, dropped]
+  mast+clip  none  +18.0+-18.5 rms    88 | rep+art  -25.5+-17.0 rms    80
+per-curve residual (ppm) in A and B, fit (transit depth free via k-term, linear baseline) outside A and B:
+  paper  A    -41+- 30  B    -30+- 34  last5    -76  B-first7     +3  rms  119
+  ours   A    +37+- 37  B    +71+- 42  last5   +144  B-first7    +19  rms  146
+  E      A    +23+- 37  B    +37+- 42  last5    +97  B-first7     -5  rms  147
+  mast   A   +173+-128  B    +31+-147  last5   -226  B-first7   +214  rms  510

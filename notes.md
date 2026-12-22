@@ -283,7 +283,17 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   exoTEDRF light curves (Zenodo 17065171) and ours refitted with one model; bin errors 209 and 303 ppm]. Our
   depths sit +63.5 (NRS1) and +119.9 ppm (NRS2) above the paper's Eureka! spectrum (its figure data), and +69.6 and
   +118.3 above its exoTEDRF spectrum; against the Zenodo NRS1 table, which carries the 70 ppm offset of
-  `errors_found.md` item 25, NRS1 is -0.4 [M, `out/compare_now.log`]. Verdict: partly explained.
+  `errors_found.md` item 25, NRS1 is -0.4 [M, `out/compare_now.log`].
+  Verdict: the exoTEDRF gap is mostly explained.
+  - Cause, demonstrated: exoTEDRF 2.3.0's Stage 3 light-curve clip (`errors_found.md` item 34) makes the record's
+    transits about 96 (NRS1) and 83 ppm (NRS2) shallower; exoTEDRF 2.3.0 run from raw data and clipped leaves +24
+    and +58 ppm. Ruled out: the reset artifact entering the group-level 1/f estimate (masking it there moves the
+    clipped NRS1 depth +2.5 ppm and window A not at all), integration-level 1/f masks (within 3 ppm) and their PCA
+    component (-3 ppm). Left: +24 and +55 ppm inside the integrations where the reset artifact crosses the box
+    (about 26-53), where the record is 78 and 157 ppm lower than the clipped rerun; masking those pixels takes the
+    rerun to -1.6 +- 4.4 and -2.9 +- 5.7 ppm of the record. Which step lowers them is not shown; the paper's Stage 1-2
+    intermediates would settle it [M, `records/reduction_checks/WASP-96b_checks/exotedrf_clip/out/`]. The paper's Eureka! spectrum, which agrees with its exoTEDRF one,
+    is not explained by this clip.
   - Our light curves give deeper transits under one fit: +112.8 +- 12.7 and +123.4 +- 18.3 ppm (0.80 and 0.87 %
     of the depth, 0.54 and 0.41 of an error), transit-shaped and achromatic. Not the file-boundary step (+1 +- 48
     ppm fitted jointly), an additive term (no 1/flux trend), nonlinearity (no trend with peak counts 7.5k-66k
@@ -2618,8 +2628,10 @@ shown to be ours.
 
 - **WASP-96b G395H:** our depths sit +63.5 (NRS1) and +119.9 ppm (NRS2) above the paper's Eureka! spectrum (+69.6
   and +118.3 above its exoTEDRF spectrum), and the paper's own
-  two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60). Being traced (`todo.md`;
-  "WASP-96b G395H offsets"). The 70 ppm offset of the NRS1 tables alone is shown (`errors_found.md` item 25).
+  two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60). The 70 ppm offset of the NRS1
+  tables is shown (`errors_found.md` item 25), and so is most of the gap to the exoTEDRF light curves, their Stage 3
+  clip (item 34). Not shown: +24 and +55 ppm where the reset artifact crosses the box, and why the paper's Eureka!
+  spectrum is as shallow ("WASP-96b G395H offsets").
 - **WASP-107b G395H NRS2:** a slope of +82.1 ppm/um against Sing et al. 2024 that no stated choice explains
   ("WASP-107b G395H slope trace"). A second round found none either, each scored by the paired shift of (ours minus
   theirs): Stage 1 with jump and dark skipped as FIREFLy states, +4.6 +- 6.7 ppm/um; box extraction, slope still

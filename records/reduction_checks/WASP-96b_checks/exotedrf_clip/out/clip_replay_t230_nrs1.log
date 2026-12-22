@@ -1,0 +1,66 @@
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/wasp96b_gap/round2/clip_replay.py:185: RuntimeWarning: invalid value encountered in divide
+  ratio = num / den
+nrs1: 1174 columns, 152 integrations
+repeats: 3.80% of paper pixels; per integration (count of columns) first 8: [25, 26, 29, 29, 40, 35, 38, 40] last 8: [60, 50, 47, 51, 43, 56, 55, 39]
+  separations of repeated pairs (integrations: count): {1: 711, 2: 683, 3: 622, 4: 629, 5: 602, 6: 19, 7: 19, 8: 28, 9: 30, 10: 33, 11: 23, 12: 21}
+  integrations with the most repeated columns: [13, 136, 140, 135, 138, 144, 110, 18, 63, 149, 142, 14, 139, 61, 83]
+  repeats in ours: 0.044%
+  repeats in E: 0.041%
+  repeats in mast: 0.000%
+  repeats in t230: 0.000%
+  repeats in t230clip: 3.837%
+  repeats in t230art: 0.000%
+  repeats in t230artclip: 3.840%
+  repeats in t230pcaclip: 3.794%
+  repeats in t230dqclip: 3.852%
+  clip applied again to the paper's curves changes 0.78% of pixels
+replay (white depth ppm; clip = exoTEDRF 2.3.0 sigma_clip_lightcurves window 11 thresh 3 on the columns):
+  paper  unclipped  14135.5 (-paper    +0.0) | clipped  14099.8 (-paper   -35.7) | clip effect   -35.7 | clipped pixels 0.78% | repeats after clip 5.21%
+  ours   unclipped  14251.0 (-paper  +115.5) | clipped  14160.8 (-paper   +25.3) | clip effect   -90.2 | clipped pixels 1.82% | repeats after clip 3.61%
+          repeated pixels of the paper that the replay also clips: 33.6% (vs 1.8% overall)
+  E      unclipped  14269.0 (-paper  +133.5) | clipped  14163.4 (-paper   +27.9) | clip effect  -105.5 | clipped pixels 1.81% | repeats after clip 3.58%
+          repeated pixels of the paper that the replay also clips: 27.2% (vs 1.8% overall)
+  mast   unclipped  14139.8 (-paper    +4.3) | clipped  14153.2 (-paper   +17.7) | clip effect   +13.4 | clipped pixels 1.83% | repeats after clip 3.59%
+          repeated pixels of the paper that the replay also clips: 33.4% (vs 1.8% overall)
+  t230   unclipped  14255.9 (-paper  +120.4) | clipped  14159.8 (-paper   +24.3) | clip effect   -96.1 | clipped pixels 1.96% | repeats after clip 3.84%
+          repeated pixels of the paper that the replay also clips: 44.2% (vs 2.0% overall)
+  t230clip unclipped  14159.8 (-paper   +24.3) | clipped  14124.4 (-paper   -11.1) | clip effect   -35.5 | clipped pixels 0.81% | repeats after clip 5.31%
+          repeated pixels of the paper that the replay also clips: 3.1% (vs 0.8% overall)
+  t230art unclipped  14257.6 (-paper  +122.1) | clipped  14162.3 (-paper   +26.8) | clip effect   -95.3 | clipped pixels 1.96% | repeats after clip 3.84%
+          repeated pixels of the paper that the replay also clips: 44.2% (vs 2.0% overall)
+  t230artclip unclipped  14162.3 (-paper   +26.8) | clipped  14126.1 (-paper    -9.4) | clip effect   -36.2 | clipped pixels 0.83% | repeats after clip 5.34%
+          repeated pixels of the paper that the replay also clips: 3.2% (vs 0.8% overall)
+  t230pcaclip unclipped  14157.2 (-paper   +21.7) | clipped  14126.7 (-paper    -8.8) | clip effect   -30.5 | clipped pixels 0.84% | repeats after clip 5.31%
+          repeated pixels of the paper that the replay also clips: 3.8% (vs 0.8% overall)
+  t230dqclip unclipped  14158.0 (-paper   +22.5) | clipped  14124.0 (-paper   -11.6) | clip effect   -34.0 | clipped pixels 0.80% | repeats after clip 5.30%
+          repeated pixels of the paper that the replay also clips: 3.1% (vs 0.8% overall)
+k = depth(curve) - depth(paper), ppm, from the ratio paper/curve (MC error; rms; min kept weight):
+  ours   none +118.6+-20.5 | repeats  +13.0+-19.0 | artifact +100.7+-19.5 [8 ints <30% kept, dropped] | rep+art   -7.1+-17.4 [8 ints <30% kept, dropped] | shift25 +123.7+-21.3 [8 ints <30% kept, dropped] | dropA+B  +62.7+-25.4 | rep+art,dropB  -25.9+-23.8 [8 ints <30% kept, dropped]
+  ours+clip  none  +25.8+-16.8 rms    81 | rep+art  -16.7+-16.2 rms    77
+  E      none +135.1+-16.4 | repeats  +27.8+-11.5 | artifact +123.9+-15.3 [8 ints <30% kept, dropped] | rep+art  +13.5+- 9.0 [8 ints <30% kept, dropped] | shift25 +135.1+-16.8 [8 ints <30% kept, dropped] | dropA+B  +96.0+-19.2 | rep+art,dropB  +16.5+-12.3 [8 ints <30% kept, dropped]
+  E+clip     none  +29.4+-12.7 rms    58 | rep+art  -18.7+- 9.9 rms    46
+  mast   none -1124.7+-980.4 | repeats -678.0+-577.2 | artifact -1214.1+-978.2 [8 ints <30% kept, dropped] | rep+art -740.8+-600.8 [8 ints <30% kept, dropped] | shift25 -1171.5+-1004.6 [8 ints <30% kept, dropped] | dropA+B -1144.0+-1285.1 | rep+art,dropB -512.7+-755.5 [8 ints <30% kept, dropped]
+  mast+clip  none  +18.0+-18.5 rms    88 | rep+art  -25.5+-17.0 rms    80
+  t230   none +122.3+-16.6 | repeats  +16.2+- 9.1 | artifact +106.4+-14.7 [8 ints <30% kept, dropped] | rep+art   -0.4+- 3.8 [8 ints <30% kept, dropped] | shift25 +122.5+-16.8 [8 ints <30% kept, dropped] | dropA+B  +73.8+-17.9 | rep+art,dropB   -0.5+- 5.2 [8 ints <30% kept, dropped]
+  t230+clip  none  +23.8+- 8.9 rms    41 | rep+art   -1.6+- 4.4 rms    21
+  t230clip none  +23.8+- 8.8 | repeats  +12.8+- 8.7 | artifact   +9.3+- 5.1 [8 ints <30% kept, dropped] | rep+art   -1.6+- 4.4 [8 ints <30% kept, dropped] | shift25  +24.3+- 9.0 [8 ints <30% kept, dropped] | dropA+B   +8.5+- 7.2 | rep+art,dropB   -5.0+- 6.1 [8 ints <30% kept, dropped]
+  t230clip+clip none  -12.7+- 9.7 rms    45 | rep+art  -32.6+- 6.5 rms    30
+  t230art none +123.8+-15.9 | repeats  +17.8+- 9.1 | artifact +108.4+-14.5 [8 ints <30% kept, dropped] | rep+art   +1.7+- 3.9 [8 ints <30% kept, dropped] | shift25 +124.1+-16.4 [8 ints <30% kept, dropped] | dropA+B  +76.4+-17.7 | rep+art,dropB   +2.8+- 5.3 [8 ints <30% kept, dropped]
+  t230art+clip none  +26.2+- 8.4 rms    40 | rep+art   +1.3+- 4.7 rms    21
+  t230artclip none  +26.2+- 8.7 | repeats  +15.5+- 8.4 | artifact  +12.4+- 5.1 [8 ints <30% kept, dropped] | rep+art   +1.3+- 4.5 [8 ints <30% kept, dropped] | shift25  +26.9+- 8.8 [8 ints <30% kept, dropped] | dropA+B  +12.8+- 7.3 | rep+art,dropB   -0.1+- 6.4 [8 ints <30% kept, dropped]
+  t230artclip+clip none  -11.4+- 9.5 rms    46 | rep+art  -30.6+- 6.9 rms    32
+  t230pcaclip none  +21.2+- 9.4 | repeats   +8.4+- 9.1 | artifact   +6.0+- 5.6 [8 ints <30% kept, dropped] | rep+art   -6.9+- 4.5 [8 ints <30% kept, dropped] | shift25  +21.2+-10.0 [8 ints <30% kept, dropped] | dropA+B   +3.8+- 7.5 | rep+art,dropB   -9.2+- 6.1 [8 ints <30% kept, dropped]
+  t230pcaclip+clip none  -10.3+-10.5 rms    48 | rep+art  -36.3+- 6.6 rms    30
+  t230dqclip none  +22.3+- 8.4 | repeats  +11.4+- 8.8 | artifact   +7.6+- 5.2 [8 ints <30% kept, dropped] | rep+art   -3.1+- 4.4 [8 ints <30% kept, dropped] | shift25  +23.4+- 9.0 [8 ints <30% kept, dropped] | dropA+B   +7.9+- 7.0 | rep+art,dropB   -5.2+- 6.2 [8 ints <30% kept, dropped]
+  t230dqclip+clip none  -12.7+- 9.8 rms    45 | rep+art  -33.1+- 6.6 rms    31
+per-curve residual (ppm) in A and B, fit (transit depth free via k-term, linear baseline) outside A and B:
+  paper  A    -41+- 30  B    -30+- 34  last5    -76  B-first7     +3  rms  119
+  ours   A    +37+- 37  B    +71+- 42  last5   +144  B-first7    +19  rms  146
+  E      A    +23+- 37  B    +37+- 42  last5    +97  B-first7     -5  rms  147
+  mast   A   +173+-128  B    +31+-147  last5   -226  B-first7   +214  rms  510
+  t230   A    +51+- 37  B    +48+- 43  last5   +132  B-first7    -12  rms  147
+  t230clip A    +37+- 30  B    -23+- 35  last5    -75  B-first7    +13  rms  122
+  t230art A    +49+- 37  B    +46+- 42  last5   +130  B-first7    -14  rms  147
+  t230artclip A    +35+- 30  B    -27+- 35  last5    -77  B-first7     +9  rms  121
+  t230pcaclip A    +49+- 31  B    -23+- 36  last5    -64  B-first7     +6  rms  124
+  t230dqclip A    +39+- 31  B    -26+- 35  last5    -81  B-first7    +13  rms  122
