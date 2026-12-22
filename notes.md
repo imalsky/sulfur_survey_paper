@@ -2621,12 +2621,25 @@ shown to be ours.
   two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60). Being traced (`todo.md`;
   "WASP-96b G395H offsets"). The 70 ppm offset of the NRS1 tables alone is shown (`errors_found.md` item 25).
 - **WASP-107b G395H NRS2:** a slope of +82.1 ppm/um against Sing et al. 2024 that no stated choice explains
-  ("WASP-107b G395H slope trace"). Being traced (`todo.md`).
+  ("WASP-107b G395H slope trace"). A second round found none either, each scored by the paired shift of (ours minus
+  theirs): Stage 1 with jump and dark skipped as FIREFLy states, +4.6 +- 6.7 ppm/um; box extraction, slope still
+  +74; our background added back, +3.3; position and width regressors, +85 left; a quadratic baseline lowers the
+  significance only by adding scatter (bin match to Sing worsens from 0.34 to 0.55 errors). Their Extended Data
+  Fig. 3 limb darkening matches our Stagger set by eye [I]. The tilt is band-wide, strongest at 3.83-4.50 um. Against
+  the four F444W reductions of the other visit over 3.9-5.0 um, Sing's NRS2 tilts by -94 to -163 ppm/um and ours by
+  -6 to -16 (one visit, a 1.7-2.2 sigma hint that the tilt is on the published side, not a cause) [M, `records/reduction_checks/nirspec_slopes_round2/logs/`
+  (`w107_combo.log`, `w107_s3tests.log`, `w107_f444w.log`, `sky_rows.log`)]. Settling it needs FIREFLy's systematics
+  model or a second public NRS2 reduction.
 - **HAT-P-1b G395H NRS2:** Ashtari et al. 2026 find "no evidence for discrepancies between reductions", yet on NRS2
   their Tswift minus their Eureka! spectrum tilts by +64.2 ppm/um (3.28 scaled errors on our bar) and their Eureka!
   against the mean of FIREFLy and Tswift by -50.3 (2.77). Ours agrees with Tswift (-11.4 +- 20.9 ppm/um); their
   FIREFLy column is not independent (`errors_found.md` item 32). Which step of their
-  Eureka! run makes the tilt is not known ("HAT-P-1b NRS2 slope trace").
+  Eureka! run makes the tilt is not known ("HAT-P-1b NRS2 slope trace"). A replica with their settings read from their
+  Fig. A1 (Stage 1 jump 5 and group-level background; their Stage 3 apertures and clipping; their Stage 4 clip)
+  moves our slope by -13 to -17 +- 16 ppm/um against the -56 +- 14 needed, and does not make their step at 4.65 um;
+  their Stage 1 alone (-1.6 +- 7.1) and their Stage 4 clip alone (-0.7 +- 5.5) are nulls [M, `records/reduction_checks/nirspec_slopes_round2/logs/`
+  (`hp1_fits.csv`, `hp1_depths_*.csv`), control files in `records/reduction_checks/nirspec_slopes_round2/hp1/ecf/`]. Not run: stock Eureka! without our two
+  repairs, a small background half-width, and their Stage 2 flat field.
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
   reductions and in ours; the other four survey MIRI visits through one recipe give 10-10.5 against 9-10 um of
   -0.91 +- 0.21 % together and no step at 10.0 um, WASP-39b -4.01 +- 1.13 % (2.7 sigma apart; a step beats a line

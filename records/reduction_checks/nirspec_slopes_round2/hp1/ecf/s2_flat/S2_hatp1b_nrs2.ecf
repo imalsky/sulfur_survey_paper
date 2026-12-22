@@ -1,0 +1,23 @@
+# Eureka! Control File for Stage 2: Data Reduction
+
+# Stage 2 Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-2
+
+suffix              nrs2_rateints    # Data file suffix
+
+# Note: different instruments and modes will use different steps by default
+skip_wavecorr           False    # By default is skipped for TSO data
+skip_flat_field         False
+skip_photom             False
+skip_extract_1d         True
+slit_y_low              None    # None keeps the pipeline's own slit limits
+slit_y_high             None
+
+# Diagnostics
+hide_plots              True    # If True, plots will automatically be closed rather than popping up
+
+# Project directory
+topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/nirspec_slopes/hp1/
+
+# Directories relative to topdir
+inputdir            Stage1/S1_2026-12-21_hatp1b_nrs2_run1/
+outputdir           Stage2_flat/

@@ -1,0 +1,62 @@
+# Eureka! Control File for Stage 3: Data Reduction
+
+# Stage 3 Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-3
+
+ncpu                4
+nfiles          1           # The number of data files to analyze simultaneously
+max_memory      0.5         # The maximum fraction of memory you want utilized by read-in frames (this will reduce nfiles if need be)
+indep_batches   False       # Independently treat each batch of files? Strongly recommended to leave this as False unless you have a clear reason to set it to True.
+suffix              nrs2_calints     # Data file suffix
+
+calibrated_spectra  False   # Set True to generate flux-calibrated spectra/photometry in mJy
+                            # Set False to convert to electrons
+
+# Subarray region of interest
+ywindow             [1, 30]      # Vertical axis as seen in DS9
+xwindow             [5, 2040]    # Horizontal axis as seen in DS9
+src_pos_type    gaussian    # Determine source position when not given in header (Options: header, gaussian, weighted, max, hst, or a numeric value)
+record_ypos     True        # Option to record the y position and width for each integration (only records if src_pos_type is gaussian)
+dqmask          True
+expand          5
+
+# Outlier rejection along time axis
+ff_outlier      False       # Set False to use only background region (recommended for deep transits)
+                            # Set True to use full frame (works well for shallow transits/eclipses)
+bg_thresh           [3,3]
+
+# Background parameters
+bg_hw               8
+bg_deg          0
+bg_method           median
+p3thresh            3
+
+# Spectral extraction parameters
+spec_hw             3
+fittype         meddata     # Method for constructing spatial profile (Options: smooth, meddata, poly, gauss, wavelet, or wavelet2D)
+median_thresh   3
+window_len      3
+prof_deg        3           # Polynomial degree, when fittype = poly
+p5thresh        10          # X-sigma threshold for outlier rejection while constructing spatial profile
+p7thresh        5
+
+# Curvature treatment
+curvature       correct     # How to manage the curved trace on the detector (Options: None, correct)
+
+# Diagnostics
+isplots_S3          1           # Generate few (1), some (3), or many (5) figures (Options: 1 - 5)
+nplots          5           # How many of each type of figure do you want to make per file?
+vmin            0.97        # Sets the vmin of the color bar for Figure 3101.
+vmax            1.03        # Sets the vmax of the color bar for Figure 3101.
+time_axis       'y'         # Determines whether the time axis in Figure 3101 is along the y-axis ('y') or the x-axis ('x')
+testing_S3      False       # Boolean, set True to only use last file and generate select figures
+hide_plots      True        # If True, plots will automatically be closed rather than popping up
+save_output     True        # Save outputs for use in S4
+save_fluxdata   False       # Save the much larger FluxData.h5 outputs which can be useful for debugging or comparisons between different pipelines
+verbose         True        # If True, more details will be printed about steps
+
+# Project directory
+topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/nirspec_slopes/hp1/
+
+# Directories relative to topdir
+inputdir            Stage2_noflat/S2_2026-12-21_hatp1b_nrs2_run1/
+outputdir           Stage3_theirs_noflat/
