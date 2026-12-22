@@ -1,0 +1,21 @@
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/hp1b_nrs2/inject/s2diag.py:32: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(c[:100], axis=0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/hp1b_nrs2/inject/s2diag.py:53: RuntimeWarning: invalid value encountered in divide
+  r = np.array([ext(a[i], bgmask, stat) / ext(c[i], bgmask, stat) for i in full])
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/hp1b_nrs2/inject/s2diag.py:54: RuntimeWarning: All-NaN slice encountered
+  eps = (np.nanmedian(r, axis=0) - 1) / (f.min() - 1) - 1
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/hp1b_nrs2/inject/s2diag.py:47: RuntimeWarning: All-NaN slice encountered
+  b = np.nanmedian(v, axis=0) if stat == "median" else np.nanmean(v, axis=0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/hp1b_nrs2/inject/s2diag.py:47: RuntimeWarning: Mean of empty slice
+  b = np.nanmedian(v, axis=0) if stat == "median" else np.nanmean(v, axis=0)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/hp1b_nrs2/inject/s2diag.py:57: RuntimeWarning: All-NaN slice encountered
+  dlev = np.array([np.nanmedian(np.where(m, a[i] - c[i], np.nan), axis=0) for i in full])
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/hp1b_nrs2/inject/s2diag.py:58: RuntimeWarning: All-NaN slice encountered
+  lev = np.array([np.nanmedian(np.where(m, c[i], np.nan), axis=0) for i in full])
+no background         : recovery error by column band +0.0008  +0.0011  +0.0015  +0.0041  +0.0058
+bg median rows >= 10  : recovery error by column band +0.0006  +0.0008  +0.0011  +0.0037  +0.0052
+bg mean rows > 8      : recovery error by column band +0.0006  +0.0008  +0.0011  +0.0037  +0.0052
+bg median rows > 8    : recovery error by column band +0.0006  +0.0009  +0.0012  +0.0037  +0.0053
+rows >= 10: control level (median per pixel) -0.097 -0.078 -0.049 -0.049 -0.043 | injected minus control +0.0000 +0.0000 +0.0000 +0.0000 +0.0000
+rows 9    : control level (median per pixel) -0.006 +0.011 -0.007 -0.009 +0.008 | injected minus control +0.0000 +0.0000 +0.0000 +0.0000 +0.0000
+aperture  : control level (median per pixel) +90.655 +68.552 +49.986 +36.547 +28.531 | injected minus control -1.2991 -0.9832 -0.7184 -0.5296 -0.4201

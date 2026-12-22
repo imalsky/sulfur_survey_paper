@@ -2815,8 +2815,26 @@ shown to be ours.
   Fig. A1 (Stage 1 jump 5 and group-level background; their Stage 3 apertures and clipping; their Stage 4 clip)
   moves our slope by -13 to -17 +- 16 ppm/um against the -56 +- 14 needed, and does not make their step at 4.65 um;
   their Stage 1 alone (-1.6 +- 7.1) and their Stage 4 clip alone (-0.7 +- 5.5) are nulls [M, `records/reduction_checks/nirspec_slopes_round2/logs/`
-  (`hp1_fits.csv`, `hp1_depths_*.csv`), control files in `records/reduction_checks/nirspec_slopes_round2/hp1/ecf/`]. Not run: stock Eureka! without our two
-  repairs, a small background half-width, and their Stage 2 flat field.
+  (`hp1_fits.csv`, `hp1_depths_*.csv`), control files in `records/reduction_checks/nirspec_slopes_round2/hp1/ecf/`].
+  Further tests [M, `records/reduction_checks/paper_differences/hatp1b_nrs2/`; outside review,
+  `records/reduction_checks/cause_reviews/review_hp1b.txt`]:
+  - Their Eureka! column is the outlier. Its step at 4.65 um (red minus blue) is -51 +- 12 ppm against ours, -44 +- 19
+    against STScI's x1dints, -61 +- 17 against Tswift and -34 +- 12 against FIREFLy with its bin shift undone; those
+    four agree within 1 sigma. Scanning the break gives a global p of 0.005 (0.015-0.03 with bins flipped in blocks);
+    a step is not preferred to a slope (p 0.13).
+  - Their Fig. 2 equals their table, and a wavelength shift of +-4 columns moves the slope by 3 ppm/um at most.
+  - Shift of our step, by change (ppm, moving-block bootstrap; -51 needed): stock Eureka! without our repairs +6.5
+    +- 4.7; their Stages 1, 3 and 4 -11.6 +- 9.9; background half-width 3 and 4 about +10 +- 4, 6 -12.0 +- 3.3, 10
+    -2.5 +- 2.6; group-level mask 6 +2.1 +- 3.8, 10 -12.5 +- 4.8; superbias scaling off +1.7 +- 6.4; fractional
+    against integer trace centring under 1, although the trace crosses a row at 4.638 um; aperture half-width 3 and 5
+    -3 and -2 +- 4; relative pixel flat +1.5 +- 0.8 (their full flat step blanks the background rows in jwst 2.0.1).
+    The variants that pointed the right way, combined and scored once: -0.8 +- 12.5.
+  - Not excluded, only too noisy: free limb darkening (-34 +- 22; it makes our errors 4.4 times theirs) and
+    group-level 1/f removal off (+49 +- 56).
+  - Not ours: a flat transit injected into the raw ramps comes back flat (step +2.4 +- 1.6 ppm with every row
+    dimmed, -1.5 +- 1.5 with the off-trace level held and unbiased rounding). Rounding the injected ramps to the nearest
+    integer makes a false step of +49 ppm: an injection into raw ramps needs dithered rounding.
+  - Cause not found. Missing: their Eureka! control files, Stage 4 light curves and Stage 5 fits.
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
   reductions and in ours; the other four survey MIRI visits through one recipe give 10-10.5 against 9-10 um of
   -0.91 +- 0.21 % together and no step at 10.0 um, WASP-39b -4.01 +- 1.13 % (2.7 sigma apart; a step beats a line
