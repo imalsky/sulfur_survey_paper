@@ -311,6 +311,7 @@ def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python:
         target,
         s["stage3_revision"],
         sorted(k for k, v in table[target].items() if isinstance(v, dict)),
+        logs / f"soss_{PASSES[-1]}_3.log",
     )
 
 

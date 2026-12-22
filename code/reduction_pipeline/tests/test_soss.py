@@ -39,10 +39,17 @@ def exotedrf_file(path, time):
     return path
 
 
+def stage3_log(path, *shifts):
+    """Write an exoTEDRF Stage 3 log holding the applied wavelength shifts (um) of its runs."""
+    path.write_text("".join(f"12:00 - exoTEDRF - INFO - Found a wavelength shift of {s}um\n" for s in shifts))
+    return path
+
+
 def test_conversion_round_trip(tmp_path):
     """Kept columns, values, units, detector columns, increasing wavelength and the completion file."""
     spectra = exotedrf_file(tmp_path / "x_box_spectra_fullres.fits", T0_BMJD + 0.001 * np.arange(N_INT))
-    files = soss_to_specdata.convert_visit(spectra, tmp_path / "top", "HAT-P-12b_SOSS", 1, ["order1", "order2"])
+    files = soss_to_specdata.convert_visit(spectra, tmp_path / "top", "HAT-P-12b_SOSS", 1, ["order1", "order2"],
+                                           stage3_log(tmp_path / "3.log", 0.5, -0.25))  # fmt: skip
     with fits.open(spectra) as h:
         for order, out in zip((1, 2), files, strict=True):
             ds = xarrayIO.readXR(str(out), verbose=False).sel(order=order)
@@ -51,7 +58,7 @@ def test_conversion_round_trip(tmp_path):
             want_x = sorted(set(range(N_COL)) - set(dropped), key=lambda c: wave[c])
             assert ds.x.values.tolist() == want_x  # the detector column, not the position after sorting
             assert np.all(np.diff(ds.wave_1d.values) > 0)
-            np.testing.assert_array_equal(ds.wave_1d.values, wave[want_x])
+            np.testing.assert_array_equal(ds.wave_1d.values, wave[want_x] + 0.5)  # -2 x the last logged shift
             np.testing.assert_array_equal(ds.optspec.values, h[f"Flux O{order}"].data[:, want_x])
             np.testing.assert_array_equal(ds.opterr.values, h[f"Flux Err O{order}"].data[:, want_x])
             np.testing.assert_array_equal(ds.time.values, h["Time"].data)
@@ -63,10 +70,12 @@ def test_conversion_round_trip(tmp_path):
             assert out.name == f"S3_hatp12b_soss_order{order}_ap0_bg0_SpecData.h5"
             rec = json.loads((out.parents[1] / reduce.STAGE3_COMPLETE).read_text())
             assert rec == {"target": "HAT-P-12b_SOSS", "detector": f"order{order}", "stage": 3, "variant": "",
-                           "stage3_revision": 1, "masked_columns": []}  # fmt: skip
+                           "stage3_revision": 1, "masked_columns": [], "wave_correction_um": 0.5}  # fmt: skip
     full_bjd = exotedrf_file(tmp_path / "bjd.fits", T0_BMJD + 2400000.5 + 0.001 * np.arange(N_INT))
     with pytest.raises(ValueError, match="BMJD"):
-        soss_to_specdata.read_order(full_bjd, 1)
+        soss_to_specdata.read_order(full_bjd, 1, 0.0)
+    with pytest.raises(ValueError, match="no wavelength shift"):
+        soss_to_specdata.wave_correction(stage3_log(tmp_path / "none.log"))
 
 
 def test_rendered_yaml_is_complete(tmp_path, monkeypatch):
@@ -171,10 +180,10 @@ def test_a_substrip96_visit_gets_its_background_rows_and_order_1_alone(tmp_path,
     hdus.append(fits.ImageHDU(T0_BMJD + 0.001 * np.arange(n_int), name="Time"))
     spectra = tmp_path / "w166_box_spectra_fullres.fits"
     fits.HDUList(hdus).writeto(spectra)
-    top = tmp_path / "top"
+    top, log = tmp_path / "top", stage3_log(tmp_path / "3.log", 0.0)
     with pytest.raises(ValueError, match="no column with a wavelength and flux"):
-        soss_to_specdata.convert_visit(spectra, top / "both", target, 1, ["order1", "order2"])
-    files = soss_to_specdata.convert_visit(spectra, top, target, s["stage3_revision"], reduce.detectors(target))
+        soss_to_specdata.convert_visit(spectra, top / "both", target, 1, ["order1", "order2"], log)
+    files = soss_to_specdata.convert_visit(spectra, top, target, s["stage3_revision"], reduce.detectors(target), log)
     assert [f.parents[2].parent.name for f in files] == ["order1"]
     assert not (top / "order2").exists()
 
@@ -218,7 +227,8 @@ def test_a_published_mask_keeps_its_columns_out_of_both_grids_and_the_white_ligh
     spectra = tmp_path / "w39_box_spectra_fullres.fits"
     fits.HDUList(hdus).writeto(spectra)
     top = tmp_path / "top"
-    soss_to_specdata.convert_visit(spectra, top, target, s["stage3_revision"], ["order1"])
+    soss_to_specdata.convert_visit(spectra, top, target, s["stage3_revision"], ["order1"],
+                                   stage3_log(tmp_path / "3.log", 0.0))  # fmt: skip
     for variant in ("sci", "pub"):
         ecf_dir = tmp_path / f"ecf_{variant}"
         reduce.render(s, 4, top, ecf_dir, variant)

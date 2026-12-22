@@ -165,7 +165,7 @@ sci_bins = "R100:3.89:4.998"
 # NIRISS SOSS. Start trim 87 s: the record's fit_lcurves.py drops integration 0 (cadence 87.9 s).
 [defaults.SOSS]
 template_set = "SOSS"
-stage3_revision = 1  # not raised for the SUBSTRIP96 path: a SUBSTRIP256 visit renders byte-identical files
+stage3_revision = 2  # 2: the sign of exoTEDRF 2.0.0's wavelength correction repaired (soss_to_specdata.py)
 eureka_repairs = false
 start_trim_s = 87
 crds_context = "jwst_1293.pmap"  # the record's run_DMS.py
@@ -870,13 +870,13 @@ pub_label = "Carter et al. 2024 (Nat. Astron. 8, 1008), SOSS R=100"
 # Grid exclusions, not contaminant masks: the columns left out of every light-curve grid of Carter et al.'s record.
 ["WASP-39b_SOSS".order1]
 pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order1_Carter.csv"
-masked_wavelengths_um = [[1.2538, 1.2556], [2.0015, 2.0200], [2.2375, 2.2394], [2.2966, 2.3112], [2.4306, 2.4325],
-                         [2.4830, 2.4838], [2.4938, 2.5086], [2.5334, 2.5531], [2.7045, 2.7064], [2.7998, 2.8018]]
-masked_wavelengths_source = "the columns left out of every light-curve grid of Carter et al. 2024's record (Nat. Astron. 8, 1008; arXiv:2407.13893; Zenodo 10161743), whose Methods exclude about 100 SOSS columns for zeroth-order contamination without listing them. The record's time-series spectra keep every column; each range is a gap of its finest grid (bins_scale1, the same gaps as this pub_file) rounded inward to 0.1 nm: 80 order-1 columns. The four wide ones hold 66 columns flagged in Feinstein et al. 2023's supreme-SPOON pixel spectrum; the six of one or two columns are not flagged there and their reason is not stated"
+masked_wavelengths_um = [[1.2547, 1.2565], [1.9965, 2.0209], [2.2384, 2.2403], [2.2975, 2.3121], [2.4315, 2.4334],
+                         [2.4839, 2.4847], [2.4947, 2.5095], [2.5343, 2.5540], [2.7054, 2.7073], [2.8007, 2.8027]]
+masked_wavelengths_source = "the columns left out of every light-curve grid of Carter et al. 2024's record (Nat. Astron. 8, 1008; arXiv:2407.13893; Zenodo 10161743), whose Methods exclude about 100 SOSS columns for zeroth-order contamination without listing them. The record's time-series spectra keep every column; each range is a gap of its finest grid (bins_scale1, the same gaps as this pub_file) rounded inward to 0.1 nm: 80 order-1 columns. The four wide ones hold 66 columns flagged in Feinstein et al. 2023's supreme-SPOON pixel spectrum; the six of one or two columns are not flagged there and their reason is not stated. The ranges are on our wavelengths: the record's labels are exoTEDRF's uncorrected solution, 0.911 nm bluer than ours, so 0.9 nm is added and each range covers the record's own columns. Decided by the maintainer: the range near 2 um also covers columns 841-846, beside the record's gap (822-840), where the transit reads about 900 ppm shallow in our light curves and in the record's (records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign)"
 ["WASP-39b_SOSS".order2]
 pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order2_Carter.csv"
-masked_wavelengths_um = [[0.7198, 0.7304]]
-masked_wavelengths_source = "as order 1: the columns left out of every order-2 light-curve grid of Carter et al.'s record (one gap, 24 columns, 22 of them flagged by Feinstein et al. 2023)"
+masked_wavelengths_um = [[0.7207, 0.7313]]
+masked_wavelengths_source = "as order 1: the columns left out of every order-2 light-curve grid of Carter et al.'s record (one gap, 24 columns, 22 of them flagged by Feinstein et al. 2023), with the same 0.9 nm added"
 
 # SUBSTRIP96 (Mayo et al. 2025 Sec. 2, App. B): order 1 only. soss_stage123.py cuts the background model to the
 # subarray's rows and converts only the orders listed here.

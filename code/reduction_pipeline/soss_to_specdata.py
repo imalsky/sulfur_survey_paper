@@ -1,8 +1,9 @@
 """Convert exoTEDRF's SOSS Stage 3 spectra into one Eureka!-format Stage 3 run per order.
 
-usage: soss_to_specdata.py SPECTRA TOPDIR TARGET REVISION
+usage: soss_to_specdata.py SPECTRA TOPDIR TARGET REVISION LOG
 
-SPECTRA is exoTEDRF 2.0.0's *_box_spectra_fullres.fits. Each order the target lists in targets.toml is written to
+SPECTRA is exoTEDRF 2.0.0's *_box_spectra_fullres.fits, and LOG the log of the Stage 3 that wrote it, which holds the
+wavelength shift it applied. Each order the target lists in targets.toml is written to
 TOPDIR/order<N>/Stage3/S3_<date>_<label>_run<k>/ap0_bg0/S3_<label>_ap0_bg0_SpecData.h5, with the driver's
 STAGE3_COMPLETE file beside it, so Eureka! 1.4 Stage 4 and white_fit.py read it as they read the other modes'.
 Eureka! takes a file with no data_format attribute as another pipeline's, with aperture and background
@@ -11,6 +12,7 @@ half-widths 0 (eureka/S4_generate_lightcurves/s4_meta.py, set_nonEureka_defaults
 
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 from typing import NamedTuple
@@ -27,6 +29,7 @@ WAVE_UNITS = "microns"  # the exact string Eureka!'s limb darkening tests before
 TIME_UNITS = "BMJD_TDB"  # exoTEDRF's Time is jwst's int_mid_BJD_TDB, BJD_TDB - 2400000.5, though labelled BJD
 MAX_BMJD = 2.4e6  # a larger time is a full BJD, which white_fit.py would read 2400000.5 days late
 AP_FOLDER = "ap0_bg0"
+SHIFT_LINE = re.compile(r"Found a wavelength shift of (\S+)um")  # exoTEDRF stage3.py; the shift it then adds
 INSTRUMENT = "niriss"  # Eureka!'s name; with s4_order it picks the ExoTiC-LD throughput JWST_NIRISS_SOSSo<N>
 
 
@@ -41,8 +44,20 @@ class OrderSpectra(NamedTuple):
     x: np.ndarray  # [nx] detector column of each spectrum point
 
 
-def read_order(spectra: Path, order: int) -> OrderSpectra:
-    """Read one order of an exoTEDRF SOSS Stage 3 file.
+def wave_correction(log: Path) -> float:
+    """Return what to add to exoTEDRF 2.0.0's wavelengths, um: minus twice the shift its Stage 3 applied.
+
+    That release applies its stellar-model shift with the wrong sign (errors_found.md item 15); this gives the
+    wavelengths of the right sign. The log is appended to by a rerun, so its last shift is the one in the spectra.
+    """
+    found = SHIFT_LINE.findall(log.read_text())
+    if not found:
+        raise ValueError(f"{log}: no wavelength shift logged; exoTEDRF's Stage 3 must run with its stellar model")
+    return -2.0 * float(found[-1])
+
+
+def read_order(spectra: Path, order: int, correction: float) -> OrderSpectra:
+    """Read one order of an exoTEDRF SOSS Stage 3 file, adding correction (um) to its wavelengths.
 
     A column whose wavelength is not finite, or whose flux is exactly 0 in every integration (outside the box
     extraction), is dropped. Wavelength decreases with column on the detector; the arrays are sorted to increasing
@@ -61,7 +76,7 @@ def read_order(spectra: Path, order: int) -> OrderSpectra:
         raise ValueError(f"{spectra}: order {order} shapes flux {flux.shape}, error {err.shape}, time {t.shape}")
     if not np.isfinite(t).all() or t.max() > MAX_BMJD or np.any(np.diff(t) <= 0):
         raise ValueError(f"{spectra}: times {t.min()}-{t.max()} must be finite, increasing BMJD (below {MAX_BMJD})")
-    wave = 0.5 * (low[0] + up[0])
+    wave = 0.5 * (low[0] + up[0]) + correction
     keep = np.isfinite(wave) & np.logical_not((flux == 0).all(axis=0))
     if not keep.any():
         raise ValueError(f"{spectra}: order {order} has no column with a wavelength and flux")
@@ -90,14 +105,16 @@ def to_dataset(o: OrderSpectra, order: int) -> xr.Dataset:
     return ds
 
 
-def convert_visit(spectra: Path, topdir: Path, target: str, revision: int, dets: list[str]) -> list[Path]:
+def convert_visit(spectra: Path, topdir: Path, target: str, revision: int, dets: list[str], log: Path) -> list[Path]:
     """Write the Eureka!-format Stage 3 run and STAGE3_COMPLETE file of each listed order; return the SpecData files.
 
     revision is the SOSS stage3_revision of targets.toml, which the driver checks before it reads the run.
     dets are the target's order sub-tables: SUBSTRIP96 holds no order 2, which exoTEDRF writes as zeros.
+    log is the exoTEDRF Stage 3 log of these spectra (wave_correction).
     """
     if not dets or not set(dets) <= set(ORDERS):
         raise ValueError(f"{target}: SOSS detectors {dets} must be among {sorted(ORDERS)}")
+    correction = wave_correction(log)
     written = []
     for det in dets:
         order = ORDERS[det]
@@ -108,10 +125,10 @@ def convert_visit(spectra: Path, topdir: Path, target: str, revision: int, dets:
             k += 1
         (run / AP_FOLDER).mkdir(parents=True)
         out = run / AP_FOLDER / f"S3_{label}_{AP_FOLDER}_SpecData.h5"
-        if not xarrayIO.writeXR(str(out), to_dataset(read_order(spectra, order), order), verbose=False):
+        if not xarrayIO.writeXR(str(out), to_dataset(read_order(spectra, order, correction), order), verbose=False):
             raise OSError(f"could not write {out}")
         rec = {"target": target, "detector": det, "stage": 3, "variant": "", "stage3_revision": revision,
-               "masked_columns": []}  # fmt: skip
+               "masked_columns": [], "wave_correction_um": correction}  # fmt: skip
         (run / STAGE3_COMPLETE).write_text(json.dumps(rec) + "\n")
         written.append(out)
     return written
@@ -124,8 +141,9 @@ def main() -> None:
     p.add_argument("topdir", type=Path)
     p.add_argument("target")
     p.add_argument("revision", type=int)
+    p.add_argument("log", type=Path)
     a = p.parse_args()
-    for out in convert_visit(a.spectra, a.topdir, a.target, a.revision, detectors(a.target)):
+    for out in convert_visit(a.spectra, a.topdir, a.target, a.revision, detectors(a.target), a.log):
         print(out)
 
 
