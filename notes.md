@@ -235,7 +235,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     84 for 45 against the mean model spectrum), and the pattern is the same in both halves of the transit. Limb darkening
     does not explain it, and spots remove at most 8 of the 84 [M]. Cause OPEN.
   - Not adopted; the survey likelihood is unchanged. A full retrieval (about 19.5 h on one GPU [E]) would add the tails and
-    any solution outside the finished posterior. Record: `records/retrieval_method_checks/shared_noise/`.
+    any solution outside the finished posterior; the maintainer decided not to run it. Record:
+    `records/retrieval_method_checks/shared_noise/`.
 - **No error multiplier.** The HAT-P-30b run without one; adding a free multiplier gave 0.25 and 0.32 sigma from the
   published bins [M]. Worked: a multiplier on every light curve. Record: `records/reduction_checks/HAT-P-30b_checks/`.
 - **Chain length 50 x 3000.** Kept chains are 26-31 autocorrelation times (white light) and at least 36 (channels)
