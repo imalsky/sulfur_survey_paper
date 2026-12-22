@@ -30,6 +30,8 @@ None open. Every small decision taken while unattended has been reviewed and con
     after it lands before the next planet, and no checkout changes while a planet runs or waits to resume. A result is copied only when
     finished, n_eff >= 3000 and the cold check (with its second solve of lost rows) done with no warning (the
     governor can exit 0 unfinished). Hard planets need a chained job. Read the sampled mass's cost from the runs.
+23. **Cloud slope prior (0-6) cuts off WASP-96b's posterior:** decide on a rerun with the slope up to 12. When WASP-39b, WASP-107b,
+    WASP-166b, HAT-P-12b and TOI-1130b finish, run the same reweighting check; rerun only those that pile up at 6.
 22. **Later, not to be built yet: average over radius and cloud after each chemistry solve.** The likelihood would
     integrate the radius and the two power-law cloud numbers on a grid of spectra per solved column, so the sampler
     has 9 dimensions in place of 12.
