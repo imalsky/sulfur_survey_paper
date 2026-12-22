@@ -1396,8 +1396,17 @@ Every planet is fitted with the same model. Its parameters and priors are:
 
 ### Stellar UV
 
-- The MUSCLES file of HAT-P-26 is not all measured: its X-ray and far-UV part is the proxy star HD 40307
-  [M, Behr et al. 2023, `records/planet_parameters/downloads/arxiv/2306.05322.txt`].
+- Most MUSCLES files used are not all measured. Shortward of the near UV they hold a proxy star scaled to the
+  near-UV data [M, Behr et al. 2023, `records/planet_parameters/downloads/arxiv/2306.05322.txt`; the files'
+  INSTRUMENT column]. SO2 is broken up only below 219 nm, so its photolysis rests on that part.
+  - The proxy ends at 252 nm for HAT-P-26 (HD 40307), 238 nm for HAT-P-12, 232 nm for WASP-43, 227 nm for
+    HD 149026 (the quiet Sun), 218 nm for TOI-193 (the quiet Sun), 195 nm for WASP-77A and 174 nm for WASP-17
+    (Procyon).
+  - HD 85512 is measured there with COS, but its errors are 8 x its flux at 170-209 nm.
+  - GJ 15A's file jumps 27 x where the STIS G230LB data start (171 nm) and then falls toward the red, and it is 28-180 x
+    brighter at 170-200 nm than six other M dwarfs scaled the same way. That is most likely light scattered in the
+    spectrograph [I]. GJ 3470b's spec uses it: open.
+  - HD 149026 and WASP-17 are a near tie for WASP-15 and HAT-P-30, and differ by 24 x at 170-200 nm.
 - A host with its own MUSCLES spectrum uses it.
 - Any other host uses the MUSCLES star nearest in Teff, scaled to sigma Teff^4 with a blackbody tail.
 - The published composites are not used, because they are proxies too: Tsai et al. 2023 for WASP-39, and Moses
@@ -1483,12 +1492,12 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - The main fit has no spot term and no cloud fraction.
   - The free offsets absorb the grey part of an unocculted-spot signal.
   - No JWST population study fits one either (Dubey et al. 2026; Ahrer et al. 2026) [M].
-- No spot sensitivity test is run (decided by the maintainer). An outside review had advised one beside a spot-free
+- Whether to add a spot term is open. A sensitivity test is running: each posterior is reweighted to the spots and
+  faculae typical of the host's spectral type, with no new fit (first results: `notes.md` "Starspots and stellar
+  UV"). An outside review had advised such a test beside a spot-free
   main fit, and against one spot parameter in every main fit: the G395-only planets cannot constrain it, the
   1.02 um blue cut removes most of the leverage, and the prior would set the answer (`notes.md` "Outside reviews").
   The survey instead drops a planet whose own JWST analysis prefers unocculted spots (`methods.md` "Starspots").
-  - Owed before it runs: the choice between a second run and a reweighting of the main posterior, an
-    injection test with a pass criterion, and the residual estimate for HAT-P-1b and WASP-80b.
   - The drop rule below is unchanged: a planet whose own paper prefers spots does not return on this test.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more on the data
   we fit.
@@ -1572,7 +1581,11 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - Reweighting (n_eff 112) moved `s_o` by -0.01 sigma, the log metallicity (`lnZ`) by -0.06, lnKzz by +0.12,
     Tirr by +0.03 and the cloud parameters by -0.07.
   - The binned depth changed by at most 0.36 sigma.
-  - The UV rule stands, and these numbers are the stated sensitivity.
+  - Repeated on the survey runs with other MUSCLES stars, the published composites and a raised or lowered UV (10 x
+    below 122 nm, 3 x to 170 nm, 2.5 x to 230 nm, 1.5 x to 320 nm) [M, `records/retrieval_method_checks/reweighting/`;
+    numbers in `notes.md` "Starspots and stellar UV"]. S/O moves by at most 0.15 sigma on the eight planets resolved
+    so far.
+  - WASP-39b is open: its SO2 falls by 0.7-1.3 dex at fixed parameters with a plausible brighter UV.
 - **S/O contrast** [M, `model/so_recovery/`].
   - One state per planet was solved cold three times, at S/O of 0.1, 1 and 10 x.
   - The chi-square difference depends strongly on the state: for WASP-39b, 0.1 against 1 x gave 16.4 at one
@@ -1605,7 +1618,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
   maintainer).
   - The mass fraction below which the Mie cloud is negligible is set per planet by a forward-model check: the
     largest value at which the cloud changes no bin by more than a small part of its error.
-  - When few rows lie there, the number is noisy, and the report says so with the weight.
+  - When few rows lie there, the number is noisy, and the report says so with the weight. HD 209458b has none: its
+    data need the Mie cloud in every row (`notes.md` "Clouds, mass and extreme sulfur in the finished runs").
 - S/O is reported as its posterior; no class is assigned (decided by the maintainer).
 - Population trends reweight each posterior over its sampling prior.
 - Abundances describe the gas in the photosphere, so oxygen locked in deeper clouds is not in them.
@@ -1694,7 +1708,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - These choices are settled:
   - the sampled mass, with the published error as its prior;
   - no error inflation in the retrieval;
-  - no spot term or cloud fraction, and no spot sensitivity test;
+  - no cloud fraction (a spot term is open again: "Starspots");
   - solar reference abundances;
   - one reduction framework (a second one is not planned for now);
   - the Guillot profile;
@@ -2246,8 +2260,8 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
   default [I]. Dubey et al. 2026 use SiO2 only for WASP-17b, radius fixed at 0.06 um [I].
 - **Spot term per visit or shared.** One shared heterogeneity with data offsets has most precedent for quiet FGK
   hosts (Kepler-12b, WASP-79b, KELT-7b); per-visit fits only for TRAPPIST-1c; the WASP-52b combined fit failed [I].
-  Common priors: f_het U(0, 0.5), T_het 0.5-1.2 T_phot (Pinhas et al. 2018), PHOENIX spectra [I]. Not used: no
-  spot term is fitted ("Starspots").
+  Common priors: f_het U(0, 0.5), T_het 0.5-1.2 T_phot (Pinhas et al. 2018), PHOENIX spectra [I]. Used in the
+  sensitivity test ("Starspots"), not in a fit.
 - **Guillot priors in print** [I]: Line et al. 2013 kappa_IR 1e-4 to 10, Tint fixed 100 K; POSEIDON defaults log
   kappa [-5, 0], log gamma [-4, 1]; Grubel et al. 2026 (pRT, WASP-39b) [-6, 2], [-3, 3], Tint 100-2000 K;
   Lothringer et al. 2025 [-3, 2], [-2, 2].

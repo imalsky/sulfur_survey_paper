@@ -283,18 +283,19 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 
 ### Stellar UV
 
-- Every planet's UV comes from a measured MUSCLES spectrum. There is one rule for all hosts:
-  1. a host with its own MUSCLES spectrum uses it (HAT-P-26 and HAT-P-12; the HAT-P-26 file takes its X-ray
-     and far-UV part from HD 40307, Behr et al. 2023);
+- Every planet's UV comes from a MUSCLES file, by one rule:
+  1. a host with its own MUSCLES spectrum uses it (HAT-P-26 and HAT-P-12);
   2. any other host uses the MUSCLES star nearest in Teff;
-  3. the spectrum is scaled so its total flux is sigma Teff^4 of the host, with a blackbody tail.
-- The composites in the planets' own papers are not used, because they are proxies too.
+  3. the spectrum is scaled to the host's sigma Teff^4, with a blackbody tail.
+- The papers' own composites are not used: they are proxies too.
+- Below about 175-250 nm, where SO2 is broken up, most files hold a proxy star (`extensive_methods.md` "Stellar UV").
+- Another star's UV moves S/O by at most 0.15 sigma on the eight planets tested; WASP-39b is open.
 
 ## Starspots
 
 - The main fit has no spot term. The free offsets absorb the grey part of a spot signal.
-- No spot term is fitted or explored for any planet, in the main fit or as a sensitivity test (decided by the
-  maintainer). Spots are handled by the sample instead.
+- Whether a planet needs one is being tested (`extensive_methods.md` "Starspots"): no effect on hosts above 6200 K,
+  open for the cooler ones.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
 - No paper on the 13 planets that pass the cuts shows such a preference, but 8 of them never tested for it.
   WASP-107b is in by the sulfur rule despite one: unmodelled spots are its main limitation.
@@ -305,7 +306,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - Each planet's Kzz and S/O are reported beside the share of the prior its chemistry rejected, by fifth of the
   Kzz, S/O, metallicity and C/O priors (the certificate's `prior_batch` block, from the run's first batch).
   A deficit of posterior weight at low Kzz, where that share is largest, is not read as a measurement.
-- A fit with MIRI also gives S/O from the part of its own posterior where the Mie cloud is negligible. No
+- A fit with MIRI also gives S/O from the part of its own posterior where the Mie cloud is negligible, if any. No
   second fit without the Mie cloud is run.
 - Each planet runs as its own NAS job on one GPU, one planet at a time, and its result is read before the next
   starts. There are no injection runs, no S/O classes and no separate pilots (decided by the maintainer).
@@ -322,8 +323,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - The 700 K floor is above the cool edge of SO2, which models put near 600 K (Crossfield et al. 2025). The
   sample does not test where SO2 disappears with temperature. On the warm side the predicted edge is a
   metallicity limit, about 7 x solar at 800-1000 K and about 21 x at 1650 K [E, read from their figure].
-- The UV proxies are matched in Teff and ignore activity. GJ 3470 is an M dwarf, which takes GJ 15A by the
-  nearest-Teff rule, and WASP-107 is active.
+- The UV proxies are matched in Teff and ignore activity. WASP-107 is active. GJ 3470b's is GJ 15A, whose
+  file has a likely artefact at 170-200 nm: open.
 - WASP-107b fails the spot rule and GJ 3470b breaks the host, mass and temperature cuts; both are in by the
   sulfur rule, and every result is given with and without them.
 - TOI-1130b's three exposures are the baseline before, the transit and the baseline after. An offset between

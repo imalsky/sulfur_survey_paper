@@ -1,0 +1,23 @@
+#!/bin/bash
+#PBS -N uvcheck
+#PBS -q gpu_normal
+#PBS -l select=1:ncpus=72:ngpus=1:mem=400gb:model=gh200
+#PBS -l walltime=01:30:00
+#PBS -j oe
+# Re-solve posterior rows under other stellar UV files: qsub -W group_list=<group> -v RUN=<name>,V=<variant>[,MODE=cold | MODE=I/K,N=rows] uv.pbs
+# Reads the survey checkout and environment, writes only under survey_checks/uv/<RUN>.
+set -eo pipefail
+H=/nobackup/$USER/survey_checks
+R=/nobackup/$USER/VULCAN_W39b_HPC
+exec > "$H/uv/$RUN/job_$V${MODE//\//of}.log" 2>&1
+source "$H/env.sh"
+export PROJECT_ROOT=$R VULCAN_PROJECT_ROOT=$R
+export JAX_COMPILATION_CACHE_DIR=$H/jaxcache XDG_CACHE_HOME=$H/cache MPLCONFIGDIR=$H/cache TMPDIR=$VULCAN_SCRATCH/tmp
+mkdir -p "$JAX_COMPILATION_CACHE_DIR" "$XDG_CACHE_HOME"
+unset PYTHONNOUSERSITE JAX_PLATFORMS
+export PYTHONUNBUFFERED=1 JAX_ENABLE_X64=1 JAX_PLATFORM_NAME=gpu XLA_PYTHON_CLIENT_PREALLOCATE=true OMP_NUM_THREADS=1
+export VULCAN3_SOLVER=ffi VULCAN3_CHEM_RHS=grouped XLA_PYTHON_CLIENT_MEM_FRACTION=0.90
+export XLA_FLAGS="--xla_gpu_enable_triton_gemm=false --xla_gpu_autotune_level=0 --xla_gpu_enable_command_buffer=FUSION,CUBLAS,CUSTOM_CALL,WHILE"
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+cd "$R/vulcan-retrieval"
+date; python -u "$H/uv_solve.py" "$RUN" "${N:-1056}" "$V" $MODE; date

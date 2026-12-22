@@ -1,0 +1,28 @@
+#!/bin/bash
+#PBS -N cloudgrid
+#PBS -q gpu_normal
+#PBS -l select=1:ncpus=72:ngpus=1:mem=400gb:model=gh200
+#PBS -l walltime=03:00:00
+#PBS -j oe
+# Spectra of the picked rows, then over the cloud slope and opacity, for RUNS (colon-separated): qsub -v RUNS=a:b,TAG=x grid.pbs
+# Reads the survey checkout and environment, writes only under survey_checks/grid.
+set -eo pipefail
+H=/nobackup/$USER/survey_checks
+R=/nobackup/$USER/VULCAN_W39b_HPC
+exec > "$H/grid/job_$TAG.log" 2>&1
+source "$H/env.sh"
+export PROJECT_ROOT=$R VULCAN_PROJECT_ROOT=$R
+export JAX_COMPILATION_CACHE_DIR=$H/jaxcache XDG_CACHE_HOME=$H/cache MPLCONFIGDIR=$H/cache TMPDIR=$VULCAN_SCRATCH/tmp
+mkdir -p "$JAX_COMPILATION_CACHE_DIR" "$XDG_CACHE_HOME"
+unset PYTHONNOUSERSITE JAX_PLATFORMS
+export PYTHONUNBUFFERED=1 JAX_ENABLE_X64=1 JAX_PLATFORM_NAME=gpu XLA_PYTHON_CLIENT_PREALLOCATE=true OMP_NUM_THREADS=1
+export VULCAN3_SOLVER=ffi VULCAN3_CHEM_RHS=grouped XLA_PYTHON_CLIENT_MEM_FRACTION=0.90
+export XLA_FLAGS="--xla_gpu_enable_triton_gemm=false --xla_gpu_autotune_level=0 --xla_gpu_enable_command_buffer=FUSION,CUBLAS,CUSTOM_CALL,WHILE"
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+cd "$R/vulcan-retrieval"
+for n in ${RUNS//:/ }; do
+  date
+  [ -n "$GRID_ONLY" ] || python -u "$H/spectra_nas.py" "$n" || echo "FAILED spectra $n"
+  [ -n "$SPECTRA_ONLY" ] || python -u "$H/cloud_grid.py" "$n" "${N:-400}" $MIE || echo "FAILED grid $n"
+done
+date
