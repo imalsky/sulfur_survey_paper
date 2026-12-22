@@ -358,7 +358,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **Tint floor 200 K, then 100 K.** At 200 K the WASP-39b fit sat on the floor; its likelihood is flat to 100 K [M].
   The 200 K floor did not protect the NIRSpec band from the bottom error [M]. Adopted: 100 K. Commit `92cc521`.
   Record: `extensive_methods.md` "The Tint floor".
-- **T at 1 bar in place of Tint.** Kept 13-27 % of the T-P box against 62-77 % with Tint [M]. Not adopted. Record:
+- **T at 1 bar in place of Tint.** Sampled in the first campaign's specs, whose runs were stopped before any finished.
+  Kept 13-27 % of the T-P box against 62-77 % with Tint [M]. Dropped: every survey spec since samples Tint. Record:
   VR notes "Design records" (second campaign).
 - **A floor at log10 kappa_IR -3.** Would cut the cold share to 1.6-9.4 % but has no published reason [E]. Not
   adopted: -4 (Line et al. 2013). Record: VR notes "Design records" (the chemistry bottom).
@@ -2633,29 +2634,57 @@ shown to be ours.
   survey fits MIRI from 5.0 to 10.0 um only.
 - **TrES-4b G395H, Meech et al. 2025 (Zenodo 15097695):** both spectroscopic fit files hold the planet radius under a
   prior N(0.09, 0.01) (`S5_fit_par_nrs1.epf:14`, `S5_fit_par_nrs2.epf:14`), the same line as the WASP-15b record
-  (Zenodo 14779026), while its white-light files start the radius at 0.10452 [M]. The pull on the depths is not
-  measured, so it is not shown to matter.
-- **TOI-1130b's ephemeris and level jumps:** the catalogue ephemeris (Korth et al. 2023, from the Archive's composite
-  table) puts the nearest transit 44 h from the visit centre, phase +0.45, while the visit's own light curve has it
-  at the centre (2460543.0656 BJD_TDB). The white flux also jumps in level at the two exposure boundaries (60542.515
-  and 60542.600 BMJD), near ingress and egress [M,
-  `records/reduction_checks/ephem_check/TOI-1130b_3385_o002/result.txt`]. The survey uses the measured mid-time
-  (`targets.toml`); on our reductions no step there is significant ("Steps at TOI-1130b's exposure boundaries").
-- **Cosmic-ray flags can depend on the CPU count:** the jwst jump step cuts the detector into one row slice per core,
-  and two rules act within a slice only (read in stcal 1.22.0 by an outside review). On real data it has made no
-  difference: all 14 arrays of WASP-15b NRS1's Stage 3 spectra are identical at 32 and 18 cores [M]; the jump flags
-  are bit-identical at 1 against 2-64 processes on NIRSpec and NIRCam segments of up to 742 integrations ("Four fix
-  commits") [M], and at 1 against 12 on two WASP-39b MIRI LRS segments with clipping across integrations (0 of 93,323
-  and 26,158 flagged group samples differ) [M, "MIRI pilot"]. The core count of each run is in its saved control files.
+  (Zenodo 14779026), while its white-light files start the radius at 0.10452 [M]. Refitting the record's own light
+  curves with and without the prior (emcee, 40 walkers, 4000 steps; the with-prior fit reproduces the published R100
+  depths to a mean of +0.2 +- 0.7 ppm): on TrES-4b R100 the prior makes the depths shallower by 6.4 ppm on average,
+  42 ppm at worst, at most 0.15 of a depth error; at R400 by 20 ppm on average, 55 at worst (0.19 of an error). On
+  WASP-15b the pull is -0.8 ppm on average, -2.8 at worst (0.025 of an error), because its radius already sits near
+  0.09 [M, `records/reduction_checks/other_mismatches/item1/` (`mc_*.jsonl`, `summarize.py`)]. A small, one-signed pull, not an error that matters.
+- **TOI-1130b's ephemeris and level jumps:** the 44 h is explained. The Archive's composite row (T0 2458658.74627,
+  P 4.074554 d) carries Borsato et al. 2024's osculating photodynamical period, not the mean observed period
+  4.078668 d; 0.004114 d x 462 epochs is 45.6 h, and the row predicts the transit 45.0 h before the measured
+  mid-time 2460543.0656 BJD_TDB, while Borsato's linear ephemeris predicts it 1.6 h early, within the planet's
+  TTVs of at least 2 h (Korth et al. 2023) [M, `records/reduction_checks/other_mismatches/item2/ephem.py`]. The white flux also changes level at the two
+  exposure boundaries (60542.515 and 60542.600 BMJD, 1-4 integrations from last contact and 7 min before first
+  contact) [M, `records/reduction_checks/ephem_check/TOI-1130b_3385_o002/result.txt`]. No instrumental jump is shown:
+  in MAST's x1dints the steps are within their 1500-1800 ppm errors, and on our Stage 3 light curves the steps move
+  with the baseline order and are degenerate with limb darkening (changing u from 0 to 0.5 moves the second NRS2 step
+  from -269 to +254 ppm); the largest, NRS2 at the second boundary (-92 ppm), is about 2.5 sigma [M, `records/reduction_checks/other_mismatches/item2/`].
+  The survey uses the measured mid-time (`targets.toml`); on our reductions no step there is significant ("Steps at
+  TOI-1130b's exposure boundaries").
+- **Cosmic-ray flags can depend on the CPU count:** the jwst jump step cuts the detector into one row slice per core.
+  Read in stcal 1.22.0 and tested by calling its `find_crs` on a whole array against two halves: per-pixel clipping,
+  medians and row-neighbour flags do not depend on the slicing; the one rule that can is `groups_all_set_dnu`, which
+  counts a group as unusable only when every pixel of the slice is DO_NOT_USE, and so changes the clip branch only
+  when a group is fully flagged in one slice and not another (0 differences in 4 cases without one; 2-31 differing
+  samples with 3-9 such groups in one half) [M, `records/reduction_checks/other_mismatches/item6/slice_test.py`]. Survey data do not meet that condition,
+  and on real data it has made no difference: all 14 arrays of WASP-15b NRS1's Stage 3 spectra are identical at 32
+  and 18 cores [M]; the jump flags are bit-identical at 1 against 2-64 processes on NIRSpec and NIRCam segments of up
+  to 742 integrations ("Four fix commits") [M], and at 1 against 12 on two WASP-39b MIRI LRS segments with clipping
+  across integrations (0 of 93,323 and 26,158 flagged group samples differ) [M, "MIRI pilot"]. The core count of each
+  run is in its saved control files.
 - **WASP-96b SOSS order 1 with Eureka! 1.4 alone:** +163 +- 32 ppm at 1.7-2.8 um after the offset, and a slope of
   +212 +- 34 ppm/um; refitting with the published orbit leaves it [M, `records/reduction_checks/soss_pilot/`;
-  "NIRISS SOSS with Eureka! 1.4 alone"]. The pilot pipeline is not the survey's for SOSS.
+  "NIRISS SOSS with Eureka! 1.4 alone"]. A rerun of Eureka! Stages 1-3 from raw data reproduces it (+267 ppm at
+  1.7-2.82 um against the survey's exoTEDRF products, which agree with Radica's spectrum to -5 ppm there). It is not
+  Eureka!'s extraction: a box extraction of the Stage 2 frames gives +168 to +522 ppm with every column-background
+  estimator, and one additive background, 0.203 +- 0.035 e/s per aperture pixel more than the survey subtracts, fits
+  the whole 0.86-2.82 um difference (chi2/dof 0.87), visible only in the red where the flux per column falls from
+  about 3300 to 320 e/s. Dark current, the 1/f method and the centroids are ruled out, and the out-of-transit images
+  agree to 0.3%. Not shown: why the model-scaled background variant still differs; the in-transit flux drop is 1-4%
+  larger in the Eureka! frames [M, `records/reduction_checks/other_mismatches/item3/`]. The pilot pipeline is not the survey's for SOSS.
 - **PRISM replica, Stage 5:** 5 of 12 channels of the short emcee run stopped in Eureka!'s least-squares start, when
   batman's non-linear limb-darkening model raised "convergence failure in calculation of scale factor". Channel 75
   started at ln probability 59,828 there and at 70,952 in the every-channel run, where it converged [M,
-  `records/reduction_checks/baseline_prism/s5_short_chunk03.log`, `s5_lsq_chunk03.log`, at `442aa4b`]. That Eureka!
-  hands one channel's parameters to the next is not traced in the code [I, "PRISM replica, first rung"]. The survey's
-  driver deals channels to fixed chunks, so its order repeats.
+  `records/reduction_checks/baseline_prism/s5_short_chunk03.log`, `s5_lsq_chunk03.log`, at `442aa4b`]. Eureka! does
+  hand one channel's fitted parameters to the next: `s5_fit.py` loops channels over one `params` object and
+  `Model.update` (`Model.py:354-357`) writes the fitted values into its start slot. Run on TOI-1130b NRS1, channel 5
+  starts at ln probability 12,950 alone and 15,170 after channels 3-4, and both reach the same optimum [M,
+  `records/reduction_checks/other_mismatches/item4/test/carry_test.py`]. Channel 75 failed from a fresh start. batman's `_get_fac`, used only for
+  non-analytic laws, raises for a radius ratio below about 0.0102, which an unbounded line search can reach; a
+  synthetic test did not reproduce the failure (0 of 12) [M, `records/reduction_checks/other_mismatches/item4/synth/`]. The survey uses quadratic limb
+  darkening, so it never calls `_get_fac`; its chunks and seeds are fixed, so the carried start repeats and only
+  changes where the optimizer starts.
 - **MIRI replica, light-curve fits (WASP-39b):** past 10 um every setup with a ramp is 520 to 650 ppm above the
   published Eureka! spectrum on its own light curves; about half is least squares against a posterior median, the
   rest (+265 +- 180 from unconverged chains) is not shown [M, `records/reduction_checks/baseline_miri/`]. These bins
@@ -2663,7 +2692,10 @@ shown to be ours.
   curves").
 - **Kurucz grid, WASP-80b F322W2:** interpolated coefficients give +138 ppm against MPS-ATLAS set 1, the nearest node
   +9 ppm; its 8 surrounding nodes give +9 to +393 ppm, so the cause is the grid, not the code [M,
-  `records/reduction_checks/ld_grids/review/s1_kurucz.log`]. The survey does not use Kurucz.
+  `records/reduction_checks/ld_grids/review/s1_kurucz.log`]. No node is bad (all finite and positive). The offset is
+  the Kurucz models' own limb darkening, a u2 lower by 0.03-0.04 at 2.45-3.3 um at the star's parameters, and the +9
+  ppm node is a cancellation of u1 and u2; interpolating the coarse 250 K x 0.5 dex cell adds only about 16-18 ppm
+  [M, `records/reduction_checks/other_mismatches/item5/` (`nodes.csv`, `nodes.log`)]. The survey does not use Kurucz.
 
 ## Published records on disk
 
