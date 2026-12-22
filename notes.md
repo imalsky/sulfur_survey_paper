@@ -1439,8 +1439,15 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - All 25 channels with free limb darkening (`ld_posterior.py all`, `ld_posterior_all.log`): errors wider by a
     median 1.14; median ratio 0.656 fixed, 0.753 free (passes; 0.69-0.80, one channel under 0.7); depths move by a
     median -4.6 ppm (-24.9 to +9.4).
-  - Verdict: the stated free limb darkening of their fit brings the ratio over the limit; a factor of about 1.34
-    stays unexplained, and the evidence puts it in their fit, not our data. Accepted by the maintainer on that
+  - Their Stage 1-3 settings rerun from the raw files, all 10 segments (Eureka! group-level background, a
+    background window of +-13 rows, aperture half-width 8, median threshold 10), fitted as production: the aperture
+    of 8 raises our errors by 13-15 % (ratio 0.66 to about 0.75 with fixed limb darkening; it adds correlated noise),
+    the other settings by at most 1 % [M, `records/reduction_checks/HD209458b_checks/f444w_group_background/` (`fit_glbs.log`, `run_glbs.log`)]. With their free limb darkening as
+    well the ratio would be about 0.85 [E, the two factors multiplied]; a factor of about 1.16 is left.
+  - Offset against Xue: ours sits -10.4 +- 2.5 ppm; group-level background alone moves it +6.3 +- 0.6, all their
+    settings +12.7 +- 1.0, to +2.3 +- 2.9 [M, `records/reduction_checks/HD209458b_checks/f444w_group_background/fit_glbs.log`]. Explained by their stated Stage 1-3 settings.
+  - Verdict: their stated aperture and free limb darkening bring the ratio to about 0.85; a factor of about 1.16
+    stays unexplained, and the evidence puts it in their fit, not our data. The offset is their stated settings. Accepted by the maintainer on that
     cause (`accepted_comparisons.csv`).
 - **HD 189733b F322W2 slope trace** [M, `records/reduction_checks/HD189733b_checks/f322w2_slope/`: `fitlib322.py`,
   `s1_baseline.py` to `s12_r1fixed.py`, `s4run.py`, `run_s4.sh`, `summarize.py`, `logs/`; products of `b3d73cc`].
@@ -1898,7 +1905,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: no common shift. The survey-wide means are consistent with zero once each paper's orbit and limb
     darkening are used; what remains is per visit, of both signs, at 15-20 ppm. The free detector offsets of the
     retrieval absorb a constant per detector in any case. Open per visit: HD 209458b F444W (-17 to -20 ppm against
-    an independent reduction) and WASP-39b SOSS (a faint-end additive term).
+    an independent reduction; against Xue's spectrum the -10 ppm is their stated Stage 1-3 settings, "HD 209458b F444W
+    error-ratio trace") and WASP-39b SOSS (a faint-end additive term).
   - Corrected in `survey_after_recipe.py`: WASP-107b F444W was entered as +29.0, the recipe's change; its residual is
     +44.7 (linear recipe) or -26.4 (quadratic) [M, `depth_offsets/nircam/out/w107_f444w.log`]. Superseded lines in
     the logs: in `hd209_kappa.log` the "kappa ... e-3" line is the absolute depth change (-17 ppm); in
