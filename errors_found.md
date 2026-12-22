@@ -680,4 +680,5 @@ issue trackers"; not re-read].
   the extraction box and is not explained ("WASP-96b G395H offsets" in `notes.md`). The paper's Eureka! spectrum
   agrees with its exoTEDRF one on average and does not use this clip. It does not carry the clip's bin-by-bin
   signature (correlation -0.05 and +0.05, against 0.90 and 0.86 for the exoTEDRF tables, an outside review [M]), so
-  its shallowness has another cause, not shown; an error of ours is not excluded.
+  its shallowness has another cause: its points equal ours minus a flat 110 (NRS1) and 128 ppm (NRS2), most likely a
+  shift made when plotting, which is not demonstrated (`notes.md` "WASP-96b G395H offsets").

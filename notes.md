@@ -350,11 +350,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     `pca_spike_check.log`, `pca_remove_full_*`]. An earlier rank-k reconstruction that kept k components is withdrawn.
   - Half the gap sits in two out-of-transit windows where the paper's curves fall below ours, the archive's and a
     from-raw exoTEDRF-like rerun: integrations about 38-53, which track the NIRSpec reset artifact crossing the
-    trace row by row, and 140-151 after egress, unexplained. Dropping both leaves +61 +- 26 (NRS1) and +62 +- 26 ppm
+    trace row by row, and 140-151 after egress, which the record's Stage 3 clip makes. Dropping both leaves +61 +- 26 (NRS1) and +62 +- 26 ppm
     (NRS2) from +128 and +124 [M, `gap_windows/` `ratio_masked.log`, `artifact_track.log`]. No single
     exoTEDRF Stage 1-2 step, the background level (0.004-0.04 % of the box), saturation or the baseline form moves
-    the depth more than about 11 ppm toward the paper [M]. Not demonstrated; under test: the record's header points
-    to exoTEDRF <= 2.3, whose 1/f step does not mask the reset artifact.
+    the depth more than about 11 ppm toward the paper [M].
 - **WASP-96b against the exoTEDRF table.** Failed (error ratios 1.48 and 1.59). Against the paper's Eureka! spectrum
   it passes, 0.08 and 0.39 sigma [M]. The paper's own two reductions fail against each other. An offset of 48 and 124
   ppm remained with the earlier limb darkening; traced in "WASP-96b G395H offsets". Record:
@@ -602,8 +601,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     The NRS2 figure is approximate, because the bins sit a quarter of a bin apart.
   - Their own two reductions fail our comparison against each other (error ratios 1.45 and 1.60, and 0.55 sigma
     on NRS2).
-  - One difference is unexplained: our depths are 48 ppm (NRS1) and 124 ppm (NRS2) above the exoTEDRF table. The
-    orbit accounts for -27 ppm and limb darkening for +14 ppm. The free offset per group absorbs the rest.
+  - Our depths are 48 ppm (NRS1) and 124 ppm (NRS2) above the exoTEDRF table, mostly its Stage 3 clip ("WASP-96b
+    G395H offsets"). The orbit accounts for -27 ppm and limb darkening for +14 ppm. The free offset per group absorbs
+    the rest.
 - **HAT-P-30b 3838/5, the known-answer run of the survey driver** (from raw data, driver at `298d5ff`, each
   detector fitted alone) [M, `records/reduction_checks/HAT-P-30b_checks/survey_driver/compare.json`]. The reference
   is the published Eureka! R = 100 spectrum of Claringbold et al. 2026.
@@ -1910,8 +1910,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     integrations 4.26. None passes. Each spectrum's own slope over 5.2-10 um: CASCADe -168 +- 24, TEATRO -68 +- 24,
     ours -29 +- 28 ppm/um. The two published reductions differ by about 100 ppm/um, and our ramp, chosen with no
     published answer, swings ours by about 125 ppm/um either way.
-  - Verdict: WASP-80b traced to a stated difference of choice (their GP); HAT-P-12b unexplained, since the
-    reference's method is not published. Decided by the maintainer: WASP-80b is accepted on that cause, with no GP
+  - Verdict: WASP-80b traced to a stated difference of choice (their GP); HAT-P-12b's gap is the
+    start-of-visit model, a match and not a demonstrated cause, since the reference's method is not published (below). Decided by the maintainer: WASP-80b is accepted on that cause, with no GP
     added (one method for every planet); HAT-P-12b is compared with both CASCADe and TEATRO, and is accepted if it
     passes against TEATRO (as HD 189733b F444W against Fu et al. 2024).
   - HAT-P-12b against TEATRO [M, `records/reduction_checks/miri_pass_bar_traces/hatp12b_teatro/`; reference
@@ -2373,8 +2373,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   `data/inhouse_reductions/WASP-96b/compare.json` at `fb124ad`, `orbit.json`]: offsets +72.5 and +123.0 ppm, median
   0.091 and 0.111 sigma, no bin beyond 2 sigma, error ratios 1.013 and 0.978, slopes +25 +- 147 and -24 +- 126 ppm/um,
   shortest chains 42 and 42 autocorrelation times. Against the paper's exoTEDRF table it fails as before
-  (offsets +47.9 and +124.0 ppm, median 0.333 and 0.518 sigma, error ratios 1.48 and 1.59). The offsets are
-  not explained: 72 ppm against 48 ppm in NRS1 by reference, and about 123 ppm in NRS2 against both. No tilt
+  (offsets +47.9 and +124.0 ppm, median 0.333 and 0.518 sigma, error ratios 1.48 and 1.59). The offsets, 72
+  ppm against 48 ppm in NRS1 by reference and about 123 ppm in NRS2 against both, are traced in "WASP-96b G395H offsets". No tilt
   event is listed and none is fitted; the largest unlisted step is 3.4 and 3.6 sigma in the white-light
   residuals (limit 10) and 2.6 and 5.0 sigma in the trace screen (limit 8).
 - **WASP-94Ab (G395H, 3154/1) from raw data at Stage 3 revision 4, earlier limb darkening: pass**
@@ -3718,8 +3718,7 @@ transfer, sampled everywhere, or other.
 - Driver behind methods.md (column test, ramp, crossing). Column rule fixed (S4.ecf 7/21 [M]); ramp and
   crossings: coded (ramp by white-light BIC, `spot_windows`).
 - Pass bar ignores shared photons; WASP-166b 38-42 ppm and WASP-96b offsets unexplained. REAL: the WASP-166b
-  offset is now split ("WASP-166b offset ladder"); the rest is open, todo.md item 10 and "Mismatches
-  not shown to be errors".
+  offset is now split ("WASP-166b offset ladder"), and most of WASP-96b's is traced ("WASP-96b G395H offsets").
 - Orbit, limb-darkening, tilt-interval and covariance errors; S/H up to 30,000 x solar; UV, limb and mass
   sensitivity. REAL and open: todo.md item 12.
 - "Sample fixed before any sulfur result" conflicts with the pilots and later additions. REAL, and still true
