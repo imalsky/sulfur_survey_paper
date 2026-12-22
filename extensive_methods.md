@@ -1663,11 +1663,11 @@ Every planet is fitted with the same model. Its parameters and priors are:
   rule. Our light curves prefer our coefficients over
   the references' where tested, but want a small drift from them on cool hosts (`notes.md` "Limb-darkening drift") [M]. F444W is mixed; near the SO2 band at 4.05 um
   its tilts are at most 13 ppm across 0.1 um [M].
-- The mass is sampled, with a normal prior at the most precise published value and its error (decided; the
-  fits run so far fixed it). A mass 1 sigma higher in the
-  radiative transfer, with the chemistry held, moves the model's CO2 band by 131 ppm (3.9 sigma) and SO2 by
+- The mass is sampled, with a normal prior at the most precise published value and its error (decided). A mass 1 sigma
+  higher in the radiative transfer, with the chemistry held, moves the model's CO2 band by 131 ppm (3.9 sigma) and SO2 by
   15 ppm (0.5 sigma) on WASP-39b [M, vulcan-retrieval
-  notes]. The shift of a fitted posterior is not measured.
+  notes]. On five finished runs, cutting the posterior to the published mass moves S/O by at most 0.14 sigma
+  (`notes.md` "Clouds, mass and extreme sulfur in the finished runs"); WASP-39b waits for its final run.
   - What published retrievals do: of 43 JWST papers with a free retrieval, 22 fix the mass in every code (10
     say so; for 12 it is implied by a prior table with no mass or gravity), 14 sample the mass or gravity in
     at least one code, and 7 do not say [M, `records/retrieval_method_checks/mass_treatment/`:
@@ -2203,8 +2203,7 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
   - Host: young (under 195 Myr), TESS rotation 3.15 d, X-rays saturated; Bell et al. 2023 quote about 3 % spot
     cover [I]. Triantafillides et al.'s nominal fit probably has no spot term (8 free parameters in the text, 10 in
     Table 2) [I].
-  - Mie material: MgSiO3 by default, the paper fitting a grey cloud only [M, `planets.py`]; extensive_methods.md
-    "Clouds" omits WASP-80b.
+  - Mie material: MgSiO3 by default, the paper fitting a grey cloud only [M, `planets.py`].
 - **GJ 3470b**
   - Beatty et al. 2024: the published tables are the Pegasus reduction, their fiducial; their Eureka! and tshirt
     spectra agree with it (chi-square per degree of freedom 0.13 and 0.21) and are not tabulated [I].

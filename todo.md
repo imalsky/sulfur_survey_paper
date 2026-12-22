@@ -22,16 +22,18 @@ None open. Every small decision taken while unattended has been reviewed and con
    The maintainer decided it must be explained, not accepted: trace the gap to a demonstrated cause. With it,
    compare every in-house visit with its published spectrum (offset, slope, scatter) and explain each significant
    difference, ranked by its effect on C/O, S/O and metallicity. No author is contacted.
-12. **The review's should-fix list** (`notes.md` "Outside reviews"): the S/H corner, UV and mass sensitivity,
-    S/O without the Mie cloud, the audits' extra pass-bar checks. Orbit and limb darkening are settled
-    (`extensive_methods.md`, limb-darkening grid systematic; `notes.md` "Robustness of every fitted spectrum").
+12. **The review's should-fix list** (`notes.md` "Outside reviews"). Settled on the finished runs: the S/H corner, UV and
+    mass sensitivity (`notes.md` "Starspots and stellar UV", "Clouds, mass and extreme sulfur in the finished runs"),
+    orbit, limb darkening and the pass-bar checks. Open: all of these on the runs not finished, UV on WASP-39b,
+    GJ 3470b's UV file, and S/O without the Mie cloud on the MIRI planets.
 13. **The full suite:** one planet at a time, each its own job on one GPU (16 h governor + 8 h, resumed until
     finished), read before the next starts, HD 189733b first as the end-to-end test of the final path; a code fix
     after it lands before the next planet, and no checkout changes while a planet runs or waits to resume. A result is copied only when
     finished, n_eff >= 3000 and the cold check (with its second solve of lost rows) done with no warning (the
     governor can exit 0 unfinished). Hard planets need a chained job. Read the sampled mass's cost from the runs.
-23. **Cloud slope prior (0-6) cuts off WASP-96b's posterior:** decide on a rerun with the slope up to 12. When WASP-39b, WASP-107b,
-    WASP-166b, HAT-P-12b and TOI-1130b finish, run the same reweighting check; rerun only those that pile up at 6.
+23. **Cloud slope prior (0-6) cuts off WASP-96b's posterior:** decide on a rerun with the slope up to 12. No other finished run piles up at 6
+    (`notes.md` "Clouds, mass and extreme sulfur in the finished runs"). When WASP-39b, WASP-107b, HAT-P-12b and the
+    others finish, run the same reweighting check; rerun only those that pile up at 6.
 22. **Later, not to be built yet: average over radius and cloud after each chemistry solve.** The likelihood would
     integrate the radius and the two power-law cloud numbers on a grid of spectra per solved column, so the sampler
     has 9 dimensions in place of 12.

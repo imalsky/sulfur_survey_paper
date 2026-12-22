@@ -456,7 +456,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Verdict: WORKED as a measure of size. By the reviewer's criterion the fixed mass fails on WASP-39b and
     passes on HD 189733b. Decided: the mass is sampled for every planet in the sample, with a normal prior at the
     published value and error. The code now does this in the chemistry and the radiative transfer
-    (vulcan-retrieval `9f0cad4`, reviewed; its notes "Design records"), and six specs are rebuilt with it.
+    (vulcan-retrieval `9f0cad4`, reviewed; its notes "Design records"), and all 15 specs sample it.
     The review of the test is in "Outside reviews: retrieval".
 
 - **How far a limb-darkening slope moves the composition (WASP-15b).** The finished WASP-15b posterior (G395H,
@@ -586,7 +586,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   quote solar only and 11 use a measured host C/O or C and O; none normalises sulfur to a measured host sulfur [I].
   Host sulfur exists for about 9 of the 15 hosts checked (the 13 of the sample and the two removed), and
   sources differ by up to 0.55 dex in [S/H] - [O/H], more than
-  the 0.20 dex error on WASP-39b's S/O [M]. Not decided. Record: `records/planet_parameters/host_abundances/`.
+  the 0.20 dex error on WASP-39b's S/O [M]. Decided: solar references. Record: `records/planet_parameters/host_abundances/`.
 
 ## Retrieval: proposals not adopted and runs decided against
 
@@ -3854,7 +3854,8 @@ transfer, sampled everywhere, or other.
   missing modes is not planned.
 - extensive_methods.md claimed at most 10 ppm bottom error above 300 K against 398-628 ppm. REAL and fixed:
   `24eec2b`; the cold corner at 100 K is unmeasured (notes.md: a cold-corner test decided against).
-- S/O contrast is not recoverability; classes set after the fits. REAL and open: todo.md item 11.
+- S/O contrast is not recoverability; classes set after the fits. SETTLED: no classes; S/O is
+  reported as its posterior.
 - Driver behind methods.md (column test, ramp, crossing). Column rule fixed (S4.ecf 7/21 [M]); ramp and
   crossings: coded (ramp by white-light BIC, `spot_windows`).
 - Pass bar ignores shared photons; WASP-166b 38-42 ppm and WASP-96b offsets unexplained. REAL: the WASP-166b
@@ -3959,15 +3960,15 @@ Both say the inputs are ready and the run is not, until the items below are clos
 - Let Kzz vary with pressure. SETTLED: Kzz stays constant with height, stated as a limitation with its two
   sources (`methods.md` "Limitations to state in the paper").
 - Do not fix the mass, least of all where it is poorly known. Published retrievals are split (22 fix, 14
-  sample, of 43); the mass stays fixed, decided by the maintainer ("Retrieval: model and priors"). The
+  sample, of 43); the mass was first kept fixed ("Retrieval: model and priors"). The
   reviewer later gave a test: sample the mass, with a Gaussian prior, if its error moves the spectrum as
   much as the retrieved chemical and thermal uncertainties do, judged with forward models and Fisher
   information. The test is run ("Mass sensitivity test"): by that criterion the fixed mass fails on WASP-39b
-  and passes on HD 189733b. DECIDED: sampled for every planet, one rule (`todo.md`). Mass
+  and passes on HD 189733b. DECIDED: sampled for every planet, one rule. Mass
   errors of the 13: WASP-39b 10.7 %, HAT-P-26b 11.9 %, NGTS-2b 16.9 %, the other ten 1.3 to 6.3 % [M,
   `records/planet_parameters/mass_most_precise.csv`].
 - 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.
-- Test the effect of spots in the retrievals. SETTLED: not explored; planets whose own JWST analysis prefers
+- Test the effect of spots in the retrievals. Open again: being tested ("Starspots and stellar UV"). Planets whose own JWST analysis prefers
   spots are dropped instead (`methods.md` "Starspots").
 - Doubt about the stellar UV rule as a whole. SETTLED: the rule stays as it is (decided by the maintainer).
   The reviewer later named two options: the MUSCLES spectrum where the host has one and the nearest MUSCLES
