@@ -1495,10 +1495,13 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     0.852-0.855, offset -19 +- 10 ppm. Error conventions (half width, larger side, standard deviation, both sides in
     quadrature) and a quadratic baseline do not give the last factor 1.17. Their channel scatter equals ours, so it is in
     their error bars. Missing: their Stage 5 fit tables.
-  - Offset against Maguire et al. 2026 (Zenodo 22896242), -20.0 +- 5.0 ppm: demonstrated as their background window. Moving
-    ours from beyond 15 rows to their stated 8 moves F444W by +35 +- 2 ppm; the F322W2 shift, predicted beforehand as +23
+  - Offset against Maguire et al. 2026 (Zenodo 22896242), -20.0 +- 5.0 ppm: their background window is enough to make
+    it. Moving ours from beyond 15 rows (F322W2 14) to their stated 8 moves F444W by +35 +- 2 ppm; the F322W2 shift, predicted beforehand as +23
     (+15 to +30), came out +26.7 +- 2.4. With all their stated Stage 3 settings +8.3 +- 1.1 (F444W) and -8.8 +- 1.5 ppm
-    (F322W2) are left, not traced [M, the same folder].
+    (F322W2) are left, not traced (their calibration context 1364 not run; jump threshold 10 changes nothing); on F322W2 the
+    window alone overshoots, -13 to +14, so the mechanism is shown and the attribution is not complete [M, the same folder;
+    `records/reduction_checks/cause_reviews/review_nircam_round4.txt`]. The star's wings still dim at 16-21 rows, so the wider window is the safer one; which depth is
+    nearer the truth is not measured.
   - Verdict: their stated aperture and free limb darkening bring the ratio to about 0.85; a factor of about 1.17
     stays unexplained, and the evidence puts it in their fit, not our data. Accepted by the maintainer on that
     cause (`accepted_comparisons.csv`).
@@ -1510,6 +1513,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The spectrum moves smoothly: mean -11 to +9 ppm, slope -4 to +27 +- 18 ppm/um, bin to bin 2-3 ppm.
   - It takes no transit signal: a 1 % transit injected into HD 209458b's frames comes back to 0.2 ppm; the
     transit-shaped part over the three visits is +0.1 +- 10.1 ppm.
+  - Limits (outside review, `records/reduction_checks/cause_reviews/review_nircam_round4.txt`): the injection dimmed the whole frame, so it does not show how real
+    scattered starlight in the unlit columns would behave, though none is seen there; box extraction only; a common
+    transit-shaped bias under about 10 ppm is not excluded. To do before adopting it: optimal extraction and a
+    wavelength-dependent injection.
   - Not tested: GJ 3470b and WASP-107b (no Stage 2 products on disk). Production is unchanged; adopting it is the
     maintainer's decision.
 - **HD 189733b F322W2 slope trace** [M, `records/reduction_checks/HD189733b_checks/f322w2_slope/`: `fitlib322.py`,
@@ -1533,14 +1540,17 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - A break at 3.05 um is significant against a constant (global p 0.0013 over 28 breaks) but not against a straight
     line (p 0.48), so it is "a slope or a step" (outside review, `records/reduction_checks/cause_reviews/review_nircam_round3.txt`).
   - SPARTA run end to end from the raw files (commit 5254ab5, the last before the paper; `X_MIN` 4, because the
-    coded 50 cannot fill Zhang's bluest bin) with the paper's stated fit reproduces Zhang's table [M,
+    coded 50 cannot fill Zhang's bluest bin) with the paper's stated fit comes much closer to Zhang's table [M,
     `records/reduction_checks/paper_differences/hd189733b/`]: slope left +19.9 ppm/um, step +15.6 ppm, rms 13.3 ppm, against +35.7, +41.8 and 27.8
     for our products through the same fit. Split of the step: their calibrated images -8 +- 5, their background and row 1/f
     subtraction about -5 to -9, our test chain against production -12 +- 5, their extraction +1 +- 15; no single stage passes about 2
     sigma. Emulating single steps on our own images (two-pass ramp fit, reference files, row subtraction, windows) moves it
     by 5 at most. SPARTA's own coded fit gives errors 2.3-2.6 times the published ones, so it did not make the table.
-  - Verdict: explained as the sum of small differences between the two pipelines, on top of 21 ppm/um from stated fit
-    choices; no error shown on either side. Accepted on agreement with Fu et al. 2024 by the F444W precedent
+    An outside review (`records/reduction_checks/cause_reviews/review_nircam_round4.txt`) confirms the numbers: every bin agrees within its error, a coherent remainder
+    survives (slope 3.1 and step 4.0 on bin scatter, 16 and 14 on the independent errors), and with `X_MIN` at the coded
+    50 the first bin moves by +91 ppm and the remainder falls to +13.8, +12.1 and 18.6.
+  - Verdict: more than half of what the fit choices leave comes from running their pipeline instead of ours, spread over
+    several small steps; the last +14 to +20 ppm/um is not traced. No error shown on either side. Accepted on agreement with Fu et al. 2024 by the F444W precedent
     (`accepted_comparisons.csv`; confirmed by the maintainer). No error found in Zhang's record.
 - **HD 189733b F444W slope trace** [M, `records/reduction_checks/HD189733b_checks/f444w_slope/`: `fitlib.py`,
   `s1_baseline.py` to `s9_bg.py`, `s4run.py`, `run_s4.sh`, `logs/`]. The pass bar's only failure against Zhang et

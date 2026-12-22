@@ -1,0 +1,28 @@
+## A. HD 189733b — reproduction overstated
+
+**+19.89, +15.60, 13.27 versus +35.72, +41.78, 27.84 — supported.** I recomputed slope (ppm/µm), step and mean-subtracted RMS (ppm) from all 31 bins. SPARTA’s mean offset is −17.12 ppm, giving an absolute RMS of 21.66 ppm. All 31 differences lie within quadrature-combined individual errors. `item1/sparta_run/score_bins_sparta.csv:2–32`, `item1/fit322.py:32–39`.
+
+**A coherent remainder survives.** Resampling wavelength bins gives slope +19.9 ± 3.1 and step +15.6 ± 4.0. These are conditional uncertainties. Independent published-plus-fit errors instead give ±16.4 and ±13.9. Shared observations make neither the definitive significance test. I would say “substantially closer,” with residual systematics unresolved. The sum-of-small-differences explanation remains unproven.
+
+The two-pass extraction ran, but the spectral fit approximates Zhang’s MCMC using least squares, our transit epoch, and no production x centroid. `item1/sparta_run/lane.sh:14–24`, `item1/score_sparta.py:32–43,82–91`, `zhang25_hd189.txt:245–258,313–320`.
+
+- **X_MIN — consequential.** Restoring 50 in the saved unfiltered spectra and repeating rejection, cleaning and fitting leaves five first-bin columns instead of 51. That depth changes +91.1 ppm, slope becomes +13.8, step +12.1, RMS 18.6. `sparta_run/code_post/constants.py:103–107`, `gather_and_filter.py:51–66,100–107`.
+- **Shim and crop — probably harmless, unverified.** Same exponential expression, background computed before cropping, extraction rows retained and recentered. Float32 conversion and spline boundaries prevent claiming numerical identity. `code_cal/numexpr.py:8–13`, `calibrate.py:151–152`, `remove_bkd.py:77–97`, `code_post/constants.py:128–132`.
+
+## B. HD 209458b — mechanism supported, attribution overstated
+
+**+34.59 ± 2.03 and +26.71 ± 2.35 ppm — supported.** F322W2 starts at **14**, not 15. Scaling predicts +23.4, inside the stated range. I cannot independently establish when the prediction was recorded. `item2/logs/c_bg8.log:1–3`, `f322_pair.log:201–205`, `s3_322_ctrl322.log:10`.
+
+F444W’s controlled comparison goes **−27.06 → +7.52**. The −19.99 control uses different batching. F322W2 goes **−12.88 → +13.83**, weakening attribution of the original discrepancy while confirming window sensitivity. `logs/s3_ctrl.log:12`, `s3_ctrl1.log:12`, `j10_pair.log:201–207`.
+
+**+8.34 ± 1.10 and −8.80 ± 1.49** are reproducible using Stage 3 spectra. “All settings” is incorrect. Jump 10 gives +8.64, and the calibration context remains 1535 versus 1364. `scripts/env.sh:2`, `maguire26_hd209.txt:156–182`.
+
+**Prefer our wider exclusion.** My raw last-minus-first-group regressions detect dimming even 16–21 rows out, F444W 0.50 ± 0.07 DN/pixel and F322W2 approximately 0.38 ± 0.03 relative to distant rows. Both windows contain stellar wings. Proportionally dimming wings cancel upon normalization. The narrower window produces relatively deeper depths by the measured amounts, but absolute bias remains unidentified. `scripts/s12_split.py:68`, `logs/s3_ctrl.log:24–30`.
+
+## C. Row subtraction — promising, injection overstated
+
+**White reductions 36.6%, 36.5%, 32.4%. Median-bin reductions 15.6%, 14.5%, 12.1%. Combined +0.15 ± 10.11 ppm — supported.** `item1/logs/item4_hd189_f322w2.log:35–53`, `item4_hd189_f444w.log:25–43`, `item4_hd209.log:30–51`.
+
+**9,996.17 versus 9,996.35 ppm recovered.** The +0.178 ppm is differential. The injection scales the entire median image, including unrelated background. My raw reference-column checks find no significant transit-shaped spatial excess. The experiment cannot establish realistic scattered-light loss. `process_cal444.py:101–114,124–136`, `item4_rowstep.py:153–158`.
+
+**Recommend testing adoption** with production optimal extraction and wavelength-dependent injections. The three box-extraction tests establish substantial noise improvement, with roughly 10 ppm remaining sensitivity to common transit-shaped bias.
