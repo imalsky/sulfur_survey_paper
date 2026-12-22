@@ -1640,6 +1640,13 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     0.852-0.855, offset -19 +- 10 ppm. Error conventions (half width, larger side, standard deviation, both sides in
     quadrature) and a quadratic baseline do not give the last factor 1.17. Its cause is OPEN: Xue et al.'s channel scatter
     is not in their record. Missing: their light curves and Stage 5 fit tables.
+  - Their SPARTA column has no gap of its own [M, `records/reduction_checks/paper_differences/hd209458b/sparta/`]. SPARTA at its
+    last commit before the paper, run from the raw files, gives 0.94 of their SPARTA errors with the fit the paper
+    states and 0.989 (16-84 %: 0.93-1.06) with SPARTA's own fitter, which adds a ramp and position terms. So most of the factor 1.17,
+    about 1.10, is in their Eureka! column alone: it is 1.115 of their SPARTA column, where our two pipelines give 1.01.
+    SPARTA's error formula is not the cause: scaling the errors by 1.37 moves the depth errors by at most 2 %. Against it: their stated
+    scatter factors, 1.0-1.35, are matched by none of our fits (1.41-1.78). OPEN for the Eureka! column: their
+    light curves, chains and control files are not public.
   - Offset against Maguire et al. 2026 (Zenodo 22896242), -20.0 +- 5.0 ppm: their background window is enough to make
     it. Moving ours from beyond 15 rows (F322W2 14) to their stated 8 moves F444W by +35 +- 2 ppm; the F322W2 shift, predicted beforehand as +23
     (+15 to +30), came out +26.7 +- 2.4. With all their stated Stage 3 settings +8.3 +- 1.1 (F444W) and -8.8 +- 1.5 ppm
@@ -2151,8 +2158,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     WASP-96b NIRSpec, WASP-166b SOSS, WASP-15b NRS1, HAT-P-1b NRS2 (one marginal trim), NGTS-2b NRS1, GJ 3470b
     F444W. Sensitive to a start trim or baseline at 0.38-0.69 errors, scatter-like: HAT-P-26b NRS1, TOI-1130b NRS2,
     WASP-166b G395M, NGTS-2b NRS2.
-  - The retrieval copies of the NIRCam spectra carry the same depths as the science files (to 1e-10) but per-bin
-    errors that differ by up to 13 % (mean about 1.0); not traced. SOSS copies carry the mean of the two errors.
+  - The retrieval copies carry the same depths as the science files (to 1e-10) and the mean of their lower and
+    upper errors (to 1e-9), so a copy's error differs from either one by up to 13 %.
   - Verdict: WORKED. No choice of ours that the data accept changes a spectrum beyond its errors except the
     limb-darkening grid on cool hosts, which the survey fixes to MPS-ATLAS set 1 for every planet. What that grid
     choice does to the composition is in "How far a limb-darkening slope moves the composition (WASP-15b)".
