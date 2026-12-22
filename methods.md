@@ -194,6 +194,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   held over its own interval: the driver repairs Eureka!'s band, which runs to the next bin's lower edge, and
   ExoTiC-LD's integration, which stops at the band's first and last throughput sample and model row. A bin with
   no model row within 0.025 um of its centre is refused.
+- The choice of stellar grid is a quoted systematic, not fitted: each finished posterior is reweighted with its
+  visits' Stagger-or-Kurucz-minus-ours depths (decided by the maintainer).
 - Binned light curves are clipped at 5 sigma, for every visit.
 - Bad detector columns are masked before binning by one automatic rule, never by hand: Eureka!'s column test
   (7 sigma, box of 21), plus each column that holds a permanently flagged pixel within one row of the trace, and

@@ -940,6 +940,18 @@ measured; the HAT-P-30b file has 10).
   - A bin that is less than half covered is dropped.
 - Limb darkening is fixed, from the MPS-ATLAS set 1 stellar models (decided). The driver runs this rule; the
   visits reduced before it are refitted with it ("Results so far").
+  - The grid choice is quoted as a systematic per planet, not fitted (decided by the maintainer). It is the one
+    reduction choice the data accept that moves a spectrum beyond its errors, and it is largest on the cool
+    hosts: Stagger or Kurucz minus MPS-ATLAS set 1 gives WASP-107b -78 (NRS2), -52 (NRS1), -46 ppm/um (SOSS),
+    WASP-80b -55 (F322W2), HAT-P-12b -31 (SOSS); HAT-P-30b, a hot host, +28 [M, `notes.md` "Robustness of every
+    fitted spectrum to our own choices"]. On the cool hosts the sign is shared, so if those grids are right our
+    C/O reads slightly high and O/H slightly low on all of them, which matters for population claims [I, from the
+    WASP-15b map]. On WASP-15b a slope moves O/H and C/O by about 0.008 sigma per ppm/um, in opposite directions,
+    and S/O by at most 0.08 sigma [M, `notes.md` "How far a limb-darkening slope moves the composition
+    (WASP-15b)"]. The systematic is computed after each run by reweighting the finished posterior with that
+    visit's measured grid-minus-ours depths, about one GPU-hour a planet. Rejected: fitting several grids (doubles
+    a planet's GPU time) and a free slope per detector (more sampler time, and it can absorb a real molecular
+    slope). GJ 3470 has no other grid with a node near the star, so its grid systematic cannot be measured.
   - Stagger has no node within 140 K of TOI-1130 or 357 K of WASP-80, and none above [M/H] 0. MPS-ATLAS sets 1
     and 2 have a node near every host [M, `notes.md` "Limb-darkening grid"].
   - The grid is interpolated to each host (decided by the maintainer). Eureka! 1.4 calls ExoTiC-LD with no
@@ -1235,8 +1247,8 @@ measured; the HAT-P-30b file has 10).
 
 ### Results so far
 
-- Ten G395 visits are through the driver at Stage 1-3 revision 4 with the MPS-ATLAS limb darkening. Nine are
-  accepted: seven pass the bar, and WASP-166b (G395M) and HAT-P-30b NRS2 fail only the slope check, each slope
+- Of the first ten G395 visits through the driver at Stage 1-3 revision 4 with the MPS-ATLAS limb darkening, nine
+  are accepted: seven pass the bar, and WASP-166b (G395M) and HAT-P-30b NRS2 fail only the slope check, each slope
   assigned to stated choices and accepted (`data/inhouse_reductions/accepted_comparisons.csv`). WASP-94Ab, out
   of the sample, stopped at the chain floor [M, each `data/inhouse_reductions/<Planet>/compare.json`].
 - NIRCam visits accepted on a traced cause (decided): WASP-80b F444W (slope 1.9 scaled errors against the paper's
@@ -1261,7 +1273,8 @@ measured; the HAT-P-30b file has 10).
 Every planet is fitted with the same model. Its parameters and priors are:
 
 1. **Metallicity:** 0.1-300 x solar, log-uniform. This leaves room for Neptune-mass planets.
-2. **C/O:** 0.025-0.70, uniform. The prior shape is from Ahrer et al. 2026, and the edges are ours.
+2. **C/O:** 0.025-1.20, uniform. The prior shape is from Ahrer et al. 2026, and the edges are ours. Above 1 the
+   chemistry is gas-phase only, with no graphite.
 3. **S/O:** 0.01-100 x solar, log-uniform. It is the science target.
 4. **Kzz:** constant with height, 1e7-1e12 cm^2/s, log-uniform.
 5. **Guillot Tirr:** 0.4-1.4 x sqrt(2) Teq, because 1D limb fits run cooler than Teq. There is no reweighting.
@@ -1283,14 +1296,15 @@ Every planet is fitted with the same model. Its parameters and priors are:
     Kzz. On `wasp39b_all`, 7.1 % of warm draws ran to the 10000 cap [M, vulcan-retrieval notes "Design records",
     the chemistry bottom].
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar. It uses correlated-k opacity on ExoMolOP
-  tables for 15 molecules: H2O, CO2, CO, CH4, SO2, HCN, C2H2, H2S, NH3, OCS, SH, SO, H2CO, CS and CS2 [M,
+  tables for 16 molecules: H2O, CO2, CO, CH4, SO2, HCN, C2H2, C2H4, H2S, NH3, OCS, SH, SO, H2CO, CS and CS2 [M,
   `code/retrieval_spec_builder/spec_template.yaml`; all 15 specs in vulcan-retrieval `runs/survey/`].
   - H2CO and CS were added for every planet after a leave-one-out screen on six planets (the gate then was
     min(5 ppm, 0.1 sigma) per bin): H2CO reached 6.39 ppm on WASP-107b and CS 3.18 ppm on HD 189733b [M,
     vulcan-retrieval notes "Design records", absorber screen].
   - The gate is now a flat 10 ppm per bin (decided by the maintainer). On the 15 final specs no left-out species
     reaches it: the largest are NS 5.46 ppm on HAT-P-12b and CN 4.66 ppm on WASP-107b, one bin each [M,
-    `notes.md` "Pre-final review of the whole survey"].
+    `notes.md` "Pre-final review of the whole survey"]. That screen drew C/O up to 0.70, before the prior was
+    widened to 1.20 and C2H4 was added.
   - CS2 is in every fit (decided by the maintainer), because the WASP-80b paper detects it at 4.6 and 6.5 um
     (ln B 17.89, arXiv:2604.13168) and one absorber list serves every planet. Its table (vulcan-retrieval
     `data/exomolop/CS2.ktable.h5`) is built from HITRAN lines, the same source the paper used; no hot line list
@@ -1379,7 +1393,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - Any other host uses the MUSCLES star nearest in Teff, scaled to sigma Teff^4 with a blackbody tail.
 - The published composites are not used, because they are proxies too: Tsai et al. 2023 for WASP-39, and Moses
   et al. 2011 for HD 189733 (eps Eri's UV with solar/10 above).
-- All 15 hosts checked (the 13 of the sample, WASP-94A and Kepler-12) obey the rule, and the 13 UV files
+- All 15 hosts checked (the 13 of the sample, WASP-94A and Kepler-12) obey the rule, and the 15 UV files
   built are identical to the rule's output
   [M, `records/planet_parameters/uv_check.log`].
 - The proxies are within 220 K of the host. The largest gaps are HAT-P-30 (220 K) and WASP-15 (216 K), which use
@@ -1406,8 +1420,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - The final runs stop at 3000 effective samples (the maintainer decided). It is the lowest value inside the
   range of published retrievals: 142 published MultiNest posteriors hold 2671-17157 equal-weight samples,
   median 3526 for equilibrium chemistry and 7364 for free chemistry [M, vulcan-retrieval notes "Sampler"]. The
-  sampling error on a 1 sigma bound is then about 0.03 sigma and on a 2 sigma bound about 0.05 sigma [E]. The
-  interim specs, built on published spectra, state 5000.
+  sampling error on a 1 sigma bound is then about 0.03 sigma and on a 2 sigma bound about 0.05 sigma [E].
 - The sampler is nautilus with 1000 live points (its default is 2000). There are no repeat seeds.
   - In 40 known-answer runs, a separate peak narrower than about 1 % of a prior's width was missed at 1000,
     2000 and 3000 live points alike [M]. The paper states this limit.
@@ -1556,7 +1569,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The chi-square difference depends strongly on the state: for WASP-39b, 0.1 against 1 x gave 16.4 at one
     state and 2.6 at another.
   - HAT-P-26b, Kepler-12b and WASP-127b did not certify at the prior midpoint.
-  - This test is therefore not a condition for running a planet. S/O is classified after the runs.
+  - This test is therefore not a condition for running a planet.
 - **Numerics.**
   - Every likelihood entry comes from a chemistry solve that VULCAN certifies as converged at the stated rtol
     and step cap.
@@ -1567,7 +1580,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
     vulcan-retrieval notes "Design records"]. 100 against 150 layers moves the binned depth by at most 8.94 ppm
     (HAT-P-26b). A model top one decade higher moves it by at most 19.44 ppm (WASP-39b).
   - The leave-one-out absorber screen ran on six planets and added H2CO and CS, then on all 15 final specs over
-    the full band, with C2H4: all pass the 10 ppm gate ("Chemistry, radiative transfer, temperature").
+    the full band at C/O up to 0.70, with C2H4 (since added to every fit): all pass the 10 ppm gate
+    ("Chemistry, radiative transfer, temperature").
   - The RT test to 12 um has not been run. There are no S/O injection runs (decided by the maintainer).
 
 ## Reporting
@@ -1651,8 +1665,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
       error, the largest of the sample [I, vulcan-retrieval notes "Physics assumptions and limitations"].
     - The chemistry holds its radius near 1 bar and the radiative transfer holds the sampled reference
       radius, so the two gravities agree in GM, not at every pressure. The size of this is not measured.
-    - Six specs are rebuilt with the sampled mass: HAT-P-12b, HAT-P-26b, NGTS-2b, TOI-1130b, WASP-15b and
-      WASP-96b. The others are rebuilt when their spectra are accepted (`todo.md`).
+    - All 15 specs sample the mass.
   - The fit mass against other sources: the Archive composite differs by 4.1 of our sigma for HAT-P-30b, 3.1
     for HD 209458b and 2.7 for WASP-15b, and by at most 1.1 when both errors are combined [M,
     `mass_sources.csv`].
@@ -2237,7 +2250,7 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
   (Delta ln Z > 2) on several [I].
 - **Solar reference in the retrieval code** [I, vulcan-retrieval code as read by the old page]: Lodders 2020 log
   eps C 8.47, N 7.85, O 8.73, S 7.15; every case starts at 10 x solar; C/O = 0.549 e^c_o; S/O x solar = e^s_o.
-  The cases' own baseline C/O is 0.00295/0.00537, so the C/O prior's edges are 0.02502-0.70044, not
-  0.025-0.700 (0.06 %), and their rounded S/H and O/H put the solar S/O at 0.998263 of Lodders' ratio
+  The cases' own baseline C/O is 0.00295/0.00537, so the C/O prior's edges are 0.02502-1.20076, not
+  0.025-1.200 (0.06 %), and their rounded S/H and O/H put the solar S/O at 0.998263 of Lodders' ratio
   (0.17 %, the same for every planet) [M, the built specs].
   WASP-39b interim 1 sigma half-widths: S/O 0.20, O/H 0.10, C/O 0.12 dex [I].
