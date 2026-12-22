@@ -1610,9 +1610,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     written. A "largest" value is the bin with the largest change in ppm, with that bin's change in err.
   - Light curves at the record's 28 bins, on the record's wavelength map (`logs/compare_lc_rec.log`): rms
     difference per point 749 ppm (0.30 err) in 5-10 um, 2369 ppm (0.24 err) in 10-12 um, 172 ppm (0.30 err) in
-    white light. Our point errors are 12 % smaller (white 21 %) at the same gain: explained. The record's released errors are the
-    photon errors times its fitted `scatter_mult`, so its own residuals give chi2/N of 0.995 in the channels and 0.992
-    in white; raw errors rebuilt from its Stage 2 file are lower by the same 1.12-1.14 [M,
+    white light. Our point errors are 12 % smaller (white 21 %) at the same gain: explained by rescaling. Eureka!
+    0.9 writes the photon errors times the fitted `scatter_mult`, and the record's own residuals give chi2/N of 0.995 in
+    the channels and 0.992 in white; raw errors rebuilt from 200 integrations of its Stage 2 file are lower by
+    1.11-1.14, though per channel the match is loose (correlation 0.7) [M,
     `records/reduction_checks/paper_differences/wasp39b_miri_errors/`].
   - Depths, 5-10 um, 20 bins:
     - ours against the record's light curves, both through the same fit (`logs/fit_noyp_vs_reffit2.log`):
@@ -1796,7 +1797,13 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Refit on the rebuilt grid (products `34d272c`): median 0.515, 2 of 34 beyond 2 sigma, ratio 0.81, slope 0.54,
     offset -140 ppm. Fails the median and the 2-sigma fraction; accepted by the maintainer on the traced cause
     (`accepted_comparisons.csv`).
-  - Verdict: PARTLY EXPLAINED (Stage 1 choices of the paper; a +37 ppm/um tilt open with all of them).
+  - The +37 +- 15 ppm/um tilt (2.5 sigma) [M, `records/reduction_checks/paper_differences/wasp107b_miri/`]: the four
+    published columns of this visit differ from each other by 2 to 43 ppm/um, and ours minus CASCADe is +7 +- 14, TEATRO +34
+    +- 14, Welbanks -3 +- 15. It follows the custom linearity file: kept only at rows 305 and up it leaves +12 +- 12. jwst 1.8.5
+    (-4 +- 9) and gain 3.1 (+0.2) are excluded. The file we have is Welbanks et al.'s release; the one Dyrek et al. used is not
+    public, so this is a match.
+  - Verdict: PARTLY EXPLAINED (Stage 1 choices of the paper); the tilt is no larger than the spread of the published
+    reductions.
 - **MIRI pass-bar traces: HD 209458b** [M, `records/reduction_checks/miri_pass_bar_traces/hd209458b/`
   (`lsq.py`, `cut_scan.log`, `bin692.log`, `rows_692.log`); least-squares refits of our Stage 4 light curves, which
   reproduce the production emcee depths to 0.78 ppm rms and errors to 1.002; refit on `4aad63e`].
@@ -1974,6 +1981,15 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     um), so a detector offset does not absorb it; it is a stated choice of theirs, not ours to copy. After both the
     quartiles are -38.6, -4.7, +14.0 and +17.3 ppm and the slope is -40 ppm/um (-29 before), so the tilt is not
     explained; the box alone does as well on the mean (+5.4).
+  - WASP-39b SOSS, the tilt [M, `records/reduction_checks/paper_differences/wasp39b_soss/`; outside review,
+    `records/reduction_checks/cause_reviews/review_soss_miri.txt`]. The ERS background model is our file at 39.2 times
+    its scale, and the paper states the 25-pixel box. With the paper's stated recipe (group background, 1/f at group
+    level only, their jump step) ours minus ERS keeps a slope of -51 +- 11 ppm/um with a linear baseline and -39 +- 13 with a
+    quadratic one (4.0 and 2.5 sigma with blocks of 120 integrations; with their hot-pixel fill -42 +- 13 and -28 +- 15).
+    Singly, their group 1/f method, jumps, hot-pixel fill and 2022 reference files move it by under 7. Switching off
+    our second, integration-level 1/f step moves it +21 +- 3, but not once their other choices are applied: a one-knob
+    match. The four main ERS reductions agree within 11 ppm/um; two others are 84-108 steeper. Not the same as the
+    paper: background-scale columns 250-500 for 300-500, and its two-pixel fits with limb-darkening priors. NOT EXPLAINED.
   - WASP-107b F444W: Welbanks et al.'s released spectrum is a quadratic baseline under the record's prior
     (`errors_found.md`, "WASP-107b NIRCam, Welbanks et al. 2024"); with it the residual is -0.6 +- 4.9 ppm. The quadratic
     is stated in the paper and the duplicate c1 is in the file; that the prior width applied to c2 is inferred from
@@ -2840,7 +2856,12 @@ shown to be ours.
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
   reductions and in ours; the other four survey MIRI visits through one recipe give 10-10.5 against 9-10 um of
   -0.91 +- 0.21 % together and no step at 10.0 um, WASP-39b -4.01 +- 1.13 % (2.7 sigma apart; a step beats a line
-  by delta chi-square 7.3) [M, `records/reduction_checks/baseline_miri/mismatch_trace/item1/`]; cause unknown ("MIRI LRS past 10 um: the WASP-39b drop"). The
+  by delta chi-square 7.3) [M, `records/reduction_checks/baseline_miri/mismatch_trace/item1/`]; cause unknown ("MIRI LRS past 10 um: the WASP-39b drop"). Further
+  tests [M, `records/reduction_checks/paper_differences/wasp39b_miri_step/`]: the drop is real (-1148 +- 240 ppm box,
+  -1053 +- 254 optimal; under 1 % by chance at any edge from 9 to 11.4 um), its edge is at 9.0 or 10.0 um depending on
+  extraction. A steady blend is excluded (+4 to +5.5 % extra light needed at 10.0 um, -0.05 +- 0.31 % found against
+  another star). Brighter-fatter alone is disfavoured (response change -0.5 +- 0.3 % across row 242, -4.6 % needed). Diffuse
+  light is not excluded (background signal 3.3 +- 3.1 %). Missing: a second LRS visit of the planet. The
   survey fits MIRI from 5.0 to 10.0 um only.
 - **TrES-4b G395H, Meech et al. 2025 (Zenodo 15097695):** both spectroscopic fit files hold the planet radius under a
   prior N(0.09, 0.01) (`S5_fit_par_nrs1.epf:14`, `S5_fit_par_nrs2.epf:14`), the same line as the WASP-15b record
@@ -2897,7 +2918,8 @@ shown to be ours.
   changes where the optimizer starts.
 - **MIRI replica, light-curve fits (WASP-39b):** past 10 um every setup with a ramp is 520 to 650 ppm above the
   published Eureka! spectrum on its own light curves; about half is least squares against a posterior median, the
-  rest (+265 +- 180 from unconverged chains) is not shown [M, `records/reduction_checks/baseline_miri/`]. These bins
+  rest (+265 +- 180) is not from unconverged chains: exact integration gives +420 +- 145 [M,
+  `records/reduction_checks/baseline_miri/`, `paper_differences/wasp39b_miri_step/exact.py`]. These bins
   enter no fit. The 56 ppm once left over below 10 um is a least-squares branch ("MIRI: fits of the published light
   curves").
 - **Kurucz grid, WASP-80b F322W2:** interpolated coefficients give +138 ppm against MPS-ATLAS set 1, the nearest node

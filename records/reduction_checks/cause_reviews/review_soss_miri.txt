@@ -1,0 +1,39 @@
+**A. −50.8 ± 10.7 and −38.9 ± 13.0 ppm/µm — supported numerically, overstated as a complete replication.**
+
+I refitted the spectra and repeated the paired, wavelength-preserving residual bootstrap. Linear and quadratic baselines give 4.7σ and 3.0σ respectively. Extending blocks to 120 integrations increases errors to 12.6 and 15.3, reducing significance to 4.0σ and 2.5σ. The tilt is credible, but its significance depends on detrending. The alternative bad-pixel treatment gives −27.6 ± 14.9 quadratic (1.85σ). `soss/boot_soss3.py:9-32`, `bootlib.py:19-28`, `logs/score_paperbp.log:7`.
+
+**Missing choices:** background scaling uses columns 250–500 instead of 300–500. The nominal paper run retains our hot-pixel treatment. Its baseline indices differ from the figure caption’s OOT definition. The comparison also uses Carter’s fixed limb darkening and orbit, whereas Feinstein fits two-pixel bins with limb-darkening and white-light trend priors. `soss/emul4.py:32-40,102-110`, `scratch/flat_offsets/soss/V5_ers_order_box25.yaml:126`, `feinstein23_w39soss.txt:442-457,472-474,519-520,815-835`.
+
+**+20.83 ppm/µm and −20.95 ppm — supported.** My linear refits reproduce both changes. The integration correction computes, separately by column and row parity,
+
+\[
+c_t=\operatorname{median}_{\rm unmasked}(I_t-w_tD),\qquad I'_t=I_t-c_t .
+\]
+
+Here \(D\) is the OOT stack and \(w_t\) the normalized white light curve. For perfectly scaling stellar wings plus a stationary residual background \(B\), the residual contains \((1-w_t)B\). Subtraction therefore deepens transit for positive \(B\), approximately \(N d B/F\) in fractional depth for \(N\) aperture pixels. Chromatic wings can also leak through. Perfectly scaling, background-free flux cancels. **Bias is possible, not established by switching the correction off.** `soss/logs/score_ctl.log:2,14`, exoTEDRF `stage2.py:1685-1700`, `stage1.py:1656,1744-1748,1860-1895`.
+
+**B. +36.7 ± 14.7 ppm/µm — overstated.** That is the entire 34-bin slope. Above 8 µm alone I obtain **+133.5 ± 77.2**, below it −7.8 ± 25.5. The full-range discrepancy is nominally 2.5σ. The bootstrap error of 12.9 covers our reduction alone. Dyrek’s three columns differ by up to 30.4, rising to 43.4 with interpolated Welbanks. These shared-data differences are systematic comparisons, not independent error estimates. The hybrid linearity file shifts the slope by −26.3 ± 0.9, compelling evidence of sensitivity. Its source is the Welbanks archive, and equivalence to Dyrek’s actual file remains unverified. `w107miri/pairs.py:4-16`, `logs/pairs.log:5-10,27-30`, `logs/tilt.log:5`, `logs/tilt_lin305.log:8`, `mkhybrid.py:2-5`, `dyrek.txt:1135-1143`.
+
+**C. −1,093, −1,002 and −1,062 ppm — supported drop, overstated exclusions.** Those are my unweighted 10–11 minus 9–10 µm differences for Eureka!, Tiberius and SPARTA. The optimal extraction favors 10.0 µm, the box extraction 9.0. `blue_bins/exp6_chain.py:76`, `w39step/logs/s3boot.log:1-4`.
+
+- **Brighter-fatter:** disfavored as the sole explanation. Ramp-response contrast is −0.54 ± 0.30 percentage points versus roughly −4.6 required. But late-minus-early changes the narrow step by +1,490 ± 779 ppm.
+- **Steady blend:** strongly excluded for an abrupt target-specific contaminant. Eureka! requires +5.52% additional flux. I recover −0.05 ± 0.31% against HAT-P-12b.
+- **Uniform diffuse light:** weakest test. Outer-background signals of 3.30 ± 3.14% and 3.37 ± 3.07% allow substantial contamination. The test measures transit-correlated light. Truly uniform stationary light cancels in ideal background subtraction.
+
+`w39step/logs/rawstep2.log:21-22,28-39,46-51`, `fluxratio.py:7-14`.
+
+**D. 1.137× — overstated.** Our median fractional error is 12.1% lower, making theirs 13.7% higher. I obtain residual χ²/N of 0.9949 across 28 channels. Eureka! explicitly exports multiplier-scaled uncertainties, and Powell describes this procedure. But reconstructing errors from 200 integrations gives 1.106× with correlation 0.705. Extraction includes read noise. Strong support for rescaling, incomplete proof of the precise attribution. `w39err/errterm2.py:4-9`, `errterm4.log:1-3,31`, Eureka! 0.9 `gradient_fitters.py:223-235`, `fitters.py:1302-1310`, `powell.txt:775-796`.
+
+**E. +277.89 ppm — decoding artefact. Internal inconsistency not supported.** I reproduced the eight-bin mean, RMS 425.3 ppm. Independently, I projected out three common modes learned from OOT second differences of log model flux, then jointly fitted ingress/egress with free radii and quadratic limb darkening. Starting all depths at 20,700 ppm recovered **−0.012 ppm mean red discrepancy**, maximum absolute discrepancy 0.51 ppm across all 28 channels. Four and five modes give means −0.042 and −0.055 ppm. The original simultaneous recovery of unknown trace regressors absorbs transit structure. `w39step/exact.py:6-10`, `blue_bins/exp4_recover_regs.py:33-66`, `exp4_recover_regs.csv:22-29`.
+
+**F. 1.814 — supported, narrowly.** Held-out prediction selects cut 120, linear time within the cross-channel family. Quadratic trails by only 0.01 ± 0.03. The ramp wins overall at 1.567. Frozen box comparison gives −22 ± 30 ppm/µm and χ² 35.4/24. Removing cross-channel regression changes slope by 0 ± 15. This demonstrates improved agreement through detrending choices, without establishing CASCADe-specific causation or unbiased depths. `hatp12b/predict.py:14-49`, `logs/predict_score.log:16-18`, `logs/cross_score.log:7-12,20,26`.
+
+**G. Ranked remaining tests**
+
+1. Inject chromatic transits before both SOSS corrections and measure recovered biases.
+2. Reproduce Feinstein’s actual background rectangle, pixel treatment and fitting priors together.
+3. Fit WASP-39b raw group differences jointly across core, wings and background with charge conservation.
+4. Refit WASP-107b using wavelength-localized linearity substitutions and paired bootstrap.
+5. Independently validate E through a full simultaneous physical fit constrained by contact timings.
+
+Paths abbreviate the specified overnight folders, paper directory and `records/reduction_checks/baseline_miri/blue_bins`. No files were changed.

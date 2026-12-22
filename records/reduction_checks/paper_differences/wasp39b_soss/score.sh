@@ -1,0 +1,3 @@
+# score.sh NAME...  every emulated variant against V5, SPOON and ATOCA, orders 1 and 2, both baselines
+O=/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/soss; V=/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/flat_offsets/soss/var; X=pipeline_outputs_directory/Stage3/WASP-39_box_spectra_fullres.fits; a=""; for n in "$@"; do l=$n; [ $n = ctl ] && l=emulctl; a="$a $l=$O/emul/$n/$X"; done
+for o in 1 2; do for b in lin quad; do echo "== order $o $b"; ORD=$o OMP_NUM_THREADS=1 taskset -c 62 /home/imalsky/VULCAN_Project/.eureka-env/bin/python -E -s $O/boot_soss3.py $b $a V5=$V/V5_ers_order_box25/$X 2>/dev/null | grep -v "nirHiss\|SPOON_box   - supreme"; done; done
