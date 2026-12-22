@@ -41,7 +41,7 @@ since other files cite items by number.
 | 31 | Ashtari et al. 2026 (HAT-P-1b G395H) | Limb darkening of the spectroscopic fits stated two ways: model values as priors, and free in U(0, 1) | Depth errors 1.2-1.9 times theirs if fitted freely | No |
 | 32 | Ashtari et al. 2026 (HAT-P-1b G395H, journal table) | The FIREFLy errors copy the Eureka! lower errors (65 of 65 on NRS2); past 4.45 um the FIREFLy depths match Eureka! one bin bluer | Errors replaced; depths about one 20 nm bin off past 4.45 um [I] | Not the Eureka! spectrum; the FIREFLy column is not an independent check |
 | 33 | Xue et al. 2024 (HD 209458b NIRCam, Sec. 2) | Both visits said to use BRIGHT2; the F444W raw headers say BRIGHT1 | A wrong description | No |
-| 34 | exoTEDRF 2.3.0 Stage 3 light-curve clip; Radica et al. 2026 WASP-96b G395H light curves | A 3-sigma running-median clip replaces real transit-edge points, and the last 5 integrations get a median taken across egress | Transits about 96 (NRS1) and 83 ppm (NRS2) too shallow | Theirs: the exoTEDRF depths, about half an error, achromatic. Ours: our pass-bar gap against it |
+| 34 | exoTEDRF 2.3.0 Stage 3 light-curve clip; Radica et al. 2026 WASP-96b G395H light curves | A 3-sigma running-median clip replaces real transit-edge points, and the last 5 integrations get a median taken across egress | Transits about 96 (NRS1) and 83 ppm (NRS2) too shallow | Theirs: the exoTEDRF depths, about half an error on average, with bin-to-bin scatter of 100-130 ppm. Ours: our pass-bar gap against it |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -249,8 +249,8 @@ the authors; the replicas follow the files.
   the record's Stage 5 parameter files for F322W2 and F444W list c0, c1, c1 and no c2, which Eureka! 1.4 reads as a
   linear trend. The released spectra behave as quadratic fits: regressed on the quadratic-minus-linear change of
   our refits they give 0.49 +- 0.07 (F322W2) and 0.53 +- 0.04 (F444W), against 0 for linear and 1 for quadratic
-  [M, `records/reduction_checks/WASP-107b_checks/f322w2_slope/logs/`]. On F444W the released spectrum is a quadratic
-  fit with the file's prior width on the second coefficient: refitting our light curves with their whole recipe and
+  [M, `records/reduction_checks/WASP-107b_checks/f322w2_slope/logs/`]. On F444W the released spectrum matches a
+  quadratic fit with the file's prior width on the second coefficient (the width is inferred from the match): refitting our light curves with their whole recipe and
   c2 under N(0, 0.01) leaves -0.6 +- 4.9 ppm against it (shape chi2 4.8 over 73 bins, residual slope +1.4 ppm/um),
   against +44.3 (16.2, -64 ppm/um) linear and -26.9 (12.6, +21) with c2 free; widths of 0.005 and 0.02 fit worse,
   and the regression coefficient is 0.91 +- 0.27 [M, `records/reduction_checks/flat_offsets/w107/quad_prior.log`, `quad_prior_sens.log`]. The
@@ -669,8 +669,12 @@ issue trackers"; not re-read].
   (`out/clip_replay_t230_nrs*.log`). Masking the repeated pixels and the reset-artifact crossings brings our
   curves to -7 +- 17 and -15 +- 19 ppm of the record's; the same mask shifted 25 integrations leaves +124 and +131.
 - **How big:** about 96 of the 120 ppm (NRS1) and 83 of the 141 ppm (NRS2) by which the record's transits are
-  shallower than an unclipped reduction, 0.4-0.5 of a bin error, achromatic.
-- **Changes a result?** The exoTEDRF depths of the paper, by about half an error, the same in every bin; its
-  retrievals fit free offsets, so the shape is kept. The rest, +24 and +55 ppm, sits where the reset artifact crosses
+  shallower than an unclipped reduction, 0.4-0.5 of a bin error on average. It is not the same in every bin: the
+  change scatters by 103 (NRS1) and 128 ppm (NRS2) from bin to bin, and 16 of 75 and 22 of 90 bins deepen (an
+  outside review's replay; a cruder fit of ours also finds large scatter and 12 and 22 deepening bins) [M].
+- **Changes a result?** The exoTEDRF depths of the paper, by about half an error on average. Its retrievals fit
+  free offsets, which absorb the mean but not the bin-to-bin scatter. The rest, +24 and +55 ppm, sits where the reset artifact crosses
   the extraction box and is not explained ("WASP-96b G395H offsets" in `notes.md`). The paper's Eureka! spectrum
-  agrees with its exoTEDRF one and does not use this clip; why it is shallow too is not shown.
+  agrees with its exoTEDRF one on average and does not use this clip. It does not carry the clip's bin-by-bin
+  signature (correlation -0.05 and +0.05, against 0.90 and 0.86 for the exoTEDRF tables, an outside review [M]), so
+  its shallowness has another cause, not shown; an error of ours is not excluded.

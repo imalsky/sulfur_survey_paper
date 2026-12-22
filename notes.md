@@ -1445,9 +1445,12 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     the other settings by at most 1 % [M, `records/reduction_checks/HD209458b_checks/f444w_group_background/` (`fit_glbs.log`, `run_glbs.log`)]. With their free limb darkening as
     well the ratio would be about 0.85 [E, the two factors multiplied]; a factor of about 1.16 is left.
   - Offset against Xue: ours sits -10.4 +- 2.5 ppm; group-level background alone moves it +6.3 +- 0.6, all their
-    settings +12.7 +- 1.0, to +2.3 +- 2.9 [M, `records/reduction_checks/HD209458b_checks/f444w_group_background/fit_glbs.log`]. Explained by their stated Stage 1-3 settings.
+    settings +12.7 +- 1.0, to +2.3 +- 2.9 [M, `records/reduction_checks/HD209458b_checks/f444w_group_background/fit_glbs.log`]. That agreement holds with our orbit, trim and fixed
+    limb darkening only: on the same light curves an outside review's joint posterior fit with free limb darkening
+    gives -4.3 ppm, and with their orbit and trim as well -19.1, with their errors still 1.18 and 1.16 of the refit's
+    [M]. So the offset is not explained.
   - Verdict: their stated aperture and free limb darkening bring the ratio to about 0.85; a factor of about 1.16
-    stays unexplained, and the evidence puts it in their fit, not our data. The offset is their stated settings. Accepted by the maintainer on that
+    stays unexplained, and the evidence puts it in their fit, not our data. Accepted by the maintainer on that
     cause (`accepted_comparisons.csv`).
 - **HD 189733b F322W2 slope trace** [M, `records/reduction_checks/HD189733b_checks/f322w2_slope/`: `fitlib322.py`,
   `s1_baseline.py` to `s12_r1fixed.py`, `s4run.py`, `run_s4.sh`, `summarize.py`, `logs/`; products of `b3d73cc`].
@@ -1507,7 +1510,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     the first 9 segments. The emulation fills flagged pixels by scaling and uses box extraction; Zhang used optimal
     extraction. Open: by the same recipe, Fu A (a row offset from columns 0-512, no column background) would sit
     about -17 from Zhang, against -38 +- 13 in their tables.
-  - Verdict: mostly explained by SPARTA's background step on this visit's data; the remainder is not significant.
+  - An outside review reproduced the numbers from the segment arrays and reads them as a match, not a demonstrated
+    cause: with the pass bar's own weights the change is +40.0; its 95 % bootstrap interval is +4.7 to +73.7 (blocks
+    of 20; -0.7 to +79.6 with blocks of 100); the coding choice itself (the double subtraction) is only +11 +- 13;
+    and the emulation masks flagged pixels and uses a box where SPARTA interpolates and Zhang extracts optimally [M].
+  - Verdict: SPARTA's background step matches the tilt on this visit's data; not demonstrated as the cause.
     Accepted by the maintainer on agreement with Fu et al. 2024
     (`data/inhouse_reductions/accepted_comparisons.csv`).
 - **MIRI LRS past 10 um: the WASP-39b drop** [M, `records/reduction_checks/baseline_miri/red_drop/`; our Stage 2-3
@@ -1831,8 +1838,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     extraction (-51 +- 13, broad, not the bluest bins); the rest is the regression model. The early 5.3 um
     optimal-extraction transient is real but moves the slope only +8 +- 8. Both models recover an injected
     +-150 ppm/um depth slope (100 % and 98 %), so they differ in how they assign the chromatic early settling, not
-    in response to a signal. Verdict: explained as a difference of systematics model and extraction, not an error of
-    either reduction. Not shown: the exact time order, cut and version CASCADe used, or which model is closer to
+    in response to a signal. An outside review found the match depends on free choices: with a linear time term the
+    channels switched off match as well (-65 against -82 at cut 10), at cut 75 without the two bluest bins the
+    channel effect is -4 +- 18, and the template default (time order 1, no width term) is not the main rebuild's.
+    Verdict: box extraction for about 50 ppm/um is demonstrated within the rebuild; the rest is a match among several
+    free choices, not a demonstrated cause. Not shown: the exact time order, cut and version CASCADe used, or which model is closer to
     the truth; an injection of the measured settling into transit-free data would decide the second.
   - The median is the start of the visit too [M, `start_treatment_spread.py`]. The pass bar applied between our own
     spectra from the same light curves, differing only in the start-of-visit treatment: ramp with 6 integrations cut
@@ -1905,19 +1915,22 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: no common shift. The survey-wide means are consistent with zero once each paper's orbit and limb
     darkening are used; what remains is per visit, of both signs, at 15-20 ppm. The free detector offsets of the
     retrieval absorb a constant per detector in any case. Open per visit: HD 209458b F444W (-17 to -20 ppm against
-    an independent reduction; against Xue's spectrum the -10 ppm is their stated Stage 1-3 settings, "HD 209458b F444W
-    error-ratio trace").
+    an independent reduction, and against Xue's spectrum; "HD 209458b F444W error-ratio trace").
   - WASP-39b SOSS, rerun from raw data one choice at a time (control bit-identical to production) [M,
     `records/reduction_checks/flat_offsets/soss/logs/` (`compare_batch1.log` to `compare_batch3.log`, `scales.log`, `box_width_check.log`)]: a
     background scale changed by 1-2.4 % moves nothing (the integration-level 1/f step absorbs it), so the additive
-    term above is a pattern, not the cause. Two choices the ERS paper states make most of it: a 25-pixel box (ours
+    term above is a pattern, not the cause. Two choices the ERS paper states make most of the mean offset, not the shape: a 25-pixel box (ours
     35; +26.7 +- 3.8 ppm, inferred for the ERS file from its absolute flux [I]) and the background subtracted at
     group level before the flat field (+5.0 +- 1.3, +13.8 in the faintest quartile). Together they take ours minus
     ERS from -21.3 +- 6.8 to +8.8 +- 6.6 and the faintest quartile from -68.7 +- 19.4 to -19.1 +- 16.1. Not emulated:
     their group-level 1/f method and their background model file. The before-flat part is band-limited (2.07-2.80
-    um), so a detector offset does not absorb it; it is a stated choice of theirs, not ours to copy.
+    um), so a detector offset does not absorb it; it is a stated choice of theirs, not ours to copy. After both the
+    quartiles are -38.6, -4.7, +14.0 and +17.3 ppm and the slope is -40 ppm/um (-29 before), so the tilt is not
+    explained; the box alone does as well on the mean (+5.4).
   - WASP-107b F444W: Welbanks et al.'s released spectrum is a quadratic baseline under the record's prior
-    (`errors_found.md`, "WASP-107b NIRCam, Welbanks et al. 2024"); with it the residual is -0.6 +- 4.9 ppm. Their
+    (`errors_found.md`, "WASP-107b NIRCam, Welbanks et al. 2024"); with it the residual is -0.6 +- 4.9 ppm. The quadratic
+    is stated in the paper and the duplicate c1 is in the file; that the prior width applied to c2 is inferred from
+    the match (0.009 fits as well as 0.010, an outside review). Their
     background half-width 13 against our 15 moves +2.6 +- 1.0 ppm [M, `records/reduction_checks/flat_offsets/w107/`].
   - Corrected in `survey_after_recipe.py`: WASP-107b F444W was entered as +29.0, the recipe's change; its residual is
     +44.7 (linear recipe) or -26.4 (quadratic) [M, `depth_offsets/nircam/out/w107_f444w.log`]. Superseded lines in
@@ -2962,6 +2975,18 @@ The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.m
 - VR is the vulcan-retrieval repository. A number here is [I] unless a tracked log is named.
 
 ### Outside reviews: reductions
+
+#### Causes recorded for seven visits, checked from the raw evidence
+
+- Answers as received: `records/reduction_checks/cause_reviews/review_*.txt`. Each reviewer recomputed the key numbers.
+- WASP-96b, the exoTEDRF clip (`errors_found.md` item 34): REAL, reproduced (-96 and -83 ppm). Our "same in every bin"
+  was WRONG (`bugs_found.md`); corrected. The paper's Eureka! spectrum lacks the clip's signature: its cause is OPEN.
+- HD 189733b F444W, SPARTA's background step: numbers reproduced; "mostly explained" was too strong; now a match. OPEN.
+- HAT-P-12b MIRI, CASCADe's method: "explained" was too strong; now a match, box extraction demonstrated. OPEN.
+- WASP-107b F444W, a quadratic baseline under a prior: numbers reproduced; the prior width is inferred. Kept as inferred.
+- WASP-39b SOSS, box and background order: demonstrated for most of the mean offset, not for the shape. OPEN.
+- HD 209458b F444W, Stage 1-3 settings: the shift is demonstrated on our fit; it does not survive the paper's orbit,
+  trim and free limb darkening (-19.1 ppm), and an error factor of 1.16-1.18 stays in a joint fit. OPEN.
 
 #### Code cleanup `52c9295..62c20da` (an independent static check against the pushed code)
 

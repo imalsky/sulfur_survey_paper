@@ -399,6 +399,18 @@ The driver is not edited while the queue runs; each product is checked by hand f
 
 ## Records
 
+- **Six causes were recorded as shown before an independent check** [M, CONFIRMED]: a review from the raw files
+  (`notes.md` "Causes recorded for seven visits, checked from the raw evidence") found `errors_found.md` item 34
+  wrong in saying the clip's change is the same in every bin (it scatters by 103 and 128 ppm), and the verdicts on
+  HD 189733b F444W, HAT-P-12b MIRI, WASP-39b SOSS, HD 209458b F444W and the WASP-107b F444W prior width stronger than
+  the tests allow. No spectrum or fit changes. Fixed: the entries are reworded; the open parts are being tested.
+- **`compare_now.py` pools both detectors in its line "fig eureka - fig exo"** [M, CONFIRMED]
+  (`records/reduction_checks/WASP-96b_checks/offsets_trace/scripts/`): it prints one value for NRS1 and NRS2.
+  `published_reductions.py` separates them (+8.1 and +3.9 ppm), and those are the numbers in use. Open: not planned.
+- **`s2_exotedrf230.py` subtracts 2,400,000.5 from times already in MJD** [CONFIRMED by the review]
+  (`records/reduction_checks/WASP-96b_checks/exotedrf_clip/`): the saved time axis is wrong; the fits use the
+  record's own times, so no number changes. Open: not planned.
+
 - **The F444W slope trace removed Fu et al.'s spot correction at the wrong dimming** [M, CONFIRMED]:
   `records/reduction_checks/HD189733b_checks/f444w_slope/s5_fu.py` used 1 % dimming, the F322W2 value; Fu et al.
   2024 assign 2.7 % to F444W, the first visit (Methods). Found by the F322W2 trace.

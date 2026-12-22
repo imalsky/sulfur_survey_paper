@@ -1,0 +1,48 @@
+**Both claims are matches, not demonstrated causes.** A has substantially stronger evidence than B. All slopes below are in ppm/µm.
+
+### A. HD 189733b F444W — Match but not a demonstrated cause
+
+I reproduced the paired regression and all 1,000 bootstrap draws from the 11 segment arrays.
+
+| Measurement | Reproduced |
+|---|---:|
+| Archived production minus Zhang | −48.31 |
+| Current production minus Zhang | −47.55 |
+| SPARTA change, paired-error weights | +41.82 |
+| SPARTA change, comparison weights | +39.95 |
+| Bootstrap SD, 20-integration blocks | 18.04 |
+| Bootstrap 95% percentile interval | +4.65 to +73.70 |
+| Independent nonlinear refits, change | +38.71 |
+
+**Emulation.** The unusual subtraction order is real. SPARTA computes both medians from the original image, so a common additive level is subtracted twice. All three saved versions agree. The emulation captures that algebra, but SPARTA interpolates flagged pixels before estimating background, whereas the rebuild masks them and uses a fixed box. Zhang used optimal extraction. The emulation is approximate.
+
+**Attribution.** The +41.82 and −48.31 use different weights. The comparable change is +39.95, leaving approximately −8.36. The sequential subtraction gives +28.84, so the distinctive SPARTA coding choice contributes only **+11.10 ± 13.09** in the paired bootstrap. With 100-integration blocks, I get SD 20.16 and a 95% interval of −0.69 to +79.60.
+
+A transit-correlated fluctuation in the row background remains plausible. Replacing the row correction with its time average gives only +6.64 relative to column subtraction alone, versus +48.24 with the measured time series. “Mostly explained” describes the point estimate, with considerable uncertainty.
+
+**Evidence:** `sparta_src/remove_bkd.py:13–46`, `process_bg.py:229–243,285–303`, `fit_bg.py:36,112–121`, `bootstrap.py:63–97`, `outbg/bootstrap_summary_eu_b20.csv:2–5`, `records/planet_papers/pdf/zhang25_hd189.txt:209–225`, `data/inhouse_reductions/HD189733b_F444W/compare.json:32–34`.
+
+**Best next test:** Apply the measured background differences to the existing production light curves using the optimal-extraction profile, then refit both arms independently with identical masks and time settings. This tests whether the box-derived correction transfers to production.
+
+### B. HAT-P-12b MIRI — Match but not a demonstrated cause
+
+I reproduced the production difference of **+120.26 ± 34.99** and the saved CPM depths from the Stage 3 light curves. Box extraction alone changes the ramp-model slope by **−51.08 ± 12.92**. That effect is demonstrated within the rebuild.
+
+I also switched channel regression off while retaining the same box extraction, time model and regularization procedure.
+
+| Start cut | Time order | Channels off | Channels on |
+|---:|---:|---:|---:|
+| 10 | 2 | +198.30 | +100.35 |
+| 75 | 2 | +134.88 | +27.48 |
+| 195 | 2 | +110.21 | −29.39 |
+| 10 | 1 | −65.25 | −81.64 |
+
+The channel effect plainly depends on the time model. At cut 75, removing the two bluest bins reduces the CPM-versus-box-ramp shift from −51.54 to **−4.10 ± 17.98**. An existing optimal-extraction fit with a 200-integration trim and linear baseline independently reaches **+1.09** using the current comparison weights.
+
+**Script problems.** The template defaults are first-order time and no FWHM, whereas the principal rebuild uses second-order time and FWHM. The bootstrap sorts block starts before truncating, systematically shortening the latest selected block. Heinke delegates the actual MIRI reduction details to a paper in preparation. The injection demonstrates sensitivity to an added slope, leaving the original systematic bias unidentified.
+
+**Evidence:** `work/engine.py:176–235`, `work/run_tests.py:43–50,65–74,98–110`, `downloads/cascade_cpm_model_46f9845/cpm.conf:22–24,46–60`, `logs/variants.csv:4–14,22–25`, `logs/pairs.csv:2,16,29`, `logs/old_version.csv:2–11`, `../hatp12b_teatro/perbin.csv:77–101`, `records/planet_papers/pdf/heinke_raw.txt:157–160`.
+
+**Best next test:** Select the start cut and time order by blocked prediction of held-out out-of-transit data, blind to the published depths. Freeze those choices, then compare optimal versus box extraction crossed with channel regression on versus off. Score the full 25-bin residual pattern as well as its slope.
+
+No files were edited and nobody was contacted.

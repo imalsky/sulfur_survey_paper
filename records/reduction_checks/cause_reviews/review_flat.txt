@@ -1,0 +1,62 @@
+## A. WASP-107b F444W — **Match but not a demonstrated cause**
+
+I independently refitted all 73 light curves against the released Eureka! spectrum.
+
+| Baseline / c2 prior width | Offset (ppm) | Shape χ² | Slope (ppm/µm) |
+|---|---:|---:|---:|
+| Linear | +44.3 | 16.16 | −63.9 |
+| 0.005 | +22.4 | 7.43 | −27.6 |
+| **0.009** | **+2.9** | **4.72** | **−2.3** |
+| 0.010 | −0.6 | 4.81 | +1.4 |
+| 0.020 | −17.2 | 8.20 | +16.1 |
+| Free quadratic | −26.9 | 12.61 | +20.9 |
+
+The duplicate `c1` is a demonstrated archive error. The paper specifies quadratic detrending. The exact prior remains inferred. My additional 0.009 trial fits the shape slightly better.
+
+**Script issue.** The comparison applies Gaussian penalties only to the prior-quadratic case and substitutes rescaled least squares for the published starry/NUTS posterior. The headline −0.6 ppm also uses background half-width 15. Their specified 13 gives +2.0 ppm.
+
+Evidence — `welbanks24_w107.txt:1221–1245`, `S5_WASP107b_transit_F444W_fitpar.epf:23–32`, `S3_WASP107b_transit_F444W.ecf:22`, `w107/quad_prior.py:31–61`, `quad_prior_rerun.log:7–12`.
+
+**Best test:** Reproduce the archived starry/NUTS fit on the bg13 curves over a dense prior-width grid, comparing both released depths and uncertainty widths.
+
+## B. WASP-39b SOSS — **Demonstrated for most of the mean. Wrong for the shape.**
+
+My independent 108-bin refits reproduce:
+
+| Variant | Offset (ppm) | Slope (ppm/µm) |
+|---|---:|---:|
+| Control | −21.3 | −29.3 |
+| Background change alone | −16.3 | −17.0 |
+| Box 25 alone | +5.4 | −48.0 |
+| Both | +8.8 | −39.7 |
+
+Both reduce the absolute mean discrepancy by 59%. The box alone does better. I reproduce the four residuals of **−38.6, −4.7, +14.0, +17.3 ppm**.
+
+**Script issue.** V5 subtracts a scaled model divided by the flat after flat-fielding. ERS subtracts eight separately scaled group backgrounds before group-level 1/f correction. These procedures need not be equivalent. Integration-level 1/f correction is another plausible contributor.
+
+I also forced identical detector columns across reductions. The V5 slope remains −37.8 ppm/µm, largely excluding wavelength-bin assignment as its explanation.
+
+Evidence — `soss/logs/compare_batch3.log:4–9`, `compare_batch2.log:8–9`, `scales.py:16–31`, `logs/V5_2.log:687–728`, `feinstein23_w39soss.txt:441–457,464–466,498–500`.
+
+**Best test:** Repeat V5 with genuine ERS group-level background subtraction before 1/f correction, holding extraction and column selection fixed. Judge the residual slope and quartiles.
+
+## C. HD 209458b F444W — **Demonstrated for the controlled Stage 1–3 change**
+
+My 25-channel refits reproduce −10.42 → +2.28 ppm, a **+12.70 ± 0.97 ppm** paired shift. Median uncertainty increases 13.18% for the combined settings and 15.11% for aperture eight with the original background width.
+
+**Qualification.** The group-background mask is an inferred choice. The original comparison retains our orbit, trimming and fixed limb darkening. The separately measured median factors give a remaining factor of **1.17**.
+
+**I performed the combined test** using numerical posterior integration with free Kipping limb darkening, linear baseline and fitted noise scale on the saved combined rerun:
+
+| Fit | Offset (ppm) | Published / refitted uncertainty |
+|---|---:|---:|
+| Our orbit, trim 440 | −4.3 | 1.176 |
+| Xue orbit, trim 990 | −19.1 | 1.164 |
+
+Thus the approximate 1.16 uncertainty remainder survives a joint calculation. The depth agreement does not survive adopting Xue’s fit assumptions. These calculations retain the saved 5σ clipping, whereas Xue specifies 9σ.
+
+Evidence — `f444w_group_background/fit_glbs.log:1–9`, `s12_seg.py:58–63`, `fit_rerun.py:27–53`, `f444w_errors/ld_posterior.py:27–42`, `xue24_hd209.txt:145–155,193–210,230–264`.
+
+**Best remaining test:** Rebuild the combined run’s light curves with Xue’s 9σ clipping and repeat the joint posterior fit, checking whether the residual uncertainty follows time-correlated noise.
+
+All computations were read-only. No files were edited and nobody was contacted.

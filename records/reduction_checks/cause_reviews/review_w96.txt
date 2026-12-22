@@ -1,0 +1,48 @@
+**Claim 1 is strongly supported. Claim 2 is a genuine unresolved discrepancy, but it does not overturn claim 1.** The statement that clipping preserves the spectral shape is wrong.
+
+All numbers below are NRS1 / NRS2, in ppm unless indicated. Paths are relative to `records/reduction_checks/WASP-96b_checks/` unless otherwise stated.
+
+### 1. exoTEDRF clipping — demonstrated in replay
+
+I independently applied the published algorithm to the saved pre-clip arrays and fitted transits using numerical integration of the limb-darkened stellar disk.
+
+| Measurement | NRS1 | NRS2 |
+|---|---:|---:|
+| Unclipped replay minus Zenodo | +120.4 | +141.1 |
+| Clipped replay minus Zenodo | +24.3 | +58.0 |
+| **Clip effect** | **−96.1** | **−83.1** |
+| Last five integrations alone | −57.7 | −55.8 |
+| Clip effect with PCA reconstruction | −98.7 | −80.1 |
+
+The published fluxes have 3.802% / 3.788% exact repeats. The replay replaces 44.2% / 42.5% of their locations, against 1.96% / 1.91% overall. Replacing just those repeated published samples with scaled, unclipped replay fluxes, excluding artifact crossings, restores **97.2 / 80.4 ppm**.
+
+Evidence: `scratch/wasp96b_gap/exotedrf_src/exotedrf-2.3.0/exotedrf/{stage3.py:1108–1127,utils.py:1593–1610}`; `exotedrf_clip/clip_replay.py:52–64,97–109,131–153`; `exotedrf_clip/out/clip_replay_t230_nrs1.log:25–26,44` and `nrs2.log:21–22,36`.
+
+**Qualifications and mistakes**
+
+- The exact published counterfactual remains an estimate. The authors’ unclipped arrays and precise settings are unavailable. The nominal replay omits their PCA step, although including it barely changes the result.
+- **“Same in every bin” is wrong** (`errors_found.md:671–674`). My 75/90-bin replay gives mean changes of −95/−77 ppm with standard deviations of **103/128 ppm**. Sixteen and 22 bins actually deepen. Free offsets cannot remove that scatter.
+- `exotedrf_clip/s2_exotedrf230.py:46` subtracts 2,400,000.5 from timestamps already in MJD. I verified the erroneous difference in both NPZ files. It does not affect the reported replay, which uses Zenodo timestamps (`clip_replay.py:67–69`).
+- The remaining discrepancy is localized near artifact crossings. Masking establishes localization, not the responsible processing step.
+
+### 2. Eureka! agreement — match but not a demonstrated cause
+
+I independently decoded both the Zenodo vector PDF and the paper’s Figure 2. Their depths agree to better than 0.001 ppm. Eureka! minus exoTEDRF is **+8.1 / +3.9 ppm** weighted over 75/90 bins. The NRS1 Zenodo table is exactly 70 ppm above the plotted exoTEDRF spectrum, NRS2 zero.
+
+`offsets_trace/scripts/compare_now.py:54–63` mistakenly pools all 165 bins in both detector comparisons. `published_reductions.py:125–129` separates them correctly.
+
+| Explanation | Verdict |
+|---|---|
+| Shared orbit | **Wrong as the main explanation.** Using the paper’s orbit and four-parameter limb darkening leaves our spectra +110/+128 above plotted Eureka! (`offsets_trace/out/grid_fit.csv:2–166`). |
+| Normalization | A constant scale cancels with the fitted intercept. A time-dependent correction remains possible (`records/planet_papers/pdf/radica26.txt:604–615,2292–2301`). |
+| Figure offset | **Possible.** The 70 ppm exoTEDRF discrepancy proves differing published levels. Neither PDF establishes the original Eureka! zero point. |
+| Shared Stage 1 | **Unproven.** NRS1 jump threshold 10 changes −0.4 ppm, disabling group background +33, disabling bias scaling +5 (`stage1_rerun/out/measure_all.txt:1–9`). These do not explain both detectors. |
+| Our reduction | Still possible. Replaying Eureka!’s 20-point, 5σ binned masking changes our mean depths by only 0/−2.3 ppm. The extraction settings remain a more credible difference. |
+
+**The strongest discriminator I found:** the bin-by-bin clipping signature correlates with the unclipped replay minus Zenodo depths at **0.90/0.86**, but with our depths minus plotted Eureka! at **−0.05/+0.05**. The two shallow spectra do not exhibit the same clipping signature.
+
+### Single best next test
+
+Re-extract the existing MAST `rateints` on both detectors with identical inputs, varying only Eureka!’s Stage 3 spatial rejection from our 60σ to the paper’s stated 5σ, then compare both absolute depths and bin-by-bin residuals against plotted Eureka!. This isolates a substantial remaining recipe difference without rerunning Stage 1 (`data/inhouse_reductions/WASP-96b/ecf/nrs1/s3/S3_wasp96b_nrs1.ecf:33–40`; `radica26.txt:2282–2289`).
+
+No files were changed.
