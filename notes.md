@@ -1806,6 +1806,22 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     +2.7 (0.09). But that fit still fails CASCADe on the median (0.564), is worse against TEATRO (-75, 2.1), has no
     stated source for this visit, and leaves the first 50 kept integrations 400-1000 ppm low red of 7.5 um. With
     no ramp the slope against CASCADe moves about 40 ppm/um per 50 integrations of cut, with no plateau.
+  - CASCADe's method rebuilt on our light curves [M, `records/reduction_checks/miri_pass_bar_traces/hatp12b_cascade/` (`logs/variants.csv`, `pairs.csv`, `old_version.csv`,
+    `alpha_scan.csv`, `inject.log`; `work/engine.py`)]. The visit's recipe is not published (Heinke et al. 2026 cite
+    "Bouwman et al. in prep."; Zenodo 19356398 holds only the spectrum; the CASCADe repository at 46f9845, v1.2.14,
+    has no JWST example). Its documented method is a common-mode channel regression: each 0.2 um bin modelled by
+    the bins at least 7 away plus time, position and width terms, ridge-regularised by GCV, no exponential ramp, a
+    start cut; the published bins are CASCADe's default MIRI file. Its regression routines taken verbatim from the
+    source, the rest rebuilt from `cpm_model.py`, on our light curves: with the template's linear time term it
+    matches CASCADe in all 10 settings tried (cuts 10-195, both regularisation modes; slope against CASCADe -66 to
+    +21 ppm/um, against +130 for our replica, and the mean within 2 ppm at cut 195); with a quadratic time term it
+    matches only from v1.2.12 and cuts of at least 75 integrations. About 50 ppm/um of the gap is box against optimal
+    extraction (-51 +- 13, broad, not the bluest bins); the rest is the regression model. The early 5.3 um
+    optimal-extraction transient is real but moves the slope only +8 +- 8. Both models recover an injected
+    +-150 ppm/um depth slope (100 % and 98 %), so they differ in how they assign the chromatic early settling, not
+    in response to a signal. Verdict: explained as a difference of systematics model and extraction, not an error of
+    either reduction. Not shown: the exact time order, cut and version CASCADe used, or which model is closer to
+    the truth; an injection of the measured settling into transit-free data would decide the second.
   - The median is the start of the visit too [M, `start_treatment_spread.py`]. The pass bar applied between our own
     spectra from the same light curves, differing only in the start-of-visit treatment: ramp with 6 integrations cut
     against 200 cut with no ramp, median 1.03; cuts of 100 against 200, 0.25; 200 against 300, 0.34; 150 against 250,
@@ -4222,6 +4238,7 @@ settle. Each find was opened; a line is [M] only where this project re-read the 
 - **jwst 1.8.2 and 1.8.3 have no sigma-clip branch in the jump step** (stcal change log). SETTLED for the PRISM
   and NIRCam F322W2 baselines: their Stage 1 used the two-point difference.
 - **CASCADe's MIRI LRS bin files** give the edges of the HAT-P-12b CASCADe spectrum, which is on disk with centres
-  only (the CASCADe repository on GitLab, GPL-3.0). OPEN: copied when the HAT-P-12b MIRI comparison is built.
+  only (the CASCADe repository on GitLab, GPL-3.0). The bin file and `cpm_model.py` are copied in
+  `records/reduction_checks/miri_pass_bar_traces/hatp12b_cascade/downloads/`.
 - **Group trimming by group count** (ExoTiC-MIRI documentation) and **Tiberius's PRISM saturation override**
   (a whole column is flagged at 0.9 of full well) are second statements for two not-clear-cut rows. OPEN.
