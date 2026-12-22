@@ -1,0 +1,131 @@
+# exoTEDRF 2.0.0 configuration of one NIRISS SOSS pass, filled by soss_stage123.py.
+# Every fixed value is that of the SOSS baseline record's Reduction/run_DMS.yaml (Heinke et al. 2026, HAT-P-12b,
+# Zenodo 19356398), byte for byte apart from the placeholders, which are this machine's paths, the
+# visit's settings (baseline_ints, the host star, the planet letter) and the three first-pass products, which are
+# None in the first pass (notes.md "SOSS, both passes from raw data"). run_stages and save_results are not used:
+# soss_stage123.py runs each part itself, saving only what the next part reads.
+# ========================= BEGIN DMS CONFIG FILE =============================
+#
+# This is the configuration file for run_DMS.py.
+#
+# ===== Key Parameters =====
+# Path to CRDS cache.
+crds_cache_path : '/scratch/imalsky/crds_cache'
+# Input data file directory.
+input_dir : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/uncal/'
+# Input file tag.
+input_filetag : 'uncal'
+# Instrument mode used. Currently tested are 'NIRISS/SOSS' and 'NIRSpec/G395H', though other NIRSpec gratings are
+# also supported.
+observing_mode : 'NIRISS/SOSS'
+# Type of filter or detector used. For SOSS, either 'CLEAR' or 'F277W'. For NIRSpec, either 'NRS1' or 'NRS2'.
+filter_detector : 'CLEAR'
+
+# ===== Stage 1 Input Files & Parameters =====
+# List of stage 1 steps to run or skip.
+DQInitStep : 'run'
+SaturationStep : 'run'
+SuperBiasStep : 'run'
+RefPixStep : 'run'
+DarkCurrentStep : 'skip'
+OneOverFStep_grp : 'run'
+LinearityStep : 'run'
+JumpStep : 'run'
+RampFitStep : 'run'
+GainScaleStep : 'run'
+# (SOSS only) Background model for NIRISS/SOSS. Default model available here:
+# https://jwst-docs.stsci.edu/jwst-near-infrared-imager-and-slitless-spectrograph/niriss-observing-strategies/niriss-soss-recommended-strategies
+soss_background_file : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy'
+# 1/f correction method. For SOSS, options are 'scale-achromatic', 'scale-achromatic-window', 'scale-chromatic', or
+# 'solve'. For NIRSpec, options are 'median', or 'slope'.
+oof_method : 'scale-achromatic'
+# (SOSS only) For 1/f correction; estimate of 1D or 2D timeseries for order 1 (optional).
+soss_timeseries : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/white_lcurve_order1.npy'
+# (SOSS only) For 1/f correction; estimate of 2D timeseries for order 2. Only necessary if oof_method is
+# 'scale-chromatic'.
+soss_timeseries_o2 : None
+# For 1/f correction; outlier pixel maps (optional).
+outlier_maps : ["/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg001_nis_pixelflags.fits", "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg002_nis_pixelflags.fits", "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg003_nis_pixelflags.fits", "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage1/jw01366001001_04101_00001-seg004_nis_pixelflags.fits"]
+# (SOSS only) For 1/f correction; width, in pixels, of inner trace mask.
+soss_inner_mask_width : 40
+# (SOSS only) For 1/f correction; width, in pixels, of outer trace mask.
+soss_outer_mask_width : 70
+# (NIRSpec only) For 1/f correction; width, in pixels, of trace mask.
+nirspec_mask_width : 16
+# For jump detection; whether to flag outliers up-the-ramp (jwst default).
+flag_up_ramp : False
+# For jump detection; sigma threshold for a pixel to be flagged as an outlier.
+jump_threshold : 15
+# For jump detection; whether to also flag outliers in the time domain.
+flag_in_time : True
+# For time domain jump detection; sigma threshold for a pixel to be flagged as an outlier.
+time_jump_threshold : 10
+# DMS Stage 1 kwargs. Format should be: {'step_name': {'kwd': value}}.
+stage1_kwargs : {}
+
+# ===== Stage 2 Input Files & Parameters =====
+# List of stage 2 steps to run or skip.
+AssignWCSStep : 'run'
+Extract2DStep : 'skip'     # NIRSpec only
+SourceTypeStep: 'run'
+WaveCorrStep : 'skip'      # NIRSpec only
+FlatFieldStep : 'run'      # SOSS only
+BackgroundStep : 'run'     # SOSS only
+OneOverFStep_int : 'run'
+BadPixStep : 'run'
+TracingStep : 'run'
+# For outlier detection; sigma threshold for a pixel to be flagged as an outlier, spatially.
+space_outlier_threshold : 15
+# For outlier detection; sigma threshold for a pixel to be flagged as an outlier, temporally.
+time_outlier_threshold : 10
+# If True, calculate the stability of the SOSS trace over the course of the TSO using principle component analysis.
+calculate_stability : True
+# Number of principle components to extract. Only necessary if calculate_stability is True.
+pca_components : 10
+# (SOSS only) If True, generate a smoothed estimate of the order 1 white light curve.
+generate_lc : True
+# (SOSS only) Timescale on which to smooth lightcurve estimate (optional).
+smoothing_scale : None
+# (SOSS only) If True, use an F277W filter exposure to create a mask of background order 0s.
+generate_order0_mask : False
+# (SOSS only) Path to a processed (superbias and background subtracted) F277W exposure data frame (optional). Only
+# necessary if generate_order0_mask is True.
+f277w : None
+# DMS Stage 2 kwargs. Format should be: {'step_name': {'kwd': value}}.
+stage2_kwargs : {}
+
+# ===== Stage 3 Input Files & Parameters =====
+# Extraction method. For SOSS, options are 'box' or 'atoca'. For NIRSpec, only 'box' is offered.
+extract_method : 'box'
+# Box width to extract around the trace center. Passing 'optimize' will find and use the aperture width that minimizes
+# the white light curve scatter.
+extract_width : 25
+# (SOSS only) Specprofile reference file for ATOCA (optional).
+soss_specprofile : None
+# Stellar effective temperature in K for wavelength calibration (optional).
+st_teff : 5485
+# Stellar log surface gravity for wavelength calibration (optional).
+st_logg: 4.453
+# Stellar metallicity as [Fe/H] for wavelength calibration (optional).
+st_met : 0.01
+# Planet letter designation.
+planet_letter : 'b'
+# DMS Stage 3 kwargs. Format should be: {'step_name': {'kwd': value}}.
+stage3_kwargs : {}
+
+# ===== Other General Parameters =====
+# Name tag for output file directory.
+output_tag : ''
+# Pipeline stages to run.
+run_stages : [1, 2, 3]
+# Save results of each intermediate step to file.
+save_results : True
+# Force redo of steps which have already been completed.
+force_redo : False
+# Integrations of ingress and/or egress.
+baseline_ints : [191, -128]
+# File with trace centroids for box extraction and 1/f correction (optional).
+centroids : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage2/jw01366001001_04101_00001_nis_centroids.csv'
+# If True, make diagnostic plots.
+do_plots : True
+# ========================= END DMS CONFIG FILE =============================

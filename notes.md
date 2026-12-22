@@ -1906,7 +1906,19 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     darkening are used; what remains is per visit, of both signs, at 15-20 ppm. The free detector offsets of the
     retrieval absorb a constant per detector in any case. Open per visit: HD 209458b F444W (-17 to -20 ppm against
     an independent reduction; against Xue's spectrum the -10 ppm is their stated Stage 1-3 settings, "HD 209458b F444W
-    error-ratio trace") and WASP-39b SOSS (a faint-end additive term).
+    error-ratio trace").
+  - WASP-39b SOSS, rerun from raw data one choice at a time (control bit-identical to production) [M,
+    `records/reduction_checks/flat_offsets/soss/logs/` (`compare_batch1.log` to `compare_batch3.log`, `scales.log`, `box_width_check.log`)]: a
+    background scale changed by 1-2.4 % moves nothing (the integration-level 1/f step absorbs it), so the additive
+    term above is a pattern, not the cause. Two choices the ERS paper states make most of it: a 25-pixel box (ours
+    35; +26.7 +- 3.8 ppm, inferred for the ERS file from its absolute flux [I]) and the background subtracted at
+    group level before the flat field (+5.0 +- 1.3, +13.8 in the faintest quartile). Together they take ours minus
+    ERS from -21.3 +- 6.8 to +8.8 +- 6.6 and the faintest quartile from -68.7 +- 19.4 to -19.1 +- 16.1. Not emulated:
+    their group-level 1/f method and their background model file. The before-flat part is band-limited (2.07-2.80
+    um), so a detector offset does not absorb it; it is a stated choice of theirs, not ours to copy.
+  - WASP-107b F444W: Welbanks et al.'s released spectrum is a quadratic baseline under the record's prior
+    (`errors_found.md`, "WASP-107b NIRCam, Welbanks et al. 2024"); with it the residual is -0.6 +- 4.9 ppm. Their
+    background half-width 13 against our 15 moves +2.6 +- 1.0 ppm [M, `records/reduction_checks/flat_offsets/w107/`].
   - Corrected in `survey_after_recipe.py`: WASP-107b F444W was entered as +29.0, the recipe's change; its residual is
     +44.7 (linear recipe) or -26.4 (quadratic) [M, `depth_offsets/nircam/out/w107_f444w.log`]. Superseded lines in
     the logs: in `hd209_kappa.log` the "kappa ... e-3" line is the absolute depth change (-17 ppm); in

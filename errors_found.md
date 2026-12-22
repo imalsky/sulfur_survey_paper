@@ -249,8 +249,13 @@ the authors; the replicas follow the files.
   the record's Stage 5 parameter files for F322W2 and F444W list c0, c1, c1 and no c2, which Eureka! 1.4 reads as a
   linear trend. The released spectra behave as quadratic fits: regressed on the quadratic-minus-linear change of
   our refits they give 0.49 +- 0.07 (F322W2) and 0.53 +- 0.04 (F444W), against 0 for linear and 1 for quadratic
-  [M, `records/reduction_checks/WASP-107b_checks/f322w2_slope/logs/`]. Which baseline the 0.9 release ran is not
-  settled [I].
+  [M, `records/reduction_checks/WASP-107b_checks/f322w2_slope/logs/`]. On F444W the released spectrum is a quadratic
+  fit with the file's prior width on the second coefficient: refitting our light curves with their whole recipe and
+  c2 under N(0, 0.01) leaves -0.6 +- 4.9 ppm against it (shape chi2 4.8 over 73 bins, residual slope +1.4 ppm/um),
+  against +44.3 (16.2, -64 ppm/um) linear and -26.9 (12.6, +21) with c2 free; widths of 0.005 and 0.02 fit worse,
+  and the regression coefficient is 0.91 +- 0.27 [M, `records/reduction_checks/flat_offsets/w107/quad_prior.log`, `quad_prior_sens.log`]. The
+  archived file, read as Eureka! stores it (a dict, so the second c1 overwrites the first), runs linear, so it is not
+  the file that made the spectrum [I].
 - **WASP-80b MIRI, Triantafillides et al. 2026 (arXiv:2604.13168):** the text gives the MIRI date as
   24 September 2023 in one place and UT 2022 September 24 in the methods
   (`records/planet_papers/pdf/triantafillides26_w80.txt:50`, `:126`); MAST has 1177/1 on 2022-09-24
