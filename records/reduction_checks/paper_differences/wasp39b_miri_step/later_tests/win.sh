@@ -1,0 +1,2 @@
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; PY="taskset -c 57 /home/imalsky/VULCAN_Project/.eureka-env/bin/python -E -s"
+$PY win.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/WASP-39b_MIRI_LRS/uncal W39.npy && $PY win.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/WASP-107b_MIRI_LRS/uncal W107.npy && $PY win.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/HD209458b_MIRI_LRS/uncal H209.npy && touch WIN_DONE || touch WIN_FAILED

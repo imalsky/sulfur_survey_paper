@@ -1,0 +1,5 @@
+set -uo pipefail
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MPLBACKEND=Agg
+export CRDS_PATH=/scratch/imalsky/crds_cache CRDS_SERVER_URL=https://jwst-crds.stsci.edu CRDS_CONTEXT=jwst_1293.pmap TMPDIR=/home/imalsky/tmp
+export EMUL_ROOT=/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/soss/emul8 EMUL_CUBES=full BGX0=300; mkdir -p $EMUL_ROOT
+taskset -c 50-55 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python -E -s /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/soss/emul7.py 50 full && taskset -c 50 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python -E -s /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/soss/trace_ext.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/soss/emul8 full && touch /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/soss/E8_DONE || touch /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/soss/E8_FAILED

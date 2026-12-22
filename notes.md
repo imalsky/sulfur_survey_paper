@@ -3054,9 +3054,30 @@ shown to be ours.
   an outside review finds 0.3-0.6 % against no contrast but 5-7 % against Powell et al.'s SO2 model), its edge is at 9.0 or 10.0 um depending on
   extraction. A steady blend is excluded (+4 to +5.5 % extra light needed at 10.0 um, -0.05 +- 0.31 % found against
   another star). Brighter-fatter is not excluded: the test (-0.5 +- 0.3 % across row 242, -4.6 % needed) measures ramp
-  curvature, not the response to a transit. Diffuse
-  light is not excluded (background signal 3.3 +- 3.1 %). Missing: a second LRS visit of the planet. The
-  survey fits MIRI from 5.0 to 10.0 um only.
+  curvature, not the response to a transit. Missing: a second LRS visit of the planet; the archive holds none, nor a MIRI eclipse. The
+  survey fits MIRI from 5.0 to 10.0 um only. Later tests [M, `wasp39b_miri_step/later_tests/`]; the fall is the
+  10-11 minus the 9-10 um depth. OPEN:
+  - Flat diffuse light: a level free in every integration changes the fall by -214 +- 164 ppm where that cause
+    predicts +640, so it is excluded (2.8 sigma at 10-10.5 um alone).
+  - Not the cause: charge moved from core to wing (-1002 +- 342 ppm left), the linearity file (-914 to -1243), light left
+    by the star or an earlier target (a blank-sky exposure 25 min later shows under 0.2 % of the star).
+  - An outside review's wing against core anomaly is real, but it lies at the edge of the shadowed region (10.55 um), not at
+    10.0 um.
+  - No other visit falls at 10-10.5 um: WASP-39b -825 +- 262 ppm; WASP-107b -181 +- 81, WASP-80b -105 +- 109,
+    HAT-P-12b +241 +- 257, HD 209458b +22 +- 72.
+  - Against Powell et al.'s model with SO2 the odd part is 9-10 um being high (+649 ppm; 10-11 um -122). SO, of 27 gases and
+    4 condensates, removes most of the fall (-771 +- 231 to -306 +- 261 ppm) at SO/SO2 = 4.7, inside the range of their
+    photochemical models. A lead only [I]: the base model fits poorly and its scale height is fixed [E].
+  - The blank sky is 0.4-0.7 % brighter under the trace than beside it. If that light is additive in the transit data our
+    depths are low by about 35 ppm at 5-7 um, 90 at 7-8, 215 at 8-9 and 460 at 9-10 [E]; over five visits the depths
+    respond by 0.34 +- 0.21 of that. OPEN, under test; the survey spectra are unchanged.
+- **WASP-39b SOSS order 2** (Feinstein et al. 2023): ours minus their box light curves tilts by +170 to +204 ppm/um in all
+  eight versions with a linear trend [M, `records/reduction_checks/paper_differences/wasp39b_soss/order2/`]. Their box curves are
+  the outlier: their own ATOCA extraction minus their box is +148 +- 38, ours minus ATOCA +33 +- 50, and five other
+  published spectra lie on our side (they share photons, and each has an error of 226-347). Not the cause: box edges, a
+  wavelength shift, order 1 light (+5 +- 3), a shared column level, or their October 2022 code run in full (+179 +- 83 left).
+  Lead, not tested with their own flags: that code replaces flagged pixels before the box sum and not before ATOCA. Missing: their Stage 2
+  files with the pixel flags. OPEN.
 - **TrES-4b G395H, Meech et al. 2025 (Zenodo 15097695):** both spectroscopic fit files hold the planet radius under a
   prior N(0.09, 0.01) (`S5_fit_par_nrs1.epf:14`, `S5_fit_par_nrs2.epf:14`), the same line as the WASP-15b record
   (Zenodo 14779026), while its white-light files start the radius at 0.10452 [M]. Refitting the record's own light

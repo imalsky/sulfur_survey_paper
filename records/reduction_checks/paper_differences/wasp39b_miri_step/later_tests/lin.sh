@@ -1,0 +1,3 @@
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; PY="taskset -c 58 /home/imalsky/VULCAN_Project/.eureka-env/bin/python -E -s"
+$PY winlin.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/WASP-39b_MIRI_LRS/uncal W39cus.npy /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits
+$PY winlin.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/WASP-39b_MIRI_LRS/uncal W39def.npy /scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_linearity_0032.fits && touch LIN_DONE || touch LIN_FAILED
