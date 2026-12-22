@@ -1560,7 +1560,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     position and width -0.8; start trim under 3. Their full Eureka! recipe gives +22.0 (2.70); with their limb
     darkening and epf orbit +22.9 (2.82).
   - A remainder of +23 to +25 +- 8 ppm/um is not explained (readings of Pegasus' background and a reference-pixel step were
-    tested later, below; its extraction and jwst 1.10.2 are not). It is within the 38-60 ppm/um seen between published reductions of the same visit (HD 189733b F444W,
+    tested later, below; its extraction is not). It is within the 38-60 ppm/um seen between published reductions of the same visit (HD 189733b F444W,
     WASP-80b F444W). Our background subtraction transits at 1.05 of the depth (stellar wings). The bound of 2.3
     ppm/um once drawn from that is withdrawn: `s_remainder_bg.py` combined the 100 sky channels as independent, and
     they are not (median correlation 0.80 between channels, an outside review's measurement), and the ratio bounds
@@ -1577,6 +1577,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     is significant. The hxrg test is not the paper's operation: ours replaces the pipeline's reference-pixel step on
     the group images, theirs acts on the rate images after the spline background is removed, so their step is not
     tested. What is left is the size of the difference between the paper's own two pipelines; its cause is OPEN.
+  - The paper's pipeline version, jwst 1.10.2 with the same reference files, is not the cause: it moves the slope by +8 to +18
+    ppm/um for box extraction (about 1 sigma), by under 3 for our closest reading of Pegasus (-8.6 +- 8.2 against Table 3), and by about -5
+    on F444W [M, `records/reduction_checks/paper_differences/gj3470b/jwst1102/`]. Its reference pixels are blank in the rate images, so
+    a correction there has nothing to act on. That reading of Pegasus is unstable on F444W and is no
+    basis for a cause. Missing: the Pegasus code; its public repository holds a licence, a README and one figure.
   - Their record: App. B.2 says Table 3 is not offset, note G1 and the overlap say it is (`errors_found.md` item 30).
   - Verdict: limb darkening for -42 of +67 ppm/um; accepted by the maintainer on that cause
     (`accepted_comparisons.csv`).

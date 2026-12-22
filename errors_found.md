@@ -619,6 +619,10 @@ issue trackers"; not re-read].
 - **Also, Fig. 7's caption:** it says the curves are smoothed over 3 points; the F444W Pegasus curve is a 7-point running mean of
   Table 4 (rms 0.004 ppm against 36 ppm for 3 points; 66 plotted points from 72 bins) [M,
   `records/reduction_checks/paper_differences/gj3470b/`]. Display only.
+- **Also, Fig. 2 and Table 3 differ:** the F322W2 points drawn between 3.50 and 3.80 um lie 20.4 +- 0.4 ppm below Table 3 (the 6 of
+  its 20 bins whose markers can be read), while the 29 readable points elsewhere agree to -0.1 +- 0.4 ppm. The table or
+  the figure comes from another version of the spectrum; which one is final is not stated [M,
+  `records/reduction_checks/paper_differences/gj3470b/jwst1102/results/digitize_nicecomp.txt`].
 - **How big:** 163 ppm, a constant.
 - **Changes a result?** No: a constant offset, removed by any comparison or retrieval that fits one; a user who
   applies the offset again from the text shifts F322W2 by 163 ppm against F444W.
