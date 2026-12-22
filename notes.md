@@ -2976,7 +2976,7 @@ The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.m
 
 ### Outside reviews: reductions
 
-#### Causes recorded for seven visits, checked from the raw evidence
+#### Causes recorded for six visits, checked from the raw evidence
 
 - Answers as received: `records/reduction_checks/cause_reviews/review_*.txt`. Each reviewer recomputed the key numbers.
 - WASP-96b, the exoTEDRF clip (`errors_found.md` item 34): REAL, reproduced (-96 and -83 ppm). Our "same in every bin"

@@ -400,7 +400,7 @@ The driver is not edited while the queue runs; each product is checked by hand f
 ## Records
 
 - **Six causes were recorded as shown before an independent check** [M, CONFIRMED]: a review from the raw files
-  (`notes.md` "Causes recorded for seven visits, checked from the raw evidence") found `errors_found.md` item 34
+  (`notes.md` "Causes recorded for six visits, checked from the raw evidence") found `errors_found.md` item 34
   wrong in saying the clip's change is the same in every bin (it scatters by 103 and 128 ppm), and the verdicts on
   HD 189733b F444W, HAT-P-12b MIRI, WASP-39b SOSS, HD 209458b F444W and the WASP-107b F444W prior width stronger than
   the tests allow. No spectrum or fit changes. Fixed: the entries are reworded; the open parts are being tested.
