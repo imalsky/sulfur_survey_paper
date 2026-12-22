@@ -1,0 +1,58 @@
+== nrs1: 286 channels, 260 with both q clear
+T2 nrs1 q1: Sing median 0.082 (line 0.082), ours free median 0.096; corr +0.674, high-pass corr +0.520; median(ours - Sing) +0.009, rms 0.023; Sing scatter about line 0.025, ours 0.026; at a bound (<0.01 or >0.99): Sing 0.00, ours 0.00
+T2 nrs1 q2: Sing median 0.203 (line 0.205), ours free median 0.178; corr +0.628, high-pass corr +0.603; median(ours - Sing) -0.037, rms 0.130; Sing scatter about line 0.156, ours 0.143; at a bound (<0.01 or >0.99): Sing 0.02, ours 0.04
+T3 nrs1 published depth vs Sing q: corr with dq1 +0.079 [-0.06,+0.23], dq2 -0.022 [-0.19,+0.14], multiple R 0.087 [0.03,0.25], coefs dq1 +551 dq2 +40 ppm per unit q
+T3 nrs1 our FIXED (sing_recipe) depth vs our free q: corr with dq1 +0.049 [-0.09,+0.18], dq2 -0.070 [-0.20,+0.06], multiple R 0.070 [0.02,0.21], coefs dq1 -49 dq2 -64 ppm per unit q
+T3 nrs1 our FIXED (prod LD) depth vs our free q: corr with dq1 +0.034 [-0.10,+0.16], dq2 -0.060 [-0.20,+0.08], multiple R 0.063 [0.02,0.21], coefs dq1 -125 dq2 -66 ppm per unit q
+T3 nrs1 our FREE depth vs our free q: corr with dq1 -0.287 [-0.42,-0.15], dq2 -0.021 [-0.18,+0.15], multiple R 0.469 [0.37,0.57], coefs dq1 -3963 dq2 -562 ppm per unit q
+T3 nrs1 published depth vs our free q: corr with dq1 +0.034 [-0.09,+0.16], dq2 -0.091 [-0.27,+0.07], multiple R 0.107 [0.02,0.30], coefs dq1 -412 dq2 -135 ppm per unit q
+T3 nrs1 our FREE depth vs Sing q: corr with dq1 -0.176 [-0.31,-0.03], dq2 +0.044 [-0.11,+0.19], multiple R 0.199 [0.09,0.33], coefs dq1 -1440 dq2 -111 ppm per unit q
+T4 nrs1 fixed_prod   [all  ] slope vs Sing   -70.7 (3.59 sigma), err ratio 0.956, high-pass corr 0.642, rms 106.3
+T4 nrs1 fixed_prod   [clear] slope vs Sing   -55.6 (2.85 sigma), err ratio 0.956, high-pass corr 0.656, rms 96.4
+T4 nrs1 sing_recipe  [all  ] slope vs Sing   +12.6 (0.64 sigma), err ratio 0.958, high-pass corr 0.643, rms 103.1
+T4 nrs1 sing_recipe  [clear] slope vs Sing   +28.1 (1.42 sigma), err ratio 0.958, high-pass corr 0.654, rms 96.1
+T4 nrs1 free         [all  ] slope vs Sing   -63.3 (2.63 sigma), err ratio 1.165, high-pass corr 0.546, rms 129.5
+T4 nrs1 free         [clear] slope vs Sing   -51.5 (2.10 sigma), err ratio 1.165, high-pass corr 0.595, rms 117.6
+T4 nrs1 their_q      [all  ] slope vs Sing   -90.4 (3.32 sigma), err ratio 0.957, high-pass corr 0.508, rms 137.2
+T4 nrs1 their_q      [clear] slope vs Sing   -82.8 (2.89 sigma), err ratio 0.958, high-pass corr 0.491, rms 134.8
+T4 nrs1 their_q_p0   [all  ] slope vs Sing   -90.9 (3.34 sigma), err ratio 0.957, high-pass corr 0.509, rms 137.1
+T4 nrs1 their_q_p0   [clear] slope vs Sing   -83.4 (2.91 sigma), err ratio 0.958, high-pass corr 0.493, rms 134.7
+T4 nrs1 their_q_p1   [all  ] slope vs Sing   -90.0 (3.30 sigma), err ratio 0.958, high-pass corr 0.506, rms 137.1
+T4 nrs1 their_q_p1   [clear] slope vs Sing   -82.4 (2.87 sigma), err ratio 0.958, high-pass corr 0.490, rms 134.8
+T4 nrs1 their_q_p2   [all  ] slope vs Sing   -90.3 (3.31 sigma), err ratio 0.958, high-pass corr 0.509, rms 137.1
+T4 nrs1 their_q_p2   [clear] slope vs Sing   -82.7 (2.88 sigma), err ratio 0.958, high-pass corr 0.492, rms 134.8
+T4 nrs1 their_q_p3   [all  ] slope vs Sing   -90.0 (3.30 sigma), err ratio 0.957, high-pass corr 0.509, rms 137.3
+T4 nrs1 their_q_p3   [clear] slope vs Sing   -82.4 (2.87 sigma), err ratio 0.958, high-pass corr 0.492, rms 135.0
+T5 nrs1: corr(Sing - fixed, free - fixed) observed +0.065; null A (smooth(fixed) + indep. noise of Sing's errors) -0.076 +- 0.061 (p of >= obs 0.0110); null B (fixed + indep. noise) +0.002 +- 0.089; corr(Sing - fixed, their_q - fixed) +0.015
+ERR nrs1 fixed_prod 2.74-2.99: 0.958  2.99-3.23: 0.956  3.23-3.47: 0.952  3.48-3.71: 0.956
+ERR nrs1 free       2.74-2.99: 1.176  2.99-3.23: 1.167  3.23-3.47: 1.160  3.48-3.71: 1.160
+ERR nrs1 their_q    2.74-2.99: 0.962  2.99-3.23: 0.958  3.23-3.47: 0.957  3.48-3.71: 0.956
+== nrs2: 288 channels, 256 with both q clear
+T2 nrs2 q1: Sing median 0.044 (line 0.033), ours free median 0.060; corr +0.637, high-pass corr +0.556; median(ours - Sing) +0.012, rms 0.022; Sing scatter about line 0.023, ours 0.027; at a bound (<0.01 or >0.99): Sing 0.04, ours 0.02
+T2 nrs2 q2: Sing median 0.208 (line 0.222), ours free median 0.118; corr +0.537, high-pass corr +0.497; median(ours - Sing) -0.051, rms 0.262; Sing scatter about line 0.281, ours 0.261; at a bound (<0.01 or >0.99): Sing 0.20, ours 0.28
+T3 nrs2 published depth vs Sing q: corr with dq1 -0.299 [-0.41,-0.19], dq2 +0.188 [+0.08,+0.29], multiple R 0.299 [0.19,0.41], coefs dq1 -2449 dq2 -3 ppm per unit q
+T3 nrs2 our FIXED (sing_recipe) depth vs our free q: corr with dq1 +0.042 [-0.09,+0.18], dq2 -0.106 [-0.22,+0.02], multiple R 0.114 [0.03,0.25], coefs dq1 -337 dq2 -89 ppm per unit q
+T3 nrs2 our FIXED (prod LD) depth vs our free q: corr with dq1 +0.047 [-0.09,+0.19], dq2 -0.126 [-0.25,+0.00], multiple R 0.136 [0.04,0.27], coefs dq1 -414 dq2 -104 ppm per unit q
+T3 nrs2 our FREE depth vs our free q: corr with dq1 -0.337 [-0.44,-0.22], dq2 +0.000 [-0.12,+0.12], multiple R 0.458 [0.35,0.56], coefs dq1 -4314 dq2 -298 ppm per unit q
+T3 nrs2 published depth vs our free q: corr with dq1 -0.304 [-0.42,-0.18], dq2 +0.051 [-0.06,+0.16], multiple R 0.370 [0.26,0.48], coefs dq1 -3574 dq2 -210 ppm per unit q
+T3 nrs2 our FREE depth vs Sing q: corr with dq1 -0.246 [-0.36,-0.13], dq2 +0.136 [+0.02,+0.25], multiple R 0.248 [0.14,0.37], coefs dq1 -2106 dq2 -23 ppm per unit q
+T4 nrs2 fixed_prod   [all  ] slope vs Sing   +79.3 (4.32 sigma), err ratio 0.828, high-pass corr 0.751, rms 129.7
+T4 nrs2 fixed_prod   [clear] slope vs Sing   +95.1 (4.97 sigma), err ratio 0.827, high-pass corr 0.754, rms 125.6
+T4 nrs2 sing_recipe  [all  ] slope vs Sing   +89.3 (5.01 sigma), err ratio 0.832, high-pass corr 0.760, rms 128.2
+T4 nrs2 sing_recipe  [clear] slope vs Sing  +103.9 (5.62 sigma), err ratio 0.832, high-pass corr 0.763, rms 124.4
+T4 nrs2 free         [all  ] slope vs Sing    +1.3 (0.10 sigma), err ratio 1.003, high-pass corr 0.861, rms 95.3
+T4 nrs2 free         [clear] slope vs Sing    +9.6 (0.74 sigma), err ratio 1.002, high-pass corr 0.855, rms 92.7
+T4 nrs2 their_q      [all  ] slope vs Sing   +16.4 (0.99 sigma), err ratio 0.830, high-pass corr 0.786, rms 116.0
+T4 nrs2 their_q      [clear] slope vs Sing   +15.3 (0.90 sigma), err ratio 0.829, high-pass corr 0.792, rms 109.4
+T4 nrs2 their_q_p0   [all  ] slope vs Sing   +17.1 (1.03 sigma), err ratio 0.830, high-pass corr 0.786, rms 116.0
+T4 nrs2 their_q_p0   [clear] slope vs Sing   +16.0 (0.95 sigma), err ratio 0.829, high-pass corr 0.792, rms 109.4
+T4 nrs2 their_q_p1   [all  ] slope vs Sing   +17.3 (1.04 sigma), err ratio 0.830, high-pass corr 0.784, rms 116.6
+T4 nrs2 their_q_p1   [clear] slope vs Sing   +16.4 (0.96 sigma), err ratio 0.829, high-pass corr 0.789, rms 110.1
+T4 nrs2 their_q_p2   [all  ] slope vs Sing   +17.3 (1.04 sigma), err ratio 0.830, high-pass corr 0.786, rms 116.0
+T4 nrs2 their_q_p2   [clear] slope vs Sing   +16.2 (0.96 sigma), err ratio 0.830, high-pass corr 0.792, rms 109.4
+T4 nrs2 their_q_p3   [all  ] slope vs Sing   +16.6 (1.01 sigma), err ratio 0.830, high-pass corr 0.787, rms 115.6
+T4 nrs2 their_q_p3   [clear] slope vs Sing   +15.6 (0.93 sigma), err ratio 0.830, high-pass corr 0.795, rms 109.0
+T5 nrs2: corr(Sing - fixed, free - fixed) observed +0.690; null A (smooth(fixed) + indep. noise of Sing's errors) +0.005 +- 0.049 (p of >= obs 0.0000); null B (fixed + indep. noise) -0.000 +- 0.065; corr(Sing - fixed, their_q - fixed) +0.535
+ERR nrs2 fixed_prod 3.83-4.16: 0.823  4.17-4.50: 0.828  4.50-4.83: 0.834  4.84-5.16: 0.833
+ERR nrs2 free       3.83-4.16: 0.999  4.17-4.50: 1.005  4.50-4.83: 1.007  4.84-5.16: 1.005
+ERR nrs2 their_q    3.83-4.16: 0.826  4.17-4.50: 0.829  4.50-4.83: 0.834  4.84-5.16: 0.836

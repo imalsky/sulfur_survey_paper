@@ -1,0 +1,46 @@
+**−110.35 ± 6.25 ppm (NRS1), −127.83 ± 10.74 ppm (NRS2).** I independently refitted the light curves and recovered both offsets.
+
+| Recomputed quantity | NRS1 | NRS2 |
+|---|---:|---:|
+| Bins | 75 | 90 |
+| Our Table 1 fit, ppm | 14259.03 | 14301.87 |
+| Published Eureka!, ppm | 14148.68 | 14174.04 |
+| Published exoTEDRF figure, ppm | 14138.08 | 14174.30 |
+| Eureka! − exoTEDRF, ppm | +10.60 | −0.26 |
+| Eureka! correlation with ours | 0.9796 | 0.9745 |
+| Residual scatter, ppm | 54.2 | 101.9 |
+| Residual slope, ppm/µm | −5.4 ± 26.5 | +29.5 ± 27.8 |
+| Slope p-value | 0.840 | 0.292 |
+
+**Consistent with flat offsets.** Zero offset is rejected at 17.6σ and 11.9σ using paired-bin standard errors. These measure spectral agreement, excluding uncertainty in a shared depth systematic.
+
+Sources below use `O` = `scratch/overnight/wasp96b`, `R` = `records/reduction_checks/WASP-96b_checks`, and `P` = `records/planet_papers/pdf/radica26.txt`.
+
+`R/published_{eureka,exotedrf}_R300_from_figure.csv:2-166`, `R/offsets_trace/out/grid_fit.csv:2-166`, `O/hellier_fit.py:18-55`.
+
+### Explanations
+
+**(a) Plotting or normalization. Strongly supported.** The exoTEDRF figure itself is demonstrably shifted relative to its deposited table by **−70.02 and −0.02 ppm**, with scatter below 0.02 ppm. This establishes a display-level adjustment for NRS1. `R/published_reductions.py:99-111`, `R/published_reductions.log:5,12`.
+
+Eureka! minus exoTEDRF has bin scatter 132.3/344.4 ppm, hence mean errors 15.3/36.3 ppm. Assuming independent Gaussian bins and detectors, the probability of agreement within the observed absolute differences is:
+
+- Equal underlying means — **0.30%** jointly.
+- Expected differences +96.1/+83.1 ppm from clipping — **4.5 × 10⁻¹²** jointly, discrepancies of 5.60σ/2.30σ.
+
+The latter is conditional. The clip measurements are white-light replays, and shared detector systematics invalidate a literal independent-bin probability. The actual R300 replay shifts are −91.4/−101.0 ppm. The already demonstrated −70 ppm plotting adjustment further complicates the null.
+
+`R/exotedrf_clip/out/clip_replay_t230_nrs1.log:17-26`, `…nrs2.log:13-22`, `O/part2_nrs{1,2}.log:7-8`.
+
+**(b) Different orbit. Disfavored, still open.** Hellier-like geometry leaves +3.3 ± 6.4 and −20.4 ± 11.0 ppm. Means alone cannot exclude it. The paper explicitly specifies Table 1. `O/out/hellier_fit.log:1-8`, `P:2294-2301`.
+
+**(c) Limb darkening.** Fixed quadratic versus four-parameter changes depths by −1.48/−0.82 ppm. Even quadratic priors leave discrepancies of 10.1σ/10.7σ. Tested prescriptions excluded. `R/offsets_trace/out/grid_fit.csv:2-166`.
+
+**(d) Baseline or white-light anchor.** My quadratic-baseline refits leave 9.4σ/7.2σ discrepancies. A file-boundary step reduces these to 1.6σ/2.1σ but increases residual scatter to 251/330 ppm. White-light anchoring remains possible. `O/hellier_fit.py:23-47`, `R/offsets_trace/scripts/white_ratio.py:80-109`, `P:286-298`.
+
+**(e) Our error.** Independent unclipped exoTEDRF reruns reproduce our means within 0.2σ/1.5σ. Matching the published jump threshold changes depths by less than 1 ppm. A shared systematic remains possible. `O/part2_nrs{1,2}.log:2-7`, `O/out/eu_score_jump10_quick.log:3-8`.
+
+### Decisive available test
+
+Regress the demeaned Eureka! residuals against the demeaned Hellier-minus-Table-1 depth pattern. I obtain a joint coefficient **−1.11 ± 0.62** with heteroskedasticity-robust errors. A flat translation predicts zero, Hellier predicts one, disfavored at **3.4σ**. Shared extraction noise limits that significance. `O/hellier_fit.py:56-63`, `O/out/hellier_fit.log:3-8`.
+
+**Verdict:** Flat discrepancy demonstrated. Normalization strongly supported. The specific adjustment of Eureka! remains open without its original fitted depths or plotting code.

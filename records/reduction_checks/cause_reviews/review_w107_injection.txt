@@ -1,0 +1,54 @@
+## 1. WASP-107b — strong evidence of free limb darkening on NRS2
+
+**−0.299 on NRS2 versus +0.079 on NRS1.** I would classify NRS2 as a **strong, unexplained mismatch**, short of a demonstrated text–table inconsistency. NRS1 is consistent with the stated fixed fit.
+
+I recomputed depths and uncertainties from `data/published_spectra/raw/zenodo_10891400/Sing_2024_Fig2_WASP107b_transit_spec_data.csv:1–577`. The paper specifies fixed, offset coefficients in `arxiv_src/p.txt:317–325,336–352`.
+
+| Recomputed statistic | NRS1 | NRS2 |
+|---|---:|---:|
+| Clear bins | 260 | 256 |
+| Published depth vs digitised Δq₁ | +0.079 | −0.299 |
+| Our offset-fixed depth vs digitised Δq₁ | +0.014 | −0.026 |
+| Our free depth vs digitised Δq₁ | −0.176 | −0.246 |
+| Our offset-fixed depth vs our fitted Δq₁ | +0.050 | +0.045 |
+| Our free depth vs our fitted Δq₁ | −0.286 | −0.335 |
+| Median error ratio, fixed/published | 0.958 | 0.832 |
+| Median error ratio, free/published | 1.165 | 1.003 |
+| Published − offset-fixed slope, ppm/µm | −12.6 ± 19.7 | −89.3 ± 17.8 |
+| Published − free slope, ppm/µm | +63.3 ± 24.1 | −1.3 ± 12.5 |
+
+Correlations use a 15-bin running-median subtraction and Δq₁ relative to the offset model. Ratios and weighted slopes use all matched bins. The slopes against our production LD are +70.7 and −79.3 ppm/µm. Sources are `ld_fig/fits_nrs1.csv:1–287`, `fits_nrs2.csv:1–289`, `ldfig_tests.py:37–38,53–86`, and `records/reduction_checks/WASP-107b_checks/g395h_slope/fitlib.py:114–133`.
+
+**Alternative explanations**
+
+- **Extra noise.** Adding independent Gaussian noise to our fixed NRS2 depths to match published errors reproduced the observed scatter (189.8 versus 190.1 ppm). Across 6,000 simulations, the central 95% correlation range was −0.074 to +0.058. The observed −0.299 remains unexplained. (`fits_nrs2.csv:1–289`)
+- **Different reduction.** I refitted GLBS-off and archive x1d light curves. Fixed fits give correlations −0.018 and −0.025 against digitised Δq₁, while free fits give −0.251 and −0.241. However, fixed-fit slopes become +19.8 and −14.9 ppm/µm. The slope alone is inconclusive. (`ld/fingerprint.py:23–28,45–76`)
+- **Digitisation.** Shifting NRS2 labels by −1/+1 bin gives +0.015/−0.041. Reading the solid blue model directly from the JPEG gives −0.308. Independent fitted q₁ values correlate at +0.556 with the digitisation. (`ld_fig/digitise.py:46–55,126–144`, `lagwin.py:9–31`, `calib.json:2–9`)
+- **Error rescaling** can reproduce the ratios but cannot produce the depth–q correlation. Shared light-curve noise is tested directly by our fixed/free comparisons above. (`ld_fig/ldfig_tests.py:72–76,114–119`)
+
+**Strongest objection.** FIREFLy could have detector-specific, time-correlated residuals projecting onto both depth and fitted limb darkening even after fixing the latter. Our reductions cannot exclude that covariance. The archive supplies depths and errors without final fit parameters. The evidence strongly favors free-fit noise, but establishing which fit was exported requires their fit records.
+
+## 2. HAT-P-1b — integer rounding reproduces the excess
+
+**+48.57 ppm and +63.10 ppm/µm** for the held-background injection, versus **+2.53 and +5.28** for all rows. (`inject/inj_fit_lin12.csv:1–66`, `inj_fit_lin12all.csv:1–66`)
+
+I independently reconstructed the injection from the original ramps over all 199 full-transit integrations, using linearised group slopes, a ±4-row aperture and matched background subtraction.
+
+| Before pipeline processing | Step, ppm | Slope, ppm/µm |
+|---|---:|---:|
+| Floating-point injection | 0.0 | 0.0 |
+| Rounded integer DN | +53.6 | +67.0 |
+
+The rounded prediction correlates **0.978** with the measured 65-bin excess. The two outermost aperture rows alone predict +44.5 ppm of step. (`inject/diffcheck.py:5–23`, `quantcheck.py:23–52`, `inject_lin.py:68–92`; my calculation adds matched background subtraction.)
+
+Analytically, let \(S=d-B\), depth \(\delta=0.0144\), and \(R\) denote the background-subtracted aperture ramp slope. Exact injection gives \(R'=(1-\delta)R\). Integer rounding introduces linearised error \(\epsilon\), yielding
+
+\[
+\Delta D=-10^6 R(\epsilon)/R.
+\]
+
+Red outer-wing ramps accumulate roughly 60 DN, so the intended decrement is only 0.864 DN. Rounding produces a staircase whose fitted decrement exceeds the intended slope. (`bgprofile.py:6–21`, `inject_lin.py:74–92`, `uncal_lin12/inject.json:2–16`)
+
+The design holds a column median, scales residual wings, preserves reference columns and inverts linearity. Its background contains detector noise as well as possible stellar wings. **The excess is an injection artefact.** Neither reference-pixel processing nor subsequent extraction is necessary to generate it.
+
+**Decisive measurement:** repeat the full pipeline with unbiased stochastic DN rounding, averaging independent realizations. The predicted step should collapse toward zero. (`inject_lin.py:87–95`)

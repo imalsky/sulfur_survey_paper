@@ -1,0 +1,53 @@
+**A. −48.31 ppm/µm, shifted by +26.98 or +36.24 — OVERSTATED.**
+
+I reproduce both shifts, corresponding to 56% and 75% of the gap. Full nonlinear refits give +25.50 and +35.30. The two implementations differ because SPARTA’s actual code calculates the column background before subtracting the row background. Adding the row subtraction alone to our box extraction gives +25.46.
+
+The **±17.17 and ±17.39 bootstrap errors are already paired**. I reproduced them with 1,000 draws. The ±4.59 and ±4.03 errors measure scatter around the fitted wavelength trend, missing correlated fluctuations across bins. For this particular realized dataset, the intervention’s measured shift is directly observable. For statistical confidence in its explanatory power, use the paired bootstrap. Only 60% and 78% of draws explain more than half the observed gap. A substantial contribution is demonstrated, majority attribution remains uncertain.
+
+`item1/outopt444/fitopt_bins.csv:2–22`, `item1/fitopt.py:141–163`, `item1/sparta_dl/c5254ab5/remove_bkd.py:29–46`, `scratch/nircam_miri_diffs/item1/outbg/bootstrap_summary_eu_b20.csv:5`.
+
+**Fu check — partially supported.** Observed ours−Fu is −9.73, predicted −5.72. Observed Zhang−Fu is +38.58, predicted +29.57. However, the correction calculation uses 1% stellar dimming instead of Fu’s stated 2.7% for F444W. Correcting that assumption changes the estimated chromatic correction from +15.79 to +25.39 ppm/µm and inferred ours−uncorrected Fu to +15.66. Fu’s amplifier-specific common-mode correction is also absent from the emulation.
+
+`item1/outopt444/fitopt_summary.csv:2–4,29–34`, `f444w_slope/s5_fu.py:62–68`, `fu24_hd189.txt:212–213,343,1087–1093`.
+
+**B. 560.6 → 356.1 and 616.4 → 391.0 ppm — SUPPORTED.**
+
+I reran the calculation from segment arrays. Identical 7,217 and 8,857 integrations respectively, common finite-column masks, identical 11- and 19-row boxes within each comparison. Identical clipping rules, although background rejection is recalculated separately. These are point-to-point box-extraction scatters.
+
+Transit leakage is possible. I reproduce row-level transit coefficients of −15.05 to −61.47 and +41.01 to +76.33 ppm. These establish transit-correlated structure, without identifying its physical origin. The subsequent column fit matters considerably. F322W2 row-only versus raw changes depths by −46.3 to −28.0 ppm, whereas adding the row step before our column fit gives −10.8 to +2.6 ppm.
+
+`item1/scatter_check.py:18–45`, `item1/process_bg322.py:201–218,287–304`, `item1/logs/rowoff_check444.log:1–21`, `rowoff_check.log:1–31`, `item1/out/fit322_bins.csv:2–32`.
+
+**C. −55.99 ppm at 3.05 µm — OVERSTATED.**
+
+That sign is blue minus red. The unscaled uncertainty is 14.15 ppm. Scanning all 28 breaks, I obtain Δχ² = 15.65 against a constant. Two million independent Gaussian simulations using the supplied errors give **global p = 0.00127**. Against a fitted straight line, adding a break gives Δχ² = 3.99 and global p = 0.478. The distinction depends strongly on assumed noise scale and covariance.
+
+Zhang-like joint fits leave 25.92–34.24 ppm. Tested choices explain part of the discrepancy. Fu−Zhang independently gives 55.21 ppm and ours−Fu only 0.77 ppm, strong evidence against an error unique to us, without excluding shared systematics.
+
+`f322w2_slope/s11_step.py:29–42`, `logs/s11_step.log:1–32`, `item1/logs/fitjoint322.log:2–5`, `fitjointfixy322.log:2–5`.
+
+**D. −20.26 → +5.36 ± 2.24 ppm — OVERSTATED.**
+
+The numbers reproduce. The matched control is −27.06, and changing Stage 3 adds +32.42 ppm. The −6.80 ± 0.33 ppm batching effect therefore matters materially. Eureka actually reuses the first four-file median profile across batches. Furthermore, the emulation uses an unweighted constant background fit, while Maguire specifies a weighted average. The background window alone moves depths +34.59 ppm. Strong mechanism evidence, incomplete quantitative reproduction.
+
+`item2/logs/c_ctrl.csv:2–4`, `c_mag_opt.csv:2–4`, `c_bg8_opt.csv:3`, `scripts/run_c1.sh:16–21`, `maguire26_hd209.txt:176–182`, installed Eureka `s3_reduce.py:366–373`, `background.py:242–253`.
+
+**E. 0.851640, reciprocal 1.174205 — OVERSTATED.**
+
+Confirmed across 25 channels. Missing exact choices include dynamic nested sampling, the published 1.6× photon-noise exclusion, and 9σ clipping in the sampled run. The separate 9σ least-squares check gives median error ratio 1.0000. The residual remains unexplained by tested variants.
+
+`item2/logs/a_fits.jsonl:1–49`, `scripts/fit_recipe.py:68–81`, `logs/sig9_lsq.log:1–4`, `xue24_hd209.txt:207–210,222–235`.
+
+**F. +11.09 ± 7.71 ppm/µm — NOT SUPPORTED as stated.**
+
+I reproduced this against **Table 3, Pegasus**. Against digitized Figure 7 Eureka!, the smoothed residual slope is +7.26. Eureka!−Pegasus is +9.10. The attribution is unproven.
+
+`item3/scripts/s_ladder.py:83–89`, `logs/s_ladder_c1535.log:8`, `beatty.txt:314–323`.
+
+**G. Seven points — SUPPORTED for F444W Pegasus.**
+
+72 Table 4 bins produce 66 plotted vertices. Seven-point smoothing gives RMS 0.0036 ppm, maximum 0.0084 ppm. Three-point smoothing evaluated at identical centers gives RMS 36.06 ppm.
+
+`beatty.txt:1570–1573`, `item3/fig/p16.svg:1071`, `apjlad55e9t4_mrt.txt:18–89`.
+
+All checks were read-only. I did not consult the findings files.

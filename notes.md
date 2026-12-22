@@ -308,6 +308,25 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     Untested: ramp weighting (the options do nothing in 1.4, `errors_found.md` item 14), linearity (one reference
     file in every context), the paper's exoTEDRF steps, NRS2.
   - Our per-detector orbit against the paper's: -44.2 and -10.3 ppm; limb darkening -3.3 and +2.4 ppm.
+  - The paper's Eureka! points (its R300 figure; no table is deposited) are ours minus a flat offset [M,
+    `records/reduction_checks/paper_differences/wasp96b/`; recomputed by an outside review,
+    `records/reduction_checks/cause_reviews/review_w96_eureka.txt`]. With the paper's Table 1 orbit and limb
+    darkening on our curves: figure minus ours -110.4 +- 6.3 (NRS1) and -127.8 +- 10.7 ppm (NRS2), correlation
+    0.98 and 0.97, slopes -5 +- 27 and +30 +- 28 ppm/um. Their stated Eureka! settings, one at a time from raw data
+    (optimal-extraction rejection 5 and 10, profile rejection 5, jump threshold 10, the Stage 4 mask, stock Eureka!
+    without our two repairs), move the mean by at most 36 ppm, and by at most 14 with their Stage 4 mask on.
+    Reading, strongly supported and not demonstrated: the points were moved when plotted. The figure's exoTEDRF NRS1
+    points sit exactly 70.02 ppm below their own table (item 25), and the two pipelines' detector means agree in the figure to
+    +10.6 and -0.3 ppm, although the clip made one of them about 91 and 101 ppm shallower. Against it: the caption
+    states no shift. An orbit after Hellier et al. 2014 matches the means (+3 and -20 ppm) but not the bin pattern
+    (coefficient -1.1 +- 0.6 where it predicts 1, 3.4 sigma), and the paper states Table 1. Missing: the Eureka! depth table or
+    the plotting script. A flat offset per detector is free in the retrieval, so it moves no abundance.
+  - The +24 and +55 ppm left in the exoTEDRF curves sit only where the reset-artifact band crosses the box (cells
+    with the band outside it: -4.2 +- 3.4 and -6.6 +- 6.9 ppm) [M, `paper_differences/wasp96b/out/`]. NRS2: a
+    time-domain jump step that does not mask the artifact reproduces it (+197 +- 73 ppm in the window, +157 needed;
+    record minus rerun +55.6 -> -7.0 +- 12.4); a match, because release 2.3.0 has the mask. NRS1: no single
+    knob does (about 20 tried; exoTEDRF 2.1.0's Stage 1 overshoots, +261 +- 89 for +76). Missing: the exact
+    exoTEDRF commit and the Stage 1-2 files.
   - The Zenodo NRS1 tables sit 70.0 ppm above the paper's figure and 62 +- 16 ppm above the record's own NRS1
     light curves (`errors_found.md` item 25); NRS2 agrees.
   - A third, default reduction sides with ours [M, `records/reduction_checks/WASP-96b_checks/mast_default/`]:
@@ -1333,11 +1352,28 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     +77 to +90 ppm/um. Left for NRS2: an additive flux difference of about 0.3 % at the red end (not separable from
     a slope there; our background is 0.02-0.24 % of the flux; FIREFLy's group-level destriping would need Stages
     1-3 to test), and 20-46 ppm of time structure in our NRS2 white light against theirs (NRS1 flat).
+  - NRS2 behaves as a fit with free limb darkening, not the fixed one the text describes [M,
+    `records/reduction_checks/paper_differences/wasp107b_nrs2/`; recomputed by an outside review,
+    `records/reduction_checks/cause_reviews/review_w107_injection.txt`]. Their Extended Data Fig. 3 (publisher's
+    full-size image) was digitised: fitted q1 and q2 per bin, 262 and 256 of 288 bins clear, and its model lines
+    equal our Stagger mu_min 0 set to 0.0002.
+    - The published depths follow their own fitted q1 on NRS2 (correlation -0.30, 95 % -0.41 to -0.19) and not on
+      NRS1 (+0.08, -0.06 to +0.23). Our light curves give +0.01 and -0.03 with fixed limb darkening, -0.18 and -0.25
+      with free. Extra independent noise gives -0.07 to +0.06.
+    - Error ratio, ours over theirs: NRS1 0.958 fixed and 1.165 free; NRS2 0.832 fixed and 1.003 free.
+    - Slope of ours minus theirs: NRS1 +12.6 with their recipe; NRS2 +89 with it and +1.3 +- 12.5 with free limb darkening.
+    - Against: the text says the final fit fixed it (Methods, "re-fit ... with fixed limb-darkening") and names no
+      exception; the NRS2 depths carry only about 0.57 of the slope with q1 a free fit at the plotted values would
+      have; noise that hits depth and limb darkening together in their own light curves cannot be excluded.
+    - So: a strong mismatch between text and table, not a demonstrated error. Missing: their per-bin fit files.
+    - Ruled out as well: common-mode division, wavelength shifts of +-4 columns, our trace mask and the jump step.
+      Group-level 1/f removal off tilts our NRS2 by -108 +- 46 ppm/um, so two sound reductions can differ there by
+      about 40 ppm/um, twice the bar's error.
   - Not checked: TEATRO's spectrum (not on disk), their Extended Data Table 1 (missing from the saved text),
     FIREFLy's baseline (not stated), other Stagger nodes, Stages 1-3. No error found in their work; their record
     drops the first 3 integrations without saying so, which changes nothing.
-  - Verdict: NRS1 TRACED (stated limb darkening), accepted by the maintainer; NRS2 UNEXPLAINED, left out
-    (`targets.toml` `not_compared`) until TEATRO's spectrum or the authors settle it.
+  - Verdict: NRS1 TRACED (stated limb darkening), accepted by the maintainer; NRS2: free limb darkening strongly
+    supported, not demonstrated; still left out (`targets.toml` `not_compared`).
 - **WASP-80b F322W2 slope trace** [M, `records/reduction_checks/WASP-80b_checks/f322w2_slope/` (`logs/`, the
   scripts); least-squares refits of our 100 Stage 4 pub light curves that reproduce production to 1.24 ppm rms;
   products of the refit on `8834282`]. Against Triantafillides et al. 2026's Eureka! table (equal to the record's
@@ -1574,7 +1610,10 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     written. A "largest" value is the bin with the largest change in ppm, with that bin's change in err.
   - Light curves at the record's 28 bins, on the record's wavelength map (`logs/compare_lc_rec.log`): rms
     difference per point 749 ppm (0.30 err) in 5-10 um, 2369 ppm (0.24 err) in 10-12 um, 172 ppm (0.30 err) in
-    white light. Our point errors are 12 % smaller (white 21 %) at the same gain; not explained.
+    white light. Our point errors are 12 % smaller (white 21 %) at the same gain: explained. The record's released errors are the
+    photon errors times its fitted `scatter_mult`, so its own residuals give chi2/N of 0.995 in the channels and 0.992
+    in white; raw errors rebuilt from its Stage 2 file are lower by the same 1.12-1.14 [M,
+    `records/reduction_checks/paper_differences/wasp39b_miri_errors/`].
   - Depths, 5-10 um, 20 bins:
     - ours against the record's light curves, both through the same fit (`logs/fit_noyp_vs_reffit2.log`):
       mean -7 ppm, rms 63 ppm, largest +164 ppm (0.50 err), median 0.25 err; the largest in err is 0.67;
@@ -1841,8 +1880,14 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     in response to a signal. An outside review found the match depends on free choices: with a linear time term the
     channels switched off match as well (-65 against -82 at cut 10), at cut 75 without the two bluest bins the
     channel effect is -4 +- 18, and the template default (time order 1, no width term) is not the main rebuild's.
-    Verdict: box extraction for about 50 ppm/um is demonstrated within the rebuild; the rest is a match among several
-    free choices, not a demonstrated cause. Not shown: the exact time order, cut and version CASCADe used, or which model is closer to
+    A blind test then fixed cut and time order by predicting held-out out-of-transit blocks, with no published depth
+    read [M, `records/reduction_checks/paper_differences/hatp12b_miri/`]: it chooses a 120-integration cut with a
+    linear time term. That frozen model gives -22 +- 30 ppm/um against CASCADe (box) and -55 +- 35 (optimal), where our ramp gives
+    +130 +- 26; the channels change nothing in it (0 +- 15). Held-out prediction prefers our ramp to it (1.57 against 1.81, +0.24 +- 0.12).
+    Box minus optimal is -51 +- 12 with the ramp but +33 +- 12 in the frozen model, so the earlier "box extraction for
+    about 50 ppm/um" is withdrawn.
+    Verdict: the gap is the start-of-visit model (cut and line against exponential ramp), chosen blind and still a match,
+    not a demonstrated cause, because CASCADe's recipe is unpublished. Not shown: the exact time order, cut and version CASCADe used, or which model is closer to
     the truth; an injection of the measured settling into transit-free data would decide the second.
   - The median is the start of the visit too [M, `start_treatment_spread.py`]. The pass bar applied between our own
     spectra from the same light curves, differing only in the start-of-visit treatment: ramp with 6 integrations cut
@@ -2749,14 +2794,15 @@ shown to be ours.
   and +118.3 above its exoTEDRF spectrum), and the paper's own
   two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60). The 70 ppm offset of the NRS1
   tables is shown (`errors_found.md` item 25), and so is most of the gap to the exoTEDRF light curves, their Stage 3
-  clip (item 34). Not shown: +24 and +55 ppm where the reset artifact crosses the box, and why the paper's Eureka!
-  spectrum is as shallow ("WASP-96b G395H offsets").
+  clip (item 34). The paper's Eureka! points equal ours minus a flat -110 and -128 ppm, most likely a shift made when
+  plotting. Not shown: that shift itself, and which step makes +24 and +55 ppm where the reset artifact crosses the box
+  ("WASP-96b G395H offsets").
 - **WASP-107b G395H NRS2:** a slope of +82.1 ppm/um against Sing et al. 2024 that no stated choice explains
-  ("WASP-107b G395H slope trace"). A second round found none either, each scored by the paired shift of (ours minus
+  and that free limb darkening per bin removes (+1.3), as their own plotted coefficients also point to; the text says it
+  was fixed ("WASP-107b G395H slope trace"). An earlier round found no other cause, each scored by the paired shift of (ours minus
   theirs): Stage 1 with jump and dark skipped as FIREFLy states, +4.6 +- 6.7 ppm/um; box extraction, slope still
   +74; our background added back, +3.3; position and width regressors, +85 left; a quadratic baseline lowers the
-  significance only by adding scatter (bin match to Sing worsens from 0.34 to 0.55 errors). Their Extended Data
-  Fig. 3 limb darkening matches our Stagger set by eye [I]. The tilt is band-wide, strongest at 3.83-4.50 um. Against
+  significance only by adding scatter (bin match to Sing worsens from 0.34 to 0.55 errors). The tilt is band-wide, strongest at 3.83-4.50 um. Against
   the four F444W reductions of the other visit over 3.9-5.0 um, Sing's NRS2 tilts by -94 to -163 ppm/um and ours by
   -6 to -16 (one visit, a 1.7-2.2 sigma hint that the tilt is on the published side, not a cause) [M, `records/reduction_checks/nirspec_slopes_round2/logs/`
   (`w107_combo.log`, `w107_s3tests.log`, `w107_f444w.log`, `sky_rows.log`)]. Settling it needs FIREFLy's systematics
@@ -2982,7 +3028,8 @@ The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.m
 - WASP-96b, the exoTEDRF clip (`errors_found.md` item 34): REAL, reproduced (-96 and -83 ppm). Our "same in every bin"
   was WRONG (`bugs_found.md`); corrected. The paper's Eureka! spectrum lacks the clip's signature: its cause is OPEN.
 - HD 189733b F444W, SPARTA's background step: numbers reproduced; "mostly explained" was too strong; now a match. OPEN.
-- HAT-P-12b MIRI, CASCADe's method: "explained" was too strong; now a match, box extraction demonstrated. OPEN.
+- HAT-P-12b MIRI, CASCADe's method: "explained" was too strong; now a match. The box-extraction part was later
+  withdrawn by a blind test. OPEN.
 - WASP-107b F444W, a quadratic baseline under a prior: numbers reproduced; the prior width is inferred. Kept as inferred.
 - WASP-39b SOSS, box and background order: demonstrated for most of the mean offset, not for the shape. OPEN.
 - HD 209458b F444W, Stage 1-3 settings: the shift is demonstrated on our fit; it does not survive the paper's orbit,
