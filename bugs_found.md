@@ -42,18 +42,20 @@
   - **Changes a result?** No: every spectrum on disk has its detector judged.
   - **Status:** fixed (the builder refuses a product whose detector has no pass-bar group; a test case added).
 
-- **SOSS wavelength labels carry exoTEDRF 2.0.0's sign error** (`errors_found.md` 15) [M on WASP-39b]: our labels are 1.82 nm
+- **SOSS wavelength labels carry exoTEDRF 2.0.0's sign error** (`errors_found.md` 15) [M]: our WASP-39b labels are 1.82 nm
   too blue. Correlation with the stellar model is 0.287 as shipped, 0.553 with no correction and 0.741 with the sign
-  reversed. The other five SOSS visits carry it too, at about 0.4 to 1.0 nm [E, from their logged shifts, not refitted].
+  reversed. To add on the others: WASP-96b +0.54, WASP-107b -1.02, TOI-1130b +0.62, HAT-P-12b -0.38, WASP-166b -0.86 nm; a scan against
+  each host's model agrees in sign on every order.
   - **Changes a result?** Yes: every SOSS bin's wavelength, and on WASP-39b the 1.989-2.009 um bin by +232 ppm.
-  - **Status:** open. The fix is proposed to the maintainer: reverse the shift in the conversion step and refit.
+  - **Status:** fixed in the code (`4cef1c5`); the six visits are being refitted. Spectra of `stage3_revision` 1 carry it.
   - Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
 - **WASP-39b SOSS order 1 mask stops short of the contaminated columns** [M]: the mask copies Carter et al.'s gap and
   covers columns 821-839, but columns 840-846 read low as well. Masking them moves the 1.989-2.009 um bin from
   20649 +- 110 to 21145 +- 162 ppm. The label error above shifts the mask by 1-2 columns and is not the main cause: the same
   columns read 891 +- 142 ppm low in Carter et al.'s own light curves, just outside their gap.
   - **Changes a result?** That bin.
-  - **Status:** open. Following their gap is a recorded choice, so widening it is the maintainer's decision.
+  - **Status:** fixed (`4cef1c5`, the maintainer's decision): the range covers columns 822-846. The label error had also put every
+    other copied range 1-2 columns off the record's; they are back on its columns. Being refitted.
   - Record: `refit.py` and `results/mask_refit.txt` in the same folder.
 - **WASP-39b SOSS out-of-transit baseline ran into ingress** [M, CONFIRMED by arithmetic from its `orbit.json`
   and saved `baseline_ints`]: the catalogue epoch of WASP-39b falls 21.2 min after this visit's transit, so the

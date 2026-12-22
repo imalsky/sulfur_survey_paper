@@ -137,9 +137,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion.
-- NIRISS SOSS: exoTEDRF does Stages 1 to 3 for every SOSS visit, with the same light-curve fits. Eureka! alone
-  did not pass the bar on the WASP-39b and WASP-96b pilot. The version is the one of the SOSS baseline record
-  (exoTEDRF 2.0.0 with jwst 1.12.5), for every visit.
+- NIRISS SOSS: exoTEDRF does Stages 1 to 3, with the same light-curve fits. Eureka! alone did not pass the bar on
+  the pilot. Every visit uses the SOSS baseline record's version (exoTEDRF 2.0.0 with jwst 1.12.5), with the sign of
+  its wavelength correction repaired.
   - SOSS only: a column range that a visit's paper or record leaves out for light from another star is masked (see
     "Light curves" on hand-made masks), listed per detector with its source (`masked_wavelengths_um`). The columns are
     masked in every grid and the white light curve, a partly masked bin keeps its other columns, and a bin with no other
@@ -168,8 +168,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
     baseline rule under "Light curves".
   - A published hand-made mask of bad pixels or columns is never copied. It is used as a test: the automatic rule
     must catch what it holds, or the difference is measured. Columns a paper or its record masks for light from
-    another star (a field star or its zeroth order) are copied, with their source: our data cannot locate that
-    light (SOSS masks under "Data").
+    another star are copied, with their source (SOSS masks under "Data"). One is widened: WASP-39b SOSS near 2 um,
+    by six columns that read low in both light curves.
 
 ### Light curves
 

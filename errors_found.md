@@ -26,7 +26,7 @@ items by number.
 | 11 | Six published records | Text and files disagree, or a setting does nothing | Not measured; none moves a published result found | No |
 | 13 | Old CRDS NIRSpec bad-pixel masks | One hot pixel per detector not flagged | Two bins 130 and 64 ppm | Possibly one bin of error 2 [I] |
 | 14 | Eureka! 1.4 and stcal 1.22.0 | Smaller code defects, most fixed upstream since | Two sized: read-noise term, errors up to 17 % too small; MIRI gain, 12 % | Read-noise term: not where the fit scales its errors; the rest not known |
-| 15 | exoTEDRF | Code defects that break or mislabel a run; one integration per file left unmasked; a 96-row background model 10 rows off; the box extraction adds the wrong lower pixel; the 2.0.0 wavelength correction has the wrong sign | Wavelength sign: doubles the label error, 2 nm for a 1 nm error. Box edge: 23 ppm with 25 rows, 1.6 ppm with 35. The rest not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Not measured for the wavelength sign; the rest none known |
+| 15 | exoTEDRF | Code defects that break or mislabel a run; one integration per file left unmasked; a 96-row background model 10 rows off; the box extraction adds the wrong lower pixel; the 2.0.0 wavelength correction has the wrong sign | Wavelength sign: doubles the label error, 2 nm for a 1 nm error. Box edge: 23 ppm with 25 rows, 1.6 ppm with 35. The rest not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Wavelength sign: labels of the HAT-P-12b record 0.38 nm off, far below a bin; the rest none known |
 | 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | None known; a reader who takes the column as written: yes |
 | 17 | Published WASP-166b spectrum (Eureka!, Mayo et al. 2025) | Posterior median with limb darkening free in 0-1 reads low where the coefficients are near zero | About 3 ppm at 3 um to 28 ppm at 5 um | A tilt of about -13 ppm/um, under half a bin error at 5 um |
 | 18 | ExoTiC-LD 3.2.1 with the MPS-ATLAS grids | Coarse model rows are treated as points, and a narrow bin takes one row | Up to 20 ppm in one G395 bin, 14 ppm in one NIRCam science bin | Not measured |
@@ -357,8 +357,8 @@ issue trackers"; not re-read].
   labels 1 nm too blue end 2.01 nm off, 3 nm end 6.01 nm off]. Releases 2.1.0 and 2.3.0 have a rewritten `do_ccf` and add
   the shift; they leave 0.02-0.07 nm on the same tests. Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/` (`sign.py`,
   `results/sign.txt`).
-  - Changes a published result? Any SOSS spectrum made with 2.0.0 and this step on has mislabelled wavelengths; none was
-    checked.
+  - Changes a published result? Heinke et al. 2026's HAT-P-12b record carries it: a rerun of 2.0.0 that logs a shift of 0.19 nm gives the
+    record's labels exactly, so they are 0.38 nm too red [M]. That is far below its R = 100 bins. Other papers that used 2.0.0 were not checked.
 
 ## 16. NASA Exoplanet Archive spectra tables: `BANDWIDTH` has two meanings
 

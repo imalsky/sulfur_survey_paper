@@ -3146,7 +3146,8 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
   - 96-row background model: the survey cuts the 256-row model itself and does not use the file.
   - Box edge: 1.6 ppm with the survey's 35 rows.
   - The SOSS replica works around two of these defects and matches its record.
-  - Wavelength sign: not avoided; see `bugs_found.md` "SOSS wavelength labels". Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
+  - Wavelength sign: repaired in `soss_to_specdata.py`; every spectrum made before revision 2 has it (`bugs_found.md` "SOSS wavelength
+    labels"). Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
 - **Item 16, Archive `BANDWIDTH`:** No effect: the spec builder takes the median width over spacing, doubles a half width and refuses anything else
   (`code/retrieval_spec_builder/build_survey.py` `_edges`, `WIDTH_RATIO_TOL`).
 - **Item 17, WASP-166b posterior median:** No effect: the survey holds the coefficients at the model. It is two fifths of the slope between the two spectra
@@ -3958,8 +3959,9 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
   (compare.py now refuses it unless `pass_bar_excluded_um` lists it with a source); a grid of 0 or 1 bins after the
   mask (refused); test coverage of a repo-relative background path and of both grids and the white light through
   Stage 4.
-- Settled: SOSS `stage3_revision` stays 1 (a SUBSTRIP256 visit renders byte-identical files). The maintainer decided:
-  a partly masked bin keeps its other columns; WASP-39b follows Carter et al.'s record; WASP-166b keeps our recipe
+- Settled: SOSS `stage3_revision` stayed 1 then (a SUBSTRIP256 visit renders byte-identical files); it is 2 since the wavelength
+  repair. The maintainer decided:
+  a partly masked bin keeps its other columns; WASP-39b follows Carter et al.'s record (since widened by columns 841-846 near 2 um, decided); WASP-166b keeps our recipe
   where Mayo et al. differ; the two WASP-96b R=300 reference bins the zeroth-order mask covers leave its pass bar.
 - Recorded, not changed: the MAD outlier test runs before `mask_columns` (measured: `errors_found.md` item 26);
   exoTEDRF's first-pass white light sums every column; a partly masked bin keeps its whole-bin limb darkening.
