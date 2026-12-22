@@ -43,7 +43,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   removes a constant offset. The cause is the jwst cosmic-ray step at threshold 15: what it flags depends on the
   length of each file (`errors_found.md` item 8). The survey takes threshold 6 ("Cosmic rays").
 - Errors found in published reductions, public software and the archives are listed in `errors_found.md`;
-  defects of our own work are in `bugs_found.md`; mismatches with no shown cause are under "Mismatches not shown to be
+  what each does to our spectra is under "What the published errors do to our spectra"; defects of our own work are in `bugs_found.md`; mismatches with no shown cause are under "Mismatches not shown to be
   errors".
 - Retrieval: the fifteen specs are built on our own spectra (vulcan-retrieval `649e0d2`). Earlier, on interim
   specs of published spectra, the HD 189733b fit finished; the WASP-39b fit stopped unfinished and
@@ -3075,6 +3075,105 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   WASP-131b and WASP-63b. HAT-P-1b's is a journal table (the journal's data behind Figure 2, AJ 172, 275;
   `records/reduction_checks/hatp1b_reference/`) [M].
 
+## What the published errors do to our spectra
+
+By item number of `errors_found.md`, which holds only the errors themselves. An item not listed has no effect on ours.
+
+- **Item 1, WASP-15b cosmic rays:** No. We reduce from the raw data with one processing for the whole visit. Against
+  their spectrum the driver's reduction at Stage 1-3 revision 4 has offsets of -86.3 ppm (NRS1) and -71.7 ppm
+  (NRS2) and passes the pass bar (median 0.29 and 0.28 sigma after the offset, limit 0.5; NRS2 slope
+  -38.7 +- 15.6 ppm/um, limit 3 errors) [M, `data/inhouse_reductions/WASP-15b/compare.json`]. The split was
+  measured with the earlier stellar model (Stagger at the nearest node), where the offsets were -59.4 and
+  -55.1 ppm: by one least-squares recipe under their orbit the NRS1 offset is -54.8 ppm, 27.0 ppm from this
+  error, 25.7 ppm from our limb-darkening rule (both coefficients held at the model) and 2.1 ppm from the
+  column rule and window start [M, `offset_close.log`]. The survey's MPS-ATLAS model adds -27.0 ppm (NRS1)
+  and -14.8 ppm (NRS2) [M, `records/reduction_checks/ld_grids/refit_change/ld_change.log`].
+- **Item 2, WASP-15b hot pixels:** No effect: the repair of item 6 removes both.
+- **Item 4, TOI-1130b errors:** Our own errors carry the multiplier (1.38 and 1.44) [M].
+- **Item 5, Eureka! gain map:** It changed our first reductions. The driver now hands Eureka! the map cut correctly on NIRSpec. NIRCam and MIRI keep the shipped
+  cut (`bugs_found.md`).
+- **Item 6, Eureka! median-frame test:** It changed our first reductions. The driver repairs it. The repair is only safe with item 5 repaired too: alone, it made three
+  columns 23 to 39 % noisier [M]. Whether a later release still needs the driver's repair is not known.
+- **Item 7, Eureka! whole-frame background:** No effect: the survey uses `bg_deg 0`.
+- **Item 8, the cosmic-ray step and the rule the survey takes:** No effect. The survey's Stage 1 template sets
+  threshold 6 (`code/reduction_pipeline/templates/nirspec/S1.ecf`), where the smallest hit flagged does not depend on
+  the file length ("The rule taken" below).
+  - **The survey's files:** they hold from 76 to 5827 integrations each [M, the archive's keywords,
+    `records/reduction_checks/nints_per_file/nints_per_file.csv`]. Five visits have files under 100, where the
+    step uses its other method: WASP-39b F322W2 (92), HAT-P-12b SOSS (84-86), WASP-96b G395H (76), WASP-96b
+    SOSS (92-96) and WASP-107b F444W (89-90, from its file headers; the table predates that visit). Three more are under 150: WASP-39b SOSS (134), HAT-P-12b MIRI (116) and WASP-80b F444W (106).
+    So with the pipeline's defaults the survey would mix two methods, and at threshold 10 the smallest hit
+    flagged would differ by visit.
+  - **Settled:** WASP-15b was reduced with its 685 integrations cut into files four ways (230/230/225, 343/342,
+    five of 137, nine of 76), under sigma clipping at 6 and 10 and the two-point method at 10
+    [M, `records/reduction_checks/baseline_w15/recut_compare.log`, `recut_flags.log`, `recut_repair_arm.log`].
+    - With Eureka! as shipped, two NRS1 bins moved with the cut: 2.861 um by +59 ppm (1.1 sigma; sigma clipping
+      at 6, nine files) and 2.977 um by -122 ppm (2.6 sigma; two-point, two files). Both sit on unflagged hot
+      pixels. With the survey's two repairs (items 5 and 6) they move by -2 and -2 ppm, and no bin moves by more
+      than 0.06 sigma. So the cut dependence was item 6, not the cosmic-ray rule.
+    - Every other bin of every rule and cut agrees with the archive's cut within 0.16 sigma. The mean depth
+      agrees within 1.6 ppm, but for the case that holds the 2.977 um bin (-4.5 ppm). The three rules give the
+      same mean depth within 1 ppm.
+    - **The rule taken:** the jwst step as it is released (sigma clipping across integrations for a file of 100
+      integrations or more, the two-point method below that), at threshold 6 for NIRSpec. At 6 the smallest hit
+      flagged is 6.0 to 7.5 times the noise for every file length; at 10 it is 19 at 137 integrations and 100
+      at 100. The referee pass through the methods recommended the same rule, 6 for NIRSpec (`notes.md` "Outside
+      reviews: retrieval" "Referee pass through the methods and the open decisions"); the review of the jump step
+      recommended a custom Stage 1 instead (`notes.md` "Outside reviews: reductions" "Cosmic-ray step and one rule
+      for the survey").
+    - The other modes take their threshold with their own baseline.
+- **Item 11, WASP-80b F444W orbit:** The orbit mismatch does not change our pass bar.
+- **Item 13, old bad-pixel masks:** No effect: the survey runs `jwst_1535.pmap` (`code/reduction_pipeline/queue.sh`).
+- **Item 14, smaller Eureka! and stcal defects (none repaired by the driver):**
+  - Read-noise term: it changes no result of ours, since each fit scales its errors to the scatter of its light curve. Not
+    measured: the change of the optimal-extraction weights, which use this variance.
+  - Background rows one row further out: a replica of a 0.9 record (PRISM, MIRI, NIRCam F322W2) crosses this one-row change.
+    Open: one step of each replica.
+  - A control-file `inst` line: worked around by setting it on the meta object [M,
+    `records/reduction_checks/baseline_nircam/run_baseline.py:52-54`].
+  - Row-by-row background: avoided. `bg_row_by_row False` is written in every Stage 3 file, and the NIRCam recipe has no
+    group-level background.
+  - Eureka!'s gain lookup: avoided. The Stage 3 file names the gain file.
+  - Ramp weighting options: no effect; the survey uses the default weighting.
+- **Item 15, exoTEDRF:**
+  - `OneOverFStep_int`: the survey's SOSS runs use 2.0.0, which does not have it.
+  - Failed stellar-model download: worked around. The replica's runner fails Stage 3 on an empty model file
+    (`records/reduction_checks/baseline_soss/replica/run_replica.py`, `check_phoenix`).
+  - Reset artefact in the last integration of a file: it is in the published record and in our replica alike. The survey runs
+    exoTEDRF as released, as the published reductions did.
+  - Raw files MAST serves now: worked around. The runner opens each file as a ramp model (float32, exact for 16-bit counts), as
+    the jwst pipeline itself does (`calwebb_detector1.py:75` of jwst 1.12.5). Every SOSS run of the survey inherits this.
+  - 96-row background model: the survey cuts the 256-row model itself and does not use the file.
+  - Box edge: 1.6 ppm with the survey's 35 rows.
+  - The SOSS replica works around two of these defects and matches its record.
+- **Item 16, Archive `BANDWIDTH`:** No effect: the spec builder takes the median width over spacing, doubles a half width and refuses anything else
+  (`code/retrieval_spec_builder/build_survey.py` `_edges`, `WIDTH_RATIO_TOL`).
+- **Item 17, WASP-166b posterior median:** No effect: the survey holds the coefficients at the model. It is two fifths of the slope between the two spectra
+  ("WASP-166b offset ladder").
+- **Item 18, ExoTiC-LD coarse rows:** No longer. The driver integrates each band whole with each row held over its own interval (item 23's repair, `ld_repairs.py`);
+  against the same kind of known answer the largest G395 science bin is then 5.5 ppm, and 1.66 ppm in the SO2 band ("Limb
+  darkening: model rows per band on the SOSS and MIRI LRS bins"). It still refuses a bin far from every row. With items 18 and
+  23 both repaired, up to 0.48 of a SOSS bin error is left against Stagger: what the coarse rows themselves lose [M,
+  `records/reduction_checks/ld_band_soss_miri/step_repair/`].
+- **Item 20, Eureka! column with one masked integration:** No effect while Stage 3 masks columns whole. On our HAT-P-12b NRS1 Stage 3 products (two runs), no usable column has a masked
+  integration: 0 of 1274 and 0 of 1276 [M]. Each new mode's first visit is checked for it.
+- **Item 21, old NIRCam wavelength maps:** No effect: our bins sit on Eureka!'s built-in polynomial, within 3 nm of the current maps. We compare against a copy of Xue et
+  al. 2024's spectrum re-placed on our columns ("NIRCam wavelength solutions of the comparison references").
+- **Item 23, ExoTiC-LD band integration:** Repaired by the driver (`ld_repairs.py` `repair_ld_integration`, every Stage 4, every mode), which integrates each band whole; it
+  moves our SOSS science bins by up to 80 ppm.
+- **Item 25, WASP-96b NRS1 tables:** Against it as a reference, our NRS1 offset moves by 70 ppm.
+- **Item 26, Eureka! column test before `mask_columns`:** The survey keeps Eureka!'s order (its established default); the cost is the size in the entry, at most 0.51 of a bin error.
+- **Item 27, batman byte order:** No effect. Eureka! 1.4 loads the Stage 4 files through astraeus `readXR` (xarray, h5netcdf), which returns native float64;
+  printed at `batman.TransitModel` during a real Eureka! Stage 5 fit of WASP-39b NRS1, the time array is native float64 [M,
+  `records/reduction_checks/batman_byte_order/trace_s5.py`, `trace_s5.log`]. `white_fit.py` never calls batman.
+- **Item 28, Eureka! bias smoothing:** `bias_correction smooth` is the survey's NIRSpec setting (window 30; NIRCam runs with `None`). It changes no result. A transient of this size moves the white depth by 0.2-0.3 ppm and bins by 1.9-3.0 ppm rms
+  (largest 12.8 ppm); with the per-file levels, the white depth moves by 2 ppm or less, and bins by under 0.1 sigma
+  rms (under 0.4 at worst). On the finished visits, 29 segment boundaries in 9 visits show no excess step (sum z^2
+  37.4 for 29, p 0.14; 95 % limit on an extra step 32-65 ppm rms). The WASP-15b sizes were not measured again (its raw
+  files are deleted), so the cause there is inferred from the stand-in [I].
+- **Item 32, HAT-P-1b FIREFLy columns:** It weakens our own comparison with the FIREFLy column as an independent check.
+- **Item 34, exoTEDRF light-curve clip:** It makes most of our pass-bar gap against the WASP-96b exoTEDRF spectrum.
+
 ## Mismatches not shown to be errors
 
 Differences and suspicions met in published work, public code or our replicas whose cause is not demonstrated. One moves
@@ -3576,9 +3675,9 @@ code]).
 #### Cosmic-ray step and one rule for the survey (review saved `1c87d47`)
 
 - The clipping limit holds in jwst 2.0.1 (stcal 1.22.0) and jwst 1.12.2 (stcal 1.4.4) [I]; same numbers as
-  records/reduction_checks/baseline_w15/sigclip_limit.log [M]. REAL and fixed: errors_found.md item 8.
+  records/reduction_checks/baseline_w15/sigclip_limit.log [M]. REAL: errors_found.md item 8; avoided in ours by the threshold.
 - Recommended a custom Stage 1 (group differences, 200-integration running median, 10 sigma MAD). SETTLED, not
-  adopted: the released step at threshold 6 (extensive_methods.md "Reduction"; errors_found.md item 8).
+  adopted: the released step at threshold 6 (extensive_methods.md "Reduction"; "What the published errors do to our spectra", item 8).
 - Current stcal pools integrations even in two-point mode, so flags change with the file cut [I]. SETTLED by
   measurement: four cuts give mean depths within 1.6 ppm and bins within 0.06 sigma with the repairs on [M,
   records/reduction_checks/baseline_w15/recut_compare.log, recut_repair_arm.log].

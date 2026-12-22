@@ -1,7 +1,7 @@
 # todo
 
-Open work for the sulfur survey, in order. Rules are in `methods.md`, errors in `errors_found.md`, methods tried,
-results and review findings in `notes.md`.
+Open work for the sulfur survey, in order. Rules are in `methods.md`, errors in published work in `errors_found.md`,
+our own bugs in `bugs_found.md`, methods tried, results and review findings in `notes.md`.
 
 ## Decisions for you
 

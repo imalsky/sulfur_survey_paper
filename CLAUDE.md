@@ -17,9 +17,11 @@ maintainer's rule):
   its source and must match the code in `code/reduction_pipeline/`. "What the papers on each planet did" holds
   the literature facts a choice rests on. A new measurement or note goes here, never into `methods.md`.
 - `errors_found.md`: errors the survey has caught in published work, and nothing else: papers, their data products,
-  and public software and archives (the maintainer's rule). None of our own errors go here: a defect of our own work
-  goes to `bugs_found.md`. An entry names the paper, record or code, says what is wrong, gives the evidence and its
-  size, and says whether it changes a published result. It is added only when the error is demonstrated: a mismatch
+  and public software and archives (the maintainer's rule). None of our own errors, bugs, repairs or corrections go
+  here, not even as a sentence inside an entry and with no "Ours:" line: a defect of our own work goes to
+  `bugs_found.md`, and what a published error does to our spectra or how the driver avoids it goes to `notes.md` "What
+  the published errors do to our spectra". An entry names the paper, record or code, says what is wrong, gives the
+  evidence and its size, and says whether it changes a published result. It is added only when the error is demonstrated: a mismatch
   with no shown cause goes to `notes.md` "Mismatches not shown to be errors". An error in public software or a record
   whose only effect was on our own reductions, and which the driver repairs or avoids, goes to `notes.md` under its
   repair.
