@@ -15,10 +15,10 @@ PAPER = Path(__file__).resolve().parents[2]
 # Rate images of the blank skies in electrons/s, flat-fielded, with their number of groups
 # (records/reduction_checks/miri_sky_shape/build_blank_skies.py)
 BLANK_SKIES = PAPER / "data" / "miri_blank_skies" / "blank_skies.npz"
-# The excess falls and changes sign in short ramps, so a visit uses the blanks whose number of groups is within this
-# factor of its own.
+# The excess falls and changes sign in short ramps. A visit uses the blanks whose number of groups is within this factor
+# of its own, and a line in 1 / groups through them.
 RAMP_LENGTH_FACTOR = 2.0
-MIN_BLANKS = 3  # fewer give no scatter to carry as an error
+MIN_BLANKS = 4  # a line through fewer leaves one degree of freedom or none for the scatter
 CLIP = 5.0  # outlier limit of the side columns, in mean absolute differences: p3thresh of templates/miri/S3.ecf
 SKY_EXCESS_FILE = "S3_miri_sky_excess.npz"  # written beside the SpecData file
 
@@ -27,8 +27,10 @@ class SkyExcess(NamedTuple):
     """The sky under the trace over the side columns' mean, less 1, on the Stage 3 window."""
 
     names: NDArray[np.str_]  # the blank-sky exposures used [n]
-    each: NDArray[np.float64]  # one map per blank [n, column, row]; 0 where the pixel is flagged in that blank
-    median: NDArray[np.float64]  # their median, the correction [column, row]
+    correction: NDArray[np.float64]  # the fit at the visit's ramp length [column, row]; 0 where no blank has the pixel
+    # The blanks' departures from the fit [n, column, row], scaled so that the root of their sum of squares is the
+    # standard error of the correction for one new exposure
+    departures: NDArray[np.float64]
 
 
 def side_mean(values: NDArray[np.float64]) -> float:
@@ -52,9 +54,9 @@ def sky_excess(
     columns: NDArray[np.int_],
     source: int,
     bg_hw: int,
-    blanks: Path = BLANK_SKIES,
+    blanks: Path,
 ) -> SkyExcess:
-    """Measure the sky excess on the blank skies that match a visit's ramp length.
+    """Fit the sky excess of the blank skies near a visit's ramp length by a + b / groups, at each pixel.
 
     Parameters
     ----------
@@ -65,32 +67,41 @@ def sky_excess(
     source : int
         Index in `columns` of the trace.
     bg_hw : int
-        Half width of the region left out of the background, in pixels.
+        Half width of the region left out of the background, in pixels. As in Eureka!, one more column is left out
+        after the trace than before it.
     blanks : Path
         File of the blank skies: `sky` [n, row, column] in electrons/s, `n_groups` [n] and `name` [n].
 
     Returns
     -------
     SkyExcess
-        The map of each matching blank and their median.
+        The fit at `n_groups` and the scatter about it.
     """
     with np.load(blanks) as f:
         groups = f["n_groups"]
         use = (groups >= n_groups / RAMP_LENGTH_FACTOR) & (groups <= n_groups * RAMP_LENGTH_FACTOR)
         names, sky = f["name"][use], f["sky"][use].astype(np.float64)
+        inverse = 1.0 / groups[use]
     if names.size < MIN_BLANKS:
         raise ValueError(
             f"{names.size} blank skies have a ramp within a factor {RAMP_LENGTH_FACTOR} of {n_groups} groups, fewer "
             f"than {MIN_BLANKS}: add blank-sky exposures of that ramp length to {blanks}"
         )
     window = np.swapaxes(sky[:, rows][:, :, columns], 1, 2)
-    offset = np.abs(np.arange(columns.size) - source)
-    level = np.array([[side_mean(image[offset > bg_hw, k]) for k in range(rows.size)] for image in window])
+    offset = np.arange(columns.size) - source
+    side = (offset < -bg_hw) | (offset > bg_hw + 1)
+    level = np.array([[side_mean(image[side, k]) for k in range(rows.size)] for image in window])
     each = window / level[:, None, :] - 1.0
     seen = np.isfinite(each).any(axis=0)
-    median = np.zeros(seen.shape)
-    median[seen] = np.nanmedian(each[:, seen], axis=0)
-    return SkyExcess(names, np.where(np.isfinite(each), each, 0.0), median)
+    values = each[:, seen]
+    values = np.where(np.isfinite(values), values, np.nanmedian(values, axis=0))  # flagged in some of the blanks
+    design = np.stack([np.ones(names.size), inverse - 1.0 / n_groups], axis=1)  # the intercept is the visit's value
+    covariance = np.linalg.inv(design.T @ design)
+    fit = covariance @ design.T @ values
+    correction, departures = np.zeros(seen.shape), np.zeros(each.shape)
+    correction[seen] = fit[0]
+    departures[:, seen] = (values - design @ fit) * np.sqrt((1.0 + covariance[0, 0]) / (names.size - 2))
+    return SkyExcess(names, correction, departures)
 
 
 def repair_miri_background() -> None:
@@ -103,8 +114,9 @@ def repair_miri_background() -> None:
 
     def subtract(data, meta, log, m, isplots=0, group=None):
         data = shipped(data, meta, log, m, isplots, group)
-        excess = sky_excess(data.attrs["mhdr"]["NGROUPS"], data.x.values, data.y.values, int(meta.src_ypos), meta.bg_hw)
-        extra = data.bg * excess.median
+        n_groups = data.attrs["mhdr"]["NGROUPS"]
+        excess = sky_excess(n_groups, data.x.values, data.y.values, int(meta.src_ypos), meta.bg_hw, BLANK_SKIES)
+        extra = data.bg * excess.correction
         data["flux"] = data.flux.copy(data=data.flux.values - extra.values)
         data["medflux"] = data.medflux.copy(data=data.medflux.values - np.median(extra.values, axis=0))
         data["bg"] = data.bg.copy(data=data.bg.values + extra.values)

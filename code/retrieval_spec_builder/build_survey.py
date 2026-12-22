@@ -232,7 +232,8 @@ def _with_extra_error(accepted: Path, stem: str) -> Path:
     if not path.exists():
         raise NotAcceptedError(f"{path} is missing: run the driver's extra_errors.py for the target")
     ours, total = (np.loadtxt(p, delimiter=",", skiprows=1, ndmin=2) for p in (accepted, path))
-    if ours.shape != total.shape or not np.array_equal(ours[:, :5], total[:, :5]) or np.any(total[:, 5:] < ours[:, 5:]):
+    same_bins = ours.shape == total.shape and np.array_equal(ours[:, :5], total[:, :5])
+    if not same_bins or np.any(total[:, 5:] <= ours[:, 5:]):
         raise NotAcceptedError(f"{path} is not {accepted.name} with larger errors: run extra_errors.py again")
     return path
 

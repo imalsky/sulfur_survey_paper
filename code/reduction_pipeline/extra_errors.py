@@ -39,8 +39,8 @@ def nircam_error(depth: FloatArray, n_columns: NDArray[np.int_]) -> FloatArray:
 def miri_error(depth: FloatArray, in_bin: NDArray[np.bool_], spec: dict[str, FloatArray], maps: dict) -> FloatArray:
     """Return the depth error of each bin from the sky correction.
 
-    A leftover R of sky under a star of flux F changes a depth d by d R / F. Its error is the scatter of R between
-    the blank skies, plus MIRI_SKY_SCALE_ERROR of the correction itself, in quadrature.
+    A leftover R of sky under a star of flux F changes a depth d by d R / F. Its error is the scatter of the
+    blank skies' R about their fit, plus MIRI_SKY_SCALE_ERROR of the correction itself, in quadrature.
 
     Parameters
     ----------
@@ -52,7 +52,7 @@ def miri_error(depth: FloatArray, in_bin: NDArray[np.bool_], spec: dict[str, Flo
         Of the Stage 3 spectrum: `medflux` [ncol, nrow], and the medians over time of `optspec` and `skylev` [nrow],
         in electrons, and `source`, the column index of the trace.
     maps : dict
-        `each` [nblank, ncol, nrow] and `median` [ncol, nrow] of `miri_sky.SkyExcess`.
+        `departures` [nblank, ncol, nrow] and `correction` [ncol, nrow] of `miri_sky.SkyExcess`.
 
     Returns
     -------
@@ -65,10 +65,10 @@ def miri_error(depth: FloatArray, in_bin: NDArray[np.bool_], spec: dict[str, Flo
     # Horne's weights, as Eureka!'s optimal extraction applies them; the read noise is small beside the photons
     weight = profile / (profile * spec["optspec"] + spec["skylev"])
     weight /= (weight * profile).sum(axis=0)
-    left = np.einsum("cr,ncr->nr", weight, maps["each"] - maps["median"]) * spec["skylev"]
-    removed = (weight * maps["median"]).sum(axis=0) * spec["skylev"]
+    left = np.einsum("cr,ncr->nr", weight, maps["departures"]) * spec["skylev"]
+    removed = (weight * maps["correction"]).sum(axis=0) * spec["skylev"]
     star = in_bin @ spec["optspec"]
-    scatter = np.std(left @ in_bin.T / star, axis=0, ddof=1)
+    scatter = np.sqrt(np.sum((left @ in_bin.T / star) ** 2, axis=0))
     return depth * np.hypot(scatter, MIRI_SKY_SCALE_ERROR * (in_bin @ removed) / star)
 
 
@@ -82,7 +82,7 @@ def read_miri_spectrum(folder: Path) -> tuple[dict, dict]:
             "source": round(float(np.nanmedian(f["centroid_y"][:]))),
         }
     with np.load(folder / SKY_EXCESS_FILE) as f:
-        return spec, {k: f[k] for k in ("each", "median")}
+        return spec, {k: f[k] for k in ("departures", "correction")}
 
 
 def write_total_error(target: str, det: str) -> pd.DataFrame | None:
