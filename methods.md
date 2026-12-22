@@ -131,13 +131,12 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - We reduce every published JWST transit of the sample planets ourselves, with Eureka!, at R = 100: NIRSpec G395H and
   G395M, NIRCam, NIRISS SOSS and MIRI LRS: 26 visits of the 13, and those of the two sulfur-rule planets.
 - **NIRSpec PRISM is not used.** Its one visit in the sample is WASP-39b 1366/4. SOSS, F322W2 and G395H cover
-  its band at higher resolution, and its saturated columns need a rule that no other mode needs.
+  its band at higher resolution, and its saturated columns need their own rule.
 - A mode's spectra enter a fit only after its known-answer visit passes. Each mode's visits have passed or are
   accepted for a stated reason (`accepted_comparisons.csv`), so every fit uses our own spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
-- A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion, never
-  for one planet.
+- A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion.
 - NIRISS SOSS: exoTEDRF does Stages 1 to 3 for every SOSS visit, with the same light-curve fits. Eureka! alone
   did not pass the bar on the WASP-39b and WASP-96b pilot. The version is the one of the SOSS baseline record
   (exoTEDRF 2.0.0 with jwst 1.12.5), for every visit.
@@ -147,9 +146,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
     column is dropped. The pass bar refuses a published bin the mask removed unless the visit lists it with a source
     (`pass_bar_excluded_um`); WASP-96b's two such bins are listed.
 - **MIRI LRS enters the fit from 5.0 to 10.0 um only, for every planet.** The published WASP-39b spectrum drops
-  abruptly at 10 um in all three of its reductions. Powell et al. 2024 call the drop unexplained, and no model
-  fits it, ours included.
-  - Stage 3 extracts the full range; only bins inside 5-10 um are fitted and reported.
+  at 10 um in all three of its reductions, unexplained (Powell et al. 2024), and no model fits it.
+  - Only bins inside 5-10 um are fitted and reported.
   - The range is extended only for every planet at once, after the checks in `extensive_methods.md`
     "MIRI LRS past 10 um".
 - **MIRI LRS start of visit.** MIRI settles for up to about an hour after the exposure starts, by a different
@@ -164,10 +162,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - **Every other mode is built the same way, from one published reduction of that mode.**
   - The baseline supplies what the instrument forces: the detector steps, the windows, the background, the
     correction of 1/f noise, the saturation handling and the integrations trimmed at the start.
-  - A rule set here for every planet wins over a paper's choice. Example: the WASP-80b F444W files fit a
-    spot. The paper's choice is run once and listed as a measured difference.
-  - Integrations trimmed at the start: one elapsed time per mode, from the mode's baseline (not a count of
-    integrations: cadence differs by visit). The ramp is left to the
+  - A rule set here for every planet wins over a paper's choice. The paper's
+    choice is run once and listed as a measured difference.
+  - Integrations trimmed at the start: one elapsed time per mode, from the mode's baseline. The ramp is left to the
     baseline rule under "Light curves".
   - A published hand-made mask of bad pixels or columns is never copied. It is used as a test: the automatic rule
     must catch what it holds, or the difference is measured. Columns a paper or its record masks for light from
@@ -178,10 +175,9 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 
 - Each detector and each visit is fitted alone, as BOWIE-ALIGN does. Its white-light fit gives the mid-transit
   time, a/R* and inclination, which are fixed in its spectral fits.
-- All orbits are circular. Three planets have an eccentricity their JWST papers treat as nonzero: TOI-1130b
-  (0.05), WASP-107b (0.05 +- 0.01, Welbanks et al. 2024) and GJ 3470b (0.024 +- 0.012, Beatty et al. 2024); the
-  archive also lists HAT-P-26b (0.12) and HAT-P-30b (0.04). A circular fit of any of them moves a depth by under
-  0.3 ppm at the worst periastron angle [M] (`records/reduction_checks/eccentricity/`).
+- All orbits are circular. TOI-1130b, WASP-107b, GJ 3470b, HAT-P-26b and HAT-P-30b have published eccentricities
+  (0.02 to 0.12); a circular fit moves a depth by under 0.3 ppm at worst [M]
+  (`records/reduction_checks/eccentricity/`).
 - The baseline is a line in time. An exponential ramp is added only on a visit whose paper fits one, listed per
   visit with that paper, as tilt events are; it is never chosen from our data. HAT-P-12b MIRI, whose paper leaves
   the fit to another, takes the ramp of Wu et al.'s uniform reanalysis of that visit. Where it is fitted, its
@@ -202,7 +198,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   except on MIRI, the column on each side (SOSS: the column test only).
 - On NIRSpec the driver repairs two defects of Eureka! 1.4 in the extraction: the gain map is cut where the jwst
   pipeline cuts it, and the outlier test on the median frame runs on every row. NIRCam and MIRI use Eureka! as
-  released: there the gain repair changes nothing and the median-frame repair harms a bin.
+  released, where neither repair helps.
 - An outlier bin is listed but never dropped, in the reduction and in the fit.
 - A spot crossing is masked in time, never modelled: HD 189733b F322W2, HAT-P-12b SOSS, WASP-107b G395H,
   WASP-80b F444W and WASP-80b MIRI. The window comes from the paper on that visit and is listed with its source.
@@ -234,10 +230,23 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
   no traced cause yet.
 - MIRI LRS is compared inside 5.0 to 10.0 um only, the range that enters a fit, with the same four checks as
   every mode. Its known answer is the WASP-39b record of Powell et al. 2024, the reduction with the drop past
-  10 um; WASP-39b MIRI passes all four against it. The published reductions of one MIRI visit differ from each
-  other by about 0.5 sigma.
+  10 um; WASP-39b MIRI passes all four against it.
 - A visit with no published spectrum needs a known-answer test of the same mode on another planet, a recovered
   injection, and its light-curve checks listed.
+
+### Changes and data left out
+
+Detail: `extensive_methods.md`.
+
+- **WASP-107b G395H NRS2:** its slope fails against Sing et al. 2024 and no stated choice explains it (open).
+- **Noise shared between bins:** the fit treats bins as independent. On HD 189733b, including it moves C/O by +0.7
+  and S/O by -0.6 sigma, with wider errors.
+- **Row-by-row 1/f noise on NIRCam:** not removed. On HD 189733b F444W it is mostly a flat shift, which the
+  offset absorbs. Open: a second visit is being tested.
+- **Wider MIRI errors:** slow row drifts make them about 1.1 to 1.8 times too small [E]. Open.
+- **Free limb darkening:** no uniform rule passed its test. Fixed values may move C/O and O/H by 0.2-0.45 sigma on cool
+  hosts [E].
+- **Per-planet tuning** (start-of-visit drifts, spots): not done, one method for all.
 
 ### Building the fit input
 
@@ -271,9 +280,8 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - The chemistry is VULCAN 3 with the 2025 SNCHO network, from 100 bar to 1e-8 bar.
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar, with correlated-k opacity.
 - The model is one column at the terminator, with the star at 83 deg from the zenith and no day-night factor
-  (`f_diurnal` 1), for every planet (decided by the maintainer). This is the terminator convention of Tsai et al.
-  2023 for WASP-39b, also used for a grid of gas giants by Crossfield 2023 and Crossfield et al. 2025; the 48 deg of
-  Moses et al. 2011 and upstream VULCAN's HD 189733b and HD 209458b examples is a dayside mean for eclipses.
+  (`f_diurnal` 1), for every planet (decided by the maintainer), the terminator convention of
+  Tsai et al. 2023 for WASP-39b.
 - The model has no H-.
 - The sampler is nautilus with 1000 live points. A final run stops at 3000 effective samples.
 - Chemistry solves start warm. Each run ends with a cold check: a full batch of posterior rows is solved again

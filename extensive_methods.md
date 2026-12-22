@@ -1204,6 +1204,30 @@ measured; the HAT-P-30b file has 10).
   3. The visit's light-curve checks are listed: the residual scatter, how it falls with binning, the error
      multiplier and the dropped bins.
 
+### Changes and data left out
+
+Reduction changes that were tested or proposed and are not in the survey spectra. Open means the test is not finished.
+
+- **WASP-107b G395H NRS2.** Its slope against Sing et al. 2024 is +82 ppm/um (4.5 scaled errors). No choice their paper
+  states explains it; free limb darkening in every bin removes it. It returns to the fit only with a shown cause. NRS1 of the same visit is
+  used. Record: `notes.md` "WASP-107b G395H slope trace". Open.
+- **Noise shared between wavelength bins.** On HD 189733b the slope error with the shared part is 35 (F322W2) and 47
+  ppm/um (F444W), against 12 and 18 quoted [M], the slow-drift part uncertain by about 2 [E]. The finished posterior reweighted to that error matrix moves C/O by
+  +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. A full retrieval with it was
+  decided against. Record: `notes.md` "Noise shared between wavelength bins".
+- **Row-by-row 1/f noise on NIRCam.** The baseline has no such step. On HD 189733b F444W a row median lowers
+  the bootstrap error of the offset from 26 to 22 ppm, of the slope from 34 to 31 ppm/um and of the SO2 band from 18 to 16
+  ppm, and leaves that of the CO2 band at 10 ppm [M]. Eureka!'s own version failed the injection test. Open: HD 209458b
+  F444W is being run; adopting it means reducing every NIRCam visit again.
+- **Wider MIRI errors.** Single detector rows drift slowly and the light-curve fit absorbs the drift, so the quoted bin
+  errors are too small by about 1.1 (HD 209458b), 1.25 (HAT-P-12b), 1.5 (WASP-39b), 1.65 (WASP-80b) and 1.8 (WASP-107b)
+  [E: the ramp rate was held fixed]. No factor is applied. Record: `notes.md` "MIRI neighbour rows of the static-flag rule". Open.
+- **Free or drifting limb darkening.** Uniform rules were tested on WASP-80b and WASP-107b against limits set beforehand,
+  and none passed. The fixed values are probably slightly off for cool hosts: 0.2-0.45 sigma in C/O and O/H [E]. Record:
+  `notes.md` "Limb-darkening drift". Settled: fixed.
+- **Tuning for one planet.** Some papers mask, detrend or model a drift or a spot by hand for their planet. Here such a
+  step enters only by a rule that holds for every visit ("Light curves", "Tilt events"). Settled.
+
 ### Building the fit input
 
 - Each visit and detector is its own offset group. The fit integrates over a shift of +-600 ppm per group, with
@@ -1650,8 +1674,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
   Stage 1 or Stage 3 step of ours removes [M]. The free offset per group takes only the flat
   part. The diagonal errors understate the error of a NIRCam slope, by a factor of 1.2 to 2 in three separate
   estimates that disagree on F322W2, and that of a feature 5 bins wide by about 10-25 % [E]. A common-mode term on GJ 3470b
-  F322W2 moves no depth (at most 3.9 ppm, 0.07 of an error) and shrinks the bin errors to 0.76 and 0.85 of ours [M, `notes.md` "Outside reviews: reductions"]. The term is not used. Open, being
-  tested: a correlated error matrix in the fit, and removing the row-by-row noise from the NIRCam images.
+  F322W2 moves no depth (at most 3.9 ppm, 0.07 of an error) and shrinks the bin errors to 0.76 and 0.85 of ours [M, `notes.md` "Outside reviews: reductions"]. The term is not used, nor
+  are a correlated error matrix or a row-by-row noise step ("Changes and data left out").
 - A kept bin can be mostly masked: the static-flag and published masks remove columns inside a bin, and the 50 %
   coverage rule counts only the extracted spectrum's ends. The worst are WASP-107b SOSS near 1.10 um (91 % of its
   columns masked), WASP-39b SOSS near 2.54 um (80 %) and order 2 near 0.72 um (69-76 %); the depth is labelled at
