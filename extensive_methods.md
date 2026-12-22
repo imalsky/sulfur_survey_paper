@@ -1634,11 +1634,10 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - NIRCam bin errors are partly shared across wavelength. The channel residuals of every NIRCam visit correlate
   across wavelength (mean r 0.18-0.41, neighbours 0.24-0.54; NIRSpec, SOSS and MIRI 0.01-0.04) and the white
   light scatter is 2.6-6.7 times the pipeline error: leftover 1/f noise along the dispersion direction, which no
-  Stage 1 or Stage 3 step of ours removes [M]. The free offset per group takes the shared part, so the diagonal
-  errors overstate the error of the spectrum's shape by a factor of about 1.1-1.3, while the extra correlation of
-  neighbours understates the error of a feature 5 bins wide by about 10-25 % [E]. A common-mode term on GJ 3470b
-  F322W2 moves no depth (at most 3.9 ppm, 0.07 of an error) and shrinks the bin errors to 0.76 and 0.85 of ours, so
-  the overstatement is 1.18-1.31 on that visit [M, `notes.md` "Outside reviews: reductions"]. The term is not used.
+  Stage 1 or Stage 3 step of ours removes [M]. The free offset per group takes only the flat
+  part. The diagonal errors understate the error of a NIRCam slope, by a factor of 1.2 to 2 in three separate
+  estimates that disagree on F322W2, and that of a feature 5 bins wide by about 10-25 % [E]. A common-mode term on GJ 3470b
+  F322W2 moves no depth (at most 3.9 ppm, 0.07 of an error) and shrinks the bin errors to 0.76 and 0.85 of ours [M, `notes.md` "Outside reviews: reductions"]. The term is not used.
 - A kept bin can be mostly masked: the static-flag and published masks remove columns inside a bin, and the 50 %
   coverage rule counts only the extracted spectrum's ends. The worst are WASP-107b SOSS near 1.10 um (91 % of its
   columns masked), WASP-39b SOSS near 2.54 um (80 %) and order 2 near 0.72 um (69-76 %); the depth is labelled at
@@ -1647,7 +1646,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - Our F322W2 spectra lean the same way against the published ones: all five slopes of ours minus theirs are
   positive (+16 to +67 ppm/um, mean about +46, about 70 ppm across the band), against five different references.
   Each slope trace puts most of it on the reference's limb darkening, so the shared element is our fixed MPS-ATLAS
-  rule; our light curves prefer our coefficients where tested [M]. F444W is mixed; near the SO2 band at 4.05 um
+  rule. Our light curves prefer our coefficients over
+  the references' where tested, but want a small drift from them on cool hosts (`notes.md` "Limb-darkening drift") [M]. F444W is mixed; near the SO2 band at 4.05 um
   its tilts are at most 13 ppm across 0.1 um [M].
 - The mass is sampled, with a normal prior at the most precise published value and its error (decided; the
   fits run so far fixed it). A mass 1 sigma higher in the

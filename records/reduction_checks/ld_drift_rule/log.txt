@@ -1,0 +1,48 @@
+PRE-REGISTRATION, Tue Dec 22 11:45:20 AM PST 2026
+Written before any fit by this test. Known beforehand: the two reviewers' numbers (tilt du1 and slope changes of WASP-80b,
+WASP-107b and other visits, advice_a / advice_b) and the notes' grid-minus-ours slopes. So the size of the effect on
+the data is not blind; the rules' prior widths, the diagnostics' outcome and the injection outcome are.
+
+DEFINITIONS. x = wavelength in a detector scaled to [-1,1] over its science bins. du(x) = alpha + beta x. Depth
+slope: weighted straight line in ppm/um. Baseline = production least squares (fixed orbit, line, exp ramp for MIRI).
+Honest error: block bootstrap (15 min blocks, all bins resampled together), which keeps red and shared noise.
+
+RULES
+ a1: u1 -> u1 + alpha + beta x per detector, u2 fixed. alpha ~ N(0,Sa), beta ~ N(0,Sb), one Sa, Sb for every planet =
+     rms over (star, detector, grid) of the straight-line fit of u1(grid)-u1(ours), grids Stagger (nearest node),
+     Kurucz (trilinear), MPS2 (trilinear), detectors of all survey visits on disk where the grid has nodes.
+     (alpha,beta) likelihood uses the honest covariance. Depth covariance gains the posterior (alpha,beta) term.
+ a2: same for u2, u1 fixed.
+ b : no refit. Cov += mean over grids of delta delta^T, delta = depth(grid LD) - depth(ours).
+ c : (extra, physical shape) u -> u + A (u_Stagger - u_ours), both coefficients, A ~ N(0,1), one A per detector.
+Selected detectors: WASP-80b F322W2 F444W MIRI; WASP-107b SOSS o1 o2, F322W2, F444W, NRS1, NRS2, MIRI.
+Controls: WASP-15b NRS1 NRS2; HD209458b F322W2 F444W; (HD189733b for information).
+
+IS IT LIMB DARKENING? Predictions if yes:
+ P1 beta agrees between first and second half, and between ingress, floor and egress (chi2 p>0.05 over four pieces).
+ P2 beta over the common wavelengths agrees between F444W and NRS2 and between F322W2 and NRS1 of WASP-107b, and both
+    differ from 0 (within 2 sigma of each other, combined >3 sigma).
+ P3 beta survives a quadratic baseline, wider spot masks (+10 min each side) and an exp ramp within 1 sigma.
+ P4 beta has the sign of a grid-minus-ours difference and is no larger than twice it.
+ P5 beta/err < 2 (honest) in the controls, or it equals their own grid difference.
+ Verdict "limb darkening" needs P1-P4 on at least 3 of the 5 flagged detectors (W80 F322W2, F444W; W107 SOSS o1, NRS2,
+ F444W), P2 included.
+
+RULE PASSES only if all hold:
+ R1 injection, correct LD: |mean slope bias| < 0.2 of the slope's quoted error; 68 % coverage between 60 and 78 %.
+ R2 injection, wrong LD (Stagger; Kurucz; the observed tilt): bias of the slope < 0.3 of its quoted error, and less
+    than half the fixed rule's bias in ppm/um; coverage >= 60 %. Rule b cannot lower the bias; it passes on the first
+    and third conditions only, and this is stated.
+ R3 slope error grows by no more than 1.5x on the hot-host controls.
+ R4 on the controls the slope moves by < 1 of its error.
+ The rule for adoption: P-verdict yes and R1-R4 for a1, a2 or c; if the P-verdict is no or mixed but the grid term is
+ real, b is the candidate; if the slope change is under 0.3 sigma in C/O and O/H, keep fixed.
+MY PREDICTION: mixed P (P1 fails for SOSS and NRS2); a1 passes R1, passes R2 for tilt truth, fails R2 for Kurucz/Stagger
+truth partly because u2 also moves; b honest but wide.
+Noise in injections: (i) block-resampled, (ii) circular time shifts, an independent check of the bootstrap errors.
+
+RESULTS, Tue Dec 22 11:56:35 AM PST 2026
+Logs: t1_* base match, t2 prior, t3_* and t3b_* diagnostics, t4_* rules and injections, t5 post hoc prior width, t6 exact check.
+t5's bias columns have the opposite sign of t4's (sizes agree).
+Post hoc, not registered: prior widths x2 and x4 (t5), pooled Stagger shape amplitudes (t5, t7_red.py).
+R2 fails for a1, a2 (bias left > 0.3 quoted errors), for b (coverage) and for c (Kurucz and tilt truths). No rule passes.

@@ -2082,6 +2082,24 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     the logs: in `hd209_kappa.log` the "kappa ... e-3" line is the absolute depth change (-17 ppm); in
     `ratio_time.log` the "depth-equivalent" values lack the depth factor; in `hd209_flux.log` the blue/red halves
     and the "predicted -8.3 ppm".
+- **MIRI neighbour rows of the static-flag rule** [M, `records/reduction_checks/miri_neighbour_rows/`]. The rule masks
+  row 352 (flagged) and rows 351 and 353 beside it, three of the six rows of the 6.75-7.00 um bin. Stage 4 rerun on
+  the kept Stage 3 products with rows 351-353 masked, only 352 masked, and no mask; the bin refitted with the production
+  sampler and seed (the unchanged arm returns the survey value exactly, `s5cmp.log`).
+  - Depth with only row 352 masked (ppm; survey value in brackets): HD 209458b 14352 +- 52 (14078 +- 66), WASP-107b
+    20531 +- 61 (20333 +- 71), HAT-P-12b 18472 +- 125 (18252 +- 170), WASP-39b 21320 +- 142 (21346 +- 154), WASP-80b
+    29502 +- 82 (29532 +- 107). No other science bin changes (`an.log`).
+  - Not a fixed bias: single rows scatter 1.8-3.2 times their errors, neighbouring rows are anti-correlated (lag-1
+    -0.24 to -0.46), and the pattern does not repeat between planets. The same three-of-six choice at other rows moves the
+    depth by 153-280 ppm rms, 1.5-3 times what the errors give (`placebo.log`). No steady odd-even row pattern.
+  - Against the papers (`bar.log`, least squares): the bin goes from -1.7 to -0.2 sigma on HD 209458b, from +0.2 to
+    +3.2 on WASP-107b, and stays within 0.7 on the others. Three reductions of Dyrek et al. 2024 and that of Welbanks et
+    al. 2024 all dip there on WASP-107b, so part of that dip is in the data.
+  - Other detectors: leaving the neighbours in moves NIRCam and NIRSpec bins by 0.16-0.36 of their error (rms), without
+    a preferred sign; WASP-166b NRS1 0.95, at most 2.2 (Stage 3 sums, not refits).
+  - OPEN: six-row MIRI bins scatter 1.15-2.3 times their quoted error about a 15-row mean (`excess.log`); real
+    spectral features can add to it. The fit residuals show little time-correlated noise (`red.log`).
+  - Verdict: the neighbour rows are good on MIRI and should be kept. Changing the rule waits for the maintainer.
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
   `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4
@@ -2324,6 +2342,19 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   to 7 times larger]: WASP-15b +3 +- 19 and -53 +- 16 ppm/um (NRS2: 3.4 sigma; the published NRS2 spectrum has a false
   slope, `errors_found.md` item 1), HAT-P-30b +6 +- 11 and -9 +- 8, WASP-39b -16 +- 31 and -20 +- 16, HAT-P-26b
   -47 +- 30 and -9 +- 27, HAT-P-12b -8 +- 16, WASP-166b +22 +- 4 (5.7 sigma, split above).
+- **Limb-darkening drift: a uniform rule tested on WASP-80b and WASP-107b** [M, `records/reduction_checks/ld_drift_rule/`;
+  rules, predictions and limits in `log.txt`, written before the fits]. Each rule adds an offset and a tilt with
+  wavelength to u1 (a1) or u2 (a2) per detector, or a covariance from the spread of the stellar grids (b).
+  - Free drifts change slopes by -22 to -55 ppm/um on the NIRCam, NRS2 and SOSS order 1 detectors, by at most 8 on MIRI
+    and NRS1. WASP-107b F444W and NRS2 give the same u1 tilt over 3.89-4.99 um (+0.022 +- 0.010 and +0.024 +- 0.007
+    per um), and the two halves of each visit agree once depth and baseline are shared.
+  - Against: on SOSS order 1 the tilt sits in the transit floor, and on WASP-80b F444W it disappears when the spot
+    window is 10 min wider.
+  - Injection: with other stellar grids as the truth, the fixed rule is biased by 22-145 ppm/um; a1 leaves up to 41,
+    over the limit set before the test. Rule b fails its coverage. No rule passes.
+  - Size in composition: 0.2-0.45 sigma in C/O and O/H [E, the WASP-15b response].
+  - Verdict: the fixed model values are probably slightly off for cool hosts; no uniform rule is good enough to adopt.
+    Fixed coefficients stay, and the shift is a systematic error.
 - **Limb-darkening rule test: fixed, free, or a prior around the model** [M,
   `records/reduction_checks/baseline_w166/ld_rule_test.py`, `.log`, `.csv`]. A transit of known depth (the
   published orbit and depth) is put into the real residuals of four WASP-166b channels (3.03, 3.74, 4.46 and
@@ -3415,8 +3446,8 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
     stated in the notes entry.
 - Template. The review agrees with the gain file of Stage 1, no trace terms (it reproduced the BIC
   differences), the bad-row rule turned to detector rows, and least squares at 1e-8. It asks that the
-  neighbour rows be tested apart: rows 351-353 are half of the native 6.75-7 um bin. OPEN: one test when the
-  rule is coded.
+  neighbour rows be tested apart: rows 351-353 are half of the native 6.75-7 um bin. TESTED: "MIRI neighbour rows of
+  the static-flag rule".
 - Not clear cut, by the review: the first group, threshold 6 against 7, no trace terms for every visit, the
   neighbour rows, the blue slope.
 
@@ -4413,7 +4444,7 @@ hold a decision with its reason), WRONG. The full reviews are not kept.
   to the window needs a `stage3_revision` raise in every mode. Not changed; the maintainer decides.
 - MIRI, the WASP-80b hand mask. The review's three retained rows are WRONG: 193 and 352 are in the static-flag rows
   and 389 is outside 5-10 um (reconciliation in the `mask_columns` row). Rows 351-353 are half of one native bin
-  (RECORDED); OPEN: the neighbour-row test, with the 6.75-7.0 um bin as its target.
+  (RECORDED); TESTED: "MIRI neighbour rows of the static-flag rule".
 - MIRI, the r0 prior bound is unsourced. REAL (doc): the row now says it is ours and gives the two papers' priors. The
   r1 bound 5-500, a Gaussian process and a quadratic term: RECORDED or SETTLED.
 - MIRI, "free limb darkening is not in Eureka! 1.4". Half REAL: free limb darkening is possible, starry was dropped.

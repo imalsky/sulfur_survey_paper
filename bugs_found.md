@@ -50,6 +50,11 @@
     other SOSS visit is within 4 min of its catalogue epoch [M].
   - **Status:** fixed in the settings (`t0_start_bjd` from the visit's white-light fit); Stages 1-5 rerun.
 
+- **The static-flag rule masks good MIRI rows** [M, CONFIRMED]: the rule adds the column on each side of a flagged one.
+  On MIRI, with 4 to 11 rows a bin, that removes half of the 6.75-7.00 um bin (rows 351-353, only 352 is flagged).
+  - **Changes a result?** Yes, one bin of each MIRI spectrum: +274 ppm on HD 209458b, +198 on WASP-107b, +220 on
+    HAT-P-12b, -26 on WASP-39b and -30 on WASP-80b. The bin is at the blue edge of the 7.3 um SO2 band.
+  - **Status:** open; the maintainer decides on the rule (`notes.md` "MIRI neighbour rows of the static-flag rule").
 - **Our first six reductions: two outlier bins**
   - **What:** HAT-P-12b at 4.160-4.180 um (-3.8 sigma against Crouzet et al. 2025) and WASP-166b at
     3.465-3.483 um (+5.8 sigma against Mayo et al. 2025), from `errors_found.md` items 5 and 6 and from bad columns that
