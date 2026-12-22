@@ -297,15 +297,15 @@ Detail: `extensive_methods.md`.
   3. the spectrum is scaled to the host's sigma Teff^4, with a blackbody tail.
 - The papers' own composites are not used: they are proxies too.
 - Below about 175-250 nm, where SO2 is broken up, most files hold a proxy star (`extensive_methods.md` "Stellar UV").
-- Another star's UV moves S/O by at most 0.15 sigma on eight planets; WASP-39b is open.
+- Another star's UV moves S/O by at most 0.2 sigma on ten planets and 0.3 on WASP-39b.
 
 ## Starspots
 
-- The main fit has no spot term. The free offsets absorb the grey part of a spot signal.
-- Whether a planet needs one is being tested (`extensive_methods.md` "Starspots"): no effect on hosts above 6200 K,
-  open for the cooler ones.
+- The main fit has no spot term; the free offsets absorb the grey part.
+- Typical spots move S/O by at most 0.1 sigma on eight planets and 0.26 on GJ 3470b (`extensive_methods.md`
+  "Starspots"). A second fit for HD 189733b and WASP-107b is open.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
-- No paper on the 13 planets that pass the cuts shows such a preference, but 8 of them never tested for it.
+- No paper on the 13 planets that pass the cuts shows this, but 8 never tested for it.
   WASP-107b is in by the sulfur rule despite one: unmodelled spots are its main limitation.
 
 ## Reporting
@@ -332,7 +332,7 @@ Detail: `extensive_methods.md`.
   sample does not test where SO2 disappears with temperature. On the warm side the predicted edge is a
   metallicity limit, about 7 x solar at 800-1000 K and about 21 x at 1650 K [E, read from their figure].
 - The UV proxies are matched in Teff and ignore activity. WASP-107 is active. GJ 3470b's is GJ 15A, whose
-  file has a likely artefact at 170-200 nm: open.
+  file has a likely artefact (S/O 0.2 sigma).
 - WASP-107b fails the spot rule and GJ 3470b breaks the host, mass and temperature cuts; both are in by the
   sulfur rule, and every result is given with and without them.
 - TOI-1130b's three exposures are the baseline before, the transit and the baseline after. An offset between

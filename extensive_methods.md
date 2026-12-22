@@ -1423,7 +1423,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - HD 85512 is measured there with COS, but its errors are 8 x its flux at 170-209 nm.
   - GJ 15A's file jumps 27 x where the STIS G230LB data start (171 nm) and then falls toward the red, and it is 28-180 x
     brighter at 170-200 nm than six other M dwarfs scaled the same way. That is most likely light scattered in the
-    spectrograph [I]. GJ 3470b's spec uses it: open.
+    spectrograph [I]. GJ 3470b's spec uses it. GJ 649 or GJ 176 in its place moves S/O by +0.13 or +0.21 sigma and Kzz by
+    -0.23 or -0.42 (unfinished run) [M], so the run is not repeated for it.
   - HD 149026 and WASP-17 are a near tie for WASP-15 and HAT-P-30, and differ by 24 x at 170-200 nm.
 - A host with its own MUSCLES spectrum uses it.
 - Any other host uses the MUSCLES star nearest in Teff, scaled to sigma Teff^4 with a blackbody tail.
@@ -1512,12 +1513,16 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - The main fit has no spot term and no cloud fraction.
   - The free offsets absorb the grey part of an unocculted-spot signal.
   - No JWST population study fits one either (Dubey et al. 2026; Ahrer et al. 2026) [M].
-- Whether to add a spot term is open. A sensitivity test is running: each posterior is reweighted to the spots and
-  faculae typical of the host's spectral type, with no new fit (first results: `notes.md` "Starspots and stellar
-  UV"). An outside review had advised such a test beside a spot-free
-  main fit, and against one spot parameter in every main fit: the G395-only planets cannot constrain it, the
-  1.02 um blue cut removes most of the leverage, and the prior would set the answer (`notes.md` "Outside reviews").
-  The survey instead drops a planet whose own JWST analysis prefers unocculted spots (`methods.md` "Starspots").
+- A sensitivity test stands beside the spot-free fit: each posterior is reweighted to the spots and faculae typical of the
+  host's spectral type, with the cloud free and no new fit (table in `notes.md` "Starspots and stellar UV").
+  - S/O moves by at most 0.1 sigma on eight of the twelve planets tested and by +0.26 on GJ 3470b. C/O and O/H move by up
+    to 0.3 on the hosts below 6200 K [M].
+  - It cannot resolve HD 189733b, WASP-39b and HAT-P-12b, where C/O moves by about 1 sigma. HAT-P-1b, WASP-80b and
+    WASP-107b are not tested yet.
+  - Whether HD 189733b and WASP-107b get a second fit with a spot term is open.
+  - An outside review had advised such a test beside a spot-free main fit, and against one spot parameter in every main fit:
+    the G395-only planets cannot constrain it, the 1.02 um blue cut removes most of the leverage, and the prior would set
+    the answer (`notes.md` "Outside reviews").
   - The drop rule below is unchanged: a planet whose own paper prefers spots does not return on this test.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more on the data
   we fit.
@@ -1603,9 +1608,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The binned depth changed by at most 0.36 sigma.
   - Repeated on the survey runs with other MUSCLES stars, the published composites and a raised or lowered UV (10 x
     below 122 nm, 3 x to 170 nm, 2.5 x to 230 nm, 1.5 x to 320 nm) [M, `records/retrieval_method_checks/reweighting/`;
-    numbers in `notes.md` "Starspots and stellar UV"]. S/O moves by at most 0.15 sigma on the eight planets resolved
-    so far.
-  - WASP-39b is open: its SO2 falls by 0.7-1.3 dex at fixed parameters with a plausible brighter UV.
+    numbers in `notes.md` "Starspots and stellar UV"]. S/O moves by at most 0.16 sigma on nine planets, 0.2 on
+    GJ 3470b and about 0.3 on WASP-39b (older run). HAT-P-12b, HAT-P-1b, WASP-80b and WASP-107b wait for their runs.
 - **S/O contrast** [M, `model/so_recovery/`].
   - One state per planet was solved cold three times, at S/O of 0.1, 1 and 10 x.
   - The chi-square difference depends strongly on the state: for WASP-39b, 0.1 against 1 x gave 16.4 at one
@@ -1729,7 +1733,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - These choices are settled:
   - the sampled mass, with the published error as its prior;
   - no error inflation in the retrieval;
-  - no cloud fraction (a spot term is open again: "Starspots");
+  - no cloud fraction (a spot term: "Starspots");
   - solar reference abundances;
   - one reduction framework (a second one is not planned for now);
   - the Guillot profile;

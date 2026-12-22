@@ -24,8 +24,8 @@ None open. Every small decision taken while unattended has been reviewed and con
    difference, ranked by its effect on C/O, S/O and metallicity. No author is contacted.
 12. **The review's should-fix list** (`notes.md` "Outside reviews"). Settled on the finished runs: the S/H corner, UV and
     mass sensitivity (`notes.md` "Starspots and stellar UV", "Clouds, mass and extreme sulfur in the finished runs"),
-    orbit, limb darkening and the pass-bar checks. Open: all of these on the runs not finished, UV on WASP-39b,
-    GJ 3470b's UV file, and S/O without the Mie cloud on the MIRI planets.
+    orbit, limb darkening and the pass-bar checks. Open: all of these on the runs not finished, WASP-39b's mass, and S/O
+    without the Mie cloud on HAT-P-12b, WASP-80b and WASP-107b.
 13. **The full suite:** one planet at a time, each its own job on one GPU (16 h governor + 8 h, resumed until
     finished), read before the next starts, HD 189733b first as the end-to-end test of the final path; a code fix
     after it lands before the next planet, and no checkout changes while a planet runs or waits to resume. A result is copied only when
