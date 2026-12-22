@@ -76,8 +76,8 @@ class Run:
         q = self.g == g
         w = 1.0 / self.sig[q] ** 2
         e = np.exp(2.0 * x0)[..., None] * eps
-        m = e * (self.mu[:, q] + x0[..., None] * self.h[:, q])
-        t = 2.0 * m + e * self.h[:, q]
+        m = e * (self.mu[..., q] + x0[..., None] * self.h[..., q])
+        t = 2.0 * m + e * self.h[..., q]
         r = self.d[q] - m
         rr, rt, tt = (r * r * w).sum(-1), (r * t * w).sum(-1), (t * t * w).sum(-1)
         if g == self.ref:

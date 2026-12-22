@@ -1,7 +1,8 @@
 """Binned depths of a run's picked rows over (cloud slope, cloud opacity), chemistry and T-P fixed; RT only.
 
-    python cloud_grid.py NAME N_ROWS [nomie]      from the vulcan-retrieval root; nomie: the Mie cloud switched off
+    python cloud_grid.py NAME N_ROWS [nomie | I/K]      from the vulcan-retrieval root; nomie: the Mie cloud switched off
 
+I/K takes every K-th of all rows from I, each with its own weight, and slopes up to 6 only (grid/<NAME>_all_c<I>.npz).
 Writes grid/<NAME>[_nomie].npz: ``row`` (indices into rows/<NAME>.npz, drawn in proportion to iw, ``count`` times each), ``al``
 (slopes), ``kb`` (log10 opacity at PIVOT um) and ``mu`` [row, slope, opacity, bin], before offsets.
 """
@@ -17,8 +18,10 @@ from retrieval_framework import config_schema as C
 HERE = Path(__file__).resolve().parent
 OLD = {"infer_lnM": False, "c_o_prior_shape": "linear"}
 AL = np.array([0.0, 1.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0])
-name, n, nomie = sys.argv[1], int(sys.argv[2]), sys.argv[3:] == ["nomie"]
-tag = name + "_nomie" * nomie
+name, n, last = sys.argv[1], int(sys.argv[2]), sys.argv[3] if sys.argv[3:] else ""
+nomie, chunk = last == "nomie", tuple(map(int, last.split("/"))) if "/" in last else None
+tag = name + ("_nomie" if nomie else f"_all_c{chunk[0]}" if chunk else "")
+AL = AL[AL <= 6.0] if chunk else AL
 if (HERE / "grid" / f"{tag}.npz").exists():
     sys.exit(print("have", name))
 r = np.load(HERE / "rows" / f"{name}.npz")
@@ -27,6 +30,9 @@ pivot = 1.1 if obs["wl"].min() < 2.0 else 3.5  # um: where the data pin the slop
 kb = np.array([-4.5, -3.7, -3.1, -2.6, -2.1, -1.6, -1.1, -0.5, 0.3])
 p = np.cumsum(r["iw"]) / r["iw"].sum()
 rows, count = np.unique(np.searchsorted(p, (np.arange(n) + 0.5) / n), return_counts=True)  # systematic resampling
+if chunk:
+    rows = np.arange(len(r["iw"]))[chunk[0] :: chunk[1]]
+    count = r["iw"][rows]
 
 d = json.loads((HERE / "rows" / f"{name}.config.json").read_text())
 names = {f.name for f in fields(C.Config)}

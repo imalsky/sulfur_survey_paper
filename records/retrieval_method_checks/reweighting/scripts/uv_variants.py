@@ -28,7 +28,7 @@ STARS = {  # host Teff, other MUSCLES stars, published composite
     "wasp15b": (6300.0, ("wasp-17",), None),
     "hatp26b": (5079.0, ("hd97658",), None),
     "wasp39b": (5485.0, ("wasp-77a",), "sflux-W39b_Tsai2023.txt"),
-    "gj3470b": (3600.0, ("gj649",), None),
+    "gj3470b": (3600.0, ("gj649", "gj176"), None),
     "hatp1b": (5980.0, ("wasp-127",), None),
     "hatp12b": (4650.0, ("hd40307",), None),
     "hatp30b": (6304.0, ("wasp-17",), None),
