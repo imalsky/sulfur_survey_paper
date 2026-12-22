@@ -322,10 +322,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     (coefficient -1.1 +- 0.6 where it predicts 1, 3.4 sigma), and the paper states Table 1. Missing: the Eureka! depth table or
     the plotting script. A flat offset per detector is free in the retrieval, so it moves no abundance.
   - The +24 and +55 ppm left in the exoTEDRF curves sit only where the reset-artifact band crosses the box (cells
-    with the band outside it: -4.2 +- 3.4 and -6.6 +- 6.9 ppm) [M, `paper_differences/wasp96b/out/`]. NRS2: a
-    time-domain jump step that does not mask the artifact reproduces it (+197 +- 73 ppm in the window, +157 needed;
-    record minus rerun +55.6 -> -7.0 +- 12.4); a match, because release 2.3.0 has the mask. NRS1: no single
-    knob does (about 20 tried; exoTEDRF 2.1.0's Stage 1 overshoots, +261 +- 89 for +76). Missing: the exact
+    with the band outside it: -4.2 +- 3.4 and -6.6 +- 6.9 ppm) [M, `paper_differences/wasp96b/out/`]. So the
+    cause is how the time-domain jump step treats the artifact; which exoTEDRF version did it is not settled. Record
+    minus rerun inside the window, 0 a match: release 2.2.0 and later (artifact masked) -76 (NRS1) and -157 ppm (NRS2);
+    the 2.1 releases (a detector-name bug puts the NRS1 mask 4 rows off) +179 +- 64 and -158 +- 65; no mask with jwst 1.12.5
+    +179 +- 64 and +190 +- 94; 2.3.0 without the mask -68 +- 29 and +41 +- 15. The record sits between masked and unmasked on both
+    detectors. About 26 configurations tried; the other settings (thresholds, box width, bad-pixel step, reference pixels,
+    up-the-ramp jumps) move it by under 35 ppm. Missing: the exact
     exoTEDRF commit and the Stage 1-2 files.
   - The Zenodo NRS1 tables sit 70.0 ppm above the paper's figure and 62 +- 16 ppm above the record's own NRS1
     light curves (`errors_found.md` item 25); NRS2 agrees.
