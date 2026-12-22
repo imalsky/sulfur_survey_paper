@@ -56,8 +56,8 @@ STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once th
 # that alters that mode's Stage 3 products (a setting or a repair). Kept Stage 3 output of another revision is
 # refused, so no spectrum is built on it. Settings given as paths are relative to the paper folder (PATH_KEYS).
 PATH_KEYS = ("exotic_ld_direc", "sci_bins", "pub_file")
-# A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column and of
-# the column on each side (bugs_found.md "Our first six reductions: two outlier bins").
+# A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column (bugs_found.md
+# "Our first six reductions: two outlier bins"). The columns beside it follow static_flag_neighbours in targets.toml.
 STATIC_FLAG_HALF_ROWS = 1
 TRACE_SMOOTH_COLUMNS = 21  # running median over the brightest row per column, so one hot pixel cannot move it
 DO_NOT_USE = 1  # the jwst data-quality bit
@@ -204,13 +204,13 @@ def stage3_record(run: str) -> dict:
     return json.loads((Path(run) / STAGE3_COMPLETE).read_text())
 
 
-def static_dq_columns(calints: list[str], xwindow: list[int], ywindow: list[int]) -> list[int]:
+def static_dq_columns(calints: list[str], xwindow: list[int], ywindow: list[int], neighbours: int) -> list[int]:
     """Return the Stage 3 window's columns that the static-flag rule masks, as Stage 2 array indices (Eureka!'s x).
 
     A column is masked when a pixel within STATIC_FLAG_HALF_ROWS rows of the trace is flagged DO_NOT_USE in every
-    integration of the visit, and so is the column on each side of it. The trace row of a column is the brightest
-    row of the summed images, smoothed along the columns. At a window edge the filter mirrors the columns inside,
-    so an edge column cannot outvote its neighbours. "Column" is the dispersion axis, from the SCI header's
+    integration of the visit, and so are `neighbours` columns on each side of it. The trace row of a column is the
+    brightest row of the summed images, smoothed along the columns. At a window edge the filter mirrors the columns
+    inside, so an edge column cannot outvote its neighbours. "Column" is the dispersion axis, from the SCI header's
     DISPAXIS: 1 (NIRSpec) along array columns, in xwindow; 2 (MIRI LRS) along array rows, in ywindow, the rule
     then runs on the transposed images and returns detector rows, which is how Eureka! labels MIRI's x.
     """
@@ -245,7 +245,7 @@ def static_dq_columns(calints: list[str], xwindow: list[int], ywindow: list[int]
     rows = np.arange(always.shape[0])[:, None]
     near = np.abs(rows - trace[None, :]) <= STATIC_FLAG_HALF_ROWS
     bad = lo + np.flatnonzero((always[:, lo:hi] & near).any(axis=0))
-    return sorted({int(c + d) for c in bad for d in (-1, 0, 1) if lo <= c + d < hi})
+    return sorted({int(c + d) for c in bad for d in range(-neighbours, neighbours + 1) if lo <= c + d < hi})
 
 
 def newest_dir(topdir: Path, detector: str, folder: str, revision: int | None = None) -> str:
@@ -628,7 +628,7 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
             raise RuntimeError(f"Stage 3 of {target} {det} made {len(new)} new run folders ({sorted(new)}), expected 1")
         rec["stage3_revision"] = s["stage3_revision"]
         calints = sorted(glob.glob(str(topdir / newest_dir(topdir, det, "Stage2") / "*calints.fits")))
-        rec["masked_columns"] = static_dq_columns(calints, s["xwindow"], s["ywindow"])
+        rec["masked_columns"] = static_dq_columns(calints, s["xwindow"], s["ywindow"], s["static_flag_neighbours"])
         print(
             f"{target} {det}: the static-flag rule masks {len(rec['masked_columns'])} columns (detector rows on "
             f"MIRI): {rec['masked_columns']}"

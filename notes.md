@@ -2088,23 +2088,26 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   sampler and seed (the unchanged arm returns the survey value exactly, `s5cmp.log`).
   - Depth with only row 352 masked (ppm; survey value in brackets): HD 209458b 14352 +- 52 (14078 +- 66), WASP-107b
     20531 +- 61 (20333 +- 71), HAT-P-12b 18472 +- 125 (18252 +- 170), WASP-39b 21320 +- 142 (21346 +- 154), WASP-80b
-    29502 +- 82 (29532 +- 107). No other science bin changes (`an.log`).
+    29502 +- 82 (29532 +- 107). No other science bin changes with the
+    orbit held (`an.log`); the white light gains two rows, so a full rerun can move every bin slightly.
   - Not a fixed bias: single rows scatter 1.8-3.2 times their errors, neighbouring rows are anti-correlated (lag-1
     -0.24 to -0.46), and the pattern does not repeat between planets. The same three-of-six choice at other rows moves the
     depth by 153-280 ppm rms, 1.5-3 times what the errors give (`placebo.log`). No steady odd-even row pattern.
   - Against the papers (`bar.log`, least squares): the bin goes from -1.7 to -0.2 sigma on HD 209458b, from +0.2 to
-    +3.2 on WASP-107b, and stays within 0.7 on the others. Three reductions of Dyrek et al. 2024 and that of Welbanks et
+    +3.2 on WASP-107b, and stays within 0.9 on the others. Three reductions of Dyrek et al. 2024 and that of Welbanks et
     al. 2024 all dip there on WASP-107b, so part of that dip is in the data.
   - Other detectors: leaving the neighbours in moves NIRCam and NIRSpec bins by 0.16-0.36 of their error (rms), without
     a preferred sign; WASP-166b NRS1 0.95, at most 2.2 (Stage 3 sums, not refits).
   - Cause of the row scatter: slow drifts of single rows over the visit, not the transit or the planet. A second,
     transit-shaped dip fitted elsewhere in the visit scatters from row to row by 1.3-2.7 times its error, against
     1.6-3.2 for the real transit (`fake.log`). The fit absorbs such drifts, so its residuals look white (`red.log`).
-  - In the 0.25 um bins the same fake dips scatter by about 1.25 (HAT-P-12b), 1.1 (HD 209458b), 1.8 (WASP-107b), 1.6
+  - In the 0.25 um bins the same fake dips scatter by about 1.25 (HAT-P-12b), 1.1 (HD 209458b), 1.8 (WASP-107b), 1.5
     (WASP-39b) and 1.65 (WASP-80b) times their white error, the median over the dip positions (`fakebin.log`; ramp rate
     held at its median, so a part can be the ramp's shape) [M]. The quoted MIRI bin errors are then too small by
     about these factors [I]. OPEN: a test with the ramp rate free.
-  - Verdict: the neighbour rows are good on MIRI and should be kept. Changing the rule waits for the maintainer.
+  - Verdict: the neighbour rows are good on MIRI and are kept (decided by the maintainer; `static_flag_neighbours`). The
+    five products on disk still have the old mask: their Stages 4-5 are not rerun yet. MIRI is at `stage3_revision` 2,
+    so the spec builder refuses them until then. WASP-107b, HAT-P-12b and WASP-80b will need new acceptances.
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
   `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4

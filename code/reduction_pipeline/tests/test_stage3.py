@@ -124,7 +124,7 @@ def test_stage3_output_is_read_only_when_finished_and_checked_against_its_revisi
 
 
 def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours(tmp_path):
-    """Only a pixel flagged in every integration, within one row of the trace, masks its column and the two beside."""
+    """Only a pixel flagged in every integration, within one row of the trace, masks its column and those beside it."""
     n_int, ny, nx = 4, 32, 400
     trace = np.round(10 + 6 * np.arange(nx) / nx).astype(int)  # tilted, as on the detector
     sci = np.ones((n_int, ny, nx))
@@ -139,16 +139,19 @@ def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours
     dq[:, trace[60], 60] = reduce.DO_NOT_USE  # outside the window: not listed
     write_calints(tmp_path / "x_calints.fits", sci, dq, 1)
 
-    assert reduce.static_dq_columns([str(tmp_path / "x_calints.fits")], [100, 390], [1, 30]) == [119, 120, 121]
+    assert reduce.static_dq_columns([str(tmp_path / "x_calints.fits")], [100, 390], [1, 30], 1) == [119, 120, 121]
     # MIRI LRS disperses along array rows (DISPAXIS 2): the same images transposed give the same detector indices,
     # read in ywindow (Eureka! labels MIRI's x with detector rows)
     write_calints(tmp_path / "miri_calints.fits", np.swapaxes(sci, 1, 2), np.swapaxes(dq, 1, 2), 2)
-    assert reduce.static_dq_columns([str(tmp_path / "miri_calints.fits")], [1, 30], [100, 390]) == [119, 120, 121]
+    miri = [str(tmp_path / "miri_calints.fits")]
+    assert reduce.static_dq_columns(miri, [1, 30], [100, 390], 1) == [119, 120, 121]
+    neighbours = reduce.load_settings("WASP-39b_MIRI_LRS", "mirimage")["static_flag_neighbours"]
+    assert reduce.static_dq_columns(miri, [1, 30], [100, 390], neighbours) == [120]  # MIRI keeps the rows beside it
     fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(sci, name="SCI"), fits.ImageHDU(dq, name="DQ")]).writeto(
         tmp_path / "noaxis_calints.fits"
     )
     with pytest.raises(ValueError, match="DISPAXIS None"):
-        reduce.static_dq_columns([str(tmp_path / "noaxis_calints.fits")], [100, 390], [1, 30])
+        reduce.static_dq_columns([str(tmp_path / "noaxis_calints.fits")], [100, 390], [1, 30], 1)
 
     # A flagged trace pixel in the first or last window column, on a trace one row wide: the column's own brightest
     # row is then noise, and the rows of its neighbours must place the trace.
@@ -159,12 +162,12 @@ def test_static_flag_rule_masks_a_column_flagged_on_the_trace_and_its_neighbours
         dq[:, 15, column] = reduce.DO_NOT_USE
         path = tmp_path / f"edge{column}_calints.fits"
         write_calints(path, sci, dq, 1)
-        assert reduce.static_dq_columns([str(path)], [100, 390], [1, 30]) == expected
+        assert reduce.static_dq_columns([str(path)], [100, 390], [1, 30], 1) == expected
 
     empty = tmp_path / "empty_calints.fits"
     write_calints(empty, sci[:0], dq[:0], 1)
     with pytest.raises(ValueError, match="no integration to read"):
-        reduce.static_dq_columns([str(empty)], [100, 390], [1, 30])
+        reduce.static_dq_columns([str(empty)], [100, 390], [1, 30], 1)
 
 
 def write_calints(path, sci: np.ndarray, dq: np.ndarray, dispaxis: int) -> None:

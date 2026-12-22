@@ -40,6 +40,7 @@ inc_hi = 90.0
 rp_check_frac = 0.3          # white-light Rp/R* must be within this fraction of the catalogue value
 fit_band_um = []             # [lowest, highest] um: bins outside are cut from both grids and the pass bar; [] cuts none
 min_file_integrations = 0    # a Stage 1 file with fewer integrations is refused (reduce.py); 0 refuses none
+static_flag_neighbours = 1   # columns masked on each side of a permanently flagged one (reduce.py static_dq_columns)
 gain_from_stage1 = false     # Stage 3 names the gain file jwst used in Stage 1 (R_GAIN); false leaves it to Eureka!
 fixed_orbit = false          # true: a/R*, inclination and mid-transit held at this table's values in white light too
 # Exponential ramp (Eureka! expramp), fitted in white light and every channel with r0 and r1 free, only on a visit
@@ -93,7 +94,11 @@ sci_bins = "R100:2.88:5.17"
 [defaults.MIRI_LRS]
 ld_mode = "JWST_MIRI_LRS"
 template_set = "miri"
-stage3_revision = 1
+# 2: static_flag_neighbours 0. The Stage 3 spectra do not depend on it, so kept output was moved to 2 with its row list.
+stage3_revision = 2
+# A bin holds 4 to 11 rows, so masking the good rows beside a flagged one costs up to half of a bin (notes.md "MIRI
+# neighbour rows of the static-flag rule").
+static_flag_neighbours = 0
 eureka_repairs = false
 # Start trim: the baseline's Stage 5 file removes 9 integrations (manual_clip [[None,9]]); at the 16.065 s cadence
 # of 2783/1 the 10th starts 144.58 s after the first, so 144 s removes those 9 and 145 s would remove 10.
