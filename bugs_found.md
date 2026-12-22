@@ -75,8 +75,15 @@
 - **The MIRI background leaves sky light under the trace** [M, CONFIRMED by an independent check]: the sky under the trace is
   about 1 % brighter than the mean of the side columns we subtract, so transit depths come out too small.
   - **Changes a result?** Yes: depths low by 38 (5-6 um) to 281 ppm (9-10 um) on WASP-39b, 23 to 148 on HAT-P-12b, 10 to 55
-    on WASP-107b, 8 to 44 on WASP-80b; about zero on HD 209458b. The effect on the abundances is not measured.
-  - **Status:** open. The correction and the reruns wait for the maintainer (`notes.md` "MIRI sky light under the trace").
+    on WASP-107b, 8 to 44 on WASP-80b; about zero on HD 209458b. Effect on the abundances: `notes.md` "What the corrected
+    code and spectra do to the runs".
+  - **Status:** the correction is approved and in the code (`30027e1`, `2db1988`); the five spectra are being rebuilt.
+- **The quoted NIRCam errors left out the scatter between detector columns** [M]: a depth fitted to one column is off by about
+  0.4 % of itself, from the pixels and not the planet, so an R = 100 bin lacks 3 to 27 ppm of independent error.
+  - **Changes a result?** Little: alone it moves no abundance by more than 0.15 sigma on HD 189733b and widens them by up to
+    24 %; nothing on GJ 3470b.
+  - **Status:** fixed: the extra error is added to every NIRCam bin (`30027e1`; the six planets' `_total_err.csv` spectra). The
+    runs so far lack it (`notes.md` "NIRCam depth errors of single detector columns").
 - **Our first six reductions: two outlier bins**
   - **What:** HAT-P-12b at 4.160-4.180 um (-3.8 sigma against Crouzet et al. 2025) and WASP-166b at
     3.465-3.483 um (+5.8 sigma against Mayo et al. 2025), from `errors_found.md` items 5 and 6 and from bad columns that
@@ -406,6 +413,21 @@ show the named fixes].
 
 ## Retrieval
 
+- **The spectrum code lost opacity where gases overlap** [M, CONFIRMED by an independent check]: vulcan-forward mixes the gases'
+  k-distributions pair by pair. After each pair it read the sorted mixture at the quadrature points instead of averaging it
+  over their bins, which drops the narrow, strong part of a weaker gas. Transit depths came out too small.
+  - **Size:** 3 to 8 ppm on average over a planet's bins, up to 28 ppm in one bin on WASP-96b, 32 on HAT-P-26b, 48 on
+    WASP-107b and 77 on WASP-39b (older run) [M].
+  - **Changes a result?** Yes, every retrieval so far: `notes.md` "What the corrected code and spectra do to the runs".
+  - **Status:** the fix is approved and being tested (vulcan-forward): each gas's band-mean transmission is taken along the
+    chord and the gases multiplied, exact for random overlap. The shifts are provisional until it is released.
+- **The solver lost elements in layers with a fixed species** [M, CONFIRMED]: VULCAN 3 skipped its element repair in a layer
+  where a species is pinned or condenses. A K2-18b case lost about 60 % of its sulfur.
+  - **Changes a result?** No survey retrieval. All 15 run configurations have no condensation, fixed species, boundary flux or
+    escape. In the saved columns of all 15 planets (1100 to 2900 each) C, N, O and S over H equal the composition asked for:
+    median 1.0000, and 99 % of the columns within 1.1 % (sulfur, HAT-P-12b and WASP-107b) or better [M,
+    `records/retrieval_method_checks/reweighting/results/element_check.txt`].
+  - **Status:** the fix is being tested (VULCAN 3).
 - **Our retrieval: the cold spot-check used too few rows**
   - **What:** the end-of-run check solved 200 posterior rows from a cold start. On WASP-39b one row with two
     valid chemistry states moved the S/O bound by 0.5 sigma and failed the run; without it the shift was 0.00.

@@ -244,7 +244,7 @@ Detail: `extensive_methods.md`.
 - **Row-by-row 1/f noise on NIRCam:** not removed. On HD 189733b F444W it is mostly a flat shift, which the
   offset absorbs. Open.
 - **Wider MIRI errors:** slow row drifts make them 1.1 to 1.8 times too small [E]. Open.
-- **MIRI sky under the trace:** depths are up to 281 ppm low (WASP-39b, 9-10 um) [M]. Open.
+- **Correcting:** gas overlap in the spectrum code (all runs) and MIRI sky light (`bugs_found.md`).
 - **Free limb darkening:** no uniform rule passed its test. Fixed values may move C/O and O/H by 0.2-0.45 sigma on cool
   hosts [E].
 - **Per-planet tuning** (start-of-visit drifts, spots): not done.
@@ -298,12 +298,12 @@ Detail: `extensive_methods.md`.
   3. the spectrum is scaled to the host's sigma Teff^4, with a blackbody tail.
 - The papers' own composites are not used: they are proxies too.
 - Below about 175-250 nm, where SO2 is broken up, most files hold a proxy star (`extensive_methods.md` "Stellar UV").
-- Another star's UV moves S/O by at most 0.2 sigma on ten planets and 0.3 on WASP-39b.
+- Another star's UV moves S/O by at most 0.2 sigma on eleven planets and 0.3 on WASP-39b.
 
 ## Starspots
 
 - The main fit has no spot term; the free offsets absorb the grey part.
-- Typical spots move S/O by at most 0.1 sigma on eight planets and 0.26 on GJ 3470b (`extensive_methods.md`
+- Typical spots move S/O by at most 0.1 sigma on nine planets and 0.16 on GJ 3470b (`extensive_methods.md`
   "Starspots"). A second fit for HD 189733b and WASP-107b is open.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
 - No paper on the 13 planets that pass the cuts shows this, but 8 never tested for it.

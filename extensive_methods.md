@@ -1217,7 +1217,8 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   decided against. Record: `notes.md` "Noise shared between wavelength bins".
 - **Column errors on NIRCam.** Each detector column's depth is off by about 0.4 % of the depth, from the pixels' response and not
   from the planet. In an R = 100 bin this is 9 to 17 ppm of independent error that the quoted errors lack. Alone it moves HD 189733b's
-  abundances by at most 0.18 sigma and widens them by 13-23 %. Record: `notes.md` "NIRCam depth errors of single detector columns". Not used.
+  abundances by at most 0.18 sigma and widens them by 13-23 %. Record: `notes.md` "NIRCam depth errors of single detector columns".
+  Adopted: the next fits use it; the runs so far lack it.
 - **Row-by-row 1/f noise on NIRCam.** The baseline has no such step. On HD 189733b F444W a row median lowers
   the bootstrap error of the offset from 26 to 22 ppm, of the slope from 34 to 31 ppm/um and of the SO2 band from 18 to 16
   ppm, and leaves that of the CO2 band at 10 ppm [M]. Eureka!'s own version failed the injection test. Open: HD 209458b
@@ -1227,8 +1228,11 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   [E: the ramp rate was held fixed]. No factor is applied. Record: `notes.md` "MIRI neighbour rows of the static-flag rule". Open.
 - **Sky light under the MIRI trace.** The sky under the trace is about 1 % brighter than in the side columns, so the
   depths are too small: by 38 ppm at 5-6 um to 281 at 9-10 um on WASP-39b, up to 148 on HAT-P-12b, about 55 on WASP-107b and
-  44 on WASP-80b, and about zero on HD 209458b [M]. A correction from blank-sky exposures is proposed and not applied.
-  Record: `notes.md` "MIRI sky light under the trace". Open.
+  44 on WASP-80b, and about zero on HD 209458b [M]. A correction from blank-sky exposures is adopted and the five spectra are
+  being rebuilt. Record: `notes.md` "MIRI sky light under the trace".
+- **Gas overlap in the spectrum code.** Every run so far used a mixing step that loses opacity where gases overlap, 3 to 8 ppm on
+  average and up to 77 ppm in one bin [M]. The runs that only need a small shift are corrected by reweighting; the others are
+  fitted again. Records: `bugs_found.md` "Retrieval", `notes.md` "What the corrected code and spectra do to the runs".
 - **Free or drifting limb darkening.** Uniform rules were tested on WASP-80b and WASP-107b against limits set beforehand,
   and none passed. The fixed values are probably slightly off for cool hosts: 0.2-0.45 sigma in C/O and O/H [E]. Record:
   `notes.md` "Limb-darkening drift". Settled: fixed.
@@ -1522,9 +1526,9 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - No JWST population study fits one either (Dubey et al. 2026; Ahrer et al. 2026) [M].
 - A sensitivity test stands beside the spot-free fit: each posterior is reweighted to the spots and faculae typical of the
   host's spectral type, with the cloud free and no new fit (table in `notes.md` "Starspots and stellar UV").
-  - S/O moves by at most 0.1 sigma on eight of the twelve planets tested and by +0.26 on GJ 3470b. C/O and O/H move by up
+  - S/O moves by at most 0.1 sigma on nine of the thirteen planets tested and by +0.16 on GJ 3470b. C/O and O/H move by up
     to 0.3 on the hosts below 6200 K [M].
-  - It cannot resolve HD 189733b, WASP-39b and HAT-P-12b, where C/O moves by about 1 sigma. HAT-P-1b, WASP-80b and
+  - It cannot resolve HD 189733b, WASP-39b and HAT-P-12b, where C/O moves by about 1 sigma. WASP-80b and
     WASP-107b are not tested yet.
   - Whether HD 189733b and WASP-107b get a second fit with a spot term is open.
   - An outside review had advised such a test beside a spot-free main fit, and against one spot parameter in every main fit:
@@ -1615,8 +1619,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The binned depth changed by at most 0.36 sigma.
   - Repeated on the survey runs with other MUSCLES stars, the published composites and a raised or lowered UV (10 x
     below 122 nm, 3 x to 170 nm, 2.5 x to 230 nm, 1.5 x to 320 nm) [M, `records/retrieval_method_checks/reweighting/`;
-    numbers in `notes.md` "Starspots and stellar UV"]. S/O moves by at most 0.16 sigma on nine planets, 0.2 on
-    GJ 3470b and about 0.3 on WASP-39b (older run). HAT-P-12b, HAT-P-1b, WASP-80b and WASP-107b wait for their runs.
+    numbers in `notes.md` "Starspots and stellar UV"]. S/O moves by at most 0.16 sigma on ten planets, 0.2 on
+    GJ 3470b and about 0.3 on WASP-39b (older run). HAT-P-12b, WASP-80b and WASP-107b wait for their runs.
 - **S/O contrast** [M, `model/so_recovery/`].
   - One state per planet was solved cold three times, at S/O of 0.1, 1 and 10 x.
   - The chi-square difference depends strongly on the state: for WASP-39b, 0.1 against 1 x gave 16.4 at one

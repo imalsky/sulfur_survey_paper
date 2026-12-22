@@ -564,14 +564,15 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | Planet | S/O typical | C/O typical | O/H typical | ln B typical | S/O broad | ln B broad |
   |---|---|---|---|---|---|---|
   | WASP-15b | +0.01 | 0.00 | 0.00 | 0.0 | +0.03 | -0.9 |
-  | HAT-P-30b (u) | +0.01 | -0.01 | +0.02 | 0.0 | -0.06 | -0.5 |
-  | NGTS-2b (u) | +0.01 | -0.01 | 0.00 | 0.0 | -0.09 | -0.1 |
+  | HAT-P-30b (u) | +0.01 | -0.01 | +0.02 | 0.0 | -0.08 | -0.6 |
+  | NGTS-2b (u) | 0.00 | -0.01 | 0.00 | 0.0 | 0.00 | -0.3 |
+  | HAT-P-1b (u) | -0.03 | -0.04 | +0.06 | 0.0 | +0.33 | +0.4 |
   | WASP-166b | 0.00 | +0.09 | +0.06 | +0.1 | +0.02 | -1.8 |
   | TOI-1130b | +0.04 | +0.20 | +0.15 | -0.3 | -0.02 | -1.4 |
   | HAT-P-26b | +0.09 | +0.30 | +0.02 | -0.2 | +0.07 | -1.0 |
   | HD 209458b (u) | -0.05 | -0.20 | +0.25 | -0.3 | -0.82+-0.17 | -0.9 |
   | WASP-96b | -0.07 | +0.23 | +0.32 | -0.2 | -0.02 | -1.8 |
-  | GJ 3470b (u) | +0.26 | +0.24 | +0.19 | -0.3 | +0.01 | -1.9 |
+  | GJ 3470b | +0.16 | +0.17 | +0.07 | -0.6 | +0.17 | -2.6 |
   | WASP-39b (older run) | -0.33+-0.16 | +0.81+-0.11 | +0.56+-0.14 | +1.1 | -0.09 | -1.8 |
   | HD 189733b | +0.33+-0.56 | +0.92+-0.13 | +0.10 | -1.1 | +0.08 | -1.8 |
   | HAT-P-12b (u) | -0.35+-0.17 | +0.96 | -0.64+-0.24 | +5.2 | +0.28+-0.18 | -0.4 |
@@ -580,19 +581,19 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     and HD 209458b's broad case. HAT-P-12b's partial posterior also lacks its peak, so its row is a placeholder.
   - HD 189733b with the covers of Fu et al. 2024: S/O +0.9+-0.7. WASP-96b with 5 % spots at 3900 K (Radica et al. 2026):
     O/H +1.4+-0.3, C/O +0.8, S/O -0.7+-0.5.
-  - Faculae with the spots are disfavoured on GJ 3470b (ln B -3.3), WASP-39b (-4.3) and HD 189733b (-23).
+  - Faculae with the spots are disfavoured on GJ 3470b (ln B -3.6), WASP-39b (-4.3) and HD 189733b (-23).
   - The answer on the exposed planets depends on the spot prior: the broad one moves S/O by at most 0.1 sigma on
     HD 189733b and WASP-39b.
-  - Not tested yet: HAT-P-1b, WASP-80b, WASP-107b.
+  - Not tested yet: WASP-80b, WASP-107b.
 - **A star term for every planet: recommendation, not decided.** No term in all 15, and no change to the reductions.
   - Reductions: spot crossings are already masked in five light curves, and every other visit is screened. Unocculted
     spots leave no mark in a light curve.
   - No term, the size stated in the paper: WASP-15b, HAT-P-30b, NGTS-2b, WASP-166b, HD 209458b, TOI-1130b, HAT-P-26b and
-    WASP-96b (S/O within 0.1 sigma, C/O and O/H within about 0.3), and GJ 3470b (S/O +0.26).
+    WASP-96b and HAT-P-1b (S/O within 0.1 sigma, C/O and O/H within about 0.3), and GJ 3470b (S/O +0.16).
   - A second fit with a star term beside the main one: HD 189733b (its paper corrects for spots; the test cannot resolve
     it) and WASP-107b (its paper finds spots at 5.2 sigma on NIRISS, and 40 x too much water without them).
-  - Decided by their finished runs: HAT-P-12b, and WASP-39b if its C/O is to be quoted. HAT-P-1b [I] and WASP-80b (its
-    paper: "virtually no impact") are expected to need none.
+  - Decided by their finished runs: HAT-P-12b, and WASP-39b if its C/O is to be quoted. WASP-80b (its paper:
+    "virtually no impact") is expected to need none.
   - Cost: about 16-27 GPU-hours a fit [E, from the main runs]. The spec keys exist (`stellar_contamination`).
   - WASP-39b, HAT-P-12b and WASP-107b carry MIRI data whose depths may change ("Clouds, mass and extreme sulfur in the
     finished runs"), so their numbers here are provisional and a second fit should wait for that.
@@ -613,7 +614,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Cold and warm solves of the changed UV agree (ln L within 0.03). 2-10 % of the weight does not certify under a
     raised UV, and 30 % on HAT-P-12b.
   - Verdict: the rule stands and no run is repeated for the UV. State about 0.3 sigma on WASP-39b's S/O and 0.2 on
-    GJ 3470b's. Not tested yet: HAT-P-1b, WASP-80b, WASP-107b.
+    GJ 3470b's. HAT-P-1b (unfinished): S/O at most 0.08, O/H up to +0.19, Kzz 0.18. Not tested yet: WASP-80b, WASP-107b.
 - **A HAT-P-26 companion correction.** Not adopted: the candidate is unconfirmed and no paper corrects for it. Stated
   as a limitation. Record: `extensive_methods.md` "Notes on single visits".
 
@@ -621,22 +622,25 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 - **Fixing the mass in the finished runs.** Each posterior is cut to the published mass [M,
   `records/retrieval_method_checks/reweighting/`]. O/H, C/O, S/O and Kzz move by at most 0.14 sigma and their widths by
-  at most 10 % on WASP-96b, HD 189733b, WASP-15b, HAT-P-26b, TOI-1130b and WASP-166b. Verdict: the sampled mass costs
+  at most 12 % on WASP-96b, HD 189733b, WASP-15b, HAT-P-26b, TOI-1130b, WASP-166b and GJ 3470b, and on the unfinished
+  HAT-P-1b, HAT-P-30b and NGTS-2b. Verdict: the sampled mass costs
   little and settles the mass question there. WASP-39b, the planet the Fisher test flags, waits for its final run (the
   older one has a fixed mass).
 - **Weight at extreme sulfur.** S/H above 300 x solar holds at most 0.2 % of the weight on WASP-96b, HD 189733b,
   WASP-15b, WASP-166b, HAT-P-26b and WASP-39b, and none is above 1000 x [M]. TOI-1130b has 12 % above 300 x and 4 % above
   1000 x, because its S/O fills the whole prior: it is not a measurement. Its middle layer is at least 60 % H2 in 97 % of
-  the weight. Unfinished runs: HAT-P-12b 7 %, HAT-P-30b 2 %, the others under 1 % above 300 x. Verdict: no finished
-  measurement rests on that corner.
+  the weight. GJ 3470b has 18 % above 300 x and 4 % above 1000 x: its metallicity piles up at the 300 x prior top (42 % of the
+  weight in the last 5 % of the prior), and its S/O is 0.05-2.2 x solar (68 %). Unfinished runs: HAT-P-12b 7 %, HAT-P-30b
+  1.5 %, the others under 1 % above 300 x. Verdict: only TOI-1130b and GJ 3470b reach that corner, and GJ 3470b's metallicity
+  is a lower limit.
 - **Pile-up at the cloud-slope limit of 6.** Weight above 5: WASP-96b 0.60, HD 189733b 0.20, WASP-15b 0.18, HAT-P-26b
   0.14, TOI-1130b 0.09, WASP-39b (older run) 0.001; unfinished: NGTS-2b 0.21, HAT-P-30b 0.16, HD 209458b 0.15, WASP-166b
   0.05 [M]. A flat posterior gives 0.17, so only WASP-96b piles up.
 - **A slope limit of 12, with the cloud integrated over.** S/O moves by at most 0.1 sigma on HD 189733b, WASP-15b,
   HAT-P-26b, TOI-1130b, WASP-166b, WASP-39b (older run), and the unfinished HD 209458b and GJ 3470b [M,
-  `records/retrieval_method_checks/reweighting/`]. WASP-96b: O/H +0.29, S/O -0.25. Unfinished HAT-P-30b: S/O +0.26+-0.08;
-  NGTS-2b: S/O +0.20, C/O +0.23. ln B is -0.7 to +0.9, so no run prefers the wider prior. Verdict: only WASP-96b's rerun is
-  a question; repeat on HAT-P-30b and NGTS-2b when they finish.
+  `records/retrieval_method_checks/reweighting/`]. WASP-96b: O/H +0.29, S/O -0.25. Unfinished HAT-P-1b: S/O +0.26, C/O +0.17;
+  NGTS-2b: S/O +0.19, C/O +0.17; HAT-P-30b: not resolved (10 effective rows). ln B is -0.7 to +0.9, so no run prefers the
+  wider prior. Verdict: only WASP-96b's rerun is a question; state about 0.2 sigma on the G395H-only planets.
 - **TOI-1130b's pile-ups at the prior edges: not an error, too little signal.** O/H piles up at the 300 x solar ceiling
   (weight above 150 x is 3.3 times the prior's), C/O at the 0.025 floor (below 0.1: 3.2 times), and S/O and Kzz are nearly flat
   [M, `records/retrieval_method_checks/reweighting/`, `toi1130b_fakes.py`; the run's saved rows, reweighted].
@@ -661,15 +665,46 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **S/O without the Mie cloud, power-law cloud free.** WASP-39b (older run): S/O +0.19+-0.05, O/H -0.15, ln B -0.1, so its
   sulfur does not rest on the Mie cloud [M]. HD 209458b (unfinished run): ln B -82, so the MIRI data need the Mie cloud
   and it has no answer without one.
-- **MIRI depths biased by a sky brighter under the trace than beside it** ("Mismatches not shown to be errors", WASP-39b
-  MIRI; not confirmed). Its size on each posterior if real, in sigma, with the depths corrected by the full estimate [E,
+- **The MIRI sky bias alone, cloud free** ("MIRI sky light under the trace"), in sigma [E,
   `records/retrieval_method_checks/reweighting/`]: WASP-39b (older run, published MIRI depths) S/O +0.09, C/O +0.36, O/H
   +0.14, Kzz +0.23, and ln L rises by 7; HAT-P-12b (unfinished) S/O +0.31, C/O +0.22, ln L falls by 1.7; HD 209458b at most
-  0.13; WASP-80b at most 0.1 and WASP-107b O/H +0.5, S/O +0.05 (both linear estimates). Until it is settled, the S/O and
-  cloud results of WASP-39b, HAT-P-12b and WASP-107b are provisional.
+  0.13; WASP-80b (cloud fixed) S/O +0.28, O/H -0.26. With the other corrections: "What the corrected code and spectra do to
+  the runs". Until the rebuilt spectra are fitted, the MIRI planets' results are provisional.
 - **The MIRI 6.75-7.00 um bin with only the bad row masked.** S/O moves by -0.26 sigma on HD 209458b (1.6 to
   1.2 x solar), 0.00 on WASP-39b (older run), and under 0.1 on HAT-P-12b and WASP-80b; WASP-107b about -0.2, a linear
   estimate [M/E, unfinished runs]. Verdict: no rerun for this bin alone.
+
+## What the corrected code and spectra do to the runs
+
+- **Shift of each posterior, by reweighting its saved rows** [M/E, `records/retrieval_method_checks/reweighting/`: `combined.py`,
+  `exact_spectra.py`, `est_miri.py`; results `*_combined.json`]. Every row gets its spectrum again with exact gas mixing, and
+  its likelihood with the corrected spectra: the added NIRCam error, the SOSS wavelength labels (the model read at the true
+  wavelengths, to first order), and for MIRI an estimate (the depths of today minus the measured sky bias, one row masked).
+  In posterior sigma, all corrections together; provisional until the released code and the rebuilt spectra exist.
+
+  | Planet | Run | S/O | C/O | O/H | Kzz | Effective rows, before and after | Verdict |
+  |---|---|---|---|---|---|---|---|
+  | TOI-1130b | finished | +0.03 | 0.00 | 0.00 | 0.00 | 961, 925 | no rerun |
+  | WASP-15b | finished | +0.02 | -0.08 | -0.12 | -0.02 | 1176, 1097 | no rerun, correct |
+  | WASP-96b | finished | +0.01 | -0.07 | -0.14 | -0.02 | 1756, 1687 | no rerun, correct |
+  | HAT-P-26b | finished | -0.07 | -0.18 | 0.0 | 0.0 | 1015, 878 | no rerun, correct |
+  | WASP-166b | finished | -0.02 | -0.35 | -0.10 | -0.03 | 1342, 1097 | no rerun, correct |
+  | HD 189733b | finished | -0.06 | -0.21 | +0.11 | +0.08 | 1488, 828 | no rerun, correct; widths up to x1.3 |
+  | GJ 3470b | early rows | +0.05 | +0.13 | -0.14 | +0.01 | 236, 204 | no rerun, correct |
+  | HAT-P-30b | sampling | +0.07 | -0.06 | -0.06 | -0.03 | 929, 1111 | no rerun, correct |
+  | NGTS-2b | sampling | +0.06 | -0.01 | -0.12 | 0.00 | 811, 1078 | no rerun, correct |
+  | HAT-P-1b | sampling | -0.10 | -0.11 | -0.04 | +0.08 | 224, 247 | no rerun, correct |
+  | HD 209458b | sampling | -0.34 | -0.35 | +0.12 | +0.21 | 1590, 564 | not known: waits for its MIRI spectrum |
+  | WASP-39b | older run | +0.12 | +0.14 | 0.00 | +0.26 | 1108, 671 | not known: other data than the present run |
+  | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | not known: no peak found yet |
+  | WASP-80b | stand-in | +0.7+-0.2 | +0.5 | -0.6+-0.2 | +0.4 | 401, 9 | not known: too few rows |
+  | WASP-107b | stand-in | - | - | - | - | 429, 1 | rerun (decided): its rows do not fit the corrected data |
+
+  - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
+    WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
+  - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
+  - The old WASP-107b run was stopped; the new one waits for the released code and its MIRI and SOSS spectra.
+  - The solver's element bug touches no run (`bugs_found.md` "Retrieval").
 
 ## Reference abundances
 

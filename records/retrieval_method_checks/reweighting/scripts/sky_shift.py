@@ -27,33 +27,38 @@ def read_bias(path, planet):
     return 0.5 * (a + b), v * 1e-6
 
 
-for name in sys.argv[2:]:
-    key = name.split("_")[0]
-    wl, bias = read_bias(sys.argv[1], LABEL[key])
-    free = (S.HERE / "runs" / name / "grid.npz").exists()
-    run = C.CloudRun(name) if free else S.Run(name)
-    run.iw = run.iw / run.iw.sum()
-    one, d0 = np.ones(len(run.d)), run.d.copy()
-    log_l = (lambda: run.integral(run.at_eps(one), C.TOP)) if free else (lambda: run.fixed(one))
-    q = run.g == "MIRI"
-    at = np.interp(run.obs["wl"][q], wl, bias)
-    base, res = log_l(), {}
-    print(f"\n{name}: cloud {'free' if free else 'fixed'}, MIRI bins {q.sum()}, median error {np.median(run.sig[q]) * 1e6:.0f} ppm, "
-          f"bias {at.min() * 1e6:.0f} to {at.max() * 1e6:.0f} ppm, about its mean in errors {np.sqrt((((at - at.mean()) / run.sig[q]) ** 2).sum()):.1f}")
-    for lab, a in (("half", 0.5), ("whole", 1.0)):
-        run.d = d0.copy()
-        run.d[q] -= a * at
-        dl = log_l() - base
-        res[lab] = S.shifts(run, dl, np.random.default_rng(0))
-        m = run.iw @ dl
-        lin = {}
-        for k, p in S.PAR.items():
-            x = run.th[:, run.names.index(p)]
-            c = x - run.iw @ x
-            lin[k] = float(run.iw @ (c * (dl - m)) / np.sqrt(run.iw @ c**2))
-        res[lab] |= {"linear": lin, "best": float((base + dl).max() - base.max())}
-        v = res[lab]
-        print(f"  {lab:6s} best ln L {v['best']:+.1f}  mean {v['lnB']:+.2f}  ESS {v['ess']:.0f}/{v['ess0']:.0f}  "
-              + "  ".join(f"{k} {v[k][0]:+.2f}+-{v[k][1]:.2f} (lin {lin[k]:+.2f}, x{v[k][2]:.2f})" for k in S.PAR))
-    run.d = d0
-    (S.HERE / "runs" / name / "sky_shift.json").write_text(json.dumps(res, indent=1))
+def main():
+    for name in sys.argv[2:]:
+        key = name.split("_")[0]
+        wl, bias = read_bias(sys.argv[1], LABEL[key])
+        free = (S.HERE / "runs" / name / "grid.npz").exists()
+        run = C.CloudRun(name) if free else S.Run(name)
+        run.iw = run.iw / run.iw.sum()
+        one, d0 = np.ones(len(run.d)), run.d.copy()
+        log_l = (lambda: run.integral(run.at_eps(one), C.TOP)) if free else (lambda: run.fixed(one))
+        q = run.g == "MIRI"
+        at = np.interp(run.obs["wl"][q], wl, bias)
+        base, res = log_l(), {}
+        print(f"\n{name}: cloud {'free' if free else 'fixed'}, MIRI bins {q.sum()}, median error {np.median(run.sig[q]) * 1e6:.0f} ppm, "
+              f"bias {at.min() * 1e6:.0f} to {at.max() * 1e6:.0f} ppm, about its mean in errors {np.sqrt((((at - at.mean()) / run.sig[q]) ** 2).sum()):.1f}")
+        for lab, a in (("half", 0.5), ("whole", 1.0)):
+            run.d = d0.copy()
+            run.d[q] -= a * at
+            dl = log_l() - base
+            res[lab] = S.shifts(run, dl, np.random.default_rng(0))
+            m = run.iw @ dl
+            lin = {}
+            for k, p in S.PAR.items():
+                x = run.th[:, run.names.index(p)]
+                c = x - run.iw @ x
+                lin[k] = float(run.iw @ (c * (dl - m)) / np.sqrt(run.iw @ c**2))
+            res[lab] |= {"linear": lin, "best": float((base + dl).max() - base.max())}
+            v = res[lab]
+            print(f"  {lab:6s} best ln L {v['best']:+.1f}  mean {v['lnB']:+.2f}  ESS {v['ess']:.0f}/{v['ess0']:.0f}  "
+                  + "  ".join(f"{k} {v[k][0]:+.2f}+-{v[k][1]:.2f} (lin {lin[k]:+.2f}, x{v[k][2]:.2f})" for k in S.PAR))
+        run.d = d0
+        (S.HERE / "runs" / name / "sky_shift.json").write_text(json.dumps(res, indent=1))
+
+
+if __name__ == "__main__":
+    main()
