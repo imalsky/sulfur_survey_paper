@@ -244,6 +244,8 @@ Detail: `extensive_methods.md`.
   cuts the slope error 9-17 % on two visits.
 - **Wider MIRI errors:** slow row drifts make them 1.1 to 1.8 times too small. The next full rerun fits the published WASP-80b
   Gaussian process, and linear terms in the trace position and width, on all five visits (decided).
+- **Neighbouring stars on SOSS:** the next full rerun subtracts a star's light, fitted in the frames, wherever it could move
+  a fitted value by over 0.25 sigma (decided): WASP-39b and WASP-96b.
 - **Correcting, by reweighting:** gas overlap in the spectrum code (all), MIRI sky light, SOSS wavelengths (`notes.md`).
 - **Free limb darkening:** no uniform rule passed its test. Fixed values may move C/O and O/H by 0.2-0.45 sigma on cool
   hosts [E].

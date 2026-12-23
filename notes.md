@@ -198,16 +198,21 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - One orbit across visits and modes is not adopted. It moves the four parameters by at most 0.11 sigma on the 11 finished runs, but WASP-107b's visits reject it
     (p 1e-5 with fixed limb darkening, 0.08 with free). In NIRCam 10 of 12 papers share one orbit across visits, so the maintainer still has to confirm this.
   - The first six reductions used a shared orbit; dropping it moved WASP-39b by 0.36 sigma median on NRS1, 0.72 at most [M].
-- **Light of neighbouring stars on the SOSS trace.** Proposed for the next full rerun, not adopted: one check for every visit and one correction. Every Gaia DR3 star whose dispersed trace can reach the
+- **Light of neighbouring stars on the SOSS trace.** Decided by the maintainer for the next full rerun: one check for every visit and one correction. Not in the driver yet, nor in the spectra in use. Every Gaia DR3 star whose dispersed trace can reach the
   box is modelled as the target's own trace, moved by the star's offset and scaled by a PHOENIX flux ratio, with its position and brightness fitted in the deep frame (after Holmberg & Madhusudhan 2023,
-  arXiv:2306.04676); it is subtracted where it could move a fitted parameter by more than 0.25 sigma. 5 of the 7 papers with a star known to lie on the trace subtract it [P].
+  arXiv:2306.04676); it is subtracted where it could move a fitted parameter by more than 0.25 sigma: on WASP-39b and WASP-96b, and not on TOI-1130b, WASP-166b, WASP-107b or HAT-P-12b. 5 of the 7 papers with a star known to lie on the trace subtract it [P].
   - In the frames [M, `records/reduction_checks/soss_field_stars/`, `posfit.py`, `pf*.log`]: WASP-39b's star (Gaia DR3 3643098772089343104) fits at (-965, -52.5) px with 1.05 of the brightness Gaia predicts, and
     accounts for 87 % of the squared residuals beside the trace; WASP-96b's (4990044874536787328) at (-529, -20.6) px with 1.045. The header geometry alone misses by about 20 px along the trace, so the position must be fitted.
     TOI-1130b's stars are not constrained by the frame.
   - Largest depth change: WASP-39b 213 ppm at 2.52 um, WASP-96b 100 at 1.50, TOI-1130b 78 at 2.78; WASP-166b 4, WASP-107b and HAT-P-12b under 1.
   - Against published spectra: WASP-39b minus PRISM (2.40-2.70 less 2.10-2.33 um) goes from -166 +- 87 to -31 +- 87 ppm. WASP-96b, chi2 over 67 bins: better against Wang et al. 2026 (77 to 60), worse against
     Radica et al. 2026, the pass-bar reference (30 to 38).
-  - By reweighting: TOI-1130b at most 0.04 sigma. WASP-96b fails the reweighting rule at the full correction; a quarter and a half of it move S/O by +0.03 and +0.09 sigma, the others by at most 0.05.
+  - The rule applied to every fitted parameter [M, `parameter_shifts/` in the same folder]. By reweighting, TOI-1130b moves by at most 0.08 sigma (O/H +0.03, C/O +0.03, S/O +0.04). On WASP-96b a quarter of the correction
+    already moves the cloud slope by -0.24 (O/H +0.04, S/O +0.03) and the full one fails the reweighting rule. WASP-39b also fails it (400 effective rows) and shows shifts of up to 0.8.
+  - A linear approximation of the finished fits, which needs no overlap, agrees on which visits to correct: WASP-39b cloud slope -0.64 (S/O -0.23), WASP-96b O/H +0.70 and C/O -0.51, WASP-166b at most 0.03. It overstates WASP-96b, by about
+    4 in O/H at a quarter of the correction, and gives TOI-1130b's radius +0.53 where reweighting gives +0.04 (its other parameters at most 0.14); reweighting decides where it passes.
+  - The correction comes from the fit in the frames, never from Gaia's brightness alone, and carries the errors of the fitted place and brightness. An outside check with its own code finds 0.98 and 1.04 of Gaia's brightness, and
+    peaks of 216 ppm (WASP-39b, 2.54 um) and 109 ppm (WASP-96b, 1.59 um).
   - Gaia's RP magnitude is wrong for a faint star close to a bright one (TOI-1130b's at 3.6 arcsec is 0.03 of the prediction), so the brightness has to be fitted too.
   - NIRSpec, NIRCam and MIRI visits: no Gaia star found that needs a correction. A G 16.8 star lies in the HD 189733b F322W2 box (at most 52 ppm); no trace of it is clear in the frame.
 - **Trace position and width terms in the NIRSpec, NIRCam and SOSS light-curve fits.** Not used: proposed to stay so (MIRI has its own entry). In the main reduction 13 of 38 NIRSpec, 4 of 15 NIRCam and 12 of 32

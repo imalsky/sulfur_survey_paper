@@ -335,8 +335,8 @@
     3900 K) is modelled with a PHOENIX spectrum and dilutes up to about 100 ppm over a wide range. Both are
     subtracted from every integration's spectrum as a function of wavelength: no single dilution factor, and
     Zenodo 17065171 holds only the corrected light curves. Our SOSS reduction masks the zeroth order (columns
-    783-797, 2.0437-2.0584 um; "Published masks" in "Reduction settings and their sources") and does not correct the
-    first-order field star, while the pass-bar reference is corrected for both. The subtraction cannot be repeated exactly
+    783-797, 2.0437-2.0584 um; "Published masks" in "Reduction settings and their sources") and does not yet correct the
+    first-order field star (the next full rerun does, "Neighbouring stars on SOSS" below), while the pass-bar reference is corrected for both. The subtraction cannot be repeated exactly
     from published information, though the star's place and stellar model are given (`notes.md` "Light of neighbouring stars on the SOSS trace"): exoTEDRF has no such step (2.0.0, 2.5.0, GitHub main), Zenodo 17065171 holds only the
     corrected spectra (`WASP-96_box_spectra_fullres_contamcorr.fits`), and neither paper gives the order-0 column range
     and flux or the contaminant's extraction box, PHOENIX normalisation and smoothing. Wang et al. 2026 (sec. 2) repeat
@@ -1245,6 +1245,10 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   signal on either; Eureka!'s own version failed the injection test. Decided: no visit is reduced again for it now, and
   all 11 are before the fits of the next full rerun. The driver does it by default (`nircam_rows.py`, `stage3_revision` 2), and the
   spec builder stops a full rerun that lacks it ("Building the fit input"; `notes.md` "NIRCam row-by-row 1/f subtraction").
+- **Neighbouring stars on SOSS.** A star whose dispersed trace falls in the extraction box adds light that makes the transit look shallower. Decided for the next full rerun, one rule for every
+  visit: each Gaia DR3 star that can reach the box is modelled as the target's own trace, moved and scaled by a PHOENIX flux ratio (after Holmberg & Madhusudhan 2023, arXiv:2306.04676), its place and
+  brightness are fitted in the deep frame, and its light is subtracted where it could move any fitted parameter by more than 0.25 sigma. That is WASP-39b (up to 213 ppm) and WASP-96b (up to about 105 ppm). TOI-1130b's stars
+  move no parameter by more than 0.08 sigma, and those of WASP-166b, WASP-107b and HAT-P-12b change no bin by more than 4 ppm, so they are left. The driver does not do it yet. Record: `notes.md` "Light of neighbouring stars on the SOSS trace".
 - **Wider MIRI errors.** Single detector rows drift slowly and the light-curve fit absorbs the drift, so the quoted bin
   errors are too small by about 1.1 (HAT-P-12b), 1.2 (HD 209458b and WASP-39b), 1.7-1.8 (WASP-80b) and 1.7-1.8 (WASP-107b)
   [M, ramp rate free, two codes], more below 7.5 um than above. One published Gaussian process setup for all five visits
