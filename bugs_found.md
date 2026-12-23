@@ -70,12 +70,11 @@
   - **Changes a result?** Yes, one bin of each MIRI spectrum: +274 ppm on HD 209458b, +198 on WASP-107b, +220 on
     HAT-P-12b, -26 on WASP-39b and -30 on WASP-80b. The bin is at the blue edge of the 7.3 um SO2 band.
   - **Status:** fixed in the settings: MIRI masks only the flagged row (`static_flag_neighbours` 0). The five MIRI
-    products and their retrievals still carry the old mask; their reruns wait for the maintainer (`notes.md` "MIRI
-    neighbour rows of the static-flag rule").
+    spectra are being rebuilt with it (`todo.md` item 24); those in use, and their retrievals, carry the old mask.
 - **The MIRI background leaves sky light under the trace** [M, CONFIRMED by an independent check]: the sky under the trace is
   about 1 % brighter than the mean of the side columns we subtract, so transit depths come out too small.
-  - **Changes a result?** Yes: depths low by 38 (5-6 um) to 281 ppm (9-10 um) on WASP-39b, 23 to 148 on HAT-P-12b, 10 to 55
-    on WASP-107b, 8 to 44 on WASP-80b; about zero on HD 209458b. Effect on the abundances: `notes.md` "What the corrected
+  - **Changes a result?** Yes: depths low by 40 (5-6 um) to 279 ppm (9-10 um) on WASP-39b, 27 to 164 on HAT-P-12b, 11 to 51
+    on WASP-107b, 9 to 39 on WASP-80b; 9 to 26 high on HD 209458b (predictions, provisional until the spectra are rebuilt). Effect on the abundances: `notes.md` "What the corrected
     code and spectra do to the runs".
   - **Status:** the correction is approved and in the code (`30027e1`, `2db1988`); the five spectra are being rebuilt.
 - **The quoted NIRCam errors left out the scatter between detector columns** [M]: a depth fitted to one column is off by about

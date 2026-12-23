@@ -3318,7 +3318,7 @@ shown to be ours.
     NRS1. The limb fit is another model, so this is not shown to be an error. No column, row or weighting of ours gives their white depth.
   - Cause not found, and nothing public is left to test. Missing: their Eureka! control files, the version they ran, Stage 4 light curves and Stage 5 fits.
 - **MIRI sky light under the trace** (our own error, CONFIRMED by an independent check from the raw files) [M,
-  `records/reduction_checks/miri_sky_shape/`: `first/`, `check/`]. On 28 usable blank-sky LRS exposures the sky under the
+  `records/reduction_checks/miri_sky_shape/`: `first/`, `check/`]. On 28 blank-sky LRS exposures (27 in the adopted fit) the sky under the
   trace is brighter than the mean of our two side columns, by 0.77-1.11 % of the sky in long ramps. The side-column
   background leaves that light in the spectrum; it does not dim in transit, so the depth is too small by about d f / (1 - f),
   with f the leftover over the star. It is also there before a star is observed, so it is not persistence.
@@ -3339,10 +3339,9 @@ shown to be ours.
     without the per-ramp term). Not known: the origin of the shape, light from field stars in each visit, the effect on
     the abundances.
   - Agreement with published spectra does not argue against it: SPARTA and CASCADe also take the sky from side columns.
-  - Proposed correction, not applied: reduce each clean blank like the visit, form e = (sky - side mean) / side mean per
-    pixel, take the median over blanks of similar ramp length, and subtract e times the visit's own row background before
-    the optimal extraction. Carry a 15 % scale error shared by all bins and the blanks' scatter per bin. It waits for the
-    maintainer; the survey spectra are unchanged.
+  - Adopted, with a line in 1/groups in place of a median over blanks (`extensive_methods.md` "Errors added to the fit's"). Its predicted
+    depth to add at 5-6, 6-7, 7-8, 8-9 and 9-10 um, in ppm, provisional until the spectra are rebuilt: WASP-39b 40, 89, 121, 225, 279;
+    HAT-P-12b 27, 56, 75, 133, 164; WASP-107b 11, 20, 28, 51, 35; WASP-80b 9, 14, 21, 39, 14; HD 209458b -9, -18, -15, -11, -26.
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
   reductions and in ours; the other four survey MIRI visits through one recipe give 10-10.5 against 9-10 um of
   -0.91 +- 0.21 % together and no step at 10.0 um, WASP-39b -4.01 +- 1.13 % (2.7 sigma apart; a step beats a line

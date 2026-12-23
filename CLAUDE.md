@@ -64,11 +64,12 @@ was made (a script beside the table or log it wrote).
 
 | Path | What it is |
 | --- | --- |
-| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `soss_stage123.py` and `soss_to_specdata.py` (NIRISS SOSS Stages 1-3 in exoTEDRF, converted to Eureka! Stage 3 runs), `prefetch_ld.py` (the host's limb-darkening model), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
+| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `soss_stage123.py` and `soss_to_specdata.py` (NIRISS SOSS Stages 1-3 in exoTEDRF, converted to Eureka! Stage 3 runs), `prefetch_ld.py` (the host's limb-darkening model), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `miri_sky.py` (the sky left under the MIRI trace, subtracted in Stage 3), `extra_errors.py` (the NIRCam column and MIRI sky errors, written to `*_total_err.csv`), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
 | `code/retrieval_spec_builder/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval), with `tests/` (pytest, run from this folder with the workspace `.venv`) |
 | `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
 | `data/published_spectra/` | Published spectra and their manifest; `raw/` holds downloads and is not in git |
+| `data/miri_blank_skies/` | The blank-sky exposures `miri_sky.py` reads |
 | `data/retrieval_results/<planet>/` | Certificate, posterior and figures of a finished retrieval run. Made when the first run is copied here, after its numbers are in vulcan-retrieval notes "Runs" |
 | `data/reduction_reference_files/` | Limb-darkening grids, a wavelength map and an old CRDS cache. Not in git |
 | `records/planet_selection/`, `records/planet_parameters/`, `records/planet_papers/` | The sample search, the system and stellar numbers, the saved papers |
@@ -120,7 +121,8 @@ Logs, saved control files and JSON results written before this layout name the o
 ## Code
 
 - Driver steps, run by hand from `code/reduction_pipeline/` with the Eureka! Python `-E -s`: `reduce.py T DET stage
-  {1,2,3}`, `reduce.py T DET s4 {sci,pub}`, `reduce.py T s5 {sci,pub}`, `white_fit.py T`, `compare.py T`;
+  {1,2,3}`, `reduce.py T DET s4 {sci,pub}`, `reduce.py T s5 {sci,pub}`, `white_fit.py T`, `compare.py T`,
+  `extra_errors.py T`;
   `query_mast.py PROG OBS OUTDIR {list,download} DET[+DET]` (exit 3: stalled); `manifest.py MAST_TIMESERIES_CSV`;
   `prefetch_ld.py DIR GRID M_H TEFF LOGG MODE OUT` (writes the host's interpolated limb-darkening model, the file
   Stage 4 gives Eureka!; `reduce.py` runs it); pass-bar references of a BOWIE-ALIGN

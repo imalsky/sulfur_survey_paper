@@ -1216,20 +1216,21 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. A full retrieval with it was
   decided against. Record: `notes.md` "Noise shared between wavelength bins".
 - **Column errors on NIRCam.** Each detector column's depth is off by about 0.4 % of the depth, from the pixels' response and not
-  from the planet. In an R = 100 bin this is 9 to 17 ppm of independent error that the quoted errors lack. Alone it moves HD 189733b's
-  abundances by at most 0.18 sigma and widens them by 13-23 %. Record: `notes.md` "NIRCam depth errors of single detector columns".
+  from the planet. In an R = 100 bin this is 3 to 27 ppm of independent error that the quoted errors lack (medians 4 on GJ 3470b to 21 on
+  WASP-80b F322W2). Alone it moves HD 189733b's abundances by at most 0.18 sigma and widens them by 13-23 %. Record: `notes.md` "NIRCam depth errors of single detector columns".
   Adopted: the next fits use it; the runs so far lack it.
 - **Row-by-row 1/f noise on NIRCam.** The baseline has no such step. On HD 189733b F444W a row median lowers
   the bootstrap error of the offset from 26 to 22 ppm, of the slope from 34 to 31 ppm/um and of the SO2 band from 18 to 16
-  ppm, and leaves that of the CO2 band at 10 ppm [M]. Eureka!'s own version failed the injection test. Open: HD 209458b
-  F444W is being run; adopting it means reducing every NIRCam visit again.
+  ppm, and leaves that of the CO2 band at 10 ppm [M]; on HD 209458b F444W the slope error falls from 32 to 26 ppm/um. It takes no transit
+  signal on either; Eureka!'s own version failed the injection test. Not adopted: it means reducing all 11 NIRCam visits again
+  (`notes.md` "NIRCam row-by-row 1/f subtraction").
 - **Wider MIRI errors.** Single detector rows drift slowly and the light-curve fit absorbs the drift, so the quoted bin
   errors are too small by about 1.1 (HD 209458b), 1.25 (HAT-P-12b), 1.5 (WASP-39b), 1.65 (WASP-80b) and 1.8 (WASP-107b)
   [E: the ramp rate was held fixed]. No factor is applied. Record: `notes.md` "MIRI neighbour rows of the static-flag rule". Open.
 - **Sky light under the MIRI trace.** The sky under the trace is about 1 % brighter than in the side columns, so the
-  depths are too small: by 38 ppm at 5-6 um to 281 at 9-10 um on WASP-39b, up to 148 on HAT-P-12b, about 55 on WASP-107b and
-  44 on WASP-80b, and about zero on HD 209458b [M]. A correction from blank-sky exposures is adopted and the five spectra are
-  being rebuilt. Record: `notes.md` "MIRI sky light under the trace".
+  depths are too small: by 40 ppm at 5-6 um to 279 at 9-10 um on WASP-39b, up to 164 on HAT-P-12b, 51 on WASP-107b and
+  39 on WASP-80b; on HD 209458b they are 9 to 26 too large (predictions of the adopted fit) [M]. The correction ("Errors added to the
+  fit's") is in the code and the five spectra are being rebuilt; every MIRI spectrum in use now lacks it. Record: `notes.md` "MIRI sky light under the trace".
 - **Gas overlap in the spectrum code.** Every run so far used a mixing step that loses opacity where gases overlap, 3 to 8 ppm on
   average and up to 77 ppm in one bin [M]. The runs that only need a small shift are corrected by reweighting; the others are
   fitted again. Records: `bugs_found.md` "Retrieval", `notes.md` "What the corrected code and spectra do to the runs".
@@ -1238,6 +1239,21 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   `notes.md` "Limb-darkening drift". Settled: fixed.
 - **Tuning for one planet.** Some papers mask, detrend or model a drift or a spot by hand for their planet. Here such a
   step enters only by a rule that holds for every visit ("Light curves", "Tilt events"). Settled.
+
+### Errors added to the fit's
+
+Two errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
+`<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI.
+
+- **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
+  out"). A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
+- **MIRI sky** (`miri_sky.py`, subtracted in Stage 3; `stage3_revision` 3). Per pixel, the sky under the trace over the mean of the two side
+  regions, less 1, is measured on 27 blank-sky exposures (`data/miri_blank_skies/`). A line in 1/groups through the blanks within a factor 2 of
+  the visit's groups gives the excess at its own ramp length, and that times each integration's background is subtracted.
+  - Error added: the prediction error of that line, and 15 % of the correction for its scale, in quadrature.
+  - Limits: this error is mostly shared between bins but is treated as independent, so WASP-39b's MIRI slope error is about 13 % too
+    small [E]. A few percent of the side regions' level is star light, so the correction is too large by that share of itself, inside its
+    error. How the excess settles under a bright star is not measured. About 24 short background exposures in the archive are not used.
 
 ### Building the fit input
 
