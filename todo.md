@@ -10,6 +10,8 @@ Item numbers are kept because other files cite them.
 - **23. WASP-96b's cloud slope limit.** Its posterior piles up at the limit of 6; with a limit of 12, O/H moves by +0.29 and S/O by -0.25
   sigma, and no run prefers the wider prior. Rerun with 12, or keep 6 and state the shift? (`notes.md` "Pile-up at the cloud-slope
   limit of 6"; no other finished run piles up.)
+- **30. Accept five new spectra that fail the pass bar** (item 24; each cause in `notes.md` "MIRI sky light under the trace"). WASP-39b, WASP-80b,
+  HAT-P-12b and WASP-107b MIRI, and WASP-107b SOSS order 1. Recommended: accept all five. The spec builder refuses them until then.
 - **26. A star-spot term.** Recommended: none in the main fits, and a second fit with one for HD 189733b and WASP-107b. Tests on
   HD 189733b, WASP-39b, HAT-P-12b and WASP-107b are running or waiting for the new spectra; refits are not approved (`notes.md` "Starspots and stellar UV").
 - **27. Row-by-row noise on NIRCam.** Tested and safe; slope errors fall by 9 and 17 %. Recommended: add it only if the 11 NIRCam visits are
@@ -17,10 +19,8 @@ Item numbers are kept because other files cite them.
 
 ## Work
 
-24. **New MIRI and SOSS spectra** (`bugs_found.md` "Reductions"). Five MIRI visits with the background correction and only the bad row masked
-    (WASP-39b, WASP-107b, WASP-80b, HAT-P-12b, HD 209458b), and six SOSS visits with the right wavelengths (WASP-39b, WASP-96b,
-    WASP-166b, WASP-107b, TOI-1130b, HAT-P-12b). All are being fitted. Then: the pass bar, an independent check, the old spectra kept under
-    another name, the specs rebuilt. A visit that now fails the bar needs a new acceptance from you.
+24. **New MIRI and SOSS spectra** (`bugs_found.md` "Reductions"). In place and checked: all five MIRI visits and the SOSS of WASP-39b and
+    WASP-107b (old ones beside them as `*_rev1.csv`). Being fitted: SOSS of WASP-96b, WASP-166b, TOI-1130b and HAT-P-12b. Then rebuild the specs.
 25. **Correct or rerun every retrieval** (approved; `notes.md` "What the corrected code and spectra do to the runs"). For the gas overlap,
     the NIRCam error and item 24: reweight each finished run, and fit again only one that fails the rule there. WASP-107b is a rerun.
     - The photolysis grid is settled: 0.1 nm to 360 nm, in every case file (vulcan-retrieval `notes.md` "Physics assumptions and

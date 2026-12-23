@@ -3426,6 +3426,9 @@ shown to be ours.
     0.546), the same 2 bins of 25 beyond 2 sigma, slope +155 +- 35 ppm/um (4.4 scaled errors, was 3.4). The rise is the sky correction (+36 of the
     +35 ppm/um); with our change added to CASCADe the old values return. CASCADe subtracts a side-column median on WASP-107b, so
     it probably keeps this sky too [I: its recipe for this visit is not published]. Waits for the maintainer's acceptance [M, the review].
+  - WASP-107b rebuilt, with 12000 steps: its depths rise by 7, 63 (one bin, the row mask), 25, 50 and 33 ppm. Against Dyrek et al. the median is 0.510 (was
+    0.515) and 3 of 34 bins are beyond 2 sigma: 5.10 um (+2.2) and 7.62 um (-2.1) as before, and now 6.90 um (+3.3), where the two rows are
+    no longer masked. Slope +2 +- 17 ppm/um. Waits for the maintainer's acceptance [M, `compare.json`].
   - The 6.75-7.00 um bin with one row masked, new minus old: HAT-P-12b +250 ppm, HD 209458b +267 ppm, WASP-107b +207, WASP-39b +26, WASP-80b -24. Are
     the two rows now used (351, 353) biased high? Together over the five visits they read +0.82 +- 0.66 % of the depth above their neighbours,
     and 11 % of other row pairs do as much, so there is no evidence of it, and 1-2 % is not excluded [M, the review]. The new value
