@@ -190,10 +190,28 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - One orbit across visits and modes is not adopted. It moves the four parameters by at most 0.11 sigma on the 11 finished runs, but WASP-107b's visits reject it
     (p 1e-5 with fixed limb darkening, 0.08 with free). In NIRCam 10 of 12 papers share one orbit across visits, so the maintainer still has to confirm this.
   - The first six reductions used a shared orbit; dropping it moved WASP-39b by 0.36 sigma median on NRS1, 0.72 at most [M].
+- **Light of neighbouring stars on the SOSS trace.** Proposed for the next full rerun, not adopted: one check for every visit and one correction. Every Gaia DR3 star whose dispersed trace can reach the
+  box is modelled as the target's own trace, moved by the star's offset and scaled by a PHOENIX flux ratio, with its position and brightness fitted in the deep frame (after Holmberg & Madhusudhan 2023,
+  arXiv:2306.04676); it is subtracted where it could move a fitted parameter by more than 0.25 sigma. 5 of the 7 papers with a star known to lie on the trace subtract it [P].
+  - In the frames [M, `records/reduction_checks/soss_field_stars/`, `posfit.py`, `pf*.log`]: WASP-39b's star (Gaia DR3 3643098772089343104) fits at (-965, -52.5) px with 1.05 of the brightness Gaia predicts, and
+    accounts for 87 % of the squared residuals beside the trace; WASP-96b's (4990044874536787328) at (-529, -20.6) px with 1.045. The header geometry alone misses by about 20 px along the trace, so the position must be fitted.
+    TOI-1130b's stars are not constrained by the frame.
+  - Largest depth change: WASP-39b 213 ppm at 2.52 um, WASP-96b 100 at 1.50, TOI-1130b 78 at 2.78; WASP-166b 4, WASP-107b and HAT-P-12b under 1.
+  - Against published spectra: WASP-39b minus PRISM (2.40-2.70 less 2.10-2.33 um) goes from -166 +- 87 to -31 +- 87 ppm. WASP-96b, chi2 over 67 bins: better against Wang et al. 2026 (77 to 60), worse against
+    Radica et al. 2026, the pass-bar reference (30 to 38).
+  - By reweighting: TOI-1130b at most 0.04 sigma. WASP-96b fails the reweighting rule at the full correction; a quarter and a half of it move S/O by +0.03 and +0.09 sigma, the others by at most 0.05.
+  - Gaia's RP magnitude is wrong for a faint star close to a bright one (TOI-1130b's at 3.6 arcsec is 0.03 of the prediction), so the brightness has to be fitted too.
+  - NIRSpec, NIRCam and MIRI visits: no Gaia star found that needs a correction. A G 16.8 star lies in the HD 189733b F322W2 box (at most 52 ppm); no trace of it is clear in the frame.
 - **Trace position and width terms in the NIRSpec, NIRCam and SOSS light-curve fits.** Not used: proposed to stay so (MIRI has its own entry). In the main reduction 13 of 38 NIRSpec, 4 of 15 NIRCam and 12 of 32
   SOSS papers use them [P]. With y and y-width added, the median bin's BIC gets worse by 8 to 15 on every NIRSpec and NIRCam detector. By reweighting the 11 finished runs
   the largest shifts are C/O -0.31 sigma (HD 189733b) and O/H -0.23 (WASP-96b); the rest are at most 0.17 [M, same folder; SOSS position terms not tested]. The clearest case
   for them is HD 189733b F322W2: 13 of 47 bins prefer them and the slope moves by -17.6 +- 3.5 ppm/um.
+- **Gaussian process outside MIRI, and the fake-transit test.** Proposed: no Gaussian process on NIRSpec, NIRCam or SOSS. In the main fit 1 of 38 NIRSpec, 1 of 12 NIRCam and 11 of 32 SOSS
+  papers use one [P, `records/reduction_recipe_notes/paper_counts/`]. Test: an extra transit-shaped dip fitted out of transit at up to 14 places in every bin; the score is the scatter of
+  the dips over their quoted errors, after removing the part all bins share, which the retrieval's free offset takes up [M, `records/reduction_checks/fake_transits_nirspec_nircam_soss/`]. Of 42
+  detectors 35 score inside the 99 % limit for white noise. The other 7 have errors 4 to 20 % too small: HD 209458b F322W2 1.20, TOI-1130b NRS2 1.12, HAT-P-26b NRS1 1.10, WASP-166b G395M 1.09,
+  and SOSS order 1 of WASP-39b 1.07, WASP-107b 1.06 and WASP-166b 1.04. Most NIRCam detectors score 0.7-0.95: errors somewhat large. The shared part is strong on NIRCam
+  (3 to 15 sigma) and SOSS order 1 (2 to 7).
 - **An automatic step search on the white-light residuals.** A jump over 10 "sigma" was added as a step. Injected
   jumps of 100-2500 ppm escaped and biased depths by +49 to +169 ppm, and by -207 ppm on WASP-96b, whose
   searchable window was 6 integrations [M, outside review]. Failed: replaced by steps only where a paper names the
@@ -1887,6 +1905,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     - Change of the spectrum: +23.9 +- 15.9 and +3.0 +- 17.9 ppm/um, +15 +- 15 and +3 +- 16 ppm in the mean.
     - Eureka! 1.4's own row fit fails: it runs before bad pixels are masked, so the frame comes out NaN; with that repaired it moves
       the injected mean by -8.5 ppm.
+  - Effect on finished fits, by reweighting with the slope change measured on HD 189733b (-3.6 ppm/um in F322W2, +24 in F444W, errors as they are or x 0.9) put on each planet
+    [M, `nircam_row_median/retrieval_shift/`]: at most 0.39 sigma on HD 189733b (O/H), 0.14 on GJ 3470b and 0.37 on WASP-80b (C/O). GJ 3470b and WASP-80b have no slope change of their own measured.
   - Adopting it means rerunning all 11 NIRCam visits from raw data (8-11 GB each, about an hour of Stages 1-3 on 22 cores, then Stages 4-5).
   - Not tested: GJ 3470b and WASP-107b (no Stage 2 products on disk). Adopted for the next full rerun (`nircam_rows.py`): the driver's NIRCam `stage3_revision` is 2, the 11 spectra in use are
     at 1 and may be used only by cases built by name.

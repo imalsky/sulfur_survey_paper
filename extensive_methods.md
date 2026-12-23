@@ -336,8 +336,8 @@
     subtracted from every integration's spectrum as a function of wavelength: no single dilution factor, and
     Zenodo 17065171 holds only the corrected light curves. Our SOSS reduction masks the zeroth order (columns
     783-797, 2.0437-2.0584 um; "Published masks" in "Reduction settings and their sources") and does not correct the
-    first-order field star, while the pass-bar reference is corrected for both. The subtraction cannot be reproduced
-    from published information: exoTEDRF has no such step (2.0.0, 2.5.0, GitHub main), Zenodo 17065171 holds only the
+    first-order field star, while the pass-bar reference is corrected for both. The subtraction cannot be repeated exactly
+    from published information, though the star's place and stellar model are given (`notes.md` "Light of neighbouring stars on the SOSS trace"): exoTEDRF has no such step (2.0.0, 2.5.0, GitHub main), Zenodo 17065171 holds only the
     corrected spectra (`WASP-96_box_spectra_fullres_contamcorr.fits`), and neither paper gives the order-0 column range
     and flux or the contaminant's extraction box, PHOENIX normalisation and smoothing. Wang et al. 2026 (sec. 2) repeat
     the correction on the images (order 0 over about 11 columns, order-1 contaminant mainly 1.3-1.5 um). The
