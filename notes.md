@@ -632,8 +632,15 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   1000 x, because its S/O fills the whole prior: it is not a measurement. Its middle layer is at least 60 % H2 in 97 % of
   the weight. GJ 3470b has 18 % above 300 x and 4 % above 1000 x: its metallicity piles up at the 300 x prior top (42 % of the
   weight in the last 5 % of the prior), and its S/O is 0.05-2.2 x solar (68 %). Unfinished runs: HAT-P-12b 7 %, HAT-P-30b
-  1.5 %, the others under 1 % above 300 x. Verdict: only TOI-1130b and GJ 3470b reach that corner, and GJ 3470b's metallicity
-  is a lower limit.
+  1.5 %, the others under 1 % above 300 x. Verdict: only TOI-1130b and GJ 3470b reach that corner.
+- **GJ 3470b's metallicity pile-up: a real signal, but a soft lower limit** (unfinished run) [M,
+  `records/retrieval_method_checks/reweighting/`, `gj3470b_fakes.py`]. O/H is 166 [66, 250] x solar, above 21 x at 95 %, with 7.2 times
+  the prior's weight at the 300 x top.
+  - Signal: a flat line per detector gives chi-square 105 for 71 bins, the best model 44 (TOI-1130b: 174 against 153).
+  - The best ln L falls by only 1.6 at 5.5-15 x solar and by 2.8 at 0.7-2 x.
+  - Fakes: a true O/H of 10 x piles up as strongly as the data in 10 % of the draws, 41 x in 15 %, 72 x in 41 % and 261 x in 81 %.
+    With a true 10 x, the 95 % lower bound comes out above 21 x in 6 of 30. The 16-84 % range holds the truth in 69 % of 195 usable fakes.
+  - Verdict: quote it as "probably above about 20 x solar", never as a value.
 - **Pile-up at the cloud-slope limit of 6.** Weight above 5: WASP-96b 0.60, HD 189733b 0.20, WASP-15b 0.18, HAT-P-26b
   0.14, TOI-1130b 0.09, WASP-39b (older run) 0.001; unfinished: NGTS-2b 0.21, HAT-P-30b 0.16, HD 209458b 0.15, WASP-166b
   0.05 [M]. A flat posterior gives 0.17, so only WASP-96b piles up.

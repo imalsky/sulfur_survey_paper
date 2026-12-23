@@ -419,8 +419,9 @@ show the named fixes].
   - **Size:** 3 to 8 ppm on average over a planet's bins, up to 28 ppm in one bin on WASP-96b, 32 on HAT-P-26b, 48 on
     WASP-107b and 77 on WASP-39b (older run) [M].
   - **Changes a result?** Yes, every retrieval so far: `notes.md` "What the corrected code and spectra do to the runs".
-  - **Status:** the fix is approved and being tested (vulcan-forward): each gas's band-mean transmission is taken along the
-    chord and the gases multiplied, exact for random overlap. The shifts are provisional until it is released.
+  - **Status:** fixed in vulcan-forward 0.42.0 (3d4eae8): each gas's band-mean transmission is taken along the chord and the
+    gases multiplied, exact for random overlap. The released spectra equal the ones behind the shifts to 1e-11 ppm. The survey runs
+    on the cluster keep the old code: a finished one is corrected or fitted again (`notes.md`, the same section).
 - **The solver lost elements in layers with a fixed species** [M, CONFIRMED]: VULCAN 3 skipped its element repair in a layer
   where a species is pinned or condenses. A K2-18b case lost about 60 % of its sulfur.
   - **Changes a result?** No survey retrieval. All 15 run configurations have no condensation, fixed species, boundary flux or
