@@ -23,6 +23,7 @@ from reduce import WHITE_BASELINE_KEYS, detectors, load_settings, topdir_of  # n
 
 OUT = PAPER / "data" / "inhouse_reductions" / "trial_expected"
 OUT.mkdir(exist_ok=True)
+MIRI_KEPT = 10000  # steps kept of the test copy's chains, which had 12000
 
 
 def write(s, det, f, rp):
@@ -51,5 +52,5 @@ for visit in ("WASP-39b", "WASP-39b_F322W2", "WASP-39b_SOSS"):
             rp = np.sqrt(rp**2 - left_in)
         write(s, det, f, rp)
 s = load_settings("WASP-39b_MIRI_LRS", "mirimage")
-f = fitted_rp(miri, "mirimage", "sci", s["nwalkers"], s["nsteps"] - s["nburn"])
+f = fitted_rp(miri, "mirimage", "sci", s["nwalkers"], MIRI_KEPT)
 write(s, "mirimage", f, f["rp"])

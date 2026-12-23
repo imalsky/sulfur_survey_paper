@@ -2798,7 +2798,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     56 to 76. Shortest depth chain at 12000 steps 25, 22, 23 and 25 autocorrelation times. The test was stopped for the full rerun before HD 209458b's bins and the pass bar were done. The fits below still have the first group.
     - The blank skies of the sky correction, remade with the first group dropped [M, `records/reduction_checks/miri_sky_shape/first_group_dropped/`, `compare_excess.csv`]: the depths change by at most 12 ppm (WASP-39b, 7-8 um), 7 ppm elsewhere. One
       blank of 380 groups now fails the side-column test (1.03 against 1.00 %) and is left out; no visit's ramp is near its length.
-    - White light: at 12000 steps the depth chain of HAT-P-12b is 19 autocorrelation times long, under the driver's 20; at 36000 it is 42 there and 39 on WASP-80b. All five use 36000 (`white_nsteps`); the channels stay at 12000.
+    - White light: at 12000 steps the depth chain of HAT-P-12b is 19 autocorrelation times long, under the driver's 20; at 36000 it is 42 there and 39 on WASP-80b. All five use 36000 (`white_nsteps`). The channels use 16000, since at 12000 the shortest is only 22 (HAT-P-12b).
     Pipeline fits on our bins against production, mean / rms in ppm, median error: HAT-P-12b -32 / 59, 174 to 208; WASP-39b -20 / 68, 162 to 193; WASP-80b +9 / 49, 78 to 103; WASP-107b +4 / 41, 56 to 77; HD 209458b -4 / 38, 52 to 72.
     Every channel's depth chain is at least 23 autocorrelation times long and its halves agree to 0.15 errors. WASP-80b's white light is not settled at 12000 steps: the process length moves between two solutions and the depth error
     from 45 to 33 ppm; the orbit moves by 0.24 errors at most. A run three times longer is under way.

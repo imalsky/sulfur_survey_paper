@@ -94,7 +94,7 @@ def test_miri_control_files_carry_the_decided_recipe(tmp_path, monkeypatch):
         [reduce.load_settings(t, "mirimage")[k] for k in ("start_trim_s", "ramp", "noise_gp", "trace_terms", "nsteps")]
         for t in miri
     ]
-    assert rule == [[1800, True, True, True, 12000]] * 5
+    assert rule == [[1800, True, True, True, 16000]] * 5
     gain = tmp_path / "crds" / "references" / "jwst" / "miri" / "jwst_miri_gain_0042.fits"
     gain.parent.mkdir(parents=True)
     fits.PrimaryHDU().writeto(gain)
