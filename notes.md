@@ -2794,7 +2794,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     groups on their data: Welbanks et al. 2024 (WASP-107b) and Chubb et al. 2026 (HD 209458b, 7 groups) fit best without the first and last, Dyrek et al. 2024 gain precision without the first four, Luque et al. 2025 and Dyrek
     et al. 2026 see no change. Five more name or describe the reset effect (the signal does not rise linearly after a reset); four give no reason. Cost: HD 209458b's errors 16 % larger, WASP-80b's 4 %, WASP-39b's, HAT-P-12b's
     and WASP-107b's 2 % or less. With it kept, the depths are lower by 2 to 20 ppm on average, clear of the noise on HAT-P-12b and WASP-107b. Reweighting moves O/H, C/O and S/O by at most 0.15 errors on WASP-80b and HD 209458b [E].
-    The fits below still have the first group; the final combination is being run.
+    The final combination against the spectra in use, 5-10 um, mean / rms and median error [M]: WASP-39b (joint orbit) -27 / 65, 162 to 194 ppm; HAT-P-12b -23 / 56, 174 to 206; WASP-80b +15 / 69, 78 to 106; WASP-107b +18 / 40,
+    56 to 76. Shortest depth chain at 12000 steps 25, 22, 23 and 25 autocorrelation times. The test was stopped for the full rerun before HD 209458b's bins and the pass bar were done. The fits below still have the first group.
     - The blank skies of the sky correction, remade with the first group dropped [M, `records/reduction_checks/miri_sky_shape/first_group_dropped/`, `compare_excess.csv`]: the depths change by at most 12 ppm (WASP-39b, 7-8 um), 7 ppm elsewhere. One
       blank of 380 groups now fails the side-column test (1.03 against 1.00 %) and is left out; no visit's ramp is near its length.
     - White light: at 12000 steps the depth chain of HAT-P-12b is 19 autocorrelation times long, under the driver's 20; at 36000 it is 42 there and 39 on WASP-80b. All five use 36000 (`white_nsteps`); the channels stay at 12000.
