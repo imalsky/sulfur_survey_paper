@@ -87,7 +87,7 @@ def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
     groups = {"nrs1": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS, True)}}
     accepted = {"pass_all": True, "science_files": ["G395M_NRS1_R100.csv"], "stage3_revision": 7, "groups": groups}
     record.write_text(json.dumps(accepted))
-    (reduced / b.ACCEPTED_FAILURES).write_text("target,detector,check,reason,commit\n")
+    (reduced / b.ACCEPTED_FAILURES).write_text("target,detector,check,explanation,reason,commit\n")
     write_product(repo / "data/miri_source.csv", [9.0, 9.4, 9.8, 10.2, 10.6])
     (repo / "runs/survey").mkdir(parents=True)
     for name, value in (("REPO", repo), ("REDUCED", reduced), ("DRIVER", driver)):
@@ -201,7 +201,7 @@ def test_a_reduction_that_is_not_accepted_is_refused_and_nothing_is_written(surv
 SLOPE = "slope_within_3_scaled_errors"
 
 
-def fail_nrs2_slope_and_accept(record: Path, accepted: tuple[str, str]) -> None:
+def fail_nrs2_slope_and_accept(record: Path, accepted: tuple[str, str], explanation: str = "known") -> None:
     """Make `record` fail like HAT-P-30b (nrs1 passes, nrs2 fails the slope), commit it and accept `accepted`.
 
     The record is committed in a git repository of its own; the acceptance row names that commit.
@@ -217,7 +217,7 @@ def fail_nrs2_slope_and_accept(record: Path, accepted: tuple[str, str]) -> None:
         subprocess.run([*git, *args], check=True, capture_output=True)
     commit = subprocess.run([*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
     with (reduced / b.ACCEPTED_FAILURES).open("a") as fh:
-        fh.write(f"Planet,{accepted[0]},{accepted[1]},a stated choice,{commit}\n")
+        fh.write(f"Planet,{accepted[0]},{accepted[1]},{explanation},a stated choice,{commit}\n")
 
 
 def test_a_failed_check_with_a_matching_acceptance_row_is_built(survey: Survey) -> None:
@@ -225,6 +225,21 @@ def test_a_failed_check_with_a_matching_acceptance_row_is_built(survey: Survey) 
     fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE))
     assert b.build(planet, *tables) == []
     assert (repo / "data/survey/planet/G395M_NRS1_R100.csv").exists()
+
+
+@pytest.mark.parametrize("explanation", b.STATUS_OF_EXPLANATION)
+def test_a_failed_comparison_has_the_status_of_its_explanation_until_rerun(survey: Survey, explanation: str) -> None:
+    record = survey[3]
+    assert b.comparison_status("Planet") == "passes"
+    fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE), explanation)
+    assert b.comparison_status("Planet") == b.STATUS_OF_EXPLANATION[explanation]
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"rerun": True}))
+    assert b.comparison_status("Planet") == "FAILS"
+
+
+def test_a_failed_check_with_no_acceptance_row_has_the_status_fails(survey: Survey) -> None:
+    fail_nrs2_slope_and_accept(survey[3], ("nrs1", SLOPE))
+    assert b.comparison_status("Planet") == "FAILS"
 
 
 def test_a_failed_check_with_no_matching_acceptance_row_is_refused(survey: Survey) -> None:

@@ -114,7 +114,8 @@ Logs, saved control files and JSON results written before this layout name the o
 - A failed pass bar stops that target with a `.failed` marker. Investigate before bringing it to the maintainer:
   trace the difference step by step, first to an explainable error in the published reduction (its code, control
   files or record) or to a stated difference of choice, with the size of each part. Bring the traced cause, or
-  what is still unexplained. Never loosen the bar or swap the reference unasked.
+  what is still unexplained. Never loosen the bar or swap the reference unasked. An accepted row in
+  `accepted_comparisons.csv` says `known` only when a test shows that the check passes with the cause taken out.
 - A change to a reduction setting is a numerics change: its source goes in `extensive_methods.md` "Reduction settings
   and their sources", it gets one independent review, and the affected visits are rerun (the review may run beside
   the reruns).
@@ -147,7 +148,8 @@ Logs, saved control files and JSON results written before this layout name the o
 - A rerun after Stage 3 moves the earlier Stage 4-5 products to `<Planet>/superseded_<time>/` first.
 - The driver handles the modes that have a `[defaults.<mode>]` table in `targets.toml`; `manifest.py` knows each
   mode's MAST filter token (its `MODES`) and refuses a visit whose filters do not hold it.
-- Spec builder: from `code/retrieval_spec_builder/`, `<workspace python> build_survey.py [case ...]`; tests
+- Spec builder: from `code/retrieval_spec_builder/`, `<workspace python> build_survey.py [case ...]`;
+  `comparison_status.py` prints each visit's status against its published spectrum; tests
   `<workspace python> -m pytest -q -p no:cacheprovider`. It writes into the `vulcan-retrieval` checkout beside
   this folder; a refused case is named and nothing is written for it.
 - Builder settings: `planets.py` (cases, products, source files, Mie material), `spec_template.yaml` (run spec),

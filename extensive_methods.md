@@ -1231,8 +1231,8 @@ Reduction changes that were tested or proposed and are not in the survey spectra
 - **Row-by-row 1/f noise on NIRCam.** The baseline has no such step. On HD 189733b F444W a row median lowers
   the bootstrap error of the offset from 26 to 22 ppm, of the slope from 34 to 31 ppm/um and of the SO2 band from 18 to 16
   ppm, and leaves that of the CO2 band at 10 ppm [M]; on HD 209458b F444W the slope error falls from 32 to 26 ppm/um. It takes no transit
-  signal on either; Eureka!'s own version failed the injection test. Not adopted: it means reducing all 11 NIRCam visits again
-  (`notes.md` "NIRCam row-by-row 1/f subtraction").
+  signal on either; Eureka!'s own version failed the injection test. Decided: not now; all 11 NIRCam visits are reduced again with it
+  before the fits of the next full rerun (`notes.md` "NIRCam row-by-row 1/f subtraction").
 - **Wider MIRI errors.** Single detector rows drift slowly and the light-curve fit absorbs the drift, so the quoted bin
   errors are too small by about 1.1 (HD 209458b), 1.25 (HAT-P-12b), 1.5 (WASP-39b), 1.65 (WASP-80b) and 1.8 (WASP-107b)
   [E: the ramp rate was held fixed]. No factor is applied. Record: `notes.md` "MIRI neighbour rows of the static-flag rule". Open.

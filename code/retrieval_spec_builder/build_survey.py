@@ -60,9 +60,11 @@ PASS_BAR_CHECKS = frozenset(
         "slope_within_3_scaled_errors",
     }
 )
-# In REDUCED: the failed checks the maintainer accepted, one row each (target, detector, check, reason, commit of
-# the compare.json accepted). A failed comparison is refused unless every failed check has a row.
+# In REDUCED: the failed checks the maintainer accepted, one row each (target, detector, check, explanation, reason,
+# commit of the compare.json accepted). A failed comparison is refused unless every failed check has a row. The
+# explanation is "known" when a test shows that the check passes with the stated cause taken out, and "open" otherwise.
 ACCEPTED_FAILURES = "accepted_comparisons.csv"
+STATUS_OF_EXPLANATION = {"known": "differs, known explanation", "open": "differs, accepted, cause open"}
 
 FloatArray = NDArray[np.float64]
 BoolArray = NDArray[np.bool_]
@@ -154,8 +156,13 @@ def _reference_files() -> set[Path]:
     return found
 
 
-def _check_accepted(target: str, record: Path, failed: set[tuple[str, str]]) -> None:
-    """Raise NotAcceptedError unless each failed (detector, check) of `record` has an accepting row.
+def _failed_checks(groups: dict[str, Any]) -> set[tuple[str, str]]:
+    """Return the failed (detector, check) pairs of a compare.json's groups."""
+    return {(det, check) for det, group in groups.items() for check, ok in group["checks"].items() if ok is not True}
+
+
+def _check_accepted(target: str, record: Path, failed: set[tuple[str, str]]) -> str:
+    """Return the status of a failed comparison; raise NotAcceptedError unless each failed check has an accepting row.
 
     The row's commit must hold this very file, so that a rerun needs a fresh acceptance.
     """
@@ -181,6 +188,22 @@ def _check_accepted(target: str, record: Path, failed: set[tuple[str, str]]) -> 
                 f"{target}: {table} accepts {record} as of commit {commit}, and the file differs from that commit: "
                 "the comparison was rerun, so the maintainer must accept it again with the new commit"
             )
+    explanations = {r["explanation"] for r in rows}
+    if not explanations <= STATUS_OF_EXPLANATION.keys():
+        raise NotAcceptedError(f"{target}: {table} has explanation {sorted(explanations)}: write known or open")
+    return STATUS_OF_EXPLANATION["open" if "open" in explanations else "known"]
+
+
+def comparison_status(target: str) -> str:
+    """Return a visit's status against its published spectrum: "passes", a STATUS_OF_EXPLANATION value or "FAILS"."""
+    record = REDUCED / target / "compare.json"
+    failed = _failed_checks(json.loads(record.read_text())["groups"])
+    if not failed:
+        return "passes"
+    try:
+        return _check_accepted(target, record, failed)
+    except NotAcceptedError:
+        return "FAILS"
 
 
 def _muscles_file(u: dict[str, str]) -> Path:
@@ -213,7 +236,7 @@ def _inhouse_path(target: str, stem: str) -> Path:
             f"{target} {name}: {record.name} was not judged on {unjudged or sorted(PASS_BAR_CHECKS)} of the pass "
             "bar: run the driver's compare.py for the target again"
         )
-    failed = {(det, check) for det, group in groups.items() for check, ok in group["checks"].items() if ok is not True}
+    failed = _failed_checks(groups)
     if (rec.get("pass_all") is True) == bool(failed):
         raise NotAcceptedError(
             f"{target} {name}: {record.name} says pass_all {rec.get('pass_all')} but its checks fail on "

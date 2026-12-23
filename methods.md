@@ -238,8 +238,8 @@ Detail: `extensive_methods.md`.
 - **WASP-107b G395H NRS2:** its slope fails against Sing et al. 2024, unexplained (open).
 - **Noise shared between bins:** the fit treats bins as independent. On HD 189733b, including it moves C/O by +0.7
   and S/O by -0.6 sigma.
-- **Row-by-row 1/f noise on NIRCam:** not removed. Removing it is safe and cuts the slope error 9-17 % on two
-  visits.
+- **Row-by-row 1/f noise on NIRCam:** not removed yet; the next full rerun removes it (decided). That is safe
+  and cuts the slope error 9-17 % on two visits.
 - **Wider MIRI errors:** slow row drifts make them 1.1 to 1.8 times too small [E]. Open.
 - **Correcting, by reweighting:** gas overlap in the spectrum code (all), MIRI sky light, SOSS wavelengths (`notes.md`).
 - **Free limb darkening:** no uniform rule passed its test. Fixed values may move C/O and O/H by 0.2-0.45 sigma on cool
