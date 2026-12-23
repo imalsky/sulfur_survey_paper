@@ -23,8 +23,9 @@ Item numbers are kept because other files cite them.
     the NIRCam error and item 24: reweight each finished run, and fit again only one that fails the rule there. WASP-107b is a rerun.
     - The photolysis grid is settled: 0.1 nm to 360 nm, in every case file (vulcan-retrieval `notes.md` "Physics assumptions and
       limitations"). A correction of a run on the old grid is labelled so.
-    - [decision] UV cross sections at each layer's temperature, or at room temperature as now? Shifts per planet: the same section. No rerun
-      starts before the answer.
+    - **Switch the UV cross sections of CO2, H2O and SH to each layer's temperature** (decided), for every planet: the finished runs used
+      room temperature. Not switched yet. The size of the change is being tested, and it settles which runs are reweighted and which are
+      fitted again (shifts so far: the same section). No rerun starts before the switch.
     - Then redraw the posteriors and the comparison figure.
 13. **The full suite.** Finished: TOI-1130b, WASP-15b, WASP-96b, HAT-P-26b, WASP-166b, HD 189733b. Not finished when last recorded: the other
     nine (GJ 3470b, HAT-P-30b, NGTS-2b, HAT-P-1b, HD 209458b, WASP-39b, HAT-P-12b, WASP-80b, WASP-107b). No checkout changes while a planet runs or
