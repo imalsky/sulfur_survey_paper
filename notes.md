@@ -2556,7 +2556,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: the neighbour rows are good on MIRI and are kept (decided by the maintainer; `static_flag_neighbours`). All
     five spectra now have the new mask ("MIRI sky light under the trace").
 - **MIRI: one settling rule, trace terms and extraction width for all five visits** [M, `records/reduction_checks/miri_settling/one_rule/`; every fit with the Matern-3/2 process]. The start-of-visit
-  rule and the process are approved by the maintainer for the next full rerun; the rest is proposed. No spectrum in use has changed.
+  rule, the process and the trace terms are approved by the maintainer for the next full rerun; the rest is proposed. No spectrum in use has changed.
   - Start of the visit: the first 30 min cut, then a line and one exponential ramp (5-100 per day), on every visit, HD 209458b included. Change from each production fit, mean / rms in ppm, then the
     fake-dip score: WASP-107b -1 / 9, 1.24; WASP-80b -6 / 27, 0.93; WASP-39b -33 / 72, 1.02; HD 209458b +8 / 31, 0.95 (was 0.68); HAT-P-12b -16 / 76, 0.95. Slopes move by under their errors.
     Rejected: cuts of 10 min or less (the ramp rate piles up at its bound, or early residuals reach 2-5 sigma); a line alone (evidence for the ramp 170-348 in 2 dlnL; it moves HD 209458b by
@@ -4701,8 +4701,8 @@ readings [I].
 - Audited: an earlier G395 driver (shared orbit, step search, jump 10, `mad_sigma` 15, `minmu` 0.2), seven visits,
   against BOWIE-ALIGN, ERS WASP-39b, Mayo 2025, Crouzet 2025, GJ 1132b papers; since replaced by the baseline rule.
 - BOWIE-ALIGN Eureka! papers vary settings by target (Kirk et al., arXiv:2612.07154 App. A.2). SETTLED: one record
-  is the baseline (`extensive_methods.md` "Where a setting comes from"). A shared orbit was recommended. SETTLED,
-  not adopted (`extensive_methods.md` "Orbit"; `notes.md` "One orbit shared by the two detectors").
+  is the baseline (`extensive_methods.md` "Where a setting comes from"). A shared orbit was recommended. ADOPTED for the
+  two NIRSpec detectors at the next full rerun (`extensive_methods.md` "Orbit"; `notes.md` "One orbit shared by the two detectors").
 - In the four items below the rule changed after the audit; which review caused each change is not recorded.
 - Automatic step search unsafe: its median-based significance is overstated about 1.25 times (median variance
   pi/2 of a mean's); both TOI-1130b exposure boundaries and all but 6 WASP-96b times were outside its reach [I].

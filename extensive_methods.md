@@ -480,6 +480,8 @@
     outside review of the draft recipe]. Its published-grid bins at 5.5-6.2 um read 0.3 to 0.7 of an error below
     the published Eureka! spectrum: that is the record's free limb darkening against the survey's fixed values
     (`notes.md` "MIRI pilot").
+  - Decided for the next full rerun, not in the spectra in use: every MIRI visit takes two linear terms, trace position and width, prior N(0, 0.1) each as in the
+    WASP-80b files. 9 of 14 MIRI LRS transit papers use them; depths move by 3-7 ppm rms on the five visits [M, `notes.md` "MIRI: one settling rule"]. Until then:
   - MIRI decorrelation against trace position and width: none, for every MIRI visit. The baseline and 15
     of 16 public MIRI files use it and the NIRSpec recipe has none; the run on WASP-39b decided it. Without
     the terms the 5-10 um depths move by 7 ppm rms (at most 0.08 sigma), and BIC prefers the fit without
