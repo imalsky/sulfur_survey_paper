@@ -3605,6 +3605,15 @@ shown to be ours.
       neither spectrum's slope is confirmed. Left in, the slit's sky lowers its red end to 17540-18290 ppm; Dyrek et al. 2026 leave it in, so their slit spectrum is not a test of ours [M].
     - Flat transits injected into nine quiet stretches of other visits: no bias of our ramp is found, but the one stretch that settles as this visit does (WASP-17b) limits it only to about
       +-300 ppm at 9-10 um (-160 +- 270). A first figure of -1015 ppm came from a fit without our rate limits and is not used [M, the review].
+    - A second outside analysis, from the calibrated images and without these notes, was asked to test first for a published mistake [M unless marked]. It finds the same two causes and
+      no demonstrated mistake on either side. From ours to the published spectrum, in ppm and ppm/um: our sky correction taken out +61, +32; the first 200 integrations cut +24, -8; a regression
+      on the other channels with a line in time for the ramp +127, +134; its own extraction +14, +3; left over +30, -5; sum +255, +156. The cut of 200 was chosen after trying others: with 10,
+      -149 and -135 stay unexplained, so this shows a sufficient cause, not the published recipe.
+      Ruled out: orbit (+33, -2), limb darkening (wrong shape), bad or saturated pixels (-14, -19), the depth definition, wavelength map (+0.5 ppm/um, the first bin only). The paper's figure
+      shows the MIRI table multiplied by 1.0225, which fits the offsets its retrievals leave free: not an error.
+      The slope is probably closer to the truth in ours, the level is open: with the transit left out, an exponential predicts the colour drift to 44 ppm and a line to 292; across the transit
+      it gives -3 +- 28 ppm/um (ours +7, published -149). Injected flat spectra come back with -4 ppm/um by our fit and -79 by the stand-in for theirs. Its slit transit slope,
+      -81 +- 56, lies between the two, so the slit does not decide.
     - Still failing: the corrected reference and the acceptance are the maintainer's decisions. Record: `records/reduction_checks/paper_differences/hatp12b_miri/cascade_rerun/`.
   - WASP-107b rebuilt, with 12000 steps: its depths rise by 7, 63 (one bin, the row mask), 25, 50 and 33 ppm. Against Dyrek et al. the median is 0.510 (was
     0.515) and 3 of 34 bins are beyond 2 sigma: 5.10 um (+2.2) and 7.62 um (-2.1) as before, and now 6.90 um (+3.3), where the two rows are
