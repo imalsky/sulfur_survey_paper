@@ -3291,6 +3291,9 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
     labels"). Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
     WASP-39b refitted: passes on both orders (median 0.32 and 0.37). The 2.00 um bin rises by 530 ppm, 147 from the labels and 386 from the
     wider mask, and keeps 8 columns, all in its blue half. Its errors are as before [M, an outside review checked labels, mask and depths].
+    WASP-107b refitted: order 2 now passes and order 1 passes the median (0.496) but not the slope (+51.8 +- 6.8 ppm/um, 7.7 scaled errors), still from
+    the limb darkening: with it free the slopes are 1.7 and 0.1 scaled errors. Its helium line confirms the repair: the peak column reads
+    1.08349 um repaired, 1.08451 before, and 1.08348 in Krishnamurthy et al. [M, the review].
 - **Item 16, Archive `BANDWIDTH`:** No effect: the spec builder takes the median width over spacing, doubles a half width and refuses anything else
   (`code/retrieval_spec_builder/build_survey.py` `_edges`, `WIDTH_RATIO_TOL`).
 - **Item 17, WASP-166b posterior median:** No effect: the survey holds the coefficients at the model. It is two fifths of the slope between the two spectra
@@ -3419,7 +3422,11 @@ shown to be ours.
     bin beyond 2 sigma (6.20 um, -2.24, was -2.20). With the error change of the published fit's Gaussian process alone the median is 0.435, so that cause still explains the
     median; the 6.20 um outlier comes with the 800-integration trim (-1.13 without it, -2.26 with it). Waits for the maintainer's acceptance.
     [M, `compare.json` of each visit; the cause is the review's arithmetic on the new spectrum, not a refit].
-  - The 6.75-7.00 um bin with one row masked, new minus old: HD 209458b +267 ppm, WASP-107b +207, WASP-39b +26, WASP-80b -24. Are
+  - HAT-P-12b rebuilt: its depths rise by 21, 102, 68, 130 and 156 ppm. It fails the same three checks against CASCADe, by more: median 0.626 (was
+    0.546), the same 2 bins of 25 beyond 2 sigma, slope +155 +- 35 ppm/um (4.4 scaled errors, was 3.4). The rise is the sky correction (+36 of the
+    +35 ppm/um); with our change added to CASCADe the old values return. CASCADe subtracts a side-column median on WASP-107b, so
+    it probably keeps this sky too [I: its recipe for this visit is not published]. Waits for the maintainer's acceptance [M, the review].
+  - The 6.75-7.00 um bin with one row masked, new minus old: HAT-P-12b +250 ppm, HD 209458b +267 ppm, WASP-107b +207, WASP-39b +26, WASP-80b -24. Are
     the two rows now used (351, 353) biased high? Together over the five visits they read +0.82 +- 0.66 % of the depth above their neighbours,
     and 11 % of other row pairs do as much, so there is no evidence of it, and 1-2 % is not excluded [M, the review]. The new value
     agrees better with Chubb et al. on HD 209458b and worse with Dyrek et al. on WASP-107b (+3.2 sigma). Row-to-row scatter there is 2 to 3.7 times

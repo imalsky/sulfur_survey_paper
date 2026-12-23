@@ -3,73 +3,73 @@
  "detectors": {
   "mirimage": {
    "time_offset": 60102.0,
-   "t0_bmjd": 60102.595713398114,
-   "t0_bjd_tdb": 2460103.095713398,
-   "a_rs": 11.709444325329205,
-   "inc": 88.91058309078481,
-   "rp": 0.1364625667536347,
-   "scatter_mult": 1.391311556543148,
+   "t0_bmjd": 60102.59571202905,
+   "t0_bjd_tdb": 2460103.095712029,
+   "a_rs": 11.721415018522292,
+   "inc": 88.93509531017291,
+   "rp": 0.1366985657473882,
+   "scatter_mult": 1.395516839688927,
    "steps": [],
-   "chain_over_tau": 25.243279187033117,
+   "chain_over_tau": 38.47579771256627,
    "slowest_gated": "rp",
-   "ungated_chain_over_tau": 22.553806000054784,
-   "slowest_ungated": "r0",
+   "ungated_chain_over_tau": 29.771999520500806,
+   "slowest_ungated": "c0",
    "per_parameter": {
-    "rp": 25.243279187033117,
-    "t0": 50.51703846184162,
-    "inc": 44.63668801276379,
-    "a": 45.06789574194898,
-    "c0": 22.70853384719287,
-    "c1": 22.865372059615932,
-    "scatter_mult": 45.060356026684445,
-    "r0": 22.553806000054784,
-    "r1": 24.29215405588017
+    "rp": 38.47579771256627,
+    "t0": 53.873203118580825,
+    "inc": 54.50214079576973,
+    "a": 55.054264065811246,
+    "c0": 29.771999520500806,
+    "c1": 29.864322984266504,
+    "scatter_mult": 66.38385044693649,
+    "r0": 30.826507872358295,
+    "r1": 30.34197263773155
    },
    "estimates": {
     "rp": {
-     "median": 0.1364625667536347,
-     "err_lo": 0.0001842879073628012,
-     "err_hi": 0.000197311289004104
+     "median": 0.1366985657473882,
+     "err_lo": 0.00017038170675770514,
+     "err_hi": 0.00017142521959909174
     },
     "t0": {
-     "median": 0.5957133981130391,
-     "err_lo": 2.671619761096533e-05,
-     "err_hi": 2.7347448694259313e-05
+     "median": 0.5957120290475462,
+     "err_lo": 2.607592102943368e-05,
+     "err_hi": 2.635179528553966e-05
     },
     "inc": {
-     "median": 88.91058309078481,
-     "err_lo": 0.09955969088079542,
-     "err_hi": 0.11094475181090502
+     "median": 88.93509531017291,
+     "err_lo": 0.10232265888977565,
+     "err_hi": 0.11731462137012727
     },
     "a": {
-     "median": 11.709444325329205,
-     "err_lo": 0.05450396003453761,
-     "err_hi": 0.05773283662264639
+     "median": 11.721415018522292,
+     "err_lo": 0.05557476852110277,
+     "err_hi": 0.058244914550451554
     },
     "c0": {
-     "median": 1.00696125191486,
-     "err_lo": 0.0001535803713275108,
-     "err_hi": 0.00022680063539115558
+     "median": 1.0069328035826732,
+     "err_lo": 0.0001306856063654216,
+     "err_hi": 0.00017310903347644846
     },
     "c1": {
-     "median": -0.0028260790615087,
-     "err_lo": 0.0017331363994887998,
-     "err_hi": 0.0013042116110874
+     "median": -0.0025860765785179,
+     "err_lo": 0.0013983507424532998,
+     "err_hi": 0.0011317709920822998
     },
     "scatter_mult": {
-     "median": 1.391311556543148,
-     "err_lo": 0.03258085425412793,
-     "err_hi": 0.03348539517388316
+     "median": 1.395516839688927,
+     "err_lo": 0.032790003290375846,
+     "err_hi": 0.033114358109102904
     },
     "r0": {
-     "median": -0.0032230487528194,
-     "err_lo": 0.00040380715390939993,
-     "err_hi": 0.00028567771352860016
+     "median": -0.0030965128936955,
+     "err_lo": 0.0003155523203122999,
+     "err_hi": 0.0002446518699533002
     },
     "r1": {
-     "median": 18.660073633182723,
-     "err_lo": 2.8664908819818287,
-     "err_hi": 2.9223941258124597
+     "median": 19.454721491977292,
+     "err_lo": 2.580471606721364,
+     "err_hi": 2.8302458858967086
     }
    },
    "priors": {
@@ -87,31 +87,38 @@
     ]
    },
    "residual_step": {
-    "largest_sigma": 5.927333345268161,
-    "t_bmjd": 60102.62640328399,
+    "largest_sigma": 5.814174136620954,
+    "t_bmjd": 60102.629738581316,
+    "largest_unlisted_sigma": 5.814174136620954,
     "masked_points": 0,
-    "cleared": false
+    "cleared": false,
+    "cleared_sigma": []
    },
    "baseline": {
     "ramp": true,
-    "source": "No published answer: Heinke et al. 2026 (arXiv:2604.01219) Sec. 2 leave the MIRI fit to Bouwman et al. (in prep.); the compared paper of each other MIRI visit fits an exponential ramp (records/planet_selection/ramp_by_paper/)",
-    "r0": -0.0032230487528194,
-    "r1": 18.660073633182723
+    "source": "Wu et al. (ExoEcho III) public Stage 5 file for this visit fits an exponential ramp, r1 U(1, 150) per day; Heinke et al. 2026 (arXiv:2604.01219) Sec. 2 leave their MIRI fit to Bouwman et al. (in prep.) (records/planet_selection/ramp_by_paper/)",
+    "r0": -0.0030965128936955,
+    "r1": 19.454721491977292
    }
   }
  },
  "tilt_events": [],
  "tilt_screen": {
   "mirimage": {
-   "largest_unlisted_sigma": 4.972450780915145,
-   "integration": 369,
+   "largest_unlisted_sigma": 3.437008020120953,
+   "integration": 630,
    "listed_event_sigma": []
   }
  },
+ "low_error_integrations": {
+  "mirimage": []
+ },
  "sampler": {
-  "nwalkers": 50,
-  "nsteps": 9000,
-  "nburn": 2000,
-  "seed": 1234
+  "mirimage": {
+   "nwalkers": 50,
+   "nsteps": 9000,
+   "nburn": 2000,
+   "seed": 1234
+  }
  }
 }
