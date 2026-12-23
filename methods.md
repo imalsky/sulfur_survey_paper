@@ -273,7 +273,7 @@ Detail: `extensive_methods.md`.
 | Guillot log10 gamma | -3 to log10 2 | Allows mild inversions |
 | Guillot Tint | 100-700 K | The WASP-39b fit is flat below 250 K; top from Thorngren et al. 2019 |
 | Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
-| Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | Every planet. WASP-96b presses the slope limit; all 15 go to 12 together |
+| Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-12 | Every planet. Runs before the full rerun had 0-6, which WASP-96b presses |
 | Mie cloud | log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5 | Fits with MIRI |
 | Offsets | +-600 ppm per group, integrated out | Measured JWST offsets reach 282-482 ppm |
 | Mass | Normal in the mass, the most precise published value and its error, cut at zero | Sets the gravity of the chemistry and of the spectrum |

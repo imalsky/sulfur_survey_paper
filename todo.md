@@ -20,12 +20,10 @@ Item numbers are kept because other files cite them.
       limitations"). A correction of a run on the old grid is labelled so.
     - The UV cross sections stay at room temperature for every gas (decided; `methods.md` "Atmospheric model and retrieval").
     - Then redraw the posteriors and the comparison figure.
-23. **Cloud slope limit of 12 in the next full rerun** (decided). It is 12 for every planet, with the same priors for all of them. The limit stays 6
-    until then, with no rerun for it alone (`notes.md` "Pile-up at the cloud-slope limit of 6").
 27. **Row-by-row noise on NIRCam at the next full rerun** (decided). All 11 NIRCam visits are reduced again with the row median subtracted
     before those fits start. The driver does it by default, and `build_survey.py` stops a full rerun without it. Not now (`notes.md` "NIRCam row-by-row 1/f subtraction").
-13. **The full suite.** Finished: TOI-1130b, WASP-15b, WASP-96b, HAT-P-26b, WASP-166b, HD 189733b. Not finished when last recorded: the other
-    nine (GJ 3470b, HAT-P-30b, NGTS-2b, HAT-P-1b, HD 209458b, WASP-39b, HAT-P-12b, WASP-80b, WASP-107b). No checkout changes while a planet runs or
+13. **The full suite.** Finished: TOI-1130b, WASP-15b, WASP-96b, HAT-P-26b, WASP-166b, HD 189733b, GJ 3470b, HAT-P-30b, NGTS-2b, HAT-P-1b, and WASP-80b (to be
+    fitted again). Not finished: HD 209458b, WASP-39b and HAT-P-12b (time limit reached twice), and WASP-107b (stopped, to be rerun). No checkout changes while a planet runs or
     waits to resume. A result is copied only when finished, n_eff >= 3000 and the cold check (with its second solve of lost rows) done with no
     warning (the governor can exit 0 unfinished).
 12. **The review's should-fix list** (`notes.md` "Outside reviews"), on each run as it finishes: the S/H corner, UV and mass sensitivity, the
@@ -34,7 +32,7 @@ Item numbers are kept because other files cite them.
     WASP-107b NRS2 (left out of the fit), WASP-39b SOSS order 2, and +24 and +55 ppm of WASP-96b G395H's offset. The same holds for the HD 209458b Eureka! error
     bars of Xue et al. 2024 (1.17 to 1.19 times ours). The WASP-39b MIRI drop past 10 um (not fitted) needs a second visit. Each is in `notes.md`.
 28. **Clear the last test files in `scratch/`** (approved; about 10 GB). The rest and the injection tests are gone; their scripts and logs are in
-    `scratch/_archive/`. What is left is behind item 30 and the MIRI error term (`notes.md` "MIRI neighbour rows of the static-flag rule"): clear it when both are decided.
+    `scratch/_archive/`. What is left is behind item 30: clear it when that is decided. The MIRI error term is decided: not used (`notes.md` "MIRI neighbour rows of the static-flag rule").
 29. **Time K2-18b for the vulcan3 paper** when no survey job runs on the workstation. Kept here because it waits for items 24 and 25.
 22. **Later, not to be built yet: average over radius and cloud after each chemistry solve.** The likelihood would
     integrate the radius and the two power-law cloud numbers on a grid of spectra per solved column, so the sampler
