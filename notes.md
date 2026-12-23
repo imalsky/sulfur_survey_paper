@@ -3450,9 +3450,10 @@ shown to be ours.
       the correction; the 180 +- 48 ppm left at 8-9 um is not explained [M, the review].
   - HD 209458b rebuilt: passes (median 0.197, slope -9.1 +- 4.2 ppm/um, 2.2 scaled errors). Outside 6.75-7.00 um no bin moves by more than
     28 ppm. WASP-80b rebuilt: no bin moves by more than 67 ppm; it still fails the median (0.558, was 0.639) and has the same
-    bin beyond 2 sigma (6.20 um, -2.24, was -2.20). With the error change of the published fit's Gaussian process alone the median is 0.435, so that cause still explains the
-    median; the 6.20 um outlier comes with the 800-integration trim (-1.13 without it, -2.26 with it). Waits for the maintainer's acceptance.
-    [M, `compare.json` of each visit; the cause is the review's arithmetic on the new spectrum, not a refit].
+    bin beyond 2 sigma (6.20 um, -2.24, was -2.20). Refitted with the published fit's Matern-3/2 Gaussian process
+    it passes all four checks: median 0.389, no bin beyond 2 sigma (6.20 um at -1.17), error ratio 1.088, slope 1.4 scaled errors, chains at least 32 long. The
+    process mostly widens our errors (median 77 to 114 ppm; 73 to 185 at 6.20 um) and moves the depths by 39 ppm rms. Accepted as a known difference
+    [M, `compare.json` of each visit; `records/reduction_checks/miri_pass_bar_traces/results_wasp80b_sky_gp.csv`].
   - HAT-P-12b rebuilt: its depths rise by 21, 102, 68, 130 and 156 ppm. It fails the same three checks against CASCADe, by more: median 0.626 (was
     0.546), the same 2 bins of 25 beyond 2 sigma, slope +155 +- 35 ppm/um (4.4 scaled errors, was 3.4). The rise is the sky correction (+36 of the
     +35 ppm/um); with our change added to CASCADe the old values return. CASCADe subtracts a side-column median on WASP-107b, so
