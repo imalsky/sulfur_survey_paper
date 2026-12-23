@@ -3742,11 +3742,26 @@ shown to be ours.
   F322W2, so it does not see the conflict. Cause not proven; what is known [M, same folder, `amplifier_steps.log`, `nrs1_readings_and_aperture.log`, `nircam_unlit_rows.log`]:
   - Best lead: NIRCam's amplifiers, now seen on two planets. F322W2 minus NRS1 is a constant with two steps, +123 +- 40 ppm at 2.893 um and -146 +- 30 ppm at 3.391 um, where the amplifiers meet (columns 512 and 1024): chi-square
     67.0 for 30 falls to 40.1 for 28, and none of 351 other pairs of places fits better. Noise shared between bins is in the errors. WASP-39b, looked at
-    afterwards at the same two places, agrees: +198 +- 70 and -57 +- 47 ppm, chi-square 32.7 for 30 falls to 24.3 for 28, and 3 of 406 other pairs fit better (`ramp_halves_and_flux.log`). Against it: the
-    mechanism is not known, and other planets' F322W2 shows no common fraction of the depth at these edges (script not kept). Unlit rows of the same amplifiers make false steps of only 14-29 ppm, so electronic noise alone is too small.
+    afterwards at the same two places, agrees: +198 +- 70 and -57 +- 47 ppm, chi-square 32.7 for 30 falls to 24.3 for 28, and 3 of 406 other pairs fit better (`ramp_halves_and_flux.log`). The
+    mechanism is not known, and the jumps are not a common fraction of the depth (next entry). Unlit rows of the same amplifiers make false steps of only 14-29 ppm, so electronic noise alone is too small.
   - The NRS1 ramp (next entry) is not needed: its flux line alone takes 67.0 for 30 to 57.0 for 29, but beside the two steps it fits 0.05 +- 0.43 of itself and gains nothing (40.1) [M, `ramp_halves_and_flux.log`].
   - Not the cause: the NRS1 aperture (next entry); refits with one orbit for both, the time stamps, the spot window kept or widened, a quadratic baseline or parts of the transit left out keep
     the shape (scripts not kept). Cool spots covering 4-5 % more of the star in the NIRCam visit would fit as well as the ramp does, but need an offset between the modes of about 600 ppm [E], so they are unlikely.
+- **NIRCam F322W2: jumps where the amplifiers meet, on every planet** [M, `records/reduction_checks/mode_and_detector_agreement/` (`amplifier_steps_published.log`, `amplifier_steps_in_fits.log`)].
+  GJ 3470b, HD 189733b, HD 209458b and WASP-80b are fitted across both edges. WASP-39b and WASP-107b use NRS1 there and keep F322W2 only on either side.
+  - At 2.893 um, red minus blue. Free jumps inside the finished fits: GJ 3470b +32 +- 26 ppm, HD 189733b -25 +- 18, WASP-80b +72 +- 26 (few effective rows), HD 209458b +9 +- 12 (unfinished run), with bin errors
+    of 52, 37, 54 and 21 ppm. Against another instrument: WASP-107b +150 +- 35 (our NRS1), WASP-39b +112 +- 50 (PRISM of Carter et al. 2024, whose NRS1 shows none, -64 +- 63).
+  - At 3.391 um only WASP-107b has a clear one (-145 +- 25, in all four reductions of the visit); the other five are between -34 and +2 ppm, at most 2.4 sigma. Not explained.
+  - The 2.893 um jump depends on the reduction. On WASP-107b's own exposure tshirt has it 82 +- 13 ppm smaller than Eureka!, Pegasus the same as Eureka!. Welbanks et al. 2024 say of tshirt "this difference may be caused by
+    tshirt's ROEBA method since the deviation occurs right at an amplifier boundary". On WASP-80b the mean of Eureka! and tshirt (Bell et al. 2023) has it 67 +- 19 smaller than ours. Published minus ours elsewhere: -26 to -37 (errors 10-17)
+    on GJ 3470b, HD 209458b and in Zhang et al. 2025 for HD 189733b; -7 +- 13 in Fu et al. 2024 and +33 +- 29 on WASP-39b.
+  - The row-by-row step adopted for the next rerun does not shrink it: it takes one level per row from one amplifier's unlit columns off all four. On HD 189733b F322W2 it changes the depth by under 1 ppm
+    across either edge (`paper_differences/hd189733b/logs/item4_hd189_f322w2.log`). Not tested on a 256-row visit.
+  - What papers do: noise or background taken off per amplifier (Ahrer et al. 2023; Welbanks et al. 2024; Triantafillides et al. 2026), or a common-mode term per amplifier (Fu et al. 2024). Maguire et al. 2026 see no
+    amplifier pattern on HD 209458b. None found masks the edges or fits a jump there (keyword search of the papers on disk).
+  - Effect of taking the jump out, by reweighting: GJ 3470b at most 0.51 sigma (S/O), HD 189733b at most 0.18 for 34 ppm (its own fitted -25 ppm: 0.31, too few rows). WASP-80b, half the jump: C/O -0.24 and S/O +0.31;
+    all of it: C/O -0.3 and S/O +0.5, too few rows to trust. HD 209458b: not measurable before its run is finished.
+  - Verdict: a caveat for these planets, no mask and no jump term. Open: whether a group-level noise step per amplifier takes the 2.893 um jump out of our own spectra; that needs one visit from raw data.
 - **NIRSpec G395H: the depth depends on the part of the ramp used** [M, `records/reduction_checks/mode_and_detector_agreement/` (`nrs1_test_copy.py`, `nrs1_readings_and_aperture.log`, `ramp_halves_and_flux.log`)]. WASP-107b from raw data:
   - Groups 1-10 give depths 168 +- 14 ppm (0.8 %) deeper than groups 11-20; all 20 lie halfway. The size over 2.8-3.7 um is 76-217 ppm (errors 36-43) and does not differ from a constant (13.6 for 8).
     If the loss grows in step with the charge, the depth at low signal is about 170 ppm above ours [I].
