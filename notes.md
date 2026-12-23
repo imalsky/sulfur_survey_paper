@@ -3332,11 +3332,15 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
     The match to a stellar model rises from 0.72 to 0.83, and the published spectrum fits the new labels better too (chi-square 19.1 against 23.3) [M, the review].
     TOI-1130b refitted: order 1 passes (median 0.237, slope 0.5 scaled errors, error ratio 1.38, near its limit as before). No R = 100 bin moves by more than 0.88 sigma, as
     predicted. The match to a stellar model rises from 0.62 to 0.72 (order 1) and 0.61 to 0.71 (order 2) [M, the review].
-    - Left over: the red end of order 1. On all five refitted stars the repaired labels are within 0.3 nm from 0.87 to 2.15 um, 0.5-0.9 nm too blue at 2.15-2.30 um and 1.2-1.6 nm at
-      2.30-2.60 um. The same on five stars, so it is the shape of the wavelength solution, not a visit's shift (the stellar models' CO bands could contribute). Worth
-      35-39 ppm rms and at most 0.84 sigma redward of 2.3 um, with no mean change. Not corrected; the cause is being looked for [M, `records/reduction_checks/soss_red_end/`].
-    - TOI-1130b order 2 is about 80 ppm shallower than Barat et al.'s single bin (2293 +- 17 against 2372 +- 13 over 0.642-0.831 um; 2290 before), while order 1
-      agrees to 1 ppm. The pass bar does not test order 2 here, and no fit uses it. The cause is being looked for [M, the review].
+    - Left over: the red end of order 1, 0.5-0.9 nm too blue at 2.15-2.30 um and 1.2-1.5 nm at 2.30-2.60 um on all five stars. The cause is the shape of the CRDS wavelength map
+      (`errors_found.md` item 37). A common degree-6 polynomial in detector column fixes it to 0.08 nm: with u = (column - 1024) / 1024, highest power first, 4.072, 5.684, -10.781, -4.799, 6.218,
+      0.052, -0.238 nm, held constant past 2.62 um. It would move the R = 100 bins past 2.14 um by 14-61 ppm rms, at most 0.89 sigma (WASP-166b, 2.165 um), with no mean change. Not
+      applied: optional at the present errors [M, `records/reduction_checks/soss_red_end/`; HAT-P-12b not run].
+    - TOI-1130b order 2 reads 80 ppm below Barat et al.'s single bin (2293 +- 17 against 2372 +- 13 over 0.642-0.831 um); order 1 agrees to 1 ppm. The cause is fit choices, mostly the
+      orbit [M, `records/reduction_checks/soss_red_end/order2/`]. Their recipe on our light curves gives 2376: their inclination 87.49 for our order 2's own 88.23 (+139 ppm), their eccentricity (-32), their common mode
+      instead of our step (-18), their principal components (-15; read as components 2-4). Order 2 alone hardly holds its inclination (+0.94 -0.62 deg), which is worth
+      about +-105 ppm that the quoted +-17 leaves out. On order 1's orbit the bin reads 2347 +- 19. Limb darkening, step time, trims, ramps, spots and contamination are ruled out.
+      No fit uses order 2 (it lies below the 1.02 um edge). With order 1's orbit the other visits' order 2 would rise by 54 (WASP-39b), 29 (HAT-P-12b), 17 (WASP-96b) and 16 ppm (WASP-107b).
 - **Item 16, Archive `BANDWIDTH`:** No effect: the spec builder takes the median width over spacing, doubles a half width and refuses anything else
   (`code/retrieval_spec_builder/build_survey.py` `_edges`, `WIDTH_RATIO_TOL`).
 - **Item 17, WASP-166b posterior median:** No effect: the survey holds the coefficients at the model. It is two fifths of the slope between the two spectra

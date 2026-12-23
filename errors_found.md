@@ -46,6 +46,7 @@ items by number.
 | 34 | exoTEDRF 2.3.0 Stage 3 light-curve clip; Radica et al. 2026 WASP-96b G395H light curves | A 3-sigma running-median clip replaces real transit-edge points, and the last 5 integrations get a median taken across egress | Transits about 96 (NRS1) and 83 ppm (NRS2) too shallow | The exoTEDRF depths, about half an error on average, with bin-to-bin scatter of 100-130 ppm |
 | 35 | Feinstein et al. 2023 (WASP-39b NIRISS SOSS, supreme-SPOON box spectrum) | The extraction box follows a reference trace said to match the measured one "to within a pixel"; it is up to 1.6 pixels off in the red | Order 1 depths about 10 ppm in the mean and 38 ppm past 2.07 um | No: the paper's atmospheric results use another reduction |
 | 36 | Powell et al. 2024 (WASP-39b MIRI LRS), all three reductions | The background subtracted under the trace is about 1 % lower than the signal there in blank exposures, and that light does not dim in transit | Depths too small: about 40 ppm at 5-6 um to 260 +- 60 ppm at 9-10 um (Eureka!, SPARTA); 140 to 250 ppm past 8 um (Tiberius) | At most about one bin error; no sign that it weakens the SO2 detection. Retrievals not repeated |
+| 37 | CRDS NIRISS SOSS wavelength maps (`jwst_niriss_wavemap` 0022 and 0020), in use since July 2022 | The shape of the order 1 solution is wrong at the red end | Labels 0.5-0.9 nm too blue at 2.15-2.30 um and 1.2-1.5 nm at 2.30-2.60 um; under 0.4 nm below 2.1 um | No R = 100 bin tested moves by 1 sigma (largest 0.89); higher-resolution tables not measured |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -677,3 +678,20 @@ issue trackers"; not re-read].
 - **Changes a result?** Each shift is at most about one published bin error (0.9 Eureka!, 1.1 SPARTA, 0.65 Tiberius). Against the
   record's two models, with and without SO2, at a free offset and no refit, the correction moves chi-square toward SO2 in all three;
   with a free slope the preference is weak with or without it. The significance and the abundance need the retrievals.
+
+## 37. CRDS NIRISS SOSS wavelength maps: wrong shape at the red end of order 1
+
+- **What:** `jwst_niriss_wavemap_0022.fits` (SUBSTRIP256) and `_0020` (SUBSTRIP96) are one degree-4 polynomial in detector column (residual 0.002 nm) fitted to
+  one A1V star, BD+60 1753 (file history, July 2022). After one free constant per visit the labels are 0.5-0.9 nm too blue at 2.15-2.30 um and
+  1.2-1.5 nm at 2.30-2.60 um. A tool that adds one constant per visit, such as exoTEDRF, cannot remove it.
+- **Evidence [M, `records/reduction_checks/soss_red_end/`]:**
+  - Correlating the out-of-transit spectra of five stars (4400-6000 K; WASP-39b, WASP-96b, WASP-107b, WASP-166b, TOI-1130b hosts) with models gives the same shape on each, to
+    0.05-0.15 nm redward of 2.1 um.
+  - It is not the models' CO bands: BT-Settl, PHOENIX-ACES and an observed solar atlas agree to 0.05-0.09 nm, and hydrogen lines of A stars, which have no CO, ask for the
+    same sign and size (Brackett gamma +0.7 to +1.0 +- 0.23 nm; two Pfund lines about +1.3 +- 0.4, weak, with one outlying star).
+  - A degree-5 correction from four stars takes the fifth's rms from 0.56 to 0.09 nm. PASTASOSS, a separate fit to the same star, removes about half.
+- **Cause [I]:** the calibration star's strong lines end at 2.17 um, and degree 4 is too low.
+- **Who carries it:** the ERS WASP-39b stellar spectra of supreme-SPOON and nirHiss (shown); WASP-17b supreme-SPOON, Barat et al. (TOI-1130b) and Carter et al. (WASP-39b), whose labels match this map to
+  about 0.01 nm. WASP-17b Ahsoka uses PASTASOSS.
+- **Changes a result?** Not at R = 100: the largest change in any order 1 bin of five visits is 0.89 of its error, and the mean change past 2.14 um is under 7 ppm.
+- **Limits:** no line list of a second standard star redward of 2.2 um yet, and nothing measured past 2.57 um.
