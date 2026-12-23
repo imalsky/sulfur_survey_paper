@@ -1778,6 +1778,16 @@ Every planet is fitted with the same model. Its parameters and priors are:
 
     WASP-39b, WASP-107b and HAT-P-1b change too much to reweight, so their shifts are not known without a new fit. WASP-39b's mean spectrum moves by -104 to
     +56 ppm. The 5 ppm of Venot et al. 2018 (CO2 on warm Neptunes, no sulfur) is not a guide to it.
+  - SO2 alone against the six better tables: largest change of a row's spectrum in ppm, median of 15 or 16 posterior rows [M, same notes]:
+
+    | Planet | Only SO2 hot | Other six hot | Median bin error |
+    |---|---|---|---|
+    | WASP-39b | 16 | 136 | 74 |
+    | WASP-107b | 20 | 11 | 42 |
+    | HAT-P-26b | 24 | 11 | 54 |
+    | HAT-P-12b | 7 | 29 | 75 |
+
+    Only WASP-39b has rows where the change passes the error of its own bin; there the CO2 band at 4.3 um falls by 121 ppm (error 82 ppm).
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's (the maintainer decided).
   - The fit is in absolute abundances, so the reference is a division after the run [M, code].
   - Of 46 saved papers that report a composition, 23 quote solar only and 11 use a measured host C/O or C and O.

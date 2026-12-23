@@ -334,8 +334,8 @@ Detail: `extensive_methods.md`.
 - The UV cross sections do not follow the temperature of each layer. Hot tables exist for eight gases. The one for SO2 is poor (12 points at
   800 K, 1988) and the temperature of the NH3 one is doubtful, but those for CO2, H2O, SH, H2S, COS and CS2 are better than the room ones for
   hot layers. All eight together move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets. On WASP-39b they move the
-  spectrum by about 125 ppm at the most affected wavelength, and its shifts, like those of WASP-107b and HAT-P-1b, are not known without a
-  new fit (table: `extensive_methods.md`, same heading) [M].
+  spectrum by about 125 ppm at the most affected wavelength, nearly all of it from the six better tables (SO2 alone: 16 ppm), and its
+  shifts, like those of WASP-107b and HAT-P-1b, are not known without a new fit (tables: `extensive_methods.md`, same heading) [M].
 - The UV proxies are matched in Teff and ignore activity. WASP-107 is active. GJ 3470b's is GJ 15A, whose
   file has a likely artefact (S/O 0.2 sigma).
 - WASP-107b fails the spot rule and may need a spot term, so its O/H may be too high. GJ 3470b breaks the host, mass
