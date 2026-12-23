@@ -72,7 +72,7 @@ HAT-P-65b and TOI-2031 Ab. Detail: [Planets that could still be added](extensive
 ### Data possible by email
 
 We do not use public data that its own team has not published, and we have emailed no author (the maintainer's decision). The visits that would help
-most, with whom to ask, are in [Data possible by email](extensive_methods.md#data-possible-by-email).
+most are listed in [Data possible by email](extensive_methods.md#data-possible-by-email).
 
 ### Planets left out
 

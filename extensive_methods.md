@@ -134,7 +134,7 @@
   brackets has the published spectrum that ours is compared with.
 - **Published data used** is empty: published spectra are comparisons only ("Reduction").
 - **Non-public data** is the NIRISS SOSS and MIRI LRS data with no public spectrum, so they are not in the fit.
-  - For the bold entries the raw data are public and only the spectrum is not. The named person could send it.
+  - For the bold entries the raw data are public and only the spectrum is not. The program's team could send it.
 - Every visit, with its date and status, is in `records/planet_selection/all_jwst_visits.csv` [M, MAST]. The
   literature behind each entry is in `extensive_methods.md` "What the papers on each planet did" [I, checked 14 Dec
   2026].
@@ -142,18 +142,18 @@
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | In house (compared with) | Published data used | Non-public data |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2 (Ahrer et al. 2023); G395H 1366/3 (Alderson et al. 2023; Carter et al. 2024); SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |  |
-| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024); MIRI 2667/51 (Chubb et al. 2026) |  | **SOSS 9709/13 (email Sing)** |
-| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 (Gressier et al. 2025) |  | **SOSS 1312/1 (email MacDonald or Lewis)**; **MIRI 1177/6 (email Alderson or Greene)** |
-| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Zhang et al. 2025) |  | **MIRI 2001/1 (email Min)** |
+| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024); MIRI 2667/51 (Chubb et al. 2026) |  | **SOSS 9709/13 (ask the program's team)** |
+| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 (Gressier et al. 2025) |  | **SOSS 1312/1 (ask the program's team)**; **MIRI 1177/6 (ask the program's team)** |
+| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Zhang et al. 2025) |  | **MIRI 2001/1 (ask the program's team)** |
 | HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 (Crouzet et al. 2025); SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |  |
 | WASP-15b | 0.540 | 1.41 | 1650 | 6300 | G395H 3838/4 (Kirk et al. 2025) |  |  |
-| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 (Claringbold et al. 2026) |  | **SOSS 5924/6 (email Sing)** |
+| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 (Claringbold et al. 2026) |  | **SOSS 5924/6 (ask the program's team)** |
 | WASP-166b | 0.101 | 0.63 | 1273 | 6050 | G395M 2062/3 (Mayo et al. 2025); SOSS 2062/4 (Mayo et al. 2025) |  |  |
 | WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 (arXiv:2604.05049); SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) |  |  |
 | TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026); SOSS 3385/4 (Barat et al. 2026) |  |  |
-| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (email Sing)** |
-| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (Ashtari et al. 2026) |  | **SOSS 1201/3 (email Schmidt or Lafreniere)**; **MIRI 2950/1 (email Waters)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Triantafillides et al. 2026); F444W 1185/103 (Triantafillides et al. 2026); MIRI 1177/1 (Triantafillides et al. 2026) |  | **SOSS 5924/3, limb spectra only (email Gascon or Sing)** |
+| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (ask the program's team)** |
+| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (Ashtari et al. 2026) |  | **SOSS 1201/3 (ask the program's team)**; **MIRI 2950/1 (ask the program's team)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Triantafillides et al. 2026); F444W 1185/103 (Triantafillides et al. 2026); MIRI 1177/1 (Triantafillides et al. 2026) |  | **SOSS 5924/3, limb spectra only (ask the program's team)** |
 
 ### Added by the sulfur rule
 
@@ -185,13 +185,13 @@
 ### Planets that could still be added
 
 - Five planets pass every cut, but their 4 um visit has no paper yet, so they are not in the sample. They join
-  when it is published, or sooner if the PI is emailed and agrees. HATS-72b and WASP-6b have only PRISM, so they would also need that mode back:
-  1. **WASP-69b** (0.260 MJ, Teq 971 K, host 4792 K; G395H 3712/1, PI Cubillos). SOSS 5924/2 (a figure only, Wang et al.
+  when it is published, or sooner if the program's team is asked and agrees. HATS-72b and WASP-6b have only PRISM, so they would also need that mode back:
+  1. **WASP-69b** (0.260 MJ, Teq 971 K, host 4792 K; G395H 3712/1). SOSS 5924/2 (a figure only, Wang et al.
      2026) and MIRI 3712/2 are also unpublished.
-  2. **WASP-131b** (0.273 MJ, 1464 K, host 5990 K; G395H 9709/10, PI Sing).
-  3. **WASP-63b** (0.370 MJ, 1529 K, host 5550 K; G395H 5924/9, PI Sing). SOSS 2113/5 is also unpublished.
-  4. **HATS-72b** (0.125 MJ, 740 K, host 4656 K; PRISM 5924/10, PI Sing). MIRI 7849/1 is proprietary until 2027.
-  5. **WASP-6b** (0.467 MJ, 1148 K, host 5438 K; PRISM 5924/16, PI Sing). Fu et al. have a paper in preparation.
+  2. **WASP-131b** (0.273 MJ, 1464 K, host 5990 K; G395H 9709/10).
+  3. **WASP-63b** (0.370 MJ, 1529 K, host 5550 K; G395H 5924/9). SOSS 2113/5 is also unpublished.
+  4. **HATS-72b** (0.125 MJ, 740 K, host 4656 K; PRISM 5924/10). MIRI 7849/1 is proprietary until 2027.
+  5. **WASP-6b** (0.467 MJ, 1148 K, host 5438 K; PRISM 5924/16). Fu et al. have a paper in preparation.
 - Five reserves pass every cut and rank below the sample. None is added for now. Each would add one or two visits
   to reduce, and the two PRISM ones would need that mode back.
 - The notes come from the ranked table and were not rechecked
@@ -255,19 +255,17 @@
   - the 4 um visits of the five planets that could still be added;
   - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 13 planets that pass the cuts";
   - WASP-39b G140H 8017/1 and G235H 8017/2 ("Notes on single visits").
-  - GJ 3470b G395H 4536/1 (PI Greene, program 4536, "Constraining the SO2 Abundance of GJ 3470 b"; public
+  - GJ 3470b G395H 4536/1 (program 4536, "Constraining the SO2 Abundance of GJ 3470 b"; public
     2026-03-07; no paper found) [M, MAST, the data audit].
-  - The PIs named here are from the MAST program records; a named lead author is the team's person on that
-    planet in its published work [M, MAST].
-- All are public on MAST. Each could be added if its team agrees, most useful for S/O first:
-  1. **GJ 3470b G395H 4536/1 (email Greene)**: a second 4 um transit, from a program aimed at SO2.
-  2. **HAT-P-26b MIRI 1177/6 (email Greene; Alderson has worked on it)**: the 7.3 um SO2 band.
-  3. **HAT-P-1b MIRI 2950/1 (email Waters)**: a program aimed at SO2.
-  4. **HD 189733b MIRI 2001/1 (email Min)**.
-  5. **NIRISS SOSS** (no sulfur band, but the blue end of the fit): HD 209458b 9709/13, HAT-P-30b 5924/6 and NGTS-2b 5924/5 (email
-     Sing); HAT-P-26b 1312/1 (email Lewis); HAT-P-1b 1201/3 (email Lafreniere). WASP-80b 5924/3 is published as limb spectra only.
-  6. **WASP-39b G140H 8017/1 and G235H 8017/2 (email Welbanks)**.
-  7. The 4 um visits of the five planets that could still be added (PIs under that heading).
+- All are public on MAST. Each could be added if its program's team is asked and agrees, most useful for S/O first:
+  1. **GJ 3470b G395H 4536/1**: a second 4 um transit, from a program aimed at SO2.
+  2. **HAT-P-26b MIRI 1177/6**: the 7.3 um SO2 band.
+  3. **HAT-P-1b MIRI 2950/1**: a program aimed at SO2.
+  4. **HD 189733b MIRI 2001/1**.
+  5. **NIRISS SOSS** (no sulfur band, but the blue end of the fit): HD 209458b 9709/13, HAT-P-30b 5924/6 and NGTS-2b 5924/5;
+     HAT-P-26b 1312/1; HAT-P-1b 1201/3. WASP-80b 5924/3 is published as limb spectra only.
+  6. **WASP-39b G140H 8017/1 and G235H 8017/2**.
+  7. The 4 um visits of the five planets that could still be added.
 - One of these has a spectrum as a figure only: WASP-69b SOSS 5924/2 (Wang et al. 2026, arXiv:2608.19756). The WASP-80b
   MIRI 1177/1 spectrum (arXiv:2604.13168) was a figure only until its authors released it: 28 bins from 5 to 12 um, with
   the control files (Zenodo 25105532) [M, the file on disk]. It is the comparison for our reduction, cut to 5-10 um like
