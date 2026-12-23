@@ -11,7 +11,7 @@ from argparse import Namespace
 import numpy as np
 sys.path.insert(0, "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_checks")
 import spotcube
-RUN = {"wasp39b": "wasp39b_wide", "wasp96b": "wasp96b_final", "toi1130b": "toi1130b_final", "wasp166b": "wasp166b_final"}
+RUN = {"wasp39b": "wasp39b_wide", "wasp96b": "wasp96b_final", "toi1130b": "toi1130b_final", "wasp166b": "wasp166b_final", "wasp107b": "wasp107b_wide", "hatp12b": "hatp12b_wide"}
 OFFSET_SD, TOL = 1200e-6 / np.sqrt(12), 1e-5  # the +-600 ppm offset prior; um
 for planet, path in zip(sys.argv[1::2], sys.argv[2::2]):
     run, _ = spotcube.load(RUN[planet], Namespace(data=None, add=[], soss=False)); o = run.obs

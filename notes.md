@@ -229,9 +229,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     spectrum hardly changes (slope +0.1 and +1.1 ppm/um against 7.8 and 16.7 quoted).
   - Six of the other seven visits are fitted worse with it (BIC by 4 to 14); WASP-39b is undecided (+1.5). The ramp then trades with the depth: errors grow by 1.35 on WASP-39b, 1.24 on WASP-107b F444W and 1.03-1.09 on the other five.
   - Finished fits by reweighting, a ramp added: GJ 3470b S/O +0.32 and O/H +0.21, WASP-80b C/O -0.21 and O/H -0.19.
-- **One rule for zeroth orders of other stars on the SOSS trace.** Open. The masks in use are copied from the papers of WASP-39b, WASP-96b and WASP-107b; the other three visits have none. A search of the deep frames, the same for every visit
-  [M, `records/reduction_checks/soss_field_stars/zero.log`], finds four that change an R = 100 bin by at least half its error: WASP-39b 2.003 um and WASP-96b 2.052 um (masked now), and WASP-39b 1.268 um (0.64) and HAT-P-12b 1.275 um (0.51), not
-  masked. It finds none on WASP-107b, where the paper masks four ranges. Masking what this search finds above half an error would be one rule; its effect on a fit is not measured.
+- **One automatic mask for zeroth orders of other stars on the SOSS trace.** Not adopted; proposed to keep the papers' masks (WASP-39b, WASP-96b, WASP-107b; the other three visits' papers give none). A search of the deep frames, the same for
+  every visit [M, `records/reduction_checks/soss_field_stars/zero.log`], finds four that change an R = 100 bin by at least half its error: WASP-39b 2.003 um and WASP-96b 2.052 um (masked now), and WASP-39b 1.268 um (0.64) and HAT-P-12b
+  1.275 um (0.51), not masked. It finds none on WASP-107b, where the paper masks four ranges.
+  - Masking only what the search finds, 15 columns each [M, `mask_rule/` in the same folder]: it lets back WASP-39b columns that read shallow (2.019 um +202 ppm, 1.4 of its error; "Published masks" in the methods) and moves its 2.541 um bin
+    by -566 ppm (1.9), so the search misses bad columns the paper caught. WASP-96b does not change; HAT-P-12b loses one bin; WASP-107b bins move by up to 1.2 of an error.
+  - Fits, linear approximation: WASP-39b C/O +0.13 and cloud terms up to 0.31 sigma, WASP-107b at most 0.09.
 - **Trace position and width terms in the NIRSpec, NIRCam and SOSS light-curve fits.** Not used: proposed to stay so (MIRI has its own entry). In the main reduction 13 of 38 NIRSpec, 4 of 15 NIRCam and 12 of 32
   SOSS papers use them [P]. With y and y-width added, the median bin's BIC gets worse by 8 to 15 on every NIRSpec and NIRCam detector. By reweighting the 11 finished runs
   the largest shifts are C/O -0.31 sigma (HD 189733b) and O/H -0.23 (WASP-96b); the rest are at most 0.17 [M, same folder; SOSS position terms not tested]. The clearest case
