@@ -162,7 +162,7 @@
   sigma) are then all in. A claim of H2S alone does not count (TOI-5205b, Kepler-12b). Why SO2 and not H2S: `notes.md` "Sample selection".
 - WASP-107b: SO2 at 9 sigma in MIRI LRS (Dyrek et al. 2024), also in Welbanks et al. 2024 and Sing et al. 2024.
   It fails the spot rule at 5.2 sigma and may need a spot term, which our fit does not have ("Starspots"). Visits used: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W 1185/9,
-  MIRI LRS 1280/1 (Dyrek et al.) and NIRISS SOSS 1201/8. G395M 1201/502 is an eclipse and is not used. Sing et al.
+  MIRI LRS 1280/1 (Dyrek et al.). NIRISS SOSS 1201/8 is reduced but left out of the fit ("Changes and data left out"). G395M 1201/502 is an eclipse and is not used. Sing et al.
   2024 infer Kzz = 10^11.6 +- 0.1, inside the prior.
 - GJ 3470b: SO2 near 4.1 um from NIRCam (Beatty et al. 2024). 11.1 +- 0.9 Earth masses (0.035 MJ), host 3650
   K, Teq 600 K: it breaks the host, mass and temperature cuts. Visits used: NIRCam F322W2 1185/16 and F444W
@@ -247,6 +247,9 @@
   included, are in `records/planet_parameters/reduction_params.csv`.
 - The visits of every mode, the two sulfur-rule planets included, are listed with their transit test, reference
   file, trims, tilt and spot settings in `records/planet_selection/visit_plan/visits.csv`.
+- Hubble spectra are left out (decided by the maintainer). Adding the WFC3 spectra of Tsiaras et al. 2018 to the six planets without NIRISS data that have one is
+  expected to change the widths of O/H, C/O and S/O by x0.88 to x1.08 (WASP-80b: C/O x0.73, S/O x0.80) [M, simulated data]. Record: `notes.md` "Adding the Hubble WFC3
+  spectra of Tsiaras et al. 2018".
 
 ### Unpublished data, not used
 
@@ -1284,6 +1287,7 @@ Left out of every fit:
   ("MIRI LRS past 10 um").
 - NIRSpec PRISM: only WASP-39b has it, other modes cover its band at higher resolution, and its saturated part needs a rule of its own ("Light curves").
 - WASP-107b G395H NRS2 (below; open).
+- WASP-107b NIRISS SOSS, from the next fit on (below; decided).
 - The NIRISS bin near 1.083 um, which holds a line of helium escaping from the planet ("Building the fit input").
 
 The entries below are reduction changes that were tested or proposed and are not in the survey spectra. Open means the test is not finished.
@@ -1291,6 +1295,17 @@ The entries below are reduction changes that were tested or proposed and are not
 - **WASP-107b G395H NRS2.** Its slope against Sing et al. 2024 is +82 ppm/um (4.5 scaled errors). No choice their paper
   states explains it; free limb darkening in every bin removes it. It returns to the fit only with a shown cause. NRS1 of the same visit is
   used. Record: `notes.md` "WASP-107b G395H slope trace". Open.
+- **WASP-107b NIRISS SOSS (1201/8).** Decided by the maintainer: reduced with the other visits, since it helps to set the planet's one orbit, and not fitted. It is the one
+  whole spectrum left out because the model cannot fit it. The builder leaves it out; the run file in use was built before and still lists it.
+  - No model tried without a star term fits it: at best chi-square 265 for 80 bins from 26 random starts, and 182 on the published spectrum (Krishnamurthy et al. 2026) [M]. It
+    fits (89-93 for 86 bins) only with three changes together: free limb darkening, the brightening at third contact masked, and about 5 % of the star at another temperature [M]. So the
+    star is the likely cause, not proven, and the survey uses no spot term.
+  - In the best saved model NIRISS carries 382 of the misfit of 656 (177 bins). Without it the best saved model has 175 for 91 bins, still not a good fit [M]. The saved models are
+    from an unfinished search led by NIRISS, so a new fit should do better [I].
+  - No SO2 band is lost: NIRCam F444W covers 4.0 um and MIRI 7-9 um. The fit then covers 2.45-10 um (bin centres 2.46-9.88; 1.02-9.88 in the runs so far), with offsets measured from NIRCam F322W2. What is lost is the water bands at
+    1.02-2.43 um and most of the hold on the cloud slope [I].
+  - Caveat: the composition depends on this. Over the 30 best saved models (not a posterior) O/H goes from 13 to 86 x solar and S/O from 0.60 to 0.19 x solar when NIRISS is left out [M].
+  - Record: `notes.md` "WASP-107b without its NIRISS spectrum".
 - **Noise shared between wavelength bins.** On HD 189733b the slope error with the shared part is 35 (F322W2) and 47
   ppm/um (F444W), against 12 and 18 quoted [M], the slow-drift part uncertain by about 2 [E]. The finished posterior reweighted to that error matrix moves C/O by
   +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. That matrix added a drift and a 20 ppm term of our own.
@@ -1330,11 +1345,20 @@ The entries below are reduction changes that were tested or proposed and are not
   and no shift above 1 sigma. Record: `notes.md` "What the corrected code and spectra do to the runs".
 - **SOSS wavelengths.** The wavelength correction had the wrong sign in the first SOSS spectra ("Reduction settings and their sources"). The spectra are
   corrected; finished fits are corrected by the same reweighting as for the gas overlap.
-- **MIRI: first group, 390 Hz signal, RSCD step and extraction window.** Decided for the next full rerun: the first group is dropped, as in 14 of 15 papers; the 390 Hz signal is left in, the RSCD step is off,
-  the half-width stays 5 rows and no outlier cleaning is added, as now. Record: `notes.md` "MIRI: one settling rule, trace terms and extraction width".
-- **NIRSpec NRS1 depth and the readings used.** On WASP-107b G395H, groups 1-10 give depths 168 +- 14 ppm (0.8 %) deeper than groups 11-20, and all 20 lie
-  halfway [M]. A constant shift goes into the detector's free offset; a change of shape is not excluded. The cause is not proven, and no other planet
-  is tested. Open. Record: `notes.md` "NIRSpec NRS1: the depth depends on the part of the ramp used".
+- **MIRI: first and last groups, RSCD step, extraction window and 390 Hz signal.** Decided for the next full rerun: the first and last groups are dropped, the RSCD step is off,
+  the half-width stays 5 rows, no outlier cleaning is added, and a spot crossing is masked only where the visit's paper reports one. The spectra in use keep the first group.
+  - Why the first group is dropped: 14 of 15 MIRI transit papers drop it (Bouwman et al. 2023 keep it), the first groups after a reset do not rise in a straight line, and Welbanks et al. 2024 and Chubb et al. 2026 got
+    their best fits without the first and last. The STScI and Eureka! defaults keep it, so this is a deliberate choice. Cost: errors 16 % larger on HD 209458b, 4 % or less on the others [M].
+  - The 390 Hz signal is left in, now and in the decided recipe. Removing it is under consideration (open); 7 of 14 papers do. Record: `notes.md` "MIRI: one settling rule, trace terms and extraction width".
+- **NIRSpec NRS1 depth and the readings used.** Settled by test: all groups are kept and nothing is corrected. The first half of the groups gives deeper NRS1 transits than the second, by 168 +- 14 ppm (0.8 %)
+  on WASP-107b (groups 1-10 against 11-20) and 101 +- 18 ppm (0.7 %) on HAT-P-1b; all groups together lie halfway on WASP-107b. NRS2 has no mean difference on either planet, but a tilt [M]. The cause is not proven [I], no paper found
+  corrects it, and the one independent test that can tell favours the full ramp. No other planet is tested, nor G395M.
+  - A constant shift goes into the detector's free offset. If the effect held as measured and half of it were corrected, S/O on HAT-P-1b would move by -0.63 sigma and O/H by +0.39. The six other planets checked move
+    by at most 0.46 sigma [M]. Stated as a caveat for HAT-P-1b.
+  - Record: `notes.md` "NIRSpec G395H: the depth depends on the part of the ramp used".
+- **NIRCam F322W2: jumps where the amplifiers meet.** At 2.893 um a jump is seen on WASP-39b, WASP-80b and WASP-107b, not on HD 189733b and HD 209458b, and unclear on GJ 3470b. At 3.391 um only WASP-107b has a clear one [M]. The
+  cause is not known. Proposed: a caveat for these planets, with no mask and no jump term. Taking the jump out moves GJ 3470b by at most 0.51 sigma (S/O) [M]. Open: whether a noise step per amplifier
+  removes it, which needs one visit from raw data. Record: `notes.md` "NIRCam F322W2: jumps where the amplifiers meet".
 - **Free or drifting limb darkening.** Uniform rules were tested on WASP-80b and WASP-107b against limits set beforehand,
   and none passed. The fixed values are probably slightly off for cool hosts: 0.2-0.45 sigma in C/O and O/H [E]. Record:
   `notes.md` "Limb-darkening drift". Settled: fixed.
@@ -1396,12 +1420,12 @@ have the NIRCam error and none has the MIRI one; building them again adds both.
 - The bin that holds the metastable helium triplet (He I, 1.0833 um in vacuum) is left out of every fit (the
   maintainer decided). Gas escaping from the planet makes this line, and the model has no such gas.
   - On our R = 100 grid it is the NIRISS bin at 1.0806-1.0914 um. It touches the six planets with NIRISS data: WASP-39b,
-    WASP-96b, WASP-107b, WASP-166b, TOI-1130b and HAT-P-12b. The builder leaves it out and says so in the spec header.
+    WASP-96b, WASP-166b, TOI-1130b, HAT-P-12b and WASP-107b, whose whole NIRISS spectrum leaves the next fit ("Changes and data left out"). The builder leaves it out and says so in the spec header.
     The reduced spectra and the pass bar keep it.
   - Size: the bin sits 7.1 of its errors above the fit on WASP-107b and at most 2.5 on the others. Without it no parameter of
     the others moves by more than 0.14 sigma (`notes.md`, "The helium line at 1.0833 um") [M].
   - Published fits differ, and most of the ones checked do not say. Two leave it out: HAT-P-18b (Fu et al. 2022, Figure 4:
-    "The escaping helium part of the spectrum was excluded and modeled separately") and WASP-107b on the visit we fit
+    "The escaping helium part of the spectrum was excluded and modeled separately") and WASP-107b on the visit we reduce
     (Krishnamurthy et al. 2026, section 2.6: "We removed the wavelengths and flux corresponding to the helium lines when
     running the retrievals"). One keeps it: HAT-P-18b again (Fournier-Tondreau et al. 2023, section 4.3: "We verified that
     removing this data point does not alter the retrieval results"). No statement was found for WASP-39b (Feinstein et al.
@@ -1711,16 +1735,18 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - The drop rule below is unchanged: a planet whose own paper prefers spots does not return on this test.
 - **Caveat: WASP-107b may need a spot term.** It is the one planet of the sample whose own paper prefers unocculted
   spots in a model comparison.
-  - Krishnamurthy et al. 2026 (arXiv:2505.20588, section 1) fit the NIRISS visit we fit: "ΔlnZ=11.62 in favor of the model with
+  - Krishnamurthy et al. 2026 (arXiv:2505.20588, section 1) fit the NIRISS visit 1201/8: "ΔlnZ=11.62 in favor of the model with
     heterogeneity, or 5.2σ". Without it "the water abundance is overestimated by about a factor of 40", because the muted water
     bands and the blueward slope "are fitted with a haze slope and a higher-metallicity atmosphere". Adding faculae is
     "strongly disfavored (ΔlnZ=−5.55)" (section 2.6.1).
+  - That preference comes from the NIRISS spectrum, which is left out of the next fit ("Changes and data left out"). The caveat stays: the same star is behind the other spectra, and
+    whether they need a spot term is not known.
   - So our O/H for WASP-107b may be too high, and its cloud slope too steep [I]. The factor of 40 is for NIRISS alone. Its size in our
     fit, which adds NIRSpec, NIRCam and MIRI, is not known, nor is the effect on S/O and C/O.
   - Our own data ask for a star term too, but for bright regions more than for dark ones. Least squares from the best rows of our stopped
     run gives chi-square 616 for 177 bins without one, 482 with cool spots and 352 with bright regions [M, one iteration, not
-    converged; `notes.md` "Starspots and stellar UV"]. Most of the misfit is on NIRISS (389 for 86 bins). So the plain fit may miss the NIRISS
-    spectrum: its chi-square by instrument is reported beside its abundances, and its errors are then too small.
+    converged; `notes.md` "Starspots and stellar UV"]. Most of the misfit is on NIRISS (389 for 86 bins). So the plain fit misses the NIRISS
+    spectrum, which is why it is left out. The chi-square by instrument is reported beside the abundances.
   - The planet stays in by the sulfur rule. The paper states this caveat wherever it quotes a WASP-107b abundance, and gives every
     result with and without the planet.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more on the data
@@ -1785,7 +1811,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     spots in the sample.
 - Proposed wording for the paper: "We fit no stellar-contamination term; a planet is excluded when its own JWST
   analysis prefers unocculted spots or faculae at 3 sigma or more on the data we fit (WASP-52b, HAT-P-18b).
-  WASP-107b fails this rule and is kept for its SO2 detection. Its NIRISS spectrum prefers unocculted spots at 5.2 sigma,
+  WASP-107b fails this rule and is kept for its SO2 detection. Its NIRISS spectrum, which we do not fit, prefers unocculted spots at 5.2 sigma,
   and leaving them out raised the water abundance by about a factor of 40 (Krishnamurthy et al. 2026), so a spot term may be
   needed for this planet and our metallicity for it may be too high. For the remaining hosts, a spot signal at the Rackham et al. (2019) coverage for the spectral type,
   computed with PHOENIX spectra and one free constant per instrument group, shifts the 4.0-4.1 um SO2 band by
@@ -1993,7 +2019,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - Kzz is one constant, for every height and every species. Circulation models give a Kzz that rises with height (as P^-0.5 for HD 209458b;
   Parmentier et al. 2013) and with temperature, and that differs by species (Komacek et al. 2019; "Literature across planets"). A profile that
   varies with pressure is not tested.
-- WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots"). GJ 3470b breaks the host, mass and temperature cuts.
+- WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots"). Its composition also depends on leaving its NIRISS spectrum out ("Changes and data left out"). GJ 3470b breaks the host, mass and temperature cuts.
   Every result is given with and without both.
 - HD 209458b's MIRI visit holds a partial transit, fitted with a fixed orbit; its mid-transit comes from our own full NIRCam transits of the planet.
 - WASP-96b's cloud slope presses its prior limit of 6: up to 12, O/H moves by +0.29 and S/O by -0.25 sigma (prior 10 above).

@@ -2765,7 +2765,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: the neighbour rows are good on MIRI and are kept (decided by the maintainer; `static_flag_neighbours`). All
     five spectra now have the new mask ("MIRI sky light under the trace").
 - **MIRI: one settling rule, trace terms and extraction width for all five visits** [M, `records/reduction_checks/miri_settling/one_rule/`; every fit with the Matern-3/2 process]. The start-of-visit
-  rule, the process and the trace terms are approved by the maintainer for the next full rerun; the rest is proposed. No spectrum in use has changed.
+  rule, the process and the trace terms are approved by the maintainer for the next full rerun, and so is the rest ("The whole recipe" below). No spectrum in use has changed.
   - Start of the visit: the first 30 min cut, then a line and one exponential ramp (5-100 per day), on every visit, HD 209458b included. Change from each production fit, mean / rms in ppm, then the
     fake-dip score: WASP-107b -1 / 9, 1.24; WASP-80b -6 / 27, 0.93; WASP-39b -33 / 72, 1.02; HD 209458b +8 / 31, 0.95 (was 0.68); HAT-P-12b -16 / 76, 0.95. Slopes move by under their errors.
     Rejected: cuts of 10 min or less (the ramp rate piles up at its bound, or early residuals reach 2-5 sigma); a line alone (evidence for the ramp 170-348 in 2 dlnL; it moves HD 209458b by
@@ -2788,7 +2788,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     29133 +- 50 ppm. The 20 bins fall by 156 ppm on average, 83 rms about it, slope -21 ppm/um; the median error is 123 ppm masked, 147 unmasked. The process does not replace the mask, so the mask stays.
     The rule is the survey's one for every visit: mask a crossing only where that visit's paper reports it. Among the five MIRI visits that is WASP-80b alone.
   - The whole recipe [M, `records/reduction_checks/miri_settling/recipe_check/`; decided by the maintainer for the next full rerun, no spectrum in use has changed]: first and last group dropped, 390 Hz and RSCD off, 5 rows,
-    no extra cleaning, a spot crossing masked only where the visit's paper reports one, and the approved start rule, process and trace terms. Stages 1-4 are rerun for the first group. An independent outside review finds no
+    no extra cleaning, a spot crossing masked only where the visit's paper reports one, and the approved start rule, process and trace terms. Open: turning the 390 Hz removal on is under consideration. Stages 1-4 are rerun for the first group. An independent outside review finds no
     error in the test code; it made the same choices except the first group, which it would keep for HD 209458b's precision.
   - Why the first group is dropped: 14 of 15 MIRI transit papers drop it in at least one reduction (Bouwman et al. 2023 keep it), although the STScI settings for MIRI time series and Eureka!'s default keep it [M]. Five tested early
     groups on their data: Welbanks et al. 2024 (WASP-107b) and Chubb et al. 2026 (HD 209458b, 7 groups) fit best without the first and last, Dyrek et al. 2024 gain precision without the first four, Luque et al. 2025 and Dyrek

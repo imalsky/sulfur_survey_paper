@@ -56,8 +56,11 @@ mass ([The two masses](extensive_methods.md#the-two-masses)). Visit numbers and 
 A planet with a published JWST detection of SO2 is in the sample, whatever cut it breaks. H2S alone does not count. We state each broken cut as a
 limitation, and give every result with and without these two planets.
 
-- **WASP-107b** (0.104 MJ, 734 K, host 4425 K; 1.02-9.88 um) fails the spot rule at 5.2 sigma. Data: NIRSpec G395H (its NRS1 detector only),
-  NIRCam F322W2 and F444W, NIRISS SOSS, MIRI LRS.
+- **WASP-107b** (0.104 MJ, 734 K, host 4425 K; 2.46-9.88 um) fails the spot rule at 5.2 sigma. Data: NIRSpec G395H (its NRS1 detector only),
+  NIRCam F322W2 and F444W, MIRI LRS.
+  - **Its NIRISS spectrum is left out of the next fit** (decided). It is the one planet with a whole spectrum left out because the model cannot fit it. The star's
+    surface is the likely cause, not proven, and our model has no term for it. The SO2 bands near 4 and 7-9 um stay in. The visit is still reduced, because it helps
+    to set the orbit. The composition depends on this choice. [Detail](extensive_methods.md#changes-and-data-left-out).
 - **GJ 3470b** (0.044 MJ, 681 K, host 3600 K; 2.46-4.97 um) breaks the mass, temperature and star cuts. Data: NIRCam F322W2 and F444W.
 
 With them, the sample holds the four clear SO2 detections (WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b; Crossfield et al. 2025) and
@@ -85,7 +88,7 @@ The survey uses only JWST visits that their own team has published. It does not 
 ## Data
 
 We reduce every published JWST transit of the sample planets ourselves, in five modes, at a resolution of R = 100. Published spectra only check ours
-and never enter a fit.
+and never enter a fit. Hubble spectra are left out (decided): a test on six planets showed little gain.
 
 A light curve is the star's brightness through the transit. We fit the sum of all wavelengths for the orbit, then each
 wavelength bin for the planet's radius. Below, "now" means the present spectra and fits.
@@ -159,9 +162,11 @@ Each spectrum must agree with a published one of the same visit within the error
 
 ### Still open
 
-- **NIRSpec:** on one WASP-107b detector the depth depends on which readings are used. The cause is not proven, and no other planet is tested.
+- **MIRI:** a faint electronic signal (390 Hz) is left in now, and at the next full rerun as decided. Removing it is under consideration.
+- **NIRCam:** on some planets the shorter-wavelength spectrum jumps at 2.89 or 3.39 um, where two of the detector's amplifiers meet. The cause is not known. Stating it as
+  a caveat is proposed, and a test from raw data is possible.
 
-The long file says [what is left out](extensive_methods.md#changes-and-data-left-out) (MIRI past 10 um, NIRSpec PRISM, one WASP-107b detector) and how
+The long file says [what is left out](extensive_methods.md#changes-and-data-left-out) (MIRI past 10 um, NIRSpec PRISM, one WASP-107b detector and that planet's NIRISS spectrum) and how
 [the fit input is built](extensive_methods.md#building-the-fit-input).
 
 ## Atmospheric model and retrieval
@@ -217,7 +222,8 @@ Detail: [Stellar UV](extensive_methods.md#stellar-uv).
 - Typical spots move S/O by at most 0.1 sigma on nine planets and 0.16 on GJ 3470b. HD 189733b's C/O moves by -0.4 to +0.7 sigma.
 - No paper on the 13 planets that pass the cuts prefers spots, but 8 never tested for them.
 - **WASP-107b may need a spot term.** Its NIRISS paper prefers spots at 5.2 sigma, and finds about 40 times too much water without them
-  (Krishnamurthy et al. 2026).
+  (Krishnamurthy et al. 2026). That spectrum is left out of our next fit, so the 5.2 sigma no longer rests on data we fit. The caveat stays, since the same star
+  is behind the other spectra.
 
 Detail: [Starspots](extensive_methods.md#starspots).
 
@@ -266,7 +272,9 @@ The numbers and sources behind each point are in [the same section of the long f
 
 **Single planets**
 
-- WASP-107b fails the spot rule, so its O/H may be too high. GJ 3470b breaks the star, mass and temperature cuts.
+- WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts.
+- HAT-P-1b: the first readings of NIRSpec's bluer detector give deeper transits than the last ones, there and on WASP-107b, the two planets tested. We keep all readings and correct nothing. If
+  half of the effect were real and corrected, HAT-P-1b's S/O would drop by about 0.6 sigma [M].
 - TOI-1130b was observed in three exposures: before, during and after the transit. An offset between them of up to about 30 ppm (60 ppm on NRS1) cannot be told from
   the transit depth. We fit no step (decided).
 - HAT-P-26 may have a companion star (Piskorz et al. 2015, unconfirmed), which would dilute the depths near 4 um. Like every paper on the planet, we do not correct for it.
