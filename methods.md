@@ -227,7 +227,7 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
 - Every choice made for one visit either follows that visit's paper, has a traced cause, or fixes a clear error
   in the published record that is the source of a disagreement (decided by the maintainer). Every visit in use
   that fails a check has its reason in `data/inhouse_reductions/accepted_comparisons.csv` (decided); HAT-P-1b NRS2 has
-  no traced cause yet.
+  no traced cause.
 - MIRI LRS is compared inside 5.0 to 10.0 um only, the range that enters a fit, with the same four checks as
   every mode. Its known answer is the WASP-39b record of Powell et al. 2024, the reduction with the drop past
   10 um; WASP-39b MIRI passes all four against it.

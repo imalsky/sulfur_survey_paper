@@ -3302,7 +3302,14 @@ shown to be ours.
   - Not ours: a flat transit injected into the raw ramps comes back flat (step +2.4 +- 1.6 ppm with every row
     dimmed, -1.5 +- 1.5 with the off-trace level held and unbiased rounding). Rounding the injected ramps to the nearest
     integer makes a false step of +49 ppm: an injection into raw ramps needs dithered rounding.
-  - Cause not found. Missing: their Eureka! control files, Stage 4 light curves and Stage 5 fits.
+  - Every public setting and version scored against their products [M, `records/reduction_checks/paper_differences/hatp1b_nrs2/public_settings/`]: 16
+    Stage 3 variants, Eureka! 1.1.2, 1.3 and 1.4, both CRDS contexts and the optimizer's windows. None makes the step (their minus ours stays at -39 to
+    -51 ppm) or their white light. The setting that brings our light curves closest to theirs, the extraction clip at 5 (ours 60), moves the
+    step by -0.5 +- 4.9. Their stated flat step makes stock Stage 3 unusable, so their curves did not come from it.
+  - Their NRS2 white light curve (Fig. 1, which gives Table A1's depth) is 114 +- 30 ppm shallower than ours under the same model; NRS1 agrees (-4 +- 4).
+    Their own products differ on NRS2 too: the mean of their morning and evening limb spectra sits 108 ppm below their table, against +4 on
+    NRS1. The limb fit is another model, so this is not shown to be an error. No column, row or weighting of ours gives their white depth.
+  - Cause not found, and nothing public is left to test. Missing: their Eureka! control files, the version they ran, Stage 4 light curves and Stage 5 fits.
 - **MIRI sky light under the trace** (our own error, CONFIRMED by an independent check from the raw files) [M,
   `records/reduction_checks/miri_sky_shape/`: `first/`, `check/`]. On 28 usable blank-sky LRS exposures the sky under the
   trace is brighter than the mean of our two side columns, by 0.77-1.11 % of the sky in long ramps. The side-column

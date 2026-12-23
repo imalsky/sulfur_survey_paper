@@ -1,0 +1,179 @@
+## Round 5: the published white light curve (independent review's claim; r9/wl_compare.py)
+
+Predictions, written before scoring [I]: (a) the figure-minus-production white depth reproduces the review's
+-114 +- 31 ppm within about 20 ppm on NRS2, and is near 0 on NRS1. (b) The NRS2 white-depth difference is the
+same size as the unexplained -105.6 ppm NRS2 offset of the published spectrum, so both come from one cause.
+(c) No replica on disk comes within 25 ppm of the figure's white depth, because none reproduced the step.
+
+Disk note [M]: home quota had 20-22 GB free (floor 25) from use outside this item (this item holds 9.9 GB). hp1-win
+was stopped before it started its Stage 1. The window test instead reuses the v1.3 run's Stage 2 (hard links,
+hp1_winS2/, no new space) with Eureka! 1.4 Stage 3-4 only (about 0.5 GB), after deleting 0.38 GB of this item's
+injection Stage 3 intermediates (their Stage 4 products kept): net change in this item's footprint about +0.1 GB.
+
+Window test prediction [I]: theirs_norep_win minus theirs_norep moves the white depth by under 15 ppm and the step
+by under 10 ppm (the extra rows 0 and 30-31 lie in the background region; the cut columns 2029-2040 are past the
+last published bin).
+
+### Round 5 results so far [M]
+
+- Claim 1 confirmed (r9/wl_compare_nrs{1,2}.log). Same matched integrations, our orbit, production white LD, c0 + c1 t:
+  figure minus ours white depth NRS2 -114.2 +- 30.3 ppm (13764.1 against 13878.3; paired block bootstrap 200 x 40),
+  NRS1 -4.1 +- 3.7. Without integrations 560-601 of the figure series: -91.3 +- 18.7 (n 1276). Prediction (a) met.
+- The figure is the curve behind Table A1 on NRS2: refitted with Table A1's model (their orbit, u 0.143/0.073 fixed,
+  c0 + c1 t), the figure gives rp 0.117684 against the table's 0.117682 (r9/tableA1_check.py). Ours under the same
+  model: 0.118170; difference -114.7 ppm, the same as under our model, so the gap does not depend on the fit model.
+  NRS1: the figure under Table A1's model gives 0.117888 against the table's 0.117651 (56 ppm): their NRS1 fit has a
+  term the paper does not state, but figure and ours agree there under any common model (-4.1 ppm).
+- Prediction (b): the white offset (-114 +- 30) matches the unexplained -105.6 ppm NRS2 spectral offset: [I] one cause.
+- Where in time (r9/wl_ratio_nrs2_prod.csv, 20-integration bins, ratio fig/ours over its out-of-transit trend): a
+  depth-difference shape (+115 ppm in transit) fits with chi2/n 1.10. On top, a bump of +200 to +350 ppm from 0.684 to
+  0.697 d (our integrations about 536-600, late ingress to second contact). The bump is in their curve: own-model
+  residuals there are fig +131, +132, +224, +177 ppm against ours -12, -37, -32, +1 (r9/own_resid.py); their Fig. 1
+  residual panel is positive there too (+0.4 to +0.84 sigma per bin mean). It is not at a segment boundary (446/892).
+  Our data have no counterpart: no column of our Stage 3 changes its share of the white flux in that window by more
+  than 2.6 ppm of white (r9/col_bump.csv), and our sky level and trace position are flat there.
+- Which weighting reproduces their white (r9/weights_fit.log)? Non-negative free weights on our 65 bin light curves
+  reach a white depth of 13848.6 at best (needed 13764.1): no wavelength weighting does it. Rows cannot change a
+  column's depth (the transit is achromatic along a column) except through an additive term. Our white plus an
+  additive b = 0.85% of the white flux (338 e per column per integration) reproduces the depth (13759.0) and lowers
+  the rms against the figure from 153.9 to 145.6 ppm. Our measured sky is -1.7 e per pixel (about -15 e per column
+  over the aperture): b is about 20 times its size.
+- Units (r9/units_check.log): Stage 4 bin flux is the mean of its Stage 3 columns, e per column per integration. A
+  constant additive b gives the -51 ppm step at 152 e per column, the -105.6 mean offset at 249, the white offset at
+  330. One constant b cannot give all three: at 249-330 it predicts a step of -84 to -110 ppm against -51 +- 12.5.
+- Every reduction variant on disk against the figure (r9/wl_compare_nrs2.log): white depths 13871-13891, so figure
+  minus variant -109.6 to -126.8 (each +- 25-34). None reaches 25 ppm. Prediction (c) met. Residual correlation with
+  the figure: production 0.683; our S3 with their S1 0.715; their S3 (with our repairs) 0.779; their S3 stock
+  (norep) 0.828, with their S4 0.833; their bg_hw 3/4 lower (0.762/0.768); spec_hw 3 alone 0.688; expand_mask 6/10,
+  bias None, hybrid flat 0.68-0.70. Their S3 settings with stock Eureka! move the noise towards theirs (0.68 -> 0.83)
+  and leave the white depth where it was (13877).
+- Step against published for the same variants: published minus variant = -51.0 - (variant - production step) from
+  logs/boot_summary.log; the full stock replica (theirs_norep S4 ours) -45.2 +- 15, its S4 theirs -39.4 +- 16. None
+  is under 10.
+- Correction to prediction (b): the -105.6 ppm is their limb mean minus their table, not the table minus ours.
+  Offsets on NRS2 (r9/offsets.log; flux-weighted with our per-bin flux): table - ours -5.5 (plain mean -14.7);
+  limb mean - ours -113.8; limb mean - table -108.5; white figure - ours -114.2 +- 30.3. NRS1: table - ours +24.3,
+  limb mean - ours +27.3, white -4.1. So on NRS2 their white curve and their limb fit agree with each other (-114)
+  and their table is the outlier, about 108 ppm deeper than both, at the level of our reduction. Our own products are
+  self-consistent: white 13878.3, flux-weighted spectroscopic 13877.7. The step is in both their spectroscopic
+  products (table -51.0 +- 12.5, limb mean -48.9 +- 12.7 against ours); the level offset is in the white and limb
+  products only. [I] The -114 white offset is therefore not shown to be the step's cause: it is a second NRS2
+  discrepancy, between two of their own products as well as against ours. Under Table A1's model their figure
+  reproduces their white rp, and their table's flux-weighted depth (13872.2) sits 22 ppm above it, while the same
+  model puts our white at 13964.3: the table's level matches their white only through a model term the text
+  does not give (their table fit uses MPS2-centred LD priors, their white fit free u1 0.143 +- 0.042, u2 0.073).
+- Timing: with t0 free (r9/t0free.log) the figure's NRS2 mid-transit is +10.0 +- 2.1 s from our orbit, ours +0.3 +-
+  1.9; NRS1 +0.5 and -0.2. The +10 s is the ingress bump and the egress deficit absorbed by t0 (late ingress +130 to
+  +240 ppm, early ingress near 0, egress -30 to -130), not a uniform time shift: their time stamps match ours to
+  under 2.6 s at every point, and the residual correlation peaks at lag 0 in every out-of-transit chunk
+  (r9/lagcorr_nrs2.log). In ingress and egress chunks the point-to-point correlation is near zero at every lag on
+  both detectors (NRS1 too, where depths agree): [I] there the steep model dominates the residuals, so the lag test
+  is not informative inside ingress and egress.
+- Raw ramps (r9/raw_jumps.csv, seg002, jumps over 200 DN): no shower or snowball on the trace rows in integrations
+  536-600 (aperture hits 20-24 per integration, as elsewhere); outside the aperture rows a modest excess at 566-585
+  (225k summed DN against about 145k typical), the opposite sign to the bump if left in a background estimate.
+- Version run v1.3 (Eureka! v1.3 with jwst 1.18.0 for Stages 1-3 with their S1/S3 control values, no repairs, CRDS
+  jwst_1535; Stage 4 by Eureka! 1.4 with our S4) minus the 1.4 stock replica (theirs_norep_noflat_ours): slope +0.3 +- 0.6
+  ppm/um, step +0.8 +- 0.8, mean +0.5 +- 0.4 (logs/boot_summary.log, r8_v13_minus_v14replica). Against the figure:
+  white -113.1 +- 26.5, residual corr 0.828, the same as the 1.4 replica. Prediction (under 10 ppm) met: the Eureka!
+  release (v1.3 against 1.4) changes nothing.
+- Version run 1.1.2 (optimizer commit 32dc338e4c, jwst 1.18.0, CRDS jwst_1364) failed in Stage 1 ramp fitting: that
+  Eureka! commit calls jwst.lib.reffile_utils.get_subarray_data, which jwst has up to 1.17.1 and not in 1.18.0-1.20.0
+  (checked in the jwst git tags). The combination the HATS-75 b paper names (prototype optimizer for v1.1.2 with jwst
+  1.18.0) cannot run with this commit; the authors' prototype must be another commit. jwst 1.17.1 (stcal 1.11.1,
+  stdatamodels 2.2.0) is now installed in that environment for a rerun at jwst_1364 with and without the flat; it is
+  held while home free space is under the 25 GB floor (22 GB at the time of writing).
+- Window test (the optimizer's NRS2 windows ywindow [0, 32], xwindow [5, 2028] against ours [1, 30], [5, 2040]; their
+  S3 values, stock Eureka! 1.4 Stage 3, our S4, on the v1.3 run's Stage 2): win minus no-win slope -1.8 +- 4.3
+  ppm/um, step -3.8 +- 4.4, mean -1.9 +- 1.6 (r8_win_minus_norep). White against the figure -111.6 +- 30.9 (no-win
+  -113.1 +- 26.5), residual corr 0.828 in both. Prediction met: the windows do nothing.
+- One-key Stage 3 scan by residual correlation with the figure (r9/run_scan.sh, white from Stage 3 optspec summed over
+  the published bins, r9/s3white.py; on this Stage 2 the sum gives 0.691 for production, flux_white 0.683): end points
+  on the scan's Stage 2: their S3 stock 0.835 (white -114.5), our S3 stock 0.720 (-115.9). Leave-one-out from theirs
+  and add-one to ours: running (hp1-scan, hp1-scan2).
+- Version run 1.1.2 relaunched (hp1-v112b): optimizer commit 32dc338e4c with jwst 1.17.1, CRDS jwst_1364, their S1,
+  Stage 2 with and without flat + photom, their S3 stock, our S4. Prediction: noflat minus the 1.4 replica under 10
+  ppm in step; flat minus noflat under 5 ppm in step and under 10 ppm in white depth.
+- Search, completed items [M]: journal data page (iopscience .../aea90a/data) hosts only Figure 2's data
+  (ajaea90af2.tar.gz, the three G395H spectra; the same table as dbf2.txt) and Tables 1-2 as ASCII; no data behind
+  Fig. 1 (white light curves), Fig. A3 (limb spectra) or any light curves. GitHub: guangweifu/Tswift_v1_archive (7
+  files, last push 2026-02-13) is the Tswift code; its only program-5924 path is the NIRISS visit 4
+  (jw05924004001_04102, step_1_get_frame.py), nothing for visit 8 G395H. sagnickm/FIREFLy (4 files, 2026-02-12) is code
+  only. GitHub repository search "HAT-P-1b": only nespinoza/hat-p-1-jwst-notebook (2020 simulations). None holds
+  their Eureka! control files, Stage 4 light curves or Stage 5 fits.
+- The 1.1.2 relaunch first failed in CRDS (crds 13.0.2 imports stdatamodels.exceptions, absent from stdatamodels
+  2.2.0); crds 12.1.4 installed (r8/env/freeze_112b.txt: Eureka! 1.1.2.dev226+g32dc338e4, jwst 1.17.1, crds 12.1.4,
+  stcal 1.11.1, stdatamodels 2.2.0). The run waits for home free space of 27 GB (hp1-v112d; r9/wait_v112.sh).
+- Add-one scan (one of their S3 values on our S3, stock; residual corr with the figure; base our S3 0.720, their S3
+  0.835): p7thresh 5 0.770 (+0.050); p3thresh 3 0.722; bg_thresh [3,3], median_thresh 3, window_len 3 0.720 (no
+  change); spec_hw 3 0.711; expand 5 0.704. White depth for all: 13875.4-13883.8 (figure minus variant -111.3 to
+  -119.8). Leave-one-out from their S3: bg_thresh 0.834, p3thresh 0.835 (no loss); the rest running. [I] p7thresh
+  (the optimal-extraction outlier threshold, 5 theirs, 60 ours) carries most of the single-key gain; the rest of the
+  gain (0.770 -> 0.835) needs combinations (p7thresh with spec_hw or expand).
+- Memory: hp1-scan was killed by the OOM killer at its 10 GB runtime cap during loo_median_thresh (lowered from 16 GB
+  to make room for the 1.1.2 run, whose jwst 1.17.1 jump step peaks at 32.6 GB; it was OOM-killed at 28 GB once).
+  Caps now: 1.1.2 run 36 GB, scan 24 GB, the remaining leave-one-out variants chained after it (hp1-scan4).
+- Leave-one-out from their S3 (residual corr; their S3 0.835): p7thresh back to 60 0.699 (-0.136, below our own S3's
+  0.720); expand back to 1 0.798 (-0.037); spec_hw back to 4 0.827 (-0.008); bg_thresh, p3thresh 0.834-0.835
+  (none). median_thresh, window_len: running. [M] p7thresh 5 is the setting that matches their noise: alone it
+  gives +0.050, and without it the rest of their S3 is worse than ours. White depth: with p7thresh 5 13875.4 (our
+  S3) and 13878.6 (theirs); without 13879.9 and 13883.4: p7thresh moves the white depth by 4-5 ppm, not 114.
+- Winner scored once (our S3 + p7thresh 5 against our S3, both stock, same Stage 2, our S4; hp1_p7): running.
+  Prediction: step change under 10 ppm, white under 10 ppm.
+- Winner scored once (hp1_p7; same Stage 2, our S3 stock with and without p7thresh 5, our S4): p7thresh 5 minus
+  ours slope +0.0 +- 6.4 ppm/um, step -0.5 +- 4.9, mean -0.6 +- 1.8 (r9_p7thresh5_minus_ours); white against the
+  figure -111.5 +- 30.5 (control -114.2 +- 32.3), residual corr 0.763 against 0.714. Prediction met. The setting that
+  makes our noise most like theirs moves neither the step nor the white depth.
+
+Scorecard against both targets (published minus variant; targets |white| < 25 ppm and |step| < 10 ppm; step from
+logs/boot_summary.log as -51.0 - (variant - production), error sqrt(12.5^2 + boot^2); white from r9/wl_compare_nrs2.log):
+
+| Variant | white (ppm) | step (ppm) | residual corr |
+| --- | --- | --- | --- |
+| production | -114.2 +- 30.3 | -51.0 +- 12.5 | 0.683 |
+| their S1 (Eureka! 1.4) | -114.4 +- 31.4 | -48.9 +- 13.9 | 0.715 |
+| their S1 + S3 (our repairs) | -115.8 +- 26.8 | -38.7 +- 16.1 | 0.779 |
+| their S1 + S3 + S4, no mask | -118.5 +- 28.9 | -38.5 +- 16.1 | 0.778 |
+| stock replica (their S1 + S3 stock, our S4) | -113.0 +- 25.6 | -45.2 +- 15.1 | 0.828 |
+| stock replica, their S4, no mask | -115.2 +- 29.2 | -39.4 +- 15.9 | 0.833 |
+| Eureka! v1.3 + jwst 1.18 (stock replica) | -113.1 +- 26.5 | -46.0 +- 15.1 | 0.828 |
+| optimizer windows (on v1.3 Stage 2) | -111.6 +- 30.9 | -42.2 +- 15.8 | 0.828 |
+| joint of the step-moving variants | -109.6 +- 33.3 | -50.2 +- 17.9 | 0.728 |
+| our S3 + p7thresh 5 | -111.5 +- 30.5 | -50.5 +- 13.4 | 0.763 |
+
+No variant meets either target. The white offset is flat across every variant (spread 9 ppm); the step moves by at
+most 12 ppm.
+- Version run 1.1.2 (optimizer commit, jwst 1.17.1, CRDS jwst_1364, their S1 and S3 stock, our S4), noflat minus
+  the 1.4 stock replica: slope +1.7 +- 1.2 ppm/um, step +1.7 +- 0.9, mean +0.7 +- 0.4
+  (r9_v112noflat_minus_v14replica); white against the figure -115.2 +- 26.2, residual corr 0.824. Prediction met.
+  Reference files at jwst_1364 against jwst_1535 (Stage 1-2 logs): the same dark 0470, gain 0027, linearity 0023,
+  readnoise 0048, saturation 0029, superbias 0474; only the bad-pixel mask differs (0080 against 0097), and 1535 adds
+  the SIRS kernel (sirskernel_0001) that jwst 1.18+ refpix reads. With the flat: dflat 0002, fflat 0159, sflat 0145,
+  area 0059, photom 0014.
+- hp1-scan6 OOM-killed at 12 GB in loo_window_len (expand 5 with window_len 20); rerun at 28 GB (hp1-scan7).
+- Version run 1.1.2 with their stated flat + photom (Stage 2 at jwst 1.17.1, CRDS jwst_1364; dflat 0002, fflat 0159,
+  sflat 0145): Stage 3 MAD 179987 ppm against 6865 without the flat; 13.5% of the Stage 4 bin-integrations are NaN
+  (0.02% without); flat minus noflat step -3223 +- 1111 ppm, white -1684 +- 1348 against the figure, residual corr
+  -0.04. The flat-fielded product is NaN off the trace (as at jwst 2.0.1, round 2) and their stated Stage 3
+  background fit breaks on it. [I] Their published light curves (white MAD 189 ppm) were not made from this flat
+  path with stock Eureka!; the flat they state cannot be tested end to end without code they do not publish.
+- Leave-one-out, last two: median_thresh back to 5 0.835, window_len back to 20 0.835 (no change). Full scan
+  (r9/white/, r9/wl_compare_nrs2.log): the noise match to their figure is set by p7thresh 5 (and expand 5, spec_hw 3
+  with it); bg_thresh, p3thresh, median_thresh, window_len do nothing. No scanned setting moves the white depth by
+  more than 9 ppm.
+
+## Round 5 verdict
+
+[M] Their NRS2 white light curve is 114 +- 30 ppm shallower than ours under any common model (NRS1: -4 +- 4), and it is
+the curve behind their Table A1. Their limb fit agrees with it (-114 flux-weighted); their table does not (-5.5): on
+NRS2 two of their own products disagree by about 108 ppm, and the table is the one at our level. Every public setting,
+the Eureka! releases v1.3 and the optimizer's 1.1.2 commit (jwst 1.18.0 and 1.17.1, CRDS 1535 and 1364), and the
+optimizer's windows leave the white depth within 9 ppm and the step within 12 ppm of production; the noise
+fingerprint (residual correlation 0.68 -> 0.835) identifies their Stage 3 values, chiefly p7thresh 5, and that
+setting scores step -0.5 +- 4.9, white -2.7. Their stated flat breaks stock Stage 3 (MAD 18%). Not significant as a
+reduction cause: no tested setting, release or context reproduces either the white offset or the step. [I] What
+remains is in what they do not publish: the base control files (S1-S5_HATP1b.ecf), any non-stock code (the
+optimizer commit we found does not run with the jwst 1.18.0 the HATS-75 b paper names; which commit they ran is
+not public), and their Stage 4/5
+products. An additive 0.85% of the white flux (338 e per column) reproduces their white depth from ours, but one
+constant cannot also give the step and the table level, and our sky is 20 times smaller.
