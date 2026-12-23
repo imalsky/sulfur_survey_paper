@@ -585,11 +585,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     size their covers predict (+73 to +172 ppm). S/O is 4.4 [2.2, 8.8] x solar without spots, 3.6 [1.6, 7.5] with their covers
     (-0.40+-0.08 sigma) and 3.8 [2.0, 8.2] with a broad prior (-0.14+-0.03). With typical spots only 2 effective rows are left: C/O and
     Tirr may move by 1-2 sigma. New samples around the spotted solution are being drawn (`pmc.py`).
-  - **WASP-107b: a star term is needed** [I]. Krishnamurthy et al. 2026 find a cover of 4.7 % at 980 K below the photosphere, 5.2 sigma, on the
+  - **WASP-107b: a star term may be needed** [I]; stated as a caveat, not fitted (next entries). Krishnamurthy et al. 2026 find a cover of 4.7 % at 980 K below the photosphere, 5.2 sigma, on the
     NIRISS visit we fit. No row of our stopped run, which was still searching, fits the corrected spectra (best chi-square 704 for 178
     bins). Those rows were drawn with no spots in the model, yet the best chi-square falls by 101 with that cover and temperature on
     every visit. The rows do not tell spots from bright regions: 4.3 % at 3125 K gains 114, 12 % at 4525 K (100 K above the star) 92 and
-    4.3 % at 4825 K 104. So the case rests on the paper. The rows are too few for a posterior with a star term. Part of the misfit left is the
+    4.3 % at 4825 K 104. The paper finds that adding faculae is disfavoured (delta ln Z -5.55). So the case rests on the paper. The rows are too few for a posterior with a star term. Part of the misfit left is the
     helium line (next entry) and a dip at 2-2.4 um that the paper also sees and calls possibly instrumental.
   - **WASP-39b (run unfinished): no spot term needed.** The host is quiet (0.06 % rms in NGTS, Ahrer et al. 2023). With its own cover S/O
     moves by -0.22+-0.05, C/O by +0.17 and O/H by +0.25 sigma. The spots typical of its
@@ -616,15 +616,16 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     159 bins to 153.7 for 158) [M, `correct.py`]. The six specs lose the bin when the builder rebuilds them on their new spectra.
 - **Faculae and the spot prior, on the samples of the table above.**
   - Faculae with the spots are disfavoured on GJ 3470b (ln B -3.6), WASP-39b (-4.3) and HD 189733b (-23).
-- **A star term for every planet: recommendation, not decided.** No term in all 15, and no change to the reductions.
+- **A star term: decided by the maintainer.** No term in any fit, and no change to the reductions. A second fit with one for WASP-107b
+  alone was proposed and not adopted: it would treat one planet unlike the other 14. The docs and the paper state that WASP-107b may
+  need one (`extensive_methods.md` "Starspots").
   - Reductions: spot crossings are already masked in five light curves, and every other visit is screened. Unocculted
     spots leave no mark in a light curve.
   - No term, the size stated in the paper: WASP-15b, HAT-P-30b, NGTS-2b, WASP-166b, HD 209458b, TOI-1130b, HAT-P-26b,
     WASP-96b and HAT-P-1b (S/O within 0.1 sigma, C/O and O/H within about 0.3), GJ 3470b (S/O +0.16), WASP-39b (0.25), HAT-P-12b
     (S/O 0.1, C/O 0.9) and WASP-80b (typical spots: S/O +0.01, C/O +0.36, O/H -0.03, ln B -2.6; its paper: "virtually no impact").
-  - A second fit with a star term beside the main one: WASP-107b (needed, above). HD 189733b only if its C/O or temperature is to be
-    quoted, or if the new samples do not settle them.
-  - Cost: about 16-27 GPU-hours a fit [E, from the main runs]. The spec keys exist (`stellar_contamination`).
+  - Caveat stated instead: WASP-107b (above), and HD 189733b's C/O and temperature unless the new samples settle them.
+  - If it is taken up again: about 16-27 GPU-hours a fit [E, from the main runs]. The spec keys exist (`stellar_contamination`).
   - Published practice: no JWST population study fits a spot term. Single-planet papers that tested one on our sample found
     no need for it on HAT-P-26b, HAT-P-30b, WASP-80b and GJ 3470b (`extensive_methods.md` "Starspots").
 - **Another stellar UV spectrum on the posteriors.** 1056 rows per planet (5982 on HD 209458b, 13002 on WASP-39b) solved
@@ -754,8 +755,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
-  - The old WASP-107b run was stopped; the new one waits for the acceptance of its MIRI and SOSS spectra, the choice of UV
-    cross sections and the choice of a star term. Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
+  - The old WASP-107b run was stopped; the new one waits for the acceptance of its MIRI and SOSS spectra and the choice of UV
+    cross sections. It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
     eight worst of the MIRI channel with or without a star term, so it does not cause the misfit [M, `resid.py`].
   - Leaving that bin out changes the shifts of HD 209458b, WASP-39b and WASP-80b by at most 0.06 sigma and their best chi-square by at
     most 0.8 [M, `verdict.py`]. It stays in.
@@ -4378,8 +4379,8 @@ Both say the inputs are ready and the run is not, until the items below are clos
   errors of the 13: WASP-39b 10.7 %, HAT-P-26b 11.9 %, NGTS-2b 16.9 %, the other ten 1.3 to 6.3 % [M,
   `records/planet_parameters/mass_most_precise.csv`].
 - 1000 to 2000 live points are enough for nautilus. SETTLED: 1000.
-- Test the effect of spots in the retrievals. Open again: being tested ("Starspots and stellar UV"). Planets whose own JWST analysis prefers
-  spots are dropped instead (`methods.md` "Starspots").
+- Test the effect of spots in the retrievals. Done by reweighting; no fit has a spot term ("Starspots and stellar UV"). Planets whose own
+  JWST analysis prefers spots are dropped, but for WASP-107b, which carries a caveat (`methods.md` "Starspots").
 - Doubt about the stellar UV rule as a whole. SETTLED: the rule stays as it is (decided by the maintainer).
   The reviewer later named two options: the MUSCLES spectrum where the host has one and the nearest MUSCLES
   star where it has none, which is the survey's rule (`methods.md` "Stellar UV"); or that spectrum with a

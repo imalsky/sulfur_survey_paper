@@ -152,7 +152,7 @@
 
 - The rule: `methods.md` "Sample"; why SO2 and not H2S: `notes.md` "Sample selection".
 - WASP-107b: SO2 at 9 sigma in MIRI LRS (Dyrek et al. 2024), also in Welbanks et al. 2024 and Sing et al. 2024.
-  It fails the spot rule at 5.2 sigma. Visits used: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W 1185/9,
+  It fails the spot rule at 5.2 sigma and may need a spot term, which our fit does not have ("Starspots"). Visits used: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W 1185/9,
   MIRI LRS 1280/1 (Dyrek et al.) and NIRISS SOSS 1201/8. G395M 1201/502 is an eclipse and is not used. Sing et al.
   2024 infer Kzz = 10^11.6 +- 0.1, inside the prior.
 - GJ 3470b: SO2 near 4.1 um from NIRCam (Beatty et al. 2024). 11.1 +- 0.9 Earth masses (0.035 MJ), host 3650
@@ -1554,7 +1554,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
 
 ## Starspots
 
-- The main fit has no spot term and no cloud fraction.
+- No fit has a spot term or a cloud fraction, and no planet gets a second fit with a spot term (decided by the maintainer: one
+  model for all 15).
   - The free offsets absorb the grey part of an unocculted-spot signal.
   - No JWST population study fits one either (Dubey et al. 2026; Ahrer et al. 2026) [M].
 - A sensitivity test stands beside the spot-free fit: each posterior is reweighted to the spots and faculae typical of the
@@ -1564,14 +1565,27 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - On the exposed planets S/O moves by at most 0.4 sigma (HD 189733b with its paper's covers), 0.22 (WASP-39b) and 0.1
     (HAT-P-12b), but C/O by up to 0.9 on HAT-P-12b and perhaps 1-2 on HD 189733b (`notes.md`, the same section). On
     WASP-80b S/O does not move and C/O moves by 0.36.
-  - WASP-107b needs a second fit with a spot term (recommended, not decided). HD 189733b's is open.
+  - It cannot be made for WASP-107b: too few rows of its stopped run fit the corrected spectra. HD 189733b's C/O and temperature
+    are open.
   - An outside review had advised such a test beside a spot-free main fit, and against one spot parameter in every main fit:
     the G395-only planets cannot constrain it, the 1.02 um blue cut removes most of the leverage, and the prior would set
     the answer (`notes.md` "Outside reviews").
   - The drop rule below is unchanged: a planet whose own paper prefers spots does not return on this test.
+- **Caveat: WASP-107b may need a spot term.** It is the one planet of the sample whose own paper prefers unocculted
+  spots in a model comparison.
+  - Krishnamurthy et al. 2026 (arXiv:2505.20588, section 1) fit the NIRISS visit we fit: "ΔlnZ=11.62 in favor of the model with
+    heterogeneity, or 5.2σ". Without it "the water abundance is overestimated by about a factor of 40", because the muted water
+    bands and the blueward slope "are fitted with a haze slope and a higher-metallicity atmosphere". Adding faculae is
+    "strongly disfavored (ΔlnZ=−5.55)" (section 2.6.1).
+  - So our O/H for WASP-107b may be too high, and its cloud slope too steep [I]. The factor of 40 is for NIRISS alone. Its size in our
+    fit, which adds NIRSpec, NIRCam and MIRI, is not known, nor is the effect on S/O and C/O.
+  - Our stopped run's rows also fit better with a star term, but as well with bright regions as with dark ones (`notes.md`
+    "Starspots and stellar UV").
+  - The planet stays in by the sulfur rule. The paper states this caveat wherever it quotes a WASP-107b abundance, and gives every
+    result with and without the planet.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more on the data
   we fit.
-- Three planets are out by this rule:
+- Three planets fail this rule. Two are out, and WASP-107b is back in by the sulfur rule:
   - WASP-107b (5.2 sigma; confirmed on recheck, with a log-evidence difference of 11.62 for NIRISS alone,
     arXiv:2505.20588);
   - WASP-52b (ln B 5.7, 3.8 sigma on G395H);
@@ -1630,8 +1644,10 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - HD 189733b stays in, with the crossing masked and the -20 ppm shift stated. Its S/O is the most exposed to
     spots in the sample.
 - Proposed wording for the paper: "We fit no stellar-contamination term; a planet is excluded when its own JWST
-  analysis prefers unocculted spots or faculae at 3 sigma or more on the data we fit (WASP-107b, WASP-52b,
-  HAT-P-18b). For the remaining hosts, a spot signal at the Rackham et al. (2019) coverage for the spectral type,
+  analysis prefers unocculted spots or faculae at 3 sigma or more on the data we fit (WASP-52b, HAT-P-18b).
+  WASP-107b fails this rule and is kept for its SO2 detection. Its NIRISS spectrum prefers unocculted spots at 5.2 sigma,
+  and leaving them out raised the water abundance by about a factor of 40 (Krishnamurthy et al. 2026), so a spot term may be
+  needed for this planet and our metallicity for it may be too high. For the remaining hosts, a spot signal at the Rackham et al. (2019) coverage for the spectral type,
   computed with PHOENIX spectra and one free constant per instrument group, shifts the 4.0-4.1 um SO2 band by
   under half its band-mean error."
 
@@ -1772,6 +1788,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - S/O may be only a limit for the three planets above 1500 K: HAT-P-30b, NGTS-2b and WASP-15b. In the finished runs it
   is a limit on WASP-15b (below 3.3 x solar, 95 %) and WASP-166b (below 0.43), and unconstrained on TOI-1130b.
 - Kzz is constant with height. A profile that varies with pressure is not tested.
+- WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots").
 - The HD 189733b H2S band can shift by -20 ppm at typical spot coverage [E]. The paper names the planets whose
   papers never tested for unocculted spots ("Starspots").
 - A free offset per group absorbs a constant difference between modes only.
@@ -1786,7 +1803,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - These choices are settled:
   - the sampled mass, with the published error as its prior;
   - no error inflation in the retrieval;
-  - no cloud fraction (a spot term: "Starspots");
+  - no cloud fraction and no spot term, with a caveat on WASP-107b ("Starspots");
   - solar reference abundances;
   - one reduction framework (a second one is not planned for now);
   - the Guillot profile;

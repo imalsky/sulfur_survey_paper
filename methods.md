@@ -301,12 +301,12 @@ Detail: `extensive_methods.md`.
 
 ## Starspots
 
-- The main fit has no spot term; the free offsets absorb the grey part.
+- No fit has a spot term (decided); the free offsets absorb the grey part.
 - Typical spots move S/O by at most 0.1 sigma on nine planets and 0.16 on GJ 3470b (`extensive_methods.md`
-  "Starspots"). WASP-107b needs a second fit; HD 189733b is open.
-- A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
-- No paper on the 13 planets that pass the cuts shows this, but 8 never tested for it.
-  WASP-107b is in by the sulfur rule despite one: unmodelled spots are its main limitation.
+  "Starspots"). HD 189733b's C/O is open.
+- No paper on the 13 planets that pass the spot rule ("Cuts") prefers spots, but 8 never tested for them.
+- Caveat: WASP-107b, in by the sulfur rule, may need a spot term. Its NIRISS paper finds spots at 5.2 sigma, and
+  about 40 times too much water without them (Krishnamurthy et al. 2026).
 
 ## Reporting
 
@@ -333,8 +333,8 @@ Detail: `extensive_methods.md`.
   metallicity limit, about 7 x solar at 800-1000 K and about 21 x at 1650 K [E, read from their figure].
 - The UV proxies are matched in Teff and ignore activity. WASP-107 is active. GJ 3470b's is GJ 15A, whose
   file has a likely artefact (S/O 0.2 sigma).
-- WASP-107b fails the spot rule and GJ 3470b breaks the host, mass and temperature cuts; both are in by the
-  sulfur rule, and every result is given with and without them.
+- WASP-107b fails the spot rule and may need a spot term, so its O/H may be too high. GJ 3470b breaks the host, mass
+  and temperature cuts. Every result is given with and without both.
 - TOI-1130b's three exposures are the baseline before, the transit and the baseline after. An offset between
   them of up to about 30 ppm (60 ppm on NRS1) cannot be told from depth; no step is fitted (decided).
 - The chemistry is gas-phase and holds no graphite. At a bulk C/O of 1.2, equilibrium with graphite keeps the gas
