@@ -3719,20 +3719,28 @@ shown to be ours.
   and lower by 147 ppm at 3.5 um (errors 35 ppm). The published spectra (Welbanks et al. 2024; Sing et al. 2024) disagree more, 74.9 for 8 with the same shape, so our reduction does not
   make it. WASP-39b, the only other planet with this overlap, agrees (10.4 for 8) [M, `records/reduction_checks/mode_and_detector_agreement/mode_overlap.log`]. The fit keeps NRS1 there and cuts
   F322W2, so it does not see the conflict. Cause not proven; what is known [M, same folder, `amplifier_steps.log`, `nrs1_readings_and_aperture.log`, `nircam_unlit_rows.log`]:
-  - Best lead: NIRCam's amplifiers. F322W2 minus NRS1 is a constant with two steps, +123 +- 40 ppm at 2.893 um and -146 +- 30 ppm at 3.391 um, where the amplifiers meet (columns 512 and 1024): chi-square
-    67.0 for 30 falls to 40.1 for 28, and none of 351 other pairs of places fits better. Noise shared between bins is in the errors. Against it: the place was noticed in these data, not predicted, and the
-    mechanism is not known. Unlit rows of the same amplifiers make false steps of only 14-29 ppm, so electronic noise alone is too small.
-  - The NRS1 ramp (next entry) explains part at most: with NRS1 taken to low signal, chi-square 32.5 for 8 falls to 23.5, partly because the errors grow.
+  - Best lead: NIRCam's amplifiers, now seen on two planets. F322W2 minus NRS1 is a constant with two steps, +123 +- 40 ppm at 2.893 um and -146 +- 30 ppm at 3.391 um, where the amplifiers meet (columns 512 and 1024): chi-square
+    67.0 for 30 falls to 40.1 for 28, and none of 351 other pairs of places fits better. Noise shared between bins is in the errors. WASP-39b, looked at
+    afterwards at the same two places, agrees: +198 +- 70 and -57 +- 47 ppm, chi-square 32.7 for 30 falls to 24.3 for 28, and 3 of 406 other pairs fit better (`ramp_halves_and_flux.log`). Against it: the
+    mechanism is not known, and other planets' F322W2 shows no common fraction of the depth at these edges (script not kept). Unlit rows of the same amplifiers make false steps of only 14-29 ppm, so electronic noise alone is too small.
+  - The NRS1 ramp (next entry) is not needed: its flux line alone takes 67.0 for 30 to 57.0 for 29, but beside the two steps it fits 0.05 +- 0.43 of itself and gains nothing (40.1) [M, `ramp_halves_and_flux.log`].
   - Not the cause: the NRS1 aperture (next entry); refits with one orbit for both, the time stamps, the spot window kept or widened, a quadratic baseline or parts of the transit left out keep
     the shape (scripts not kept). Cool spots covering 4-5 % more of the star in the NIRCam visit would fit as well as the ramp does, but need an offset between the modes of about 600 ppm [E], so they are unlikely.
-- **NIRSpec NRS1: the depth depends on the part of the ramp used** [M, `records/reduction_checks/mode_and_detector_agreement/` (`nrs1_test_copy.py`, `nrs1_readings_and_aperture.log`)]. WASP-107b from raw data:
+- **NIRSpec G395H: the depth depends on the part of the ramp used** [M, `records/reduction_checks/mode_and_detector_agreement/` (`nrs1_test_copy.py`, `nrs1_readings_and_aperture.log`, `ramp_halves_and_flux.log`)]. WASP-107b from raw data:
   - Groups 1-10 give depths 168 +- 14 ppm (0.8 %) deeper than groups 11-20; all 20 lie halfway. The size over 2.8-3.7 um is 76-217 ppm (errors 36-43) and does not differ from a constant (13.6 for 8).
     If the loss grows in step with the charge, the depth at low signal is about 170 ppm above ours [I].
   - The half-width does not matter: 3, 6 and 8 move no 0.1 um step by more than 10 ppm, and 6 leaves the early-late difference at 164 +- 14. So 4 stays. This answers, for this visit, the caution of Alam et al. 2026
     (arXiv:2601.04255) "against using small (<5 pixel half-width) extraction apertures". They find NRS1 about 3 times further from linear than NRS2 on G395H.
   - Cause [I]: signal the linearity correction leaves, charge moving between pixels, or both. Gordon et al. 2026 (arXiv:2511.18196) note that jwst has no correction for NIRSpec. The raw-ramp injections cannot
     see it, because they undo and redo the same linearity polynomial. The brightest pixels reach about 42,000 DN on NRS1 and 21,000 on NRS2.
-  - Effect on the fits: a constant shift goes into the free offset between detectors; the effect of any change of shape on C/O, O/H and S/O is unknown. Not tested: NRS2, and any other planet.
+  - The same on HAT-P-1b: NRS1 +101 +- 18 ppm (0.7 %). NRS2 has no mean difference on either planet (-13 +- 21 and -18 +- 25 ppm) but a tilt: early is deeper at 3.9-4.1 um and shallower beyond 4.4 um.
+    One line fits all four sets: early minus late = 1.2 % of the depth x (column flux / 1e5 electrons per integration) - 0.8 %, chi-square 42.9 for 40 (a constant 150.9 for 41, in step with the flux 80.0 for 41).
+  - Which part of the ramp is right is not known. Adding the line (the depth at low signal) is ruled out on NRS2 by F444W of WASP-107b: the data want -0.03 +- 0.27 of it. On NRS1 F322W2 cannot tell:
+    0.87 +- 0.27 alone, 0.05 +- 0.43 with NIRCam's amplifier steps in the fit.
+  - Kept: all groups, no correction. No paper found corrects this, and the one independent test that can tell favours the full ramp.
+  - Effect if the line did hold on NRS1 (reweighting, `nrs1_flux_law_shifts.log`; a constant goes into the free offset): the 2.8 um end falls by up to 125 ppm against the rest. C/O, O/H and S/O move by at most
+    0.46 sigma on HAT-P-26b, HAT-P-30b, NGTS-2b, TOI-1130b, WASP-15b and WASP-96b. HAT-P-1b is the exception: S/O -0.63 and O/H +0.39 sigma with half the line; with all of it about -0.9 and +0.5,
+    but too few rows are left to trust that. Not tested: the ramp halves of any other planet, and G395M.
 - **WASP-96b G395H:** our depths sit +63.5 (NRS1) and +119.9 ppm (NRS2) above the paper's Eureka! spectrum (+69.6
   and +118.3 above its exoTEDRF spectrum), and the paper's own
   two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60). The 70 ppm offset of the NRS1
