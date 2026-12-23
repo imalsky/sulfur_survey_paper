@@ -1,0 +1,13 @@
+Written Tue Dec 22 10:16:04 PM PST 2026, before any run of the real CASCADe pipeline on this visit.
+Common: MAST rateints (jwst 3.0.0, default calibration), sky = row median of columns 12-19 and 52-59 per integration (Dyrek et al. 2024 Suppl. 1.1),
+ CASCADe-filtering 1.0.4 (notebook settings: banana kernel, sigma 4.5, acceptance 1e-5), trace: cubic, box of 8 px, CASCADe-spectroscopy 46f9845 (1.2.14),
+ shipped 0.2 um bin file, template defaults (deltapix 7, GCV, lam 1e-3..1e6, depth correction regularised), Stagger_2018 quadratic limb darkening by ExoTETHyS
+ and a = 0.037 au, i = 88.9 (Crouzet et al. 2025, same planet), t0 = our white light 2460103.0957120 BJD_TDB, wavelength map specwcs_0009 (0006 as alternative).
+F1 (PRIMARY, Dyrek et al. 2024: the group's latest published MIRI LRS transit): cut 1.3 h = 194 integrations; regressors time (order 1), FWHM, position.
+F2 (Crouzet et al. 2025, same planet, NIRSpec): as F1 with time order 2.
+F3 (Bouwman et al. 2023, MIRI commissioning): cut 30 min = 75 integrations; time order 2, position, no FWHM.
+Anything else is exploratory and is counted.
+Score: published - run depths in the published 25 bins 5-10 um: rms, median difference, weighted slope, chi2 with the published errors (offset removed; and offset+line removed).
+"Reproduces" = rms well under the published errors (median about 150 ppm).
+[22:30, before any result] The shipped 43-bin file crashes CASCADe on this visit (bins 12.6-13.0 hold no rows inside its region of interest: 41 vs 43 channels).
+  My storage copy is cut to the 39 bins of the published table, 4.6-12.4 um. No depth has been compared yet.

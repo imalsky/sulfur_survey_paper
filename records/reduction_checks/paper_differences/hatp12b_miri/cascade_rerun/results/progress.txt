@@ -1,0 +1,37 @@
+Tue Dec 22 09:58:31 PM PST 2026
+[A] Public recipe search: CASCADe git history: published grid (0.2 um bins to 12.4) exists only from commit f000187 (2024-09-04) => published run used v1.2.12+ or git master after that date.
+    Group's documented MIRI steps: Bouwman+23 (time order 2 + position; cut 30 min; box 8 px; row median of columns 10-17, 57-72), Dyrek+24 (time + FWHM + position; cut 1.3 h; box 8 px; cols 12-19, 52-59; RSCD 4 groups; own linearity + dark file), Crouzet+25 NIRSpec same planet (time order 2 + FWHM + position; a=0.037 au, i=88.9, t0 from TEATRO).
+    Visit is program 1281 obs 1 (6155 is the archive's table number). New independent data: HAT-P-12b MIRI LRS SLIT transit, program 6219 (the paper prints 6215) (2025-03-27), arXiv:2608.04110: not affected by the slitless sky nor the slitless settling.
+[B] KEY: CRDS specwcs_0009 (new LRS wavelength map, +180 nm at 5 um) became active 2024-08-16. CASCADe repo changed its MIRI grid 2024-09-04 (this grid = published grid) and its MIRI passband 2025-02-17 (blue edge moves 3.900 -> 4.063 um = the 0006->0009 map shift).
+    So the published spectrum probably sits on 0009 already, while our pinned reference assumes 0006 and moves its bins by up to 0.17 um. To be tested by the noise pattern.
+[C] MAP TEST (work/maptest.py, same light curves, only the rows per bin change): in all 6 cells the published spectrum follows the 0009 map better.
+    Production-like (optimal, ramp): chi2 about a line 49.1 -> 24.0 for 25 bins (published errors only), correlation of detrended spectra 0.57 -> 0.80; bluest bin -660 -> -180 ppm.
+    => our pinned pass-bar reference (0006 assumption) compares wrong rows blueward of ~7 um. The slope (+162 ppm/um with the ramp) stays.
+[D 22:50] Real CASCADe (master 46f9845) run end to end from MAST rateints, frozen settings, vs the published depths (25 bins 5-10 um, offset removed / offset+line removed):
+  F1 (primary, Dyrek+24 recipe) rms 171/131 ppm, median +131, slope +73 ppm/um, chi2 28.8/19.1
+  F2 (Crouzet+25 recipe)        rms 140/128, median +88, slope +37, chi2 20.2/17.7, r 0.93
+  F3 (Bouwman+23 recipe)        rms 186/187, median -71, slope +21, chi2 35.9/35.1
+  F1 on the old map 0006        rms 204/165, median +109, slope +79, chi2 37.2/25.9
+  CASCADe's own MSE cut (5.0) drops the bins above 10.4 um that the published table still has.
+  Published errors are 2x ours-CASCADe at 5-6 um and smaller at 9-10 um: the published light curves are noisier in the blue.
+[E 22:40] Common to 12 real-CASCADe variants: slope vs published +5..+73 ppm/um (ours +155 after sky, about +120 before); same box rows fitted with parametric time (quadratic, no channels) +155..+176.
+[F 22:43] INDEPENDENT VISIT (slit, program 6219 (the paper prints 6215), arXiv:2608.04110 Fig. 4 digitised, work/slit_fig4.csv): own slope 5.2-10 um = -200 +- 34 ppm/um. CASCADe published -158 +- 24, TEATRO -71 +- 24,
+  ours now +29 +- 30, ours before the sky step -3 +- 30. Depth at 7.5 um: slit 18362, CASCADe 18309, TEATRO 18301, ours now 18658 (before sky 18569). The slit visit speaks against our slope and our level.
+[G 22:57] CORRECTION of F: the slit paper left the sky in on purpose. I cut the slit visit's own images from the MAST rateints (1326 integrations; work/slit_crop.py, slit_ext.py) and refitted.
+  Sky share of a 9 px box: 7.7 % at 9.45 um, 11.5 % at 10.2 um, 2.5 % at 7 um. Depth at 9-10 um: sky left in 17700 (9 px) / 18050 (6 px); sky subtracted 18583 / 18592 (so the two boxes agree only with it subtracted);
+  range over start models (ramp, quadratic, linear cut 400) 18440-18800. CASCADe published 17860, TEATRO 18010, ours now 18560, ours before sky 18400.
+  So the independent visit agrees with OUR red end and not with CASCADe's; the digitised slit spectrum is not a valid arbiter.
+[H 23:09] The real CASCADe on the slit visit (sky subtracted; 6 settings): 9-10 um 18260-18630 (parametric fits 18440-18800). The same code on the 1281 visit: 17850-18110. Published 17860, ours 18560.
+[I 23:38] INJECTION of a flat 18300 ppm transit into 9 transit-free slitless stretches (work/inject.py, inject_ramp.py, inj_sum.py). Recovered minus injected at 9-10 um, real CASCADe F1/F2/cut 6 | our ramp:
+  TOI-1442 -116/-131/-388 | -380; TOI-1075 67/80/22 | 64; TOI-561 169/192/228 | 193; GJ1132 180/179/286 | 89; TOI-1416 113/122/198 | 81; TOI-500 105/135/196 | 114;
+  WASP-17 (first) 242/271/331 | 201; HAT-P-26 71/144/254 | 108; WASP-17 (second visit: starts low and rises, like the 1281 visit, same brightness) -491/-708/-811 | -1015 (+-150..270).
+  So on that kind of settling both models come out too SHALLOW in the red with 1.4 h before ingress.
+[J] Step chain on the 1281 visit, same rows and bins: slope vs published: real CASCADe F2 +37, ramp instead of the channel regression +126, sky left under the trace removed +167, our optimal extraction +162.
+[K 00:00] PASS BAR redone by least squares on our Stage 3 light curves (work/passbar.py): bins carried through the old map (as the bar does): bins beyond 2 sigma 2 (-4.3, +2.4), median 0.716, slope +166+-38 (4.3), chi2/dof about line 1.07.
+  Same light curves, published edges used as they are (map 0009): beyond 2 sigma 1 (-2.1; +1.9), median 0.80, slope +162+-23 (7.0), chi2/dof 0.42. About its line the bluest bin goes from -550 to -70 ppm. The map error is in OUR reference table.
+[L] Slit visit as arbiter in the same bins (work/arbiter.py, 11 slit solutions): theirs minus slit at 9-10 um: ours -280..+115, CASCADe published -545..-930 (sky left under its trace removed: -365..-750). chi2 (24 dof) ours 72-104, CASCADe 130-193.
+  Sky scale in the slit visit known to 18 % from the 6 and 9 px boxes: +-160 ppm at 9-10 um.
+[M 00:22] Step chain (results/chain.txt), pass-bar formula in the published bins: real CASCADe F2 median 0.51, none beyond 2 sigma, slope +35+-21 (1.7); our ramp in its place +122+-21, 9.9 um +1.5 sigma; sky removed +162+-21; our extraction +162+-23, median 0.80.
+[N] Own ramp fit from the uncal files (results/steps_s1.txt, score_1281.txt): the CASCADe repository's two linearity tables move the 5.1 um bin by +100 to +355 ppm and leave the slope within -3 to +40; none lowers the scatter against the published spectrum (115-134 ppm).
+[O] Slit visit with the sky from its own blank exposure (results/slit_fit3.txt): 9-10 um 18600-18945 (18440-18800 with side columns).
+[P] Cleaned: downloads, environment and images deleted. Kept: scripts, results/, res/, and /scratch/imalsky/h12_cascade/rows (row spectra). To rerun CASCADe rebuild the environment from results/env.txt.

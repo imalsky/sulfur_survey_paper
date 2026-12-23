@@ -290,7 +290,7 @@
 - **WASP-80b F444W 1185/103 and MIRI 1177/1** rest on Triantafillides et al. 2026 (arXiv:2604.13168, revised after
   the referee, no journal reference yet), by the programs' own team; it counts as published.
   - The MIRI reduction of 1281/1 in Heinke et al. 2026 is credited to Bouwman et al. in prep. It states no wavelength map; our pass-bar
-    reference assumes specwcs_0006, inferred from the group's other work [I].
+    reference assumes specwcs_0006, which is wrong: the bins are on 0009 (`bugs_found.md`).
 - **Three MIRI LRS visits are not public yet**, none of a planet of the sample: Kepler-12b 7849/4 (until
   2027-06-13) and 7849/7 (until 2027-07-29), and HATS-72b 7849/1 (until 2027-06-03).
 - **Other archive rows** are not used: 16 eclipse visits, the short-wave images taken beside a NIRCam grism

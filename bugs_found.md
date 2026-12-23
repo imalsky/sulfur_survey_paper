@@ -14,6 +14,9 @@ an effect on a quoted result) moves to `notes.md` or the methods first; git hist
 
 The code is fixed for each of these; the spectra and retrievals in use still carry them (`todo.md` items 24 and 25).
 
+- **The HAT-P-12b MIRI pass-bar reference is on the wrong wavelength map** [M]: `MIRI_LRS_Heinke_pinned.csv` carries the published edges from specwcs_0006, but they
+  are on 0009, up to 0.17 um away at the blue end. **Changes a result?** The comparison only (the -3.8 sigma blue bin), not our spectrum. **Left:** use the published
+  edges as they are, and correct the comments in `targets.toml` (`todo.md` item 30). Record: `records/reduction_checks/paper_differences/hatp12b_miri/cascade_rerun/`.
 - **SOSS wavelength labels carry exoTEDRF 2.0.0's sign error** (`errors_found.md` 15) [M]: our WASP-39b labels are 1.82 nm
   too blue. Correlation with the stellar model is 0.287 as shipped, 0.553 with no correction and 0.741 with the sign
   reversed. To add on the others: WASP-96b +0.54, WASP-107b -1.02, TOI-1130b +0.62, HAT-P-12b -0.38, WASP-166b -0.86 nm; order 2 needs

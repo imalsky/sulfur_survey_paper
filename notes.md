@@ -3465,7 +3465,25 @@ shown to be ours.
   - HAT-P-12b rebuilt: its depths rise by 21, 102, 68, 130 and 156 ppm. It fails the same three checks against CASCADe, by more: median 0.626 (was
     0.546), the same 2 bins of 25 beyond 2 sigma, slope +155 +- 35 ppm/um (4.4 scaled errors, was 3.4). The rise is the sky correction (+36 of the
     +35 ppm/um); with our change added to CASCADe the old values return. CASCADe subtracts a side-column median on WASP-107b, so
-    it probably keeps this sky too [I: its recipe for this visit is not published]. Not accepted: under investigation [M, the review].
+    it probably keeps this sky too [I: its recipe for this visit is not published] [M, the review].
+    - Our reference sat on the wrong wavelength map. It assumed CRDS specwcs_0006; the published bins are on 0009 (about 95 % sure): the published 0.2 um
+      grid entered the CASCADe repository in September 2024, after 0009 became active, and our light curves match it better there (chi-square about a line 24.0 on
+      0006 and 8.8 on 0009). The other four MIRI references are on 0006 as assumed: certain or nearly so for WASP-39b, WASP-107b and HD 209458b, 85-90 % for WASP-80b, whose
+      paper names a context that would give 0009 but whose Stage 2 files predate it [M, the review].
+    - Refitted in the right bins: median 0.92, 2 of 25 bins beyond 2 sigma (5.10 um -2.2, 9.90 um +2.1), error ratio 1.27, slope +156 +- 21 ppm/um (7.4 scaled
+      errors), offset +255 ppm. The -3.8 sigma blue bin is gone, being the map; the slope failure is clearer, because less scatter hides it [M, `records/reduction_checks/paper_differences/hatp12b_miri/cascade_rerun/`].
+    - Cause of the rest: the start-of-visit model and the sky. Two baseline models (our ramp, and a line after a 1.3 h cut) fitted to one simulated light curve
+      with the measured drift, and no error in either, differ by a median of 0.60, a slope of +109 +- 15 ppm/um and 163 ppm of scatter. The sky left under
+      the published trace adds +47 to +56 ppm/um if they used their documented background step. Together that is the whole slope. The real CASCADe 1.2.14, run on this visit from
+      the rate images with three recipes of the group, lands at +28 to +71 ppm/um against the published spectrum, and swapping in our ramp (+87) and our sky step (+40) returns our slope [M].
+      Our own light curves with three principal components of the other channels and a 0.7 h cut, a stand-in for CASCADe's regression, pass all four checks (median 0.30, slope 1.3 scaled errors) [M, the review].
+    - Not shown: the exact recipe of the published fit. Bouwman et al. is still in preparation.
+    - Which is closer to the truth: the slit transit 6219/1 (2025-03-27), cut from its public images and refitted, reads 18440-19010 ppm at 9-10 um with the sky subtracted, against 18560
+      in ours and 17860 published. It does not support our slope: ours is 94-326 +- 45 ppm/um steeper upward than the slit's, and the published one 241-456. So
+      neither spectrum's slope is confirmed. Left in, the slit's sky lowers its red end to 17540-18290 ppm; Dyrek et al. 2026 leave it in, so their slit spectrum is not a test of ours [M].
+    - Flat transits injected into nine quiet stretches of other visits: no bias of our ramp is found, but the one stretch that settles as this visit does (WASP-17b) limits it only to about
+      +-300 ppm at 9-10 um (-160 +- 270). A first figure of -1015 ppm came from a fit without our rate limits and is not used [M, the review].
+    - Still failing: the corrected reference and the acceptance are the maintainer's decisions. Record: `records/reduction_checks/paper_differences/hatp12b_miri/cascade_rerun/`.
   - WASP-107b rebuilt, with 12000 steps: its depths rise by 7, 63 (one bin, the row mask), 25, 50 and 33 ppm. Against Dyrek et al. the median is 0.510 (was
     0.515) and 3 of 34 bins are beyond 2 sigma: 5.10 um (+2.2) and 7.62 um (-2.1) as before, and now 6.90 um (+3.3), where the two rows are
     no longer masked. Slope +2 +- 17 ppm/um [M, `compare.json`].

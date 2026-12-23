@@ -7,7 +7,8 @@ Item numbers are kept because other files cite them.
 
 ## Decisions for you
 
-- **30. HAT-P-12b MIRI still fails the comparison.** Its cause is being traced (approved); the spec builder refuses it until then. The other four of the five are accepted as differing with a known explanation.
+- **30. HAT-P-12b MIRI still fails the comparison.** Its cause is found (`notes.md` "MIRI sky light under the trace"). Yours to decide: the
+  published bins on the right wavelength map, and the acceptance. The spec builder refuses it until then. The other four of the five are accepted as differing with a known explanation.
 
 ## Work
 
