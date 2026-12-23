@@ -99,7 +99,8 @@ shows that it is defective, or where a rule for all planets replaces it. For NIR
 ### Orbit
 
 **Orbit:** circular for every planet, although five have published eccentricities (0.02 to 0.12); that moves a depth by under 0.3 ppm [M]. Each
-detector now has its own orbit. Decided for the next full rerun: the two NIRSpec detectors of a visit share one.
+detector now has its own orbit. Planned for the next full rerun: one orbit per planet, fitted to all its visits together, with a separate mid-transit
+time for each detector. A planet has one orbit, and on known planets in our real noise this cuts the error in a spectrum's slope by about 18 % [M].
 [Detail](extensive_methods.md#orbit).
 
 ### Slow drifts and the start of a visit

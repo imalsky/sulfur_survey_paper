@@ -180,7 +180,19 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Reduction: light curves and fits
 
-- **One orbit shared by the two detectors.** Decided by the maintainer for NIRSpec at the next full rerun, which reverses the earlier choice of
+- **One orbit per planet.** The maintainer's preference and the plan for the next full rerun, confirmed with the recipe: one a/R* and inclination from all of a planet's visits, a mid-transit time per detector. Not in the driver yet, nor in the spectra in use. In NIRCam 10 of 12
+  papers share one orbit across visits [P].
+  - Which rule gives truer depths [M, `records/reduction_checks/shared_orbit_position_terms/one_orbit_per_planet/`, `table.log`]: known planets in the real white-light noise of the 10 planets with several visits, 40 noise shifts each, the star's limb darkening
+    set to what each curve prefers when it is free, ours held fixed, bins refitted at each orbit. Against one orbit per visit, one per planet cuts the rms error of a spectrum's slope by 18 % (95 % 11-27, planets resampled; 15 of 27 spectra
+    better by over 10 %, 2 worse) and of its mean depth by 8 % (0-19, a tie). With the limb darkening right it cuts both by 35 %. Worse in slope: WASP-39b SOSS order 1 (27 to 31 ppm/um) and WASP-96b SOSS order 1 (22 to 27). MIRI is not in the test.
+    An outside review agrees and found the first version too favourable (24 and 14 %): it took the bins as linear in the impact parameter. These numbers refit them.
+  - The test assumes that a planet has one orbit, and that the free limb darkening is the star's; part of it can be slow noise [I].
+  - Do the visits disagree? The rise of chi-square from separate orbits to one, against the same on known planets with one orbit [M, `visit_disagreement/`]: WASP-107b 132.8, reached by 20 % of the fakes; HAT-P-12b 32.6, by 24 %; the other eight by 33 %
+    or more. An earlier p of 1e-5 for WASP-107b left out the error of the fixed limb darkening. With limb darkening free WASP-107b (57.8, fakes' 95 % 40.9) and HAT-P-12b (20.6, 10.1) still disagree by more than one orbit and slow noise give (under
+    1 %). WASP-107b's transit lasts 9903 s on NRS2 and 9939 s on SOSS order 1. OPEN: what makes the rest; slow noise or spots are guesses.
+  - Effect on finished fits, by reweighting: at most 0.11 sigma on 11 runs, 0.16 on WASP-39b (S/O; 401 effective rows, below the rule) and 0.10 on HAT-P-12b (S/O). WASP-107b cannot be reweighted (five effective rows): a linear estimate gives O/H +0.43, C/O +0.22, S/O +0.23
+    sigma [E], so only its new fit will tell. HD 209458b is not measured.
+- **One orbit shared by the two detectors.** Superseded by "One orbit per planet", which includes it. Decided earlier by the maintainer for NIRSpec, which reversed the earlier choice of
   fitting each detector alone. The spectra in use have each detector alone; the driver does not do the shared fit yet.
   - Why: 17 of 36 papers with both detectors adopt one orbit, 10 more use it in one of several reductions, 9 never do [P, read at the source].
   - Size, least-squares refits of the Stage 4 light curves [M, `records/reduction_checks/shared_orbit_position_terms/`]: each detector moves by at most
@@ -194,9 +206,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     detectors read together and the stamps are off. Sharing a/R* and the inclination, with one time per detector, avoids the question [M,
     `records/reduction_checks/mode_and_detector_agreement/detector_times.log`]. Size: holding the time 4.65 s
     wrong (half the largest stamp offset, 9.3 s) moves a detector's mean depth by 0.2-9 ppm, which the free offset between detectors takes up, and its tilt by at most 0.8 ppm across the band
-    [M, `records/reduction_checks/shared_orbit_position_terms/t0_offset.log`]. Proposed: a/R* and the inclination shared, one mid-transit time per detector.
-  - One orbit across visits and modes is not used in the present spectra. For the next full rerun one orbit per planet, with a mid-transit time for each visit and detector, is being considered and is not decided. One orbit moves the four parameters by at most 0.11 sigma on the 11 finished runs, but WASP-107b's visits reject it
-    (p 1e-5 with fixed limb darkening, 0.08 with free). In NIRCam 10 of 12 papers share one orbit across visits.
+    [M, `records/reduction_checks/shared_orbit_position_terms/t0_offset.log`]. Hence one mid-transit time per detector.
   - The first six reductions used a shared orbit; dropping it moved WASP-39b by 0.36 sigma median on NRS1, 0.72 at most [M].
 - **Light of neighbouring stars on the SOSS trace.** Decided by the maintainer for the next full rerun: one check for every visit and one correction. Not in the driver yet, nor in the spectra in use. Every Gaia DR3 star whose dispersed trace can reach the
   box is modelled as the target's own trace, moved by the star's offset and scaled by a PHOENIX flux ratio, with its position and brightness fitted in the deep frame (after Holmberg & Madhusudhan 2023,
@@ -995,7 +1005,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
 `baseline_w15/setting_steps_nrs1.log`, is under `records/reduction_checks/`.
 
 - Six visits were first reduced with one orbit shared by the two detectors. All six have been rerun with the detectors
-  fitted alone, and the next full rerun shares it again ("One orbit shared by the two detectors").
+  fitted alone, and the next full rerun shares it again ("One orbit per planet").
 
 - Four pass the comparison: HAT-P-26b and WASP-39b (G395H), HAT-P-12b and WASP-166b (G395M)
   [M, `data/inhouse_reductions/<Planet>/compare.json`].

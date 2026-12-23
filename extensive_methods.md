@@ -826,19 +826,23 @@ measured; the HAT-P-30b file has 10).
   and error multiplier.
   - The spectral fits of that detector then hold its mid-transit time, a/R* and inclination fixed.
   - The white-light fit is Eureka!'s own (`white_fixed`).
-  - Decided for the next full rerun, not in the spectra in use: the two NIRSpec detectors of a visit share one mid-transit time, a/R* and
-    inclination, for every planet; each keeps its own radius, limb darkening, baseline and error multiplier. Until then the fits above hold.
-    It does not cover the two NIRISS orders, nor different visits.
-  - Proposed detail: a/R* and inclination shared, but one mid-transit time per detector, because the detectors' time stamps differ by up to 9.3 s [M, the same entry].
+  - Planned for the next full rerun, not in the spectra in use nor in the driver: one a/R* and one inclination per planet, from one fit to the white light curves of all
+    its visits and modes, MIRI included. Until then the fits above hold.
+    - Each detector keeps its own radius, limb darkening (fixed, as now), baseline, ramp and error multiplier, and its own mid-transit time, because the time stamps of
+      the two NIRSpec detectors differ by up to 9.3 s [M, `notes.md` "One orbit shared by the two detectors"].
+    - A curve's weight is 1/(sigma s beta)^2, with s its fitted error multiplier and beta its ratio of binned to white scatter over 2 to 30 minutes. NIRISS order 2 uses the orbit
+      but does not help to set it.
+    - A partial transit (HD 209458b MIRI) takes the planet's orbit from the other visits; its mid-transit time still comes from outside.
+    - Why, and what it does to the depths and the fits: `notes.md` "One orbit per planet".
   - Of 36 papers with both NIRSpec detectors, 17 adopt one orbit in the main reduction (Ashtari et al. 2026, arXiv:2608.28538, sec. 2.3: "using a
     simultaneous joint fit to the NRS1 and NRS2 light curves"), 10 in one of several reductions, and 9 fit each detector alone. BOWIE-ALIGN fits
     each alone in Eureka! and usually takes the weighted mean in Tiberius [P, `notes.md` "One orbit shared by the two detectors"].
   - The HAT-P-30b paper tested a joint fit. Its spectra moved by 32 ppm on NRS1 and 26 ppm on NRS2 with no
     change of shape, and the free offset per group absorbs such a shift
     [I, `extensive_methods.md` "Reduction settings and their sources", `notes.md` "Outside reviews"].
-- Each visit is fitted alone, including those of the planets with several visits (WASP-39b, HD 189733b,
-  HD 209458b, WASP-80b).
-  - The public control files do this.
+- Each visit is fitted alone in the spectra in use, including those of the planets with several visits (WASP-39b, HD 189733b,
+  HD 209458b, WASP-80b); the next full rerun fits them together (above). Published practice:
+  - The public control files fit each visit alone. In 10 of 12 NIRCam papers the visits share one orbit [P].
   - The Kepler-12b paper fits its two visits jointly, and Carter, May et al. 2024 fit seven light curves
     jointly.
   - The NIRCam papers of the other three: on HD 209458b Xue et al. 2024 fit i and a/R* on the white curve of
@@ -2144,7 +2148,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | System and stellar parameters | pscomppars (P, T0, a/R*, i, Rp/R*, Teff, log g, [Fe/H]); T14 from the archive pl_trandur | P |
 | CRDS context | pinned to jwst_1535.pmap | C (same as HAT-P-30b) |
 | Error term | `scatter_mult` free per light curve, Normal N(1.1, 1), start 1.1 (F), in the white and every spectroscopic fit | M; as records/reduction_checks/HAT-P-30b_checks/test1_error_multiplier (0.25/0.32 sigma from the published spectrum). The published WASP-15b and TrES-4b fit files also have it free (`records/reduction_recipe_notes/public_control_files/bowie_align_settings.log`) |
-| Orbit | each detector fitted alone, as BOWIE-ALIGN's Eureka! fits (from the next full rerun one orbit for the two detectors, "Orbit"): Eureka!'s own white-light fit (`white_fixed` on t0, a/R*, i) on the Stage 4 science light curve, run by `white_fit.py` with every channel skipped; Rp/R*, c0, c1, scatter_mult free; LD fixed to the Stage 4 white values; `lsq_first`, then emcee 50 walkers, 6000 steps, 2000 burn-in (`targets.toml` `[defaults]`) | M (per detector, per visit); R (fit and chain) |
+| Orbit | each detector fitted alone, as BOWIE-ALIGN's Eureka! fits (from the next full rerun one orbit per planet, "Orbit"): Eureka!'s own white-light fit (`white_fixed` on t0, a/R*, i) on the Stage 4 science light curve, run by `white_fit.py` with every channel skipped; Rp/R*, c0, c1, scatter_mult free; LD fixed to the Stage 4 white values; `lsq_first`, then emcee 50 walkers, 6000 steps, 2000 burn-in (`targets.toml` `[defaults]`) | M (per detector, per visit); R (fit and chain) |
 | Tilt events | listed per visit in `targets.toml` (`tilt_events`: the first affected integration, the number of integrations removed, and the source). So far WASP-39b 1366/3: Alderson et al. 2023 report the event and their Eureka! fit removes "the three integrations during the tilt event"; they give no integration number, and 270 is where this reduction's white light curve drops, so integrations 270-272 are removed (`manual_clip`); and TOI-1130b SOSS 3385/4, integration 217, provisional (Barat et al. 2026 date a kink to about 60546.56 MJD; "Tilt events"). Each event is a flux step from its first integration on (`step`, free, uniform +-0.1). `steptime` is fixed there: with the event's integrations removed, any step time inside them gives the same model, so fitting it (as the KELT-7b paper does, without a clip) would change nothing. Before the fit, the Stage 3 trace width (`centroid_sy`) of each detector is screened: with M_k the median of the k-th block of 15 integrations from a candidate (M_-1 ends there), step = 1.5 (M_0 - M_-1) - 0.5 (M_1 - M_-2), significance = abs(step) / (sigma_pt sqrt(5/15)). A step above 8 that is not listed stops the target (WASP-39b NRS1: 11.6; largest on a visit with no reported event: 5.7 on G395, WASP-166b, and 7.1 on the other modes, WASP-107b F444W) [M, each `orbit.json` `tilt_screen`]. The width does not see every event: the listed WASP-39b event scores 3.5 on NRS2. So after the fit the same statistic is run on the white-light residuals (data less model), and a step above 7 stops the target for a look (WASP-39b with its step fitted: 4.2 and 5.1 on the current products; with the step left out of the model: 36.8 and 22.7)  The screens only stop a visit and do not show that it has no event: they do not see the first and last 30 integrations, a step under about 800 ppm, or a listed integration that is a few integrations off (`notes.md` "Outside reviews"). Eureka!'s white-light figures of every visit are looked at as well | M (follow the paper); C (the two screens, their limits, the +-0.1 step prior) |
 | Tilt events in spectroscopic fits | `run_myfuncs [batman_tr,polynomial,step]`, `steptimeN` fixed at the first listed integration, `stepN` free per channel, uniform +-0.1, the same integrations removed | M |
 | Spectroscopic fits | a/R*, i, t0 `fixed` to that detector's white-light medians (`orbit.json`); rp, c0, c1, scatter_mult free; LD fixed | R |
