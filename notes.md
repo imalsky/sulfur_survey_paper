@@ -251,7 +251,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     12-16 (WASP-80b, WASP-107b), against bin errors of 21-58 ppm in F322W2 [E]. It accounts for the F322W2 misfit above:
     chi-square 84.1 to 49.9 for 45.
   - Effect: 17 and 14 ppm added to the quoted errors move HD 189733b's C/O by +0.18 sigma and O/H, S/H and S/O by at most
-    0.09, and widen them by 13-23 % [M, `column_excess/fixed_term.log`]. Not in the fits.
+    0.09, and widen them by 13-23 % [M, `column_excess/fixed_term.log`]. Adopted: the next
+    fits use it, and the runs so far lack it ("What the corrected code and spectra do to the runs").
 - **No error multiplier.** The HAT-P-30b run without one; adding a free multiplier gave 0.25 and 0.32 sigma from the
   published bins [M]. Worked: a multiplier on every light curve. Record: `records/reduction_checks/HAT-P-30b_checks/`.
 - **Chain length 50 x 3000.** Kept chains are 26-31 autocorrelation times (white light) and at least 36 (channels)
@@ -700,6 +701,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | WASP-80b | stand-in | +0.7+-0.2 | +0.5 | -0.6+-0.2 | +0.4 | 401, 9 | not known: too few rows |
   | WASP-107b | stand-in | - | - | - | - | 429, 1 | rerun (decided): its rows do not fit the corrected data |
 
+  - **Rule for keeping a corrected posterior** (fixed after this table and before any final result; one rule for all 15). A
+    finished run is corrected by reweighting all its rows with the released code and the final spectra. It is kept when its
+    effective rows stay at 500 or more and at 20 % or more of the run's own, no more than 0.7 for the Pareto shape of its
+    largest weights (Vehtari et al. 2024), and none of O/H, C/O, S/O and Kzz moves by more than 1 sigma. A planet that fails
+    any of these is fitted again with the same priors, settings and one seed.
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
