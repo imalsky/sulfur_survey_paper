@@ -4,8 +4,8 @@ SHADOW holds a folder a visit with the orbit.json that planet_orbit.py gave on t
 and NIRISS: the present light curves fitted by least squares at that orbit; NIRISS also gets the simulated effect of the
 neighbour star, which the present light curves hold (soss_field_stars/one_over_f_WASP-39b.csv). The NIRCam row step has
 no prediction on this visit: on three others it moves the spectrum by -11 to +9 ppm, inside the limits. MIRI_VISIT: the
-visit's folder in a test copy fitted with the whole MIRI recipe and the 390 Hz step off. Run with the Eureka! Python
--E -s.
+visit's folder in a test copy fitted with the whole MIRI recipe but the 390 Hz step, which moves a half-micron band by 3
+ppm at most (miri_settling/emi_step.log). Run with the Eureka! Python -E -s.
 """
 
 import json

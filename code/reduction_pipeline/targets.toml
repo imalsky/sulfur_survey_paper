@@ -101,7 +101,7 @@ sci_bins = "R100:2.88:5.17"
 ld_mode = "JWST_MIRI_LRS"
 template_set = "miri"
 # 2: static_flag_neighbours 0. 3: the sky light under the trace is subtracted (miri_sky.py). 4: the first group is
-# dropped.
+# dropped and jwst's emicorr step removes the 390 Hz noise.
 stage3_revision = 4
 held_stage3_revisions = [3]
 # A bin holds 4 to 11 rows, so masking the good rows beside a flagged one costs up to half of a bin (notes.md "MIRI

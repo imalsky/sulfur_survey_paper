@@ -26,7 +26,8 @@ skip_dark_current   False
 skip_jump           False
 skip_ramp_fitting   False
 skip_gain_scale     False
-skip_emicorr        True
+skip_emicorr        False       # removes the detector's 390 Hz noise; remove_390hz is Eureka!'s own step for it
+emicorr_algorithm   joint
 skip_clean_flicker_noise True
 remove_390hz        False
 grouplevel_bg       False

@@ -119,6 +119,7 @@ def test_miri_control_files_carry_the_decided_recipe(tmp_path, monkeypatch):
         reduce.render(s, stage, tmp_path, tmp_path / f"s{stage}", "sci" if stage == 4 else "")
         meta[stage] = MetaClass(str(tmp_path / f"s{stage}"), f"S{stage}_{s['label']}.ecf")
     m1 = meta[1]
+    assert (m1.skip_emicorr, m1.emicorr_algorithm, m1.remove_390hz) == (False, "joint", False)  # one 390 Hz step
     assert (m1.skip_firstframe, m1.skip_lastframe, m1.grouplevel_bg, m1.suffix) == (
         False,
         False,

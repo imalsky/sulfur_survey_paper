@@ -125,10 +125,14 @@ def step_problems(visit: str, det: str, s: dict) -> list[str]:
     run = top / newest_dir(top, det, "Stage3", revision_of(visit))
     problems = []
     if s["mode"] == "MIRI_LRS":
-        first = [line.split()[1] for f in (top / "ecf" / det / "s1").glob("S1_*.ecf") for line in f.open()
-                 if line.startswith("skip_firstframe")]  # fmt: skip
-        if first != ["False"]:
-            problems.append(f"skip_firstframe is {first} in the saved Stage 1 file: the first group was not dropped")
+        lines = [line.split() for f in (top / "ecf" / det / "s1").glob("S1_*.ecf") for line in f.open()]
+        for key, missing in (
+            ("skip_firstframe", "the first group was not dropped"),
+            ("skip_emicorr", "the 390 Hz noise was not removed"),
+        ):
+            values = [words[1] for words in lines if words and words[0] == key]
+            if values != ["False"]:
+                problems.append(f"{key} is {values} in the saved Stage 1 file: {missing}")
         if not list(run.rglob(SKY_EXCESS_FILE)):
             problems.append("no map of the sky left under the trace")
     if s["template_set"] == "nircam" and not any("Row medians" in f.read_text() for f in run.rglob("S3_*.log")):

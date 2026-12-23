@@ -114,7 +114,8 @@ added only where that visit's paper fits one, never chosen from our data.
 - **NIRCam** keeps this rule: only HD 189733b gets the curve.
 - **MIRI** settles for up to about an hour, and the time cut now differs by planet. Decided for the next full rerun: cut 30 min and fit
   a line and one such curve on all five planets, and correct for small shifts of the star's image on the detector. The first reading of each integration, taken just after the
-  detector is reset, is dropped too, as in 14 of 15 MIRI papers. That makes the errors of HD 209458b 16 % larger, and the others' 4 % or less [M].
+  detector is reset, is dropped too, as in 14 of 15 MIRI papers. That makes the errors of HD 209458b 16 % larger, and the others' 4 % or less [M]. A faint electronic signal (390 Hz) is removed too, as
+  most papers that mention it do. It changes the depths by 3 ppm at most [M].
 
 ### Gaussian process for MIRI
 
@@ -162,7 +163,6 @@ Each spectrum must agree with a published one of the same visit within the error
 
 ### Still open
 
-- **MIRI:** a faint electronic signal (390 Hz) is left in now, and at the next full rerun as decided. Removing it is under consideration.
 - **NIRCam:** on some planets the shorter-wavelength spectrum jumps at 2.89 or 3.39 um, where two of the detector's amplifiers meet. The cause is not known. Stating it as
   a caveat is proposed, and a test from raw data is possible.
 
