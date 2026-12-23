@@ -163,8 +163,8 @@ Each spectrum must agree with a published one of the same visit within the error
 
 ### Still open
 
-- **NIRCam:** on some planets the shorter-wavelength spectrum jumps at 2.89 or 3.39 um, where two of the detector's amplifiers meet. The cause is not known. Stating it as
-  a caveat is proposed, and a test from raw data is possible.
+- **NIRCam:** on some planets the shorter-wavelength spectrum jumps at 2.89 or 3.39 um, where two of the detector's amplifiers meet. The cause is not known. A test
+  on WASP-107b from raw data shows that it is not the detector's electronic noise there. Stating it as a caveat is proposed.
 
 The long file says [what is left out](extensive_methods.md#changes-and-data-left-out) (MIRI past 10 um, NIRSpec PRISM, one WASP-107b detector and that planet's NIRISS spectrum) and how
 [the fit input is built](extensive_methods.md#building-the-fit-input).

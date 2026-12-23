@@ -1360,8 +1360,8 @@ The entries below are reduction changes that were tested or proposed and are not
     by at most 0.46 sigma [M]. Stated as a caveat for HAT-P-1b.
   - Record: `notes.md` "NIRSpec G395H: the depth depends on the part of the ramp used".
 - **NIRCam F322W2: jumps where the amplifiers meet.** At 2.893 um a jump is seen on WASP-39b, WASP-80b and WASP-107b, not on HD 189733b and HD 209458b, and unclear on GJ 3470b. At 3.391 um only WASP-107b has a clear one [M]. The
-  cause is not known. Proposed: a caveat for these planets, with no mask and no jump term. Taking the jump out moves GJ 3470b by at most 0.51 sigma (S/O) [M]. Open: whether a noise step per amplifier
-  removes it, which needs one visit from raw data. Record: `notes.md` "NIRCam F322W2: jumps where the amplifiers meet".
+  cause is not known. Proposed: a caveat for these planets, with no mask and no jump term. Taking the jump out moves GJ 3470b by at most 0.51 sigma (S/O) [M]. A noise step
+  per amplifier on every raw reading, tried on WASP-107b, moves the 2.893 um jump by -2 +- 6 ppm, so the noise steps stay as they are [M]. Record: `notes.md` "NIRCam F322W2: jumps where the amplifiers meet".
 - **Free or drifting limb darkening.** Uniform rules were tested on WASP-80b and WASP-107b against limits set beforehand,
   and none passed. The fixed values are probably slightly off for cool hosts: 0.2-0.45 sigma in C/O and O/H [E]. Record:
   `notes.md` "Limb-darkening drift". Settled: fixed.
