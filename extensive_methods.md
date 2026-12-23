@@ -1579,8 +1579,10 @@ Every planet is fitted with the same model. Its parameters and priors are:
     "strongly disfavored (ΔlnZ=−5.55)" (section 2.6.1).
   - So our O/H for WASP-107b may be too high, and its cloud slope too steep [I]. The factor of 40 is for NIRISS alone. Its size in our
     fit, which adds NIRSpec, NIRCam and MIRI, is not known, nor is the effect on S/O and C/O.
-  - Our stopped run's rows also fit better with a star term, but as well with bright regions as with dark ones (`notes.md`
-    "Starspots and stellar UV").
+  - Our own data ask for a star term too, but for bright regions more than for dark ones. Least squares from the best rows of our stopped
+    run gives chi-square 616 for 177 bins without one, 482 with cool spots and 352 with bright regions [M, one iteration, not
+    converged; `notes.md` "Starspots and stellar UV"]. Most of the misfit is on NIRISS (389 for 86 bins). So the plain fit may miss the NIRISS
+    spectrum: its chi-square by instrument is reported beside its abundances, and its errors are then too small.
   - The planet stays in by the sulfur rule. The paper states this caveat wherever it quotes a WASP-107b abundance, and gives every
     result with and without the planet.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more on the data

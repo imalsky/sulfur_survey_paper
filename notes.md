@@ -589,8 +589,14 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     NIRISS visit we fit. No row of our stopped run, which was still searching, fits the corrected spectra (best chi-square 704 for 178
     bins). Those rows were drawn with no spots in the model, yet the best chi-square falls by 101 with that cover and temperature on
     every visit. The rows do not tell spots from bright regions: 4.3 % at 3125 K gains 114, 12 % at 4525 K (100 K above the star) 92 and
-    4.3 % at 4825 K 104. The paper finds that adding faculae is disfavoured (delta ln Z -5.55). So the case rests on the paper. The rows are too few for a posterior with a star term. Part of the misfit left is the
+    4.3 % at 4825 K 104. The paper finds that adding faculae is disfavoured (delta ln Z -5.55). The rows are too few for a posterior with a star term. Part of the misfit left is the
     helium line (next entry) and a dip at 2-2.4 um that the paper also sees and calls possibly instrumental.
+    - Least squares with new chemistry, from the 8 best rows of each case, without the helium bin (177 bins) [M, `bestfit.py`; one
+      iteration, so not converged; the estimated spectra, close to the final ones]. Best chi-square, with NIRISS's 86 bins in brackets: 616 (389) without a
+      star term, 482 (277) with cool spots at 3140 K, 352 (164) with bright regions at 5149 K (the star: 4425 K). The covers differ by visit, 0-17 %. The
+      rows alone gave 625, 488 and 372, so new chemistry does not close the gap near them; a fit elsewhere in the prior is not excluded.
+    - So the plain fit is likely to miss the NIRISS spectrum. Bright regions fit better than spots here, against the paper. Why is not
+      known [I: the star's true spots and faculae, a model error in the water bands, or the reduction].
   - **WASP-39b (run unfinished): no spot term needed.** The host is quiet (0.06 % rms in NGTS, Ahrer et al. 2023). With its own cover S/O
     moves by -0.22+-0.05, C/O by +0.17 and O/H by +0.25 sigma. The spots typical of its
     spectral type are not resolved (3 effective rows). No cover improves the best chi-square by more than 2.
