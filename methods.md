@@ -321,6 +321,8 @@ Detail: `extensive_methods.md`.
   second fit without the Mie cloud is run.
 - Each planet runs as its own NAS job on one GPU, one planet at a time, and its result is read before the next
   starts. There are no injection runs, no S/O classes and no separate pilots (decided by the maintainer).
+- Two checks are planned (approved, not run): a fit again without SO2 or H2S, to test that the sulfur gas is detected, and a
+  second, simpler retrieval of two or three planets (`notes.md` "Retrieval: planned checks").
 
 ## Limitations to state in the paper
 

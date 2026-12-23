@@ -891,6 +891,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   sources differ by up to 0.55 dex in [S/H] - [O/H], more than
   the 0.20 dex error on WASP-39b's S/O [M]. Decided: solar references. Record: `records/planet_parameters/host_abundances/`.
 
+## Retrieval: planned checks
+
+Approved by the maintainer, not run. The planets, the exact method and the cost are not decided.
+
+- **Sulfur-gas removal test.** SO2 or H2S is taken out of the model and the planet is fitted again, to test that the gas is really detected.
+- **A second, simpler retrieval** of two or three planets, as a cross-check of the survey's own.
+
 ## Retrieval: proposals not adopted and runs decided against
 
 For the retrieval method. The settled choices are in `extensive_methods.md` "Decided, not reopened".
