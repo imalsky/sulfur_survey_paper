@@ -150,7 +150,8 @@ HAT-P-12b MIRI slit 6219/1 is also left out: its spectrum is published as a figu
 - **MIRI LRS start of visit.** MIRI settles for up to about an hour after the exposure starts, by a different
   amount on each visit. The mode trims 144 s. Where the reduction a visit is compared with trimmed more, that
   visit takes its trim (the record's Stage 5 file over the paper's text), listed in `targets.toml` with its
-  source; it is never chosen from our data.
+  source; it is never chosen from our data. The next full rerun replaces this with one rule (decided): 30 min cut and an
+  exponential ramp on every MIRI visit.
 - **The NIRSpec recipe is one published reduction: the BOWIE-ALIGN Eureka! reduction of WASP-15b** (Kirk et al.
   2025), for G395H and G395M. Our pipeline first reproduces its published spectrum from its own files. A setting
   then differs from it only where a test shows that its value is defective, or where the paper on a visit
@@ -170,8 +171,9 @@ HAT-P-12b MIRI slit 6219/1 is also left out: its spectrum is published as a figu
 
 ### Light curves
 
-- Each detector and each visit is fitted alone, as BOWIE-ALIGN does. Its white-light fit gives the mid-transit
-  time, a/R* and inclination, which are fixed in its spectral fits.
+- Each visit's white-light fit gives the mid-transit time, a/R* and inclination, which are fixed in its spectral
+  fits. The two NIRSpec detectors of a visit share them; otherwise each detector is fitted alone. The spectra in
+  use were made with each NIRSpec detector alone; the shared orbit starts at the next full rerun.
 - All orbits are circular. TOI-1130b, WASP-107b, GJ 3470b, HAT-P-26b and HAT-P-30b have published eccentricities
   (0.02 to 0.12); a circular fit moves a depth by under 0.3 ppm at worst [M]
   (`records/reduction_checks/eccentricity/`).
@@ -240,7 +242,8 @@ Detail: `extensive_methods.md`.
   and S/O by -0.6 sigma.
 - **Row-by-row 1/f noise on NIRCam:** the next full rerun removes it (decided; automatic). That
   cuts the slope error 9-17 % on two visits.
-- **Wider MIRI errors:** slow row drifts make them 1.1 to 1.8 times too small. Open.
+- **Wider MIRI errors:** slow row drifts make them 1.1 to 1.8 times too small. The next full rerun fits the published WASP-80b
+  Gaussian process on all five visits (decided).
 - **Correcting, by reweighting:** gas overlap in the spectrum code (all), MIRI sky light, SOSS wavelengths (`notes.md`).
 - **Free limb darkening:** no uniform rule passed its test. Fixed values may move C/O and O/H by 0.2-0.45 sigma on cool
   hosts [E].

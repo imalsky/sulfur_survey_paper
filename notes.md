@@ -178,9 +178,22 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Reduction: light curves and fits
 
-- **One orbit shared by the two detectors.** The first six reductions used it. Recommended by one outside audit.
-  Not adopted: each detector is fitted alone, as BOWIE-ALIGN does. The change moved WASP-39b by 0.36 sigma median on
-  NRS1, 0.72 at most [M]. Record: `notes.md` "Reduction checks: results" (WASP-39b); `notes.md` "Outside reviews".
+- **One orbit shared by the two detectors.** Decided by the maintainer for NIRSpec at the next full rerun, which reverses the earlier choice of
+  fitting each detector alone. The spectra in use have each detector alone; the driver does not do the shared fit yet.
+  - Why: 17 of 36 papers with both detectors adopt one orbit, 10 more use it in one of several reductions, 9 never do [P, read at the source].
+  - Size, least-squares refits of the Stage 4 light curves [M, `records/reduction_checks/shared_orbit_position_terms/`]: each detector moves by at most
+    20 ppm in the mean (WASP-96b NRS2) and 2.4 ppm/um in slope. The NRS2 to NRS1 step against the published spectra falls from 27 to 15 ppm rms
+    over 8 planets, but grows on HAT-P-30b (6 to -18) and WASP-39b (4 to 13). By reweighting the finished runs, O/H, C/O, S/O and Kzz move by at most
+    0.03 sigma on all seven planets with both detectors and a finished run.
+  - Weak point: with our fixed limb darkening the two detectors agree on one orbit only at p 0.002 summed over nine planets, mostly HAT-P-1b; with free
+    limb darkening p is 0.65 [M].
+  - One orbit across visits and modes is not adopted. It moves the four parameters by at most 0.11 sigma on the 11 finished runs, but WASP-107b's visits reject it
+    (p 1e-5 with fixed limb darkening, 0.08 with free). In NIRCam 10 of 12 papers share one orbit across visits, so the maintainer still has to confirm this.
+  - The first six reductions used a shared orbit; dropping it moved WASP-39b by 0.36 sigma median on NRS1, 0.72 at most [M].
+- **Trace position and width terms in the light-curve fits.** Not used: proposed to stay so. In the main reduction 13 of 38 NIRSpec, 4 of 15 NIRCam and 12 of 32
+  SOSS papers use them [P]. With y and y-width added, the median bin's BIC gets worse by 8 to 15 on every NIRSpec and NIRCam detector. By reweighting the 11 finished runs
+  the largest shifts are C/O -0.31 sigma (HD 189733b) and O/H -0.23 (WASP-96b); the rest are at most 0.17 [M, same folder; SOSS position terms not tested]. The clearest case
+  for them is HD 189733b F322W2: 13 of 47 bins prefer them and the slope moves by -17.6 +- 3.5 ppm/um.
 - **An automatic step search on the white-light residuals.** A jump over 10 "sigma" was added as a step. Injected
   jumps of 100-2500 ppm escaped and biased depths by +49 to +169 ppm, and by -207 ppm on WASP-96b, whose
   searchable window was 6 integrations [M, outside review]. Failed: replaced by steps only where a paper names the
@@ -863,8 +876,8 @@ The measured results behind `methods.md` and `extensive_methods.md`, one entry p
 by its bold heading. Paths are from the folder's top. A short path in brackets, such as
 `baseline_w15/setting_steps_nrs1.log`, is under `records/reduction_checks/`.
 
-- Six visits were reduced with one orbit shared by the two detectors. All six have been rerun with the detectors
-  fitted alone.
+- Six visits were first reduced with one orbit shared by the two detectors. All six have been rerun with the detectors
+  fitted alone, and the next full rerun shares it again ("One orbit shared by the two detectors").
 
 - Four pass the comparison: HAT-P-26b and WASP-39b (G395H), HAT-P-12b and WASP-166b (G395M)
   [M, `data/inhouse_reductions/<Planet>/compare.json`].
@@ -2491,7 +2504,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       reach its score). On HD 209458b it probably widens too much (99 % of simulations score higher; its light curves carry real noise 30-110 s long), on weak evidence: five fake
       dips on a partial transit. If drifts last 2-5 h, errors stay too small by up to 1.34 (WASP-107b), 1.18 (WASP-80b) and 1.14 (WASP-39b).
       Depths move by 46, 51, 33, 12 and 17 ppm rms (same order), at most 186. An amplitude range of our own, 0.003 to 1 of the sample noise, gives nearly the same scores.
-      Not adopted yet: the maintainer decides.
+      Adopted by the maintainer for the next full rerun, the same settings on all five visits; no spectrum in use has it.
     - Published noise treatments against each other, same setup on all five visits [M, `published_methods/`]. Fake-dip scatter over error on WASP-107b, WASP-80b, WASP-39b,
       HD 209458b, HAT-P-12b; then the scatter over the error in simulations with drifts of 15 min to 4 h (honest = 1):
 
@@ -2508,7 +2521,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       | Two time scales (1 and 40 min; no published precedent) | 1.16, 0.94, 1.11, 0.67, 0.98 | 1.16 |
       | Matern-3/2 per bin, WASP-80b priors | 1.25, 0.95, 1.07, 0.68, 0.91 | 1.09 |
 
-      Dips of 500 ppm put into the data come back within 0.1 ppm. Verdict: the Matern-3/2 process is the simplest published treatment near honest errors on all five visits (proposed).
+      Dips of 500 ppm put into the data come back within 0.1 ppm. Verdict: the Matern-3/2 process is the simplest published treatment near honest errors on all five visits (adopted).
       The two-scale process gains nothing significant (changes of at most 0.09 against a paired scatter of 0.07-0.19) and doubles the WASP-80b errors. No treatment can
       separate a drift as long as the transit from the depth. One visit's score scatters by 0.04-0.13.
     - Why the process scores 1.25 on WASP-107b [M, `wasp107b_cause/`; the edge dependence also found by an outside analysis]: the visit has no problem of its own. The score depends on
@@ -2543,7 +2556,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: the neighbour rows are good on MIRI and are kept (decided by the maintainer; `static_flag_neighbours`). All
     five spectra now have the new mask ("MIRI sky light under the trace").
 - **MIRI: one settling rule, trace terms and extraction width for all five visits** [M, `records/reduction_checks/miri_settling/one_rule/`; every fit with the Matern-3/2 process]. The start-of-visit
-  rule is approved by the maintainer for the next full rerun; the rest is proposed. No spectrum in use has changed.
+  rule and the process are approved by the maintainer for the next full rerun; the rest is proposed. No spectrum in use has changed.
   - Start of the visit: the first 30 min cut, then a line and one exponential ramp (5-100 per day), on every visit, HD 209458b included. Change from each production fit, mean / rms in ppm, then the
     fake-dip score: WASP-107b -1 / 9, 1.24; WASP-80b -6 / 27, 0.93; WASP-39b -33 / 72, 1.02; HD 209458b +8 / 31, 0.95 (was 0.68); HAT-P-12b -16 / 76, 0.95. Slopes move by under their errors.
     Rejected: cuts of 10 min or less (the ramp rate piles up at its bound, or early residuals reach 2-5 sigma); a line alone (evidence for the ramp 170-348 in 2 dlnL; it moves HD 209458b by
