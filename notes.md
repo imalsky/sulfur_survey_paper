@@ -2428,7 +2428,13 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - The same with the ramp rate free, by two separate codes [M, `records/reduction_checks/WASP-107b_checks/miri_row352/`]: WASP-107b 1.83 and 1.66 +- 0.13, WASP-80b 1.71 and
     1.83 +- 0.37, WASP-39b 1.23 and 1.11 +- 0.07, HD 209458b 1.19 and 1.18 +- 0.09, HAT-P-12b 1.06 and 1.10 +- 0.11. The factor is larger below 7.5 um
     than above on four visits (WASP-107b 2.0 against 1.15), so one number per visit is wrong at both ends. WASP-107b has room for only about two
-    independent fake transits. The size is measured; whether to widen the fit's errors is the maintainer's decision.
+    independent fake transits. The second code's WASP-107b and HAT-P-12b numbers are for the narrower published bins.
+  - Best form of the missing error, from an outside review with its own fitter [M, `records/reduction_checks/miri_neighbour_rows/error_term/`]: one term of 0.35 % of the depth (95 % 0.30-0.41; 0.34-0.38 with
+    any one visit left out), added in quadrature to each 0.25 um bin: 72 ppm on WASP-107b, 103 on WASP-80b, 74 on WASP-39b, 51 on HD 209458b, 65 on HAT-P-12b. It gains
+    80.5 in ln L over no widening, against 84.7 for ten factors (five visits, two bands), and 79.3 on visits left out, against 65.2 for one shared pair of factors. The positions of
+    a visit amount to 2 to 4 independent ones, so factors per visit and band are not supported. White noise gives 0.95-0.98. The excess is independent between bins within the
+    noise, except a common offset on HD 209458b (1.9 times expected). It may be too small by up to 1.7 times if drifts last hours [I]. The same with 0.32 % x sqrt(7 / rows) fits as well.
+    Not applied: the maintainer's decision, and the effect on the abundances is not measured.
   - Verdict: the neighbour rows are good on MIRI and are kept (decided by the maintainer; `static_flag_neighbours`). All
     five spectra now have the new mask ("MIRI sky light under the trace").
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,

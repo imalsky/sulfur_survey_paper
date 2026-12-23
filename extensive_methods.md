@@ -1238,7 +1238,8 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   spec builder stops a full rerun that lacks it ("Building the fit input"; `notes.md` "NIRCam row-by-row 1/f subtraction").
 - **Wider MIRI errors.** Single detector rows drift slowly and the light-curve fit absorbs the drift, so the quoted bin
   errors are too small by about 1.1 (HAT-P-12b), 1.2 (HD 209458b and WASP-39b), 1.7-1.8 (WASP-80b) and 1.7-1.8 (WASP-107b)
-  [M, ramp rate free, two codes], more below 7.5 um than above. No factor is applied. Record: `notes.md` "MIRI neighbour rows of the static-flag rule". Open.
+  [M, ramp rate free, two codes], more below 7.5 um than above. One term of 0.35 % of the depth in quadrature describes all five visits
+  better than factors do [M]. Nothing is applied yet. Record: `notes.md` "MIRI neighbour rows of the static-flag rule". Open.
 - **Sky light under the MIRI trace.** The sky under the trace is about 1 % brighter than in the side columns, so the
   depths are too small: by 40 ppm at 5-6 um to 279 at 9-10 um on WASP-39b, up to 164 on HAT-P-12b, 51 on WASP-107b and
   39 on WASP-80b; on HD 209458b they are 9 to 26 too large (predictions of the adopted fit) [M]. The correction ("Errors added to the
