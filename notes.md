@@ -747,12 +747,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Limit: rows can't show a region the run never sampled.
   - Not in these numbers: the photolysis grid, which is the runs' own (2 nm above 240 nm). Starting the 2 nm bins at 360 nm instead
     moves the finished runs by at most 0.1 sigma [M, `gridshift.py`]. WASP-80b is the exception (S/O -0.38 ± 0.17), and
-    is refitted. Nor are the UV cross sections at the layers' temperature: at most 0.37 sigma on the planets kept here (NGTS-2b's S/O),
+    is refitted. Nor are the UV cross sections at the layers' temperature: at most 0.37 sigma on the planets kept here (NGTS-2b's S/O; WASP-166b is not settled),
     from posterior rows solved again [M, vulcan-retrieval notes "Physics assumptions and limitations"].
 
   | Planet | S/O | C/O | O/H | Kzz | Largest width change | Effective rows, before and after | k | Verdict |
   |---|---|---|---|---|---|---|---|---|
   | WASP-96b | -0.04 | -0.15 | -0.12 | -0.04 | C/O x1.06 | 2797, 2522 | 0.50 | kept |
+  | WASP-166b | -0.11 | -0.28 | +0.07 | +0.03 | C/O x1.05 | 2542, 1658 | 0.48 | kept, unless its UV shift, not settled, says otherwise |
   | HD 189733b | -0.09 | -0.25 | +0.20 | +0.11 | O/H x1.41, S/O x1.38 | 3815, 2108 | 0.58 | kept |
   | HAT-P-26b | -0.02 | -0.15 | -0.02 | -0.01 | C/O x1.07 | 1813, 1190 | 0.58 | kept |
   | WASP-15b | +0.02 | -0.08 | -0.11 | -0.01 | C/O x1.05 | 2409, 2389 | 0.49 | kept |
@@ -769,7 +770,6 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | Planet | Run | S/O | C/O | O/H | Kzz | Effective rows, before and after | Waits for |
   |---|---|---|---|---|---|---|---|
   | TOI-1130b | finished | +0.03 | 0.00 | 0.00 | 0.00 | 961, 925 | its SOSS spectrum |
-  | WASP-166b | finished | -0.02 | -0.35 | -0.10 | -0.03 | 1342, 1097 | its SOSS spectrum |
   | HD 209458b | sampling | -0.38 | -0.41 | +0.20 | +0.22 | 1590, 405 | the run (its MIRI spectrum is final); verdict open |
   | WASP-39b | stand-in | +0.89 | +0.82 | -0.54 | -0.21 | 827, 125 | the run (its MIRI and SOSS spectra are final); verdict open, and the UV cross sections may ask for a new fit anyway |
   | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet. UV cross sections at the layers' temperature add S/O -0.57, Kzz -0.59 |
