@@ -2552,7 +2552,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Trace position and width as two linear terms (9 of 14 papers): depths move by 3-7 ppm rms, 18 at most, errors by 0.5 % at most. Position is significant on HD 209458b only (13 of 20 bins by BIC).
   - Extraction half-width, HAT-P-12b only (error 241 ppm): 4 rows +6 mean, 19 rms; 3 rows -3, 44, against our 5. About 10 papers use 4.
   - Cleaning every pixel in time: against a running median -2 mean, 12 rms; Eureka!'s `ff_outlier` 0, 4. `ff_outlier` measures its limit over the whole visit, transit included, and in synthetic
-    pixels misses 15 sigma hits on every visit but HD 209458b. No gain in error or score: not needed beside the outlier rejection of the optimal extraction.
+    pixels removes 15 sigma hits on HD 209458b (99 %) but few or none on WASP-107b, WASP-80b and HAT-P-12b (0-5 %; WASP-39b 64 %). No gain in error or score: not needed beside the outlier rejection of the optimal extraction.
   - Not established: width and cleaning on the other four visits; why MIRI at 5.0-5.5 um sits 260-450 ppm below NIRCam at 4.7-5.0 um on the three visits compared.
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
