@@ -1698,7 +1698,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The run report's 1e-4 check for unmodelled species is too loose for CS2: a mixing ratio of 1e-5 adds about
     420 ppm at 4.5-4.7 um [M, vulcan-forward].
 - The UV cross sections are for room temperature. Taking them at each layer's temperature moves O/H, C/O, S/O and Kzz by at most
-  about 0.4 sigma on the planets where it could be measured, and too much to reweight on WASP-39b and WASP-107b [M, vulcan-retrieval
+  about 0.6 sigma on the planets where it could be measured (HAT-P-12b the most), and too much to reweight on WASP-39b and WASP-107b [M, vulcan-retrieval
   notes "Physics assumptions and limitations"]. Whether to change it is not decided (`todo.md` item 25).
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's (the maintainer decided).
   - The fit is in absolute abundances, so the reference is a division after the run [M, code].
