@@ -31,7 +31,7 @@ config:
   obs_wl_lo: 1.02                        # um, inside the model band (1.01-12.1 um)
   prior_Tirr: [650.1, 2275.3]            # [0.4, 1.4] x sqrt(2) Teq, Teq 1149 K
   prior_lnM_sigma: 0.1139             # the mass's fractional error: sigma of the normal prior on M / M0
-  cloud_model: powerlaw                  # a uniformly mixed power-law opacity; the other survey runs: deck
+  cloud_model: powerlaw                  # a uniformly mixed power-law opacity; powerlaw_mie when a MIRI bin is fitted
   prior_log10kappa_cloud: [-7.0, 1.0]    # cm^2/g at 3.5 um, as the WASP-39b case
   prior_cloud_alpha: [0.0, 12.0]         # 0 grey, 4 Rayleigh-like; 12 as one posterior presses 6, the limit of earlier runs
 
