@@ -206,12 +206,27 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   SOSS papers use them [P]. With y and y-width added, the median bin's BIC gets worse by 8 to 15 on every NIRSpec and NIRCam detector. By reweighting the 11 finished runs
   the largest shifts are C/O -0.31 sigma (HD 189733b) and O/H -0.23 (WASP-96b); the rest are at most 0.17 [M, same folder; SOSS position terms not tested]. The clearest case
   for them is HD 189733b F322W2: 13 of 47 bins prefer them and the slope moves by -17.6 +- 3.5 ppm/um.
-- **Gaussian process outside MIRI, and the fake-transit test.** Proposed: no Gaussian process on NIRSpec, NIRCam or SOSS. In the main fit 1 of 38 NIRSpec, 1 of 12 NIRCam and 11 of 32 SOSS
-  papers use one [P, `records/reduction_recipe_notes/paper_counts/`]. Test: an extra transit-shaped dip fitted out of transit at up to 14 places in every bin; the score is the scatter of
-  the dips over their quoted errors, after removing the part all bins share, which the retrieval's free offset takes up [M, `records/reduction_checks/fake_transits_nirspec_nircam_soss/`]. Of 42
-  detectors 35 score inside the 99 % limit for white noise. The other 7 have errors 4 to 20 % too small: HD 209458b F322W2 1.20, TOI-1130b NRS2 1.12, HAT-P-26b NRS1 1.10, WASP-166b G395M 1.09,
-  and SOSS order 1 of WASP-39b 1.07, WASP-107b 1.06 and WASP-166b 1.04. Most NIRCam detectors score 0.7-0.95: errors somewhat large. The shared part is strong on NIRCam
-  (3 to 15 sigma) and SOSS order 1 (2 to 7).
+- **Gaussian process outside MIRI, and the fake-transit test.** Open. In the main fit 1 of 38 NIRSpec, 1 of 12 NIRCam and 11 of 32 SOSS
+  papers use one [P, `records/reduction_recipe_notes/paper_counts/`]. Test: an extra transit-shaped dip fitted at up to 14 places in every bin of 42 light-curve sets
+  [M, `records/reduction_checks/fake_transits_nirspec_nircam_soss/`, `tilt/` for the slopes].
+  - Scatter of the dips over their quoted errors, less the part all bins share: outside the 99 % limit for white noise on HD 209458b F322W2 (1.20) and, barely, WASP-39b SOSS order 1 (1.07).
+    An earlier reading listed 7 sets: its simulated noise was drawn anew for each dip place, which made the limit too tight.
+  - That score misses a tilt of the whole spectrum. The slope of the dips with wavelength is beyond the 99 % limit (about 1.8 of the quoted slope error, rms over the places) on HD 189733b F322W2 (2.9)
+    and F444W (2.2), WASP-80b F322W2 (2.0), WASP-107b (3.2) and WASP-96b (2.2) SOSS order 1 and WASP-166b G395M (2.3); on HD 209458b F322W2 the curvature is (4.8). All other
+    NIRSpec sets pass.
+  - Size: a tilt of the excess (33-94 ppm across the band) moves C/O by 0.3-0.6 sigma on HD 189733b, WASP-80b and WASP-96b and 0.8 on WASP-166b (`tilt/tilt_shift.log`).
+  - Causes. Noise shared between bins (next entry) accounts for the NIRCam and SOSS tilts except part of HD 189733b F322W2 (2.1 left) and WASP-107b (2.0 left, a residual inside the transit that free limb
+    darkening removes, 1.4). WASP-166b G395M (2.2 left) and HD 209458b F322W2 (curve, 4.1 left) carry slow drifts that a quadratic baseline removes (1.1, 0.9), but BIC in white light rejects it on both.
+    HD 209458b's are 15-60 min wiggles of about 100 ppm, nearly the same in all colours and in both NIRCam visits: the star's surface [I].
+  - Tried and not enough: a Gaussian process in each bin (Matern-3/2) cures 1 of the 7 (HD 189733b F444W); trace position and width, and the white-light residual as a term, cure none.
+- **Error matrix from the light-curve residuals (Holmberg & Madhusudhan 2023).** Proposed for the next full rerun, open; it reopens the decision under "Noise shared between wavelength bins". Every bin pair gets the
+  correlation of its light-curve residuals times the two quoted errors, and the retrieval's likelihood uses that matrix. Published for SOSS: Holmberg & Madhusudhan 2023 (MNRAS 524, 377, section 6.3), and retrievals
+  with it in Constantinou & Madhusudhan 2024 (arXiv:2403.04825, eq. 2) and the TOI-270 d SOSS paper (arXiv:2511.13830, eq. 2). A minority: the papers found are few, and no count over all papers was made.
+  - Shared correlation: 0.13-0.34 plus a local part on NIRCam, 0.00-0.03 on NIRSpec and SOSS [M, `tilt/matrix_smooth.log`]. The slope error grows by 1.13-1.45 on NIRCam, 1.3-1.6 on SOSS order 1 and at most 1.06 on NIRSpec.
+    The row-by-row step adopted for the next rerun lowers NIRCam's share.
+  - The raw matrix must be smoothed (a constant plus an exponential in bin distance): its sampling noise alone moved HAT-P-26b's C/O by -0.35 sigma, the smooth one by +0.02.
+  - Finished fits by reweighting, all inside the rule [M, `tilt/matrix_shift.log`]: HAT-P-26b, TOI-1130b and WASP-96b at most 0.08 sigma, WASP-166b C/O +0.13, GJ 3470b at most 0.19, HD 189733b S/O -0.41,
+    WASP-80b S/O +0.45 and C/O +0.34. Widths change by 0.85 to 1.14.
 - **An automatic step search on the white-light residuals.** A jump over 10 "sigma" was added as a step. Injected
   jumps of 100-2500 ppm escaped and biased depths by +49 to +169 ppm, and by -207 ppm on WASP-96b, whose
   searchable window was 6 integrations [M, outside review]. Failed: replaced by steps only where a paper names the

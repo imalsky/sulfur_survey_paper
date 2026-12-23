@@ -239,7 +239,7 @@ Detail: `extensive_methods.md`.
 
 - **WASP-107b G395H NRS2:** its slope fails against Sing et al. 2024, unexplained (open).
 - **Noise shared between bins:** the fit treats bins as independent. On HD 189733b, including it moves C/O by +0.7
-  and S/O by -0.6 sigma.
+  and S/O by -0.6 sigma. A published error matrix is **proposed** for the next rerun (`notes.md`).
 - **Row-by-row 1/f noise on NIRCam:** the next full rerun removes it (decided; automatic). That
   cuts the slope error 9-17 % on two visits.
 - **Wider MIRI errors:** slow row drifts make them 1.1 to 1.8 times too small. The next full rerun fits the published WASP-80b
