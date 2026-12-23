@@ -215,6 +215,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     peaks of 216 ppm (WASP-39b, 2.54 um) and 109 ppm (WASP-96b, 1.59 um).
   - Gaia's RP magnitude is wrong for a faint star close to a bright one (TOI-1130b's at 3.6 arcsec is 0.03 of the prediction), so the brightness has to be fitted too.
   - NIRSpec, NIRCam and MIRI visits: no Gaia star found that needs a correction. A G 16.8 star lies in the HD 189733b F322W2 box (at most 52 ppm); no trace of it is clear in the frame.
+- **Two background scales on NIRISS SOSS, one on each side of the background's step.** Proposed for the next full rerun (exoTEDRF's `BackgroundStep: differential: True` on SUBSTRIP256; one scale on SUBSTRIP96, WASP-166b, where starlight
+  fills the area past the step and exoTEDRF refuses two). Of the 32 SOSS papers 14 use two scales, 11 one, 1 another way and 6 do not say; on SUBSTRIP256 14 of the 21 that say [P]. Record: `records/reduction_checks/soss_two_part_background/`.
+  - The two scales [M]: WASP-107b 0.847 and 0.788, so one scale takes 5 % too much sky past the step; WASP-39b 0.894 and 0.887, TOI-1130b 0.784 and 0.765, WASP-96b equal.
+  - Depths, two less one, run from raw data to Stage 3 with the control equal to production bit for bit [M]: a smooth dip ending at 2.13 um, at most 6.5 ppm on WASP-107b and 18 on WASP-96b, 0.33 and 0.13 of a bin's error; the HAT-P-12b
+    record's own two fits differ by up to 13 ppm. The light left over follows the star's transit, since the 1/f step scales each column by the white light curve [I], so the error stays small.
+  - Finished fits by reweighting: WASP-96b at most 0.05 sigma, TOI-1130b with a borrowed change at most 0.09. Not worth a rerun alone.
+  - Open: WASP-96b changes the most though its two scales agree; the change seems to enter at the group level [I], and which arm is nearer the truth there is not shown.
 - **Trace position and width terms in the NIRSpec, NIRCam and SOSS light-curve fits.** Not used: proposed to stay so (MIRI has its own entry). In the main reduction 13 of 38 NIRSpec, 4 of 15 NIRCam and 12 of 32
   SOSS papers use them [P]. With y and y-width added, the median bin's BIC gets worse by 8 to 15 on every NIRSpec and NIRCam detector. By reweighting the 11 finished runs
   the largest shifts are C/O -0.31 sigma (HD 189733b) and O/H -0.23 (WASP-96b); the rest are at most 0.17 [M, same folder; SOSS position terms not tested]. The clearest case

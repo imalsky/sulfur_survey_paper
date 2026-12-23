@@ -1,0 +1,3 @@
+export TMPDIR=/home/imalsky/tmp CRDS_PATH=/scratch/imalsky/crds_cache CRDS_SERVER_URL=https://jwst-crds.stsci.edu CRDS_CONTEXT=jwst_1293.pmap MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+V=$1
+exec taskset -c 8-19 /home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python -E -s /home/imalsky/tmp/claude-7011/-home-imalsky-VULCAN-Project/20c05fdd-7ab8-5de7-9745-29dcb471898a/scratchpad/recipe/A_background/two_arm.py /home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/${V}_SOSS /home/imalsky/tmp/claude-7011/-home-imalsky-VULCAN-Project/20c05fdd-7ab8-5de7-9745-29dcb471898a/scratchpad/recipe/A_background/$V
