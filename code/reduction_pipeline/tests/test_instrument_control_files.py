@@ -85,9 +85,16 @@ def test_miri_control_files_carry_the_decided_recipe(tmp_path, monkeypatch):
     assert (s["template_set"], s["eureka_repairs"], s["start_trim_s"], s["fit_band_um"]) == (
         "miri",
         False,
-        144,
+        1800,
         [5.0, 10.0],
     )
+    # one rule on every MIRI visit: no visit has its own trim, ramp, noise or chain setting
+    miri = [t for t, v in reduce.load_targets().items() if isinstance(v, dict) and v.get("mode") == "MIRI_LRS"]
+    rule = [
+        [reduce.load_settings(t, "mirimage")[k] for k in ("start_trim_s", "ramp", "noise_gp", "trace_terms", "nsteps")]
+        for t in miri
+    ]
+    assert rule == [[1800, True, True, True, 12000]] * 5
     gain = tmp_path / "crds" / "references" / "jwst" / "miri" / "jwst_miri_gain_0042.fits"
     gain.parent.mkdir(parents=True)
     fits.PrimaryHDU().writeto(gain)
@@ -113,7 +120,7 @@ def test_miri_control_files_carry_the_decided_recipe(tmp_path, monkeypatch):
         meta[stage] = MetaClass(str(tmp_path / f"s{stage}"), f"S{stage}_{s['label']}.ecf")
     m1 = meta[1]
     assert (m1.skip_firstframe, m1.skip_lastframe, m1.grouplevel_bg, m1.suffix) == (
-        True,
+        False,
         False,
         False,
         "mirimage_uncal",
@@ -150,8 +157,8 @@ def test_a_stage1_file_too_short_to_clip_across_integrations_is_refused(tmp_path
         reduce.check_segment_lengths([], minimum)
 
 
-def test_the_miri_start_trim_removes_the_baselines_nine_integrations(tmp_path, monkeypatch):
-    """At the cadence of WASP-39b 2783/1 (16.065 s, measured on its light curve) the trim is the baseline's 9."""
+def test_the_miri_start_trim_removes_the_first_30_minutes(tmp_path, monkeypatch):
+    """At the cadence of WASP-39b 2783/1 (16.065 s, measured on its light curve) 30 minutes hold 113 integrations."""
     cadence_s = 16.06496
     lc = tmp_path / "lc.h5"
     with h5py.File(lc, "w") as f:
@@ -177,7 +184,7 @@ def test_the_miri_start_trim_removes_the_baselines_nine_integrations(tmp_path, m
     }
     ecf_dir = reduce.render_s5(s, tmp_path, "sci", "white", [0], fit, [])
     ecf = (ecf_dir / f"S5_{s['label']}.ecf").read_text()
-    assert "manual_clip     [[0, 9]]" in ecf
+    assert "manual_clip     [[0, 113]]" in ecf
     assert "lsq_tol         1e-8" in ecf  # the converged start of the MIRI fits (notes.md "MIRI pilot")
 
 
@@ -231,6 +238,7 @@ def test_a_new_planet_visit_loads_and_renders_stages_1_to_5(tmp_path, monkeypatc
         v = soss_stage123.visit_settings(table, target)
         baseline = soss_stage123.baseline_integrations(v, time, time + cadence_s / reduce.SECONDS_PER_DAY)
         products = {"soss_timeseries": None, "outlier_maps": None, "centroids": None}
+        monkeypatch.setattr(soss_stage123, "subarray_rows", lambda _folder: (1793, 256))
         values = soss_stage123.yaml_values(
             v, tmp_path / "uncal", baseline, products, soss_stage123.PAPER / v["soss_background_file"]
         )
@@ -268,7 +276,7 @@ def test_a_new_planet_visit_loads_and_renders_stages_1_to_5(tmp_path, monkeypatc
         fit, sizes = white_fit.white_start(s, tmp_path)
         ramp = {"r1": reduce.RAMP_RATE_START} if s["ramp"] else None
         white = reduce.render_s5(s, tmp_path, "sci", "white", [0], dict(fit, ramp=ramp), sizes)
-        baseline_rec = {"ramp": s["ramp"], "source": s["ramp_source"]}
+        baseline_rec = {"ramp": s["ramp"], "source": s["ramp_source"]} | {k: s[k] for k in reduce.WHITE_BASELINE_KEYS}
         if s["ramp"]:
             baseline_rec.update(r0=1e-3, r1=30.0)
         orbit = {

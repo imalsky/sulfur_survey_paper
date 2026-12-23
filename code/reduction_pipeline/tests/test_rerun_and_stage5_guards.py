@@ -44,7 +44,7 @@ def fake_target(monkeypatch, topdir, s: dict) -> None:
 def test_a_rerun_refuses_to_mix_with_earlier_output(tmp_path, monkeypatch, step):
     """Stage 5, the white-light fit and exoTEDRF's Stages 1-3 stop before they write or delete anything."""
     fake_target(monkeypatch, tmp_path, settings([]) | {"mode": "G395H", "not_compared": ""})
-    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}, "planet_orbit": {}}))
     old, run = {
         "stage5": (tmp_path / "nrs1" / "Stage5_sci", lambda: reduce.run_s5("Test-1b", "sci")),
         "white_fit": (tmp_path / "nrs1" / "Stage5_white", white_fit.main),
@@ -74,7 +74,7 @@ def test_a_rerun_refuses_to_mix_with_earlier_output(tmp_path, monkeypatch, step)
 def test_stage5_refuses_a_failed_chunk_or_a_missing_channel(tmp_path, monkeypatch, case, message):
     """Every chunk must exit 0 and every bin must have its fit; with both, the fakes reach the stage log."""
     fake_target(monkeypatch, tmp_path, settings([]) | {"not_compared": ""})
-    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {"nrs1": {"steps": []}}}))
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {"nrs1": {"steps": []}}, "planet_orbit": {}}))
     (tmp_path / "logs").mkdir()
     (tmp_path / "nrs1").mkdir()
     np.savetxt(tmp_path / "nrs1" / "bins_sci.txt", [[3.0, 3.02], [3.02, 3.04], [3.04, 3.06]])

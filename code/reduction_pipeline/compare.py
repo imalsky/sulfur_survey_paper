@@ -12,7 +12,7 @@ the visit's mask (`masked_wavelengths_um`) left without a fit is refused, unless
 lists it with a source. A detector with a `not_compared` reason (targets.toml) has its science spectrum written and no
 published grid or pass bar; compare.json lists it with the reason and its file, which the spec builder refuses, and a
 target must have at least one compared detector. Writes TARGET/compare.json and TARGET/compare.png, then exits
-non-zero if any group fails. compare.json records the Stage 1-3 revision of the spectra, which the retrieval spec
+with code 3 if any group fails. compare.json records the Stage 1-3 revision of the spectra, which the retrieval spec
 builder checks against the driver's.
 """
 
@@ -48,6 +48,7 @@ from sciplot import INK, MS, RED, legend, panels
 from white_fit import PRIOR_EDGE_FRAC
 
 PPM = 1e6
+FAILED_BAR = 3  # exit code when a group fails; any other error ends with Python's 1
 MEDIAN_ABS_LIMIT = 0.5
 FRACTION_2SIGMA_LIMIT = 0.05
 ERROR_RATIO_RANGE = (0.7, 1.4)
@@ -336,7 +337,7 @@ def check_white_sampler(s: dict, sampler: dict | None, det: str) -> None:
     if not sampler:
         raise ValueError(f"{det}: orbit.json records no white-light sampler; rerun white_fit.py")
     entry = sampler.get(det, sampler) if "nsteps" not in sampler else sampler
-    wanted = {k: s[k] for k in ("nwalkers", "nsteps", "nburn")}
+    wanted = {"nwalkers": s["nwalkers"], "nsteps": s["white_nsteps"] or s["nsteps"], "nburn": s["nburn"]}
     if any(entry.get(k) != v for k, v in wanted.items()):
         raise ValueError(
             f"{det}: the white-light fit ran { ({k: entry.get(k) for k in wanted}) }, targets.toml now "
@@ -345,7 +346,7 @@ def check_white_sampler(s: dict, sampler: dict | None, det: str) -> None:
 
 
 def main() -> None:
-    """Write the science spectra and compare.json for the target given on the command line; exit 1 on a failed bar."""
+    """Write the science spectra and compare.json of the target on the command line; exit FAILED_BAR on a failed bar."""
     target = sys.argv[1]
     topdir = topdir_of(target)
     dets = detectors(target)
@@ -461,7 +462,10 @@ def main() -> None:
         )
     print("PASS" if out["pass_all"] else "FAIL")
     if not out["pass_all"]:
-        raise SystemExit(f"{target}: pass bar failed for {[d for d, g in out['groups'].items() if not g['pass']]}")
+        print(
+            f"{target}: pass bar failed for {[d for d, g in out['groups'].items() if not g['pass']]}", file=sys.stderr
+        )
+        sys.exit(FAILED_BAR)
 
 
 if __name__ == "__main__":

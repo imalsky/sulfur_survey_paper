@@ -1,9 +1,9 @@
 """Collect the blank-sky rate images into data/miri_blank_skies/ (usage: build_blank_skies.py FOLDER_OF_NPZ).
 
-The images are red.py's (check/): Stage 1 with the survey's MIRI settings and the flat reference. Left out: exposures
-with a star in the trace (the KELT-8 background visits 5687), and those with a star beside it. Those are ramps of
-MIN_GROUPS or more whose left and right side columns differ, in some 1 um band, by MAX_SIDE_DIFFERENCE more or less
-than is usual. Shorter ramps drift away from the usual as the detector settles, so the test says nothing there.
+The images are red.py's (first_group_dropped/): Stage 1 with the survey's MIRI settings and the flat reference. Left
+out: exposures with a star in the trace (the KELT-8 background visits 5687), and those with a star beside it.
+Those are ramps of MIN_GROUPS or more whose left and right side columns differ, in some 1 um band, by
+MAX_SIDE_DIFFERENCE more or less than is usual. Shorter ramps drift away from the usual as the detector settles, so the test says nothing there.
 """
 
 import sys

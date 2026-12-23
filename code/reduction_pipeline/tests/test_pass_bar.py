@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import reduce
-from driver_helpers import KEPT, REVISION, fake_stage5, settings, write_chain
+from driver_helpers import KEPT, NO_BASELINE_TERMS, REVISION, fake_stage5, settings, write_chain
 
 
 def bar(tmp_path) -> dict:
@@ -235,9 +235,13 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
             "target": "T",
             "detector": det,
             "ramp": False,
+            "noise_gp": False,
+            "trace_terms": False,
+            "start_trim_s": 0,
             "mode": "SOSS",
             "nwalkers": 50,
             "nsteps": 3000,
+            "white_nsteps": 0,
             "nburn": 1000,
             "pub_file": str(tmp_path / det),
             "pub_label": "test",
@@ -270,7 +274,7 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
         }
 
     fitted = dict.fromkeys(("t0_bjd_tdb", "a_rs", "inc", "rp", "scatter_mult", "steps"), 0.0)
-    orbit = {det: fitted | {"baseline": {"ramp": False, "source": ""}} for det in settings_of}
+    orbit = {det: fitted | {"baseline": NO_BASELINE_TERMS} for det in settings_of}
     sampler = {det: {"nwalkers": 50, "nsteps": 3000, "nburn": 1000, "seed": 1234} for det in settings_of}
     (tmp_path / "orbit.json").write_text(json.dumps({"detectors": orbit, "sampler": sampler}))
     monkeypatch.setattr(compare, "topdir_of", lambda _t: tmp_path)
@@ -295,10 +299,11 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
     assert out["not_compared"] == {"order2": {"reason": reason, "science_file": "SOSS_order2.csv"}}
     assert out["science_files"] == ["SOSS_order1.csv", "SOSS_order2.csv"]
     assert out["pass_all"] is True
-    # a failed bar keeps its verdict on disk and exits non-zero, which the queue's .failed marker rests on
+    # a failed bar keeps its verdict on disk and exits with its own code, which the queue reads
     monkeypatch.setattr(compare, "group_bar", lambda *a: group_bar(*a) | {"pass": False})
-    with pytest.raises(SystemExit, match=r"pass bar failed for \['order1'\]"):
+    with pytest.raises(SystemExit) as ended:
         compare.main()
+    assert ended.value.code == compare.FAILED_BAR
     assert json.loads((tmp_path / "compare.json").read_text())["pass_all"] is False
     monkeypatch.setattr(reduce, "load_settings", lambda _t, det: settings_of[det])
     monkeypatch.setattr(reduce, "render", lambda *_a: pytest.fail("a published grid was made for order 2"))
@@ -323,7 +328,7 @@ def test_each_grid_is_judged_on_the_fit_it_calls_for(tmp_path, monkeypatch, ramp
     )
     pub.to_csv(tmp_path / "pub.csv")
     s = settings([]) | {
-        "ramp": ramp, "mode": "G395H", "nwalkers": 50, "nsteps": 3000, "nburn": 1000,
+        "ramp": ramp, "mode": "G395H", "nwalkers": 50, "nsteps": 3000, "white_nsteps": 0, "nburn": 1000,
         "pub_file": str(tmp_path / "pub.csv"), "pub_label": "test", "fit_band_um": [3.0, 3.2], "not_compared": "", "pass_bar_excluded_um": [[3.2, 3.4]],
         "masked_wavelengths_um": [[3.2, 3.4]],
     }  # fmt: skip
@@ -340,7 +345,7 @@ def test_each_grid_is_judged_on_the_fit_it_calls_for(tmp_path, monkeypatch, ramp
         return fits
 
     fitted = {"t0_bjd_tdb": 0.0, "a_rs": 11.0, "inc": 87.0, "rp": 0.1, "scatter_mult": 1.0, "steps": []}
-    baseline = {"ramp": ramp, "source": "paper", "r1": 30.0}
+    baseline = NO_BASELINE_TERMS | {"ramp": ramp, "source": "paper", "r1": 30.0}
     sampler = {"nrs1": {"nwalkers": 50, "nsteps": 3000, "nburn": 1000, "seed": 1234}}
     orbit = {"detectors": {"nrs1": fitted | {"baseline": baseline}}, "sampler": sampler}
     (tmp_path / "orbit.json").write_text(json.dumps(orbit))
@@ -387,7 +392,7 @@ def test_compare_refuses_a_negative_published_error(tmp_path):
 
 
 def test_white_fit_sampler_must_match_the_settings():
-    s = {"nwalkers": 50, "nsteps": 12000, "nburn": 2000}
+    s = {"nwalkers": 50, "nsteps": 12000, "white_nsteps": 0, "nburn": 2000}
     compare.check_white_sampler(s, {"mirimage": dict(s, seed=1234)}, "mirimage")
     for record in ({"mirimage": dict(s, nsteps=6000, seed=1234)}, dict(s, nsteps=6000, seed=1234), None):
         with pytest.raises(ValueError, match="white"):

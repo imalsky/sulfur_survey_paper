@@ -22,6 +22,7 @@ import xarray as xr
 from astraeus import xarrayIO
 from astropy.io import fits
 from reduce import STAGE3_COMPLETE, detectors
+from soss_stage123 import FIELD_STARS_RECORD
 
 ORDERS = {"order1": 1, "order2": 2}  # a detector sub-table of a SOSS target, and the order it holds
 FLUX_UNITS = "DN/s"  # exoTEDRF stage3.py format_soss_spectra
@@ -116,6 +117,7 @@ def convert_visit(spectra: Path, topdir: Path, target: str, revision: int, dets:
     revision is the SOSS stage3_revision of targets.toml, which the driver checks before it reads the run.
     dets are the target's order sub-tables: SUBSTRIP96 holds no order 2, which exoTEDRF writes as zeros.
     log is the exoTEDRF Stage 3 log of these spectra (wave_correction).
+    STAGE3_COMPLETE also gets the fits of the neighbouring stars whose light was subtracted, when there are any.
     """
     if not dets or not set(dets) <= set(ORDERS):
         raise ValueError(f"{target}: SOSS detectors {dets} must be among {sorted(ORDERS)}")
@@ -134,6 +136,8 @@ def convert_visit(spectra: Path, topdir: Path, target: str, revision: int, dets:
             raise OSError(f"could not write {out}")
         rec = {"target": target, "detector": det, "stage": 3, "variant": "", "stage3_revision": revision,
                "masked_columns": [], "wave_correction_um": correction}  # fmt: skip
+        if (stars := spectra.with_name(FIELD_STARS_RECORD)).exists():
+            rec["field_stars"] = json.loads(stars.read_text())
         (run / STAGE3_COMPLETE).write_text(json.dumps(rec) + "\n")
         written.append(out)
     return written

@@ -79,6 +79,13 @@ SECONDS_PER_DAY = 86400.0
 RAMP_AMP_BOUND = 0.05
 RAMP_RATE_MIN, RAMP_RATE_MAX = 5.0, 100.0
 RAMP_AMP_START, RAMP_RATE_START = 1e-4, 30.0
+# The Matern-3/2 process of `noise_gp` (Eureka! GP, on time): start, lowest and highest ln variance and ln length in
+# days, and the width of the normal priors of the `trace_terms` slopes. Both from Triantafillides et al. 2026 (Zenodo
+# 25105532, S5_wasp80b_transit_white_fitpar.epf:59-63).
+GP_LN_VARIANCE = (-15, -22, -8)
+GP_LN_LENGTH = (-1, -8, 0)
+TRACE_TERM_SD = 0.1
+WHITE_BASELINE_KEYS = ("noise_gp", "trace_terms", "start_trim_s")  # in orbit.json beside the ramp (check_baseline)
 # The Eureka! release every setting, template and repair (`repair_*`) was checked against (`require_repaired_eureka`).
 EUREKA_VERSION_REPAIRED = "1.4"
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
@@ -391,7 +398,7 @@ def stage1_gain_file(stage2_dir: Path) -> str:
     path = locate_file(names.pop().removeprefix("crds://"), "jwst")
     if not Path(path).is_file():
         raise FileNotFoundError(
-            f"the gain file {path} that Stage 1 used is not in the CRDS cache; set CRDS_PATH as queue.sh does"
+            f"the gain file {path} that Stage 1 used is not in the CRDS cache; set CRDS_PATH as run_queue.py does"
         )
     return path
 
@@ -503,7 +510,7 @@ def require_repaired_eureka() -> None:
         raise RuntimeError(
             f"Eureka! {eureka.__version__} is installed, and the templates, settings and the "
             f"repairs in reduce.py are checked against {EUREKA_VERSION_REPAIRED}: run with the "
-            f"Eureka! {EUREKA_VERSION_REPAIRED} Python of queue.sh, or check them against the new "
+            f"Eureka! {EUREKA_VERSION_REPAIRED} Python (CLAUDE.md), or check them against the new "
             "release"
         )
 
@@ -755,6 +762,7 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
     first_kept = int(np.argmax(kept))  # Eureka!'s step time counts from here (StepModel, after manual_clip)
     ramp = fit["ramp"]
     funcs = ["batman_tr", "polynomial"] + (["expramp"] if ramp else []) + (["step"] if events else [])
+    funcs += (["ypos", "ywidth"] if s["trace_terms"] else []) + (["GP"] if s["noise_gp"] else [])
     values = dict(
         s,
         **fit,
@@ -785,12 +793,19 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
                 f"step{i}        {size:.6e}   'free'   {-STEP_PRIOR}   {STEP_PRIOR}   U\n"
                 f"steptime{i}    {t[e['first_integration']] - t[first_kept]:.8f}   'fixed'   0   10   U\n"
             )
+    if s["trace_terms"]:
+        epf += "\n# Linear terms in the trace's position and width.\n"
+        epf += "".join(f"{k}   0.0   'free'   0.0   {TRACE_TERM_SD}   N\n" for k in ("ypos", "ywidth"))
+    if s["noise_gp"]:
+        epf += "\n# Matern-3/2 process on time: ln variance and ln length in days.\n"
+        for name, (start, lo, hi) in (("A", GP_LN_VARIANCE), ("m", GP_LN_LENGTH)):
+            epf += f"{name}   {start}   'free'   {lo}   {hi}   U\n"
     (ecf_dir / "S5_fit_par.epf").write_text(epf)
     return ecf_dir
 
 
 def check_baseline(s: dict, o: dict) -> None:
-    """Refuse a detector's orbit.json entry whose ramp setting is not the one targets.toml lists now."""
+    """Refuse a detector's orbit.json entry whose baseline settings are not the ones targets.toml lists now."""
     b = o.get("baseline", {})
     if "source" not in b:
         raise KeyError(
@@ -802,6 +817,12 @@ def check_baseline(s: dict, o: dict) -> None:
             f"{s['target']} {s['detector']}: orbit.json was fitted with ramp = {b['ramp']}, "
             f"targets.toml now says {s['ramp']}; rerun white_fit.py"
         )
+    changed = [k for k in WHITE_BASELINE_KEYS if b.get(k) != s[k]]
+    if changed:
+        raise ValueError(
+            f"{s['target']} {s['detector']}: orbit.json was fitted with { ({k: b.get(k) for k in changed}) }, "
+            f"targets.toml now says { ({k: s[k] for k in changed}) }; rerun white_fit.py"
+        )
     if s["ramp"] and not (isinstance(b["source"], str) and b["source"].strip()):
         raise ValueError(f"{s['target']} {s['detector']}: orbit.json has a ramp with no source; rerun white_fit.py")
     if s["ramp"] and not RAMP_RATE_MIN < b["r1"] < RAMP_RATE_MAX:  # also refuses NaN
@@ -812,8 +833,11 @@ def check_baseline(s: dict, o: dict) -> None:
 
 
 def needs_sampler(s: dict) -> bool:
-    """Return whether a detector's published bins need Stage 5's sampler; least_squares_fit.py holds no ramp."""
-    return bool(s["ramp"])
+    """Return whether a detector's published bins need Stage 5's sampler.
+
+    least_squares_fit.py holds a line in time and flux steps only: no ramp, noise process or trace terms.
+    """
+    return bool(s["ramp"] or s["noise_gp"] or s["trace_terms"])
 
 
 def channel_fit(s: dict, orbit: dict) -> dict:
@@ -902,6 +926,8 @@ def run_s5(target: str, variant: str) -> None:
     require_repaired_eureka()  # before any control file is written; each chunk checks again
     topdir = topdir_of(target)
     orbit = json.loads((topdir / "orbit.json").read_text())
+    if "planet_orbit" not in orbit:
+        raise ValueError(f"{topdir / 'orbit.json'} holds each detector's own orbit; run planet_orbit.py on the planet")
     dets = detectors(target)
     if variant == "pub":
         settings = {d: load_settings(target, d) for d in dets}

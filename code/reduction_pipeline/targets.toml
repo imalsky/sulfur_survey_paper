@@ -13,12 +13,13 @@
 
 [defaults]
 uncal_dir = "uncal"
-ncpu = 18                    # CPUs of one queue lane (LANES in queue.sh)
+ncpu = 16                    # CPUs of one lane (LANES in run_queue.py)
 exotic_ld_direc = "data/reduction_reference_files/exotic_ld_data"
 nwalkers = 50
 # Walkers, steps and burn-in of the white-light and channel fits: the HAT-P-30b paper's 50 walkers, with twice its
 # 3000 steps (ours), so that every kept chain is over 20 autocorrelation times (WASP-94Ab NRS2 was 15 at 2000 kept).
 nsteps = 6000
+white_nsteps = 0             # steps of the white-light fit; 0: nsteps
 nburn = 2000
 tilt_events = []
 spot_windows = []            # spot-crossing windows to remove, each {start_bmjd, end_bmjd, source} (BMJD_TDB)
@@ -50,6 +51,8 @@ fixed_orbit = false          # true: a/R*, inclination and mid-transit held at t
 # whose paper fits one; never chosen from our data. ramp = true needs ramp_source: that paper's section or file line.
 ramp = false
 ramp_source = ""
+noise_gp = false             # a Matern-3/2 process on time in the white light and every channel (reduce.py GP_LN_*)
+trace_terms = false          # linear terms in the trace's position and width in the white light and every channel
 
 # Mode settings: the limb-darkening throughput (ExoTiC-LD mode name), the template folder, the mode's Stage 1-3
 # revision (raise it with every change that alters the mode's Stage 3 products) and whether the two Eureka! 1.4
@@ -97,15 +100,25 @@ sci_bins = "R100:2.88:5.17"
 [defaults.MIRI_LRS]
 ld_mode = "JWST_MIRI_LRS"
 template_set = "miri"
-# 2: static_flag_neighbours 0. 3: the sky light under the trace is subtracted (miri_sky.py).
-stage3_revision = 3
+# 2: static_flag_neighbours 0. 3: the sky light under the trace is subtracted (miri_sky.py). 4: the first group is
+# dropped.
+stage3_revision = 4
+held_stage3_revisions = [3]
 # A bin holds 4 to 11 rows, so masking the good rows beside a flagged one costs up to half of a bin (notes.md "MIRI
 # neighbour rows of the static-flag rule").
 static_flag_neighbours = 0
 eureka_repairs = false
-# Start trim: the baseline's Stage 5 file removes 9 integrations (manual_clip [[None,9]]); at the 16.065 s cadence
-# of 2783/1 the 10th starts 144.58 s after the first, so 144 s removes those 9 and 145 s would remove 10.
-start_trim_s = 144
+# One rule for every visit (extensive_methods.md "Light curves"): cut 30 minutes, then a line and one exponential, with
+# the noise process and trace terms of Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.6 and 3.8.1.
+start_trim_s = 1800
+ramp = true
+ramp_source = "every MIRI visit: Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.6 and 3.8.1; an exponential is fitted on 4 of the 5 visits by a paper on that visit (records/planet_selection/ramp_by_paper/)"
+noise_gp = true
+trace_terms = true
+nsteps = 12000  # the depth chains of all five visits are then at least 23 autocorrelation times long
+# At 12000 the white-light depth chain is 19 autocorrelation times on HAT-P-12b and the process length is unsettled on
+# WASP-80b; at 36000 it is 42 and 39 times.
+white_nsteps = 36000
 fit_band_um = [5.0, 10.0]
 # jwst's minimum_sigclip_groups: below it the jump step falls back to the two-point difference
 min_file_integrations = 100
@@ -174,11 +187,20 @@ sci_bins = "R100:3.89:4.998"
 # NIRISS SOSS. Start trim 87 s: the record's fit_lcurves.py drops integration 0 (cadence 87.9 s).
 [defaults.SOSS]
 template_set = "SOSS"
-stage3_revision = 2  # 2: the sign of exoTEDRF 2.0.0's wavelength correction repaired (soss_to_specdata.py)
+# stage3_revision 3: two background scales on SUBSTRIP256, and the light of field_stars subtracted. 2: the sign of
+# exoTEDRF 2.0.0's wavelength correction repaired (soss_to_specdata.py).
+stage3_revision = 3
+held_stage3_revisions = [2]
 eureka_repairs = false
 start_trim_s = 87
 crds_context = "jwst_1293.pmap"  # the record's run_DMS.py
 soss_background_file = "data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy"
+soss_spectrace_file = "jwst_niriss_spectrace_0023.fits"  # crds_context's trace file for SUBSTRIP256, in the CRDS cache
+# Neighbouring stars whose light is fitted in the deep frame and subtracted (soss_field_stars.py), brightest first. A
+# visit lists the stars that could move a fitted parameter by more than 0.25 sigma (extensive_methods.md
+# "Neighbouring stars on SOSS"). Each: the Gaia DR3 id, the RP magnitudes of the star and the host, the star's Teff
+# (K), its offset from the host on the detector (px along and across the trace), where the fit starts, and the source.
+field_stars = []
 
 # Orders: the record's wavelength ranges (Heinke et al. 2026 section 3.1: order 1 0.85-2.83 um, order 2
 # 0.6-0.85 um), cut to the ExoTiC-LD SOSS throughput files (order 1 to 2.81 um, order 2 from 0.63 um). Bins:
@@ -460,7 +482,7 @@ pub_file = "data/published_spectra/pass_bar_references/WASP-107b/G395H_NRS1_Sing
 pub_file = "data/published_spectra/pass_bar_references/WASP-107b/G395H_NRS2_Sing.csv"
 not_compared = "left out by the maintainer: fails the slope against Sing et al. 2024 (+82 ppm/um, 4.5 scaled errors) with no stated cause, until their TEATRO spectrum or the authors settle it (notes.md 'WASP-107b G395H slope trace')"
 
-# The NIRCam known-answer visit (the pilot's). System numbers as [WASP-39b]. ncpu: this run's 16 CPUs.
+# The NIRCam known-answer visit (the pilot's). System numbers as [WASP-39b].
 [WASP-39b_F322W2]
 planet = "WASP-39b"
 program = "1366"
@@ -475,7 +497,6 @@ rp_rs = 0.1457
 teff = 5485
 logg = 4.453
 feh = 0.01
-ncpu = 16
 pub_label = "Carter et al. 2024 (CM24), F322W2 R100"
 [WASP-39b_F322W2.nrcalong]
 pub_file = "data/published_spectra/pass_bar_references/WASP-39b/F322W2_R100.csv"
@@ -544,7 +565,7 @@ nsteps = 26000  # white-light depth chain 18 autocorrelation times at 6000; scie
 pub_file = "data/published_spectra/pass_bar_references/HD189733b/F322W2_Zhang.csv"
 
 # The second NIRCam known-answer visit (F444W). No spot window: Fu et al. 2024 see "no visible starspot crossing
-# during the F444W visit". ncpu: this run's 12 CPUs.
+# during the F444W visit".
 [HD189733b_F444W]
 planet = "HD189733b"
 program = "1633"
@@ -559,7 +580,6 @@ rp_rs = 0.15534
 teff = 5052
 logg = 4.49
 feh = -0.02
-ncpu = 12
 pub_label = "Zhang et al. 2025 (AJ 169, 38; arXiv:2410.22398), uncorrected"
 ramp = true
 ramp_source = "Zhang et al. 2025 (arXiv:2410.22398) Sec. 3: F (1 + A exp(-t/tau) + ...) in the white light and every channel, 'the same systematics model with the same priors'; r1 prior not given"
@@ -686,7 +706,7 @@ pub_label = "Beatty et al. 2024 (arXiv:2406.04450), Pegasus reduction (their fid
 [GJ3470b_F444W.nrcalong]
 pub_file = "data/published_spectra/pass_bar_references/GJ3470b/F444W_R100.csv"
 
-# The MIRI LRS known-answer visit (the pilot's). System numbers as [WASP-39b]. ncpu: this run's 12 CPUs.
+# The MIRI LRS known-answer visit (the pilot's). System numbers as [WASP-39b].
 [WASP-39b_MIRI_LRS]
 planet = "WASP-39b"
 program = "2783"
@@ -701,17 +721,13 @@ rp_rs = 0.1457
 teff = 5485
 logg = 4.453
 feh = 0.01
-ncpu = 12
 pub_label = "Powell et al. 2024 (Zenodo 10055845), Eureka! 0.25 um"
-ramp = true
-ramp_source = "Powell et al. 2024 (arXiv:2407.07965) Methods, Eureka!: expramp in the white light and every channel, r0 and r1 free, r1 U(5, 100) per day (Zenodo 10055845, S5_wasp39b_transit_lrs_fitpar.epf:33-34)"
 [WASP-39b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the pinned map (the record binned on specwcs_0006;
 # records/reduction_checks/baseline_miri/pin_reference_edges.py). Rerun that script after a Stage 3 rerun.
 pub_file = "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv"
 
 [HAT-P-12b_MIRI_LRS]
-nsteps = 9000  # the white-light depth chain reached 17 autocorrelation times at 6000
 planet = "HAT-P-12b"
 program = "1281"
 obs = 1
@@ -726,8 +742,6 @@ teff = 4650
 logg = 4.61
 feh = -0.29
 pub_label = "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), CASCADe reduction (Bouwman et al. in prep.)"
-ramp = true
-ramp_source = "Wu et al. (ExoEcho III) public Stage 5 file for this visit fits an exponential ramp, r1 U(1, 150) per day; Heinke et al. 2026 (arXiv:2604.01219) Sec. 2 leave their MIRI fit to Bouwman et al. (in prep.) (records/planet_selection/ramp_by_paper/)"
 [HAT-P-12b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the specwcs_0006 map
 # (records/reduction_checks/baseline_miri/pin_HAT-P-12b.log): the table cut to 4.95-12.0 um; the map is inferred,
@@ -735,8 +749,6 @@ ramp_source = "Wu et al. (ExoEcho III) public Stage 5 file for this visit fits a
 pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
 
 [WASP-80b_MIRI_LRS]
-nsteps = 12000  # one channel's depth chain on the published bins reached 18 autocorrelation times at 6000 and
-# just under 20 at 9000
 planet = "WASP-80b"
 program = "1177"
 obs = 1
@@ -752,21 +764,12 @@ teff = 4143
 logg = 4.663
 feh = -0.13
 pub_label = "Triantafillides et al. 2026 (arXiv:2604.13168), Eureka! reduction"
-ramp = true
-ramp_source = "Triantafillides et al. 2026 (arXiv:2604.13168) Sec. 3.6 and 3.8.1: an exponential ramp in the broadband and every LRS channel, r0 and r1 free; their file bounds r1 at 5-500 per day (Zenodo 25105532, LRS_ECFs/S5_wasp80b_transit_white_fitpar.epf:56-57), the survey's 5-100 is used"
-# MIRI settling (extensive_methods.md "Where a setting comes from"): the compared reduction's start trim, its record over its text (as for
-# WASP-39b). The paper's Sec. 3.8.1 says 200 integrations; its record's Stage 5 files clip 800
-# (Zenodo 25105532, LRS_ECFs/S5_wasp80b_transit.ecf:28, manual_clip [[None,800]]). At the 4.77093 s cadence of
-# 1177/1 the 801st starts 3816.74 s after the first, so 3816 s removes those 800.
-start_trim_s = 3816
 [WASP-80b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the specwcs_0006 map
 # (records/reduction_checks/baseline_miri/pin_WASP-80b.log).
 pub_file = "data/published_spectra/pass_bar_references/WASP-80b/MIRI_LRS_Triantafillides_pinned.csv"
 
 [WASP-107b_MIRI_LRS]
-nsteps = 12000  # one channel's depth chain on the published bins reached 18 autocorrelation times at 6000 and
-# 19 at 9000 after the sky correction
 planet = "WASP-107b"
 program = "1280"
 obs = 1
@@ -781,13 +784,6 @@ teff = 4425
 logg = 4.633
 feh = 0.02
 pub_label = "Dyrek et al. 2024 (Nature 625, 51; arXiv:2311.12515), Eureka! reduction"
-ramp = true
-ramp_source = "Dyrek et al. 2024 (arXiv:2311.12515) Methods 1.2: exponential and second-order polynomial systematics, free in the white light and every channel; r1 prior not given"
-# MIRI settling (extensive_methods.md "Where a setting comes from"): the paper's own start trim. Dyrek et al. 2024 Methods 1.2, the compared Eureka!
-# reduction, "trimmed the 250 first integrations"; at the 6.5214 s cadence of 1280/1 the 251st starts 1630.35 s after
-# the first, so 1630 s removes those 250. With the mode's 144 s the white ramp rate sits at its bound
-# (notes.md "MIRI start trim: WASP-107b").
-start_trim_s = 1630
 [WASP-107b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the specwcs_0006 map
 # (records/reduction_checks/baseline_miri/pin_WASP-107b.log).
@@ -818,16 +814,6 @@ feh = 0.01
 fixed_orbit = true
 transit_evidence = "partial transit (0.27 of T1-T4 covered): predicted mid-transit 2460140.48362 BJD_TDB (our NIRCam mid-transit plus 70 periods), +4.26 h from the exposure mid; the ingress is inside the exposure"
 pub_label = "Chubb et al. 2026 (arXiv:2606.00177; Zenodo 20089901), ExoTiC-MIRI 1-leaf spectrum"
-# No ramp: the compared spectrum is Chubb et al.'s short-baseline branch, fitted with a linear baseline only
-# (errors_found.md item 29). With a 2000 cut a free ramp sat at the 5 per day bound and traded with the slope on
-# this partial transit (records/reduction_checks/miri_hd209458b_ramp).
-ramp = false
-# MIRI settling (extensive_methods.md "Where a setting comes from"): the compared reduction's start trim. The compared spectrum (column 3 of the
-# released table, the paper's main result) is the short-baseline branch, a 10,000-integration cut with a linear
-# baseline (Chubb et al. 2026 Sec. 3.3 and App. A), not the 2,000 cut the paper's Fig. 3 labels it with
-# (errors_found.md item 29). At the 1.27243 s cadence of 2667/51 the 10,001st starts 12724.30 s after the first,
-# so 12724 s removes those 10,000 (records/reduction_checks/miri_pass_bar_traces/hd209458b).
-start_trim_s = 12724
 [HD209458b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the specwcs_0006 map
 # (records/reduction_checks/baseline_miri/pin_HD209458b.log).
@@ -877,6 +863,7 @@ logg = 4.453
 feh = 0.01
 transit_evidence = "transit (full): predicted mid-transit 2459787.57146 BJD_TDB, +0.84 h from the exposure mid (2459787.36581-2459787.70737); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid"
 pub_label = "Carter et al. 2024 (Nat. Astron. 8, 1008), SOSS R=100"
+field_stars = [{gaia_dr3 = "3643098772089343104", rp_mag = 18.1114, host_rp_mag = 11.3158, teff = 3223, offset_px = [-944.8, -46.0], source = "Gaia DR3 (host 3643098875168270592): positions moved to 2022.57 by their proper motions and turned by the uncal header's PA_APER, 0.0658 arcsec per pixel; Teff from G - RP = 1.179 on the PHOENIX colours (records/reduction_checks/soss_field_stars/geom.py, model.py). Listed by the 0.25 sigma rule (notes.md \"Light of neighbouring stars on the SOSS trace\")"}]
 # Grid exclusions, not contaminant masks: the columns left out of every light-curve grid of Carter et al.'s record.
 ["WASP-39b_SOSS".order1]
 pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order1_Carter.csv"
@@ -928,12 +915,13 @@ logg = 4.42
 feh = 0.14
 transit_evidence = "transit (full): predicted mid-transit 2459751.82750 BJD_TDB, +0.49 h from the exposure mid (2459751.67342-2459751.94057); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid"
 pub_label = "Radica et al. 2026 (arXiv:2604.05049), exoTEDRF SOSS R=300"
+field_stars = [{gaia_dr3 = "4990044874536787328", rp_mag = 18.0834, host_rp_mag = 11.8492, teff = 3962, offset_px = [-505.5, -17.1], source = "Gaia DR3 (host 4990044668377961984): positions moved to 2022.47 by their proper motions and turned by the uncal header's PA_APER, 0.0658 arcsec per pixel; Teff from G - RP = 0.924 on the PHOENIX colours (records/reduction_checks/soss_field_stars/geom.py, model.py; Radica et al. 2023 sec. 2.2.4 use 3900 K). Listed by the 0.25 sigma rule (notes.md \"Light of neighbouring stars on the SOSS trace\")"}]
 ["WASP-96b_SOSS".order1]
 pass_bar_excluded_um = [[2.0451, 2.0589]]
 pass_bar_excluded_source = "Radica et al. 2023 sec. 2.2.4: the reference corrects these bins for a ~750 ppm zeroth-order dilution that we mask instead"
 pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order1_Radica.csv"
 masked_wavelengths_um = [[2.0437, 2.0584]]
-masked_wavelengths_source = "Radica et al. 2023 (MNRAS; arXiv:2305.17001), sec. 2.2.4: a field-star zeroth order centred at column ~790 dilutes ~15 columns by ~750 ppm, which they subtract and we mask. The paper gives no exact columns: the range is columns 783-797 (790 -+ 7) on exoTEDRF 2.0.0's default order-1 solution (column mean of the CRDS jwst_1293 SUBSTRIP256 wavemap jwst_niriss_wavemap_0022.fits, 20-pixel padding removed), pixel edges rounded inward. The first-order field star (up to ~100 ppm) is not corrected"
+masked_wavelengths_source = "Radica et al. 2023 (MNRAS; arXiv:2305.17001), sec. 2.2.4: a field-star zeroth order centred at column ~790 dilutes ~15 columns by ~750 ppm, which they subtract and we mask. The paper gives no exact columns: the range is columns 783-797 (790 -+ 7) on exoTEDRF 2.0.0's default order-1 solution (column mean of the CRDS jwst_1293 SUBSTRIP256 wavemap jwst_niriss_wavemap_0022.fits, 20-pixel padding removed), pixel edges rounded inward. The first-order field star (up to ~100 ppm) is subtracted (field_stars)"
 ["WASP-96b_SOSS".order2]
 pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order2_Radica.csv"
 

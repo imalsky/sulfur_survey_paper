@@ -43,6 +43,7 @@ def settings(events: list) -> dict:
         "period": 4.0,
         "nwalkers": 50,
         "nsteps": 3000,
+        "white_nsteps": 0,
         "nburn": 1000,
         "t0_bjd": 2460000.6,
         "t14_h": 2.4,
@@ -61,7 +62,12 @@ def settings(events: list) -> dict:
         "fixed_orbit": False,
         "ramp": False,
         "ramp_source": "",
+        "noise_gp": False,
+        "trace_terms": False,
     }
+
+
+NO_BASELINE_TERMS = {"ramp": False, "source": "", "noise_gp": False, "trace_terms": False, "start_trim_s": 0}
 
 
 def write_chain(path, flat: np.ndarray, names: list) -> None:

@@ -1,11 +1,15 @@
 """Tests of the SOSS path: the conversion of exoTEDRF spectra to Eureka! Stage 3 and the filled configuration."""
 
 import json
+import os
 import re
+import subprocess
+from pathlib import Path
 
 import numpy as np
 import pytest
 import reduce
+import run_queue
 import soss_stage123
 import soss_to_specdata
 import yaml
@@ -72,8 +76,15 @@ def test_conversion_round_trip(tmp_path):
             assert ds.attrs["inst"] == "niriss"
             assert out.name == f"S3_hatp12b_soss_order{order}_ap0_bg0_SpecData.h5"
             rec = json.loads((out.parents[1] / reduce.STAGE3_COMPLETE).read_text())
+            assert rec.pop("wave_correction_um") == pytest.approx(shift)
             assert rec == {"target": "HAT-P-12b_SOSS", "detector": f"order{order}", "stage": 3, "variant": "",
-                           "stage3_revision": 1, "masked_columns": [], "wave_correction_um": pytest.approx(shift)}  # fmt: skip
+                           "stage3_revision": 1, "masked_columns": []}  # fmt: skip
+    # spectra with neighbouring stars subtracted carry the fits' record into the completion file
+    fits_record = [{"gaia_dr3": "1", "offset_px": [-500.0, -20.0], "brightness": 1.02}]
+    (tmp_path / soss_stage123.FIELD_STARS_RECORD).write_text(json.dumps(fits_record))
+    (out,) = soss_to_specdata.convert_visit(spectra, tmp_path / "stars", "HAT-P-12b_SOSS", 1, ["order1"],
+                                            tmp_path / "3.log")  # fmt: skip
+    assert json.loads((out.parents[1] / reduce.STAGE3_COMPLETE).read_text())["field_stars"] == fits_record
     full_bjd = exotedrf_file(tmp_path / "bjd.fits", T0_BMJD + 2400000.5 + 0.001 * np.arange(N_INT))
     with pytest.raises(ValueError, match="BMJD"):
         soss_to_specdata.read_order(full_bjd, 1, 0.0)
@@ -106,6 +117,7 @@ def test_rendered_yaml_is_complete(tmp_path, monkeypatch):
         assert (c["baseline_ints"], c["st_teff"], c["planet_letter"]) == ([95, -52], 4665, "b")
         assert (c["crds_cache_path"], c["input_dir"]) == (str(tmp_path / "crds"), f"{tmp_path / 'uncal'}/")
         assert c["soss_background_file"] == str(tmp_path / "data" / "bg.npy")  # SUBSTRIP256: the file itself
+        assert c["stage1_kwargs"] == c["stage2_kwargs"] == {"BackgroundStep": {"differential": True}}
         if name == "firstpass":
             assert (c["soss_timeseries"], c["outlier_maps"], c["centroids"]) == ("None", "None", "None")
         else:
@@ -154,7 +166,9 @@ def test_a_substrip96_visit_gets_its_background_rows_and_order_1_alone(tmp_path,
     out = soss_stage123.render_yaml(
         soss_stage123.yaml_values(s, uncal, [90, -90], products, background), tmp_path / "firstpass.yaml"
     )
-    assert yaml.safe_load(out.read_text())["soss_background_file"] == str(background)
+    c = yaml.safe_load(out.read_text())
+    assert c["soss_background_file"] == str(background)
+    assert c["stage1_kwargs"] == c["stage2_kwargs"] == {}  # one background scale
 
     other = tmp_path / "uncal256"
     other.mkdir()
@@ -199,6 +213,97 @@ def test_a_substrip96_visit_gets_its_background_rows_and_order_1_alone(tmp_path,
     assert lo.size > 100
     assert lo.min() >= 0.85
     assert hi.max() <= 2.81 + 1e-6
+
+
+def exotedrf_python() -> Path:
+    """Return the exoTEDRF interpreter the queue runs the SOSS parts with; skip the test where it is not installed."""
+    python = Path(run_queue.EXOTEDRF_PYTHON)
+    if not python.exists():
+        pytest.skip(f"no exoTEDRF interpreter at {python}")
+    return python
+
+
+@pytest.mark.parametrize(("first_row", "n_rows"), [(1793, 256), (1803, 96)])
+def test_background_scales_on_each_side_of_the_step(tmp_path, monkeypatch, first_row, n_rows):
+    """Run exoTEDRF's step as the driver does, on a stepped background whose two sides have different scales.
+
+    SUBSTRIP256 gets both scales back at the group and the integration level. SUBSTRIP96 gets the scale before the
+    step on both sides. The keywords are accepted, and a misspelt step or step keyword is refused.
+    """
+    python = exotedrf_python()
+    column = np.arange(2048)
+    model = np.tile(1.0 + 0.6 * np.clip((column - 695) / 10, 0, 1) + 1e-4 * column, (256, 1))
+    np.save(tmp_path / "bg.npy", model)
+    (tmp_path / "uncal").mkdir()
+    uncal_header(tmp_path / "uncal" / "a-seg001_nis_uncal.fits", first_row, n_rows)
+    monkeypatch.setenv("CRDS_PATH", str(tmp_path / "crds"))
+    s = {"target": "V", "soss_background_file": str(tmp_path / "bg.npy"), "planet": "Vb", "teff": 5000, "logg": 4.5,
+         "feh": 0.0}  # fmt: skip
+    background = soss_stage123.background_for(s, tmp_path / "uncal", tmp_path)
+    products = {"soss_timeseries": None, "outlier_maps": None, "centroids": None}
+    values = soss_stage123.yaml_values(s, tmp_path / "uncal", [2, -2], products, background)
+    rendered = soss_stage123.render_yaml(values, tmp_path / "firstpass.yaml")
+    script = Path(__file__).parent / "exotedrf_background.py"
+    env = {**os.environ, **soss_stage123.ONE_THREAD, "MPLBACKEND": "Agg", "PYTHONPATH": str(script.parents[1])}
+    done = subprocess.run([python, "-B", "-s", script, rendered, tmp_path / "out.npz"], cwd=tmp_path, env=env,
+                          capture_output=True, text=True, check=False)  # fmt: skip
+    assert done.returncode == 0, done.stderr[-3000:]
+    with np.load(tmp_path / "out.npz") as out:
+        for left in out["left"]:
+            before, after = left[:, :690], left[:, 710:]
+            assert abs(np.median(before)) < 1e-3  # of a background of about 1
+            wanted = 0.0 if n_rows == 256 else np.median(out["truth"][:, 710:]) * (1 - 0.85 / 0.79)
+            assert np.median(after) == pytest.approx(wanted, abs=2e-3)
+        accepted, bad_key, bad_step = out["refused"][:6].reshape(2, 3).T
+        assert (accepted == "").all()
+        assert all("diferential" in m for m in bad_key)
+        assert all("BackgroundStp" in m for m in bad_step)
+        assert "BackgroundStep" in out["refused"][6]  # run_stage3 would ignore it
+
+
+def test_only_part_2_gets_the_field_stars_and_their_record_ends_beside_the_spectra(tmp_path, monkeypatch):
+    """A visit without a listed star gets the same commands as before."""
+    commands = []
+
+    class Done:
+        args = ()
+
+        def wait(self):
+            return 0
+
+    def start(cmd, _env, _log, _cpu=None):
+        commands.append(cmd)
+        return Done()
+
+    monkeypatch.setattr(soss_stage123, "start", start)
+    for name, stars in (("without", None), ("with", tmp_path / "stars.npz")):
+        out = tmp_path / name / soss_stage123.OUT
+        for file in ("Stage1/a_jump.fits", "Stage2/a_badpixstep.fits", "Stage3/a_box_spectra_fullres.fits"):
+            (out / file).parent.mkdir(parents=True)
+            (out / file).touch()
+        if stars:
+            (out / "Stage2" / soss_stage123.FIELD_STARS_RECORD).touch()
+        spectra = soss_stage123.run_pass(
+            name, Path("c.yaml"), tmp_path / name, False, ["py", "part"], {}, tmp_path, stars
+        )
+        assert spectra.with_name(soss_stage123.FIELD_STARS_RECORD).exists() == bool(stars)
+    without, with_stars = commands[:4], commands[4:]
+    assert without[2] == ["py", "part", "c.yaml", "2", str(tmp_path / "without")]
+    assert with_stars[2] == [*without[2][:-1], str(tmp_path / "with"), "--field-stars", str(tmp_path / "stars.npz")]
+    assert not any("--field-stars" in c for c in (with_stars[0], with_stars[1], with_stars[3]))
+
+
+def test_a_constant_star_leaves_no_trace_in_the_depth(tmp_path):
+    """Run exoTEDRF's 1/f step at both levels on a transit beside a constant star (exotedrf_field_stars.py)."""
+    script = Path(__file__).parent / "exotedrf_field_stars.py"
+    env = {**os.environ, **soss_stage123.ONE_THREAD, "MPLBACKEND": "Agg", "PYTHONPATH": str(script.parents[1])}
+    done = subprocess.run([exotedrf_python(), "-B", "-s", script, tmp_path / "out.npz"], cwd=tmp_path, env=env,
+                          capture_output=True, text=True, check=False)  # fmt: skip
+    assert done.returncode == 0, done.stderr[-3000:]
+    with np.load(tmp_path / "out.npz") as out:
+        # The star lies outside the target's box, so what it does to the depth, ppm, is the 1/f step's doing alone.
+        assert out["left_in"] > 50
+        assert out["subtracted"] == pytest.approx(0.0, abs=1.0)
 
 
 def test_a_published_mask_keeps_its_columns_out_of_both_grids_and_the_white_light(tmp_path, monkeypatch):

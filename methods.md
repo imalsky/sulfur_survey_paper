@@ -99,7 +99,7 @@ shows that it is defective, or where a rule for all planets replaces it. For NIR
 ### Orbit
 
 **Orbit:** circular for every planet, although five have published eccentricities (0.02 to 0.12); that moves a depth by under 0.3 ppm [M]. Each
-detector now has its own orbit. Planned for the next full rerun: one orbit per planet, fitted to all its visits together, with a separate mid-transit
+detector now has its own orbit. Decided for the next full rerun: one orbit per planet, fitted to all its visits together, with a separate mid-transit
 time for each detector. A planet has one orbit, and on known planets in our real noise this cuts the error in a spectrum's slope by about 18 % [M].
 [Detail](extensive_methods.md#orbit).
 
@@ -110,7 +110,8 @@ added only where that visit's paper fits one, never chosen from our data.
 
 - **NIRCam** keeps this rule: only HD 189733b gets the curve.
 - **MIRI** settles for up to about an hour, and the time cut now differs by planet. Decided for the next full rerun: cut 30 min and fit
-  a line and one such curve on all five planets, and correct for small shifts of the star's image on the detector.
+  a line and one such curve on all five planets, and correct for small shifts of the star's image on the detector. The first reading of each integration, taken just after the
+  detector is reset, is dropped too, as in 14 of 15 MIRI papers. That makes the errors of HD 209458b 16 % larger, and the others' 4 % or less [M].
 
 ### Gaussian process for MIRI
 
@@ -158,8 +159,6 @@ Each spectrum must agree with a published one of the same visit within the error
 
 ### Still open
 
-- **MIRI:** the first reading of each integration is kept now, by an earlier decision, and dropping it is being tested. Also open: whether to remove a
-  faint electronic signal (left in now), and how wide a strip of the detector to sum.
 - **NIRSpec:** on one WASP-107b detector the depth depends on which readings are used. The cause is not proven, and no other planet is tested.
 
 The long file says [what is left out](extensive_methods.md#changes-and-data-left-out) (MIRI past 10 um, NIRSpec PRISM, one WASP-107b detector) and how

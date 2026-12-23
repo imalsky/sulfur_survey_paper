@@ -98,17 +98,21 @@ def test_a_white_light_ramp_rate_at_its_bound_is_refused(monkeypatch):
         "ramp": True,
         "ramp_source": "test",
         "screen_cleared": [],
+        "noise_gp": True,
+        "trace_terms": True,
+        "start_trim_s": 1800,
     }
+    held = {"noise_gp": True, "trace_terms": True, "start_trim_s": 1800}
     est = {"r0": {"median": 1e-3}, "r1": {"median": 50.0}}
     result = {"rp": 0.1, "chain_over_tau": 40.0, "slowest_gated": "rp", "estimates": est}
     tags = []
     monkeypatch.setattr(white_fit, "residual_screen", lambda *_: {})
     monkeypatch.setattr(white_fit, "read_white", lambda *args: (tags.append(args[3]), (dict(result), args[3]))[1])
     out = white_fit.white_result(s, None, {"time_offset": 0.0})
-    assert out["baseline"] == {"ramp": True, "source": "test", "r0": 1e-3, "r1": 50.0}
+    assert out["baseline"] == {"ramp": True, "source": "test", "r0": 1e-3, "r1": 50.0} | held
     assert tags == ["white_ramp"]
     off = white_fit.white_result(dict(s, ramp=False, ramp_source=""), None, {"time_offset": 0.0})
-    assert off["baseline"] == {"ramp": False, "source": ""}
+    assert off["baseline"] == {"ramp": False, "source": ""} | held
     assert tags == ["white_ramp", "white"]
     edge = white_fit.PRIOR_EDGE_FRAC * (reduce.RAMP_RATE_MAX - reduce.RAMP_RATE_MIN)
     for r1 in (reduce.RAMP_RATE_MIN + 0.5 * edge, reduce.RAMP_RATE_MAX - 0.5 * edge, float("nan")):
@@ -122,12 +126,16 @@ def test_a_white_light_ramp_rate_at_its_bound_is_refused(monkeypatch):
 
 def test_an_orbit_from_another_ramp_setting_is_refused():
     """Stage 5 and the pass bar both refuse fits made under an earlier ramp rule."""
-    s = {"target": "T", "detector": "nrs1", "ramp": True}
-    good = {"baseline": {"ramp": True, "source": "paper", "r0": 1e-3, "r1": 50.0}}
+    held = {"noise_gp": True, "trace_terms": True, "start_trim_s": 1800}
+    s = {"target": "T", "detector": "nrs1", "ramp": True} | held
+    good = {"baseline": {"ramp": True, "source": "paper", "r0": 1e-3, "r1": 50.0} | held}
     reduce.check_baseline(s, good)
     bad = [
         ({}, "no ramp setting"),
         ({"baseline": {"ramp": False, "source": ""}}, "fitted with ramp = False"),
+        ({"baseline": dict(good["baseline"], start_trim_s=144)}, "start_trim_s"),
+        ({"baseline": dict(good["baseline"], noise_gp=False)}, "noise_gp"),
+        ({"baseline": {k: v for k, v in good["baseline"].items() if k != "trace_terms"}}, "trace_terms"),
         ({"baseline": dict(good["baseline"], source=" ")}, "ramp with no source"),
         ({"baseline": dict(good["baseline"], r1=float("nan"))}, "ramp rate r1"),
         ({"baseline": dict(good["baseline"], r1=500.0)}, "ramp rate r1"),

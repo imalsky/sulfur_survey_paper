@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import reduce
-from driver_helpers import EVENT, LISTED, N_INT, N_REMOVED, settings
+from driver_helpers import EVENT, LISTED, N_INT, N_REMOVED, NO_BASELINE_TERMS, settings
 from least_squares_fit import fit_channels, fit_light_curve
 
 T0 = 60325.6
@@ -52,12 +52,13 @@ def test_known_depths_are_recovered(tmp_path):
     """The slope, the tilt step, the masked point and every removed integration leave the known radii exact."""
     s = visit(tmp_path)
     white = {"time_offset": 60325.0, "t0_bmjd": T0, "a_rs": ORBIT["a"], "inc": ORBIT["inc"], "rp": 0.1}
-    orbit = {"detectors": {"nrs1": white | {"baseline": {"ramp": False, "source": ""}}}}
+    orbit = {"detectors": {"nrs1": white | {"baseline": NO_BASELINE_TERMS}}}
     fits = fit_channels(s, tmp_path, "sci", orbit)
     np.testing.assert_allclose(fits["rp"], RP, atol=1e-8)
     assert fits[["wave_low", "wave_hig"]].to_numpy().tolist() == [[3.0, 3.1], [3.1, 3.2]]
-    with pytest.raises(ValueError, match="use the sampled fits"):
-        fit_channels(s | {"ramp": True}, tmp_path, "sci", orbit)
+    for term in ("ramp", "noise_gp", "trace_terms"):
+        with pytest.raises(ValueError, match="use the sampled fits"):
+            fit_channels(s | {term: True}, tmp_path, "sci", orbit)
 
 
 def test_errors_match_the_scatter_of_repeated_fits():
@@ -130,7 +131,7 @@ def test_only_a_ramp_visit_samples_the_published_bins(tmp_path, monkeypatch, ram
     (tmp_path / "logs").mkdir()
     (tmp_path / "nrs1").mkdir()
     np.savetxt(tmp_path / "nrs1" / "bins_pub.txt", [[3.0, 3.1], [3.1, 3.2]])
-    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {"nrs1": {"steps": []}}}))
+    (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {"nrs1": {"steps": []}}, "planet_orbit": {}}))
     monkeypatch.setattr(reduce, "require_repaired_eureka", lambda: None)
     monkeypatch.setattr(reduce, "topdir_of", lambda _t: tmp_path)
     monkeypatch.setattr(reduce, "detectors", lambda _t: ["nrs1"])

@@ -4,14 +4,14 @@ usage: white_fit.py TARGET
 
 Each detector is fitted alone, as the BOWIE-ALIGN reductions do. Free: mid-transit time, a/R*, inclination, Rp/R*,
 a linear baseline and an error multiplier, plus an exponential ramp (amplitude and rate) on a visit whose paper fits
-one (targets.toml `ramp`, with its source; never chosen from our data). Fixed: the period, a circular orbit and the
+one (targets.toml `ramp`, with its source; never chosen from our data), and on MIRI a Matern-3/2 noise process and
+linear terms in the trace's position and width (`noise_gp`, `trace_terms`). Fixed: the period, a circular orbit and the
 quadratic limb darkening of the Stage 4 white-light ExoTiC-LD values. A target with `fixed_orbit` (a visit that holds
 only part of the transit) holds a/R*, inclination and mid-transit at its targets.toml values in white light too.
 The fit is Eureka!'s own white-light fit (its 'white_fixed' parameters) on the Stage 4 science light curves, with
 every spectroscopic channel skipped. Each mirror tilt event listed in targets.toml is fitted as a flux step at its
 integration and removed (Alderson et al. 2023). Two screens stop the target on an unlisted step: the Stage 3 trace
-width before the fit and the white-light residuals after it. Writes TARGET/orbit.json, which the Stage 5 channel
-fits and compare.py read.
+width before the fit and the white-light residuals after it. Writes TARGET/orbit.json for Stage 5 and compare.py.
 """
 
 import glob
@@ -24,7 +24,6 @@ import h5py
 import numpy as np
 import pandas as pd
 from astropy.table import Table
-
 from reduce import (
     CHAIN_GATED,
     DRIVER,
@@ -33,6 +32,7 @@ from reduce import (
     RAMP_RATE_MAX,
     RAMP_RATE_MIN,
     RAMP_RATE_START,
+    WHITE_BASELINE_KEYS,
     chain_over_tau,
     detectors,
     lc_file,
@@ -315,7 +315,7 @@ def check_white(s: dict, fit: dict, out: dict) -> None:
     if out["chain_over_tau"] < MIN_CHAIN_OVER_TAU:
         raise ValueError(
             f"{s['target']} {det}: the white-light chain is {out['chain_over_tau']:.0f} autocorrelation "
-            f"times of {out['slowest_gated']} long, below {MIN_CHAIN_OVER_TAU:.0f}; raise nsteps in "
+            f"times of {out['slowest_gated']} long, below {MIN_CHAIN_OVER_TAU:.0f}; raise white_nsteps in "
             f"targets.toml"
         )
 
@@ -325,7 +325,7 @@ def white_result(s: dict, topdir, fit: dict) -> dict:
     out, run_dir = read_white(s, topdir, fit, WHITE_TAGS[s["ramp"]])
     check_white(s, fit, out)
     out["residual_step"] = residual_screen(run_dir, s["detector"], fit["time_offset"], s["screen_cleared"])
-    out["baseline"] = {"ramp": s["ramp"], "source": s["ramp_source"]}
+    out["baseline"] = {"ramp": s["ramp"], "source": s["ramp_source"]} | {k: s[k] for k in WHITE_BASELINE_KEYS}
     if s["ramp"]:
         out["baseline"].update(r0=out["estimates"]["r0"]["median"], r1=out["estimates"]["r1"]["median"])
     return out
@@ -337,6 +337,8 @@ def main() -> None:
     topdir = topdir_of(target)
     dets = detectors(target)
     settings = {d: load_settings(target, d) for d in dets}
+    for s in settings.values():
+        s["nsteps"] = s["white_nsteps"] or s["nsteps"]
     old = [
         str(topdir / d / f"Stage5_{tag}")
         for d in dets

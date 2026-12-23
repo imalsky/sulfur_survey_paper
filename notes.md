@@ -187,6 +187,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     better by over 10 %, 2 worse) and of its mean depth by 8 % (0-19, a tie). With the limb darkening right it cuts both by 35 %. Worse in slope: WASP-39b SOSS order 1 (27 to 31 ppm/um) and WASP-96b SOSS order 1 (22 to 27). MIRI is not in the test.
     An outside review agrees and found the first version too favourable (24 and 14 %): it took the bins as linear in the impact parameter. These numbers refit them.
   - The test assumes that a planet has one orbit, and that the free limb darkening is the star's; part of it can be slow noise [I].
+  - The comparisons with published spectra at the shared orbit, on the light curves in use [M, least squares, detectors without a ramp]: only TOI-1130b SOSS order 1 changes, from pass to fail. Its errors are 1.40 times the published ones where 1.4
+    is the limit, against 1.39 before; the shape agrees as well as before (slope -5.7 +- 6.6 ppm/um, median 0.28 sigma). So it is a margin already used up, not a disagreement of the spectra.
+  - WASP-39b: a/R* 11.433 +- 0.014, b 0.438 +- 0.002; one orbit raises chi-square by 16.4 for 8 fewer parameters.
   - Do the visits disagree? The rise of chi-square from separate orbits to one, against the same on known planets with one orbit [M, `visit_disagreement/`]: WASP-107b 132.8, reached by 20 % of the fakes; HAT-P-12b 32.6, by 24 %; the other eight by 33 %
     or more. An earlier p of 1e-5 for WASP-107b left out the error of the fixed limb darkening. With limb darkening free WASP-107b (57.8, fakes' 95 % 40.9) and HAT-P-12b (20.6, 10.1) still disagree by more than one orbit and slow noise give (under
     1 %). WASP-107b's transit lasts 9903 s on NRS2 and 9939 s on SOSS order 1.
@@ -201,7 +204,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Effect on finished fits, by reweighting: at most 0.11 sigma on 11 runs, 0.16 on WASP-39b (S/O; 401 effective rows, below the rule) and 0.10 on HAT-P-12b (S/O). WASP-107b cannot be reweighted (five effective rows): a linear estimate gives O/H +0.43, C/O +0.22, S/O +0.23
     sigma [E], so only its new fit will tell. HD 209458b is not measured.
 - **One orbit shared by the two detectors.** Superseded by "One orbit per planet", which includes it. Decided earlier by the maintainer for NIRSpec, which reversed the earlier choice of
-  fitting each detector alone. The spectra in use have each detector alone; the driver does not do the shared fit yet.
+  fitting each detector alone. The spectra in use have each detector alone; the driver now fits one orbit per planet (above).
   - Why: 17 of 36 papers with both detectors adopt one orbit, 10 more use it in one of several reductions, 9 never do [P, read at the source].
   - Size, least-squares refits of the Stage 4 light curves [M, `records/reduction_checks/shared_orbit_position_terms/`]: each detector moves by at most
     20 ppm in the mean (WASP-96b NRS2) and 2.4 ppm/um in slope. The NRS2 to NRS1 step against the published spectra falls from 27 to 15 ppm rms
@@ -216,12 +219,19 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     wrong (half the largest stamp offset, 9.3 s) moves a detector's mean depth by 0.2-9 ppm, which the free offset between detectors takes up, and its tilt by at most 0.8 ppm across the band
     [M, `records/reduction_checks/shared_orbit_position_terms/t0_offset.log`]. Hence one mid-transit time per detector.
   - The first six reductions used a shared orbit; dropping it moved WASP-39b by 0.36 sigma median on NRS1, 0.72 at most [M].
-- **Light of neighbouring stars on the SOSS trace.** Decided by the maintainer for the next full rerun: one check for every visit and one correction. Not in the driver yet, nor in the spectra in use. Every Gaia DR3 star whose dispersed trace can reach the
+- **Light of neighbouring stars on the SOSS trace.** Decided by the maintainer for the next full rerun: one check for every visit and one correction. In the driver (`soss_field_stars.py`), not in the spectra in use. Every Gaia DR3 star whose dispersed trace can reach the
   box is modelled as the target's own trace, moved by the star's offset and scaled by a PHOENIX flux ratio, with its position and brightness fitted in the deep frame (after Holmberg & Madhusudhan 2023,
   arXiv:2306.04676); it is subtracted where it could move a fitted parameter by more than 0.25 sigma: on WASP-39b and WASP-96b, and not on TOI-1130b, WASP-166b, WASP-107b or HAT-P-12b. 5 of the 7 papers with a star known to lie on the trace subtract it [P].
   - In the frames [M, `records/reduction_checks/soss_field_stars/`, `posfit.py`, `pf*.log`]: WASP-39b's star (Gaia DR3 3643098772089343104) fits at (-965, -52.5) px with 1.05 of the brightness Gaia predicts, and
     accounts for 87 % of the squared residuals beside the trace; WASP-96b's (4990044874536787328) at (-529, -20.6) px with 1.045. The header geometry alone misses by about 20 px along the trace, so the position must be fitted.
     TOI-1130b's stars are not constrained by the frame.
+  - The driver's fit [M]: WASP-39b (-964.4 +- 1.3, -52.22 +- 0.09) px with 0.974 +- 0.024 of Gaia's brightness, peak 197 ppm; WASP-96b (-528.3 +- 2.3, -20.58 +- 0.06) px with 1.037 +- 0.012, peak 105 ppm. Against the first fit above the depth change differs by
+    4.7 ppm rms and 18 at most (0.10 of a bin's error) on WASP-39b, 0.4 and 1.2 on WASP-96b. The first fit used medians over 64 columns, which put a synthetic star up to 18 px off along the trace; the driver's 8 columns put it within 0.2 px and 0.3 %.
+  - The 1/f step and the star [M, `one_over_f.py`, `one_over_f_*.csv`]. exoTEDRF subtracts from each integration the column median of (frame - deep frame x white light curve). A star of constant light s leaves s x (1 - light curve) there in transit,
+    which is taken from the whole column, so the transit comes out too deep. A star subtracted after both 1/f steps, as the driver first did, leaves up to +85 ppm on WASP-39b (mean 13 over order 1) and +90 on WASP-96b (mean 32). Subtracted after the first and before
+    the second step it leaves under 0.1 ppm, since the second step also corrects what the first did; the driver does this. The spectra in use hold the star in every step: -177 to +78 ppm on WASP-39b, -104 to +80 on WASP-96b.
+    The same term from TOI-1130b's stars, which are left in, is at most 12 ppm.
+  - Uncertainty of the correction [M]: 200 K in the star's Teff moves the depth by up to 26-35 ppm at WASP-39b's red end (2-3 ppm on WASP-96b), more than the 4.7 ppm between the two fits above.
   - Largest depth change: WASP-39b 213 ppm at 2.52 um, WASP-96b 100 at 1.50, TOI-1130b 78 at 2.78; WASP-166b 4, WASP-107b and HAT-P-12b under 1.
   - Against published spectra: WASP-39b minus PRISM (2.40-2.70 less 2.10-2.33 um) goes from -166 +- 87 to -31 +- 87 ppm. WASP-96b, chi2 over 67 bins: better against Wang et al. 2026 (77 to 60), worse against
     Radica et al. 2026, the pass-bar reference (30 to 38).
@@ -229,11 +239,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     already moves the cloud slope by -0.24 (O/H +0.04, S/O +0.03) and the full one fails the reweighting rule. WASP-39b also fails it (400 effective rows) and shows shifts of up to 0.8.
   - A linear approximation of the finished fits, which needs no overlap, agrees on which visits to correct: WASP-39b cloud slope -0.64 (S/O -0.23), WASP-96b O/H +0.70 and C/O -0.51, WASP-166b at most 0.03. It overstates WASP-96b, by about
     4 in O/H at a quarter of the correction, and gives TOI-1130b's radius +0.53 where reweighting gives +0.04 (its other parameters at most 0.14); reweighting decides where it passes.
-  - The correction comes from the fit in the frames, never from Gaia's brightness alone, and carries the errors of the fitted place and brightness. An outside check with its own code finds 0.98 and 1.04 of Gaia's brightness, and
+  - The correction comes from the fit in the frames, never from Gaia's brightness alone, and its errors are saved with the spectra (`STAGE3_COMPLETE`). They are not added to the depth errors: 2.4 % of the largest correction is 5 ppm, against a bin's error of about 60-180. An outside check with its own code finds 0.98 and 1.04 of Gaia's brightness, and
     peaks of 216 ppm (WASP-39b, 2.54 um) and 109 ppm (WASP-96b, 1.59 um).
   - Gaia's RP magnitude is wrong for a faint star close to a bright one (TOI-1130b's at 3.6 arcsec is 0.03 of the prediction), so the brightness has to be fitted too.
   - NIRSpec, NIRCam and MIRI visits: no Gaia star found that needs a correction. A G 16.8 star lies in the HD 189733b F322W2 box (at most 52 ppm); no trace of it is clear in the frame.
-- **Two background scales on NIRISS SOSS, one on each side of the background's step.** Decided by the maintainer for the next full rerun; not in the driver yet (exoTEDRF's `BackgroundStep: differential: True` on SUBSTRIP256; one scale on SUBSTRIP96, WASP-166b, where starlight
+- **Two background scales on NIRISS SOSS, one on each side of the background's step.** Decided by the maintainer for the next full rerun; in the driver, not in the spectra in use (exoTEDRF's `BackgroundStep: differential: True` on SUBSTRIP256; one scale on SUBSTRIP96, WASP-166b, where starlight
   fills the area past the step and exoTEDRF refuses two). Of the 32 SOSS papers 14 use two scales, 11 one, 1 another way and 6 do not say; on SUBSTRIP256 14 of the 21 that say [P]. Record: `records/reduction_checks/soss_two_part_background/`.
   - The two scales [M]: WASP-107b 0.847 and 0.788, so one scale takes 5 % too much sky past the step; WASP-39b 0.894 and 0.887, TOI-1130b 0.784 and 0.765, WASP-96b equal.
   - Depths, two less one, run from raw data to Stage 3 with the control equal to production bit for bit [M]: a smooth dip ending at 2.13 um, at most 6.5 ppm on WASP-107b and 18 on WASP-96b, 0.33 and 0.13 of a bin's error; the HAT-P-12b

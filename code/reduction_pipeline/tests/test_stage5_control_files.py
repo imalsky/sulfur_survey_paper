@@ -9,7 +9,7 @@ import pytest
 import reduce
 import white_fit
 import xarray as xr
-from driver_helpers import EVENT, LISTED, N_INT, N_REMOVED, settings, stage4
+from driver_helpers import EVENT, LISTED, N_INT, N_REMOVED, NO_BASELINE_TERMS, settings, stage4
 from eureka.lib.readECF import MetaClass
 from eureka.lib.readEPF import Parameters
 from eureka.lib.util import manual_clip
@@ -49,7 +49,7 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
                 "inc": 87.8,
                 "rp": 0.146,
                 "steps": [step],
-                "baseline": {"ramp": False, "source": ""},
+                "baseline": dict(NO_BASELINE_TERMS),
             }
         }
     }
@@ -75,7 +75,12 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     # a listed ramp: in the channels r1 is free inside 5-100/day from its white-light median, as r0 is; a start
     # trim of 10 integrations' worth of time, a paper's removed integrations and one spot window are all removed
     ramped = dict(s, ramp=True, ramp_source="test")
-    orbit["detectors"]["nrs1"]["baseline"] = {"ramp": True, "source": "test", "r0": 1e-3, "r1": 42.0}
+    orbit["detectors"]["nrs1"]["baseline"] = NO_BASELINE_TERMS | {
+        "ramp": True,
+        "source": "test",
+        "r0": 1e-3,
+        "r1": 42.0,
+    }
     window = {"start_bmjd": time[100], "end_bmjd": time[119], "source": "test"}
     removed = [{"first_integration": 200, "n_removed": 15, "source": "test"}]
     plain = dict(
@@ -92,6 +97,15 @@ def test_control_files_of_the_white_and_channel_fits(tmp_path):
     assert "r0           0.0001   'free'   -0.05   0.05   U" in epf
     # the removed integrations add no step to the model
     assert "[batman_tr,polynomial,expramp]" in ecf
+    assert "ypos" not in epf
+    miri = dict(plain, noise_gp=True, trace_terms=True)
+    miri_dir = reduce.render_s5(miri, tmp_path, "sci", "sci/chunk03", [1], reduce.channel_fit(ramped, orbit), [])
+    assert "[batman_tr,polynomial,expramp,ypos,ywidth,GP]" in (miri_dir / "S5_test_nrs1.ecf").read_text()
+    lines = [line.split() for line in (miri_dir / "S5_fit_par.epf").read_text().splitlines()]
+    assert ["ypos", "0.0", "'free'", "0.0", "0.1", "N"] in lines
+    assert ["ywidth", "0.0", "'free'", "0.0", "0.1", "N"] in lines
+    assert ["A", "-15", "'free'", "-22", "-8", "U"] in lines
+    assert ["m", "-1", "'free'", "-8", "0", "U"] in lines
     assert "manual_clip     [[0, 10], [200, 215], [100, 120]]" in ecf
     with pytest.raises(ValueError, match=r"targets\.toml now says False"):  # orbit.json of another ramp setting
         reduce.channel_fit(s, orbit)

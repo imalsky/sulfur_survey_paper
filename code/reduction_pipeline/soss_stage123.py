@@ -2,14 +2,16 @@
 
 usage:
   soss_stage123.py TARGET --exotedrf-python PY [--targets TOML] [--topdir DIR]   both passes, then the conversion
-  soss_stage123.py part YAML PART WORK_DIR [--jump FILE] [--first-pass] [--stage3-centroids CSV]   one part
+  soss_stage123.py part YAML PART WORK_DIR [--jump FILE] [--first-pass] [--stage3-centroids CSV]
+                                                                           [--field-stars NPZ]   one part
 
 The first form runs in the driver's Python and starts the second form in the exoTEDRF 2.0.0 Python, one process per
 part (1a: Stage 1 to the jump step; 1b: ramp fit and gain scale, one process per segment; 2; 3). The configuration
 is templates/SOSS/run_DMS.yaml, the SOSS baseline record's. The first pass has the three first-pass inputs unset;
 its pixel flags, white light curve and trace centroids feed the second pass, whose Stage 3 spectra
-soss_to_specdata.py converts for the driver's Stage 4. Recipe and sources: extensive_methods.md "NIRISS SOSS"
-and notes.md "SOSS replica", "SOSS, both passes from raw data". The part form must run on Python 3.10.
+soss_to_specdata.py converts for the driver's Stage 4. The light of the visit's field_stars is fitted in the first
+pass's deep frame (soss_field_stars.py) and subtracted in the second pass's part 2, before the 1/f step. Recipe and
+sources: extensive_methods.md "NIRISS SOSS"; notes.md "SOSS replica". The part form must run on Python 3.10.
 """
 
 import argparse
@@ -27,6 +29,7 @@ DRIVER = Path(__file__).resolve().parent
 PAPER = DRIVER.parents[1]
 TEMPLATE = DRIVER / "templates" / "SOSS" / "run_DMS.yaml"
 OUT = Path("pipeline_outputs_directory")  # exoTEDRF writes here, inside the work folder it is started in
+FIELD_STARS_RECORD = "field_stars.json"  # beside the spectra whose neighbouring stars were subtracted
 PASSES = ("firstpass", "secondpass")
 CRDS_SERVER_URL = "https://jwst-crds.stsci.edu"  # the record's run_DMS.py
 ONE_THREAD = {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
@@ -57,6 +60,9 @@ RESET_LAST_INT = 256  # exoTEDRF stage1.py line 1040: the reset artefact affects
 # Full-frame row (1-based) of the background model's first row: the model covers SUBSTRIP256, whose corner is row 1793
 # (JDox "NIRISS Detector Subarrays" Table 1; the CRDS SUBSTRIP256 superbias SUBSTRT2). SUBSTRIP96 starts at 1803.
 MODEL_FIRST_ROW = 1793
+SUBSTRIP256_ROWS = 256
+# exoTEDRF step keywords: one background scale on each side of the background's step in brightness.
+TWO_SCALES = {"BackgroundStep": {"differential": True}}
 
 log = logging.getLogger("soss_stage123")
 
@@ -154,6 +160,14 @@ def background_for(s: dict[str, Any], uncal_dir: Path, out_dir: Path) -> Path:
     return out
 
 
+def background_kwargs(n_rows: int) -> dict[str, dict[str, Any]]:
+    """Return exoTEDRF's step keywords for the background on a subarray of n_rows rows: two scales on SUBSTRIP256.
+
+    SUBSTRIP96 keeps one scale: starlight fills its area past the step, and exoTEDRF refuses two there.
+    """
+    return TWO_SCALES if n_rows == SUBSTRIP256_ROWS else {}
+
+
 def baseline_integrations(s: dict[str, Any], start: Any, end: Any) -> list[int]:
     """Return exoTEDRF's baseline_ints, [n before, -n after], from the target's ephemeris.
 
@@ -186,7 +200,7 @@ def yaml_values(s: dict[str, Any], uncal_dir: Path, baseline: list[int], product
     """
     crds = os.environ.get("CRDS_PATH")
     if not crds:
-        raise OSError("CRDS_PATH is not set: launch through queue.sh, which sets the CRDS cache")
+        raise OSError("CRDS_PATH is not set: launch through run_queue.py, which sets the CRDS cache")
 
     def quoted(value: Any) -> str:
         return "None" if value is None else f"'{value}'"
@@ -194,6 +208,7 @@ def yaml_values(s: dict[str, Any], uncal_dir: Path, baseline: list[int], product
     flags = products["outlier_maps"]
     return {"crds_cache_path": quoted(crds), "input_dir": quoted(f"{uncal_dir}/"),
             "soss_background_file": quoted(background),
+            "background_kwargs": json.dumps(background_kwargs(subarray_rows(uncal_dir)[1])),
             "soss_timeseries": quoted(products["soss_timeseries"]), "centroids": quoted(products["centroids"]),
             "outlier_maps": "None" if flags is None else json.dumps([str(f) for f in flags]),
             "baseline_ints": json.dumps(baseline), "st_teff": str(s["teff"]), "st_logg": str(s["logg"]),
@@ -223,6 +238,23 @@ def white_light_estimate(spectra: Path, baseline_ints: list[int]) -> Any:
     return white / np.nanmean(white[out_of_transit])
 
 
+def fit_field_stars(s: dict[str, Any], stage2: Path, out: Path) -> Path:
+    """Fit the visit's listed stars in the first pass's deep frame; save their light and the fits' record in out."""
+    import numpy as np  # noqa: PLC0415  (not needed by the part form)
+    from astropy.io import fits  # noqa: PLC0415
+    from soss_field_stars import model_field_stars, read_centroids  # noqa: PLC0415  (the driver's Python only)
+
+    image, records = model_field_stars(
+        np.asarray(fits.getdata(one("*_deepframe.fits", stage2), "Interpolated"), dtype=float),
+        read_centroids(one("*_centroids.csv", stage2)),
+        Path(os.environ["CRDS_PATH"]) / "references" / "jwst" / "niriss" / s["soss_spectrace_file"],
+        s["field_stars"],
+        s["teff"],
+    )
+    np.savez(out, image=image, records=json.dumps(records))
+    return out
+
+
 def one(pattern: str, folder: Path) -> Path:
     """Return the single file in folder matching pattern."""
     found = sorted(folder.glob(pattern))
@@ -239,10 +271,12 @@ def start(cmd: list[str], env: dict[str, str], logfile: Path, cpu: int | None = 
 
 
 def run_pass(name: str, yaml: Path, work: Path, first_pass: bool, part_cmd: list[str], env: dict[str, str],
-             logs: Path) -> Path:  # fmt: skip
+             logs: Path, field_stars: Path | None) -> Path:  # fmt: skip
     """Run parts 1a, 1b (one process per segment), 2 and 3 of one pass; return its Stage 3 spectra file.
 
     The jump files (the ramp fits' input) are deleted after 1b, and the Stage 1 and 2 cubes after Stage 3.
+    field_stars is fit_field_stars' file, whose light part 2 subtracts (reduce_cubes); None subtracts nothing. The
+    record of the fits ends up beside the spectra.
     """
     cpus = sorted(os.sched_getaffinity(0))
     work.mkdir(parents=True, exist_ok=True)
@@ -266,18 +300,22 @@ def run_pass(name: str, yaml: Path, work: Path, first_pass: bool, part_cmd: list
         raise RuntimeError(f"{name}: part 1b wrote {len(flags)} pixel-flag files for {len(jumps)} segments")
     for j in jumps:
         j.unlink()
-    wait([start([*base, "2", str(work), *extra], env, logs / f"soss_{name}_2.log")], "2")
+    stars = [] if field_stars is None else ["--field-stars", str(field_stars.resolve())]
+    wait([start([*base, "2", str(work), *extra, *stars], env, logs / f"soss_{name}_2.log")], "2")
     centroids = [] if not first_pass else ["--stage3-centroids", str(one("*_centroids.csv", work / OUT / "Stage2"))]
     wait([start([*base, "3", str(work), *centroids], env, logs / f"soss_{name}_3.log")], "3")
     cubes = [*(work / OUT / "Stage1").glob("*gainscalestep.fits"), *(work / OUT / "Stage2").glob("*badpixstep.fits")]
     for cube in cubes:
         cube.unlink()
+    if field_stars is not None:
+        (work / OUT / "Stage2" / FIELD_STARS_RECORD).replace(work / OUT / "Stage3" / FIELD_STARS_RECORD)
     return one("*_box_spectra_fullres.fits", work / OUT / "Stage3")
 
 
 def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python: str) -> None:
     """Run both passes of one SOSS visit from its uncal folder, then write the Eureka!-format Stage 3 of each order."""
     import numpy as np  # noqa: PLC0415
+    from soss_field_stars import check_star  # noqa: PLC0415  (the driver's Python only)
 
     s = visit_settings(table, target)
     uncal_dir = topdir / s["uncal_dir"]
@@ -286,15 +324,18 @@ def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python:
         raise FileExistsError(f"earlier exoTEDRF output in {work} would mix with this run's; move it aside first")
     baseline = baseline_integrations(s, *uncal_times(uncal_dir))
     background = background_for(s, uncal_dir, ecf)
+    for star in s["field_stars"]:
+        check_star(star, subarray_rows(uncal_dir)[1])
     logs.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, **ONE_THREAD, CRDS_CONTEXT=s["crds_context"], CRDS_SERVER_URL=CRDS_SERVER_URL,
                MPLBACKEND="Agg")  # fmt: skip
     part_cmd = [exotedrf_python, "-E", "-s", str(Path(__file__).resolve()), "part"]
     products: dict[str, Any] = {"soss_timeseries": None, "outlier_maps": None, "centroids": None}
+    field_stars = None
     for name in PASSES:
         t0 = time.time()
         yaml = render_yaml(yaml_values(s, uncal_dir, baseline, products, background), ecf / f"{name}.yaml")
-        spectra = run_pass(name, yaml, work / name, name == "firstpass", part_cmd, env, logs)
+        spectra = run_pass(name, yaml, work / name, name == "firstpass", part_cmd, env, logs, field_stars)
         log.info("%s done in %.0f s: %s", name, time.time() - t0, spectra)
         if name == "firstpass":
             out = work / name
@@ -303,6 +344,8 @@ def run_visit(target: str, table: dict[str, Any], topdir: Path, exotedrf_python:
             flags = sorted((out / OUT / "Stage1").glob("*pixelflags.fits"))
             products = {"soss_timeseries": lc, "outlier_maps": flags,
                         "centroids": one("*_centroids.csv", out / OUT / "Stage2")}  # fmt: skip
+            if s["field_stars"]:
+                field_stars = fit_field_stars(s, out / OUT / "Stage2", work / "field_stars.npz")
     from soss_to_specdata import convert_visit  # noqa: PLC0415  (the driver's Python only)
 
     convert_visit(
@@ -368,10 +411,19 @@ def stage_function(stage: int) -> Any:
 
 
 def check_signature(fn: Any, kwargs: dict[str, Any]) -> None:
-    """Refuse a keyword that is not a named parameter of fn: its **kwargs would take a misspelt one silently."""
+    """Refuse a keyword that fn would drop without a word, as its **kwargs takes a misspelt one.
+
+    A keyword must be a named parameter of fn. The one exception is BackgroundStep: run_stage1 and run_stage2 read
+    that step's own keywords out of their **kwargs, so those are checked against the step's parameters instead.
+    """
     import inspect  # noqa: PLC0415
 
     unknown = sorted(set(kwargs) - (set(inspect.signature(fn).parameters) - {"kwargs"}))
+    if "BackgroundStep" in unknown and fn.__name__ in {"run_stage1", "run_stage2"}:
+        unknown.remove("BackgroundStep")
+        from exotedrf.stage2 import backgroundstep  # noqa: PLC0415
+
+        unknown += sorted(set(kwargs["BackgroundStep"]) - set(inspect.signature(backgroundstep).parameters))
     if unknown:
         raise TypeError(f"{fn.__name__} has no parameter {unknown}: check stage_kwargs against exoTEDRF 2.0.0")
 
@@ -449,6 +501,28 @@ def write_pixelflags(results: list[Any], stage_dir: Path) -> None:
         fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(flags)]).writeto(stage_dir / f"{root}pixelflags.fits")
 
 
+def subtract_field_stars(models: list[Any], image: Any) -> None:
+    """Take the stars' light, one image [ny, nx] in DN/s, off every integration of each segment's cube."""
+    for model in models:
+        if model.data.shape[1:] != image.shape:
+            raise ValueError(f"frames of {model.data.shape[1:]} pixels and a field stars' image of {image.shape}")
+        model.data = model.data - image.astype(model.data.dtype)
+
+
+def reduce_cubes(inputs: list[Any], image: Any, kwargs: dict[str, Any]) -> list[Any]:
+    """Run Stage 2 up to and with the 1/f step, with the field stars' light (None: no star) subtracted before that step.
+
+    The 1/f step subtracts from each integration the median frame times the white light curve. A star of constant light
+    s leaves s (1 - light curve) there, which the column medians take for noise and subtract from the target in
+    transit. With the star gone the step also puts right what the same step did at the group level.
+    """
+    first = GROUPS["2"].index(["OneOverFStep"])
+    results = run_groups(2, GROUPS["2"][:first], inputs, kwargs)
+    if image is not None:
+        subtract_field_stars(results, image)
+    return run_groups(2, GROUPS["2"][first:-1], results, kwargs)
+
+
 def check_phoenix() -> None:
     """Refuse an empty PHOENIX model file: a failed download leaves one, and exoTEDRF then treats it as present."""
     empty = [p.name for p in (OUT / "Stage3" / "phoenix_models").glob("*.fits") if p.stat().st_size == 0]
@@ -469,6 +543,8 @@ def part_main(args: argparse.Namespace) -> None:
         raise ValueError("box extraction needs centroids (exoTEDRF stage3.py line 206): pass --stage3-centroids")
     if (args.part == "1b") != (args.jump is not None):
         raise ValueError("--jump FILE is given with part 1b and only then")
+    if args.field_stars is not None and args.part != "2":
+        raise ValueError("--field-stars NPZ is only for part 2")
     stage = {"1a": 1, "1b": 1, "2": 2, "3": 3}[args.part]
     kwargs = stage_kwargs(stage, c)
     check_signature(stage_function(stage), kwargs)
@@ -489,7 +565,16 @@ def part_main(args: argparse.Namespace) -> None:
         save_models(run_groups(1, groups, results, kwargs), OUT / "Stage1", SAVED_TAG["1b"])
     elif args.part == "2":
         inputs = [str(p) for p in sorted((OUT / "Stage1").glob("*gainscalestep.fits"))]
-        results = run_groups(2, GROUPS["2"][:-1], inputs, kwargs)
+        image = None
+        if args.field_stars is not None:
+            import numpy as np  # noqa: PLC0415
+
+            with np.load(args.field_stars, allow_pickle=False) as stars:
+                image, records = stars["image"], str(stars["records"])
+        results = reduce_cubes(inputs, image, kwargs)
+        if image is not None:
+            (OUT / "Stage2" / FIELD_STARS_RECORD).write_text(records + "\n")
+            log.info("subtracted the light of the field stars %s", records)
         # The first pass saves what the second reads: exoTEDRF writes the centroids only when save_results is True.
         last = {**kwargs, "save_results": True} if args.first_pass else kwargs
         results = run_groups(2, GROUPS["2"][-1:], results, last)
@@ -514,6 +599,7 @@ def main() -> None:
         p.add_argument("--jump", type=Path, help="the segment's jump file (part 1b)")
         p.add_argument("--first-pass", action="store_true", help="also write the products the second pass reads")
         p.add_argument("--stage3-centroids", type=Path, help="centroids for part 3 when the yaml has None")
+        p.add_argument("--field-stars", type=Path, help="the neighbouring stars' light, subtracted in part 2")
         part_main(p.parse_args(sys.argv[2:]))
         return
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
