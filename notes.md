@@ -2747,6 +2747,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     the fake-dip score does not change (0.79, 0.80 over 13 edge shifts), and the 390 Hz step changes this visit by 1 ppm on average.
     WASP-80b [M]: first group dropped +11 / 47 with 1 % more noise and depth errors 134 to 139 ppm; with the 390 Hz step as well +11 / 47, errors 135 ppm. The change is 0.28 errors rms over the bins; the last bin moves most, -161 ppm.
     WASP-107b [M]: first group dropped +20 / 18, errors 89 ppm either way; with the 390 Hz step as well +19 / 18, errors 88 ppm.
+    WASP-39b [M]: first group dropped with the 390 Hz step +9 / 19, errors 204 to 206 ppm; with 4 rows as well +11 / 19, errors 203 ppm. The fake-dip score stays 1.00 in all three.
   - Spot mask, WASP-80b (`spot_mask.py`, `spot_mask.txt`), with the process and the 30 min cut: unmasking the two windows (599 integrations) lowers the white-light depth from 29278 +- 27 to
     29133 +- 50 ppm. The 20 bins fall by 156 ppm on average, 83 rms about it, slope -21 ppm/um; the median error is 123 ppm masked, 147 unmasked. The process does not replace the mask, so the mask stays.
     The rule is the survey's one for every visit: mask a crossing only where that visit's paper reports it. Among the five MIRI visits that is WASP-80b alone.
@@ -2755,8 +2756,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     error in the test code; it made the same choices except the first group, which it would keep for HD 209458b's precision.
   - Why the first group is dropped: 14 of 15 MIRI transit papers drop it in at least one reduction (Bouwman et al. 2023 keep it), although the STScI settings for MIRI time series and Eureka!'s default keep it [M]. Five tested early
     groups on their data: Welbanks et al. 2024 (WASP-107b) and Chubb et al. 2026 (HD 209458b, 7 groups) fit best without the first and last, Dyrek et al. 2024 gain precision without the first four, Luque et al. 2025 and Dyrek
-    et al. 2026 see no change. Five more name or describe the reset effect (the signal does not rise linearly after a reset); four give no reason. Cost: HD 209458b's errors 16 % larger, WASP-80b's 4 %, HAT-P-12b's and WASP-107b's
-    2 % or less. With it kept, the depths are lower by 2 to 20 ppm on average, clear of the noise on HAT-P-12b and WASP-107b. Reweighting moves O/H, C/O and S/O by at most 0.15 errors on WASP-80b and HD 209458b [E].
+    et al. 2026 see no change. Five more name or describe the reset effect (the signal does not rise linearly after a reset); four give no reason. Cost: HD 209458b's errors 16 % larger, WASP-80b's 4 %, WASP-39b's, HAT-P-12b's
+    and WASP-107b's 2 % or less. With it kept, the depths are lower by 2 to 20 ppm on average, clear of the noise on HAT-P-12b and WASP-107b. Reweighting moves O/H, C/O and S/O by at most 0.15 errors on WASP-80b and HD 209458b [E].
     The fits below still have the first group; the final combination is being run.
     Pipeline fits on our bins against production, mean / rms in ppm, median error: HAT-P-12b -32 / 59, 174 to 208; WASP-39b -20 / 68, 162 to 193; WASP-80b +9 / 49, 78 to 103; WASP-107b +4 / 41, 56 to 77; HD 209458b -4 / 38, 52 to 72.
     Every channel's depth chain is at least 23 autocorrelation times long and its halves agree to 0.15 errors. WASP-80b's white light is not settled at 12000 steps: the process length moves between two solutions and the depth error
