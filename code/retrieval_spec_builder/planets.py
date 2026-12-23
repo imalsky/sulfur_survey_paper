@@ -109,8 +109,9 @@ PLANETS: list[dict[str, Any]] = [
         *_miri("WASP-80b", "MIRI_1177_1")],
        mie=(MGSIO3, "a grey cloud only (Triantafillides et al. 2026): MgSiO3, the default")),
     _p("w107b", "wasp107b_all", "WASP-107b", "WASP-107 b", "WASP-107",
-       [*_soss("WASP-107b", "SOSS_1201_8", 2), *_nircam("WASP-107b", "F322W2", "F322W2_1185_8"),
-        *_nircam("WASP-107b", "F444W", "F444W_1185_9"),
+       # NIRISS (1201/8) is reduced, since it helps to set the planet's orbit, but not fitted: no model without a star
+       # term matches it (notes.md "WASP-107b without its NIRISS spectrum")
+       [*_nircam("WASP-107b", "F322W2", "F322W2_1185_8"), *_nircam("WASP-107b", "F444W", "F444W_1185_9"),
         # NRS2 is not compared with a published spectrum (targets.toml not_compared), so only NRS1 is fitted
         *_ih("WASP-107b_G395H", ("NRS1", "G395H_1224_3", "G395H_NRS1")), *_miri("WASP-107b", "MIRI_1280_1")],
        mie=(MGSIO3, "silicate clouds detected (Dyrek et al. 2024): MgSiO3, the default")),

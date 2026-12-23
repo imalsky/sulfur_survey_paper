@@ -52,8 +52,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   fails its lost-rows limit (19-21 % against 15 %) with one cold solve. The second cold
   solve of the lost rows is built and has run on a GPU inside the runs on our own spectra. Eleven of the fifteen finished and passed the cold
   check (VR notes "Runs"); ten of them are kept with corrected posteriors and WASP-80b is to be fitted again ("What the corrected code and spectra do to the runs").
-  HD 209458b, WASP-39b and HAT-P-12b reached their time limits unfinished, HD 209458b also failing the cold check, and WASP-107b is to be rerun
-  ("Clouds, mass and extreme sulfur in the finished runs"). WASP-39b is not yet tested with the second solve. The Kzz prior stays 1e7-1e12 (decided).
+  HD 209458b, WASP-39b and HAT-P-12b reached their time limits unfinished, HD 209458b also failing the cold check, and WASP-107b is to be rerun without its NIRISS spectrum ("WASP-107b without its NIRISS spectrum";
+  "Clouds, mass and extreme sulfur in the finished runs"). WASP-39b is not yet tested with the second solve. The Kzz prior stays 1e7-1e12 (decided).
 
 ## Sample selection
 
@@ -540,10 +540,31 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     five (decided; HD 209458b had forsterite in the runs so far).
   - Errors: only the HD 189733b and GJ 3470b run files read the NIRCam errors with the column term; WASP-39b, HD 209458b, WASP-80b and WASP-107b, and all five MIRI spectra, still read those without the added term. The builder gives it to all when the
     files are built again.
+  - WASP-107b's NIRISS spectrum is reduced and not fitted (decided; "WASP-107b without its NIRISS spectrum"). It is the one spectrum left out for its fit.
   - SOSS order 2 enters no fit: it ends at 0.85 um and every fit starts at 1.02 um. So WASP-166b's missing order 2 and TOI-1130b's uncompared one change no result.
   - Stellar UV: HAT-P-26 and HAT-P-12 have their own MUSCLES spectrum, the other 13 the star nearest in Teff, by one rule.
   - Reductions: spots, tilts and removed integrations, light-spot masks and the NIRCam ramp follow the visit's paper; WASP-166b SOSS has one background scale; HD 209458b MIRI keeps a fixed orbit (part of a transit); WASP-107b G395H NRS2 is left out.
     The MIRI start trims and ramps differ only until the next full rerun. Chain lengths and starting mid-transit times differ too and set no result.
+
+- **WASP-107b without its NIRISS spectrum.** Decided by the maintainer: visit 1201/8 is reduced with the others, since it helps to set the planet's one orbit, and is not
+  fitted. Record: `records/retrieval_method_checks/wasp107b_niriss/` (`run.sh`; a log beside each script). The rows are those of the stopped run, on the final spectra
+  (`refit_eval.log`) or with the Gaussian-process test spectrum of MIRI (`without_niriss.log`).
+  - Why [M]. The best row misses the spectrum by chi-square 656 for 177 bins, 382 of it on NIRISS's 86. The NIRISS spectrum is the cause, not only the unfinished search: free-gas
+    models of NIRISS alone (eight gases, a temperature gradient, a power-law cloud and a grey deck, no star term) end at 265-291 for 80 bins from 26 random starts, and at 182
+    on the spectrum of Krishnamurthy et al. 2026.
+  - What it takes to fit it [M]: 89-93 for 86 bins, with three changes together: free limb darkening (errors 1.4 times larger), the brightening at third contact masked, and 5 % of the
+    star at another temperature. The first two alone give 125, a star term alone 141 for 80. The fit prefers a bright area at the edge of its range (5300 K), the paper a dark one, so which it is
+    stays open. No fit has a star term ("Starspots and stellar UV").
+  - The light curves reject the model limb darkening on this visit: chi-square rises by 612 where 176 is expected, against 146-237 on WASP-39b, WASP-96b, WASP-166b and
+    TOI-1130b, whose star is as cool (4360 K), and 323 on HAT-P-12b [M, `ld_by_star.log`]. Stagger's limb darkening does no better.
+  - Not enough by itself: free limb darkening on every near-infrared detector (656 to 577, or 392 with its larger errors), one orbit (676), the third contact masked too (709),
+    the MIRI test spectrum (618).
+  - What is lost: 1.02-2.43 um, so the water bands there and most of the leverage on the cloud slope [I]. No SO2 band is lost: eight F444W bins cover 3.89-4.21 um (errors 44-52 ppm) and MIRI
+    covers 7-9.25 um. 91 bins stay, 2.45-10 um. The offset reference becomes F322W2, by the rule of the bluest group; the best row's offsets against it are +86 (NRS1), -171 (F444W) and
+    -420 ppm (MIRI), inside the +-600 prior. The reference radius moves by -0.07 %. No prior changes.
+  - What is left [M]: the best row then has 175 for 91, with no single culprit: each instrument alone is fitted (7/16, 36/30, 26/25, 29/20) and leaving out any one more does not mend the rest.
+    The largest misses are at 6.5-7.0 um (+344 ppm), 4.3-4.5 (-100) and 4.5-4.7 (+91); the 4.0-4.12 um SO2 bins fit (3.6 for 3). The run searched where NIRISS led it, so a new fit should do better [I].
+  - The composition depends on the choice [M, 30 best rows, 16-84 %, not a posterior]: O/H 13 [6, 19] x solar with NIRISS and 86 [21, 154] without; S/O 0.60 [0.25, 1.65] and 0.19 [0.08, 0.46].
 
 - **A grey cloud deck.** Eight fits ran under it. On WASP-39b the deck gave S/O 0.17 x solar against 2.70 under the
   power-law cloud, with a best log-likelihood 18.1 lower [M]. Failed: all eight fits withdrawn; the power-law cloud
@@ -734,7 +755,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
       iteration, so not converged; the estimated spectra, close to the final ones]. Best chi-square, with NIRISS's 86 bins in brackets: 616 (389) without a
       star term, 482 (277) with cool spots at 3140 K, 352 (164) with bright regions at 5149 K (the star: 4425 K). The covers differ by visit, 0-17 %. The
       rows alone gave 625, 488 and 372, so new chemistry does not close the gap near them; a fit elsewhere in the prior is not excluded.
-    - So the plain fit is likely to miss the NIRISS spectrum. Bright regions fit better than spots here, against the paper. Why is not
+    - So the plain fit misses the NIRISS spectrum, which is now left out of the fit ("WASP-107b without its NIRISS spectrum"). Bright regions fit better than spots here, against the paper. Why is not
       known [I: the star's true spots and faculae, a model error in the water bands, or the reduction].
   - **WASP-39b (run unfinished): no spot term needed.** The host is quiet (0.06 % rms in NGTS, Ahrer et al. 2023). With its own cover S/O
     moves by -0.22+-0.05, C/O by +0.17 and O/H by +0.25 sigma. The spots typical of its
@@ -758,7 +779,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Practice differs between papers: `extensive_methods.md` "Building the fit input" quotes them.
   - Decided by the maintainer: this one bin is left out of every fit. No finished run needs a rerun for it. The corrections of WASP-96b,
     WASP-166b and TOI-1130b leave it out by reweighting, tested on 2767 rows of WASP-166b (O/H +0.12 sigma, best chi-square 158.5 for
-    159 bins to 153.7 for 158) [M, `correct.py`]. The six specs lose the bin when the builder rebuilds them on their new spectra.
+    159 bins to 153.7 for 158) [M, `correct.py`]. The five specs that fit NIRISS lose the bin when the builder rebuilds them on their new spectra.
 - **Faculae and the spot prior, on the samples of the table above.**
   - Faculae with the spots are disfavoured on GJ 3470b (ln B -3.6), WASP-39b (-4.3) and HD 189733b (-23).
 - **A star term: decided by the maintainer.** No term in any fit, and no change to the reductions. A second fit with one for WASP-107b
@@ -769,7 +790,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - No term, the size stated in the paper: WASP-15b, HAT-P-30b, NGTS-2b, WASP-166b, HD 209458b, TOI-1130b, HAT-P-26b,
     WASP-96b and HAT-P-1b (S/O within 0.1 sigma, C/O and O/H within about 0.3), GJ 3470b (S/O +0.16), WASP-39b (0.25), HAT-P-12b
     (S/O 0.1, C/O 0.9) and WASP-80b (typical spots: S/O +0.01, C/O +0.36, O/H -0.03, ln B -2.6; its paper: "virtually no impact").
-  - Caveat stated instead: WASP-107b (above). For HD 189733b the paper states the size: C/O -0.4 to +0.7 sigma, O/H up to +0.6, Tirr -0.6, S/O -0.3.
+  - Caveat stated instead: WASP-107b (above), whose NIRISS spectrum, the one that asks for a star term, is not fitted. For HD 189733b the paper states the size: C/O -0.4 to +0.7 sigma, O/H up to +0.6, Tirr -0.6, S/O -0.3.
   - If it is taken up again: about 16-27 GPU-hours a fit [E, from the main runs]. The spec keys exist (`stellar_contamination`).
   - Published practice: no JWST population study fits a spot term. Single-planet papers that tested one on our sample found
     no need for it on HAT-P-26b, HAT-P-30b, WASP-80b and GJ 3470b (`extensive_methods.md` "Starspots").
