@@ -190,7 +190,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - One orbit across visits and modes is not adopted. It moves the four parameters by at most 0.11 sigma on the 11 finished runs, but WASP-107b's visits reject it
     (p 1e-5 with fixed limb darkening, 0.08 with free). In NIRCam 10 of 12 papers share one orbit across visits, so the maintainer still has to confirm this.
   - The first six reductions used a shared orbit; dropping it moved WASP-39b by 0.36 sigma median on NRS1, 0.72 at most [M].
-- **Trace position and width terms in the light-curve fits.** Not used: proposed to stay so. In the main reduction 13 of 38 NIRSpec, 4 of 15 NIRCam and 12 of 32
+- **Trace position and width terms in the NIRSpec, NIRCam and SOSS light-curve fits.** Not used: proposed to stay so (MIRI has its own entry). In the main reduction 13 of 38 NIRSpec, 4 of 15 NIRCam and 12 of 32
   SOSS papers use them [P]. With y and y-width added, the median bin's BIC gets worse by 8 to 15 on every NIRSpec and NIRCam detector. By reweighting the 11 finished runs
   the largest shifts are C/O -0.31 sigma (HD 189733b) and O/H -0.23 (WASP-96b); the rest are at most 0.17 [M, same folder; SOSS position terms not tested]. The clearest case
   for them is HD 189733b F322W2: 13 of 47 bins prefer them and the slope moves by -17.6 +- 3.5 ppm/um.
