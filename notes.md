@@ -633,9 +633,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   the weight. GJ 3470b has 18 % above 300 x and 4 % above 1000 x: its metallicity piles up at the 300 x prior top (42 % of the
   weight in the last 5 % of the prior), and its S/O is 0.05-2.2 x solar (68 %). Unfinished runs: HAT-P-12b 7 %, HAT-P-30b
   1.5 %, the others under 1 % above 300 x. Verdict: only TOI-1130b and GJ 3470b reach that corner.
-- **GJ 3470b's metallicity pile-up: a real signal, but a soft lower limit** (unfinished run) [M,
+- **GJ 3470b's metallicity pile-up: a real signal, but a soft lower limit** (its rows before the end check) [M,
   `records/retrieval_method_checks/reweighting/`, `gj3470b_fakes.py`]. O/H is 166 [66, 250] x solar, above 21 x at 95 %, with 7.2 times
-  the prior's weight at the 300 x top.
+  the prior's weight at the 300 x top. The finished run, corrected, gives 169 [69, 253] x and total metals above 25 x (95 %).
   - Signal: a flat line per detector gives chi-square 105 for 71 bins, the best model 44 (TOI-1130b: 174 against 153).
   - The best ln L falls by only 1.6 at 5.5-15 x solar and by 2.8 at 0.7-2 x.
   - Fakes: a true O/H of 10 x piles up as strongly as the data in 10 % of the draws, 41 x in 15 %, 72 x in 41 % and 261 x in 81 %.
@@ -684,39 +684,47 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## What the corrected code and spectra do to the runs
 
-- **Shift of each posterior, by reweighting its saved rows** [M/E, `records/retrieval_method_checks/reweighting/`: `combined.py`,
-  `exact_spectra.py`, `est_miri.py`; results `*_combined.json`]. Every row gets its spectrum again with exact gas mixing, and
-  its likelihood with the corrected spectra: the added NIRCam error, the SOSS wavelength labels (the model read at the true
-  wavelengths, to first order), and for MIRI an estimate (the depths of today minus the measured sky bias, one row masked).
-  In posterior sigma, all corrections together; provisional until the released code and the rebuilt spectra exist.
+- **Corrected posteriors.** A finished run is corrected by reweighting its saved rows: each row gets its spectrum again from its
+  saved chemistry with the released code (vulcan-forward 0.42.0), and its likelihood with the final spectra. The values are in the
+  vulcan-retrieval notes, "Survey: corrected posteriors"; the runs' own files are unchanged [M, `correct.py`, `exact_spectra.py`,
+  `hfit.py` in `records/retrieval_method_checks/reweighting/`; an outside review found the weights right].
+  - **The rule, one for all 15** (fixed before any final result). The corrected posterior is kept when its effective rows
+    are at least 500 and at least 20 % of what the same rows had before, the Pareto shape k of the largest weight ratios is at most
+    0.7 (Vehtari et al. 2024; those ratios are Pareto-smoothed), and none of O/H, C/O, S/O and Kzz moves by more than 1 sigma. A
+    planet that fails any of these is fitted again with the same priors, settings and one seed.
+  - Limit: rows can't show a region the run never sampled.
+  - Not in these numbers: the photolysis grid, which is the runs' own (2 nm above 240 nm).
 
-  | Planet | Run | S/O | C/O | O/H | Kzz | Effective rows, before and after | Verdict |
+  | Planet | S/O | C/O | O/H | Kzz | Largest width change | Effective rows, before and after | k | Verdict |
+  |---|---|---|---|---|---|---|---|---|
+  | HD 189733b | -0.09 | -0.25 | +0.20 | +0.11 | O/H x1.41, S/O x1.38 | 3815, 2108 | 0.58 | kept |
+  | HAT-P-26b | -0.02 | -0.15 | -0.02 | -0.01 | C/O x1.07 | 1813, 1190 | 0.58 | kept |
+  | WASP-15b | +0.02 | -0.08 | -0.11 | -0.01 | C/O x1.05 | 2409, 2389 | 0.49 | kept |
+  | GJ 3470b | +0.05 | +0.14 | -0.12 | +0.01 | O/H x1.13 | 1402, 1135 | 0.63 | kept |
+
+- **Estimated shifts of the others** [M/E, `combined.py`, `est_miri.py`; results `*_combined.json`], from a part of each run's rows:
+  exact gas mixing, the added NIRCam error, the SOSS wavelength labels (the model read at the true wavelengths, to first order), and
+  for MIRI an estimate (the depths of today minus the measured sky bias, one row masked). Each is replaced by the table above when its
+  run is finished and its spectra are final. Posterior sigma, all corrections together:
+
+  | Planet | Run | S/O | C/O | O/H | Kzz | Effective rows, before and after | Waits for |
   |---|---|---|---|---|---|---|---|
-  | TOI-1130b | finished | +0.03 | 0.00 | 0.00 | 0.00 | 961, 925 | no rerun |
-  | WASP-15b | finished | +0.02 | -0.08 | -0.12 | -0.02 | 1176, 1097 | no rerun, correct |
-  | WASP-96b | finished | +0.01 | -0.07 | -0.14 | -0.02 | 1756, 1687 | no rerun, correct |
-  | HAT-P-26b | finished | -0.07 | -0.18 | 0.0 | 0.0 | 1015, 878 | no rerun, correct |
-  | WASP-166b | finished | -0.02 | -0.35 | -0.10 | -0.03 | 1342, 1097 | no rerun, correct |
-  | HD 189733b | finished | -0.06 | -0.21 | +0.11 | +0.08 | 1488, 828 | no rerun, correct; widths up to x1.3 |
-  | GJ 3470b | early rows | +0.05 | +0.13 | -0.14 | +0.01 | 236, 204 | no rerun, correct |
-  | HAT-P-30b | sampling | +0.07 | -0.06 | -0.06 | -0.03 | 929, 1111 | no rerun, correct |
-  | NGTS-2b | sampling | +0.06 | -0.01 | -0.12 | 0.00 | 811, 1078 | no rerun, correct |
-  | HAT-P-1b | sampling | -0.10 | -0.11 | -0.04 | +0.08 | 224, 247 | no rerun, correct |
-  | HD 209458b | sampling | -0.34 | -0.35 | +0.12 | +0.21 | 1590, 564 | not known: waits for its MIRI spectrum |
-  | WASP-39b | older run | +0.12 | +0.14 | 0.00 | +0.26 | 1108, 671 | not known: other data than the present run |
-  | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | not known: no peak found yet |
-  | WASP-80b | stand-in | +0.7+-0.2 | +0.5 | -0.6+-0.2 | +0.4 | 401, 9 | not known: too few rows |
+  | TOI-1130b | finished | +0.03 | 0.00 | 0.00 | 0.00 | 961, 925 | its SOSS spectrum |
+  | WASP-96b | finished | +0.01 | -0.07 | -0.14 | -0.02 | 1756, 1687 | its SOSS spectrum |
+  | WASP-166b | finished | -0.02 | -0.35 | -0.10 | -0.03 | 1342, 1097 | its SOSS spectrum |
+  | HAT-P-30b | sampled | +0.07 | -0.06 | -0.06 | -0.03 | 929, 1111 | its end check |
+  | HAT-P-1b | sampled | -0.10 | -0.11 | -0.04 | +0.08 | 224, 247 | its end check |
+  | NGTS-2b | sampling | +0.06 | -0.01 | -0.12 | 0.00 | 811, 1078 | the run |
+  | HD 209458b | sampling | -0.34 | -0.35 | +0.12 | +0.21 | 1590, 564 | the run and its MIRI spectrum; verdict open |
+  | WASP-39b | older run | +0.12 | +0.14 | 0.00 | +0.26 | 1108, 671 | the run, its MIRI and SOSS spectra; verdict open, other data than the present run |
+  | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet |
+  | WASP-80b | stand-in | +0.7+-0.2 | +0.5 | -0.6+-0.2 | +0.4 | 401, 9 | the run and its MIRI spectrum; verdict open, too few rows |
   | WASP-107b | stand-in | - | - | - | - | 429, 1 | rerun (decided): its rows do not fit the corrected data |
 
-  - **Rule for keeping a corrected posterior** (fixed after this table and before any final result; one rule for all 15). A
-    finished run is corrected by reweighting all its rows with the released code and the final spectra. It is kept when its
-    effective rows stay at 500 or more and at 20 % or more of the run's own, no more than 0.7 for the Pareto shape of its
-    largest weights (Vehtari et al. 2024), and none of O/H, C/O, S/O and Kzz moves by more than 1 sigma. A planet that fails
-    any of these is fitted again with the same priors, settings and one seed.
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
-  - The old WASP-107b run was stopped; the new one waits for the released code and its MIRI and SOSS spectra.
+  - The old WASP-107b run was stopped; the new one waits for its MIRI and SOSS spectra and the photolysis grid.
   - The solver's element bug touches no run: VULCAN 3 skipped its element repair in a layer with a fixed or condensing species (fixed in
     VULCAN 3 `460e343`). No survey run has either, and in the saved columns of all 15 planets C, N, O and S over H equal the
     composition asked for within 1.1 % in 99 % of the columns [M, `records/retrieval_method_checks/reweighting/results/element_check.txt`].

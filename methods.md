@@ -244,7 +244,7 @@ Detail: `extensive_methods.md`.
 - **Row-by-row 1/f noise on NIRCam:** not removed. Removing it is safe and cuts the slope error 9-17 % on two
   visits.
 - **Wider MIRI errors:** slow row drifts make them 1.1 to 1.8 times too small [E]. Open.
-- **Correcting:** gas overlap in the spectrum code (all runs), MIRI sky light and SOSS wavelengths (`bugs_found.md`).
+- **Correcting, by reweighting:** gas overlap in the spectrum code (all), MIRI sky light, SOSS wavelengths (`notes.md`).
 - **Free limb darkening:** no uniform rule passed its test. Fixed values may move C/O and O/H by 0.2-0.45 sigma on cool
   hosts [E].
 - **Per-planet tuning** (start-of-visit drifts, spots): not done.

@@ -1232,9 +1232,10 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   depths are too small: by 40 ppm at 5-6 um to 279 at 9-10 um on WASP-39b, up to 164 on HAT-P-12b, 51 on WASP-107b and
   39 on WASP-80b; on HD 209458b they are 9 to 26 too large (predictions of the adopted fit) [M]. The correction ("Errors added to the
   fit's") is in the code and the five spectra are being rebuilt; every MIRI spectrum in use now lacks it. Record: `notes.md` "MIRI sky light under the trace".
-- **Gas overlap in the spectrum code.** Every run so far used a mixing step that loses opacity where gases overlap, 3 to 8 ppm on
-  average and up to 77 ppm in one bin [M]. The runs that only need a small shift are corrected by reweighting; the others are
-  fitted again. Records: `bugs_found.md` "Retrieval", `notes.md` "What the corrected code and spectra do to the runs".
+- **Gas overlap in the spectrum code.** Every run started before vulcan-forward 0.42.0 used a mixing step that loses opacity where
+  gases overlap, 3 to 8 ppm on average and up to 77 ppm in one bin [M]. A finished run is corrected by reweighting its rows and is
+  fitted again only if it fails the rule: at least 500 effective rows and 20 % of what they had before, a Pareto k of at most 0.7,
+  and no shift above 1 sigma. Record: `notes.md` "What the corrected code and spectra do to the runs".
 - **Free or drifting limb darkening.** Uniform rules were tested on WASP-80b and WASP-107b against limits set beforehand,
   and none passed. The fixed values are probably slightly off for cool hosts: 0.2-0.45 sigma in C/O and O/H [E]. Record:
   `notes.md` "Limb-darkening drift". Settled: fixed.
