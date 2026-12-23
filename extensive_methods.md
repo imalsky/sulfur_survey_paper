@@ -1744,7 +1744,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
     420 ppm at 4.5-4.7 um [M, vulcan-forward].
 - The UV cross sections are for room temperature. Taking them at each layer's temperature moves O/H, C/O, S/O and Kzz by at most
   about 0.6 sigma on the planets where it could be measured (HAT-P-12b the most), and too much to reweight on WASP-39b and WASP-107b [M, vulcan-retrieval
-  notes "Physics assumptions and limitations"]. Whether to change it is not decided (`todo.md` item 25).
+  notes "Physics assumptions and limitations"]. Decided: CO2, H2O and SH move to each layer's temperature
+  for every planet (`todo.md` item 25). The runs so far are at room temperature.
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's (the maintainer decided).
   - The fit is in absolute abundances, so the reference is a division after the run [M, code].
   - Of 46 saved papers that report a composition, 23 quote solar only and 11 use a measured host C/O or C and O.
