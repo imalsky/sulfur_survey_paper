@@ -10,7 +10,8 @@ This is a paper project. It keeps eight Markdown files, all at the top of the fo
 maintainer's rule):
 
 - `oracle.md`: the goal and what success and failure are. Only the maintainer changes it.
-- `methods.md`: the main rules, in at most 5000 words: a changed rule is edited in place, in the same commit as
+- `methods.md`: the main choices and why, in plain words for a reader who does not know the code, in at most 5000 words. File names, code
+  options, exceptions for one visit and long reasons go in `extensive_methods.md`. A changed rule is edited in place, in the same commit as
   the change. It holds no status list: open work is in `todo.md`.
 - `extensive_methods.md`: the smaller rules, and the numbers, sources and single-visit notes behind each rule,
   under the same headings. Its section "Reduction settings and their sources" lists every reduction setting with
