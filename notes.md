@@ -2542,6 +2542,18 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       | WASP-107b | - | - | - | 1138; 4; 4 | 77.0, 26.6 |
   - Verdict: the neighbour rows are good on MIRI and are kept (decided by the maintainer; `static_flag_neighbours`). All
     five spectra now have the new mask ("MIRI sky light under the trace").
+- **MIRI: one settling rule, trace terms and extraction width for all five visits** [M, `records/reduction_checks/miri_settling/one_rule/`; every fit with the Matern-3/2 process]. Proposed; the
+  maintainer decides.
+  - Start of the visit: the first 30 min cut, then a line and one exponential ramp (5-100 per day), on every visit, HD 209458b included. Change from each production fit, mean / rms in ppm, then the
+    fake-dip score: WASP-107b -1 / 9, 1.24; WASP-80b -6 / 27, 0.93; WASP-39b -33 / 72, 1.02; HD 209458b +8 / 31, 0.95 (was 0.68); HAT-P-12b -16 / 76, 0.95. Slopes move by under their errors.
+    Rejected: cuts of 10 min or less (the ramp rate piles up at its bound, or early residuals reach 2-5 sigma); a line alone (evidence for the ramp 170-348 in 2 dlnL; it moves HD 209458b by
+    -62 ppm). Cuts of 45 and 60 min serve as well; 30 min is the commonest published one.
+  - HD 209458b takes the ramp because the whole pre-transit stretch is used (5.8 h, not the 12724 s cut): in simulations the ramp fit is biased by -7 ppm with a pull of 1.01, a line alone by -70 ppm with 1.70.
+  - Trace position and width as two linear terms (9 of 14 papers): depths move by 3-7 ppm rms, 18 at most, errors by 0.5 % at most. Position is significant on HD 209458b only (13 of 20 bins by BIC).
+  - Extraction half-width, HAT-P-12b only (error 241 ppm): 4 rows +6 mean, 19 rms; 3 rows -3, 44, against our 5. About 10 papers use 4.
+  - Cleaning every pixel in time: against a running median -2 mean, 12 rms; Eureka!'s `ff_outlier` 0, 4. `ff_outlier` measures its limit over the whole visit, transit included, and in synthetic
+    pixels misses 15 sigma hits on every visit but HD 209458b. No gain in error or score: not needed beside the outlier rejection of the optimal extraction.
+  - Not established: width and cleaning on the other four visits; why MIRI at 5.0-5.5 um sits 260-450 ppm below NIRCam at 4.7-5.0 um on the three visits compared.
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
   `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4
