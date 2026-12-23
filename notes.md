@@ -705,9 +705,14 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     (unfinished rows) 181, 125; NGTS-2b 338, 139; HAT-P-30b 349, 10. So eight finished runs can be moved, NGTS-2b at a loss, and HAT-P-30b
     needs more rows or a new fit. WASP-80b is not tested; it is fitted again anyway. Together with the other corrections the loss is larger [E].
   - Cost of the current runs [M, the queue's wall times, GPU-hours, both jobs]: TOI-1130b 16.0, WASP-96b 17.7, GJ 3470b 18.2, HD 189733b 19.3,
-    HAT-P-30b 19.7, HAT-P-1b 20.0, WASP-15b 20.3, NGTS-2b 20.6, HAT-P-26b 21.0, WASP-166b 21.0, WASP-80b 25.7: 219.5 for eleven. HD 209458b,
-    WASP-39b and HAT-P-12b reached their time limits twice, about 32 each, unfinished, with 499, 7 and 20 of 3000 effective samples; the last two wrote no
-    posterior. All three can be resumed. All 15 again: 380-440 at the old speed [E, 40-55 for each of the four not finished], 420-600 with the finer
+    HAT-P-30b 19.7, HAT-P-1b 20.0, WASP-15b 20.3, NGTS-2b 20.6, HAT-P-26b 21.0, WASP-166b 21.0, WASP-80b 25.7: 219.5 for eleven. HD 209458b
+    (34.4), WASP-39b (32.4) and HAT-P-12b (32.4) reached their time limits twice, unfinished, with 499, 7 and 20 of 3000 effective samples. All three had
+    ended exploration; HD 209458b had filled all 48 shells again, WASP-39b 35 of 53 and HAT-P-12b 31 of 47 [M, the checkpoints], and the last two
+    wrote no posterior. To finish each from its saved state [E, from the shells' weights and the hours a batch took]: 13-25, 10-50 and 20-60.
+  - HD 209458b's cold check at the end failed: 19.3 % of the posterior weight did not certify from a cold start, against a limit of 15 % and at most
+    5.3 % on the eleven finished runs [M, `spot_check.json`]. So it is not reportable as it stands. Cause not known yet; its 499 effective samples let a
+    few heavy rows count for much.
+  - All 15 again: 400-520 at the old speed [E, 45-75 for each of the four not finished], 440-700 with the finer
     photolysis grid and cross sections at the layers' temperature (1.1-1.35 times [E]: hot tables take 1.03 times the steps over 959 rows, all
     eight gases 1.26 times the CPU time a row [M], and 396 lanes in place of 528 a few per cent [E]; the grid's part is a guess).
     Before all 15 can start, the 11 NIRCam visits are reduced again with the row median: 48.5 h one after another (Stage 5 with up to 32 fits at a time), 9 h of it
