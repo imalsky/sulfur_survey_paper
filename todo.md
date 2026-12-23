@@ -46,5 +46,5 @@ Item numbers are kept because other files cite them.
     - Needs: the radius and cloud posteriors drawn back after the run, the end-of-run checks and report changed to
       match, and one WASP-15b run (about 10 h on one GPU [E], the maintainer's go-ahead first) compared with the
       finished one.
-31. **Later, maybe: published Hubble spectra** (not now). WFC3 water at 1.4 um would help O/H and C/O, not S/O, on six planets without NIRISS
-    data: HD 209458b, HD 189733b, HAT-P-26b, HAT-P-1b, WASP-80b and GJ 3470b. Dubey et al. 2026 add Hubble data where they exist.
+31. **Later, maybe: published Hubble spectra** (not now). Tested on the finished fits: little gain in O/H, C/O or S/O, except perhaps on WASP-80b
+    (`notes.md` "Adding the Hubble WFC3 spectra of Tsiaras et al. 2018"). Dubey et al. 2026 add Hubble data where they exist.

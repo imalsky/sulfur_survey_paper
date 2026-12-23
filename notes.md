@@ -881,6 +881,25 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   1.2 x solar), 0.00 on WASP-39b (older run), and under 0.1 on HAT-P-12b and WASP-80b; WASP-107b about -0.2, a linear
   estimate [M/E, unfinished runs]. Verdict: no rerun for this bin alone.
 
+- **Adding the Hubble WFC3 spectra of Tsiaras et al. 2018** (1.11-1.64 um, 17 or 18 bins, one pipeline) to the six planets without NIRISS data
+  that have one, with a free +-600 ppm offset. A test only: no run file has them. The saved rows are reweighted, with the spectrum of each on the WFC3 bins [M,
+  `records/retrieval_method_checks/hubble_wfc3/`: `result.txt`, scripts, and the spectra as the authors give them].
+
+  | Planet | O/H | C/O | S/O | Kzz | Width O/H, C/O, S/O | Effective rows |
+  |---|---|---|---|---|---|---|
+  | HAT-P-1b | +0.47 | -0.39 | -0.33 | +0.02 | x1.49, x1.15, x1.13 | 1948, 572 |
+  | GJ 3470b | +0.07 | +0.06 | +0.40 | +0.09 | x0.93, x0.96, x0.98 | 1098, 629 |
+  | HAT-P-26b | -0.37 | -0.51 | +0.07 | +0.14 | x1.03, x0.90, x1.04 | 1262, 123 |
+  | HD 189733b | +0.36 | -0.47 | -0.28 | +0.15 | x1.90, x1.51, x0.91 | 1139, 57 |
+  | WASP-80b (to be fitted again) | +0.38 | +0.49 | -0.03 | +0.20 | x0.92, x0.57, x0.77 | 906, 36 |
+  | HD 209458b (unfinished) | -0.34 | +1.15 | -0.28 | -0.17 | x0.84, x1.07, x1.59 | 515, 21 |
+
+  - Shifts are in posterior sigma. Only HAT-P-1b and GJ 3470b keep the 500 effective rows of the rule below; the other four need a fit for a number.
+  - Expected gain, from WFC3 data simulated with the published errors: median widths of O/H, C/O and S/O x0.88 to x1.08, except WASP-80b (C/O x0.73, S/O x0.80).
+    Simulations left with under 50 effective rows are not counted, so this is a little too mild where Hubble pulls hard.
+  - No conflict: the WFC3 chi-square under the JWST posterior is as expected on all six (20-82 % of simulations are above it).
+  - Verdict: little gain, not added.
+
 ## What the corrected code and spectra do to the runs
 
 - **Corrected posteriors.** A finished run is corrected by reweighting its saved rows: each row gets its spectrum again from its
