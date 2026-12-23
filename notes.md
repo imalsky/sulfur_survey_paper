@@ -222,6 +222,16 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     record's own two fits differ by up to 13 ppm. The light left over follows the star's transit, since the 1/f step scales each column by the white light curve [I], so the error stays small.
   - Finished fits by reweighting: WASP-96b at most 0.05 sigma, TOI-1130b with a borrowed change at most 0.09. Not worth a rerun alone.
   - Open: WASP-96b changes the most though its two scales agree; the change seems to enter at the group level [I], and which arm is nearer the truth there is not shown.
+- **One exponential ramp on every NIRCam visit, as on MIRI.** Open; proposed to stay with a line, plus a ramp only where the visit's paper fits one (HD 189733b, both filters). Of 12 NIRCam papers 9 fit no ramp, 2 fit one, both on HD 189733b,
+  and 1 is split between its reductions [P]. Test: every bin of the 11 visits by least squares with a line and with a line plus a ramp, its rate from the white light inside the MIRI rule's 5-100 per day
+  [M, `records/reduction_checks/nircam_ramp_rule/`].
+  - HD 189733b needs it: white-light BIC better by 99 (F322W2) and 35 (F444W). Without it the fit moves by about 0.8 sigma in O/H and 0.65 in S/O, too far for reweighting to be trusted. HD 209458b prefers it slightly (11 and 5) and its
+    spectrum hardly changes (slope +0.1 and +1.1 ppm/um against 7.8 and 16.7 quoted).
+  - Six of the other seven visits are fitted worse with it (BIC by 4 to 14); WASP-39b is undecided (+1.5). The ramp then trades with the depth: errors grow by 1.35 on WASP-39b, 1.24 on WASP-107b F444W and 1.03-1.09 on the other five.
+  - Finished fits by reweighting, a ramp added: GJ 3470b S/O +0.32 and O/H +0.21, WASP-80b C/O -0.21 and O/H -0.19.
+- **One rule for zeroth orders of other stars on the SOSS trace.** Open. The masks in use are copied from the papers of WASP-39b, WASP-96b and WASP-107b; the other three visits have none. A search of the deep frames, the same for every visit
+  [M, `records/reduction_checks/soss_field_stars/zero.log`], finds four that change an R = 100 bin by at least half its error: WASP-39b 2.003 um and WASP-96b 2.052 um (masked now), and WASP-39b 1.268 um (0.64) and HAT-P-12b 1.275 um (0.51), not
+  masked. It finds none on WASP-107b, where the paper masks four ranges. Masking what this search finds above half an error would be one rule; its effect on a fit is not measured.
 - **Trace position and width terms in the NIRSpec, NIRCam and SOSS light-curve fits.** Not used: proposed to stay so (MIRI has its own entry). In the main reduction 13 of 38 NIRSpec, 4 of 15 NIRCam and 12 of 32
   SOSS papers use them [P]. With y and y-width added, the median bin's BIC gets worse by 8 to 15 on every NIRSpec and NIRCam detector. By reweighting the 11 finished runs
   the largest shifts are C/O -0.31 sigma (HD 189733b) and O/H -0.23 (WASP-96b); the rest are at most 0.17 [M, same folder; SOSS position terms not tested]. The clearest case
