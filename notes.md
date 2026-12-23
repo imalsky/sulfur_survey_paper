@@ -745,8 +745,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | TOI-1130b | finished | +0.03 | 0.00 | 0.00 | 0.00 | 961, 925 | its SOSS spectrum |
   | WASP-96b | finished | +0.01 | -0.07 | -0.14 | -0.02 | 1756, 1687 | its SOSS spectrum |
   | WASP-166b | finished | -0.02 | -0.35 | -0.10 | -0.03 | 1342, 1097 | its SOSS spectrum |
-  | HD 209458b | sampling | -0.34 | -0.35 | +0.12 | +0.21 | 1590, 564 | the run and its MIRI spectrum; verdict open |
-  | WASP-39b | older run | +0.12 | +0.14 | 0.00 | +0.26 | 1108, 671 | the run, its MIRI and SOSS spectra; verdict open, other data than the present run |
+  | HD 209458b | sampling | -0.38 | -0.41 | +0.20 | +0.22 | 1590, 405 | the run (its MIRI spectrum is final); verdict open |
+  | WASP-39b | stand-in | +0.89 | +0.82 | -0.54 | -0.21 | 827, 125 | the run (its MIRI and SOSS spectra are final); verdict open, and the UV cross sections may ask for a new fit anyway |
   | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet |
   | WASP-80b | finished | -0.22 | -1.08 | -0.27 | -0.02 | 2161, 729 | a new fit: its final MIRI spectrum puts C/O past the 1 sigma limit (± 0.05), and the photolysis grid adds S/O -0.38 |
   | WASP-107b | stand-in | - | - | - | - | 429, 1 | rerun (decided): its rows do not fit the corrected data |
@@ -757,6 +757,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - The old WASP-107b run was stopped; the new one waits for its MIRI and SOSS spectra and two choices: a star term, and the helium bin at
     1.083 um. Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
     eight worst of the MIRI channel with or without a star term, so it does not cause the misfit [M, `resid.py`].
+  - Leaving that bin out changes the shifts of HD 209458b, WASP-39b and WASP-80b by at most 0.06 sigma and their best chi-square by at
+    most 0.8 [M, `verdict.py`]. It stays in.
   - The solver's element bug touches no run: VULCAN 3 skipped its element repair in a layer with a fixed or condensing species (fixed in
     VULCAN 3 `460e343`). No survey run has either, and in the saved columns of all 15 planets C, N, O and S over H equal the
     composition asked for within 1.1 % in 99 % of the columns [M, `records/retrieval_method_checks/reweighting/results/element_check.txt`].
