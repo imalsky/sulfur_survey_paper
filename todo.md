@@ -7,9 +7,6 @@ Item numbers are kept because other files cite them.
 
 ## Decisions for you
 
-- **23. WASP-96b's cloud slope limit.** Its posterior piles up at the limit of 6; with a limit of 12, O/H moves by +0.29 and S/O by -0.25
-  sigma, and no run prefers the wider prior. Rerun with 12, or keep 6 and state the shift? (`notes.md` "Pile-up at the cloud-slope
-  limit of 6"; no other finished run piles up.)
 - **30. Accept five new spectra that fail the pass bar** (item 24; each cause in `notes.md` "MIRI sky light under the trace"). WASP-39b, WASP-80b,
   HAT-P-12b and WASP-107b MIRI, and WASP-107b SOSS order 1. Recommended: accept all five. The spec builder refuses them until then.
 - **27. Row-by-row noise on NIRCam.** Tested and safe; slope errors fall by 9 and 17 %. Recommended: add it only if the 11 NIRCam visits are
@@ -27,6 +24,8 @@ Item numbers are kept because other files cite them.
       room temperature. Not switched yet. The size of the change is being tested, and it settles which runs are reweighted and which are
       fitted again (shifts so far: the same section). No rerun starts before the switch.
     - Then redraw the posteriors and the comparison figure.
+23. **Cloud slope limit of 12 in the next full rerun** (decided). It is 12 for every planet, with the same priors for all of them. The limit stays 6
+    until then, with no rerun for it alone (`notes.md` "Pile-up at the cloud-slope limit of 6").
 13. **The full suite.** Finished: TOI-1130b, WASP-15b, WASP-96b, HAT-P-26b, WASP-166b, HD 189733b. Not finished when last recorded: the other
     nine (GJ 3470b, HAT-P-30b, NGTS-2b, HAT-P-1b, HD 209458b, WASP-39b, HAT-P-12b, WASP-80b, WASP-107b). No checkout changes while a planet runs or
     waits to resume. A result is copied only when finished, n_eff >= 3000 and the cold check (with its second solve of lost rows) done with no
