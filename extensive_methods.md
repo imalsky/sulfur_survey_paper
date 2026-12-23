@@ -2154,18 +2154,21 @@ baseline record (Heinke et al. 2026, HAT-P-12b 1281/3, Zenodo 19356398, `Reducti
 
 The HAT-P-12b known-answer visit (1281/3) is accepted: order 2 passes all four checks, order 1 fails only the slope [M,
 `data/inhouse_reductions/HAT-P-12b_SOSS/compare.json`]. Order 1 (149 bins): offset +30.4 ppm, median 0.32 sigma, no bin
-beyond 2 sigma, error ratio 1.07, slope +43.4 ppm/um, 4.9 scaled errors (bar 3). Order 2 (36 bins): +9.2 ppm, 0.26
-sigma, none beyond 2 sigma, 1.06, -396 ppm/um, 2.2 scaled errors (refit `d95db28`). The slope is traced with the
+beyond 2 sigma, error ratio 1.07, slope +43.4 ppm/um, 4.9 scaled errors (bar 3). Order 2 (36 bins): +7.2 ppm, 0.30
+sigma, none beyond 2 sigma, 1.07, -355 ppm/um, 1.6 scaled errors (refit `ae16b63`). The slope is traced with the
 replica's least-squares copy of the record's own fit, switching on our choices one at a time [M,
 `records/reduction_checks/baseline_soss/known_answer/trace_fit.log`; order-1 slope in ppm/um, the published spectrum as
 reference]. The record's fit on the record's Stage 3 gives -0.5 (the least-squares stand-in for its dynesty fit); on our
 Stage 3, -2.0. So our Stages 1-3 (the baseline rule and the stellar values included) move it by -1.5. Against that, our
-choices, each alone: the orbit fitted per order (+22.8; our order-1 white fit has b = 0.234 and a/R* 11.69, H's joint
-fit of both orders with priors on a/R* and b has 0.258 and 11.69, Table A.1), limb darkening fixed at MPS-ATLAS values
+choices, each alone: our white-light orbit (+22.8; our order-1 white fit has b = 0.234 and a/R* 11.69, H's joint
+fit of both orders with priors on a/R* and b has 0.258 and 11.69, Table A.1), limb darkening fixed at MPS-ATLAS values in the bins
 (+15.3; H fixes stagger-grid values in its bins), the spot window (+4.4) and the linear baseline term (-1.0). All four
 together give +40.9, +40.7 on Eureka!'s own light curves, and Eureka!'s emcee fit gave +43.7 (+43.4 after the refit). So
-the failure is a stated difference of choice, not an error in either reduction: the orbit per detector and the
-limb-darkening grid are rules of `methods.md` "Light curves", and together they account for 38 of the 44 ppm/um. Against
+the failure is a stated difference of choice, not an error in either reduction. Both parts come from one rule of `methods.md`
+"Light curves", limb darkening held fixed: it also moves the orbit (order 1 alone gives b = 0.226 fixed and 0.253 free, both orders
+together 0.228 and 0.257, so fitting per order is not the cause). With H's orbit and limb darkening on our light curves the slope is
+-1.2 ppm/um, 0.2 scaled errors [M, an outside review, `slope_recheck/results.txt` in the same folder]. The white light itself prefers free limb
+darkening (rms 94.6 against 105.0 ppm). Against
 the phase-1 run of the same code with H's [95, -52] and H's stellar values, our Stage 3 flux differs by a median
 fraction of 4.3e-5 (order 1) and 2.5e-4 (order 2), with identical wavelengths [M, `compare_stage3.py`].
 

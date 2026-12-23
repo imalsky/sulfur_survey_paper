@@ -689,9 +689,9 @@ issue trackers"; not re-read].
     0.05-0.15 nm redward of 2.1 um.
   - It is not the models' CO bands: BT-Settl, PHOENIX-ACES and an observed solar atlas agree to 0.05-0.09 nm, and hydrogen lines of A stars, which have no CO, ask for the
     same sign and size (Brackett gamma +0.7 to +1.0 +- 0.23 nm; two Pfund lines about +1.3 +- 0.4, weak, with one outlying star).
-  - A degree-5 correction from four stars takes the fifth's rms from 0.56 to 0.09 nm. PASTASOSS, a separate fit to the same star, removes about half.
+  - A degree-5 correction from four stars takes the fifth's rms from 0.56 to 0.09 nm. The host of HAT-P-12b, a sixth star not used in the curve, falls from 0.52 to 0.09 nm. PASTASOSS, a separate fit to the same star, removes about half.
 - **Cause [I]:** the calibration star's strong lines end at 2.17 um, and degree 4 is too low.
 - **Who carries it:** the ERS WASP-39b stellar spectra of supreme-SPOON and nirHiss (shown); WASP-17b supreme-SPOON, Barat et al. (TOI-1130b) and Carter et al. (WASP-39b), whose labels match this map to
   about 0.01 nm. WASP-17b Ahsoka uses PASTASOSS.
-- **Changes a result?** Not at R = 100: the largest change in any order 1 bin of five visits is 0.89 of its error, and the mean change past 2.14 um is under 7 ppm.
+- **Changes a result?** Not at R = 100: the largest change in any order 1 bin of six visits is 0.89 of its error, and the mean change past 2.14 um is under 7 ppm.
 - **Limits:** no line list of a second standard star redward of 2.2 um yet, and nothing measured past 2.57 um.

@@ -12,38 +12,19 @@ an effect on a quoted result) moves to `notes.md` or the methods first; git hist
 
 ## Reductions
 
-The code is fixed for each of these; the spectra and retrievals in use still carry them (`todo.md` items 24 and 25).
+The code and the spectra are fixed for all but the first. The finished retrievals were run on the old spectra and still carry the rest (`todo.md` item 25;
+effect on the abundances: `notes.md` "What the corrected code and spectra do to the runs").
 
 - **The HAT-P-12b MIRI pass-bar reference is on the wrong wavelength map** [M]: `MIRI_LRS_Heinke_pinned.csv` carries the published edges from specwcs_0006, but they
   are on 0009, up to 0.17 um away at the blue end. **Changes a result?** The comparison only (the -3.8 sigma blue bin), not our spectrum. **Left:** use the published
   edges as they are, and correct the comments in `targets.toml` (`todo.md` item 30). Record: `records/reduction_checks/paper_differences/hatp12b_miri/cascade_rerun/`.
-- **SOSS wavelength labels carry exoTEDRF 2.0.0's sign error** (`errors_found.md` 15) [M]: our WASP-39b labels are 1.82 nm
-  too blue. Correlation with the stellar model is 0.287 as shipped, 0.553 with no correction and 0.741 with the sign
-  reversed. To add on the others: WASP-96b +0.54, WASP-107b -1.02, TOI-1130b +0.62, HAT-P-12b -0.38, WASP-166b -0.86 nm; order 2 needs
-  about three quarters of each, its own shift being half of order 1's. A scan against each host's model agrees within 0.23 nm.
-  - **Changes a result?** Yes: every SOSS bin's wavelength, and on WASP-39b the 1.989-2.009 um bin by +232 ppm.
-  - **Status:** fixed in the code (`4cef1c5`, order 2 `df8f1d2`); five of the six visits are refitted (not yet HAT-P-12b). Spectra of `stage3_revision` 1 carry it.
-  - Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
-- **WASP-39b SOSS order 1 mask stops short of the contaminated columns** [M]: the mask copies Carter et al.'s gap and
-  covers columns 821-839, but columns 840-846 read low as well. Masking them moves the 1.989-2.009 um bin from
-  20649 +- 110 to 21145 +- 162 ppm. The label error above shifts the mask by 1-2 columns and is not the main cause: the same
-  columns read 891 +- 142 ppm low in Carter et al.'s own light curves, just outside their gap.
-  - **Changes a result?** That bin.
-  - **Status:** fixed (`4cef1c5`, the maintainer's decision): the range covers columns 822-846. The label error had also put every
-    other copied range 1-2 columns off the record's; they are back on its columns. Being refitted.
-  - Record: `refit.py` and `results/mask_refit.txt` in the same folder.
-- **The static-flag rule masks good MIRI rows** [M, CONFIRMED]: the rule adds the column on each side of a flagged one.
-  On MIRI, with 4 to 11 rows a bin, that removes half of the 6.75-7.00 um bin (rows 351-353, only 352 is flagged).
-  - **Changes a result?** Yes, one bin of each MIRI spectrum: +274 ppm on HD 209458b, +198 on WASP-107b, +220 on
-    HAT-P-12b, -26 on WASP-39b and -30 on WASP-80b. The bin is at the blue edge of the 7.3 um SO2 band.
-  - **Status:** fixed in the settings: MIRI masks only the flagged row (`static_flag_neighbours` 0). The five MIRI
-    spectra are being rebuilt with it (`todo.md` item 24); those in use, and their retrievals, carry the old mask.
-- **The MIRI background leaves sky light under the trace** [M, CONFIRMED by an independent check]: the sky under the trace is
-  about 1 % brighter than the mean of the side columns we subtract, so transit depths come out too small.
-  - **Changes a result?** Yes: depths low by 40 (5-6 um) to 279 ppm (9-10 um) on WASP-39b, 27 to 164 on HAT-P-12b, 11 to 51
-    on WASP-107b, 9 to 39 on WASP-80b; 9 to 26 high on HD 209458b (predictions, provisional until the spectra are rebuilt). Effect on the abundances: `notes.md` "What the corrected
-    code and spectra do to the runs".
-  - **Status:** the correction is approved and in the code (`30027e1`, `2db1988`); the five spectra are being rebuilt.
+- **SOSS wavelength labels had the wrong sign of a shift** [M]: 0.4 to 1.8 nm by visit, largest on WASP-39b. **Changes a result?** Every SOSS bin's wavelength; on
+  WASP-39b the 2.00 um bin rises by 530 ppm, with the mask below. **Left:** the retrievals (`notes.md` "Wavelength sign").
+- **The WASP-39b SOSS mask stopped short of the contaminated columns** [M]: it now covers columns 822-846. **Changes a result?** The 2.00 um bin only. **Left:** the retrieval.
+- **The static-flag rule masked good MIRI rows** [M, CONFIRMED]: it removed half of the 6.75-7.00 um bin, at the blue edge of the 7.3 um SO2 band. **Changes a result?** That
+  bin: +274 ppm on HD 209458b, +198 on WASP-107b, +220 on HAT-P-12b, -26 on WASP-39b, -30 on WASP-80b. **Left:** the retrievals.
+- **The MIRI background left sky light under the trace** [M, CONFIRMED by an independent check]: depths were too small, by 31 (5-6 um) to 273 ppm (9-10 um) on WASP-39b and less on the
+  others (`notes.md` "MIRI sky light under the trace"). **Changes a result?** Yes. **Left:** the retrievals.
 - **The quoted NIRCam errors left out the scatter between detector columns** [M]: a depth fitted to one column is off by about
   0.4 % of itself, from the pixels and not the planet, so an R = 100 bin lacks 3 to 27 ppm of independent error.
   - **Changes a result?** Little: alone it moves no abundance by more than 0.15 sigma on HD 189733b and widens them by up to

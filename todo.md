@@ -12,8 +12,8 @@ Item numbers are kept because other files cite them.
 
 ## Work
 
-24. **New MIRI and SOSS spectra** (`bugs_found.md` "Reductions"). In place and checked: all five MIRI visits and the SOSS of WASP-39b and
-    WASP-107b (old ones beside them as `*_rev1.csv`). Being fitted: SOSS of WASP-96b, WASP-166b, TOI-1130b and HAT-P-12b. Then rebuild the specs.
+24. **New MIRI and SOSS spectra** (`bugs_found.md` "Reductions"). All five MIRI and six SOSS visits are in place and checked
+    (old ones beside them as `*_rev1.csv`). Left: rebuild the specs.
 25. **Correct or rerun every retrieval** (approved; `notes.md` "What the corrected code and spectra do to the runs"). For the gas overlap,
     the NIRCam error and item 24: reweight each finished run, and fit again only one that fails the rule there. WASP-107b is a rerun.
     - The photolysis grid is settled: 0.1 nm to 360 nm, in every case file (vulcan-retrieval `notes.md` "Physics assumptions and
