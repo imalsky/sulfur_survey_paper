@@ -2492,6 +2492,15 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       dips on a partial transit. If drifts last 2-5 h, errors stay too small by up to 1.34 (WASP-107b), 1.18 (WASP-80b) and 1.14 (WASP-39b).
       Depths move by 46, 51, 33, 12 and 17 ppm rms (same order), at most 186. An amplitude range of our own, 0.003 to 1 of the sample noise, gives nearly the same scores.
       Not adopted yet: the maintainer decides.
+    - Why the process scores 0.67-0.68 on HD 209458b [M, `hd209458b_cause/`, a third independent code]: the prior on a partial transit, plus chance. On pure white noise
+      the same fit already gives errors 1.37 times the white-noise ones there, against 1.13-1.19 on the other four visits; the data give 1.56. The blue bins do carry slow noise (2-3
+      times white power at periods above 450 s). Noise simulated with the measured spectrum scores 0.88 (16-84 %: 0.77-0.98); 1 % of the simulations reach the data's value.
+      The five fake dips all overlap the real transit and hold 2.3 independent tests. The same geometry slid through the 6.3 h before first contact, with a ramp, scores 0.92 for the
+      process and 1.51 for white noise (19 overlapping starts, about 5 independent). So the errors are at most modestly too large (true over quoted 0.82-0.88 in
+      simulations), and white-noise errors are too small. Verdict: no reason to treat this visit differently.
+      Not the cause (score within 0.04): a 390 s oscillation of trace position and flux (also on WASP-107b, HAT-P-12b and WASP-80b), an ingress 8.5 +- 1.1 s off the fixed orbit
+      (depths move by about -10 ppm, uniformly), sky, trace width. One length shared by all bins on 390 s means is better in simulations but worse on WASP-107b, WASP-80b and WASP-39b.
+      Not established: what moves the trace at 390 s, what the slow blue noise is, and which orbit value is off.
     - Its effect on the fits, from the runs' rows under the final spectra without and with it [M, `verdict_miri.py`, `miri_error_term.txt` in
       `records/retrieval_method_checks/reweighting/`; UV cross sections at room temperature]. It takes no planet off the list of new fits and probably adds
       HD 209458b. The rows were drawn under the small errors, so a wider posterior is reached by few of them. Shift in posterior sigma
