@@ -2644,7 +2644,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Cleaning every pixel in time: against a running median -2 mean, 12 rms; Eureka!'s `ff_outlier` 0, 4. `ff_outlier` measures its limit over the whole visit, transit included, and in synthetic
     pixels removes 15 sigma hits on HD 209458b (99 %) but few or none on WASP-107b, WASP-80b and HAT-P-12b (0-5 %; WASP-39b 64 %). No gain in error or score: not needed beside the outlier rejection of the optimal extraction.
   - Detector steps, HAT-P-12b from raw data against production (mean / rms of the change over 5-10 um, ppm; errors within 2 %) [M]: first group dropped +12 / 10; with the 390 Hz step as well +12 / 11; first group dropped
-    and the RSCD step on +45 / 41, with 2 % more noise. Proposed: first group dropped and 390 Hz removed, as most papers do; RSCD off, because it leaves too few of HD 209458b's 7 groups. The other four visits are running.
+    and the RSCD step on +45 / 41, with 2 % more noise. Proposed: first group dropped and 390 Hz removed, as most papers do; RSCD off, because it leaves too few of HD 209458b's 7 groups. Three visits are running.
+    HD 209458b [M]: first group dropped +2 / 38 with 11 % more point-to-point noise (672 to 747 ppm) and 16 % larger depth errors (83 to 96 ppm); with the 390 Hz step as well +2 / 38, noise 744. The cost comes from its 7 groups;
+    the fake-dip score does not change (0.79, 0.80 over 13 edge shifts), and the 390 Hz step changes this visit by 1 ppm on average.
   - Spot mask, WASP-80b (`spot_mask.py`, `spot_mask.txt`), with the process and the 30 min cut: unmasking the two windows (599 integrations) lowers the white-light depth from 29278 +- 27 to
     29133 +- 50 ppm. The 20 bins fall by 156 ppm on average, 83 rms about it, slope -21 ppm/um; the median error is 123 ppm masked, 147 unmasked. The process does not replace the mask, so the mask stays.
     The rule is the survey's one for every visit: mask a crossing only where that visit's paper reports it. Among the five MIRI visits that is WASP-80b alone.
