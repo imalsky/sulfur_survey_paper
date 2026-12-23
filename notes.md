@@ -195,8 +195,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     `records/reduction_checks/mode_and_detector_agreement/detector_times.log`]. Size: holding the time 4.65 s
     wrong (half the largest stamp offset, 9.3 s) moves a detector's mean depth by 0.2-9 ppm, which the free offset between detectors takes up, and its tilt by at most 0.8 ppm across the band
     [M, `records/reduction_checks/shared_orbit_position_terms/t0_offset.log`]. Proposed: a/R* and the inclination shared, one mid-transit time per detector.
-  - One orbit across visits and modes is not adopted. It moves the four parameters by at most 0.11 sigma on the 11 finished runs, but WASP-107b's visits reject it
-    (p 1e-5 with fixed limb darkening, 0.08 with free). In NIRCam 10 of 12 papers share one orbit across visits, so the maintainer still has to confirm this.
+  - One orbit across visits and modes is not used in the present spectra. For the next full rerun one orbit per planet, with a mid-transit time for each visit and detector, is being considered and is not decided. One orbit moves the four parameters by at most 0.11 sigma on the 11 finished runs, but WASP-107b's visits reject it
+    (p 1e-5 with fixed limb darkening, 0.08 with free). In NIRCam 10 of 12 papers share one orbit across visits.
   - The first six reductions used a shared orbit; dropping it moved WASP-39b by 0.36 sigma median on NRS1, 0.72 at most [M].
 - **Light of neighbouring stars on the SOSS trace.** Decided by the maintainer for the next full rerun: one check for every visit and one correction. Not in the driver yet, nor in the spectra in use. Every Gaia DR3 star whose dispersed trace can reach the
   box is modelled as the target's own trace, moved by the star's offset and scaled by a PHOENIX flux ratio, with its position and brightness fitted in the deep frame (after Holmberg & Madhusudhan 2023,
@@ -229,7 +229,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     spectrum hardly changes (slope +0.1 and +1.1 ppm/um against 7.8 and 16.7 quoted).
   - Six of the other seven visits are fitted worse with it (BIC by 4 to 14); WASP-39b is undecided (+1.5). The ramp then trades with the depth: errors grow by 1.35 on WASP-39b, 1.24 on WASP-107b F444W and 1.03-1.09 on the other five.
   - Finished fits by reweighting, a ramp added: GJ 3470b S/O +0.32 and O/H +0.21, WASP-80b C/O -0.21 and O/H -0.19.
-- **One automatic mask for zeroth orders of other stars on the SOSS trace.** Not adopted; proposed to keep the papers' masks (WASP-39b, WASP-96b, WASP-107b; the other three visits' papers give none). A search of the deep frames, the same for
+- **One automatic mask for zeroth orders of other stars on the SOSS trace.** Not adopted: the papers' masks stay (WASP-39b, WASP-96b, WASP-107b; the other three visits' papers give none). A search of the deep frames, the same for
   every visit [M, `records/reduction_checks/soss_field_stars/zero.log`], finds four that change an R = 100 bin by at least half its error: WASP-39b 2.003 um and WASP-96b 2.052 um (masked now), and WASP-39b 1.268 um (0.64) and HAT-P-12b
   1.275 um (0.51), not masked. It finds none on WASP-107b, where the paper masks four ranges.
   - Masking only what the search finds, 15 columns each [M, `mask_rule/` in the same folder]: it lets back WASP-39b columns that read shallow (2.019 um +202 ppm, 1.4 of its error; "Published masks" in the methods) and moves its 2.541 um bin
