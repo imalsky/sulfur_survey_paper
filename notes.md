@@ -2434,7 +2434,19 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     80.5 in ln L over no widening, against 84.7 for ten factors (five visits, two bands), and 79.3 on visits left out, against 65.2 for one shared pair of factors. The positions of
     a visit amount to 2 to 4 independent ones, so factors per visit and band are not supported. White noise gives 0.95-0.98. The excess is independent between bins within the
     noise, except a common offset on HD 209458b (1.9 times expected). It may be too small by up to 1.7 times if drifts last hours [I]. The same with 0.32 % x sqrt(7 / rows) fits as well.
-    Not applied: the maintainer's decision, and the effect on the abundances is not measured.
+    Not applied: the maintainer's decision.
+    - Its effect on the fits, from the runs' rows under the final spectra without and with it [M, `verdict_miri.py`, `miri_error_term.txt` in
+      `records/retrieval_method_checks/reweighting/`; UV cross sections at room temperature]. It takes no planet off the list of new fits and probably adds
+      HD 209458b. The rows were drawn under the small errors, so a wider posterior is reached by few of them. Shift in posterior sigma
+      from the run, without and with the term; HD 209458b, HAT-P-12b and WASP-39b are rows of unfinished runs or a stand-in:
+
+      | Planet | C/O | S/O | O/H | Effective rows, before; without; with | MIRI chi-square of the best row, 19-20 bins |
+      |---|---|---|---|---|---|
+      | WASP-80b | -1.09, -1.92 | -0.23, -1.00 | -0.26, -0.64 | 2161; 935; 189 | 43.9, 17.2 |
+      | HD 209458b | -0.41, -0.56 | -0.38, -0.68 | +0.21, -0.07 | 1590; 431; 169 | 81.8, 42.2 |
+      | HAT-P-12b | -0.14, -0.09 | +0.28, +0.14 | -0.11, -0.12 | 2334; 861; 932 | 27.8, 23.5 |
+      | WASP-39b | +0.79, +0.87 | +0.85, +0.96 | -0.48, -0.60 | 827; 126; 92 | 27.4, 20.7 |
+      | WASP-107b | - | - | - | 1138; 4; 4 | 77.0, 26.6 |
   - Verdict: the neighbour rows are good on MIRI and are kept (decided by the maintainer; `static_flag_neighbours`). All
     five spectra now have the new mask ("MIRI sky light under the trace").
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
