@@ -189,7 +189,15 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - The test assumes that a planet has one orbit, and that the free limb darkening is the star's; part of it can be slow noise [I].
   - Do the visits disagree? The rise of chi-square from separate orbits to one, against the same on known planets with one orbit [M, `visit_disagreement/`]: WASP-107b 132.8, reached by 20 % of the fakes; HAT-P-12b 32.6, by 24 %; the other eight by 33 %
     or more. An earlier p of 1e-5 for WASP-107b left out the error of the fixed limb darkening. With limb darkening free WASP-107b (57.8, fakes' 95 % 40.9) and HAT-P-12b (20.6, 10.1) still disagree by more than one orbit and slow noise give (under
-    1 %). WASP-107b's transit lasts 9903 s on NRS2 and 9939 s on SOSS order 1. OPEN: what makes the rest; slow noise or spots are guesses.
+    1 %). WASP-107b's transit lasts 9903 s on NRS2 and 9939 s on SOSS order 1.
+  - What makes the rest [M, `visit_disagreement/cause/`, `table.log`]. **WASP-107b: the bump at third contact in the SOSS visit**, a brightening of 0.04-0.05 % over 10-20 minutes in both orders. Masking 20 minutes there takes the free-limb-darkening
+    disagreement from 57.8 to 14.4, which 65 % of the fakes reach. A blind scan finds it: adding one bump drops chi-square by 154, against at most 33 outside transit. Murphy et al. 2025 (arXiv:2505.13602, section IV.2.2) list a potential spot crossing
+    at that place, and others at second contact in SOSS and near mid-transit and third contact in G395H, none in NIRCam. That it is a spot is likely, not proven [I]: they too say correlated noise could make such bumps.
+    With our fixed limb darkening the visits still disagree after the mask (161.6, 3 % of the fakes), so the limb darkening is a second part.
+  - Masking it changes little under one orbit: at most 0.8 of an error on a SOSS bin and 0.06 on the other detectors. Masking all three crossings near the contacts moves SOSS by up to 1.7 errors and its order 2 by -30 ppm in the mean. Verdict: no reason to
+    reopen the decision to keep every integration ("SOSS white-light screen").
+  - **HAT-P-12b: about 10 minutes of the SOSS visit**, mostly order 1. Without third contact and egress of SOSS the disagreement falls from 20.6 to 5.3 (38 % of the fakes). A bump is not singled out: the best one (at -35 min) drops chi-square by 27, the best outside
+    transit by 18, and Heinke et al. 2026 disfavour a second spot. So slow noise of that visit is the likely cause [I].
   - Effect on finished fits, by reweighting: at most 0.11 sigma on 11 runs, 0.16 on WASP-39b (S/O; 401 effective rows, below the rule) and 0.10 on HAT-P-12b (S/O). WASP-107b cannot be reweighted (five effective rows): a linear estimate gives O/H +0.43, C/O +0.22, S/O +0.23
     sigma [E], so only its new fit will tell. HD 209458b is not measured.
 - **One orbit shared by the two detectors.** Superseded by "One orbit per planet", which includes it. Decided earlier by the maintainer for NIRSpec, which reversed the earlier choice of
