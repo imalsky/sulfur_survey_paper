@@ -610,10 +610,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
   - The four bins beside it average no excess. WASP-107b's escaping helium is published (2.395 % at the line, 36 sigma, Krishnamurthy et
     al. 2026). Barat et al. 2026 find none on TOI-1130b, as here. The excess on the other four is a hint each, not a detection.
-  - Practice: Fournier-Tondreau et al. 2023 name a high point near 1.1 um on HAT-P-18b as helium and check that dropping it leaves the
-    fit unchanged.
-  - Verdict: no finished run changes. Recommended, not decided: leave this one bin out of every NIRISS spectrum, before WASP-107b is
-    fitted again.
+  - Practice differs between papers: `extensive_methods.md` "Building the fit input" quotes them.
+  - Decided by the maintainer: this one bin is left out of every fit. No finished run needs a rerun for it. The corrections of WASP-96b,
+    WASP-166b and TOI-1130b leave it out by reweighting, tested on 2767 rows of WASP-166b (O/H +0.12 sigma, best chi-square 158.5 for
+    159 bins to 153.7 for 158) [M, `correct.py`]. The six specs lose the bin when the builder rebuilds them on their new spectra.
 - **Faculae and the spot prior, on the samples of the table above.**
   - Faculae with the spots are disfavoured on GJ 3470b (ln B -3.6), WASP-39b (-4.3) and HD 189733b (-23).
 - **A star term for every planet: recommendation, not decided.** No term in all 15, and no change to the reductions.
@@ -754,8 +754,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
-  - The old WASP-107b run was stopped; the new one waits for its MIRI and SOSS spectra and two choices: a star term, and the helium bin at
-    1.083 um. Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
+  - The old WASP-107b run was stopped; the new one waits for the acceptance of its MIRI and SOSS spectra, the choice of UV
+    cross sections and the choice of a star term. Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
     eight worst of the MIRI channel with or without a star term, so it does not cause the misfit [M, `resid.py`].
   - Leaving that bin out changes the shifts of HD 209458b, WASP-39b and WASP-80b by at most 0.06 sigma and their best chi-square by at
     most 0.8 [M, `verdict.py`]. It stays in.

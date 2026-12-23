@@ -154,6 +154,17 @@ def test_build_writes_the_case_and_keeps_mie_only_with_a_miri_bin(survey: Survey
     assert "combo: [G395M]" in spec
 
 
+def test_only_the_bin_that_holds_the_helium_line_is_left_out(survey: Survey) -> None:
+    planet, tables, repo, _, _ = survey
+    edges = [1.06, 1.07, 1.08, 1.09, 1.10]
+    write_product(repo / "data/miri_source.csv", edges)
+    planet["products"][1] = ("NIRISS", "v2", "SOSS.csv", ("csv", "data/miri_source.csv"))
+    assert b.build(planet, *tables) == []
+    fitted = np.loadtxt(repo / "data/survey/planet/SOSS.csv", delimiter=",", skiprows=1)
+    assert fitted[:, 2].tolist() == [1.06, 1.07, 1.09]  # 1.08-1.09 um holds the line
+    assert "# NIRISS bin 1.0800-1.0900 um left out" in (repo / "runs/survey/planet_all.yaml").read_text()
+
+
 REFUSALS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "failed comparison": lambda rec: rec | {"pass_all": False},
     "older Stage 1-3 recipe": lambda rec: rec | {"stage3_revision": 6},

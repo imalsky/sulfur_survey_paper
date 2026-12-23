@@ -1016,7 +1016,8 @@ measured; the HAT-P-30b file has 10).
   - With the paper's orbit and `minmu` 0.10, our HAT-P-30b spectrum sits +1 and +6 ppm from the published one
     [M, vulcan-retrieval notes "Design records"].
 - A bin more than 5 sigma from the median of its six neighbours is listed but never dropped, because no
-  published reduction drops a bin this way.
+  published reduction drops a bin this way. The helium bin is left out of the fit for what it holds, not for its value
+  ("Building the fit input").
 - NIRSpec PRISM is not used (decided by the maintainer).
   - It was one visit after Kepler-12b left the sample: WASP-39b 1366/4. SOSS (0.6-2.8 um), F322W2 (2.4-4.0 um)
     and G395H (2.8-5.2 um) cover its band at higher resolution.
@@ -1288,6 +1289,20 @@ Two errors that a light-curve fit cannot see are added in quadrature to each bin
   points to one.
 - An outlier bin is listed in the spec header and never dropped (the maintainer decided). The builder lists a
   bin more than 5 of its errors from the median of its six neighbours.
+- The bin that holds the metastable helium triplet (He I, 1.0833 um in vacuum) is left out of every fit (the
+  maintainer decided). Gas escaping from the planet makes this line, and the model has no such gas.
+  - On our R = 100 grid it is the NIRISS bin at 1.0806-1.0914 um. It touches the six planets with NIRISS data: WASP-39b,
+    WASP-96b, WASP-107b, WASP-166b, TOI-1130b and HAT-P-12b. The builder leaves it out and says so in the spec header.
+    The reduced spectra and the pass bar keep it.
+  - Size: the bin sits 7.1 of its errors above the fit on WASP-107b and at most 2.5 on the others. Without it no parameter of
+    the others moves by more than 0.14 sigma (`notes.md`, "The helium line at 1.0833 um") [M].
+  - Published fits differ, and most of the ones checked do not say. Two leave it out: HAT-P-18b (Fu et al. 2022, Figure 4:
+    "The escaping helium part of the spectrum was excluded and modeled separately") and WASP-107b on the visit we fit
+    (Krishnamurthy et al. 2026, section 2.6: "We removed the wavelengths and flux corresponding to the helium lines when
+    running the retrievals"). One keeps it: HAT-P-18b again (Fournier-Tondreau et al. 2023, section 4.3: "We verified that
+    removing this data point does not alter the retrieval results"). No statement was found for WASP-39b (Feinstein et al.
+    2023), WASP-96b (Radica et al. 2023; Taylor et al. 2023), WASP-52b (Fournier-Tondreau et al. 2024) or LTT 9779b (Radica et
+    al. 2024) [M, the papers' texts].
 - Host parameters are from the Archive composite table.
 - The planet mass and a/R* are the single most precise Archive measurement.
   - That a/R* sets Teq, the irradiation and the stellar flux in the fit.

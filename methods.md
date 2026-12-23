@@ -112,8 +112,6 @@ decision). All are public on MAST. Each could be added if its team agrees, most 
 
 HAT-P-12b MIRI slit 6219/1 is also left out: its spectrum is published as a figure only.
 
-One published visit is not used either: WASP-39b PRISM 1366/4, because the mode is not used ("Data").
-
 ### Planets left out
 
 - WASP-52b and HAT-P-18b fail the spot rule (3.8 and 5.8 sigma). WASP-107b fails it too (5.2 sigma) but is
@@ -147,7 +145,6 @@ One published visit is not used either: WASP-39b PRISM 1366/4, because the mode 
     (`pass_bar_excluded_um`); WASP-96b's two such bins are listed.
 - **MIRI LRS enters the fit from 5.0 to 10.0 um only, for every planet.** The published WASP-39b spectrum drops
   at 10 um in all three of its reductions, unexplained (Powell et al. 2024), and no model fits it.
-  - Only bins inside 5-10 um are fitted and reported.
   - The range is extended only for every planet at once, after the checks in `extensive_methods.md`
     "MIRI LRS past 10 um".
 - **MIRI LRS start of visit.** MIRI settles for up to about an hour after the exposure starts, by a different
@@ -255,6 +252,8 @@ Detail: `extensive_methods.md`.
   planet is the reference and is not shifted.
 - Where two modes overlap, the one with the smaller error per unit wavelength is kept. Every bin of the other
   mode that overlaps it is cut, also a bin that overlaps only in part.
+- The NIRISS bin at 1.0806-1.0914 um is left out of every fit: it holds the 1.0833 um line of escaping helium, which
+  the model lacks.
 
 ## Atmospheric model and retrieval
 

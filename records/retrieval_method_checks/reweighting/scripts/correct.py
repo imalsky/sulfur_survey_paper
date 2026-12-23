@@ -80,10 +80,11 @@ def main():
     args = ap.parse_args()
     run, old = spotcube.load(args.name, argparse.Namespace(data=None, add=[], soss=False))
     want = final_observations(args.spec)
+    used = np.isfinite(run.sig)  # a bin the spec leaves out has an infinite error (final_obs.py)
     for k in ("wl_lo", "wl_hi", "depth", "sigma"):
-        if len(want[k]) != len(run.obs[k]) or not np.allclose(want[k], run.obs[k], rtol=1e-9, atol=0):
+        if len(want[k]) != used.sum() or not np.allclose(want[k], run.obs[k][used], rtol=1e-9, atol=0):
             raise ValueError(f"runs/{args.name.split('+')[0]}/observations.npz: {k} is not that of {args.spec}: run final_obs.py")
-    if list(np.asarray(want["group"]).astype(str)) != list(run.g):
+    if list(np.asarray(want["group"]).astype(str)) != list(run.g[used]):
         raise ValueError("the groups of the final spectra are in another order")
     check_bins(args.name, run.obs)
     rows = [np.load(S.HERE / "runs" / p / "rows.npz") for p in args.name.split("+")]
@@ -140,7 +141,7 @@ def main():
     for k, v in ok.items():
         print(f"   {'pass' if v else 'FAIL'}  {k}")
     print("   shift (sigma) and width ratio: " + "  ".join(f"{k} {v[0]:+.2f} (x{v[1]:.2f})" for k, v in shift.items()))
-    print(f"   best row's chi-square {chi2:.1f} for {len(run.d)} bins; weight with no finite spectrum {lost:.1e}")
+    print(f"   best row's chi-square {chi2:.1f} for {used.sum()} bins; weight with no finite spectrum {lost:.1e}")
     # ---- the corrected run folder
     args.out.mkdir(parents=True, exist_ok=True)
     static = {k: post[k] for k in ("param_names", "prior_type", "prior_lo", "prior_hi", "nuisance_names")}
@@ -152,13 +153,13 @@ def main():
     k = run.names.index("Tint") + 1  # the chemistry and T-P block, the anchors' key
     draws = np.unique(np.random.default_rng(7).choice(len(q), size=100, p=np.exp(lw)))  # figures.py's own draws
     np.savez(args.out / "anchors" / "anchors_00000.npz", z=1 / (1 + np.exp(-u[q][draws, :k])), Y=row["Y"][q][draws], refs=row["refs"][q][draws])
-    np.savez(args.out / "observations.npz", **run.obs)
+    np.savez(args.out / "observations.npz", **{k: v[used] if np.ndim(v) else v for k, v in run.obs.items()})
     for name in KEPT_FILES:
         shutil.copy(args.copy / name, args.out / name)
     cfg = json.loads((args.copy / "config.json").read_text())
     cfg |= {key: yaml.safe_load(args.spec.read_text())["config"][key] for key in ("obs_products", "combo")}
     # the run's own chemistry file: the case's may have changed since
-    cfg |= {"out_dir": str(args.out.resolve()), "n_obs_bins": len(run.d), "vulcan_cfg_name": str(args.out / "vulcan_cfg.yaml")}
+    cfg |= {"out_dir": str(args.out.resolve()), "n_obs_bins": int(used.sum()), "vulcan_cfg_name": str(args.out / "vulcan_cfg.yaml")}
     (args.out / "config.json").write_text(json.dumps(cfg, indent=1))
     from retrieval_framework.nautilus_report import derived_quantities
 
@@ -171,7 +172,7 @@ def main():
         "shift_and_width": shift,
         "keep": bool(all(ok.values())),
         "chi2_best": chi2,
-        "bins": len(run.d),
+        "bins": int(used.sum()),
         "weight_lost": float(lost),
         "derived": derived_quantities(args.out),
     }

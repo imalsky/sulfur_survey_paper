@@ -151,7 +151,7 @@ Logs, saved control files and JSON results written before this layout name the o
   `<workspace python> -m pytest -q -p no:cacheprovider`. It writes into the `vulcan-retrieval` checkout beside
   this folder; a refused case is named and nothing is written for it.
 - Builder settings: `planets.py` (cases, products, source files, Mie material), `spec_template.yaml` (run spec),
-  `vulcan_template.yaml` (chemistry configuration), constants in `build_survey.py` (outlier listing, opacity-grid
+  `vulcan_template.yaml` (chemistry configuration), constants in `build_survey.py` (outlier listing, the helium line, opacity-grid
   wavenumber floor with and without MIRI, Tirr prior), `nominal.py` (starting profile), `uv.py` (blackbody tail);
   system numbers from `records/planet_parameters/`. Nothing in `code/` imports `records/` or `scratch/`.
 - `records/reduction_recipe_notes/register/build_register.py`: run with the Eureka! Python and the CRDS variables;

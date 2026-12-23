@@ -37,6 +37,9 @@ HEADER = ",wave,wave_low,wave_hig,rp/rs,rp/rs_err_low,rp/rs_err_hih\n"
 WL_LO, WL_HI = 1.02, 5.25  # um: the fit window of every group but MIRI
 # um: a MIRI LRS bin enters a fit only if it lies wholly inside (methods.md "Data")
 WL_LO_MIRI, WL_HI_MIRI = 5.0, 10.0
+# um, vacuum: the metastable He I triplet of an escaping atmosphere, which the model lacks. The bin that holds it is
+# left out of every fit (methods.md "Building the fit input").
+HELIUM_UM = 1.0833
 # um: slack on a bin edge. Published edges are rebuilt from printed centres and widths, so an edge that sits on a
 # limit, or two bins that only touch, can differ by the print rounding.
 EDGE_TOL = 1e-6
@@ -605,7 +608,7 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
     references = _reference_files()
     data: list[Product] = []
     refused: list[str] = []
-    empty: list[str] = []
+    left_out: list[str] = []
     for group, visit, name, src in p["products"]:
         if (REPO / case_dir / name).resolve() in references:
             refused.append(
@@ -624,12 +627,19 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
         else:
             sel = (wl >= WL_LO) & (wl <= WL_HI)
         if not sel.any():
-            empty.append(f"{name} has no bin inside the fit window and is not used")
+            left_out.append(f"{name} has no bin inside the fit window and is not used")
             continue
+        helium = sel & (lo < HELIUM_UM) & (hi > HELIUM_UM)
+        for i in np.flatnonzero(helium):
+            left_out.append(
+                f"{group} bin {lo[i]:.4f}-{hi[i]:.4f} um left out: it holds the He I {HELIUM_UM} um triplet, which the "
+                "model lacks"
+            )
+        sel &= np.logical_not(helium)
         data.append([group, visit, tuple(x[sel] for x in d), name])
     if refused:
         return refused
-    cuts = empty + overlap_rule(data)
+    cuts = left_out + overlap_rule(data)
     data = [d for d in data if d[2][0].size]
     if not data:
         raise ValueError(f"{p['label']}: no bin is left to fit; check the source files and the fit window")

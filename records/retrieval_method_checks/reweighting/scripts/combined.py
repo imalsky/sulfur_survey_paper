@@ -16,6 +16,7 @@ import numpy as np
 
 import spots as S
 
+HELIUM_UM = 1.0833  # um, vacuum: the He I triplet; no fit uses the bin that holds it
 EDGE_TOL = 1e-5  # um: two bins are the same when both edges agree to this
 # True minus labelled wavelength of the SOSS spectra, nm: exoTEDRF 2.0.0 applied its logged shift with the wrong sign, so the
 # error is twice the shift (bugs_found.md "SOSS wavelength labels").
@@ -23,7 +24,7 @@ SOSS_NM = {"wasp39b": 1.82, "wasp96b": 0.54, "toi1130b": 0.62, "hatp12b": -0.38,
 
 
 def new_spectra(run, folder):
-    """Return depths and errors with each group of ``folder``/<GROUP>.csv replaced; error infinite where it lacks a bin."""
+    """Return depths and errors with each group of ``folder``/<GROUP>.csv replaced; error infinite where it lacks a bin or holds the helium line."""
     depth, sigma = run.d.copy(), run.sig.copy()
     for g in run.groups:
         f = folder / f"{g}.csv"
@@ -34,6 +35,7 @@ def new_spectra(run, folder):
         for i in np.flatnonzero(run.g == g):
             k = np.flatnonzero((np.abs(lo - run.obs["wl_lo"][i]) < EDGE_TOL) & (np.abs(hi - run.obs["wl_hi"][i]) < EDGE_TOL))
             depth[i], sigma[i] = (rp[k[0]] ** 2, rp[k[0]] * (e_lo[k[0]] + e_hi[k[0]])) if len(k) else (run.d[i], np.inf)
+    sigma[(run.obs["wl_lo"] < HELIUM_UM) & (run.obs["wl_hi"] > HELIUM_UM)] = np.inf
     return depth, sigma
 
 
