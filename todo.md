@@ -12,8 +12,6 @@ Item numbers are kept because other files cite them.
   limit of 6"; no other finished run piles up.)
 - **30. Accept five new spectra that fail the pass bar** (item 24; each cause in `notes.md` "MIRI sky light under the trace"). WASP-39b, WASP-80b,
   HAT-P-12b and WASP-107b MIRI, and WASP-107b SOSS order 1. Recommended: accept all five. The spec builder refuses them until then.
-- **26. A star-spot term.** Recommended: none in the main fits, and a second fit with one for HD 189733b and WASP-107b. Tests on
-  HD 189733b, WASP-39b, HAT-P-12b and WASP-107b are running or waiting for the new spectra; refits are not approved (`notes.md` "Starspots and stellar UV").
 - **27. Row-by-row noise on NIRCam.** Tested and safe; slope errors fall by 9 and 17 %. Recommended: add it only if the 11 NIRCam visits are
   rerun for another reason (`notes.md` "NIRCam row-by-row 1/f subtraction").
 
