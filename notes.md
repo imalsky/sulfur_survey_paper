@@ -1723,8 +1723,17 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     transit-shaped part over the three visits is +0.1 +- 10.1 ppm.
   - Limits (outside review, `records/reduction_checks/cause_reviews/review_nircam_round4.txt`): the injection dimmed the whole frame, so it does not show how real
     scattered starlight in the unlit columns would behave, though none is seen there; box extraction only; a common
-    transit-shaped bias under about 10 ppm is not excluded. To do before adopting it: optimal extraction and a
-    wavelength-dependent injection.
+    transit-shaped bias under about 10 ppm is not excluded.
+  - With optimal extraction and a wavelength-dependent injection from raw data [M, `records/reduction_checks/nircam_row_median/`]:
+    the row median passes the rule written beforehand on HD 189733b and HD 209458b F444W. On an injected transit, step on minus off is
+    -0.04 and +0.12 ppm/um in slope, +1.2 and +0.1 ppm in the mean, +0.8 and 0.0 in the band. With extra star light put in the unlit columns
+    (HD 209458b only) it is +0.07 ppm/um and 0.0 ppm; not run on HD 189733b, expected under 1 ppm [E].
+    - Errors by 15 min block bootstrap, HD 189733b then HD 209458b: slope 33.9 to 31.0 and 31.6 to 26.3 ppm/um; offset 26.4 to 22.2 and 29.3 to
+      25.9 ppm; SO2 band 18.4 to 16.3 and 17.5 to 15.5; CO2 band 9.8 to 10.0 and 15.0 to 14.3.
+    - Change of the spectrum: +23.9 +- 15.9 and +3.0 +- 17.9 ppm/um, +15 +- 15 and +3 +- 16 ppm in the mean.
+    - Eureka! 1.4's own row fit fails: it runs before bad pixels are masked, so the frame comes out NaN; with that repaired it moves
+      the injected mean by -8.5 ppm.
+  - Adopting it means rerunning all 11 NIRCam visits from raw data (8-11 GB each, about an hour of Stages 1-3 on 22 cores, then Stages 4-5).
   - Not tested: GJ 3470b and WASP-107b (no Stage 2 products on disk). Production is unchanged; adopting it is the
     maintainer's decision.
 - **HD 189733b F322W2 slope trace** [M, `records/reduction_checks/HD189733b_checks/f322w2_slope/`: `fitlib322.py`,
