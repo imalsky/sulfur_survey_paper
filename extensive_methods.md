@@ -281,7 +281,10 @@
     from the visit being the only one in that mode. The `evidence` column of
     `records/planet_selection/literature_status.csv` marks which.
 - **HD 209458b 2667/51** is the visit of Chubb et al. 2026 (arXiv:2606.00177, Zenodo 10.5281/zenodo.20089901).
-  - It covers the ingress and 27 % of the transit, so the visit file flags it `neither`.
+  - It holds the first 28 % of the transit, counted from first to fourth contact: 50.8 of 184 min [M, the visit's time stamps against the fixed orbit
+    and mid-transit of our fit]. So the visit file flags it `neither`. That is the ingress (25.9 min) and 24.8 min after it, or 19 % of the 132 min
+    between second and third contact, which matches the "ingress plus 19% of full transit" of Chubb et al. The start trim removes only
+    time before the transit.
 - **TOI-1130b** has transit timing variations, and the Archive ephemeris is stale.
   - The Archive puts the transit in 3385/2 at phase 0.45.
   - We use the mid-transit time measured from the 3385/2 light curve
@@ -875,7 +878,7 @@ measured; the HAT-P-30b file has 10).
   r1 (median) does the same [M, `code/reduction_pipeline/white_fit.py` `PRIOR_EDGE_FRAC`, `compare.py`].
 
 - **A visit without a complete transit.** HD 209458b MIRI 2667/51 holds the ingress and 19 % of the full transit
-  (Chubb et al. 2026, arXiv:2606.00177, section 2). Published practice, each read in
+  (Chubb et al. 2026, arXiv:2606.00177, section 2), 28 % of the time from first to fourth contact ("Notes on single visits"). Published practice, each read in
   `records/reduction_recipe_notes/downloads/`:
   - Chubb et al. 2026, section 3.3: period, inclination 86.71 deg, a/R* 8.78 and the mid-transit time
     2460140.48408 are fixed; the paper names no source for them. Its retrieval uses the spectrum, and needs a
