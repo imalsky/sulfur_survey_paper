@@ -1362,7 +1362,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
 8. **Guillot Tint:** 100-700 K. The top is from Thorngren et al. 2019. The interim runs used a 200 K floor, the
    grid floor of Welbanks et al. 2024. The reasons for 100 K are under "The Tint floor" below.
 9. **Radius at 1 mbar:** +-20 %, as in Ahrer et al. 2026.
-10. **Power-law cloud** (every planet): log10 kappa from -7 to 1 at 3.5 um, slope 0-6.
+10. **Power-law cloud** (every planet): log10 kappa from -7 to 1 at 3.5 um, slope 0-6 in the runs so far and 0-12 in the full rerun (the
+    spec template holds 12).
     - Only WASP-96b's posterior presses the limit of 6. A limit of 12 moves its O/H by +0.29 +- 0.06 and its S/O by -0.25 +- 0.05
       sigma, and Tirr by -0.25; C/O and Kzz move by under 0.1 [M, by reweighting, on its old NIRISS spectrum; `notes.md` "Pile-up at
       the cloud-slope limit of 6"].
