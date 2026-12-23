@@ -3,37 +3,41 @@
 Open work for the sulfur survey, in order. Rules are in `methods.md`, errors in published work in `errors_found.md`,
 our own bugs in `bugs_found.md`, methods tried, results and review findings in `notes.md`.
 
+Item numbers are kept because other files cite them.
+
 ## Decisions for you
 
-None open.
-
-## Small decisions taken, for review
-
-None open. Every small decision taken while unattended has been reviewed and confirmed, and each is recorded in
-`methods.md`, `extensive_methods.md` or `notes.md`; git history holds the list.
+- **23. WASP-96b's cloud slope limit.** Its posterior piles up at the limit of 6; with a limit of 12, O/H moves by +0.29 and S/O by -0.25
+  sigma, and no run prefers the wider prior. Rerun with 12, or keep 6 and state the shift? (`notes.md` "Pile-up at the cloud-slope
+  limit of 6"; no other finished run piles up.)
+- **26. A star-spot term.** Recommended: none in the main fits, and a second fit with one for HD 189733b and WASP-107b. Tests on
+  HD 189733b, WASP-39b, HAT-P-12b and WASP-107b are running or waiting for the new spectra; refits are not approved (`notes.md` "Starspots and stellar UV").
+- **27. Row-by-row noise on NIRCam.** Tested and safe; slope errors fall by 9 and 17 %. Recommended: add it only if the 11 NIRCam visits are
+  rerun for another reason (`notes.md` "NIRCam row-by-row 1/f subtraction").
 
 ## Work
 
-3b. **WASP-96b G395H light curves 0.8 % deep against both published reductions** (`notes.md` "WASP-96b G395H
-   offsets"): a default archive reduction agrees with ours within 20 ppm, so the paper's curves are the outlier;
-   their PCA step is ruled out (-8 and -1 ppm). Most of the gap is now shown: exoTEDRF 2.3.0's Stage 3 clip
-   (`errors_found.md` item 34). The paper's Eureka! points equal ours minus a flat shift, most
-   likely made in plotting. Left: +24/+55 ppm at the reset artifact (localised to the jump step, release not settled). The other visits: `notes.md`, each trace entry.
-   The maintainer decided it must be explained, not accepted: trace the gap to a demonstrated cause. With it,
-   compare every in-house visit with its published spectrum (offset, slope, scatter) and explain each significant
-   difference, ranked by its effect on C/O, S/O and metallicity. No author is contacted.
-12. **The review's should-fix list** (`notes.md` "Outside reviews"). Settled on the finished runs: the S/H corner, UV and
-    mass sensitivity (`notes.md` "Starspots and stellar UV", "Clouds, mass and extreme sulfur in the finished runs"),
-    orbit, limb darkening and the pass-bar checks. Open: all of these on the runs not finished, WASP-39b's mass, and S/O
-    without the Mie cloud on HAT-P-12b, WASP-80b and WASP-107b.
-13. **The full suite:** one planet at a time, each its own job on one GPU (16 h governor + 8 h, resumed until
-    finished), read before the next starts, HD 189733b first as the end-to-end test of the final path; a code fix
-    after it lands before the next planet, and no checkout changes while a planet runs or waits to resume. A result is copied only when
-    finished, n_eff >= 3000 and the cold check (with its second solve of lost rows) done with no warning (the
-    governor can exit 0 unfinished). Hard planets need a chained job. Read the sampled mass's cost from the runs.
-23. **Cloud slope prior (0-6) cuts off WASP-96b's posterior:** decide on a rerun with the slope up to 12. No other finished run piles up at 6
-    (`notes.md` "Clouds, mass and extreme sulfur in the finished runs"). When WASP-39b, WASP-107b, HAT-P-12b and the
-    others finish, run the same reweighting check; rerun only those that pile up at 6.
+24. **New MIRI and SOSS spectra** (`bugs_found.md` "Reductions"). Five MIRI visits with the background correction and only the bad row masked
+    (WASP-39b, WASP-107b, WASP-80b, HAT-P-12b, HD 209458b), and six SOSS visits with the right wavelengths (WASP-39b, WASP-96b,
+    WASP-166b, WASP-107b, TOI-1130b, HAT-P-12b). All are being fitted. Then: the pass bar, an independent check, the old spectra kept under
+    another name, the specs rebuilt. A visit that now fails the bar needs a new acceptance from you.
+25. **Correct or rerun every retrieval** (approved; `notes.md` "What the corrected code and spectra do to the runs"). For the gas overlap,
+    the NIRCam error and item 24: reweight each finished run, and fit again only one that fails the rule there. WASP-107b is a rerun.
+    - First settle the photolysis grid: the 2 nm steps above 240 nm look too coarse, and 0.5 nm is being tested. No rerun starts before that,
+      and a correction made before it is labelled so.
+    - Then redraw the posteriors and the comparison figure.
+13. **The full suite.** Finished: TOI-1130b, WASP-15b, WASP-96b, HAT-P-26b, WASP-166b, HD 189733b. Not finished when last recorded: the other
+    nine (GJ 3470b, HAT-P-30b, NGTS-2b, HAT-P-1b, HD 209458b, WASP-39b, HAT-P-12b, WASP-80b, WASP-107b). No checkout changes while a planet runs or
+    waits to resume. A result is copied only when finished, n_eff >= 3000 and the cold check (with its second solve of lost rows) done with no
+    warning (the governor can exit 0 unfinished).
+12. **The review's should-fix list** (`notes.md` "Outside reviews"), on each run as it finishes: the S/H corner, UV and mass sensitivity, the
+    pile-up at the cloud slope limit, WASP-39b's mass, and S/O without the Mie cloud on HAT-P-12b, WASP-80b and WASP-107b.
+3b. **Differences from published spectra with no shown cause.** Blocked on files that are not public: HAT-P-1b NRS2 (a 51 ppm step at 4.65 um),
+    WASP-107b NRS2 (left out of the fit), WASP-39b SOSS order 2, and +24 and +55 ppm of WASP-96b G395H's offset. The WASP-39b MIRI drop past 10 um (not
+    fitted) needs a second visit. Still being tested: the HD 209458b F444W error bars of Xue et al. 2024. Each is in `notes.md`.
+28. **Clear the test files in `scratch/`** (approved) once all tests are done and nothing running reads them. Raw data, current
+    reductions and published spectra stay.
+29. **Time K2-18b for the vulcan3 paper** when no survey job runs on the workstation. Kept here because it waits for items 24 and 25.
 22. **Later, not to be built yet: average over radius and cloud after each chemistry solve.** The likelihood would
     integrate the radius and the two power-law cloud numbers on a grid of spectra per solved column, so the sampler
     has 9 dimensions in place of 12.
