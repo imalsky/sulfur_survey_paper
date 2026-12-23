@@ -239,14 +239,27 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     darkening removes, 1.4). WASP-166b G395M (2.2 left) and HD 209458b F322W2 (curve, 4.1 left) carry slow drifts that a quadratic baseline removes (1.1, 0.9), but BIC in white light rejects it on both.
     HD 209458b's are 15-60 min wiggles of about 100 ppm, nearly the same in all colours and in both NIRCam visits: the star's surface [I].
   - Tried and not enough: a Gaussian process in each bin (Matern-3/2) cures 1 of the 7 (HD 189733b F444W); trace position and width, and the white-light residual as a term, cure none.
-- **Error matrix from the light-curve residuals (Holmberg & Madhusudhan 2023).** Proposed for the next full rerun, open; it reopens the decision under "Noise shared between wavelength bins". Every bin pair gets the
-  correlation of its light-curve residuals times the two quoted errors, and the retrieval's likelihood uses that matrix. Published for SOSS: Holmberg & Madhusudhan 2023 (MNRAS 524, 377, section 6.3), and retrievals
-  with it in Constantinou & Madhusudhan 2024 (arXiv:2403.04825, eq. 2) and the TOI-270 d SOSS paper (arXiv:2511.13830, eq. 2). A minority: the papers found are few, and no count over all papers was made.
+- **Error matrix from the light-curve residuals (Holmberg & Madhusudhan 2023).** Decided by the maintainer for the next fits, every planet and detector by one rule; not in the likelihood or the spec builder yet. It replaces the
+  decision under "Noise shared between wavelength bins". Bins i and j of one detector or order get the error matrix C_ij = R_ij s_i s_j, with s the quoted light-curve errors and R the smoothed correlation of the light-curve residuals.
+  Errors that bins do not share (the NIRCam column error) go on the diagonal only [I]. Published for SOSS: Holmberg & Madhusudhan 2023 (MNRAS 524, 377, section 6.3), and in the retrievals of Constantinou & Madhusudhan 2024
+  (arXiv:2403.04825, eq. 2) and the TOI-270 d SOSS paper (arXiv:2511.13830, eq. 2). A minority: the papers found are few, and no count over all papers was made.
+  - Smoothing: R_ij = a + b exp(-|i-j|/L) off the diagonal, 1 on it, a and b at least 0 by least squares over all pairs, L the best of 1, 2, 4, 8, 16 and 32 bins. The raw matrix's own noise moves results (HAT-P-26b C/O by
+    -0.35 sigma, the smooth one +0.02). Fitting a smooth function to a measured spectral correlation is published for direct imaging (Greco & Brandt 2016, ApJ 833, 134, eq. 8: two Gaussian terms and an independent one); the
+    exponential form is ours, and the exact combination was not found in a JWST paper.
   - Shared correlation: 0.13-0.34 plus a local part on NIRCam, 0.00-0.03 on NIRSpec and SOSS [M, `tilt/matrix_smooth.log`]. The slope error grows by 1.13-1.45 on NIRCam, 1.3-1.6 on SOSS order 1 and at most 1.06 on NIRSpec.
-    The row-by-row step adopted for the next rerun lowers NIRCam's share.
-  - The raw matrix must be smoothed (a constant plus an exponential in bin distance): its sampling noise alone moved HAT-P-26b's C/O by -0.35 sigma, the smooth one by +0.02.
+  - Test on known answers, with the pass rule written first [M, `known_answer/`: `rule.txt`, `all.log`]. Fake dips fitted where there is no transit serve as real noise on a known spectrum, and each finished fit (linear approximation,
+    15 planets) recovers the parameters. All four conditions hold. Error over quoted error (1 is honest), rms of O/H, C/O, S/O and Kzz: NIRCam planets 1.27 to 1.09 and SOSS planets 1.14 to 1.07 with the matrix, C/O alone 1.39 to 1.15 over
+    the ten; NIRSpec 0.99 both ways. The recovered values are 9 % closer to the truth, with the same quoted errors. ln probability of a fake dip's spectrum: +1.6 on NIRCam, +0.8 on SOSS (95 % -0.1 to +2.1), 0.0 on NIRSpec.
+    - The same with dips clear of the transit only (1.18 to 1.08, `far.log`). With white noise in place of the dips both give 1.02-1.03 (`null.log`), so the test itself is honest.
+    - Alternatives: the raw matrix 1.15 (SOSS ln probability -2.6); shrunk to the identity (Schafer & Strimmer 2005) 1.11, also passing, but it leaves SOSS order 1 slopes at 1.70 of their error where the smooth one gives 1.29 and independent
+      bins 1.89 (`slopes.log`); all errors x1.2 gives 1.08 with ln probability -0.9 to -1.6 and values only 2 % closer to the truth.
+  - An outside review with its own code on the same light curves (558 fake dips) strongly recommends a matrix. False slopes over their errors: NIRCam 1.55 with independent bins, 1.06 shrunk and 1.16 smooth; SOSS order 1 1.25, 1.15 and 0.88;
+    NIRSpec 1.09, 1.08 and 1.05. It first proposed shrinkage, then preferred the smooth form modestly after testing both (0.13 in ln probability per spectrum, 95 % -0.05 to +0.34).
   - Finished fits by reweighting, all inside the rule [M, `tilt/matrix_shift.log`]: HAT-P-26b, TOI-1130b and WASP-96b at most 0.08 sigma, WASP-166b C/O +0.13, GJ 3470b at most 0.19, HD 189733b S/O -0.41,
     WASP-80b S/O +0.45 and C/O +0.34. Widths change by 0.85 to 1.14.
+  - What it does not mend: drifts slower than the residuals show (HD 209458b F322W2, WASP-166b), a misfit inside the transit (WASP-107b SOSS), and the stronger correlation inside one NIRCam amplifier (+0.07 [M, outside review]).
+  - Before the next fits: the matrix is measured again on the new light curves, and the fake-dip test repeated on NIRCam, since the row step lowers the shared part (mean correlation 0.60 to 0.49, 0.56 to 0.45 and 0.41 to 0.25 on three
+    visits [M, "NIRCam row-by-row 1/f subtraction"]). MIRI, whose light curves will have a Gaussian process, is not tested yet.
 - **An automatic step search on the white-light residuals.** A jump over 10 "sigma" was added as a step. Injected
   jumps of 100-2500 ppm escaped and biased depths by +49 to +169 ppm, and by -207 ppm on WASP-96b, whose
   searchable window was 6 integrations [M, outside review]. Failed: replaced by steps only where a paper names the
@@ -290,7 +303,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   review; WASP-166b's white-light ratio is 1.67 and would stop [M]. Not adopted: the ratio is listed only, as in the
   papers the recipe follows. Record: `records/reduction_checks/red_noise/white_beta.log`;
   `register/outside_choices.csv`.
-- **Noise shared between wavelength bins (HD 189733b, NIRCam).** The likelihood treats bins as independent. A joint block
+- **Noise shared between wavelength bins (HD 189733b, NIRCam).** Superseded for the next fits by "Error matrix from the light-curve residuals". The likelihood of the runs so far treats bins as independent. A joint block
   bootstrap of the light curves (5 min blocks) gives neighbouring bins a correlation of 0.51 (F322W2) and 0.60 (F444W), and
   a slope error, with slow drifts added from transit-shaped dips fitted elsewhere in the visit, of 35 and 47 ppm/um where
   the quoted errors give 12 and 18 [M]; the drift part is uncertain by about 2, from about 3 independent dips [E].
@@ -300,8 +313,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - These include an independent 20 ppm per bin in F322W2: the depths scatter more than the matrix allows (chi-square
     84 for 45 against the mean model spectrum), and the pattern is the same in both halves of the transit. Limb darkening
     does not explain it, and spots remove at most 8 of the 84 [M]. Cause: the detector, next entry.
-  - Not adopted; the survey likelihood is unchanged. A full retrieval (about 19.5 h on one GPU [E]) would add the tails and
-    any solution outside the finished posterior; the maintainer decided not to run it. Record:
+  - This matrix, with its added drift and 20 ppm terms, is not the one adopted. A full retrieval (about 19.5 h on one GPU [E]) would add the tails and
+    any solution outside the finished posterior; the maintainer decided not to run it on the spectra of that time. Record:
     `records/retrieval_method_checks/shared_noise/`.
 - **NIRCam depth errors of single detector columns.** A depth fitted to each column scatters by about 0.4 % of the depth
   beyond its noise: 98 +- 4 ppm on HD 189733b F322W2, 56 +- 3 on HD 209458b F322W2, 91 and 56 in F444W [M, two separate

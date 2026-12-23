@@ -1,0 +1,14 @@
+Wed Dec 23 11:57:11 AM PST 2026
+Rule written before any result of this test was computed.
+Question: does a retrieval that uses the error matrix (each group's quoted errors times the smoothed correlation of its light-curve residuals) report
+O/H, C/O, S/O and Kzz more honestly than one that treats bins as independent?
+Data: for each planet with a finished fit, a known truth plus real noise. The real noise is the spectrum of transit-shaped dips fitted where there is no transit,
+one place at a time, scaled to the errors of the real transit. The matrix for a place is measured without the integrations of that dip. MIRI and any group with no
+light curves here get white noise. The fit is the linear approximation of the finished fit (its own spectra), with the free offsets and radius.
+Pull = (recovered - true) / reported error. Honest errors give rms 1 and 68 % inside 1.
+Adopt only if all hold:
+ 1. NIRCam and SOSS planets: the rms pull over planets, places and the four parameters is closer to 1 with the matrix than without, in at least 95 % of bootstraps over planets.
+ 2. The mean log probability of the dip spectra (offset integrated out) is higher with the matrix on NIRCam and on SOSS, and not lower by more than 0.5 per dip on NIRSpec.
+ 3. No harm on NIRSpec-only planets: rms pull changes by at most 0.05 and the reported errors by at most 5 %.
+ 4. The actual error (rms of recovered - true) does not grow by more than 5 %.
+Also listed, not deciding: the raw matrix, and independent bins with errors scaled up by one factor.

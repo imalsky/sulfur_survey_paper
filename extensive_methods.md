@@ -1233,8 +1233,11 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   used. Record: `notes.md` "WASP-107b G395H slope trace". Open.
 - **Noise shared between wavelength bins.** On HD 189733b the slope error with the shared part is 35 (F322W2) and 47
   ppm/um (F444W), against 12 and 18 quoted [M], the slow-drift part uncertain by about 2 [E]. The finished posterior reweighted to that error matrix moves C/O by
-  +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. A full retrieval with it was
-  decided against. Record: `notes.md` "Noise shared between wavelength bins".
+  +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. That matrix added a drift and a 20 ppm term of our own.
+  - Decided for the next fits: the published matrix (Holmberg & Madhusudhan 2023, section 6.3), one rule for every planet and detector. Bins i and j get C_ij = R_ij s_i s_j, with s the quoted errors and R the correlation of the
+    light-curve residuals, smoothed as a + b exp(-|i-j|/L) with 1 on the diagonal. There is no matrix between detectors, orders or visits. In a test on known answers the error over the quoted error falls from 1.19 to 1.08 on the ten planets
+    with NIRCam or SOSS and stays 0.99 on NIRSpec. It moves the finished fits by at most 0.45 sigma (WASP-80b S/O). The runs so far lack it.
+  - Record: `notes.md` "Error matrix from the light-curve residuals" and "Noise shared between wavelength bins".
 - **Column errors on NIRCam.** Each detector column's depth is off by about 0.4 % of the depth, from the pixels' response and not
   from the planet. In an R = 100 bin this is 3 to 27 ppm of independent error that the quoted errors lack (medians 4 on GJ 3470b to 21 on
   WASP-80b F322W2). Alone it moves HD 189733b's abundances by at most 0.18 sigma and widens them by 13-23 %. Record: `notes.md` "NIRCam depth errors of single detector columns".
@@ -1812,15 +1815,15 @@ Every planet is fitted with the same model. Its parameters and priors are:
     removed). Sources differ by up to 0.55 dex in [S/H] - [O/H],
     against a 0.20 dex error on WASP-39b's S/O [M]. One homogeneous source for every host would be needed.
   - Record: `extensive_methods.md` "What the papers on each planet did".
-- The likelihood is diagonal.
+- The likelihood of the runs so far is diagonal; the next fits use an error matrix ("Noise shared between wavelength bins").
 - NIRCam bin errors are partly shared across wavelength. The channel residuals of every NIRCam visit correlate
   across wavelength (mean r 0.18-0.41, neighbours 0.24-0.54; NIRSpec, SOSS and MIRI 0.01-0.04) and the white
   light scatter is 2.6-6.7 times the pipeline error: leftover 1/f noise along the dispersion direction, which no
   Stage 1 or Stage 3 step behind the spectra in use removes [M]; the next full rerun subtracts a row median. The free offset per group takes only the flat
   part. The diagonal errors understate the error of a NIRCam slope, by a factor of 1.2 to 2 in three separate
   estimates that disagree on F322W2, and that of a feature 5 bins wide by about 10-25 % [E]. A common-mode term on GJ 3470b
-  F322W2 moves no depth (at most 3.9 ppm, 0.07 of an error) and shrinks the bin errors to 0.76 and 0.85 of ours [M, `notes.md` "Outside reviews: reductions"]. The term is not used, nor
-  is a correlated error matrix, which is proposed for the next full rerun and not decided (`notes.md` "Error matrix from the light-curve residuals").
+  F322W2 moves no depth (at most 3.9 ppm, 0.07 of an error) and shrinks the bin errors to 0.76 and 0.85 of ours [M, `notes.md` "Outside reviews: reductions"]. The term is not used;
+  the error matrix of the next fits takes its place (`notes.md` "Error matrix from the light-curve residuals").
 - A kept bin can be mostly masked: the static-flag and published masks remove columns inside a bin, and the 50 %
   coverage rule counts only the extracted spectrum's ends. The worst are WASP-107b SOSS near 1.10 um (91 % of its
   columns masked), WASP-39b SOSS near 2.54 um (80 %) and order 2 near 0.72 um (69-76 %); the depth is labelled at
