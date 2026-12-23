@@ -141,15 +141,6 @@ None of these is known to change a result.
 
 ## Retrieval
 
-- **The spectrum code lost opacity where gases overlap** [M, CONFIRMED by an independent check]: vulcan-forward mixes the gases'
-  k-distributions pair by pair. After each pair it read the sorted mixture at the quadrature points instead of averaging it
-  over their bins, which drops the narrow, strong part of a weaker gas. Transit depths came out too small.
-  - **Size:** 3 to 8 ppm on average over a planet's bins, up to 28 ppm in one bin on WASP-96b, 32 on HAT-P-26b, 48 on
-    WASP-107b and 77 on WASP-39b (older run) [M].
-  - **Changes a result?** Yes, every retrieval so far: `notes.md` "What the corrected code and spectra do to the runs".
-  - **Status:** fixed in vulcan-forward 0.42.0 (3d4eae8): each gas's band-mean transmission is taken along the chord and the
-    gases multiplied, exact for random overlap. The released spectra equal the ones behind the shifts to 1e-11 ppm. The survey runs
-    on the cluster keep the old code: a finished one is corrected or fitted again (`notes.md`, the same section).
 - **The cold spot-check may stop a hard planet's run on lost rows**
   - **What:** it re-solves a batch of posterior rows from a cold start. On the saved WASP-39b posterior 19 to 21 % of the rows were
     lost, against the 15 % limit [M, `records/retrieval_method_checks/starts/cold_check/decompose.log`]. A row now counts as lost only
