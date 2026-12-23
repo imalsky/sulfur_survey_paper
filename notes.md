@@ -2492,6 +2492,25 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       dips on a partial transit. If drifts last 2-5 h, errors stay too small by up to 1.34 (WASP-107b), 1.18 (WASP-80b) and 1.14 (WASP-39b).
       Depths move by 46, 51, 33, 12 and 17 ppm rms (same order), at most 186. An amplitude range of our own, 0.003 to 1 of the sample noise, gives nearly the same scores.
       Not adopted yet: the maintainer decides.
+    - Published noise treatments against each other, same setup on all five visits [M, `published_methods/`]. Fake-dip scatter over error on WASP-107b, WASP-80b, WASP-39b,
+      HD 209458b, HAT-P-12b; then the scatter over the error in simulations with drifts of 15 min to 4 h (honest = 1):
+
+      | Treatment | Fake dips | Simulated |
+      |---|---|---|
+      | White noise, free multiplier | 1.82, 1.68, 1.21, 1.15, 1.03 | 1.64 |
+      | The same with trace position and width | 1.81, 1.66, 1.21, 1.12, 1.03 | 1.64 |
+      | Quadratic baseline | 1.75, 1.65, 1.20, 1.35, 1.27 | 1.44 |
+      | Time bins of 10 min | 1.51, 1.36, 1.15, 0.73, 0.98 | 1.55 |
+      | Time-averaging factor, 5-20 min | 1.57, 1.48, 1.20, 0.89, 1.02 | 1.56 |
+      | Noise common to all bins removed | 1.88, 1.73, 1.20, 1.21, 1.07 | 1.68 |
+      | Residual permutation | 1.84, 1.67, 1.49, 1.18, 1.47 | 2.41 |
+      | K2-18b process (exponential, shared length; priors assumed) | 1.49, 1.56, 1.21, 0.80, 1.03 | 1.57 |
+      | Two time scales (1 and 40 min; no published precedent) | 1.16, 0.94, 1.11, 0.67, 0.98 | 1.16 |
+      | Matern-3/2 per bin, WASP-80b priors | 1.25, 0.95, 1.07, 0.68, 0.91 | 1.09 |
+
+      Dips of 500 ppm put into the data come back within 0.1 ppm. Verdict: the Matern-3/2 process is the simplest published treatment near honest errors on all five visits (proposed).
+      The two-scale process gains nothing significant (changes of at most 0.09 against a paired scatter of 0.07-0.19) and doubles the WASP-80b errors. No treatment can
+      separate a drift as long as the transit from the depth. One visit's score scatters by 0.04-0.13.
     - Why the process scores 0.67-0.68 on HD 209458b [M, `hd209458b_cause/`, a third independent code]: the prior on a partial transit, plus chance. On pure white noise
       the same fit already gives errors 1.37 times the white-noise ones there, against 1.13-1.19 on the other four visits; the data give 1.56. The blue bins do carry slow noise (2-3
       times white power at periods above 450 s). Noise simulated with the measured spectrum scores 0.88 (16-84 %: 0.77-0.98); 1 % of the simulations reach the data's value.
