@@ -1,0 +1,5 @@
+# python pmc.py on the daw GPU with the released engine: the arguments are pmc.py's.
+R=/home/imalsky/VULCAN_Project/vulcan-retrieval; H=$R/scratch/survey_checks/exact
+cd $R; set -a; . /home/imalsky/VULCAN_Project/.env; set +a
+export PYTHONPATH=$H/rel_vf/src:$H/rel_vj/src:$R/src CUDA_VISIBLE_DEVICES=0 JAX_PLATFORMS=${PLATFORM:-cuda} XLA_PYTHON_CLIENT_PREALLOCATE=false VULCAN3_SOLVER=fast OMP_NUM_THREADS=2 JAX_COMPILATION_CACHE_DIR=$H/jc_pmc
+exec taskset -c 18-21 /home/imalsky/VULCAN_Project/.venv/bin/python -W ignore scratch/survey_checks/pmc.py "$@"

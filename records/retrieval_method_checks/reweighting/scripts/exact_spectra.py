@@ -1,6 +1,8 @@
-"""Binned depths and d depth / d lnR0 of a run's picked rows with the exact random-overlap mixing of exactmix.py.
+"""Binned depths and d depth / d lnR0 of a run's picked rows with exact random-overlap mixing.
 
     python exact_spectra.py NAME [NAME ...]      writes out/<NAME>.npz (mu, dmu)
+
+vulcan-forward 0.42.0 and later mixes exactly by itself; exactmix.py gives an older engine the same mixing.
 
 The bins are the run's own, written back to CSV files from its observations.npz, so later changes of the survey spectra
 do not matter. The first rows are also run with the engine's own mixing and compared with the saved spectra.
@@ -45,6 +47,7 @@ def one(name):
     C.export_network(cfg)
     import exactmix
     import jax.numpy as jnp
+    import vulcan_forward
     from retrieval_framework import pipeline as P
 
     r, obs = (np.load(run / f) for f in ("rows.npz", "observations.npz"))
@@ -64,12 +67,15 @@ def one(name):
     if s is not None:
         p = build()
         print(name, "engine now against the saved spectra, max ppm", np.abs(depths(p, th, b) - s["mu"][:b]).max() * 1e6, flush=True)
-    exactmix.install()
+    if tuple(map(int, vulcan_forward.__version__.split(".")[:2])) < (0, 42):
+        exactmix.install()
     p, t0 = build(), time.time()
+    if str(r["names"][0]) == "p0" and s is None:  # rows of an unfinished run hold u only
+        th = np.asarray(p.theta_batch(jnp.asarray(r["u"][:n])), float)
     mu = depths(p, th, n)
     up = th.copy()
     up[:, p.lnR0_idx] += DLNR0
-    np.savez(HERE / "out" / f"{name}.npz", mu=mu, dmu=(depths(p, up, n) - mu) / DLNR0)
+    np.savez(HERE / "out" / f"{name}.npz", mu=mu, dmu=(depths(p, up, n) - mu) / DLNR0, theta=th, names=np.array(p.names))
     m = (r["iw"][:n] / r["iw"][:n].sum()) @ ((mu if s is None else s["mu"]) - mu) * 1e6
     print(f"{name}: engine minus exact, posterior mean per bin: mean {m.mean():.1f}, {m.min():.1f} to {m.max():.1f} ppm; "
           f"finite rows {np.isfinite(mu).all(1).sum()}/{n}; {time.time() - t0:.0f} s", flush=True)

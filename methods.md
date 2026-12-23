@@ -304,7 +304,7 @@ Detail: `extensive_methods.md`.
 
 - The main fit has no spot term; the free offsets absorb the grey part.
 - Typical spots move S/O by at most 0.1 sigma on nine planets and 0.16 on GJ 3470b (`extensive_methods.md`
-  "Starspots"). A second fit for HD 189733b and WASP-107b is open.
+  "Starspots"). WASP-107b needs a second fit; HD 189733b is open.
 - A planet is dropped when its own JWST analysis prefers unocculted spots at about 3 sigma or more.
 - No paper on the 13 planets that pass the cuts shows this, but 8 never tested for it.
   WASP-107b is in by the sulfur rule despite one: unmodelled spots are its main limitation.

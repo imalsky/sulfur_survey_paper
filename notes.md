@@ -574,30 +574,58 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | HD 209458b (u) | -0.05 | -0.20 | +0.25 | -0.3 | -0.82+-0.17 | -0.9 |
   | WASP-96b | -0.07 | +0.23 | +0.32 | -0.2 | -0.02 | -1.8 |
   | GJ 3470b | +0.16 | +0.17 | +0.07 | -0.6 | +0.17 | -2.6 |
-  | WASP-39b (older run) | -0.33+-0.16 | +0.81+-0.11 | +0.56+-0.14 | +1.1 | -0.09 | -1.8 |
-  | HD 189733b | +0.33+-0.56 | +0.92+-0.13 | +0.10 | -1.1 | +0.08 | -1.8 |
-  | HAT-P-12b (u) | -0.35+-0.17 | +0.96 | -0.64+-0.24 | +5.2 | +0.28+-0.18 | -0.4 |
 
-  - Not resolved, because too few rows fit once spots are added (11 to 33 effective): HD 189733b, WASP-39b, HAT-P-12b,
-    and HD 209458b's broad case. HAT-P-12b's partial posterior also lacks its peak, so its row is a placeholder.
-  - HD 189733b with the covers of Fu et al. 2024: S/O +0.9+-0.7. WASP-96b with 5 % spots at 3900 K (Radica et al. 2026):
-    O/H +1.4+-0.3, C/O +0.8, S/O -0.7+-0.5.
+  - HD 209458b's broad case is not resolved (too few rows fit once spots are added). WASP-96b with 5 % spots at 3900 K (Radica et
+    al. 2026): O/H +1.4+-0.3, C/O +0.8, S/O -0.7+-0.5.
+- **Spots on the four exposed planets, larger samples** (7,300 to 23,500 rows each, exact gas mixing, corrected or estimated spectra) [M,
+  `spotcube.py`, `spotprior.py`, `spotsplit.py` in the same record]. "Own" is a cover set by the host's measured variability, with
+  the amplitude-cover relation of Rackham et al. 2019.
+  - **HD 189733b: spots are real, S/O holds, C/O and the temperature are open.** Fu et al. 2024 estimate that unocculted spots
+    dim the star by about 2.7 and 1 percent at the two visits. Our fitted F444W offset, +69 [54, 85] ppm, has the sign and about the
+    size their covers predict (+73 to +172 ppm). S/O is 4.4 [2.2, 8.8] x solar without spots, 3.6 [1.6, 7.5] with their covers
+    (-0.40+-0.08 sigma) and 3.8 [2.0, 8.2] with a broad prior (-0.14+-0.03). With typical spots only 2 effective rows are left: C/O and
+    Tirr may move by 1-2 sigma. New samples around the spotted solution are being drawn (`pmc.py`).
+  - **WASP-107b: a spot term is needed** [I]. Krishnamurthy et al. 2026 find a cover of 4.7 % at 980 K below the photosphere, 5.2 sigma, on the
+    NIRISS visit we fit. No row of our stopped run, which was still searching, fits the corrected spectra (best chi-square 704 for 178
+    bins). Those rows were drawn with no spots in the model, yet the best chi-square falls by 101 with that cover and temperature,
+    and the best cover at that temperature is 4-5.5 %. Other pairs do as well: 4 % at 3125 K, or 9-17 % at 4525 K (100 K below the star).
+    The rows are too few for a posterior with spots. Part of the misfit left is the helium line (next entry) and a dip at 2-2.4 um that the
+    paper also sees and calls possibly instrumental.
+  - **WASP-39b (run unfinished): no spot term needed.** The host is quiet (0.06 % rms in NGTS, Ahrer et al. 2023). With its own cover S/O
+    moves by -0.22+-0.05, C/O by +0.17 and O/H by +0.25 sigma. The spots typical of its
+    spectral type are not resolved (3 effective rows). No cover improves the best chi-square by more than 2.
+  - **HAT-P-12b (run unfinished): S/O holds, C/O does not.** With typical or own spots S/O moves by +0.1+-0.1 sigma and C/O by
+    +0.9+-0.1 (0.37 to 0.57). The data do not ask for spots (ln B -0.8 and -1.7), so this is a limit on what C/O can be quoted to.
+- **The helium line at 1.0833 um is in the NIRISS spectra and not in the model.** The bin 1.0806-1.0914 um against the
+  posterior mean of each fit [M, `helium.py` in the same record]:
+
+  | Planet | Data minus model, ppm | Sigma | Largest shift without the bin, sigma |
+  |---|---|---|---|
+  | WASP-107b | +238 +- 33 | +7.1 | not known: its rows do not fit |
+  | HAT-P-12b (u) | +164 +- 66 | +2.5 | 0.06 |
+  | WASP-39b (u) | +125 +- 55 | +2.3 | 0.06 |
+  | WASP-166b | +48 +- 23 | +2.1 | 0.14 (O/H) |
+  | WASP-96b | +148 +- 79 | +1.9 | 0.08 (Tirr) |
+  | TOI-1130b | +19 +- 46 | +0.4 | 0.02 |
+
+  - The four bins beside it average no excess. WASP-107b's escaping helium is published (2.395 % at the line, 36 sigma, Krishnamurthy et
+    al. 2026). Barat et al. 2026 find none on TOI-1130b, as here. The excess on the other four is a hint each, not a detection.
+  - Practice: Fournier-Tondreau et al. 2023 name a high point near 1.1 um on HAT-P-18b as helium and check that dropping it leaves the
+    fit unchanged.
+  - Verdict: no finished run changes. Recommended, not decided: leave this one bin out of every NIRISS spectrum, before WASP-107b is
+    fitted again.
+- **Faculae and the spot prior, on the samples of the table above.**
   - Faculae with the spots are disfavoured on GJ 3470b (ln B -3.6), WASP-39b (-4.3) and HD 189733b (-23).
-  - The answer on the exposed planets depends on the spot prior: the broad one moves S/O by at most 0.1 sigma on
-    HD 189733b and WASP-39b.
-  - Not tested yet: WASP-80b, WASP-107b.
+  - Not tested yet: WASP-80b.
 - **A star term for every planet: recommendation, not decided.** No term in all 15, and no change to the reductions.
   - Reductions: spot crossings are already masked in five light curves, and every other visit is screened. Unocculted
     spots leave no mark in a light curve.
-  - No term, the size stated in the paper: WASP-15b, HAT-P-30b, NGTS-2b, WASP-166b, HD 209458b, TOI-1130b, HAT-P-26b and
-    WASP-96b and HAT-P-1b (S/O within 0.1 sigma, C/O and O/H within about 0.3), and GJ 3470b (S/O +0.16).
-  - A second fit with a star term beside the main one: HD 189733b (its paper corrects for spots; the test cannot resolve
-    it) and WASP-107b (its paper finds spots at 5.2 sigma on NIRISS, and 40 x too much water without them).
-  - Decided by their finished runs: HAT-P-12b, and WASP-39b if its C/O is to be quoted. WASP-80b (its paper:
-    "virtually no impact") is expected to need none.
+  - No term, the size stated in the paper: WASP-15b, HAT-P-30b, NGTS-2b, WASP-166b, HD 209458b, TOI-1130b, HAT-P-26b,
+    WASP-96b and HAT-P-1b (S/O within 0.1 sigma, C/O and O/H within about 0.3), GJ 3470b (S/O +0.16), WASP-39b (0.25) and HAT-P-12b
+    (S/O 0.1, C/O 0.9). WASP-80b (its paper: "virtually no impact") is expected to need none.
+  - A second fit with a star term beside the main one: WASP-107b (needed, above). HD 189733b only if its C/O or temperature is to be
+    quoted, or if the new samples do not settle them.
   - Cost: about 16-27 GPU-hours a fit [E, from the main runs]. The spec keys exist (`stellar_contamination`).
-  - WASP-39b, HAT-P-12b and WASP-107b carry MIRI data whose depths may change ("Clouds, mass and extreme sulfur in the
-    finished runs"), so their numbers here are provisional and a second fit should wait for that.
   - Published practice: no JWST population study fits a spot term. Single-planet papers that tested one on our sample found
     no need for it on HAT-P-26b, HAT-P-30b, WASP-80b and GJ 3470b (`extensive_methods.md` "Starspots").
 - **Another stellar UV spectrum on the posteriors.** 1056 rows per planet (5982 on HD 209458b, 13002 on WASP-39b) solved
@@ -693,7 +721,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     0.7 (Vehtari et al. 2024; those ratios are Pareto-smoothed), and none of O/H, C/O, S/O and Kzz moves by more than 1 sigma. A
     planet that fails any of these is fitted again with the same priors, settings and one seed.
   - Limit: rows can't show a region the run never sampled.
-  - Not in these numbers: the photolysis grid, which is the runs' own (2 nm above 240 nm).
+  - Not in these numbers: the photolysis grid, which is the runs' own (2 nm above 240 nm). Starting the 2 nm bins at 360 nm instead
+    moves the finished runs by at most 0.1 sigma [M, `gridshift.py`]. Nor are the UV cross sections at the layers' temperature, whose
+    effect is not measured yet.
 
   | Planet | S/O | C/O | O/H | Kzz | Largest width change | Effective rows, before and after | k | Verdict |
   |---|---|---|---|---|---|---|---|---|
@@ -701,6 +731,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | HAT-P-26b | -0.02 | -0.15 | -0.02 | -0.01 | C/O x1.07 | 1813, 1190 | 0.58 | kept |
   | WASP-15b | +0.02 | -0.08 | -0.11 | -0.01 | C/O x1.05 | 2409, 2389 | 0.49 | kept |
   | GJ 3470b | +0.05 | +0.14 | -0.12 | +0.01 | O/H x1.13 | 1402, 1135 | 0.63 | kept |
+  | HAT-P-30b | +0.08 | -0.09 | -0.05 | -0.02 | O/H x0.93 | 2227, 2100 | 0.50 | kept |
 
 - **Estimated shifts of the others** [M/E, `combined.py`, `est_miri.py`; results `*_combined.json`], from a part of each run's rows:
   exact gas mixing, the added NIRCam error, the SOSS wavelength labels (the model read at the true wavelengths, to first order), and
@@ -712,13 +743,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | TOI-1130b | finished | +0.03 | 0.00 | 0.00 | 0.00 | 961, 925 | its SOSS spectrum |
   | WASP-96b | finished | +0.01 | -0.07 | -0.14 | -0.02 | 1756, 1687 | its SOSS spectrum |
   | WASP-166b | finished | -0.02 | -0.35 | -0.10 | -0.03 | 1342, 1097 | its SOSS spectrum |
-  | HAT-P-30b | sampled | +0.07 | -0.06 | -0.06 | -0.03 | 929, 1111 | its end check |
-  | HAT-P-1b | sampled | -0.10 | -0.11 | -0.04 | +0.08 | 224, 247 | its end check |
-  | NGTS-2b | sampling | +0.06 | -0.01 | -0.12 | 0.00 | 811, 1078 | the run |
+  | HAT-P-1b | finished | -0.10 | -0.11 | -0.04 | +0.08 | 224, 247 | its rows' exact spectra |
+  | NGTS-2b | sampled | +0.06 | -0.01 | -0.12 | 0.00 | 811, 1078 | its end check |
   | HD 209458b | sampling | -0.34 | -0.35 | +0.12 | +0.21 | 1590, 564 | the run and its MIRI spectrum; verdict open |
   | WASP-39b | older run | +0.12 | +0.14 | 0.00 | +0.26 | 1108, 671 | the run, its MIRI and SOSS spectra; verdict open, other data than the present run |
   | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet |
-  | WASP-80b | stand-in | +0.7+-0.2 | +0.5 | -0.6+-0.2 | +0.4 | 401, 9 | the run and its MIRI spectrum; verdict open, too few rows |
+  | WASP-80b | stand-in | +0.7+-0.2 | +0.5 | -0.6+-0.2 | +0.4 | 401, 9 | its end check and its MIRI spectrum; verdict open, too few rows |
   | WASP-107b | stand-in | - | - | - | - | 429, 1 | rerun (decided): its rows do not fit the corrected data |
 
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older

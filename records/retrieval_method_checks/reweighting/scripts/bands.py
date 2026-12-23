@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-S = HERE.parents[3]
+S = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper")
 BANDS = {  # um: band, continuum pieces
     "SO2 4.05": ((3.98, 4.12), ((3.88, 3.97), (4.12, 4.17))),
     "CO2 4.35": ((4.25, 4.45), ((3.88, 3.97), (4.12, 4.17))),

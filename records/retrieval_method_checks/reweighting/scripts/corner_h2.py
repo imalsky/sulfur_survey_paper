@@ -3,12 +3,11 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import vulcan3
 import yaml
 
 HERE = Path(__file__).resolve().parent
 ATOMIC = {"H": 1.008, "O": 15.999, "C": 12.011, "N": 14.007, "S": 32.06, "He": 4.0026}
-net = Path(vulcan3.__file__).parent / "thermo" / "SNCHO_photo_network_2025.txt"
+net = (Path("/home/imalsky/VULCAN_Project/VULCAN-JAX/src/vulcan3/thermo") / "SNCHO_photo_network_2025.txt")
 for name in sys.argv[1:]:
     run = HERE / "runs" / name
     p, r = np.load(run / "nautilus_posterior.npz"), np.load(run / "rows.npz")

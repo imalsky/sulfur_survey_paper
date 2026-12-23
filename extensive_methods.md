@@ -1546,9 +1546,10 @@ Every planet is fitted with the same model. Its parameters and priors are:
   host's spectral type, with the cloud free and no new fit (table in `notes.md` "Starspots and stellar UV").
   - S/O moves by at most 0.1 sigma on nine of the thirteen planets tested and by +0.16 on GJ 3470b. C/O and O/H move by up
     to 0.3 on the hosts below 6200 K [M].
-  - It cannot resolve HD 189733b, WASP-39b and HAT-P-12b, where C/O moves by about 1 sigma. WASP-80b and
-    WASP-107b are not tested yet.
-  - Whether HD 189733b and WASP-107b get a second fit with a spot term is open.
+  - On the exposed planets S/O moves by at most 0.4 sigma (HD 189733b with its paper's covers), 0.22 (WASP-39b) and 0.1
+    (HAT-P-12b), but C/O by up to 0.9 on HAT-P-12b and perhaps 1-2 on HD 189733b (`notes.md`, the same section). WASP-80b is not
+    tested yet.
+  - WASP-107b needs a second fit with a spot term (recommended, not decided). HD 189733b's is open.
   - An outside review had advised such a test beside a spot-free main fit, and against one spot parameter in every main fit:
     the G395-only planets cannot constrain it, the 1.02 um blue cut removes most of the leverage, and the prior would set
     the answer (`notes.md` "Outside reviews").
