@@ -1221,6 +1221,7 @@ measured; the HAT-P-30b file has 10).
 
 - Each of our spectra is compared with a published spectrum of the same visit, after one constant per group is
   fitted.
+- HAT-P-12b MIRI fails and waits for a decision. Every other visit in the fits passes or has been accepted.
 - It passes when all four of these hold:
   1. the median absolute difference is under 0.5 sigma;
   2. under 5 % of bins lie beyond 2 sigma;
@@ -1266,7 +1267,15 @@ measured; the HAT-P-30b file has 10).
 
 ### Changes and data left out
 
-Reduction changes that were tested or proposed and are not in the survey spectra. Open means the test is not finished.
+Left out of every fit:
+
+- MIRI outside 5.0-10.0 um, for every planet, because WASP-39b's published spectrum drops at 10 um in all three of its reductions, for no known reason
+  ("MIRI LRS past 10 um").
+- NIRSpec PRISM: only WASP-39b has it, other modes cover its band at higher resolution, and its saturated part needs a rule of its own ("Light curves").
+- WASP-107b G395H NRS2 (below; open).
+- The NIRISS bin near 1.083 um, which holds a line of helium escaping from the planet ("Building the fit input").
+
+The entries below are reduction changes that were tested or proposed and are not in the survey spectra. Open means the test is not finished.
 
 - **WASP-107b G395H NRS2.** Its slope against Sing et al. 2024 is +82 ppm/um (4.5 scaled errors). No choice their paper
   states explains it; free limb darkening in every bin removes it. It returns to the fit only with a shown cause. NRS1 of the same visit is
@@ -2210,7 +2219,7 @@ WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these St
 | 2 | skip_photom, skip_extract_1d | True, True | W, E; as G395H |
 | 2 | skip_srctype; skip_bkg_subtract (left out) | True; True | W and E for `skip_srctype` (all three files; Stage 2 arrays and Stage 3 output are identical either way, only header entries change [M]); 1.4 default for `skip_bkg_subtract` (jwst skips the step with no background exposures, so it is inert [M]). W: True, False (F322W2) and True, True (F444W); E: True, False |
 | 2 | tsgrism_extract_height; extract_2d run; wavecorr, straylight, fringe, pathloss, barshadow, resample, cube_build and the other NIRSpec and MIRI steps skipped | None | 1.4 defaults for NIRCam; W and E set the same steps |
-| 3 | xwindow, ywindow | [15, 1709], [5, 64]; [738, 2000], [5, 64] | W, under the baseline rule (`methods.md` "Data": the baseline supplies the windows). E: [4, 1704], [4, 64]; the pilot ran columns [4, 1724], the record's spectra |
+| 3 | xwindow, ywindow | [15, 1709], [5, 64]; [738, 2000], [5, 64] | W, under the baseline rule ("Where a setting comes from": the baseline supplies the windows). E: [4, 1704], [4, 64]; the pilot ran columns [4, 1724], the record's spectra |
 | 3 | spec_hw | 9; 5 | W, decided ("Where a setting comes from"); E's file has 9 but its record ran 5 (`errors_found.md` item 11). Pilot, 5 against 9: -2.9, 15.2, +34.3. G395H 4 (R) |
 | 3 | bg_hw | 14; 15 | W; E 14. Pilot, 13: +1.8, 3.9, +12.3. G395H 8 (B) |
 | 3 | bg_deg, p3thresh | 1, 7 | W, E. G395H 0, 5 (B, R) |
@@ -2327,7 +2336,7 @@ fraction of 4.3e-5 (order 1) and 2.5e-4 (order 2), with identical wavelengths [M
 
 | Setting | Value | Source |
 |---|---|---|
-| Software, Stages 1-3 | exoTEDRF 2.0.0 with jwst 1.12.5; CRDS context jwst_1293.pmap (`crds_context`), server jwst-crds.stsci.edu | M (`methods.md` "Data"); H (`run_DMS.py`) |
+| Software, Stages 1-3 | exoTEDRF 2.0.0 with jwst 1.12.5; CRDS context jwst_1293.pmap (`crds_context`), server jwst-crds.stsci.edu | L ("Reduction"); H (`run_DMS.py`) |
 | Configuration | `templates/SOSS/run_DMS.yaml`: H's `run_DMS.yaml` byte for byte except the 11 keys filled per visit below. So among others: dark current, extract-2D and wavelength-correction steps skipped; jumps flagged in time only (threshold 10; `flag_up_ramp` False); Stage 2 outliers at 15 in space and 10 in time; 1/f correction `scale-achromatic` at the group and the integration level (limitation: it pulls each column toward the white light, by 0.3 % of the spectral structure in order 1 and 1.7 % in order 2, at most 0.075 of a bin error on WASP-39b; `notes.md` "Injection into the raw ramps: NIRISS SOSS (WASP-39b)"); trace mask widths 40 and 70; box extraction of width 35; trace stability and PCA (10 components) on; no order 0 mask and no F277W exposure | H; rendered with H's own values it differs from H's file in none of its 61 keys [M] |
 | Run path | Stage 1 stops after the jump step; the ramp fit and gain scale run per segment in one process each (stcal single-process, bitwise the same slopes); the uncal files open as ramp models | H's run split (`notes.md` "SOSS replica"); `errors_found.md` item 15 (ramp models) |
 | Passes | a first pass with the three first-pass inputs (`soss_timeseries`, `outlier_maps`, `centroids`) unset, then the standard pass fed its pixel flags (written between the ramp fit and the gain scale), white light curve and trace centroids | M (`methods.md` "Data"); `notes.md` "SOSS, both passes from raw data" |

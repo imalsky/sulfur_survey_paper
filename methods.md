@@ -87,15 +87,14 @@ The survey uses only JWST visits that their own team has published. It does not 
 We reduce every published JWST transit of the sample planets ourselves, in five modes, at a resolution of R = 100. Published spectra only check ours
 and never enter a fit.
 
-A light curve is the star's brightness through the transit. We first fit the sum of all wavelengths ("white light") for the orbit, then each
-wavelength bin for the planet's radius with that orbit fixed. Below, "now" means the present spectra and fits.
+A light curve is the star's brightness through the transit. We fit the sum of all wavelengths for the orbit, then each
+wavelength bin for the planet's radius. Below, "now" means the present spectra and fits.
 
 ### One published recipe per mode
 
-For each mode we start from one published reduction and reproduce its spectrum. We change a setting only where a test shows that it is
-defective, or where a rule for all planets replaces it. For NIRSpec the recipe is the BOWIE-ALIGN reduction of WASP-15b (Kirk et al. 2025). The software is
-Eureka!, with exoTEDRF for the first stages of NIRISS SOSS, where Eureka! alone failed our check.
-[Every setting and its source](extensive_methods.md#reduction-settings-and-their-sources).
+For each mode we start from one published reduction and reproduce its spectrum. We change a setting only where a test
+shows that it is defective, or where a rule for all planets replaces it. For NIRSpec the starting point is the BOWIE-ALIGN reduction of WASP-15b
+(Kirk et al. 2025). [Every setting and its source](extensive_methods.md#reduction-settings-and-their-sources).
 
 ### Orbit
 
@@ -105,79 +104,65 @@ detector now has its own orbit. Decided for the next full rerun: the two NIRSpec
 
 ### Slow drifts and the start of a visit
 
-The brightness drifts during a visit, so we fit a straight line in time. The detector also settles at the start. A curve that dies away (an
-exponential ramp) is added only where that visit's paper fits one, never chosen from our data.
+The brightness drifts during a visit, so we fit a straight line in time. The detector also settles at the start. A curve that dies away is
+added only where that visit's paper fits one, never chosen from our data.
 
 - **NIRCam** keeps this rule: only HD 189733b gets the curve.
-- **MIRI** settles for up to about an hour. Now we cut 144 s, or longer where the paper did. Decided for the next full rerun: cut 30 min and
-  fit a line and one exponential on all five planets, with terms for the position and width of the star's trace.
+- **MIRI** settles for up to about an hour, and the time cut now differs by planet. Decided for the next full rerun: cut 30 min and fit
+  a line and one such curve on all five planets, and correct for small shifts of the star's image on the detector.
 
 ### Gaussian process for MIRI
 
-MIRI's detector rows also drift in ways that no simple curve describes. The fits now treat this as random noise, so their errors are 1.1 to 1.8
+MIRI's detector also drifts in ways that no simple curve describes. The fits now treat this as random noise, so their errors are 1.1 to 1.8
 times too small. A Gaussian process is a flexible noise model: it takes points close in time to be related, and learns from the light curve how
 strongly and for how long. The drift then widens the error on the depth, as it should.
 
 Decided for the next full rerun: the process published for WASP-80b (Triantafillides et al. 2026), with the same settings on all five planets. In
-tests it makes the errors about the right size on all five. The other modes get none: most of their light curves pass the same test without it.
+tests it makes the errors about the right size. The other modes get none, since most of their light curves pass the same test without it.
 [Detail](extensive_methods.md#changes-and-data-left-out).
 
 ### Limb darkening
 
-A star looks darker toward its edge, which changes the shape of a transit. We fix this from the MPS-ATLAS stellar models for each host, and quote the
-effect of another stellar model as a systematic error. No rule for fitting it freely passed our tests. The fixed values may move C/O and O/H by
-0.2-0.45 sigma on cool hosts [E].
+A star looks darker toward its edge, which changes the shape of a transit. We fix this from stellar models, and quote the
+effect of another set of models as a systematic error. No rule for fitting it freely passed our tests, so C/O and O/H may be slightly off on cool hosts.
 
 ### Background and neighbouring stars
 
-- **MIRI:** the sky under the star's trace is not quite the sky beside it. We measure the difference on blank-sky exposures and subtract it (now in the
+- **MIRI:** the sky under the star's image differs slightly from the sky beside it. We measure this on blank-sky exposures and subtract it (now in the
   spectra, not yet in every fit).
-- **NIRISS,** decided for the next full rerun: the background has a step in brightness, so each side gets its own scale (one scale on WASP-166b's
-  smaller image). Light from neighbouring stars is subtracted where it could move a fitted value by over 0.25 sigma: WASP-39b and WASP-96b.
+- **NIRISS,** decided for the next full rerun: the background has a step in brightness, so each side gets its own scale (WASP-166b allows only one).
+  Light from neighbouring stars is subtracted where it matters: WASP-39b and WASP-96b.
 - **NIRCam,** decided for the next full rerun: electronic noise is removed row by row.
 
 ### Error bars and noise shared between bins
 
-Each light curve has a fitted factor on its errors, and the atmospheric fit inflates them no further. Decided for the next fits:
+The size of the errors is fitted for each light curve, and the atmospheric fit inflates them no further. Decided for the next fits:
 
 - **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as now, makes slopes look too certain. Every retrieval will
-  use a published error matrix, built from what the light-curve fits leave over (Holmberg & Madhusudhan 2023). It is not yet tested on MIRI.
-- **Errors that a light curve cannot show:** uneven pixels on NIRCam, and the uncertainty of the sky correction on MIRI
-  ([detail](extensive_methods.md#errors-added-to-the-fits)).
+  use a published error matrix that describes the sharing (Holmberg & Madhusudhan 2023). It is not yet tested on MIRI.
+- **[Two added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, and the uncertainty of the
+  sky correction on MIRI.
 
 ### Spots, mirror tilts and bad pixels
 
-- Times when the planet crosses a starspot are masked, not modelled. They come from the visit's paper or its published light curve.
+- Times when the planet crosses a starspot are masked, not modelled.
 - A sudden mirror tilt gets a step in brightness only where a paper identified it. An automatic check stops any visit with an unexplained step.
-- Bad pixels and columns are found by one automatic rule. NIRISS columns lit by another star are masked as in the visit's paper.
-- Single points far off in time are clipped. An outlying wavelength bin is listed but never dropped.
+- Bad pixels are found by one automatic rule. NIRISS columns lit by another star are masked as in the visit's paper.
 
 ### Accepting a spectrum
 
-We compare each spectrum with a published one of the same visit, after removing a constant offset. It passes when the median difference is under 0.5 sigma,
-under 5 % of the bins differ by over 2 sigma, our errors are 0.7 to 1.4 times the published ones, and the difference has no clear slope.
-
-A failure stops the planet until the maintainer accepts it, with a traced cause or marked "cause open" (HAT-P-1b, detector NRS2). HAT-P-12b MIRI
-fails and waits for a decision; every other visit in the fits passes or has been accepted. [Detail](extensive_methods.md#accepting-a-spectrum).
-
-### What is left out
-
-- **MIRI outside 5-10 um:** WASP-39b's published spectrum drops at 10 um for no known reason ([detail](extensive_methods.md#miri-lrs-past-10-um)).
-- **NIRSpec PRISM:** only WASP-39b has it, and other modes cover its band at higher resolution.
-- **WASP-107b, detector NRS2:** its slope disagrees with Sing et al. 2024 and we do not know why (open).
-- **The bin near 1.083 um,** which holds helium escaping from the planet.
-- **Tuning by hand for one planet.**
+Each spectrum must agree with a published one of the same visit within the errors and show no clear slope against it
+([exact limits](extensive_methods.md#accepting-a-spectrum)). A failure stops the planet until the maintainer accepts it, with a traced cause or marked
+"cause open" (HAT-P-1b, one detector). HAT-P-12b MIRI fails and waits for a decision. Every other visit in the fits passes or has been accepted.
 
 ### Still open
 
-- **MIRI:** the first reading is kept now, by an earlier decision, and dropping it is being tested. Also open: removing a 390 Hz electronic signal
-  (now left in), and a narrower extraction window (now 5 rows to each side).
-- **NIRSpec:** on WASP-107b's NRS1 detector the depth changes by about 0.8 % with the readings used. The cause is not proven, and no other planet is tested.
+- **MIRI:** the first reading of each integration is kept now, by an earlier decision, and dropping it is being tested. Also open: whether to remove a
+  faint electronic signal (left in now), and how wide a strip of the detector to sum.
+- **NIRSpec:** on one WASP-107b detector the depth depends on which readings are used. The cause is not proven, and no other planet is tested.
 
-### Building the fit input
-
-Each visit and detector may shift up or down by up to 600 ppm, except the bluest one of each planet, which is the reference. Where two modes overlap, we
-keep the more precise one and cut the other. [Detail](extensive_methods.md#building-the-fit-input).
+The long file says [what is left out](extensive_methods.md#changes-and-data-left-out) (MIRI past 10 um, NIRSpec PRISM, one WASP-107b detector) and how
+[the fit input is built](extensive_methods.md#building-the-fit-input).
 
 ## Atmospheric model and retrieval
 

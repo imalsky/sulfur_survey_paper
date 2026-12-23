@@ -1,7 +1,7 @@
 """Build every survey case: product spectra, vulcan3 config, atmosphere and UV files, and the run spec.
 
 Run from this folder: python build_survey.py [case ...]. The planet table is planets.py; every rule applied here is in
-methods.md and extensive_methods.md "Building the fit input". A case is refused by name, and nothing is
+extensive_methods.md "Building the fit input". A case is refused by name, and nothing is
 written for it, when one of its in-house spectra is missing, failed its comparison without a matching row of
 ACCEPTED_FAILURES or was reduced under an older Stage 1-3 recipe, or when a file it would write is a reference of
 the reduction pipeline's pass bar.
@@ -38,7 +38,7 @@ WL_LO, WL_HI = 1.02, 5.25  # um: the fit window of every group but MIRI
 # um: a MIRI LRS bin enters a fit only if it lies wholly inside (methods.md "Data")
 WL_LO_MIRI, WL_HI_MIRI = 5.0, 10.0
 # um, vacuum: the metastable He I triplet of an escaping atmosphere, which the model lacks. The bin that holds it is
-# left out of every fit (methods.md "Building the fit input").
+# left out of every fit (extensive_methods.md "Building the fit input").
 HELIUM_UM = 1.0833
 # um: slack on a bin edge. Published edges are rebuilt from printed centres and widths, so an edge that sits on a
 # limit, or two bins that only touch, can differ by the print rounding.

@@ -2246,7 +2246,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     residuals at the start (+191, then -150 to -170 ppm to 0.16 h); trim 250, 20470 +- 14, r1 54, flat early
     residuals; trim 800, 20468 +- 14, r1 set mostly by its prior; trim 250 with r1 up to 500, 20470 +- 13 (the bound
     no longer matters).
-  - Verdict: WORKED. The visit takes its paper's trim, 250 integrations (`targets.toml`; rule in `methods.md` "Data",
+  - Verdict: WORKED. The visit takes its paper's trim, 250 integrations (`targets.toml`; rule in `extensive_methods.md` "Where a setting comes from",
     MIRI LRS start of visit). The r1 bound stays 5-100 for every visit.
   - An independent review found the rule applied to one visit only. As one rule, every MIRI visit takes its compared
     reduction's trim where longer than 144 s: HD 209458b 10,000 integrations (Chubb et al.'s compared branch; first
@@ -4962,7 +4962,7 @@ the instrument forces):
   two-pixel bins. Clip: Rustamkulov 3 sigma, box 20; Holmberg 4 sigma. SETTLED: blue PRISM bins are the baseline
   paper's, and the clip is 5 sigma for every visit (`extensive_methods.md` "Light curves").
 - Kepler-12b: first 15 min trimmed in both visits, 10 integrations masked after an HGA move in visit 1 near phase
-  0.01, no indices given [I]. Trim SETTLED: one elapsed time per mode from its baseline (`methods.md` "Data"),
+  0.01, no indices given [I]. Trim SETTLED: one elapsed time per mode from its baseline (`extensive_methods.md` "Where a setting comes from"),
   none for PRISM (`extensive_methods.md` "Where a setting comes from"). No rule
   covers an HGA move (the tilt rule names mirror tilts): OPEN, no todo item.
 - Kepler-12b settling ramp: exponential over linear at ln B = 13.2, timescales 5.6 and 6.1 h, stronger in the blue
@@ -5043,7 +5043,7 @@ NIRCam (all OPEN under todo item 2 unless marked):
 - Audited: published reductions of 6 SOSS and 3 MIRI visits, the Eureka! 1.4 SOSS and MIRI code, the WASP-39b drop
   past 10 um, and a proposed recipe per mode.
 - Eureka! 1.4 SOSS has no scaled STScI background, no F277W zeroth-order step, no ATOCA and no SOSS group-level
-  1/f template. REAL: exoTEDRF does Stages 1-3 (`methods.md` "Data"). The register row "Order overlap, background
+  1/f template. REAL: exoTEDRF does Stages 1-3 (`extensive_methods.md` "Reduction"). The register row "Order overlap, background
   step, zeroth-order contaminants" now names exoTEDRF 2.0.0 with the baseline record's configuration.
 - The timing of the 1/f correction changes the spectrum's shape: group against integration level differ past
   about 1.7 um on WASP-96b (Radica et al. 2026, arXiv:2604.05049 App. B); 1/f only in the second stage moves
