@@ -3327,8 +3327,12 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
     the limb darkening: with it free the slopes are 1.7 and 0.1 scaled errors. Its helium line confirms the repair: the peak column reads
     1.08349 um repaired, 1.08451 before, and 1.08348 in Krishnamurthy et al. [M, the review].
     WASP-96b refitted: both orders pass (medians 0.306 and 0.326, slopes 0.5 and 0.2 scaled errors). No R = 100 bin moves by more than 0.85 sigma, as
-    the relabelling predicts. The match to a stellar model rises from 0.62 to 0.71 (order 1) and 0.69 to 0.78 (order 2). One shift does not fit
-    the red end of order 1, where labels stay about 0.5 nm low at 1.95-2.3 um and 1.2-1.6 nm at 2.3-2.55 um, 5 % of a bin [M, the review].
+    the relabelling predicts. The match to a stellar model rises from 0.62 to 0.71 (order 1) and 0.69 to 0.78 (order 2) [M, the review].
+    WASP-166b refitted (order 1 only): passes (median 0.285, slope 1.4 scaled errors). No R = 100 bin moves by more than 1.16 sigma, as predicted.
+    The match to a stellar model rises from 0.72 to 0.83, and the published spectrum fits the new labels better too (chi-square 19.1 against 23.3) [M, the review].
+    - Left over: the red end of order 1. On WASP-96b and WASP-166b the repaired labels are still 0.3-0.5 nm too blue at 1.95-2.3 um and 1.2-1.6 nm at 2.3-2.6 um, the same
+      on two different stars, so it comes from the wavelength solution and probably affects every SOSS visit. On WASP-166b it is worth 39 ppm rms and at most 0.84 sigma redward of
+      2.3 um, with no mean change. One shift per visit cannot fix it; not corrected [M, the review].
 - **Item 16, Archive `BANDWIDTH`:** No effect: the spec builder takes the median width over spacing, doubles a half width and refuses anything else
   (`code/retrieval_spec_builder/build_survey.py` `_edges`, `WIDTH_RATIO_TOL`).
 - **Item 17, WASP-166b posterior median:** No effect: the survey holds the coefficients at the model. It is two fifths of the slope between the two spectra
