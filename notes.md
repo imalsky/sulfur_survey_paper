@@ -2511,6 +2511,14 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       Dips of 500 ppm put into the data come back within 0.1 ppm. Verdict: the Matern-3/2 process is the simplest published treatment near honest errors on all five visits (proposed).
       The two-scale process gains nothing significant (changes of at most 0.09 against a paired scatter of 0.07-0.19) and doubles the WASP-80b errors. No treatment can
       separate a drift as long as the transit from the depth. One visit's score scatters by 0.04-0.13.
+    - Why the process scores 1.25 on WASP-107b [M, `wasp107b_cause/`; the edge dependence also found by an outside analysis]: the visit has no problem of its own. The score depends on
+      where the wavelength bin edges fall: moving all edges by whole rows, -6 to +6, gives 0.97-1.25, and the production edges are the worst case. Averaged over the 13 shifts the
+      Matern-3/2 process scores 1.09, 1.02, 0.98, 0.82, 1.01 (WASP-107b, WASP-80b, WASP-39b, HD 209458b, HAT-P-12b), so it is near honest on all five.
+      The noise behind it is on all five visits at nearly the same size (152-174 ppm h^0.5 per row boundary): neighbouring rows trade flux slowly (their slow noise correlates at
+      -0.3 to -0.5), and what crosses a bin edge does not cancel. Groups of 8 adjacent rows have less excess scatter than groups of every other row (1.49 against 2.19 on WASP-107b; the same sign on all).
+      Not the cause: trace position and width, sky, box or optimal extraction, a quadratic baseline, longer trims, a particular row. Neighbouring blue bins' depths are
+      anticorrelated, down to about -0.4 in simulations [I for the data]. A 1/f kernel scores 1.03, 1.04, 0.98, 0.60, 1.02 averaged over the shifts, but widens HD 209458b's errors 2.5 times. Verdict: keep the
+      Matern-3/2 process. Not established: the detector physics of the exchange.
     - Why the process scores 0.67-0.68 on HD 209458b [M, `hd209458b_cause/`, a third independent code]: the prior on a partial transit, plus chance. On pure white noise
       the same fit already gives errors 1.37 times the white-noise ones there, against 1.13-1.19 on the other four visits; the data give 1.56. The blue bins do carry slow noise (2-3
       times white power at periods above 450 s). Noise simulated with the measured spectrum scores 0.88 (16-84 %: 0.77-0.98); 1 % of the simulations reach the data's value.
