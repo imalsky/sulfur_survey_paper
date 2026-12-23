@@ -472,9 +472,10 @@
     - `nfiles` covers every file of the visit (the baseline's 4 and 100): with 1 the median frame comes from
       the first file only, a step of -25 ppm here. `bg_row_by_row False` is written in every Stage 3 file.
   - MIRI acceptance: the four checks of "Accepting a spectrum", as for every mode, read from 5 to 10 um;
-    `compare.py` applies them to every compared detector and a failure stops the visit. WASP-39b passes them
-    against the record of Powell et al. 2024: median 0.478 sigma, 0 % beyond 2 sigma, error ratio 0.83, slope
-    1.55 of its scaled error [M, `data/inhouse_reductions/WASP-39b_MIRI_LRS/compare.json`]. For scale, from 5 to
+    `compare.py` applies them to every compared detector and a failure stops the visit. Against the record of
+    Powell et al. 2024 WASP-39b fails two of them since the sky under the trace is subtracted: median 0.642 sigma, 0 % beyond
+    2 sigma, error ratio 0.82, slope 4.6 of its scaled error [M, `data/inhouse_reductions/WASP-39b_MIRI_LRS/compare.json`]. With the
+    predicted sky added to the published depths all four pass, and the maintainer accepted it (`accepted_comparisons.csv`). For scale, from 5 to
     10 um the published WASP-39b reductions differ pairwise by a median of 0.46 (Eureka!, SPARTA), 0.59 (Eureka!,
     Tiberius) and 0.48 sigma (SPARTA, Tiberius), and the four published HD 209458b spectra by 0.26 to 0.57 [I, an
     outside review of the draft recipe]. Its published-grid bins at 5.5-6.2 um read 0.3 to 0.7 of an error below
@@ -862,7 +863,7 @@ measured; the HAT-P-30b file has 10).
 - The baseline is a line in time. An exponential ramp (Eureka! `expramp`, 1 + r0 exp(-r1 t)) is added only on a
   visit whose paper fits one, listed per visit in `targets.toml` (`ramp`, `ramp_source`), as tilt events are. It is
   never chosen from our data: a BIC choice proved fragile in three test rounds (`notes.md` "Reduction checks:
-  results", the ramp entry).
+  results", the ramp entry). From the next full rerun every MIRI visit has one ("Where a setting comes from").
   - The paper of each visit, read for this (`records/planet_selection/ramp_by_paper/ramp_by_paper.csv`), states
     an answer on 31 of the 34 visits. The compared papers fit an exponential ramp on five: HD 189733b F322W2 and
     F444W (Zhang et al. 2025), WASP-39b MIRI (Powell et al. 2024), WASP-80b MIRI (Triantafillides et al. 2026)
@@ -1559,8 +1560,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
     posterior with its measured cold-warm differences, it fails 72 % of trials that have no bias. The mean
     shift at 0.125 sigma fails 1.0 % of them and finds 95 to 100 % of a 0.2 sigma tilt in S/O [M,
     `records/retrieval_method_checks/pre_final_review/mean_shift_sim.out`; the review's own simulation gave
-    0.9 % and 94 %]. The percentile shift is still recorded. The three finished survey runs passed it, with
-    mean shifts of at most 0.005 sigma.
+    0.9 % and 94 %]. The percentile shift is still recorded. The eleven finished survey runs passed it, with
+    mean shifts of at most 0.022 sigma (TOI-1130b's C/O).
   - It also fails when the reweighting's effective sample size is under 10 % of the certified rows, so that a
     few rows cannot carry the comparison (the maintainer approved it). On the WASP-39b posterior the share is
     0.45 at the median and 0.31 at the 1 % point [M, same file].
@@ -1576,14 +1577,15 @@ Every planet is fitted with the same model. Its parameters and priors are:
     `records/retrieval_method_checks/starts/cold_check/`]. The lost rows sit low in Kzz, and the same row is
     lost in both batches. The maintainer decided: the 15 % limit stays, and a row counts as lost only after a
     second cold solve of the lost rows at a higher step cap. It is built and ran in
-    the three finished survey runs; WASP-39b has not run with it.
+    the eleven finished survey runs, which lost at most 5.3 % of the weight. HD 209458b's unfinished run failed with it (19.3 %); WASP-39b
+    has not run with it.
   - A guard counts warm rows with no physical start. A guard past its limit, or a check that crashes or is
     skipped, also ends the run with an error once its files are written [same entry].
   - This is the only per-planet evidence against bias from the starting state.
   - On HD 189733b the cold check cost 2.2 % of the wall time (1187 s of 14.4 h), 197 of 200 rows certified
     cold, and the worst shift was 0.009 sigma [M].
   - With 200 rows the check scattered by 0.07 to 0.22 sigma itself (WASP-107b rechecks; WASP-39b), which is why
-    it now fills a batch. The three finished survey runs used the
+    it now fills a batch. The eleven finished survey runs used the
     larger check (1484 rows each).
   - There is no launch gate for the whole campaign.
 
@@ -1719,7 +1721,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
     and step cap.
   - Every run ends with the cold check.
   - The CS2 table is on both compute machines with matching md5 sums [M]. The final specs list it, and the
-    three finished survey runs used it.
+    eleven finished survey runs used it.
   - The RT resolution ladders pass the 25 ppm gate on all 14 interim cases and on the four planets they left out, on the current grid [M,
     vulcan-retrieval notes "Design records"]. 100 against 150 layers moves the binned depth by at most 8.94 ppm
     (HAT-P-26b). A model top one decade higher moves it by at most 19.44 ppm (WASP-39b).
@@ -1810,11 +1812,11 @@ Every planet is fitted with the same model. Its parameters and priors are:
 - NIRCam bin errors are partly shared across wavelength. The channel residuals of every NIRCam visit correlate
   across wavelength (mean r 0.18-0.41, neighbours 0.24-0.54; NIRSpec, SOSS and MIRI 0.01-0.04) and the white
   light scatter is 2.6-6.7 times the pipeline error: leftover 1/f noise along the dispersion direction, which no
-  Stage 1 or Stage 3 step of ours removes [M]. The free offset per group takes only the flat
+  Stage 1 or Stage 3 step behind the spectra in use removes [M]; the next full rerun subtracts a row median. The free offset per group takes only the flat
   part. The diagonal errors understate the error of a NIRCam slope, by a factor of 1.2 to 2 in three separate
   estimates that disagree on F322W2, and that of a feature 5 bins wide by about 10-25 % [E]. A common-mode term on GJ 3470b
   F322W2 moves no depth (at most 3.9 ppm, 0.07 of an error) and shrinks the bin errors to 0.76 and 0.85 of ours [M, `notes.md` "Outside reviews: reductions"]. The term is not used, nor
-  are a correlated error matrix or a row-by-row noise step ("Changes and data left out").
+  is a correlated error matrix, which is proposed for the next full rerun and not decided (`notes.md` "Error matrix from the light-curve residuals").
 - A kept bin can be mostly masked: the static-flag and published masks remove columns inside a bin, and the 50 %
   coverage rule counts only the extracted spectrum's ends. The worst are WASP-107b SOSS near 1.10 um (91 % of its
   columns masked), WASP-39b SOSS near 2.54 um (80 %) and order 2 near 0.72 um (69-76 %); the depth is labelled at
@@ -1852,8 +1854,9 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The fit mass against other sources: the Archive composite differs by 4.1 of our sigma for HAT-P-30b, 3.1
     for HD 209458b and 2.7 for WASP-15b, and by at most 1.1 when both errors are combined [M,
     `mass_sources.csv`].
-- S/O may be only a limit for the three planets above 1500 K: HAT-P-30b, NGTS-2b and WASP-15b. In the finished runs it
-  is a limit on WASP-15b (below 3.3 x solar, 95 %) and WASP-166b (below 0.43), and unconstrained on TOI-1130b.
+- S/O may be only a limit for the three planets above 1500 K: HAT-P-30b, NGTS-2b and WASP-15b. In the corrected posteriors it
+  is a limit on WASP-15b (below 3.5 x solar, 95 %) and WASP-166b (below 0.29), and unconstrained on TOI-1130b, GJ 3470b, HAT-P-30b and
+  NGTS-2b [M, vulcan-retrieval notes "Survey: measured, limit or unconstrained"].
 - Kzz is constant with height. A profile that varies with pressure is not tested.
 - WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots").
 - WASP-96b's cloud slope presses its prior limit of 6: up to 12, O/H moves by +0.29 and S/O by -0.25 sigma (prior 10 above).
@@ -2148,6 +2151,9 @@ A setting that follows an established default (Eureka!'s, or a published control
 Unmeasured: `bg_thresh` [5,5] and `window_len` 13 against E's [7,7] and 7.
 
 #### MIRI LRS (MIRIMAGE)
+
+The table is what the spectra in use were made with. Decided for the next full rerun and not in the driver yet: a 30 min start trim and an
+exponential ramp on every visit, linear terms in the trace position and width, and the Gaussian process ("Where a setting comes from"; "Changes and data left out").
 
 Templates `templates/miri/`; mode tables `[defaults.MIRI_LRS]` and `[defaults.MIRI_LRS.mirimage]` in `targets.toml`
 (`eureka_repairs = false`, `gain_from_stage1 = true`, `start_trim_s = 144`, `fit_band_um = [5.0, 10.0]`,

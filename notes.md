@@ -9,7 +9,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
   sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
-  is reduced in house and passes its comparison or is accepted on a traced cause, except HD 189733b F322W2: at
+  is reduced in house and passes its comparison or is accepted on a traced cause, except HAT-P-12b MIRI, HAT-P-1b NRS2 (accepted, cause open) and WASP-107b NRS2
+  (left out). HD 189733b F322W2: at
   26000 steps its chains pass the floor (`b3d73cc`); it fails the bar against Zhang et al. 2025 and is accepted
   (confirmed by the maintainer) on agreement with Fu et al. 2024 and on a traced cause: their pipeline run end to end and
   its ramp sampling reproduce their table to 5 ppm rms ("HD 189733b F322W2 slope trace").
@@ -20,23 +21,23 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   HAT-P-30b NRS2, HAT-P-1b NRS2 and WASP-107b NRS1 fail only the slope check and are used (decided); each slope is
   assigned to a stated cause except HAT-P-1b NRS2, where the published column is the outlier of five for no known cause; WASP-107b NRS2 is left out (`not_compared`, "WASP-107b G395H slope trace").
 - WASP-39b SOSS (3b6951e) and WASP-96b SOSS pass in both orders.
-- Reductions, other modes, through the driver on the limb-darkening step repair: WASP-39b NIRCam F322W2 and MIRI
-  LRS, WASP-107b F444W and TOI-1130b SOSS order 1 (median 0.27, ratio 1.38, slope 0.33; order 2 has no published
+- Reductions, other modes, through the driver on the limb-darkening step repair: WASP-39b NIRCam F322W2, WASP-107b F444W and TOI-1130b SOSS order 1 (median 0.27, ratio 1.38, slope 0.33; order 2 has no published
   spectrum with enough bins) pass the bar, and so does HD 209458b F322W2 against Xue et al. re-placed on our
   columns (median 0.21, ratio 0.71, slope 2.79; refit on `66d4a26`). Accepted on a traced cause: WASP-80b F444W
   (against the paper's other reduction), WASP-80b F322W2 (the paper's shifted limb darkening, as F444W), WASP-80b
-  MIRI (the published fit's Gaussian process; refit at 12000 steps: median 0.64, one bin at -2.2 sigma), HAT-P-12b
-  MIRI (the start-of-visit settling, "MIRI pass-bar traces"), HAT-P-12b SOSS order 1 (its assigned slope) and HD
+  MIRI (the published fit's Gaussian process; median 0.56, one bin at -2.2 sigma), WASP-39b MIRI (the sky left under the
+  published trace), HAT-P-12b SOSS order 1 (its assigned slope) and HD
   189733b F444W (agreement with Fu et al. 2024). Accepted by the maintainer on their traced causes
   (`accepted_comparisons.csv`): GJ 3470b F322W2 and F444W, WASP-107b F322W2, WASP-107b SOSS (all limb darkening;
   MPS-ATLAS kept for every planet), HD 209458b F444W (the published fit's free limb darkening), HAT-P-1b NRS2
   (agreement with the paper's other two reductions), WASP-107b MIRI (the paper's own Stage 1 choices with its fit's limb darkening and orbit) and WASP-107b
   G395H NRS1 (stated limb darkening); WASP-107b
   G395H NRS2 is left out (`not_compared`) until TEATRO's spectrum or the authors settle it (free limb darkening is
-  strongly supported as the cause, not demonstrated). HD 209458b MIRI passed
+  strongly supported as the cause, not demonstrated). HAT-P-12b MIRI fails on its rebuilt spectrum (median 0.63, 2 of 25 bins beyond 2 sigma, slope 4.4) and the
+  spec builder refuses it until the maintainer decides (`todo.md` item 30). HD 209458b MIRI passed
   on its 10,000-integration cut (median 0.26, slope 0.87) with the stale catalogue mid-transit; it now holds the
-  mid-transit of our NIRCam fits (decided) and passes on it (offset -47.7 ppm, median 0.19, error ratio 0.97,
-  slope 0.89, `d95db28`). WASP-166b SOSS passes (`d95db28`).
+  mid-transit of our NIRCam fits (decided) and passes on it with the sky subtracted (offset -48.0 ppm, median 0.20, error ratio 0.97,
+  slope 2.17, `5854ce5c`). WASP-166b SOSS passes (`d95db28`).
   PRISM is dropped ("PRISM baseline form and why PRISM was left out").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
   is 72-76 ppm below it, traced to unflagged cosmic rays in the published Stage 1; it still passes the bar, which
@@ -49,9 +50,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   specs of published spectra, the HD 189733b fit finished; the WASP-39b fit stopped unfinished and
   failed its cold check. On that saved WASP-39b posterior the full-batch cold check passes its shift limit and
   fails its lost-rows limit (19-21 % against 15 %) with one cold solve. The second cold
-  solve of the lost rows is built and has run on a GPU inside finished runs on our own spectra: WASP-96b, HAT-P-26b and
-  WASP-15b passed the cold check (VR notes "Runs"; 21 of 34 and 14 of 25 lost rows certify in the second solve on the
-  last two). WASP-39b is not yet tested with it. The Kzz prior stays 1e7-1e12 (decided).
+  solve of the lost rows is built and has run on a GPU inside the runs on our own spectra. Eleven of the fifteen finished and passed the cold
+  check (VR notes "Runs"); ten of them are kept with corrected posteriors and WASP-80b is to be fitted again ("What the corrected code and spectra do to the runs").
+  HD 209458b, WASP-39b and HAT-P-12b reached their time limits unfinished, HD 209458b also failing the cold check, and WASP-107b is to be rerun
+  ("Clouds, mass and extreme sulfur in the finished runs"). WASP-39b is not yet tested with the second solve. The Kzz prior stays 1e7-1e12 (decided).
 
 ## Sample selection
 
@@ -588,8 +590,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   The lost rows, and the 7 % of rows that fit more than 3 worse cold, sit low in Kzz; the same row gives the same
   cold result in both batches (157 of 159 shared rows). Counting the lost rows as wrong would move Kzz by +0.2
   sigma and S/O by -0.08. Verdict: the shift limit works; one cold solve is too few for the lost-rows
-  limit. A row now counts as lost only after a second cold solve at a higher step cap, which three finished runs passed
-  (VR notes "Runs"); WASP-39b is not yet tested with it. Record:
+  limit. A row now counts as lost only after a second cold solve at a higher step cap, which all eleven finished runs passed
+  (VR notes "Runs") and HD 209458b's unfinished run failed; WASP-39b is not yet tested with it. Record:
   `records/retrieval_method_checks/starts/cold_check/` and `cold_rows/`; VR notes "Runs" and "Warm starts".
 - **Solving every rejected draw cold.** Moved percentiles by up to 0.52 sigma on HD 189733b, mostly the lower Kzz
   edge; lnZ, C/O and S/O by 0.07 or less [M]. Not adopted per run: the rejected draws are a stated limit. Record: VR
@@ -865,7 +867,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   |---|---|---|---|---|---|---|---|
   | HD 209458b | unfinished | -0.38 | -0.41 | +0.20 | +0.22 | 1590, 405 | the run (its MIRI spectrum is final); verdict open |
   | WASP-39b | stand-in | +0.89 | +0.82 | -0.54 | -0.21 | 827, 125 | the run (its MIRI and SOSS spectra are final); verdict open |
-  | HAT-P-12b | unfinished | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet |
+  | HAT-P-12b | unfinished | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run (its MIRI and SOSS spectra are final); verdict open, no peak found yet |
   | WASP-80b | finished | -0.22 | -1.08 | -0.27 | -0.02 | 2161, 729 | a new fit: its final MIRI spectrum puts C/O past the 1 sigma limit (± 0.05), the photolysis grid adds S/O -0.38 |
   | WASP-107b | stand-in | - | - | - | - | 429, 1 | rerun (decided): its rows do not fit the corrected data |
 

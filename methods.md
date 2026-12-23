@@ -131,7 +131,7 @@ HAT-P-12b MIRI slit 6219/1 is also left out: its spectrum is published as a figu
 - **NIRSpec PRISM is not used.** Its one visit in the sample is WASP-39b 1366/4. SOSS, F322W2 and G395H cover
   its band at higher resolution, and its saturated columns need their own rule.
 - A mode's spectra enter a fit only after its known-answer visit passes. Each mode's visits have passed or are
-  accepted for a stated reason (`accepted_comparisons.csv`), so every fit uses our own spectra.
+  accepted for a stated reason (`accepted_comparisons.csv`), except HAT-P-12b MIRI, which waits for a decision. Every fit uses our own spectra.
 - Every choice of every mode is one row of `records/reduction_recipe_notes/register/choice_register.csv`, with
   its source and the test that closes it. A mode is not run while one of its Stage 1 to 3 rows is open.
 - A wavelength range that cannot be reduced reliably is cut for every planet, by one stated criterion.
@@ -180,7 +180,7 @@ HAT-P-12b MIRI slit 6219/1 is also left out: its spectrum is published as a figu
 - The baseline is a line in time. An exponential ramp is added only on a visit whose paper fits one, listed per
   visit with that paper, as tilt events are; it is never chosen from our data. HAT-P-12b MIRI, whose paper leaves
   the fit to another, takes the ramp of Wu et al.'s uniform reanalysis of that visit. Where it is fitted, its
-  amplitude and time scale are free in the white-light fit and in every spectral bin.
+  amplitude and time scale are free in the white-light fit and in every spectral bin. The next full rerun fits one on every MIRI visit ("Data").
 - Each light curve has a fitted error multiplier. The retrieval adds no further inflation.
 - Bins are at R = 100. Where the instrument's resolution is lower (MIRI LRS), the bins
   are those of the mode's baseline paper. A bin less than half covered is dropped.
@@ -362,7 +362,7 @@ Detail: `extensive_methods.md`.
   retrievals fix it. A mass 1 sigma higher, with the chemistry held, moves the model's CO2 band by 131 ppm
   (3.9 sigma) on WASP-39b. The sampled mass sets the gravity of the chemistry and of the spectrum. The
   temperature profile keeps the published mass, which equals a shift of its sampled opacity.
-- S/O is a limit on WASP-15b and WASP-166b, unconstrained on TOI-1130b, perhaps a limit above 1500 K.
+- S/O is a limit on WASP-15b and WASP-166b, and unconstrained on TOI-1130b, GJ 3470b, HAT-P-30b and NGTS-2b.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
 - The sampler can miss a peak narrower than about 1 % of a prior's width.
 - HAT-P-26 has an unconfirmed candidate companion star (Piskorz et al. 2015). No correction is applied, as in

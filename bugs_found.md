@@ -96,8 +96,8 @@ None of these is known to change a result.
   in `extensive_methods.md` "Reduction settings and their sources" (the NIRCam table); those that follow an
   established default are accepted. The WASP-39b F322W2 known-answer visit passed all four checks with these
   files [M, `data/inhouse_reductions/WASP-39b_F322W2/compare.json`]. Still open: `bg_thresh` [5,5] and
-  `window_len` 13 against the pilot's [7,7] and 7, and the dropped trace terms, are unmeasured; F444W passed on
-  WASP-107b. Not planned.
+  `window_len` 13 against the pilot's [7,7] and 7 are unmeasured (the dropped trace terms are measured: `notes.md` "Trace position and
+  width terms"); F444W passed on WASP-107b. Not planned.
 - **NIRCam's jump-step method depends on file length and is not logged**: F322W2 files of about 92 integrations
   run the two-point method (measured, 2.5 ppm rms), and so do WASP-107b F444W's (89-90); the other F444W files run
   clipping, unmeasured.
@@ -128,9 +128,10 @@ None of these is known to change a result.
 - **The cold spot-check may stop a hard planet's run on lost rows**
   - **What:** it re-solves a batch of posterior rows from a cold start. On the saved WASP-39b posterior 19 to 21 % of the rows were
     lost, against the 15 % limit [M, `records/retrieval_method_checks/starts/cold_check/decompose.log`]. A row now counts as lost only
-    after a second solve at a higher step cap; that has passed in three finished runs, and WASP-39b has not been through it.
+    after a second solve at a higher step cap. All eleven finished runs passed with it (at most 5.3 % lost). HD 209458b's unfinished run failed
+    (19.3 %), cause not known (`notes.md` "Clouds, mass and extreme sulfur in the finished runs"). WASP-39b stopped at its time limit before the check.
   - **Changes a result?** No reported number.
-  - **Status:** open until WASP-39b finishes (`todo.md` item 13).
+  - **Status:** open until HD 209458b and WASP-39b finish (`todo.md` item 13).
 
 ## Records
 
