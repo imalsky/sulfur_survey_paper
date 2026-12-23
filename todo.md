@@ -35,8 +35,8 @@ Item numbers are kept because other files cite them.
 3b. **Differences from published spectra with no shown cause.** Blocked on files that are not public: HAT-P-1b NRS2 (a 51 ppm step at 4.65 um),
     WASP-107b NRS2 (left out of the fit), WASP-39b SOSS order 2, and +24 and +55 ppm of WASP-96b G395H's offset. The same holds for the HD 209458b Eureka! error
     bars of Xue et al. 2024 (1.17 to 1.19 times ours). The WASP-39b MIRI drop past 10 um (not fitted) needs a second visit. Each is in `notes.md`.
-28. **Clear the test files in `scratch/`, and the injection tests in `data/inhouse_reductions/*_inj/` (4.7 GB),** (approved) once all tests are done and nothing running reads them. Raw data, current
-    reductions and published spectra stay.
+28. **Clear the last test files in `scratch/`** (approved; about 10 GB). The rest and the injection tests are gone; their scripts and logs are in
+    `scratch/_archive/`. What is left is behind item 30 and the MIRI error term (`notes.md` "MIRI neighbour rows of the static-flag rule"): clear it when both are decided.
 29. **Time K2-18b for the vulcan3 paper** when no survey job runs on the workstation. Kept here because it waits for items 24 and 25.
 22. **Later, not to be built yet: average over radius and cloud after each chemistry solve.** The likelihood would
     integrate the radius and the two power-law cloud numbers on a grid of spectra per solved column, so the sampler
