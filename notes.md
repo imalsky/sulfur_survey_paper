@@ -722,8 +722,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Limit: rows can't show a region the run never sampled.
   - Not in these numbers: the photolysis grid, which is the runs' own (2 nm above 240 nm). Starting the 2 nm bins at 360 nm instead
     moves the finished runs by at most 0.1 sigma [M, `gridshift.py`]. WASP-80b is the exception (S/O -0.38 ± 0.17), and
-    is refitted. Nor are the UV cross sections at the layers' temperature: at most 0.35 sigma on the planets kept here, by the solved rows
-    of WASP-15b, HAT-P-26b and HD 189733b [M, vulcan-retrieval notes "Physics assumptions and limitations"].
+    is refitted. Nor are the UV cross sections at the layers' temperature: at most 0.37 sigma on the planets kept here (NGTS-2b's S/O),
+    from posterior rows solved again [M, vulcan-retrieval notes "Physics assumptions and limitations"].
 
   | Planet | S/O | C/O | O/H | Kzz | Largest width change | Effective rows, before and after | k | Verdict |
   |---|---|---|---|---|---|---|---|---|
@@ -747,8 +747,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | WASP-166b | finished | -0.02 | -0.35 | -0.10 | -0.03 | 1342, 1097 | its SOSS spectrum |
   | HD 209458b | sampling | -0.38 | -0.41 | +0.20 | +0.22 | 1590, 405 | the run (its MIRI spectrum is final); verdict open |
   | WASP-39b | stand-in | +0.89 | +0.82 | -0.54 | -0.21 | 827, 125 | the run (its MIRI and SOSS spectra are final); verdict open, and the UV cross sections may ask for a new fit anyway |
-  | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet |
-  | WASP-80b | finished | -0.22 | -1.08 | -0.27 | -0.02 | 2161, 729 | a new fit: its final MIRI spectrum puts C/O past the 1 sigma limit (± 0.05), and the photolysis grid adds S/O -0.38 |
+  | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet. UV cross sections at the layers' temperature add S/O -0.57, Kzz -0.59 |
+  | WASP-80b | finished | -0.22 | -1.08 | -0.27 | -0.02 | 2161, 729 | a new fit: its final MIRI spectrum puts C/O past the 1 sigma limit (± 0.05), the photolysis grid adds S/O -0.38, the UV cross sections C/O -0.18 and S/O -0.17 |
   | WASP-107b | stand-in | - | - | - | - | 429, 1 | rerun (decided): its rows do not fit the corrected data |
 
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
