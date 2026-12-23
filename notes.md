@@ -585,12 +585,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     size their covers predict (+73 to +172 ppm). S/O is 4.4 [2.2, 8.8] x solar without spots, 3.6 [1.6, 7.5] with their covers
     (-0.40+-0.08 sigma) and 3.8 [2.0, 8.2] with a broad prior (-0.14+-0.03). With typical spots only 2 effective rows are left: C/O and
     Tirr may move by 1-2 sigma. New samples around the spotted solution are being drawn (`pmc.py`).
-  - **WASP-107b: a spot term is needed** [I]. Krishnamurthy et al. 2026 find a cover of 4.7 % at 980 K below the photosphere, 5.2 sigma, on the
+  - **WASP-107b: a star term is needed** [I]. Krishnamurthy et al. 2026 find a cover of 4.7 % at 980 K below the photosphere, 5.2 sigma, on the
     NIRISS visit we fit. No row of our stopped run, which was still searching, fits the corrected spectra (best chi-square 704 for 178
-    bins). Those rows were drawn with no spots in the model, yet the best chi-square falls by 101 with that cover and temperature,
-    and the best cover at that temperature is 4-5.5 %. Other pairs do as well: 4 % at 3125 K, or 9-17 % at 4525 K (100 K below the star).
-    The rows are too few for a posterior with spots. Part of the misfit left is the helium line (next entry) and a dip at 2-2.4 um that the
-    paper also sees and calls possibly instrumental.
+    bins). Those rows were drawn with no spots in the model, yet the best chi-square falls by 101 with that cover and temperature on
+    every visit. The rows do not tell spots from bright regions: 4.3 % at 3125 K gains 114, 12 % at 4525 K (100 K above the star) 92 and
+    4.3 % at 4825 K 104. So the case rests on the paper. The rows are too few for a posterior with a star term. Part of the misfit left is the
+    helium line (next entry) and a dip at 2-2.4 um that the paper also sees and calls possibly instrumental.
   - **WASP-39b (run unfinished): no spot term needed.** The host is quiet (0.06 % rms in NGTS, Ahrer et al. 2023). With its own cover S/O
     moves by -0.22+-0.05, C/O by +0.17 and O/H by +0.25 sigma. The spots typical of its
     spectral type are not resolved (3 effective rows). No cover improves the best chi-square by more than 2.
