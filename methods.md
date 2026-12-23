@@ -270,19 +270,17 @@ Detail: `extensive_methods.md`.
 | Guillot log10 gamma | -3 to log10 2 | Allows mild inversions |
 | Guillot Tint | 100-700 K | The WASP-39b fit is flat below 250 K; top from Thorngren et al. 2019 |
 | Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
-| Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | Every planet |
+| Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | Every planet. WASP-96b presses the slope limit; the next full rerun uses 12 |
 | Mie cloud | log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5 | Fits with MIRI |
 | Offsets | +-600 ppm per group, integrated out | Measured JWST offsets reach 282-482 ppm |
 | Mass | Normal in the mass, the most precise published value and its error, cut at zero | Sets the gravity of the chemistry and of the spectrum |
 
-- The four Guillot numbers, each with a uniform prior, are the whole sampled temperature profile. The temperature at
-  1 bar is not sampled.
+- The sampled temperature profile is the four Guillot numbers, each with a uniform prior.
 - The chemistry is VULCAN 3 with the 2025 SNCHO network, from 100 bar to 1e-8 bar.
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar, with correlated-k opacity.
 - The model is one column at the terminator, with the star at 83 deg from the zenith and no day-night factor
   (`f_diurnal` 1), for every planet (decided by the maintainer), the terminator convention of
   Tsai et al. 2023 for WASP-39b.
-- The model has no H-.
 - The sampler is nautilus with 1000 live points. A final run stops at 3000 effective samples.
 - Chemistry solves start warm. Each run ends with a cold check: a full batch of posterior rows is solved again
   from a cold start, and the run fails when the mean of the metallicity, C/O, Kzz or S/O shifts by more than

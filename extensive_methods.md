@@ -1349,6 +1349,11 @@ Every planet is fitted with the same model. Its parameters and priors are:
    grid floor of Welbanks et al. 2024. The reasons for 100 K are under "The Tint floor" below.
 9. **Radius at 1 mbar:** +-20 %, as in Ahrer et al. 2026.
 10. **Power-law cloud** (every planet): log10 kappa from -7 to 1 at 3.5 um, slope 0-6.
+    - Only WASP-96b's posterior presses the limit of 6. A limit of 12 moves its O/H by +0.29 +- 0.06 and its S/O by -0.25 +- 0.05
+      sigma, and Tirr by -0.25; C/O and Kzz move by under 0.1 [M, by reweighting, on its old NIRISS spectrum; `notes.md` "Pile-up at
+      the cloud-slope limit of 6"].
+    - Decided by the maintainer: 6 stays the limit for this survey, also in the single-planet reruns, so all planets share one
+      prior. The next full rerun uses 12.
 11. **Mie cloud** (fits with MIRI): log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5.
 12. **Offsets:** +-600 ppm per group, integrated out. Measured JWST offsets reach 282-482 ppm.
 13. **Mass:** sampled, with a normal prior at the published value and error (`methods.md`).
@@ -1791,6 +1796,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
   is a limit on WASP-15b (below 3.3 x solar, 95 %) and WASP-166b (below 0.43), and unconstrained on TOI-1130b.
 - Kzz is constant with height. A profile that varies with pressure is not tested.
 - WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots").
+- WASP-96b's cloud slope presses its prior limit of 6: up to 12, O/H moves by +0.29 and S/O by -0.25 sigma (prior 10 above).
 - The HD 189733b H2S band can shift by -20 ppm at typical spot coverage [E]. The paper names the planets whose
   papers never tested for unocculted spots ("Starspots").
 - A free offset per group absorbs a constant difference between modes only.

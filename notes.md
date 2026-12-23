@@ -682,7 +682,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   HAT-P-26b, TOI-1130b, WASP-166b, WASP-39b (older run), and the unfinished HD 209458b and GJ 3470b [M,
   `records/retrieval_method_checks/reweighting/`]. WASP-96b: O/H +0.29, S/O -0.25. Unfinished HAT-P-1b: S/O +0.26, C/O +0.17;
   NGTS-2b: S/O +0.19, C/O +0.17; HAT-P-30b: not resolved (10 effective rows). ln B is -0.7 to +0.9, so no run prefers the
-  wider prior. Verdict: only WASP-96b's rerun is a question; state about 0.2 sigma on the G395H-only planets.
+  wider prior. Verdict: state WASP-96b's shifts, and about 0.2 sigma on the G395H-only planets.
+  - WASP-96b's shifts checked against the saved output [M, `wasp96b_all_nautilus_cloud_spots.json`, 259 effective rows]: O/H +0.288+-0.060,
+    S/O -0.245+-0.047, Tirr -0.251+-0.039, C/O -0.083+-0.043, Kzz -0.041+-0.028. They are on its old NIRISS spectrum: check the pile-up again when
+    the new spectrum's correction is made.
+  - Decided by the maintainer: the limit stays 6 now, with no rerun of WASP-96b for it, and is 12 in the next full rerun. The single-planet
+    reruns keep 6, to match the finished planets [I].
 - **TOI-1130b's pile-ups at the prior edges: not an error, too little signal.** O/H piles up at the 300 x solar ceiling
   (weight above 150 x is 3.3 times the prior's), C/O at the 0.025 floor (below 0.1: 3.2 times), and S/O and Kzz are nearly flat
   [M, `records/retrieval_method_checks/reweighting/`, `toi1130b_fakes.py`; the run's saved rows, reweighted].
