@@ -688,28 +688,15 @@ def low_error_integrations(topdir: Path, det: str) -> list[int]:
     return sorted(low)
 
 
-def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fit: dict, step_sizes: list) -> Path:
-    """Write the Stage 5 control files of one detector into ecf/<det>/s5_<tag>/ and return that folder.
+def removed_ranges(s: dict, topdir: Path, t: np.ndarray) -> tuple[list[list[int]], np.ndarray]:
+    """Return the integration ranges [first, last + 1] left out of every fit of a detector, and the mask of the others.
 
-    fit holds the orbit block of the parameter file (orbit_ptype, t0_rel, inc_value, a_value and their bounds),
-    time_offset, rp_start and rp_ptype, and `ramp`: None, or the start of the exponential ramp's rate r1
-    (RAMP_RATE_START in white light, the white-light median in the channels); r0 and r1 are free in every fit.
-    step_sizes are the start values of the flux step of each tilt event in targets.toml: each event is one step
-    at its first integration, and its integrations are removed. The start trim (`start_trim_s`, elapsed time from
-    the first integration), the spot-crossing windows (`spot_windows`, BMJD_TDB) and the integrations a paper
-    removed for another reason (`removed_integrations`) are removed too, and so is any integration with a
-    near-zero error (`low_error_integrations`).
+    They are the integrations of each tilt event, the start trim (`start_trim_s`, elapsed time from the first
+    integration), the spot-crossing windows (`spot_windows`, BMJD_TDB), the integrations a paper removed for another
+    reason (`removed_integrations`) and any integration with a near-zero error (`low_error_integrations`).
     """
-    import h5py
-
     det = s["detector"]
-    ecf_dir = topdir / "ecf" / det / f"s5_{tag}"
-    ecf_dir.mkdir(parents=True, exist_ok=True)
     events = s["tilt_events"]
-    if len(step_sizes) != len(events):
-        raise ValueError(f"{det}: {len(step_sizes)} step sizes for {len(events)} tilt events in targets.toml")
-    with h5py.File(lc_file(topdir, det, variant), "r") as f:
-        t = np.asarray(f["time"][:], dtype=np.float64)
     clips = [[e["first_integration"], e["first_integration"] + e["n_removed"]] for e in events]
     n_trim = int(np.count_nonzero(t - t[0] < s["start_trim_s"] / SECONDS_PER_DAY))
     if s["start_trim_s"] > 0:
@@ -722,9 +709,7 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
         clips.append([int(inside[0]), int(inside[-1]) + 1])
     low = low_error_integrations(topdir, det)
     if low:
-        print(
-            f"{det} {tag}: removed integrations {low}, error under {LOW_ERROR_FRAC} of the channel median", flush=True
-        )
+        print(f"{det}: removed integrations {low}, error under {LOW_ERROR_FRAC} of the channel median", flush=True)
     clips += [[i, i + 1] for i in low]
     beyond = [c for c in clips if c[1] > t.size]
     if beyond:
@@ -737,13 +722,37 @@ def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fi
         kept[a:b] = False
     if not kept.any():
         raise ValueError(f"{det}: the trims, tilt events and windows of targets.toml remove every integration")
-    first_kept = int(np.argmax(kept))  # Eureka!'s step time counts from here (StepModel, after manual_clip)
+    first_kept = int(np.argmax(kept))
     early = [e for e in events if e["first_integration"] < first_kept]
     if early:
         raise ValueError(
             f"{det}: tilt events {early} start before the first kept integration {first_kept}, so all the "
             "data fitted lie after the step; drop the event or the trim"
         )
+    return clips, kept
+
+
+def render_s5(s: dict, topdir: Path, variant: str, tag: str, skip: list[int], fit: dict, step_sizes: list) -> Path:
+    """Write the Stage 5 control files of one detector into ecf/<det>/s5_<tag>/ and return that folder.
+
+    fit holds the orbit block of the parameter file (orbit_ptype, t0_rel, inc_value, a_value and their bounds),
+    time_offset, rp_start and rp_ptype, and `ramp`: None, or the start of the exponential ramp's rate r1
+    (RAMP_RATE_START in white light, the white-light median in the channels); r0 and r1 are free in every fit.
+    step_sizes are the start values of the flux step of each tilt event in targets.toml: each event is one step
+    at its first integration, and its integrations are removed, with those `removed_ranges` lists.
+    """
+    import h5py
+
+    det = s["detector"]
+    ecf_dir = topdir / "ecf" / det / f"s5_{tag}"
+    ecf_dir.mkdir(parents=True, exist_ok=True)
+    events = s["tilt_events"]
+    if len(step_sizes) != len(events):
+        raise ValueError(f"{det}: {len(step_sizes)} step sizes for {len(events)} tilt events in targets.toml")
+    with h5py.File(lc_file(topdir, det, variant), "r") as f:
+        t = np.asarray(f["time"][:], dtype=np.float64)
+    clips, kept = removed_ranges(s, topdir, t)
+    first_kept = int(np.argmax(kept))  # Eureka!'s step time counts from here (StepModel, after manual_clip)
     ramp = fit["ramp"]
     funcs = ["batman_tr", "polynomial"] + (["expramp"] if ramp else []) + (["step"] if events else [])
     values = dict(
@@ -800,6 +809,11 @@ def check_baseline(s: dict, o: dict) -> None:
             f"{s['target']} {s['detector']}: orbit.json ramp rate r1 = {b['r1']} is not inside "
             f"({RAMP_RATE_MIN}, {RAMP_RATE_MAX}) per day; rerun white_fit.py"
         )
+
+
+def needs_sampler(s: dict) -> bool:
+    """Return whether a detector's published bins need Stage 5's sampler; least_squares_fit.py holds no ramp."""
+    return bool(s["ramp"])
 
 
 def channel_fit(s: dict, orbit: dict) -> dict:
@@ -882,12 +896,19 @@ def chain_over_tau(samples_file: str, nwalkers: int, nkept: int, gated: tuple[st
 def run_s5(target: str, variant: str) -> None:
     """Fit every spectroscopic channel of every detector, one process per CPU, channels dealt round-robin.
 
-    The published grid is fitted only for the detectors that are compared with it.
+    The published grid is fitted only for the compared detectors with an exponential ramp: compare.py fits the
+    others by least squares (least_squares_fit.py).
     """
     require_repaired_eureka()  # before any control file is written; each chunk checks again
     topdir = topdir_of(target)
     orbit = json.loads((topdir / "orbit.json").read_text())
-    dets = [d for d in detectors(target) if variant == "sci" or not load_settings(target, d)["not_compared"]]
+    dets = detectors(target)
+    if variant == "pub":
+        settings = {d: load_settings(target, d) for d in dets}
+        dets = [d for d, s in settings.items() if needs_sampler(s) and not s["not_compared"]]
+        if not dets:
+            print(f"{target}: no exponential ramp, so compare.py fits the published bins by least squares", flush=True)
+            return
     old = [str(topdir / det / f"Stage5_{variant}") for det in dets if (topdir / det / f"Stage5_{variant}").exists()]
     if old:
         raise FileExistsError(f"earlier Stage 5 output {old} would mix with this run's; move it aside first")

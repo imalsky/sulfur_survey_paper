@@ -226,18 +226,15 @@ def test_the_chain_floor_gates_the_depth_and_orbit_only(tmp_path):
     out = read_and_check("r0", ["rp", "c0", "c1", "scatter_mult", "r0", "r1"], fixed=True)
     assert (out["slowest_gated"], out["slowest_ungated"]) == ("rp", "r0")
 
-    # channels: the ramp of channel 3 is slow and recorded in the bar; a slow Rp/R* stops the bar
+    # channels: the ramp of channel 3 is slow and recorded in the report; a slow Rp/R* stops the bar
     n = 6
     lo = 3.0 + 0.02 * np.arange(n)
     err = np.full(n, 2e-4)
-    pd.DataFrame(
-        {"wave_low": lo, "wave_hig": lo + 0.02, "rp/rs": np.full(n, 0.1), "rp/rs_err_low": err, "rp/rs_err_hih": err}
-    ).to_csv(tmp_path / "pub.csv")
     (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
     fake_stage5(tmp_path, "pub", np.full(n, 0.1) + 1e-5 * rng.standard_normal(n), err, lo, lo + 0.02, rng)
     ch3 = next((tmp_path / "nrs1" / "Stage5_pub").rglob("S5_emcee_samples_ch03.h5"))
     write(ch3, "r0", ["rp", "c0", "c1", "r0", "r1"])
-    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+    g = compare.chain_report(compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT))
     assert g["slowest_ungated"] == "r0 (channel 3)"
     every = {r["ch"]: r for r in g["chain_over_tau_per_channel"]}
     assert sorted(every) == list(range(n))
@@ -247,9 +244,9 @@ def test_the_chain_floor_gates_the_depth_and_orbit_only(tmp_path):
     # the science grid, not compared with a paper, reports its chains too
     fake_stage5(tmp_path, "sci", np.full(n, 0.1), err, lo, lo + 0.02, rng)
     write(next((tmp_path / "nrs1" / "Stage5_sci").rglob("S5_emcee_samples_ch02.h5")), "r1", ["rp", "c0", "r0", "r1"])
-    report = compare.write_science("T", tmp_path, "nrs1", "G395H", 50, KEPT)[1]
+    report = compare.chain_report(compare.fitted_rp(tmp_path, "nrs1", "sci", 50, KEPT))
     assert report["slowest_ungated"] == "r1 (channel 2)"
     assert len(report["chain_over_tau_per_channel"]) == n
     write(ch3, "rp", ["rp", "c0", "c1", "r0", "r1"])
     with pytest.raises(ValueError, match=r"channels \[3\] are under 20 autocorrelation times of \['rp'\]"):
-        compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+        compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT)

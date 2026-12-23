@@ -67,7 +67,7 @@ was made (a script beside the table or log it wrote).
 
 | Path | What it is |
 | --- | --- |
-| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `soss_stage123.py` and `soss_to_specdata.py` (NIRISS SOSS Stages 1-3 in exoTEDRF, converted to Eureka! Stage 3 runs), `prefetch_ld.py` (the host's limb-darkening model), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `miri_sky.py` (the sky left under the MIRI trace, subtracted in Stage 3), `nircam_rows.py` (the row-by-row noise of NIRCam, subtracted in Stage 3), `extra_errors.py` (the NIRCam column and MIRI sky errors, written to `*_total_err.csv`), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
+| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `soss_stage123.py` and `soss_to_specdata.py` (NIRISS SOSS Stages 1-3 in exoTEDRF, converted to Eureka! Stage 3 runs), `prefetch_ld.py` (the host's limb-darkening model), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `least_squares_fit.py` (its fits of the published bins on a detector with no ramp, and the check of the sampled spectrum), `miri_sky.py` (the sky left under the MIRI trace, subtracted in Stage 3), `nircam_rows.py` (the row-by-row noise of NIRCam, subtracted in Stage 3), `extra_errors.py` (the NIRCam column and MIRI sky errors, written to `*_total_err.csv`), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
 | `code/retrieval_spec_builder/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval), with `tests/` (pytest, run from this folder with the workspace `.venv`) |
 | `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
@@ -142,7 +142,7 @@ Logs, saved control files and JSON results written before this layout name the o
   `pass_bar_excluded_um` lists the published bins the pass bar may then lack.
 - Constants at the top: `reduce.py` (bin coverage, chain floor, static-flag rows, tilt step prior,
   limb-darkening grid); `ld_repairs.py` (limb-darkening row distance, the model's interval edge);
-  `white_fit.py` (seed, screen limits and window, prior-edge check); `compare.py` (pass bar);
+  `white_fit.py` (seed, screen limits and window, prior-edge check); `compare.py` (pass bar, agreement of the two kinds of fit);
   `query_mast.py` (parallel downloads, stall limit, smallest science file).
 - `queue.sh` top: `TARGETS` (order), `LANES`, `DL_CPUS`, `DL_AHEAD`, `MIN_FREE_GB` (a lane's floor) and
   `MIN_DL_FREE_GB`, retries, the CRDS cache and context. CPU steps wait while the unit `UV_UNIT` is active.

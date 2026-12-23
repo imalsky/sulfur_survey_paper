@@ -941,7 +941,8 @@ measured; the HAT-P-30b file has 10).
     [M, `code/reduction_pipeline/reduce.py` `CHAIN_GATED`].
   - Where the floor stops a visit: a white-light fit under 20 stops the visit in `white_fit.py`; a channel of the
     science grid under 20 stops that detector's spectrum before it is written, so before the pass bar; a channel
-    of the published grid under 20 stops the pass bar.
+    of the published grid under 20 stops the pass bar, on the detectors whose published bins are sampled ("Accepting a
+    spectrum").
   - The ramp (r0, r1), baseline (c0, c1), tilt-step and error-multiplier chains are reported, not held to 20:
     every parameter's length is written to `orbit.json` (`per_parameter`) and to `compare.json` per channel
     (`chain_over_tau_per_channel`, for each compared group and for each detector of the science grid under
@@ -1236,8 +1237,15 @@ measured; the HAT-P-30b file has 10).
   `compare.py`]:
   - sigma is the quadrature sum of both errors, and the error ratio is the median of ours over published;
   - the offset is one weighted constant per detector;
-  - Stages 4-5 run a second time on the published spectrum's own bin edges, and a bin less than half covered is
+  - Stage 4 runs a second time on the published spectrum's own bin edges, and a bin less than half covered is
     dropped;
+  - those bins are fitted by least squares, with Stage 5's own orbit, limb darkening, line in time and tilt steps
+    (`least_squares_fit.py`; decided). They only check a spectrum and never enter a fit. A detector with an exponential ramp keeps
+    the sampler: the ramp trades with the depth, and the best fit then differs from the median of the samples by up to 1.35 errors on MIRI;
+  - the science bins are always sampled. Without a ramp they are also fitted by least squares, and a spectrum is refused when
+    a channel differs by more than 0.25 of its error, its error by more than 10 %, or the slope of the differences by more than
+    0.25 of the slope's own error (`check_science_fit`). The published bins no longer pass through the sampler, so this is what catches a
+    fault of the sampler alone;
   - a failed group makes `compare.py` exit non-zero, so the visit is marked failed.
 - Every choice made for one visit either follows that visit's paper, has a traced cause, or fixes a clear error in the published record that is
   the source of a disagreement (decided).
@@ -2175,10 +2183,10 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Integrations with a near-zero error | removed from the white fit and both grids: any integration whose Stage 4 error, in any channel or the white light, is under `LOW_ERROR_FRAC` = 0.5 of that channel's median over time (`reduce.py` `low_error_integrations`); more than `MAX_LOW_ERROR_INTEGRATIONS` = 3 stop the visit; listed in `orbit.json`. A whole-frame jump that leaves one group gives a near-zero error and, in Eureka! 1.4, an enormous weight: WASP-107b SOSS integration 443. Every other integration of every visit on disk is at least 0.908 of its channel's median (`notes.md` "SOSS pass-bar trace: WASP-107b") | ours (measured) |
 | Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |
 | t0 start | catalogue ephemeris; TOI-1130b from its MAST x1dints (2460543.0656 BJD_TDB; `ephem_check/`), because the catalogue ephemeris misses this visit by 44 h | C |
-| Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chains of Rp/R*, t0, a/R* and i (Rp/R* alone on a fixed orbit) at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: 22-92 for white-light fits, at least 20.6 for channels). `compare.py` applies the floor to the Rp/R* chain of every channel of both grids. Ramp, baseline, step and error-multiplier chains are recorded per parameter in `orbit.json` and `compare.json`, not gated (`reduce.py` `CHAIN_GATED`); any chain with no finite positive autocorrelation time stops the fit | C |
+| Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chains of Rp/R*, t0, a/R* and i (Rp/R* alone on a fixed orbit) at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: 22-92 for white-light fits, at least 20.6 for channels). `compare.py` applies the floor to the Rp/R* chain of every sampled channel. Ramp, baseline, step and error-multiplier chains are recorded per parameter in `orbit.json` and `compare.json`, not gated (`reduce.py` `CHAIN_GATED`); any chain with no finite positive autocorrelation time stops the fit | C |
 | Bins, G395H | the HAT-P-30b published R100 edges (30 NRS1, 31 NRS2) for every planet; the last NRS2 bin is dropped by the coverage rule | M |
 | Bins, G395M | constant R = 100 (edge ratio 201/199) from 2.88 um: 58 bins to 5.144 um | M (R = 100), C (range) |
-| Pass-bar grid | Stage 4-5 run a second time on the published spectrum's own bin edges; bins less than half covered are dropped | C (exact bin match) |
+| Pass-bar grid | Stage 4 runs a second time on the published spectrum's own bin edges; bins less than half covered are dropped; the bins are fitted by least squares, or by the sampler on a detector with a ramp ("Accepting a spectrum") | C (exact bin match) |
 | Pass bar | per detector after one weighted constant depth offset: median abs(diff)/sigma < 0.5, under 5 % of bins beyond 2 sigma, median error ratio (ours/published) in [0.7, 1.4]; sigma = quadrature sum of both errors; the weighted straight-line slope of the residual against wavelength within 3 of its error, that error being the fit's error times sqrt(chi-square per degree of freedom about the line) (numpy `polyfit(cov=True)`), since the two reductions share photons and the quadrature errors overstate the scatter (chi-square per degree of freedom 0.02-0.40 on the ten visits). Fewer than 4 compared bins, a non-finite depth, a non-positive error or a zero scatter is refused. A failed group makes compare.py exit non-zero, so the target is marked failed, not done. A detector with a `not_compared` reason in `targets.toml` gets no published-grid Stage 4-5, is written and not judged, and the spec builder refuses its file (TOI-1130b SOSS order 2 and WASP-107b G395H NRS2); a target needs one compared detector | M |
 | Stage 5 parallel | channels dealt round-robin to 32 single-CPU processes on the lane's CPUs, each a Eureka! run with `skip_channels`, numpy seed 1000 + process | C |
 | Clean-up | uncal, Stage 1 and Stage 2 output deleted once Stage 3 of every detector succeeded | M |

@@ -408,6 +408,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Reduction: comparison with published spectra
 
+- **Published bins by least squares.** Decided by the maintainer: the bins that only check a spectrum are fitted by least squares instead of the sampler, on every detector without an exponential ramp. Worked; in the driver
+  (`least_squares_fit.py`). It saves about 1,000 of 1,109 CPU-hours of a full rerun, about 16 hours on 80 threads [E]. Record: `records/reduction_checks/quick_pass_bar/`, `table.log`.
+  - Against the sampled fits on disk [M]: no channel of the 41 science spectra without a ramp moves by more than 0.09 of its error, nor of the 39 published ones by more than 0.19; error ratios 0.977-1.039 and 0.974-1.069. The slope of the
+    differences is at most 0.10 and 0.12 of its own error. All 45 comparisons of the 33 visits keep each of their four checks, and the science files are byte-identical. An outside review recomputed the same.
+  - With a ramp it does not work: leaving the ramp out moves channels by up to 5 errors, and fitting it by least squares still differs by up to 1.35 errors on MIRI [M]. So the MIRI visits and both HD 189733b NIRCam visits keep the sampler.
+  - What the change loses: the published bins no longer test the sampler. The review tilted the sampled radii by +-0.15 of an error across the band, which failed the old check on three detectors and passed the new one, with no single channel over the
+    limit. The science spectrum is therefore also tested for a slope against its least-squares fits, which refuses that case.
 - **NIRISS SOSS with Eureka! 1.4 alone (pilot on WASP-39b and WASP-96b).** Two of seven comparisons pass clear of
   the bar, five sit within chain noise of it or fail, and WASP-96b order 1 is 163 +- 32 ppm too deep past 1.7 um
   for a reason not found [M]. Eureka! 1.4 has no group-level 1/f correction for SOSS, no scaled background model

@@ -4,13 +4,16 @@ usage: compare.py TARGET
 
 Science spectra (Stage 5 on the science grid) go to TARGET/spectrum/<mode>_<DET>_R100.csv in the vulcan-retrieval
 survey format. The pass bar uses the second Stage 4-5 pass on the published bin edges, so every compared bin is the
-same wavelength range in both spectra; only bins inside the mode's `fit_band_um` (targets.toml) are compared (the
-criteria are in `group_bar`). A published bin inside the fit band that the visit's mask (`masked_wavelengths_um`)
-left without a fit is refused, unless the visit's `pass_bar_excluded_um` lists it with a source. A detector with a
-`not_compared` reason (targets.toml) has its science spectrum written and no published grid or pass bar; compare.json
-lists it with the reason and its file, which the spec builder refuses, and a target must have at least one compared
-detector. Writes TARGET/compare.json and TARGET/compare.png, then exits non-zero if any group fails. compare.json
-records the Stage 1-3 revision of the spectra, which the retrieval spec builder checks against the driver's.
+same wavelength range in both spectra. Those bins are fitted here by least squares (least_squares_fit.py), or by Stage
+5's sampler on a detector with an exponential ramp; without a ramp the science bins are fitted both ways, and a
+sampled spectrum that disagrees with its best fit is refused (`check_science_fit`). Only bins inside the mode's
+`fit_band_um` (targets.toml) are compared (the criteria are in `group_bar`). A published bin inside the fit band that
+the visit's mask (`masked_wavelengths_um`) left without a fit is refused, unless the visit's `pass_bar_excluded_um`
+lists it with a source. A detector with a `not_compared` reason (targets.toml) has its science spectrum written and no
+published grid or pass bar; compare.json lists it with the reason and its file, which the spec builder refuses, and a
+target must have at least one compared detector. Writes TARGET/compare.json and TARGET/compare.png, then exits
+non-zero if any group fails. compare.json records the Stage 1-3 revision of the spectra, which the retrieval spec
+builder checks against the driver's.
 """
 
 import glob
@@ -22,8 +25,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/scientific-plotting"))
-from sciplot import INK, MS, RED, legend, panels
-
+from least_squares_fit import fit_channels
 from reduce import (
     CHAIN_GATED,
     MIN_CHAIN_OVER_TAU,
@@ -33,14 +35,16 @@ from reduce import (
     STAGE3_COMPLETE,
     chain_over_tau,
     check_baseline,
-    revision_of,
     detectors,
     in_fit_band,
     lc_file,
     load_settings,
+    needs_sampler,
     newest_dir,
+    revision_of,
     topdir_of,
 )
+from sciplot import INK, MS, RED, legend, panels
 from white_fit import PRIOR_EDGE_FRAC
 
 PPM = 1e6
@@ -50,6 +54,12 @@ ERROR_RATIO_RANGE = (0.7, 1.4)
 SLOPE_SIGMA_LIMIT = 3.0  # in the slope's error scaled by the scatter about the line
 MIN_BINS_FOR_SLOPE = 4  # fewer leave under two degrees of freedom for the scatter about a line
 EDGE_TOL_UM = 1e-5
+# Sampled against least-squares science fits (notes.md "Published bins by least squares"): on the 41 detectors with no
+# ramp a channel differs by at most 0.09 of its error, the spectrum's slope by at most 0.10 of its own, and the errors
+# by a factor of 0.977-1.039 (least squares over sampled), so a difference past these is a failed fit.
+MAX_FIT_SHIFT_SIGMA = 0.25
+MAX_FIT_SLOPE_SIGMA = 0.25
+FIT_ERROR_RATIO_RANGE = (0.9, 1.1)
 
 
 def fitted_rp(topdir, det: str, variant: str, nwalkers: int, nkept: int) -> pd.DataFrame:
@@ -116,9 +126,46 @@ def chain_report(fits: pd.DataFrame) -> dict[str, object]:
     }
 
 
-def write_science(target: str, topdir, det: str, mode: str, nwalkers: int, nkept: int) -> tuple[str, dict[str, object]]:
-    """Write one detector's science spectrum; return its file name and its chain report."""
-    f = fitted_rp(topdir, det, "sci", nwalkers, nkept)
+def check_science_fit(det: str, sampled: pd.DataFrame, best: pd.DataFrame) -> dict[str, float]:
+    """Refuse a sampled science spectrum that disagrees with the least-squares fits; return the largest differences.
+
+    Each channel is checked on its own, and then the slope of the differences with wavelength: small errors that grow
+    along the spectrum add up to a slope no single channel shows.
+    """
+    err = (0.5 * (sampled["err_lo"] + sampled["err_hi"])).to_numpy()
+    shift = (sampled["rp"] - best["rp"]).to_numpy() / err
+    ratio = best["err_lo"].to_numpy() / err
+    lo, hi = FIT_ERROR_RATIO_RANGE
+    agree = (np.abs(shift) <= MAX_FIT_SHIFT_SIGMA) & (ratio >= lo) & (ratio <= hi)
+    if not agree.all():  # NaN compares false, so it is refused too
+        bad = [
+            f"{c} ({s:+.2f}, {r:.2f})"
+            for c, s, r in zip(sampled["ch"], shift, ratio)
+            if not (abs(s) <= MAX_FIT_SHIFT_SIGMA and lo <= r <= hi)
+        ]
+        raise ValueError(
+            f"{det} sci: the sampled fits of channels {bad} (shift in errors, error ratio) differ from the "
+            f"least-squares fits by more than {MAX_FIT_SHIFT_SIGMA} error or outside {FIT_ERROR_RATIO_RANGE}; look at "
+            "those light curves and chains before using the spectrum"
+        )
+    wave = 0.5 * (best["wave_low"] + best["wave_hig"]).to_numpy()
+    x = (wave - np.average(wave, weights=err**-2)) / err
+    slope = float(x @ shift / np.sqrt(x @ x))  # weighted straight-line slope over its quoted error
+    if not abs(slope) <= MAX_FIT_SLOPE_SIGMA:
+        raise ValueError(
+            f"{det} sci: the sampled spectrum tilts against its least-squares fits by {slope:+.2f} of the slope's own "
+            f"error, more than {MAX_FIT_SLOPE_SIGMA}; look for a Stage 5 setting or chain that changes with wavelength"
+        )
+    return {
+        "largest_shift_sigma": float(np.max(np.abs(shift))),
+        "slope_sigma": slope,
+        "error_ratio_min": float(ratio.min()),
+        "error_ratio_max": float(ratio.max()),
+    }
+
+
+def write_science(topdir, det: str, mode: str, f: pd.DataFrame) -> str:
+    """Write one detector's science spectrum from its fits; return the file name."""
     t = pd.DataFrame(
         {
             "wave": 0.5 * (f["wave_low"] + f["wave_hig"]),
@@ -132,11 +179,11 @@ def write_science(target: str, topdir, det: str, mode: str, nwalkers: int, nkept
     (topdir / "spectrum").mkdir(exist_ok=True)
     name = f"{mode}_{det.upper()}_R100.csv"
     t.to_csv(topdir / "spectrum" / name)
-    return name, chain_report(f)
+    return name
 
 
-def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int, band: list[float]) -> dict:
-    """Compute the pass bar of one detector on the bins inside the mode's fit band (`fit_band_um`).
+def group_bar(ours: pd.DataFrame, det: str, pub_file: str, band: list[float]) -> dict:
+    """Compute the pass bar of one detector's fits on the bins inside the mode's fit band (`fit_band_um`).
 
     One constant depth offset (weighted mean of ours - published, weights 1/sigma^2) is removed first, with
     sigma = sqrt(our error^2 + published error^2) and resid = (ours - offset - published) / sigma. The group passes
@@ -147,7 +194,6 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int, band: 
     difference. It is a screen: it assumes the errors of the difference are sigma times one common factor, and a
     difference that is correlated between neighbouring bins makes it too small.
     """
-    ours = fitted_rp(topdir, det, "pub", nwalkers, nkept)
     ours = ours[in_fit_band(band, ours["wave_low"].to_numpy(), ours["wave_hig"].to_numpy())].reset_index(drop=True)
     pub = pd.read_csv(pub_file)
     idx = []
@@ -228,9 +274,9 @@ def group_bar(topdir, det: str, pub_file: str, nwalkers: int, nkept: int, band: 
         "slope_over_scaled_err": slope_over_err,
         "chi2_per_dof_about_line": chi2_per_dof,
         "median_scatter_mult": float(np.median(ours["scatter_mult"])),
-        **chain_report(ours),
         "checks": checks,
         "pass": bool(all(checks.values())),
+        "_fits": ours,
         "_plot": (wave, d_pub, e_pub, d_ours - offset, e_ours, resid),
     }
 
@@ -318,6 +364,7 @@ def main() -> None:
         check_baseline(settings[det], orbit[det])
         check_white_sampler(settings[det], orbit_record.get("sampler"), det)
     science_chains: dict[str, dict[str, object]] = {}
+    against_best_fit: dict[str, dict[str, float]] = {}
     out = {
         "target": target,
         "criterion": "per group after one constant offset: median |resid| < 0.5, fraction "
@@ -330,11 +377,16 @@ def main() -> None:
         "groups": {},
         "science_files": [],
         "science_chains": science_chains,
+        "science_against_least_squares": against_best_fit,
         "not_compared": {},
     }
     for det, s in settings.items():
         nkept = s["nsteps"] - s["nburn"]
-        name, science_chains[det] = write_science(target, topdir, det, s["mode"], s["nwalkers"], nkept)
+        fits = fitted_rp(topdir, det, "sci", s["nwalkers"], nkept)
+        if not needs_sampler(s):
+            against_best_fit[det] = check_science_fit(det, fits, fit_channels(s, topdir, "sci", orbit_record))
+        name = write_science(topdir, det, s["mode"], fits)
+        science_chains[det] = chain_report(fits)
         out["science_files"].append(name)
         if s["not_compared"]:
             out["not_compared"][det] = {"reason": s["not_compared"], "science_file": name}
@@ -342,7 +394,15 @@ def main() -> None:
     axes = np.asarray(axes).reshape(2, len(compared))
     for col, det in enumerate(compared):
         s = settings[det]
-        g = group_bar(topdir, det, s["pub_file"], s["nwalkers"], s["nsteps"] - s["nburn"], s["fit_band_um"])
+        sampled = needs_sampler(s)
+        if sampled:
+            fits = fitted_rp(topdir, det, "pub", s["nwalkers"], s["nsteps"] - s["nburn"])
+        else:
+            fits = fit_channels(s, topdir, "pub", orbit_record)
+        g = group_bar(fits, det, s["pub_file"], s["fit_band_um"])
+        g["published_bins_fit"] = "sampled" if sampled else "least squares"
+        in_band = g.pop("_fits")
+        g.update(chain_report(in_band) if sampled else {})
         check_masked_bins(target, s, g["published_bins_not_compared_um"])
         wave, d_pub, e_pub, d_ours, e_ours, resid = g.pop("_plot")
         out["groups"][det] = dict(g, published=s["pub_label"], published_file=os.path.relpath(s["pub_file"], PAPER))
@@ -394,9 +454,7 @@ def main() -> None:
                     "slope_ppm_per_um",
                     "slope_err_scaled_ppm_per_um",
                     "slope_over_scaled_err",
-                    "shortest_chain_over_tau",
-                    "slowest_ungated",
-                    "shortest_ungated_chain_over_tau",
+                    "published_bins_fit",
                     "pass",
                 )
             },

@@ -138,8 +138,9 @@ def test_the_fit_band_cuts_both_grids_and_the_pass_bar(tmp_path):
     (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
     depth = 0.146**2 + 0.3 * 2 * 0.146 * err * rng.standard_normal(28)
     fake_stage5(tmp_path, "pub", np.sqrt(depth), err, lo, hi, rng)
-    assert compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])["pass"] is False
-    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, band)
+    fits = compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT)
+    assert compare.group_bar(fits, "nrs1", str(tmp_path / "pub.csv"), [])["pass"] is False
+    g = compare.group_bar(fits, "nrs1", str(tmp_path / "pub.csv"), band)
     assert g["pass"] is True
     assert g["n_bins"] == 20
     assert g["published_bins_not_compared_um"] == [[float(a), float(b)] for a, b in zip(lo[20:], hi[20:])]

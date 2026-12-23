@@ -8,7 +8,13 @@ import numpy as np
 import pandas as pd
 import pytest
 import reduce
-from driver_helpers import KEPT, REVISION, fake_stage5, write_chain
+from driver_helpers import KEPT, REVISION, fake_stage5, settings, write_chain
+
+
+def bar(tmp_path) -> dict:
+    """Return the pass bar of the fake sampled fits on the published bins."""
+    fits = compare.fitted_rp(tmp_path, "nrs1", "pub", 50, KEPT)
+    return compare.group_bar(fits, "nrs1", str(tmp_path / "pub.csv"), [])
 
 
 @pytest.mark.parametrize(
@@ -30,7 +36,7 @@ def test_pass_bar(tmp_path, offset_ppm, scatter_sigma, error_scale, passes):
     (tmp_path / "nrs1").mkdir()
     (tmp_path / "orbit.json").write_text(json.dumps({"detectors": {}}))
     fake_stage5(tmp_path, "pub", np.sqrt(depth), error_scale * err_pub, lo, hi, rng)
-    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+    g = bar(tmp_path)
     assert g["pass"] is passes
     assert g["offset_ppm"] == pytest.approx(offset_ppm, abs=10.0)
     assert g["median_error_ratio_ours_over_published"] == pytest.approx(
@@ -68,7 +74,7 @@ def bar_on_pattern(tmp_path, resid_sigma, err_low=2e-4, err_high=2e-4, ours_err=
         lo + 0.02,
         np.random.default_rng(4),
     )
-    return compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+    return bar(tmp_path)
 
 
 @pytest.mark.parametrize(
@@ -122,7 +128,7 @@ def slope_case(tmp_path, n: int, slope_ppm_per_um: float, scatter_sigma: float, 
 def test_pass_bar_slope(tmp_path, slope_ppm_per_um, passes):
     """A slope of the difference of either sign fails the bar when the other three checks see nothing."""
     wave, diff = slope_case(tmp_path, 60, slope_ppm_per_um, 0.3)
-    g = compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+    g = bar(tmp_path)
     assert g["pass"] is passes
     assert g["checks"]["slope_within_3_scaled_errors"] is passes
     assert all(ok for name, ok in g["checks"].items() if name != "slope_within_3_scaled_errors")
@@ -147,7 +153,7 @@ def test_pass_bar_refuses_what_it_cannot_judge(tmp_path, n, scatter_sigma, err_p
     """Too few bins, a difference with no scatter and an error that is zero or infinite are refused."""
     slope_case(tmp_path, n, 0.0, scatter_sigma, err_pub)
     with pytest.raises(ValueError, match=message):
-        compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+        bar(tmp_path)
 
 
 def test_compare_refuses_a_short_chain_and_stale_files(tmp_path):
@@ -218,7 +224,7 @@ def test_compare_refuses_fits_that_do_not_match_the_bins(tmp_path, case, message
         pub = pd.concat([pub, pub.iloc[[2]]])
     pub.to_csv(tmp_path / "pub.csv")
     with pytest.raises(ValueError, match=message):
-        compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+        bar(tmp_path)
 
 
 def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, monkeypatch):
@@ -241,9 +247,9 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
         for det in ("order1", "order2")
     }
     wave = np.linspace(1.0, 2.0, 10)
-    judged, compared = [], []
+    judged, compared, sampled = [], [], []
 
-    def group_bar(_topdir, det, *_a):
+    def group_bar(_fits, det, *_a):
         judged.append(det)
         printed = (
             "n_bins",
@@ -254,14 +260,12 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
             "slope_ppm_per_um",
             "slope_err_scaled_ppm_per_um",
             "slope_over_scaled_err",
-            "shortest_chain_over_tau",
-            "slowest_ungated",
-            "shortest_ungated_chain_over_tau",
         )
         return dict.fromkeys(printed, 0.0) | {
             "pass": True,
             "checks": {},
             "_plot": (wave,) * 6,
+            "_fits": None,
             "published_bins_not_compared_um": [],
         }
 
@@ -276,12 +280,18 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
         compare, "stage3_revision", lambda _topdir, _dets, cmp, revision: compared.extend(cmp) or revision
     )
     monkeypatch.setattr(compare, "load_settings", lambda _t, det: settings_of[det])
-    monkeypatch.setattr(compare, "write_science", lambda _t, _topdir, det, mode, *_a: (f"{mode}_{det}.csv", {}))
+    fits = pd.DataFrame({"ch": [0, 1], "rp": 0.1, "err_lo": 1e-4, "err_hi": 1e-4})
+    fits = fits.assign(wave_low=[1.0, 1.1], wave_hig=[1.1, 1.2])
+    monkeypatch.setattr(compare, "fitted_rp", lambda _topdir, det, variant, *_a: sampled.append((det, variant)) or fits)
+    monkeypatch.setattr(compare, "fit_channels", lambda *_a: fits)
+    monkeypatch.setattr(compare, "chain_report", lambda _f: {})
+    monkeypatch.setattr(compare, "write_science", lambda _topdir, det, mode, _f: f"{mode}_{det}.csv")
     monkeypatch.setattr(compare, "group_bar", group_bar)
     monkeypatch.setattr("sys.argv", ["compare.py", "Test-1b"])
     compare.main()
     out = json.loads((tmp_path / "compare.json").read_text())
-    assert judged == list(out["groups"]) == compared == ["order1"]  # order 2's published-grid fits are not read
+    assert judged == list(out["groups"]) == compared == ["order1"]
+    assert sampled == [("order1", "sci"), ("order2", "sci")]  # no ramp: no sampled fit of a published bin is read
     assert out["not_compared"] == {"order2": {"reason": reason, "science_file": "SOSS_order2.csv"}}
     assert out["science_files"] == ["SOSS_order1.csv", "SOSS_order2.csv"]
     assert out["pass_all"] is True
@@ -298,6 +308,74 @@ def test_a_detector_not_compared_is_written_and_listed_but_not_judged(tmp_path, 
         compare.main()
 
 
+@pytest.mark.parametrize("ramp", [False, True])
+def test_each_grid_is_judged_on_the_fit_it_calls_for(tmp_path, monkeypatch, ramp):
+    """The written spectrum is the sampled one; the published bins are sampled only with a ramp."""
+    lo = 3.0 + 0.02 * np.arange(20)
+    rng = np.random.default_rng(9)
+    base = pd.DataFrame({"ch": range(20), "rp": 0.1, "err_lo": 2e-4, "err_hi": 2e-4, "scatter_mult": 1.0})
+    base = base.assign(wave_low=lo, wave_hig=lo + 0.02)
+    chains = {
+        "chain_over_tau": 30.0, "slowest_gated": "rp", "ungated_chain_over_tau": 25.0, "slowest_ungated": "c0",
+    }  # fmt: skip
+    pub = base[["wave_low", "wave_hig"]].assign(
+        **{"rp/rs": 0.1 + 2e-5 * rng.standard_normal(20), "rp/rs_err_low": 2e-4, "rp/rs_err_hih": 2e-4}
+    )
+    pub.to_csv(tmp_path / "pub.csv")
+    s = settings([]) | {
+        "ramp": ramp, "mode": "G395H", "nwalkers": 50, "nsteps": 3000, "nburn": 1000,
+        "pub_file": str(tmp_path / "pub.csv"), "pub_label": "test", "fit_band_um": [3.0, 3.2], "not_compared": "", "pass_bar_excluded_um": [[3.2, 3.4]],
+        "masked_wavelengths_um": [[3.2, 3.4]],
+    }  # fmt: skip
+    # 1000 ppm apart in depth, so the offset of the bar tells which fit it was given
+    offsets = {("sampled", "sci"): 0.0, ("best", "sci"): 1e-5, ("sampled", "pub"): 0.0049, ("best", "pub"): -0.0051}
+    calls = []
+
+    def fake(kind, columns):
+        def fits(*args):
+            variant = next(a for a in args if a in ("sci", "pub"))
+            calls.append((kind, variant))
+            return base.assign(rp=0.1 + offsets[kind, variant], **columns)
+
+        return fits
+
+    fitted = {"t0_bjd_tdb": 0.0, "a_rs": 11.0, "inc": 87.0, "rp": 0.1, "scatter_mult": 1.0, "steps": []}
+    baseline = {"ramp": ramp, "source": "paper", "r1": 30.0}
+    sampler = {"nrs1": {"nwalkers": 50, "nsteps": 3000, "nburn": 1000, "seed": 1234}}
+    orbit = {"detectors": {"nrs1": fitted | {"baseline": baseline}}, "sampler": sampler}
+    (tmp_path / "orbit.json").write_text(json.dumps(orbit))
+    monkeypatch.setattr(compare, "topdir_of", lambda _t: tmp_path)
+    monkeypatch.setattr(compare, "detectors", lambda _t: ["nrs1"])
+    monkeypatch.setattr(compare, "revision_of", lambda _t: REVISION)
+    monkeypatch.setattr(compare, "stage3_revision", lambda *_a: REVISION)
+    monkeypatch.setattr(compare, "load_settings", lambda *_a: s)
+    monkeypatch.setattr(compare, "fitted_rp", fake("sampled", chains))
+    monkeypatch.setattr(compare, "fit_channels", fake("best", {}))
+    monkeypatch.setattr(compare, "chain_report", lambda f: {"channels_reported": len(f)})
+    monkeypatch.setattr("sys.argv", ["compare.py", "Test-1b"])
+    compare.main()
+    out = json.loads((tmp_path / "compare.json").read_text())
+    group = out["groups"]["nrs1"]
+    written = pd.read_csv(tmp_path / "spectrum" / "G395H_NRS1_R100.csv")
+    assert (written["rp/rs"] == 0.1).all()
+    assert group["n_bins"] == 10
+    if ramp:
+        assert calls == [("sampled", "sci"), ("sampled", "pub")]
+        assert group["published_bins_fit"] == "sampled"
+        assert group["channels_reported"] == 10  # the bins inside the fit band alone
+        assert group["offset_ppm"] == pytest.approx(1004, abs=5)
+    else:
+        assert calls == [("sampled", "sci"), ("best", "sci"), ("best", "pub")]
+        assert group["published_bins_fit"] == "least squares"
+        assert group["offset_ppm"] == pytest.approx(-994, abs=5)
+        assert out["science_against_least_squares"]["nrs1"]["largest_shift_sigma"] == pytest.approx(0.05)
+        offsets["best", "sci"] = 1e-4  # half an error: the sampled spectrum is refused, and nothing is written
+        written_before = (tmp_path / "spectrum" / "G395H_NRS1_R100.csv").stat().st_mtime_ns
+        with pytest.raises(ValueError, match="differ from the least-squares fits"):
+            compare.main()
+        assert (tmp_path / "spectrum" / "G395H_NRS1_R100.csv").stat().st_mtime_ns == written_before
+
+
 def test_compare_refuses_a_negative_published_error(tmp_path):
     """A signed lower error would shrink the summed error; it is refused, not summed."""
     slope_case(tmp_path, 60, 0.0, 0.3, 2e-4)
@@ -305,7 +383,7 @@ def test_compare_refuses_a_negative_published_error(tmp_path):
     pub["rp/rs_err_low"] *= -1
     pub.to_csv(tmp_path / "pub.csv")
     with pytest.raises(ValueError, match="negative values"):
-        compare.group_bar(tmp_path, "nrs1", str(tmp_path / "pub.csv"), 50, KEPT, [])
+        bar(tmp_path)
 
 
 def test_white_fit_sampler_must_match_the_settings():
