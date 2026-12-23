@@ -18,9 +18,7 @@ Item numbers are kept because other files cite them.
     the NIRCam error and item 24: reweight each finished run, and fit again only one that fails the rule there. WASP-107b is a rerun.
     - The photolysis grid is settled: 0.1 nm to 360 nm, in every case file (vulcan-retrieval `notes.md` "Physics assumptions and
       limitations"). A correction of a run on the old grid is labelled so.
-    - **Switch the UV cross sections of CO2, H2O and SH to each layer's temperature** (decided), for every planet: the finished runs used
-      room temperature. Not switched yet. The size of the change is being tested, and it settles which runs are reweighted and which are
-      fitted again (shifts so far: the same section). No rerun starts before the switch.
+    - The UV cross sections stay at room temperature for every gas (decided; `methods.md` "Atmospheric model and retrieval").
     - Then redraw the posteriors and the comparison figure.
 23. **Cloud slope limit of 12 in the next full rerun** (decided). It is 12 for every planet, with the same priors for all of them. The limit stays 6
     until then, with no rerun for it alone (`notes.md` "Pile-up at the cloud-slope limit of 6").

@@ -1379,6 +1379,12 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - Why 10000: at 5000, 45-56 % of the lowest-Kzz bin's in-window draws were rejected on three planets, a cut on
     Kzz. On `wasp39b_all`, 7.1 % of warm draws ran to the 10000 cap [M, vulcan-retrieval notes "Design records",
     the chemistry bottom].
+- The UV cross sections are the room-temperature files of VULCAN 2 for every gas and layer (`T_cross_sp` empty; decided by the maintainer).
+  - Reason: the simplest defensible rule, with the better data for SO2. Its room file has about 2000 points at 160-360 nm (Manatt & Lane 1993;
+    Becker et al. 1995; within 30 %, Heays et al. 2017). Its only hot file has 12 points, all at 800 K (Hippler et al. 1988).
+  - Practice: Tsai et al. 2023 and Powell et al. 2024 leave the hot files out of their WASP-39b models "for simplicity", and Baeyens et al. 2022
+    (arXiv:2203.11233) and Agundez 2025 (arXiv:2506.11658) use room temperature too. Venot et al. 2016 (arXiv:1607.08147) use CO2 and NH3 at 500 K.
+  - What it costs: "Limitations to state in the paper". File by file: vulcan-retrieval notes "Physics assumptions and limitations".
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar. It uses correlated-k opacity on ExoMolOP
   tables for 18 molecules: H2O, CO2, CO, CH4, SO2, HCN, C2H2, C2H4, H2S, NH3, OCS, SH, SO, H2CO, CS, CS2, CN and
   C2 [M,
@@ -1749,10 +1755,29 @@ Every planet is fitted with the same model. Its parameters and priors are:
   opacity at 800-2000 K is therefore incomplete, and a CS2 abundance is less certain than the others.
   - The run report's 1e-4 check for unmodelled species is too loose for CS2: a mixing ratio of 1e-5 adds about
     420 ppm at 4.5-4.7 um [M, vulcan-forward].
-- The UV cross sections are for room temperature. Taking all eight gases with hot data at each layer's temperature moves O/H, C/O, S/O and
-  Kzz by at most about 0.6 sigma on 12 planets (HAT-P-12b the most), and too much to reweight on WASP-39b, WASP-107b and HAT-P-1b [M,
-  vulcan-retrieval notes "Physics assumptions and limitations"]. Decided: the survey moves to hot cross sections for every planet
-  (`todo.md` item 25); whether for CO2, H2O and SH or for all eight gases is open. The runs so far are at room temperature.
+- The UV cross sections are for room temperature in every layer (decided; reason under "Chemistry, radiative transfer, temperature").
+  - The hot tables are worse for SO2 and doubtful for NH3 (the ExoMol 2020 paper lists its "562 K" data at 289 and 296 K). For CO2, H2O, SH, H2S, COS and
+    CS2 they are better than the room ones for hot layers: CO2 absorbs 100 times or more as much above 195 nm at 600 K. So this is a known error, not only a noise term.
+  - Effect of all eight hot tables at each layer's temperature, in posterior sigma [M, vulcan-retrieval notes "Physics assumptions and limitations",
+    with errors; HD 209458b and HAT-P-12b from unfinished runs]:
+
+    | Planet | O/H | C/O | S/O | Kzz |
+    |---|---|---|---|---|
+    | HAT-P-12b | -0.14 | -0.07 | -0.58 | -0.34 |
+    | WASP-166b | -0.08 | +0.33 | +0.04 | -0.08 |
+    | WASP-15b | -0.02 | +0.16 | +0.12 | -0.07 |
+    | HAT-P-30b | +0.17 | -0.14 | -0.03 | +0.09 |
+    | NGTS-2b | +0.11 | -0.12 | +0.24 | -0.06 |
+    | WASP-96b | -0.06 | +0.12 | +0.18 | -0.05 |
+    | HD 209458b | -0.21 | +0.11 | +0.20 | -0.06 |
+    | HAT-P-26b | -0.19 | -0.08 | -0.04 | +0.17 |
+    | WASP-80b | +0.11 | -0.05 | -0.07 | +0.15 |
+    | HD 189733b | -0.02 | 0.00 | -0.07 | +0.09 |
+    | GJ 3470b | +0.04 | 0.00 | -0.01 | 0.00 |
+    | TOI-1130b | +0.02 | -0.02 | -0.04 | 0.00 |
+
+    WASP-39b, WASP-107b and HAT-P-1b change too much to reweight, so their shifts are not known without a new fit. WASP-39b's mean spectrum moves by -104 to
+    +56 ppm. The 5 ppm of Venot et al. 2018 (CO2 on warm Neptunes, no sulfur) is not a guide to it.
 - Every ratio is quoted against solar values (Lodders 2020), not the host star's (the maintainer decided).
   - The fit is in absolute abundances, so the reference is a division after the run [M, code].
   - Of 46 saved papers that report a composition, 23 quote solar only and 11 use a measured host C/O or C and O.

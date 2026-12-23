@@ -277,6 +277,8 @@ Detail: `extensive_methods.md`.
 
 - The sampled temperature profile is the four Guillot numbers, each with a uniform prior.
 - The chemistry is VULCAN 3 with the 2025 SNCHO network, from 100 bar to 1e-8 bar.
+- The UV cross sections are the room-temperature ones for every gas and layer (decided by the maintainer): the simplest rule, with the
+  better data for SO2, the gas that matters most here. The published VULCAN models of WASP-39b do the same (Tsai et al. 2023; Powell et al. 2024).
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar, with correlated-k opacity.
 - The model is one column at the terminator, with the star at 83 deg from the zenith and no day-night factor
   (`f_diurnal` 1), for every planet (decided by the maintainer), the terminator convention of
@@ -329,6 +331,11 @@ Detail: `extensive_methods.md`.
 - The 700 K floor is above the cool edge of SO2, which models put near 600 K (Crossfield et al. 2025). The
   sample does not test where SO2 disappears with temperature. On the warm side the predicted edge is a
   metallicity limit, about 7 x solar at 800-1000 K and about 21 x at 1650 K [E, read from their figure].
+- The UV cross sections do not follow the temperature of each layer. Hot tables exist for eight gases. The one for SO2 is poor (12 points at
+  800 K, 1988) and the temperature of the NH3 one is doubtful, but those for CO2, H2O, SH, H2S, COS and CS2 are better than the room ones for
+  hot layers. All eight together move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets. On WASP-39b they move the
+  spectrum by about 125 ppm at the most affected wavelength, and its shifts, like those of WASP-107b and HAT-P-1b, are not known without a
+  new fit (table: `extensive_methods.md`, same heading) [M].
 - The UV proxies are matched in Teff and ignore activity. WASP-107 is active. GJ 3470b's is GJ 15A, whose
   file has a likely artefact (S/O 0.2 sigma).
 - WASP-107b fails the spot rule and may need a spot term, so its O/H may be too high. GJ 3470b breaks the host, mass
