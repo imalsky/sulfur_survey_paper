@@ -7,47 +7,49 @@
    "t0_bjd_tdb": 2460140.4836173,
    "a_rs": 8.81,
    "inc": 86.71,
-   "rp": 0.1199895540006754,
-   "scatter_mult": 1.7826143205847154,
+   "rp": 0.1199933368671825,
+   "scatter_mult": 1.7859083124579436,
    "steps": [],
-   "chain_over_tau": 92.18755048043607,
+   "chain_over_tau": 89.4858424922531,
    "slowest_gated": "rp",
-   "ungated_chain_over_tau": 89.44716994261054,
-   "slowest_ungated": "c0",
+   "ungated_chain_over_tau": 83.00767988104708,
+   "slowest_ungated": "scatter_mult",
    "per_parameter": {
-    "rp": 92.18755048043607,
-    "c0": 89.44716994261054,
-    "c1": 91.76361301050675,
-    "scatter_mult": 93.93852942732293
+    "rp": 89.4858424922531,
+    "c0": 84.14836614100642,
+    "c1": 85.28234152061488,
+    "scatter_mult": 83.00767988104708
    },
    "estimates": {
     "rp": {
-     "median": 0.1199895540006754,
-     "err_lo": 5.509489309579729e-05,
-     "err_hi": 5.4570638513093406e-05
+     "median": 0.1199933368671825,
+     "err_lo": 5.40194887239942e-05,
+     "err_hi": 5.393759149080468e-05
     },
     "c0": {
-     "median": 1.002477593915964,
-     "err_lo": 3.859602062616929e-06,
-     "err_hi": 3.836565169113015e-06
+     "median": 1.002478901646784,
+     "err_lo": 3.856754622111325e-06,
+     "err_hi": 3.9023937163928935e-06
     },
     "c1": {
-     "median": 0.001055260545022,
-     "err_lo": 0.0001034755843037999,
-     "err_hi": 0.0001065669805682002
+     "median": 0.0010117196741903,
+     "err_lo": 0.00010300855050400005,
+     "err_hi": 0.0001016551282607
     },
     "scatter_mult": {
-     "median": 1.7826143205847154,
-     "err_lo": 0.01249310463172515,
-     "err_hi": 0.012485686801495532
+     "median": 1.7859083124579436,
+     "err_lo": 0.012357262206216468,
+     "err_hi": 0.012275942004028817
     }
    },
    "priors": "fixed: targets.toml fixed_orbit",
    "residual_step": {
-    "largest_sigma": 5.385427909138775,
+    "largest_sigma": 4.635496081856569,
     "t_bmjd": 60139.84149090528,
-    "masked_points": 9,
-    "cleared": false
+    "largest_unlisted_sigma": 4.635496081856569,
+    "masked_points": 8,
+    "cleared": false,
+    "cleared_sigma": []
    },
    "baseline": {
     "ramp": false,
@@ -58,7 +60,7 @@
  "tilt_events": [],
  "tilt_screen": {
   "mirimage": {
-   "largest_unlisted_sigma": 5.328661800977843,
+   "largest_unlisted_sigma": 5.707065246174491,
    "integration": 12677,
    "listed_event_sigma": []
   }
@@ -67,9 +69,11 @@
   "mirimage": []
  },
  "sampler": {
-  "nwalkers": 50,
-  "nsteps": 6000,
-  "nburn": 2000,
-  "seed": 1234
+  "mirimage": {
+   "nwalkers": 50,
+   "nsteps": 6000,
+   "nburn": 2000,
+   "seed": 1234
+  }
  }
 }

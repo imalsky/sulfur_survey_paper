@@ -3409,6 +3409,16 @@ shown to be ours.
       [M, `records/reduction_checks/paper_differences/wasp39b_miri_sky/results/new_spectrum_bar.txt`]. Waits for the maintainer's acceptance.
     - Optimal minus box depth falls from 70, 149, 320 and 176 to 6, 65, 180 and -10 ppm at 6-7 to 9-10 um, so the star itself supports
       the correction; the 180 +- 48 ppm left at 8-9 um is not explained [M, the review].
+  - HD 209458b rebuilt: passes (median 0.197, slope -9.1 +- 4.2 ppm/um, 2.2 scaled errors). Outside 6.75-7.00 um no bin moves by more than
+    28 ppm. WASP-80b rebuilt: no bin moves by more than 67 ppm; it still fails the median (0.558, was 0.639) and has the same
+    bin beyond 2 sigma (6.20 um, -2.24, was -2.20). With the error change of the published fit's Gaussian process alone the median is 0.435, so that cause still explains the
+    median; the 6.20 um outlier comes with the 800-integration trim (-1.13 without it, -2.26 with it). Waits for the maintainer's acceptance.
+    [M, `compare.json` of each visit; the cause is the review's arithmetic on the new spectrum, not a refit].
+  - The 6.75-7.00 um bin with one row masked, new minus old: HD 209458b +267 ppm, WASP-107b +207, WASP-39b +26, WASP-80b -24. Are
+    the two rows now used (351, 353) biased high? Together over the five visits they read +0.82 +- 0.66 % of the depth above their neighbours,
+    and 11 % of other row pairs do as much, so there is no evidence of it, and 1-2 % is not excluded [M, the review]. The new value
+    agrees better with Chubb et al. on HD 209458b and worse with Dyrek et al. on WASP-107b (+3.2 sigma). Row-to-row scatter there is 2 to 3.7 times
+    the errors, so this bin's error is too small under either mask.
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
   reductions and in ours; the other four survey MIRI visits through one recipe give 10-10.5 against 9-10 um of
   -0.91 +- 0.21 % together and no step at 10.0 um, WASP-39b -4.01 +- 1.13 % (2.7 sigma apart; a step beats a line
