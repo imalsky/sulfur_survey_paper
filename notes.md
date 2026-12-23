@@ -2742,17 +2742,22 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Cleaning every pixel in time: against a running median -2 mean, 12 rms; Eureka!'s `ff_outlier` 0, 4. `ff_outlier` measures its limit over the whole visit, transit included, and in synthetic
     pixels removes 15 sigma hits on HD 209458b (99 %) but few or none on WASP-107b, WASP-80b and HAT-P-12b (0-5 %; WASP-39b 64 %). No gain in error or score: not needed beside the outlier rejection of the optimal extraction.
   - Detector steps, HAT-P-12b from raw data against production (mean / rms of the change over 5-10 um, ppm; errors within 2 %) [M]: first group dropped +12 / 10; with the 390 Hz step as well +12 / 11; first group dropped
-    and the RSCD step on +45 / 41, with 2 % more noise. The first group is dropped in 12 of 14 papers, 390 Hz removed in 7 and RSCD run in 7.
+    and the RSCD step on +45 / 41, with 2 % more noise. 390 Hz is removed in 7 of 14 papers and RSCD run in 7.
     HD 209458b [M]: first group dropped +2 / 38 with 11 % more point-to-point noise (672 to 747 ppm) and 16 % larger depth errors (83 to 96 ppm); with the 390 Hz step as well +2 / 38, noise 744. The cost comes from its 7 groups;
     the fake-dip score does not change (0.79, 0.80 over 13 edge shifts), and the 390 Hz step changes this visit by 1 ppm on average.
     WASP-80b [M]: first group dropped +11 / 47 with 1 % more noise and depth errors 134 to 139 ppm; with the 390 Hz step as well +11 / 47, errors 135 ppm. The change is 0.28 errors rms over the bins; the last bin moves most, -161 ppm.
+    WASP-107b [M]: first group dropped +20 / 18, errors 89 ppm either way; with the 390 Hz step as well +19 / 18, errors 88 ppm.
   - Spot mask, WASP-80b (`spot_mask.py`, `spot_mask.txt`), with the process and the 30 min cut: unmasking the two windows (599 integrations) lowers the white-light depth from 29278 +- 27 to
     29133 +- 50 ppm. The 20 bins fall by 156 ppm on average, 83 rms about it, slope -21 ppm/um; the median error is 123 ppm masked, 147 unmasked. The process does not replace the mask, so the mask stays.
     The rule is the survey's one for every visit: mask a crossing only where that visit's paper reports it. Among the five MIRI visits that is WASP-80b alone.
-    WASP-107b [M]: first group dropped +20 / 18, errors 89 ppm either way; with the 390 Hz step as well +19 / 18, errors 88 ppm.
-  - The whole recipe [M, `records/reduction_checks/miri_settling/recipe_check/`; proposed, no spectrum in use has changed]: first group kept, 390 Hz and RSCD off, 5 rows, no extra cleaning, a spot crossing masked only where the
-    visit's paper reports one, and the approved start rule, process and trace terms. Stages 1-4 stay as they are. The first group stays because dropping it only shifts the depths (+2 to +20 ppm on average, which the
-    free MIRI offset takes up) and makes HD 209458b's errors 16 % larger; no visit gains. An independent outside review reaches the same choices and finds no error in the test code.
+  - The whole recipe [M, `records/reduction_checks/miri_settling/recipe_check/`; decided by the maintainer for the next full rerun, no spectrum in use has changed]: first and last group dropped, 390 Hz and RSCD off, 5 rows,
+    no extra cleaning, a spot crossing masked only where the visit's paper reports one, and the approved start rule, process and trace terms. Stages 1-4 are rerun for the first group. An independent outside review finds no
+    error in the test code; it made the same choices except the first group, which it would keep for HD 209458b's precision.
+  - Why the first group is dropped: 14 of 15 MIRI transit papers drop it in at least one reduction (Bouwman et al. 2023 keep it), although the STScI settings for MIRI time series and Eureka!'s default keep it [M]. Five tested early
+    groups on their data: Welbanks et al. 2024 (WASP-107b) and Chubb et al. 2026 (HD 209458b, 7 groups) fit best without the first and last, Dyrek et al. 2024 gain precision without the first four, Luque et al. 2025 and Dyrek
+    et al. 2026 see no change. Five more name or describe the reset effect (the signal does not rise linearly after a reset); four give no reason. Cost: HD 209458b's errors 16 % larger, WASP-80b's 4 %, HAT-P-12b's and WASP-107b's
+    2 % or less. With it kept, the depths are lower by 2 to 20 ppm on average, clear of the noise on HAT-P-12b and WASP-107b. Reweighting moves O/H, C/O and S/O by at most 0.15 errors on WASP-80b and HD 209458b [E].
+    The fits below still have the first group; the final combination is being run.
     Pipeline fits on our bins against production, mean / rms in ppm, median error: HAT-P-12b -32 / 59, 174 to 208; WASP-39b -20 / 68, 162 to 193; WASP-80b +9 / 49, 78 to 103; WASP-107b +4 / 41, 56 to 77; HD 209458b -4 / 38, 52 to 72.
     Every channel's depth chain is at least 23 autocorrelation times long and its halves agree to 0.15 errors. WASP-80b's white light is not settled at 12000 steps: the process length moves between two solutions and the depth error
     from 45 to 33 ppm; the orbit moves by 0.24 errors at most. A run three times longer is under way.
@@ -4361,8 +4366,8 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   in the mean, 28.6 ppm rms (0.17 errors), at most +67 ppm (8.875 um; 0.35 errors at 5.125 and 8.375 um); it passes
   the bar (median 0.497, error ratio 0.845, slope 1.61). A rerun of the production recipe from the same raw data is
   byte-identical to production (spectrum, white-light fit, pass bar), so the repeat floor is zero and the whole
-  change is the first group [M, `records/reduction_checks/baseline_miri/first_group_arm/`]. SETTLED: the first
-  group stays kept (the maintainer's decision); the change is under a third of an error bar in every bin.
+  change is the first group [M, `records/reduction_checks/baseline_miri/first_group_arm/`]. SUPERSEDED: the first
+  group is dropped in the next full rerun ("MIRI: one settling rule, trace terms and extraction width"); the change is under a third of an error bar in every bin.
 - Core count of the jump step with clipping across integrations: on WASP-39b MIRI LRS seg001 and seg005 (198
   integrations x 100 groups), 1 against 12 cores gives bit-identical group flags (93,323 and 26,158 flagged samples)
   [M, `scratch/miri_tests/core_test/`, numbers kept here]. stcal 1.22.0 warns that clipping "may be inaccurate for
