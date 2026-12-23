@@ -435,6 +435,8 @@
     record's (exoTEDRF 2.0.0, jwst 1.12.5; Heinke et al. 2026, Zenodo 19356398) for every SOSS visit, so that
     no step between that version and a newer one is unmeasured. Build:
     `records/reduction_checks/baseline_soss/env_baseline/build.sh`.
+  - Decided for the next full rerun, not in the spectra in use: every MIRI visit cuts the first 30 min and fits a line and one exponential ramp, HD 209458b
+    included [`notes.md` "MIRI: one settling rule"]. Until then the rule below holds.
   - The start trim is an elapsed time. NIRCam: 30 min for both filters and no end trim (the baseline gives
     29 min and 42 min and an end trim; cadence runs from 2 s to 81 s over the eleven visits) [I]. MIRI: 144 s,
     the baseline's 9 integrations, which is 9, 114, 6, 31 and 23 integrations on WASP-39b, HD 209458b, HAT-P-12b,
