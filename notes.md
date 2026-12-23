@@ -779,7 +779,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
-  - The old WASP-107b run was stopped; the new one waits for its MIRI spectrum (acceptance) and the switch of the
+  - The old WASP-107b run was stopped; the new one waits for the switch of the
     UV cross sections. It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
     eight worst of the MIRI channel with or without a star term, so it does not cause the misfit [M, `resid.py`].
   - Leaving that bin out changes the shifts of HD 209458b, WASP-39b and WASP-80b by at most 0.06 sigma and their best chi-square by at
@@ -3477,7 +3477,7 @@ shown to be ours.
       that proves little: the two share their photons.
     - Rejected: clearing the flag of that pixel (it needs Stage 1 reruns and moves the 6.75-7.00 um bin by -110 ppm on WASP-107b, +47 on WASP-39b and +7 on HD 209458b, all below
       the drift), and keeping the row without the pixel (biased, +111 ppm on HD 209458b). The rule stays: row 352 out, 351 and 353 in.
-    - Still failing: the acceptance is the maintainer's decision. Record: `records/reduction_checks/WASP-107b_checks/miri_row352/`.
+    - Accepted by the maintainer as a known difference, though the bar's own check does not pass with the row put back. Record: `records/reduction_checks/WASP-107b_checks/miri_row352/`.
   - The 6.75-7.00 um bin with one row masked, new minus old: HAT-P-12b +250 ppm, HD 209458b +267 ppm, WASP-107b +207, WASP-39b +26, WASP-80b -24. Are
     the two rows now used (351, 353) biased high? Together over the five visits they read +0.82 +- 0.66 % of the depth above their neighbours,
     and 11 % of other row pairs do as much, so there is no evidence of it, and 1-2 % is not excluded [M, the review]. The new value

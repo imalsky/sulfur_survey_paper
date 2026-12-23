@@ -7,8 +7,7 @@ Item numbers are kept because other files cite them.
 
 ## Decisions for you
 
-- **30. Two MIRI spectra that still fail the comparison: HAT-P-12b and WASP-107b.** WASP-107b's cause is found and waits for your acceptance
-  (`notes.md` "MIRI sky light under the trace"); HAT-P-12b's is being traced (approved). The spec builder refuses both until then. The other three of the five are accepted as differing with a known explanation.
+- **30. HAT-P-12b MIRI still fails the comparison.** Its cause is being traced (approved); the spec builder refuses it until then. The other four of the five are accepted as differing with a known explanation.
 
 ## Work
 
