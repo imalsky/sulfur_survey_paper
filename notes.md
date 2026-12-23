@@ -686,8 +686,18 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - WASP-96b's shifts checked against the saved output [M, `wasp96b_all_nautilus_cloud_spots.json`, 259 effective rows]: O/H +0.288+-0.060,
     S/O -0.245+-0.047, Tirr -0.251+-0.039, C/O -0.083+-0.043, Kzz -0.041+-0.028. They are on its old NIRISS spectrum: check the pile-up again when
     the new spectrum's correction is made.
-  - Decided by the maintainer: the limit stays 6 now, with no rerun of WASP-96b for it, and is 12 in the next full rerun. The single-planet
-    reruns keep 6, to match the finished planets [I].
+  - Decided by the maintainer: every planet has the same priors. The limit is 6 for all now, with no rerun of WASP-96b for it, and 12 for all
+    15 at the next full rerun. A few planets fitted again at 12 beside finished ones at 6 would break this.
+  - A finished run can be moved to 12 without new chemistry: the cloud enters only the spectrum, so each saved column's spectrum is computed at slopes
+    up to 12 and its weight is the integral over them. What it cannot add is a chemistry state that fits only with a steep cloud: the effective
+    rows show that. Effective rows before and after, at 1056 drawn rows or fewer [M, `*_cloud_spots.json`, "slope to 12"]:
+    WASP-15b 365, 360; HAT-P-26b 356, 332; HD 189733b 386, 373; WASP-166b 388, 387; TOI-1130b 345, 320; GJ 3470b 345, 351; WASP-96b 396, 259; HAT-P-1b
+    (unfinished rows) 181, 125; NGTS-2b 338, 139; HAT-P-30b 349, 10. So eight finished runs can be moved, NGTS-2b at a loss, and HAT-P-30b
+    needs more rows or a new fit. WASP-80b is not tested; it is fitted again anyway. Together with the other corrections the loss is larger [E].
+  - Cost of the current runs [M, the queue's wall times, GPU-hours, both jobs]: TOI-1130b 16.0, WASP-96b 17.7, GJ 3470b 18.2, HD 189733b 19.3,
+    HAT-P-30b 19.7, HAT-P-1b 20.0, WASP-15b 20.3, NGTS-2b 20.6, HAT-P-26b 21.0, WASP-166b 21.0, WASP-80b 25.7: 219.5 for eleven. HD 209458b,
+    WASP-39b and HAT-P-12b are past 23.8 each and still sampling. All 15 again: 320-380 at the old speed [E, 25-40 for each of the four not
+    finished], 350-490 with the finer photolysis grid and cross sections at the layers' temperature (1.1-1.3 times, the second part a guess).
 - **TOI-1130b's pile-ups at the prior edges: not an error, too little signal.** O/H piles up at the 300 x solar ceiling
   (weight above 150 x is 3.3 times the prior's), C/O at the 0.025 floor (below 0.1: 3.2 times), and S/O and Kzz are nearly flat
   [M, `records/retrieval_method_checks/reweighting/`, `toi1130b_fakes.py`; the run's saved rows, reweighted].

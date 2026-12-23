@@ -1198,6 +1198,13 @@ measured; the HAT-P-30b file has 10).
     (decided): WASP-166b (+23.1 +- 3.9 ppm/um: 15.6 the published limb darkening and its estimator, 6.8 three
     small choices) and HAT-P-30b NRS2 (-35.8 +- 8.7 ppm/um: -28.7 predicted from the stellar model, MPS-ATLAS
     against the published Stagger) [M, `notes.md` "Refit with the MPS-ATLAS limb darkening"].
+- Each visit has one of four statuses, which `code/retrieval_spec_builder/comparison_status.py` prints from `compare.json` and
+  `data/inhouse_reductions/accepted_comparisons.csv` (decided). The four checks and their limits are the same for all:
+  - "passes";
+  - "differs, known explanation": the maintainer accepted it, and a test shows that every failed check passes once the stated cause is
+    taken out. Its rows say `known`, with the numbers and the record;
+  - "differs, accepted, cause open": accepted for another stated reason (row `open`): HAT-P-1b NRS2;
+  - "FAILS": all else. A row names the commit of the `compare.json` it accepts, so a rerun fails until it is accepted again.
 - A visit with no published spectrum is accepted when all three of these hold, after a literature search. Its
   result is marked "no published comparison".
   1. The same recipe and mode passes a known-answer test on another planet: WASP-15b (the baseline) for G395H,
@@ -1352,8 +1359,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
     - Only WASP-96b's posterior presses the limit of 6. A limit of 12 moves its O/H by +0.29 +- 0.06 and its S/O by -0.25 +- 0.05
       sigma, and Tirr by -0.25; C/O and Kzz move by under 0.1 [M, by reweighting, on its old NIRISS spectrum; `notes.md` "Pile-up at
       the cloud-slope limit of 6"].
-    - Decided by the maintainer: 6 stays the limit for this survey, also in the single-planet reruns, so all planets share one
-      prior. The next full rerun uses 12.
+    - Decided by the maintainer: every planet has the same priors, and the limit goes to 12 for all 15 at the next full rerun. Until
+      then it is 6 for all. A result at 12 is never put beside results at 6.
 11. **Mie cloud** (fits with MIRI): log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5.
 12. **Offsets:** +-600 ppm per group, integrated out. Measured JWST offsets reach 282-482 ppm.
 13. **Mass:** sampled, with a normal prior at the published value and error (`methods.md`).

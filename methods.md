@@ -220,14 +220,14 @@ HAT-P-12b MIRI slit 6219/1 is also left out: its spectrum is published as a figu
   3. the error ratio is between 0.7 and 1.4;
   4. the slope of the difference against wavelength is within 3 of its error. That error is taken from the
      scatter of the difference about the line, because the two reductions share their photons.
-- A failed comparison stops the planet. The cause is found with a test, and the maintainer decides.
+- A failed comparison stops the planet until the maintainer accepts it (`accepted_comparisons.csv`). If a test shows
+  that it passes with the cause taken out, its status is "differs, known explanation" (decided); else the cause is
+  open, as for HAT-P-1b NRS2.
 - Every choice made for one visit either follows that visit's paper, has a traced cause, or fixes a clear error
-  in the published record that is the source of a disagreement (decided by the maintainer). Every visit in use
-  that fails a check has its reason in `data/inhouse_reductions/accepted_comparisons.csv` (decided); HAT-P-1b NRS2 has
-  no traced cause.
+  in the published record that is the source of a disagreement (decided).
 - MIRI LRS is compared inside 5.0 to 10.0 um only, the range that enters a fit, with the same four checks as
   every mode. Its known answer is the WASP-39b record of Powell et al. 2024, the reduction with the drop past
-  10 um; WASP-39b MIRI passes all four against it.
+  10 um.
 - A visit with no published spectrum needs a known-answer test of the same mode on another planet, a recovered
   injection, and its light-curve checks listed.
 
@@ -270,7 +270,7 @@ Detail: `extensive_methods.md`.
 | Guillot log10 gamma | -3 to log10 2 | Allows mild inversions |
 | Guillot Tint | 100-700 K | The WASP-39b fit is flat below 250 K; top from Thorngren et al. 2019 |
 | Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
-| Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | Every planet. WASP-96b presses the slope limit; the next full rerun uses 12 |
+| Power-law cloud | log10 kappa -7 to 1 at 3.5 um, slope 0-6 | Every planet. WASP-96b presses the slope limit; all 15 go to 12 together |
 | Mie cloud | log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5 | Fits with MIRI |
 | Offsets | +-600 ppm per group, integrated out | Measured JWST offsets reach 282-482 ppm |
 | Mass | Normal in the mass, the most precise published value and its error, cut at zero | Sets the gravity of the chemistry and of the spectrum |
