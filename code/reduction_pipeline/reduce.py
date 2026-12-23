@@ -55,8 +55,8 @@ STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once th
 # that alters that mode's Stage 3 products (a setting or a repair). Kept Stage 3 output of another revision is
 # refused, so no spectrum is built on it. Settings given as paths are relative to the paper folder (PATH_KEYS).
 PATH_KEYS = ("exotic_ld_direc", "sci_bins", "pub_file")
-# A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column (bugs_found.md
-# "Our first six reductions: two outlier bins"). The columns beside it follow static_flag_neighbours in targets.toml.
+# A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column (notes.md
+# "Bad pixels in the extraction"). The columns beside it follow static_flag_neighbours in targets.toml.
 STATIC_FLAG_HALF_ROWS = 1
 TRACE_SMOOTH_COLUMNS = 21  # running median over the brightest row per column, so one hot pixel cannot move it
 DO_NOT_USE = 1  # the jwst data-quality bit

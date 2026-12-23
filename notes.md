@@ -717,7 +717,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
   - The old WASP-107b run was stopped; the new one waits for the released code and its MIRI and SOSS spectra.
-  - The solver's element bug touches no run (`bugs_found.md` "Retrieval").
+  - The solver's element bug touches no run: VULCAN 3 skipped its element repair in a layer with a fixed or condensing species (fixed in
+    VULCAN 3 `460e343`). No survey run has either, and in the saved columns of all 15 planets C, N, O and S over H equal the
+    composition asked for within 1.1 % in 99 % of the columns [M, `records/retrieval_method_checks/reweighting/results/element_check.txt`].
 
 ## Reference abundances
 
@@ -1805,7 +1807,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Fu et al. 2024 analysis A of the same visit (Zenodo 11459715), rebinned to Zhang's 50 nm bins: Fu minus Zhang
     -38.0 +- 13.1 (2.9 errors; about -63 +- 13 with Fu's nightside and spot corrections removed [E]). Ours minus Fu:
     -9.5 +- 11.4, inside the slope limit (about +15.7 +- 11.4 against Fu without its corrections [E]). The two [E]
-    numbers use Fu's 2.7 % dimming for this visit; `s5_fu.py` used 1 % (-54 and +6.3; `bugs_found.md`).
+    numbers use Fu's 2.7 % dimming for this visit; `s5_fu.py` used 1 % (-54 and +6.3).
     Per-bin rms: ours-Fu 15.9 ppm, ours-Zhang 18.0, Fu-Zhang 21.0.
   - So the tilt is upstream of Stage 4 and lies between Zhang's reduction and the two that share the default jwst
     Stage 1 ramp fit (ours and Fu A). The difference fits a line in column flux as well as in wavelength (chi2/dof
@@ -2120,7 +2122,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     10,000 cut it is -1.91, a 0.09 margin.
   - Our fixed catalogue t0 is 110 s earlier than our white light prefers (Chubb's is 23 s from that fit); it moves
     every depth by +326 ppm and bins by 7 ppm rms, which the bar's offset removes. Our full NIRCam transits of the
-    planet sit +94 s after the same ephemeris, so the ephemeris is stale (`bugs_found.md`).
+    planet sit +94 s after the same ephemeris, so the ephemeris is stale.
   - Decided by the maintainer: a partial transit holds the mid-transit of our own full transits of the planet, the
     weighted mean of the two NIRCam fits, +94.1 +- 1.5 s after the catalogue (`targets.toml`, `bd02473`).
   - Verdict: the visit takes the 10,000 cut and the NIRCam mid-transit; refitted, passes (`d95db28`).
@@ -3134,8 +3136,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   F322W2); MAST's server sends 1284606720 (its Content-Length and ETag), one FITS block (2880 bytes) more, in 9
   downloads. The extra block is the ASDF extension: 8641 bytes in seg006 against 8640 in seg005, because its
   `integration_end` has four digits. seg006 opens and reads cleanly. That the listed size is left from an earlier
-  processing is inferred [I]. The download check refused both files on every attempt (`bugs_found.md` "The
-  download check's checksum fallback could never pass"). Worked: `query_mast.py` `fits_complete` (commit
+  processing is inferred [I]. The download check refused both files on every attempt: it asked for FITS checksums,
+  which JWST uncal files do not carry. Worked: `query_mast.py` `fits_complete` (commit
   `c02a19f`) keeps a file whose size differs from the listed one by at most one FITS block only when its last HDU
   is the ASDF extension and ends at the end of the file. No result changed: the visit stopped before any reduction.
 - **The visits of the other modes are all public** [M, `records/planet_selection/new_mode_visits/`: `query.py`,
@@ -3579,7 +3581,7 @@ The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.m
 
 - Answers as received: `records/reduction_checks/cause_reviews/review_*.txt`. Each reviewer recomputed the key numbers.
 - WASP-96b, the exoTEDRF clip (`errors_found.md` item 34): REAL, reproduced (-96 and -83 ppm). Our "same in every bin"
-  was WRONG (`bugs_found.md`); corrected. The paper's Eureka! spectrum lacks the clip's signature: its cause is OPEN.
+  was WRONG; corrected. The paper's Eureka! spectrum lacks the clip's signature: its cause is OPEN.
 - HD 189733b F444W, SPARTA's background step: numbers reproduced; "mostly explained" was too strong. A second review
   confirmed a substantial part (56-75 %) through optimal extraction. Kept with that wording.
 - HAT-P-12b MIRI, CASCADe's method: "explained" was too strong; now a match. The box-extraction part was later
@@ -3998,8 +4000,7 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
   12 cores (`records/reduction_checks/jump_core_count/`).
 - A failed detector lookup reaches the raw-file delete. REAL and open, not planned.
 - `.done` skips the revision check; a second launch clears the first one's claims. REAL and open, not planned.
-- `.downloaded` is touched before `.staged`, so a lane can start Stage 1 without raw files. REAL, fixed (`2c0f53d`;
-  `bugs_found.md` "Queue markers and the compare log").
+- `.downloaded` is touched before `.staged`, so a lane can start Stage 1 without raw files. REAL, fixed (`2c0f53d`).
 - Provenance: `stage3_is_current` ignores target, detector and inputs; the spectrum file's time is not checked; a
   swapped bin file relabels depths; compare.py can overwrite CSVs before failing. REAL and open, not planned.
 - Limb-darkening band of a comparison bin 7.8 % too wide (TOI-1130b), at most 0.02/0.43 ppm [I]. REAL and fixed:
@@ -4056,11 +4057,11 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
 
 - Products against settings: stale flat-layout channel control files tracked, the live ones ignored; one `uncal`
   link tracked; white-fit control folders of the unused ramp tag; WASP-80b MIRI's white fit at 6000 steps after
-  the visit moved to 12000; TOI-1130b SOSS's flat sampler record. REAL, fixed (`bugs_found.md`; both visits
+  the visit moved to 12000; TOI-1130b SOSS's flat sampler record. REAL, fixed (both visits
   refitted). WASP-80b MIRI at 12000 white-fit steps (`2d010fd`): depths move by at most 5 ppm (0.08 errors), the
   bar is unchanged (median 0.639, 6.20 um at -2.21), so its two accepted rows now name that commit.
   WASP-127b's old products: SETTLED (a dropped planet; the builder refuses them). WASP-96b SOSS had no
-  comparison: REAL, its Stage 5 had stopped part-way; rerun (`079f972`), both orders pass (`bugs_found.md`).
+  comparison: REAL, its Stage 5 had stopped part-way; rerun (`079f972`), both orders pass.
 - Settings against sources: every period, epoch, duration, geometry and host value matches its table and paper.
   WASP-39b SOSS's baseline window ran about 5 min into ingress (catalogue epoch 21.2 min late). REAL, fixed and
   rerun. WASP-94Ab's a/R* and T14 come from different papers. SETTLED (a dropped planet). The methods.md

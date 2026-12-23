@@ -25,9 +25,11 @@ maintainer's rule):
   with no shown cause goes to `notes.md` "Mismatches not shown to be errors". An error in public software or a record
   whose only effect was on our own reductions, and which the driver repairs or avoids, goes to `notes.md` under its
   repair.
-- `bugs_found.md`: every bug found in our own work (reductions, driver, spec builder, retrieval checks, records):
-  what it is, whether it changes a result, and its status (fixed with the commit, or open). A bug found by a
-  review or a run is added when it is confirmed in the code; a fix updates its entry in the same commit.
+- `bugs_found.md`: the open bugs of our own work (reductions, driver, spec builder, retrieval checks, records):
+  what it is, whether it changes a result, and what is left. A bug found by a review or a run is added when it is
+  confirmed in the code. An entry is removed once its fix is committed and tested (the maintainer's rule), after anything still needed
+  (a setting, a workaround, an effect on a quoted result) is in `notes.md` or the methods. It stays, shortened, while
+  a spectrum or a run in use still carries the bug.
 - `notes.md`: the methods tried, one entry each by topic: what was tried, the result, the verdict and where the
   record is. Search it before trying a method; correct an entry in place. It also holds "Reduction checks:
   results" (each measured check, the first place to look for a number), "Published records on disk" and
