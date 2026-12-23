@@ -97,7 +97,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   `extensive_methods.md` "Cuts".
 - **Reducing unpublished 4 um visits ourselves.** The first sample counted any public NIRSpec or NIRCam transit,
   published or not. Not adopted: data with no paper by their own team are not used, and no author is emailed.
-  Record: `methods.md` "Data possible by email".
+  Record: `extensive_methods.md` "Unpublished data, not used".
 - **A sample of planets with both NIRISS SOSS and G395.** An earlier design (seven planets) required water bands
   below 2.8 um. Replaced by the 4 um rule, with every published spectrum of each planet in the fit (SOSS and MIRI
   where they exist). Record: VR notes "Design records" (the sulfur census).
@@ -4204,7 +4204,7 @@ code]).
   0.044 bin errors [I]. SETTLED for G395 and, by test, for NIRCam and MIRI; inactive on SOSS
   (records/reduction_recipe_notes/register/outside_choices.csv).
 - Column test 15/20 is not the HAT-P-30b paper's count test (Eureka! raises box 20 to 21); proposed 7/21 plus
-  static flags within 1 row, expanded 1 column. REAL and fixed: methods.md "Light curves", driver `11e61d2`;
+  static flags within 1 row, expanded 1 column. REAL and fixed: extensive_methods.md "Light curves", driver `11e61d2`;
   WASP-166b bin 2861 +- 49 ppm [M, records/reduction_checks/outlier_bins/column_rule.log].
 - One mask for all grids of a visit; flag bins keeping under half their columns. Not recorded.
 - S1600A1 is 1.6 arcsec square; the HAT-P-26 candidate could dilute depths 26-28 % [I, illustrative]. SETTLED:
@@ -4863,7 +4863,7 @@ readings [I].
   medians agreed to 0.03-0.05 sd (worst 0.14) [I]. SETTLED: a fit under 20 times stops the visit, a floor of ours
   (`extensive_methods.md` "Light curves"). The audit asked for 50.
 - Dropping a bin 5 sigma from its six neighbours could drop a real band. SETTLED: listed, never dropped
-  (`methods.md` "Light curves"); `build_survey.py` `_list_outliers` keeps them [M, code read].
+  (`extensive_methods.md` "Light curves"); `build_survey.py` `_list_outliers` keeps them [M, code read].
 - `p7thresh` 60 is far above published NIRSpec values: 7 and 19 (May & MacDonald, arXiv:2310.10711 sec. 3.1),
   20 and 30 (Bennett et al., arXiv:2508.10579 sec. 3.2), 10 (Mayo et al., arXiv:2501.00609, Table 11 of the
   saved text) [I]. The audit asked for a 10/20/30/60 test. OPEN, not planned (`extensive_methods.md` "Light
@@ -4960,13 +4960,13 @@ the instrument forces):
   `curvature` None (no precedent). For Kepler-12b a `p7thresh` 5 test (Holmberg).
 - Bins: Carter et al. build native bins of whole columns, N_pix = ceil(lambda / (D R_inst)), 147 points; Holmberg
   two-pixel bins. Clip: Rustamkulov 3 sigma, box 20; Holmberg 4 sigma. SETTLED: blue PRISM bins are the baseline
-  paper's, and the clip is 5 sigma for every visit (`methods.md` "Light curves").
+  paper's, and the clip is 5 sigma for every visit (`extensive_methods.md` "Light curves").
 - Kepler-12b: first 15 min trimmed in both visits, 10 integrations masked after an HGA move in visit 1 near phase
   0.01, no indices given [I]. Trim SETTLED: one elapsed time per mode from its baseline (`methods.md` "Data"),
   none for PRISM (`extensive_methods.md` "Where a setting comes from"). No rule
   covers an HGA move (the tilt rule names mirror tilts): OPEN, no todo item.
 - Kepler-12b settling ramp: exponential over linear at ln B = 13.2, timescales 5.6 and 6.1 h, stronger in the blue
-  [I]. `methods.md` "Light curves" then applied the line plus a BIC-10 ramp to every mode (since replaced by
+  [I]. `extensive_methods.md` "Light curves" then applied the line plus a BIC-10 ramp to every mode (since replaced by
   the per-visit list, "The ramp choice: three test rounds, then one rule"), while the register row
   "Baseline" is settled for NIRCam and MIRI (review "NIRCam and MIRI recipes after the first runs") and for SOSS from
   the rule (register: settled, maintainer). Its
@@ -5019,7 +5019,7 @@ NIRCam (all OPEN under todo item 2 unless marked):
   clip in 20 integrations, noisy columns masked by hand, F444W first and last 75 integrations trimmed, linear plus
   position, width and error inflation, 0.015 um bins; Pegasus masks a field star at rows 200-220 / 180-200 [I].
 - HD 189733b F322W2 crossing: Zhang 2025 phase -0.000519 to +0.00695 (about T0 -1.66 to +22.21 min); Fu 2024 A/B
-  -0.0005947 to +0.0068871; Fu Analysis D integrations 6500-7200 [I]. Rule SETTLED (`methods.md` "Light curves");
+  -0.0005947 to +0.0068871; Fu Analysis D integrations 6500-7200 [I]. Rule SETTLED (`extensive_methods.md` "Light curves");
   `targets.toml` uses analysis D's integrations 6500-7200 (59820.936584-59820.953207 BMJD). No crossing is published for F444W.
 - WASP-80b F444W crossing: no numerical window is published; the Eureka! fit has three spots at 18.3, 38.5 and
   60.1 deg longitude [I]. The audit proposed a window from F210M. SETTLED: the window comes from the paper's

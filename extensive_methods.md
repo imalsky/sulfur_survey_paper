@@ -134,7 +134,7 @@
   brackets has the published spectrum that ours is compared with.
 - **Published data used** is empty: published spectra are comparisons only ("Reduction").
 - **Non-public data** is the NIRISS SOSS and MIRI LRS data with no public spectrum, so they are not in the fit.
-  - For the bold entries the raw data are public and only the spectrum is not. The program's team could send it.
+  - For the bold entries the raw data are public and only the spectrum is not. They stay out unless a paper is published.
 - Every visit, with its date and status, is in `records/planet_selection/all_jwst_visits.csv` [M, MAST]. The
   literature behind each entry is in `extensive_methods.md` "What the papers on each planet did" [I, checked 14 Dec
   2026].
@@ -142,18 +142,18 @@
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | In house (compared with) | Published data used | Non-public data |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | WASP-39b | 0.281 | 1.28 | 1149 | 5485 | F322W2 1366/2 (Ahrer et al. 2023); G395H 1366/3 (Alderson et al. 2023; Carter et al. 2024); SOSS 1366/1 (Feinstein et al. 2023; Carter et al. 2024); MIRI 2783/1 (Powell et al. 2024) |  |  |
-| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024); MIRI 2667/51 (Chubb et al. 2026) |  | **SOSS 9709/13 (ask the program's team)** |
-| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 (Gressier et al. 2025) |  | **SOSS 1312/1 (ask the program's team)**; **MIRI 1177/6 (ask the program's team)** |
-| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Zhang et al. 2025) |  | **MIRI 2001/1 (ask the program's team)** |
+| HD 209458b | 0.730 | 1.39 | 1451 | 6091 | F322W2 1274/2 and F444W 1274/3 (Xue et al. 2024); MIRI 2667/51 (Chubb et al. 2026) |  | **SOSS 9709/13 (unpublished)** |
+| HAT-P-26b | 0.070 | 0.63 | 993 | 5079 | G395H 1312/3 (Gressier et al. 2025) |  | **SOSS 1312/1 (unpublished)**; **MIRI 1177/6 (unpublished)** |
+| HD 189733b | 1.130 | 1.13 | 1202 | 5052 | F322W2 1633/4 and F444W 1633/5 (Zhang et al. 2025) |  | **MIRI 2001/1 (unpublished)** |
 | HAT-P-12b | 0.211 | 0.96 | 958 | 4650 | G395M 1281/2 (Crouzet et al. 2025); SOSS 1281/3 (Heinke et al. 2026); MIRI 1281/1 (Heinke et al. 2026) |  |  |
 | WASP-15b | 0.540 | 1.41 | 1650 | 6300 | G395H 3838/4 (Kirk et al. 2025) |  |  |
-| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 (Claringbold et al. 2026) |  | **SOSS 5924/6 (ask the program's team)** |
+| HAT-P-30b | 0.830 | 1.44 | 1635 | 6304 | G395H 3838/5 (Claringbold et al. 2026) |  | **SOSS 5924/6 (unpublished)** |
 | WASP-166b | 0.101 | 0.63 | 1273 | 6050 | G395M 2062/3 (Mayo et al. 2025); SOSS 2062/4 (Mayo et al. 2025) |  |  |
 | WASP-96b | 0.480 | 1.20 | 1288 | 5540 | G395H 4082/1 (arXiv:2604.05049); SOSS 2734/2 (Radica et al. 2023; Wang et al. 2026) |  |  |
 | TOI-1130b | 0.062 | 0.33 | 831 | 4360 | G395H 3385/2 (Barat et al. 2026); SOSS 3385/4 (Barat et al. 2026) |  |  |
-| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (ask the program's team)** |
-| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (Ashtari et al. 2026) |  | **SOSS 1201/3 (ask the program's team)**; **MIRI 2950/1 (ask the program's team)** |
-| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Triantafillides et al. 2026); F444W 1185/103 (Triantafillides et al. 2026); MIRI 1177/1 (Triantafillides et al. 2026) |  | **SOSS 5924/3, limb spectra only (ask the program's team)** |
+| NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (unpublished)** |
+| HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (Ashtari et al. 2026) |  | **SOSS 1201/3 (unpublished)**; **MIRI 2950/1 (unpublished)** |
+| WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Triantafillides et al. 2026); F444W 1185/103 (Triantafillides et al. 2026); MIRI 1177/1 (Triantafillides et al. 2026) |  | **SOSS 5924/3, limb spectra only** |
 
 ### Added by the sulfur rule
 
@@ -185,7 +185,7 @@
 ### Planets that could still be added
 
 - Five planets pass every cut, but their 4 um visit has no paper yet, so they are not in the sample. They join
-  when it is published, or sooner if the program's team is asked and agrees. HATS-72b and WASP-6b have only PRISM, so they would also need that mode back:
+  only if it is published. HATS-72b and WASP-6b have only PRISM, so they would also need that mode back:
   1. **WASP-69b** (0.260 MJ, Teq 971 K, host 4792 K; G395H 3712/1). SOSS 5924/2 (a figure only, Wang et al.
      2026) and MIRI 3712/2 are also unpublished.
   2. **WASP-131b** (0.273 MJ, 1464 K, host 5990 K; G395H 9709/10).
@@ -248,16 +248,16 @@
 - The visits of every mode, the two sulfur-rule planets included, are listed with their transit test, reference
   file, trims, tilt and spot settings in `records/planet_selection/visit_plan/visits.csv`.
 
-### Data possible by email
+### Unpublished data, not used
 
-- Data with no paper by their own team are not used, and no author is emailed. They are listed so that they can
-  be added later [I, `extensive_methods.md` "What the papers on each planet did"]:
+- The survey uses only published visits. It neither waits for nor asks for data with no paper by their own team (decided). They are listed as a
+  record of what is left out [I, `extensive_methods.md` "What the papers on each planet did"]:
   - the 4 um visits of the five planets that could still be added;
   - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 13 planets that pass the cuts";
   - WASP-39b G140H 8017/1 and G235H 8017/2 ("Notes on single visits").
   - GJ 3470b G395H 4536/1 (program 4536, "Constraining the SO2 Abundance of GJ 3470 b"; public
     2026-03-07; no paper found) [M, MAST, the data audit].
-- All are public on MAST. Each could be added if its program's team is asked and agrees, most useful for S/O first:
+- All are public on MAST. Most useful for S/O first:
   1. **GJ 3470b G395H 4536/1**: a second 4 um transit, from a program aimed at SO2.
   2. **HAT-P-26b MIRI 1177/6**: the 7.3 um SO2 band.
   3. **HAT-P-1b MIRI 2950/1**: a program aimed at SO2.
@@ -535,7 +535,8 @@
     is measured on WASP-39b: +10.7 ppm in the mean, 28.6 ppm rms, at most 67 ppm (0.35 errors), and the
     spectrum still passes the bar (median 0.497). A rerun of the production recipe from raw data is
     byte-identical, so that change is all from the first group [M, `notes.md` "MIRI pilot"]. Two papers on
-    sample visits drop both [I, same review]; the maintainer decided to keep the first group.
+    sample visits drop both [I, same review]; the maintainer decided to keep the first group, and it is kept now.
+    Dropping it is being tested, so the choice is open again for the next full rerun ("Changes and data left out").
   - A spot crossing with no published window and no published record: none at present. The three windows set
     from records (WASP-107b G395H, WASP-80b F444W and MIRI) use one rule ("Light curves"); an outside review
     found that the scatter measured in transit is inflated by the spot itself, so the threshold uses the
@@ -1274,7 +1275,7 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   ppm/um (F444W), against 12 and 18 quoted [M], the slow-drift part uncertain by about 2 [E]. The finished posterior reweighted to that error matrix moves C/O by
   +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. That matrix added a drift and a 20 ppm term of our own.
   - Decided for the next fits: the published matrix (Holmberg & Madhusudhan 2023, section 6.3), one rule for every planet and detector. Bins i and j get C_ij = R_ij s_i s_j, with s the quoted errors and R the correlation of the
-    light-curve residuals, smoothed as a + b exp(-|i-j|/L) with 1 on the diagonal. There is no matrix between detectors, orders or visits. In a test on known answers the error over the quoted error falls from 1.19 to 1.08 on the ten planets
+    light-curve residuals, smoothed as a + b exp(-|i-j|/L) with 1 on the diagonal. There is no matrix between detectors, orders or visits. It is not tested on MIRI light curves with the Gaussian process. In a test on known answers the error over the quoted error falls from 1.19 to 1.08 on the ten planets
     with NIRCam or SOSS and stays 0.99 on NIRSpec. It moves the finished fits by at most 0.45 sigma (WASP-80b S/O). The runs so far lack it.
   - Record: `notes.md` "Error matrix from the light-curve residuals" and "Noise shared between wavelength bins".
 - **Column errors on NIRCam.** Each detector column's depth is off by about 0.4 % of the depth, from the pixels' response and not
@@ -1283,7 +1284,7 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   Adopted: the next fits use it; the runs so far lack it.
 - **Row-by-row 1/f noise on NIRCam.** The spectra in use have no such step. On HD 189733b F444W a row median lowers
   the bootstrap error of the offset from 26 to 22 ppm, of the slope from 34 to 31 ppm/um and of the SO2 band from 18 to 16
-  ppm, and leaves that of the CO2 band at 10 ppm [M]; on HD 209458b F444W the slope error falls from 32 to 26 ppm/um. It takes no transit
+  ppm, and leaves that of the CO2 band at 10 ppm [M]; on HD 209458b F444W the slope error falls from 32 to 26 ppm/um. That is quoted as 9-17 % on the two visits. It takes no transit
   signal on either; Eureka!'s own version failed the injection test. Decided: no visit is reduced again for it now, and
   all 11 are before the fits of the next full rerun. The driver does it by default (`nircam_rows.py`, `stage3_revision` 2), and the
   spec builder stops a full rerun that lacks it ("Building the fit input"; `notes.md` "NIRCam row-by-row 1/f subtraction").
@@ -1307,6 +1308,14 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   gases overlap, 3 to 8 ppm on average and up to 77 ppm in one bin [M]. A finished run is corrected by reweighting its rows and is
   fitted again only if it fails the rule: at least 500 effective rows and 20 % of what they had before, a Pareto k of at most 0.7,
   and no shift above 1 sigma. Record: `notes.md` "What the corrected code and spectra do to the runs".
+- **SOSS wavelengths.** The wavelength correction had the wrong sign in the first SOSS spectra ("Reduction settings and their sources"). The spectra are
+  corrected; finished fits are corrected by the same reweighting as for the gas overlap.
+- **MIRI: first group, 390 Hz signal, RSCD step and extraction window.** Open for the next full rerun. Now the first group is kept (an earlier decision by the
+  maintainer), the 390 Hz signal is left in, the RSCD step is off and the half-width is 5 rows. Tested: dropping the first group, removing the
+  signal, and a half-width of 4. The RSCD step is proposed to stay off. Record: `notes.md` "MIRI: one settling rule, trace terms and extraction width".
+- **NIRSpec NRS1 depth and the readings used.** On WASP-107b G395H, groups 1-10 give depths 168 +- 14 ppm (0.8 %) deeper than groups 11-20, and all 20 lie
+  halfway [M]. A constant shift goes into the detector's free offset; a change of shape is not excluded. The cause is not proven, and no other planet
+  is tested. Open. Record: `notes.md` "NIRSpec NRS1: the depth depends on the part of the ramp used".
 - **Free or drifting limb darkening.** Uniform rules were tested on WASP-80b and WASP-107b against limits set beforehand,
   and none passed. The fixed values are probably slightly off for cool hosts: 0.2-0.45 sigma in C/O and O/H [E]. Record:
   `notes.md` "Limb-darkening drift". Settled: fixed.
@@ -1582,6 +1591,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - A fit that includes MIRI adds one Mie condensate (`powerlaw_mie`): the material named by the MIRI paper, or
   MgSiO3 if it names none.
   - These are MgSiO3 for WASP-39b, HAT-P-12b, WASP-80b and WASP-107b, and Mg2SiO4 for HD 209458b.
+  - Open: MgSiO3 (enstatite) on all five, so that the mineral follows one rule.
   - WASP-107b: Dyrek et al. 2024 prefer every silicate cloud they tried, MgSiO3 alone over a parametrised cloud at
     6.6 sigma (their SI Table 3; `records/planet_papers/pdf/`).
   - This follows Dubey et al. 2026.
@@ -1974,7 +1984,6 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - 100 RT layers from 10 bar to 1e-8 bar;
   - `count_max` 10000 and rtol 0.2;
   - warm starts;
-  - diagonal errors for Kepler-12b;
   - offsets of +-600 ppm;
   - the wide Tirr prior;
   - the host UV and cloud rules;

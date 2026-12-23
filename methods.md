@@ -5,7 +5,7 @@ JWST transit data ourselves, in one way for every planet, and fit every planet w
 main result is the sulfur-to-oxygen ratio (S/O).
 
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
-  single visits are in [`extensive_methods.md`](extensive_methods.md), under the same headings.
+  single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
 - **Decided for the next full rerun** marks a choice that is settled but is not in the present spectra and fits.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
@@ -65,14 +65,14 @@ TOI-1130b (3.6 sigma). Detail: [Added by the sulfur rule](extensive_methods.md#a
 
 ### Planets that could still be added
 
-WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b pass every cut, but nobody has published their 4 um visit. They join when it is
-published, or sooner if its team agrees. Five more planets pass every cut and are held in reserve: WASP-127b, HAT-P-11b, TOI-4010c,
+WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b pass every cut, but nobody has published their 4 um visit. They join only if it is
+published. Five more planets pass every cut and are held in reserve: WASP-127b, HAT-P-11b, TOI-4010c,
 HAT-P-65b and TOI-2031 Ab. Detail: [Planets that could still be added](extensive_methods.md#planets-that-could-still-be-added).
 
-### Data possible by email
+### Unpublished data, not used
 
-We do not use public data that its own team has not published, and we have emailed no author (the maintainer's decision). The visits that would help
-most are listed in [Data possible by email](extensive_methods.md#data-possible-by-email).
+The survey uses only JWST visits that their own team has published. It does not wait for the others or ask for them. They are
+[listed](extensive_methods.md#unpublished-data-not-used) as a record of what is left out.
 
 ### Planets left out
 
@@ -84,98 +84,100 @@ most are listed in [Data possible by email](extensive_methods.md#data-possible-b
 
 ## Data
 
-We reduce every published JWST transit of the sample planets in five modes, at a resolution of R = 100. No published spectrum enters a
-fit; we use them only to check ours.
-
-- **One published recipe per mode.** For each mode we start from one published reduction and reproduce its spectrum with our own pipeline. We then
-  change a setting only where a test shows it is defective, or where one of our rules for all planets replaces it.
-  - For NIRSpec (G395H and G395M) that recipe is the BOWIE-ALIGN reduction of WASP-15b (Kirk et al. 2025).
-  - The published recipe supplies the detector steps, the extraction windows, the background, the removal of 1/f noise (slow electronic noise), the
-    saturation handling and the time cut at the start.
-- **Software:** Eureka! for every mode, except that exoTEDRF does the first three stages for NIRISS SOSS, where Eureka! alone did
-  not pass our check against published spectra in a trial.
-- **MIRI LRS is used from 5.0 to 10.0 um only, for every planet.** The published WASP-39b spectrum drops at 10 um in all three of its
-  reductions, for no known reason (Powell et al. 2024), and no model fits the drop
-  ([MIRI LRS past 10 um](extensive_methods.md#miri-lrs-past-10-um)).
-- **MIRI start of visit:** the detector settles for up to about an hour. We now cut 144 s, or longer where the published reduction we compare
-  with cut longer. Decided for the next full rerun: cut 30 min and fit an exponential ramp on every MIRI visit.
-- **NIRSpec PRISM is not used.** Only WASP-39b has it, other modes cover its band at higher resolution, and its saturated part needs a
-  rule of its own.
-- **Bad pixels and columns** are found by one automatic rule, never by hand. Columns with light from another star are masked where that
-  visit's paper or data record masks them.
-
-Every setting and its source: [Where a setting comes from](extensive_methods.md#where-a-setting-comes-from) and
-[Reduction settings and their sources](extensive_methods.md#reduction-settings-and-their-sources).
-
-### Light curves
+We reduce every published JWST transit of the sample planets ourselves, in five modes, at a resolution of R = 100. Published spectra only check ours
+and never enter a fit.
 
 A light curve is the star's brightness through the transit. We first fit the sum of all wavelengths ("white light") for the orbit, then each
-wavelength bin for the planet's radius with that orbit fixed.
+wavelength bin for the planet's radius with that orbit fixed. Below, "now" means the present spectra and fits.
 
-- **Orbit:** circular for every planet, although five have published eccentricities (0.02 to 0.12); that moves a depth by under 0.3 ppm [M]. Each
-  detector now has its own orbit. Decided for the next full rerun: the two NIRSpec detectors of a visit share one.
-- **Baseline:** a straight line in time. An exponential ramp at the start of a visit is added only where that visit's paper fits one, never chosen from our
-  data. HAT-P-12b MIRI takes its ramp from another published analysis of the visit.
-- **Errors:** each light curve has a fitted factor on its errors. The atmospheric fit adds no further inflation.
-- **Limb darkening** (the star looks darker toward its edge) is fixed to the MPS-ATLAS stellar models for each host. We quote the effect of using another
-  stellar model as a systematic error.
-- **Outliers:** points beyond 5 sigma in time are clipped. An outlying wavelength bin is listed but never dropped.
-- **Spot crossings** are masked in time, not modelled. The times come from the visit's paper or its published light curve.
-- **Mirror tilts** get a step in flux only where a paper identified the event. An automatic check stops any visit with an unexplained step so that we look at it.
-- **Convergence:** a fit is refused when its chain for the radius or the orbit is too short.
+### One published recipe per mode
 
-Detail: [Orbit](extensive_methods.md#orbit), [Light curves](extensive_methods.md#light-curves),
-[Tilt events](extensive_methods.md#tilt-events).
+For each mode we start from one published reduction and reproduce its spectrum. We change a setting only where a test shows that it is
+defective, or where a rule for all planets replaces it. For NIRSpec the recipe is the BOWIE-ALIGN reduction of WASP-15b (Kirk et al. 2025). The software is
+Eureka!, with exoTEDRF for the first stages of NIRISS SOSS, where Eureka! alone failed our check.
+[Every setting and its source](extensive_methods.md#reduction-settings-and-their-sources).
+
+### Orbit
+
+**Orbit:** circular for every planet, although five have published eccentricities (0.02 to 0.12); that moves a depth by under 0.3 ppm [M]. Each
+detector now has its own orbit. Decided for the next full rerun: the two NIRSpec detectors of a visit share one.
+[Detail](extensive_methods.md#orbit).
+
+### Slow drifts and the start of a visit
+
+The brightness drifts during a visit, so we fit a straight line in time. The detector also settles at the start. A curve that dies away (an
+exponential ramp) is added only where that visit's paper fits one, never chosen from our data.
+
+- **NIRCam** keeps this rule: only HD 189733b gets the curve.
+- **MIRI** settles for up to about an hour. Now we cut 144 s, or longer where the paper did. Decided for the next full rerun: cut 30 min and
+  fit a line and one exponential on all five planets, with terms for the position and width of the star's trace.
+
+### Gaussian process for MIRI
+
+MIRI's detector rows also drift in ways that no simple curve describes. The fits now treat this as random noise, so their errors are 1.1 to 1.8
+times too small. A Gaussian process is a flexible noise model: it takes points close in time to be related, and learns from the light curve how
+strongly and for how long. The drift then widens the error on the depth, as it should.
+
+Decided for the next full rerun: the process published for WASP-80b (Triantafillides et al. 2026), with the same settings on all five planets. In
+tests it makes the errors about the right size on all five. The other modes get none: most of their light curves pass the same test without it.
+[Detail](extensive_methods.md#changes-and-data-left-out).
+
+### Limb darkening
+
+A star looks darker toward its edge, which changes the shape of a transit. We fix this from the MPS-ATLAS stellar models for each host, and quote the
+effect of another stellar model as a systematic error. No rule for fitting it freely passed our tests. The fixed values may move C/O and O/H by
+0.2-0.45 sigma on cool hosts [E].
+
+### Background and neighbouring stars
+
+- **MIRI:** the sky under the star's trace is not quite the sky beside it. We measure the difference on blank-sky exposures and subtract it (now in the
+  spectra, not yet in every fit).
+- **NIRISS,** decided for the next full rerun: the background has a step in brightness, so each side gets its own scale (one scale on WASP-166b's
+  smaller image). Light from neighbouring stars is subtracted where it could move a fitted value by over 0.25 sigma: WASP-39b and WASP-96b.
+- **NIRCam,** decided for the next full rerun: electronic noise is removed row by row.
+
+### Error bars and noise shared between bins
+
+Each light curve has a fitted factor on its errors, and the atmospheric fit inflates them no further. Decided for the next fits:
+
+- **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as now, makes slopes look too certain. Every retrieval will
+  use a published error matrix, built from what the light-curve fits leave over (Holmberg & Madhusudhan 2023). It is not yet tested on MIRI.
+- **Errors that a light curve cannot show:** uneven pixels on NIRCam, and the uncertainty of the sky correction on MIRI
+  ([detail](extensive_methods.md#errors-added-to-the-fits)).
+
+### Spots, mirror tilts and bad pixels
+
+- Times when the planet crosses a starspot are masked, not modelled. They come from the visit's paper or its published light curve.
+- A sudden mirror tilt gets a step in brightness only where a paper identified it. An automatic check stops any visit with an unexplained step.
+- Bad pixels and columns are found by one automatic rule. NIRISS columns lit by another star are masked as in the visit's paper.
+- Single points far off in time are clipped. An outlying wavelength bin is listed but never dropped.
 
 ### Accepting a spectrum
 
-We compare each spectrum with a published one of the same visit, after removing a constant offset. It passes when all four hold:
+We compare each spectrum with a published one of the same visit, after removing a constant offset. It passes when the median difference is under 0.5 sigma,
+under 5 % of the bins differ by over 2 sigma, our errors are 0.7 to 1.4 times the published ones, and the difference has no clear slope.
 
-1. the median difference is under 0.5 sigma;
-2. under 5 % of the bins differ by more than 2 sigma;
-3. our errors are between 0.7 and 1.4 times the published ones;
-4. the difference has no slope with wavelength beyond 3 times the slope's error.
+A failure stops the planet until the maintainer accepts it, with a traced cause or marked "cause open" (HAT-P-1b, detector NRS2). HAT-P-12b MIRI
+fails and waits for a decision; every other visit in the fits passes or has been accepted. [Detail](extensive_methods.md#accepting-a-spectrum).
 
-- A failure stops the planet until the maintainer accepts it. It is called "known explanation" when a test shows that the spectrum passes once the
-  cause is taken out. Otherwise the cause is open, as for HAT-P-1b on the NRS2 detector.
-- HAT-P-12b MIRI fails and waits for a decision. Every other visit in the fits passes or has been accepted.
-- Every choice made for one visit follows that visit's paper, has a traced cause, or fixes a clear error in the published
-  record that causes the disagreement (decided).
-- A visit with no published spectrum needs three other checks instead.
+### What is left out
 
-Detail: [Accepting a spectrum](extensive_methods.md#accepting-a-spectrum).
+- **MIRI outside 5-10 um:** WASP-39b's published spectrum drops at 10 um for no known reason ([detail](extensive_methods.md#miri-lrs-past-10-um)).
+- **NIRSpec PRISM:** only WASP-39b has it, and other modes cover its band at higher resolution.
+- **WASP-107b, detector NRS2:** its slope disagrees with Sing et al. 2024 and we do not know why (open).
+- **The bin near 1.083 um,** which holds helium escaping from the planet.
+- **Tuning by hand for one planet.**
 
-### Changes and data left out
+### Still open
 
-Decided for the next full rerun:
-
-- **Noise shared between wavelength bins:** the fits so far treat bins as independent, which makes slopes look too certain on NIRCam and SOSS.
-  The next fits use a published error matrix, built from the light-curve residuals, on every planet. It moves the finished fits by up to 0.45 sigma.
-- **1/f noise on NIRCam** is removed row by row, which cuts the slope error by 9-17 % on two visits.
-- **MIRI errors** are now 1.1 to 1.8 times too small, because detector rows drift slowly. All five visits get the
-  published WASP-80b noise model (a Gaussian process), and terms for the position and width of the star's trace.
-- **Two small errors are added to the bins** that a light-curve fit cannot see: uneven pixels on every NIRCam visit, and the uncertainty of
-  the sky-light correction on every MIRI visit ([detail](extensive_methods.md#errors-added-to-the-fits)).
-- **Neighbouring stars on SOSS:** their light is subtracted wherever it could move a fitted value by over 0.25 sigma: WASP-39b and WASP-96b.
-- **SOSS background** is scaled separately on each side of its step in brightness, as most papers do. WASP-166b's smaller subarray allows one scale only.
-
-Corrected in finished fits by reweighting their samples: overlapping gas absorption in the spectrum code (all planets), sky light in MIRI, and SOSS wavelengths.
-
-Left out or not done:
-
-- **WASP-107b G395H, detector NRS2:** its slope disagrees with Sing et al. 2024 and we do not know why (open).
-- **Free limb darkening:** no uniform rule passed its test. The fixed values may move C/O and O/H by 0.2-0.45 sigma on cool hosts [E].
-- **Tuning by hand for one planet** (drifts at the start of a visit, spots): not done.
-
-Detail: [Changes and data left out](extensive_methods.md#changes-and-data-left-out).
+- **MIRI:** the first reading is kept now, by an earlier decision, and dropping it is being tested. Also open: removing a 390 Hz electronic signal
+  (now left in), and a narrower extraction window (now 5 rows to each side).
+- **NIRSpec:** on WASP-107b's NRS1 detector the depth changes by about 0.8 % with the readings used. The cause is not proven, and no other planet is tested.
 
 ### Building the fit input
 
-- Each visit and detector may shift up or down by up to 600 ppm. The bluest one of each planet is the reference and does not shift.
-- Where two modes overlap, we keep the more precise one and cut the other.
-- One NIRISS bin near 1.083 um is left out of every fit: it holds a line of helium escaping from the planet, which the model lacks.
-
-Detail: [Building the fit input](extensive_methods.md#building-the-fit-input).
+Each visit and detector may shift up or down by up to 600 ppm, except the bluest one of each planet, which is the reference. Where two modes overlap, we
+keep the more precise one and cut the other. [Detail](extensive_methods.md#building-the-fit-input).
 
 ## Atmospheric model and retrieval
 
@@ -202,7 +204,7 @@ allowed before seeing the data). "x solar" means relative to the Sun.
 | Internal temperature (Tint) | 100-700 K, uniform | The WASP-39b fit is flat below 250 K; top from Thorngren et al. 2019 |
 | Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
 | Power-law cloud, every planet | log10 kappa -7 to 1 at 3.5 um; slope 0-12 | Every planet has the same. The slope limit of 12 starts at the next full rerun; earlier runs had 6, which WASP-96b presses against |
-| Mineral (Mie) cloud, fits with MIRI only | log10 mass fraction -11 to 0; log10 radius -3 to 1 (um); width 0.5 fixed | Added where a MIRI spectrum is fitted |
+| Mineral (Mie) cloud, fits with MIRI only | log10 mass fraction -11 to 0; log10 radius -3 to 1 (um); width 0.5 fixed | Added where a MIRI spectrum is fitted. Open: the same mineral (enstatite) on all five planets; HD 209458b now has forsterite |
 | Offset of each visit and detector | +-600 ppm | Measured JWST offsets reach 282-482 ppm |
 | Planet mass | Normal, at the most precise published value and its error | It sets the gravity |
 
