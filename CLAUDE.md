@@ -109,8 +109,7 @@ Logs, saved control files and JSON results written before this layout name the o
   parallel up to the CPU cap and the disk floor; do not hold a run back for an unrelated edit or review.
 - The queue uses five lanes of 16 CPUs, all 80 this machine allows. Before a start, check what else runs and set `LANES` in
   `run_queue.py` inside the free CPUs, and `ncpu` in `targets.toml` (the CPUs of one lane).
-- The visits of `TRIAL` go first. Until `trial_check.py` passes them the others are not started, or, with
-  `EXTRACT_DURING_TRIAL`, only downloaded and extracted.
+- The visits of `TRIAL` go first. Until `trial_check.py` passes them the others are only downloaded and extracted.
 - A download starts once home has room for the visit's peak (57 GB for HD 189733b F322W2) and `FLOOR_GIB` beside it; below
   `PAUSE_GIB` nothing starts. The queue then waits and says so in `queue.log`.
 - Raw files are deleted after Stage 1, but never those of MIRI. Earlier products are moved to `superseded_<time>/`.

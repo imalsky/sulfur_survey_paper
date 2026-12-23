@@ -1,7 +1,8 @@
 """Reduce every visit of ORDER, any mode, in parallel: the systemd user unit "reductions" (CLAUDE.md "Reductions").
 
-The visits of TRIAL, one a mode, go first. No other visit starts until trial_check.py has passed them; if it refuses,
-the queue ends there. A visit goes through these jobs, and a planet's visits meet at its shared orbit:
+The visits of TRIAL, one a mode, go first. Until trial_check.py has passed them the others are only downloaded and
+extracted, on CPUs the trial leaves free; if it refuses, the queue ends there. A visit goes through these jobs, and a
+planet's visits meet at its shared orbit:
 
     download   raw files, once the disk has room for the visit's peak
     extract    Stages 1-3; each stage's input is deleted once it is read, but MIRI's raw files are kept
@@ -62,7 +63,6 @@ LANES = (range(8, 24), range(24, 40), range(40, 56), [*range(56, 64), *range(72,
 WIDE = 16  # CPUs of a job: a whole lane
 NARROW = 4  # of a white job (one process a detector) and of SOSS Stages 1-3 (exoTEDRF runs one process a segment)
 MAX_DOWNLOADS = 2
-EXTRACT_DURING_TRIAL = False  # True: the other visits are downloaded and extracted on CPUs the trial leaves free
 FLOOR_GIB = 30.0  # home quota left free beside what the running visits still need at their peak: others write there too
 PAUSE_GIB = 20.0  # no job starts below this
 POLL_S = 60
@@ -173,15 +173,14 @@ class Plan:
                     jobs.append(job)
         if not self.trial_passed:
             own = {*self.trial, *(self.planet[v] for v in self.trial)}
-            early = [j for j in jobs if EXTRACT_DURING_TRIAL and j.name not in own and j.kind == "extract"]
+            early = [j for j in jobs if j.name not in own and j.kind == "extract"]
             jobs = [j for j in jobs if j.name in own] + early
             return [j for j in jobs if not self.busy(j.name)]
         return sorted((j for j in jobs if not self.busy(j.name)), key=lambda j: KIND_ORDER.index(j.kind))
 
     def to_download(self) -> list[str]:
         """Return the visits whose download could start, first to last."""
-        early = self.trial_passed or EXTRACT_DURING_TRIAL
-        return [v for v in self.order if self.reached[v] == "new" and not self.busy(v) and (early or v in self.trial)]
+        return [v for v in self.order if self.reached[v] == "new" and not self.busy(v)]
 
     def finish(self, job: Job, ok: bool) -> None:
         """Record a finished job."""

@@ -46,9 +46,10 @@ def test_the_trial_holds_back_the_others_and_an_orbit_waits_for_all_visits_of_it
     assert plan.trial_finished()
     assert names(plan) == []
     plan.reached.update(A_SOSS="new", B="new")
-    assert plan.to_download() == ["A_SOSS"]
-    plan.reached.update(A_SOSS="done", B="downloaded")
-    assert names(plan) == []
+    assert plan.to_download() == ["A_SOSS", "B"]
+    plan.reached.update(A_SOSS="downloaded", B="downloaded")
+    assert names(plan) == [("extract", "A_SOSS"), ("extract", "B")]  # C is extracted, and its fits wait
+    plan.reached["A_SOSS"] = "done"
     plan.trial_passed = True
     assert names(plan) == [("extract", "B"), ("white", "C_F322W2")]
 
@@ -223,16 +224,16 @@ def loop(tmp_path, monkeypatch):
     return ran, broken, said
 
 
-def test_a_failed_trial_starts_nothing_else(loop):
+def test_a_failed_trial_starts_no_fit_of_another_visit(loop):
     ran, broken, _ = loop
     broken.add(("fit", "A_SOSS"))
     assert q.main() == 1
-    assert {n.split("_")[0] for _, n in ran} == {"A"}
+    assert {k for k, n in ran if n.split("_")[0] != "A"} <= {"download", "extract"}
     broken.clear()  # and a restart goes on from the markers, to the end
     ran.clear()
     assert q.main() == 0
     assert ("extract", "A_SOSS") not in ran
-    assert ran.index(("fit", "A_SOSS")) < ran.index(("download", "B"))
+    assert ran.index(("fit", "A_SOSS")) < ran.index(("white", "B"))
     assert {n for k, n in ran if k == "fit"} >= {"A_SOSS", "B", "C_F322W2"}
 
 
@@ -241,7 +242,7 @@ def test_a_refused_trial_is_checked_again_on_a_restart_and_a_redone_one_too(loop
     broken.add(("trial", "check"))
     for _ in range(2):
         assert q.main() == 1
-        assert {n.split("_")[0] for _, n in ran} == {"A"}
+        assert {k for k, n in ran if n.split("_")[0] != "A"} <= {"download", "extract"}
     broken.clear()
     assert q.main() == 0
     (q.MARKERS / "A_SOSS.done").unlink()
