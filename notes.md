@@ -697,9 +697,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Cost of the current runs [M, the queue's wall times, GPU-hours, both jobs]: TOI-1130b 16.0, WASP-96b 17.7, GJ 3470b 18.2, HD 189733b 19.3,
     HAT-P-30b 19.7, HAT-P-1b 20.0, WASP-15b 20.3, NGTS-2b 20.6, HAT-P-26b 21.0, WASP-166b 21.0, WASP-80b 25.7: 219.5 for eleven. HD 209458b,
     WASP-39b and HAT-P-12b reached their time limits twice, about 32 each, unfinished, with 499, 7 and 20 of 3000 effective samples; the last two wrote no
-    posterior. All three can be resumed. All 15 again: 380-440 at the old speed [E, 40-55 for each of the four not finished], 420-530 with the finer
-    photolysis grid and cross sections at the layers' temperature (1.1-1.2 times [E]: hot tables take 1.03 times the steps over 959 rows and no
-    more time a step on a GPU [M]; the grid's part is a guess).
+    posterior. All three can be resumed. All 15 again: 380-440 at the old speed [E, 40-55 for each of the four not finished], 420-600 with the finer
+    photolysis grid and cross sections at the layers' temperature (1.1-1.35 times [E]: hot tables take 1.03 times the steps over 959 rows, all
+    eight gases 1.26 times the CPU time a row [M], and 396 lanes in place of 528 a few per cent [E]; the grid's part is a guess).
     Before all 15 can start, the 11 NIRCam visits are reduced again with the row median: 48.5 h one after another (Stage 5 with up to 32 fits at a time), 9 h of it
     Stages 1-4 and 39.5 h Stage 5 (17.5 h survey grid, 22 h published grid) [M, the last wall time of each step in their `stage_log.jsonl`; the
     downloads and white-light fits come on top].
