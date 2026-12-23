@@ -1,10 +1,10 @@
 """Build every survey case: product spectra, vulcan3 config, atmosphere and UV files, and the run spec.
 
 Run from this folder: python build_survey.py [case ...]. The planet table is planets.py; every rule applied here is in
-extensive_methods.md "Building the fit input". A case is refused by name, and nothing is
-written for it, when one of its in-house spectra is missing, failed its comparison without a matching row of
-ACCEPTED_FAILURES or was reduced under an older Stage 1-3 recipe, or when a file it would write is a reference of
-the reduction pipeline's pass bar.
+extensive_methods.md "Building the fit input". A case is refused by name, and nothing is written for it, when one of
+its in-house spectra is missing, failed its comparison without a matching row of ACCEPTED_FAILURES, was reduced under an
+older Stage 1-3 recipe or lacks its error correlation, or when a file it would write is a reference of the reduction
+pipeline's pass bar.
 """
 
 import csv
@@ -17,6 +17,7 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
+import error_correlation
 import nominal
 import numpy as np
 import uv
@@ -496,6 +497,7 @@ def _spec_text(p: Planet, f: dict[str, Any]) -> str:
     t = _setkey(t, "obs_dir", f["case_dir"])
     t = _setkey(t, "obs_products", prod)
     t = _setkey(t, "combo", f"[{', '.join(f['products'])}]")
+    t = _setkey(t, "obs_correlation", error_correlation.FILE_NAME)
     t = _setkey(t, "offset_reference", f"{f['ref']}                 # the bluest group")
     t = _setkey(t, "obs_wl_lo", f"{WL_LO:.2f}                        # um: the blue edge of every survey fit")
     t = _setkey(t, "obs_wl_hi", f"{f['wl_hi']:.2f}")
@@ -634,6 +636,7 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
     data: list[Product] = []
     refused: list[str] = []
     left_out: list[str] = []
+    correlations: dict[str, tuple[FloatArray, FloatArray]] = {}  # each file's lower bin edges and matrix
     for group, visit, name, src in p["products"]:
         if (REPO / case_dir / name).resolve() in references:
             refused.append(
@@ -643,7 +646,8 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
             continue
         try:
             d = load(src)
-        except NotAcceptedError as reason:
+            correlations[name] = d[1], error_correlation.product_correlation(src, REDUCED, d[1].size)
+        except (NotAcceptedError, error_correlation.NoMatrixError) as reason:
             refused.append(str(reason))
             continue
         wl, lo, hi = d[:3]
@@ -677,9 +681,13 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
         cuts += _list_outliers(group, d)
     s = _system(p, comp, mass, ars)
     files: dict[str, str] = {}
+    blocks: list[error_correlation.Block] = []
     products: dict[str, list[str]] = {}
     for group, _, d, name in data:
         files[f"{case_dir}/{name}"] = _csv_text(*d)
+        every_lo, matrix = correlations[name]
+        kept = np.isin(every_lo, d[1])
+        blocks.append((group, *d[:3], d[4], matrix[np.ix_(kept, kept)]))
         products.setdefault(group, []).append(name)
     ref = min(data, key=lambda d: d[2][0].min())[0]
     wl_all = np.concatenate([d[2][0] for d in data])
@@ -720,10 +728,12 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
         "teq": teq,
     }
     files[f"runs/survey/{p['spec']}.yaml"] = _spec_text(p, f)
+    matrix_file = error_correlation.file_bytes(blocks)
     # Every file is rendered before the first is written, so a failure above leaves the case as it was.
     for rel, text in files.items():
         (REPO / rel).parent.mkdir(parents=True, exist_ok=True)
         (REPO / rel).write_text(text)
+    (REPO / case_dir / error_correlation.FILE_NAME).write_bytes(matrix_file)
     print(
         f"{p['spec']}: {wl_all.size} bins {wl_all.min():.3f}-{wl_all.max():.3f} um, Teq {teq:.0f} K, ref {ref}, "
         f"cuts {len(cuts)}"

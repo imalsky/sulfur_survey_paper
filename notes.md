@@ -280,9 +280,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     darkening removes, 1.4). WASP-166b G395M (2.2 left) and HD 209458b F322W2 (curve, 4.1 left) carry slow drifts that a quadratic baseline removes (1.1, 0.9), but BIC in white light rejects it on both.
     HD 209458b's are 15-60 min wiggles of about 100 ppm, nearly the same in all colours and in both NIRCam visits: the star's surface [I].
   - Tried and not enough: a Gaussian process in each bin (Matern-3/2) cures 1 of the 7 (HD 189733b F444W); trace position and width, and the white-light residual as a term, cure none.
-- **Error matrix from the light-curve residuals (Holmberg & Madhusudhan 2023).** Decided by the maintainer for the next fits, every planet and detector by one rule; not in the likelihood or the spec builder yet. It replaces the
-  decision under "Noise shared between wavelength bins". Bins i and j of one detector or order get the error matrix C_ij = R_ij s_i s_j, with s the quoted light-curve errors and R the smoothed correlation of the light-curve residuals.
-  Errors that bins do not share (the NIRCam column error) go on the diagonal only [I]. Published for SOSS: Holmberg & Madhusudhan 2023 (MNRAS 524, 377, section 6.3), and in the retrievals of Constantinou & Madhusudhan 2024
+- **Error matrix from the light-curve residuals (Holmberg & Madhusudhan 2023).** Decided by the maintainer for the next fits, every planet and detector by one rule. In the code: `shared_noise.py` measures it, the spec builder writes it and
+  the likelihood reads it. It replaces the decision under "Noise shared between wavelength bins". Bins i and j of one detector or order get the error matrix C_ij = R_ij s_i s_j, with s the quoted light-curve errors and R the smoothed correlation of the light-curve residuals.
+  Added errors (the NIRCam column error, the MIRI sky error) go on the diagonal only [I]; most of the
+  MIRI one is in truth shared (`extensive_methods.md` "Errors added to the fit's"). Published for SOSS: Holmberg & Madhusudhan 2023 (MNRAS 524, 377, section 6.3), and in the retrievals of Constantinou & Madhusudhan 2024
   (arXiv:2403.04825, eq. 2) and the TOI-270 d SOSS paper (arXiv:2511.13830, eq. 2). A minority: the papers found are few, and no count over all papers was made.
   - Smoothing: R_ij = a + b exp(-|i-j|/L) off the diagonal, 1 on it, a and b at least 0 by least squares over all pairs, L the best of 1, 2, 4, 8, 16 and 32 bins. The raw matrix's own noise moves results (HAT-P-26b C/O by
     -0.35 sigma, the smooth one +0.02). Fitting a smooth function to a measured spectral correlation is published for direct imaging (Greco & Brandt 2016, ApJ 833, 134, eq. 8: two Gaussian terms and an independent one); the
@@ -298,9 +299,16 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     NIRSpec 1.09, 1.08 and 1.05. It first proposed shrinkage, then preferred the smooth form modestly after testing both (0.13 in ln probability per spectrum, 95 % -0.05 to +0.34).
   - Finished fits by reweighting, all inside the rule [M, `tilt/matrix_shift.log`]: HAT-P-26b, TOI-1130b and WASP-96b at most 0.08 sigma, WASP-166b C/O +0.13, GJ 3470b at most 0.19, HD 189733b S/O -0.41,
     WASP-80b S/O +0.45 and C/O +0.34. Widths change by 0.85 to 1.14.
+  - The smooth form is a little too small on NIRCam F322W2: with the raw matrix the slope error is 5-8 % larger on all five visits, and 0-5 % smaller on F444W [M, independent review of the code]. The rest of the pattern is the
+    amplifier structure below. On SOSS order 1 the scatter about the smooth form is sampling noise.
   - What it does not mend: drifts slower than the residuals show (HD 209458b F322W2, WASP-166b), a misfit inside the transit (WASP-107b SOSS), and the stronger correlation inside one NIRCam amplifier (+0.07 [M, outside review]).
   - Before the next fits: the matrix is measured again on the new light curves, and the fake-dip test repeated on NIRCam, since the row step lowers the shared part (mean correlation 0.60 to 0.49, 0.56 to 0.45 and 0.41 to 0.25 on three
-    visits [M, "NIRCam row-by-row 1/f subtraction"]). MIRI, whose light curves will have a Gaussian process, is not tested yet.
+    visits [M, "NIRCam row-by-row 1/f subtraction"]).
+  - MIRI, whose light curves have a Gaussian process: the slow noise is not counted twice, so the rule is the same [M, `miri/miri_gp.log`, five visits fitted with the process]. It is 0.26-0.57 of a depth's variance (median bin) and
+    stays in each bin's own error, which the matrix does not touch. Its series are hardly shared between bins (mean correlation -0.01 to +0.08), and the matrix is the same with the process in or out of the residuals. The matrix is
+    small on MIRI: slope errors grow by 1.02-1.04, against 1.00-1.07 with the slow noise given its own correlation.
+  - On the current spectra of the 32 fitted targets [M, `spectrum/*_correlation.csv`]: shared part 0.12-0.34 on NIRCam and at most 0.03 elsewhere. In the run files of 14 planets (HAT-P-12b's is not built), with the added errors on the
+    diagonal, the slope error of a detector grows by 0.97-1.40 on NIRCam, 1.27-1.33 on SOSS order 1, 1.01-1.06 on NIRSpec and 1.01-1.04 on MIRI.
 - **An automatic step search on the white-light residuals.** A jump over 10 "sigma" was added as a step. Injected
   jumps of 100-2500 ppm escaped and biased depths by +49 to +169 ppm, and by -207 ppm on WASP-96b, whose
   searchable window was 6 integrations [M, outside review]. Failed: replaced by steps only where a paper names the

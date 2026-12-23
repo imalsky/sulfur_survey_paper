@@ -1310,7 +1310,9 @@ The entries below are reduction changes that were tested or proposed and are not
   ppm/um (F444W), against 12 and 18 quoted [M], the slow-drift part uncertain by about 2 [E]. The finished posterior reweighted to that error matrix moves C/O by
   +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. That matrix added a drift and a 20 ppm term of our own.
   - Decided for the next fits: the published matrix (Holmberg & Madhusudhan 2023, section 6.3), one rule for every planet and detector. Bins i and j get C_ij = R_ij s_i s_j, with s the quoted errors and R the correlation of the
-    light-curve residuals, smoothed as a + b exp(-|i-j|/L) with 1 on the diagonal. There is no matrix between detectors, orders or visits. It is not tested on MIRI light curves with the Gaussian process. In a test on known answers the error over the quoted error falls from 1.19 to 1.08 on the ten planets
+    light-curve residuals, smoothed as a + b exp(-|i-j|/L) with 1 on the diagonal. There is no matrix between detectors, orders or visits. Errors added to the fit's go on the diagonal only. `shared_noise.py`
+    measures R, run by hand on each visit once its comparison is done, and the spec builder writes the whole case's matrix beside its spectra. On MIRI the residuals are those left after the Gaussian process; the process's noise stays in each bin's own error and is hardly shared
+    between bins. In a test on known answers the error over the quoted error falls from 1.19 to 1.08 on the ten planets
     with NIRCam or SOSS and stays 0.99 on NIRSpec. It moves the finished fits by at most 0.45 sigma (WASP-80b S/O). The runs so far lack it.
   - Record: `notes.md` "Error matrix from the light-curve residuals" and "Noise shared between wavelength bins".
 - **Column errors on NIRCam.** Each detector column's depth is off by about 0.4 % of the depth, from the pixels' response and not
@@ -1968,7 +1970,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     removed). Sources differ by up to 0.55 dex in [S/H] - [O/H],
     against a 0.20 dex error on WASP-39b's S/O [M]. One homogeneous source for every host would be needed.
   - Record: `extensive_methods.md` "What the papers on each planet did".
-- The likelihood of the runs so far is diagonal; the next fits use an error matrix ("Noise shared between wavelength bins").
+- The likelihood of the runs so far is diagonal; the run files now name an error matrix ("Noise shared between wavelength bins").
 - NIRCam bin errors are partly shared across wavelength. The channel residuals of every NIRCam visit correlate
   across wavelength (mean r 0.18-0.41, neighbours 0.24-0.54; NIRSpec, SOSS and MIRI 0.01-0.04) and the white
   light scatter is 2.6-6.7 times the pipeline error: leftover 1/f noise along the dispersion direction, which no

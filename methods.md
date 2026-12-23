@@ -145,7 +145,7 @@ effect of another set of models as a systematic error. No rule for fitting it fr
 The size of the errors is fitted for each light curve, and the atmospheric fit inflates them no further. Decided for the next fits:
 
 - **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as now, makes slopes look too certain. Every retrieval will
-  use a published error matrix that describes the sharing (Holmberg & Madhusudhan 2023). It is not yet tested on MIRI.
+  use a published error matrix that describes the sharing (Holmberg & Madhusudhan 2023), measured from what is left of each light curve after its fit.
 - **[Two added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, and the uncertainty of the
   sky correction on MIRI.
 

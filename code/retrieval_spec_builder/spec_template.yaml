@@ -27,6 +27,7 @@ config:
   obs_dir: data/cm24_wasp39b
   obs_products: {NIRISS: [NIRISS_O1_R100.csv, NIRISS_O2_R100.csv], NRS1: [G395H_NRS1_R100.csv], NRS2: [G395H_NRS2_R100.csv], MIRI: [MIRI_LRS_Powell2024.csv]}
   combo: [NIRISS, NRS1, NRS2, MIRI]      # the fitted groups
+  obs_correlation: bin_correlation.npz     # noise shared by a detector's bins (Holmberg & Madhusudhan 2023)
   offset_reference: NIRISS                 # the group with no offset: the bluest
   obs_wl_lo: 1.02                        # um, inside the model band (1.01-12.1 um)
   prior_Tirr: [650.1, 2275.3]            # [0.4, 1.4] x sqrt(2) Teq, Teq 1149 K

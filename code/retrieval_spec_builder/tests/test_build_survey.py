@@ -75,6 +75,16 @@ def write_product(path: Path, edges: list[float], err: float = 1e-4) -> None:
     path.write_text(b._csv_text(0.5 * (lo + hi), lo, hi, np.full(lo.size, 0.01), np.full(lo.size, err)))
 
 
+def write_correlation(spectrum: Path, correlation: float | b.FloatArray) -> None:
+    """Write the matrix file of a spectrum; a number is the correlation between any two of its bins."""
+    header, *rows = spectrum.read_text().splitlines()
+    n = len(rows)
+    matrix = np.where(np.eye(n, dtype=bool), 1.0, correlation)
+    lines = [header + "".join(f",r{k}" for k in range(n))]
+    lines += [row + "".join(f",{x}" for x in line) for row, line in zip(rows, matrix, strict=True)]
+    spectrum.with_name(f"{spectrum.stem}_correlation.csv").write_text("\n".join(lines) + "\n")
+
+
 @pytest.fixture
 def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
     """Build a one-planet survey in a temporary folder: an accepted in-house G395M spectrum and a published MIRI one."""
@@ -85,6 +95,7 @@ def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
     )
     (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/published/G395M.csv"\n')
     write_product(reduced / "Planet/spectrum/G395M_NRS1_R100.csv", [3.0, 3.1, 3.2, 3.3])
+    write_correlation(reduced / "Planet/spectrum/G395M_NRS1_R100.csv", 0.2)
     record = reduced / "Planet/compare.json"
     groups = {"nrs1": {"checks": dict.fromkeys(b.PASS_BAR_CHECKS, True)}}
     accepted = {"pass_all": True, "science_files": ["G395M_NRS1_R100.csv"], "stage3_revision": 7, "groups": groups}
@@ -311,12 +322,42 @@ def test_a_planet_with_products_of_several_modes_reads_each_target_and_refuses_a
     (refusal,) = b.build(planet, *tables)
     assert "larger errors" in refusal
     write_product(total, [2.5, 2.6, 2.7], err=2e-4)
+    (refusal,) = b.build(planet, *tables)
+    assert "shared_noise.py" in refusal
+    assert written(repo) == []
+    write_correlation(nircam / "spectrum/F322W2_NRCALONG_R100.csv", 0.4)
     assert b.build(planet, *tables) == []
     spec = (repo / "runs/survey/planet_all.yaml").read_text()
     assert "combo: [G395M, MIRI, F322W2]" in spec
     assert "# Groups reduced in house: G395M, F322W2; used as published: MIRI." in spec
     fitted = np.loadtxt(repo / "data/survey/planet/F322W2_NRCALONG_R100_total_err.csv", delimiter=",", skiprows=1)
     assert np.allclose(fitted[:, 5], 2e-4 / (2 * 0.1))
+    # by wavelength: two F322W2 bins, three G395M bins, two bins of the published MIRI spectrum
+    assert "obs_correlation: bin_correlation.npz" in spec
+    with np.load(repo / "data/survey/planet/bin_correlation.npz") as f:
+        rho = f["correlation"]
+        assert f["group"].tolist() == ["F322W2"] * 2 + ["G395M"] * 3 + ["MIRI"] * 2
+        assert np.allclose(f["wl_lo"], [2.5, 2.6, 3.0, 3.1, 3.2, 9.0, 9.4])
+        assert np.allclose(f["sigma"], [2e-4] * 2 + [1e-4] * 5)
+    expected = np.zeros((7, 7))
+    expected[:2, :2] = 0.4 * (1e-4 / 2e-4) ** 2  # the added error is each bin's own
+    expected[2:5, 2:5] = 0.2
+    np.fill_diagonal(expected, 1.0)
+    assert np.allclose(rho, expected)
+
+
+def test_the_matrix_of_the_kept_bins_is_fitted_and_that_of_another_reduction_is_refused(survey: Survey) -> None:
+    planet, tables, repo, record, _ = survey
+    spectrum = record.parent / "spectrum/G395M_NRS1_R100.csv"
+    write_product(spectrum, [0.9, 1.0, 1.07, 1.13, 1.2])  # the fit leaves out bins 0 (its window) and 2 (helium)
+    (refusal,) = b.build(planet, *tables)
+    assert "belongs to another version" in refusal
+    assert written(repo) == []
+    write_correlation(spectrum, np.add.outer(np.arange(4), np.arange(4)) / 10)
+    assert b.build(planet, *tables) == []
+    with np.load(repo / "data/survey/planet/bin_correlation.npz") as f:
+        assert f["group"].tolist() == ["G395M"] * 2 + ["MIRI"] * 2
+        assert np.allclose(f["correlation"][:2, :2], [[1.0, 0.4], [0.4, 1.0]])
 
 
 def test_the_checks_required_of_a_comparison_are_the_checks_the_driver_makes() -> None:
