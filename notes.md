@@ -3747,8 +3747,8 @@ shown to be ours.
   - The NRS1 ramp (next entry) is not needed: its flux line alone takes 67.0 for 30 to 57.0 for 29, but beside the two steps it fits 0.05 +- 0.43 of itself and gains nothing (40.1) [M, `ramp_halves_and_flux.log`].
   - Not the cause: the NRS1 aperture (next entry); refits with one orbit for both, the time stamps, the spot window kept or widened, a quadratic baseline or parts of the transit left out keep
     the shape (scripts not kept). Cool spots covering 4-5 % more of the star in the NIRCam visit would fit as well as the ramp does, but need an offset between the modes of about 600 ppm [E], so they are unlikely.
-- **NIRCam F322W2: jumps where the amplifiers meet, on every planet** [M, `records/reduction_checks/mode_and_detector_agreement/` (`amplifier_steps_published.log`, `amplifier_steps_in_fits.log`)].
-  GJ 3470b, HD 189733b, HD 209458b and WASP-80b are fitted across both edges. WASP-39b and WASP-107b use NRS1 there and keep F322W2 only on either side.
+- **NIRCam F322W2: jumps where the amplifiers meet, checked on six planets** [M, `records/reduction_checks/mode_and_detector_agreement/` (`amplifier_steps_published.log`, `amplifier_steps_in_fits.log`)].
+  Seen on WASP-39b, WASP-80b and WASP-107b, not on HD 189733b and HD 209458b, unclear on GJ 3470b. GJ 3470b, HD 189733b, HD 209458b and WASP-80b are fitted across both edges. WASP-39b and WASP-107b use NRS1 there and keep F322W2 only on either side.
   - At 2.893 um, red minus blue. Free jumps inside the finished fits: GJ 3470b +32 +- 26 ppm, HD 189733b -25 +- 18, WASP-80b +72 +- 26 (few effective rows), HD 209458b +9 +- 12 (unfinished run), with bin errors
     of 52, 37, 54 and 21 ppm. Against another instrument: WASP-107b +150 +- 35 (our NRS1), WASP-39b +112 +- 50 (PRISM of Carter et al. 2024, whose NRS1 shows none, -64 +- 63).
   - At 3.391 um only WASP-107b has a clear one (-145 +- 25, in all four reductions of the visit); the other five are between -34 and +2 ppm, at most 2.4 sigma. Not explained.
