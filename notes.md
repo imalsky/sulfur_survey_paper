@@ -2731,19 +2731,27 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     (one inferred), and two use exactly this rule: Powell et al. 2024 (SPARTA, 112 integrations) and Grant et al. 2023 (Eureka!, 65 integrations). NIRCam already cuts 30 min.
   - HD 209458b takes the ramp because the whole pre-transit stretch is used (5.8 h, not the 12724 s cut): in simulations the ramp fit is biased by -7 ppm with a pull of 1.01, a line alone by -70 ppm with 1.70.
   - Trace position and width as two linear terms (9 of 14 papers): depths move by 3-7 ppm rms, 18 at most, errors by 0.5 % at most. Position is significant on HD 209458b only (13 of 20 bins by BIC).
-  - Extraction half-width, HAT-P-12b only (error 241 ppm): 4 rows +6 mean, 19 rms; 3 rows -3, 44, against our 5. About 10 papers use 4.
+  - Extraction half-width: HAT-P-12b (error 241 ppm), 4 rows +6 mean, 19 rms and 3 rows -3, 44, against our 5; WASP-107b, 4 rows +5 / 9 and errors 88 to 93 ppm. No gain in error or score. 10 of 15 papers use about 4 [M, the paper texts].
   - Cleaning every pixel in time: against a running median -2 mean, 12 rms; Eureka!'s `ff_outlier` 0, 4. `ff_outlier` measures its limit over the whole visit, transit included, and in synthetic
     pixels removes 15 sigma hits on HD 209458b (99 %) but few or none on WASP-107b, WASP-80b and HAT-P-12b (0-5 %; WASP-39b 64 %). No gain in error or score: not needed beside the outlier rejection of the optimal extraction.
   - Detector steps, HAT-P-12b from raw data against production (mean / rms of the change over 5-10 um, ppm; errors within 2 %) [M]: first group dropped +12 / 10; with the 390 Hz step as well +12 / 11; first group dropped
-    and the RSCD step on +45 / 41, with 2 % more noise. RSCD is proposed off, because it leaves too few of HD 209458b's 7 groups. The first group and the 390 Hz step are open until the last two visits finish. Dropping the first group is what most papers do, but it would reopen
-    the maintainer's decision to keep it ("MIRI pilot: jump step, first group and the blue bins"); production still keeps it.
+    and the RSCD step on +45 / 41, with 2 % more noise. The first group is dropped in 12 of 14 papers, 390 Hz removed in 7 and RSCD run in 7.
     HD 209458b [M]: first group dropped +2 / 38 with 11 % more point-to-point noise (672 to 747 ppm) and 16 % larger depth errors (83 to 96 ppm); with the 390 Hz step as well +2 / 38, noise 744. The cost comes from its 7 groups;
     the fake-dip score does not change (0.79, 0.80 over 13 edge shifts), and the 390 Hz step changes this visit by 1 ppm on average.
     WASP-80b [M]: first group dropped +11 / 47 with 1 % more noise and depth errors 134 to 139 ppm; with the 390 Hz step as well +11 / 47, errors 135 ppm. The change is 0.28 errors rms over the bins; the last bin moves most, -161 ppm.
   - Spot mask, WASP-80b (`spot_mask.py`, `spot_mask.txt`), with the process and the 30 min cut: unmasking the two windows (599 integrations) lowers the white-light depth from 29278 +- 27 to
     29133 +- 50 ppm. The 20 bins fall by 156 ppm on average, 83 rms about it, slope -21 ppm/um; the median error is 123 ppm masked, 147 unmasked. The process does not replace the mask, so the mask stays.
     The rule is the survey's one for every visit: mask a crossing only where that visit's paper reports it. Among the five MIRI visits that is WASP-80b alone.
-  - Not established: width and cleaning on the other four visits; why MIRI at 5.0-5.5 um sits 260-450 ppm below NIRCam at 4.7-5.0 um on the three visits compared.
+    WASP-107b [M]: first group dropped +20 / 18, errors 89 ppm either way; with the 390 Hz step as well +19 / 18, errors 88 ppm.
+  - The whole recipe [M, `records/reduction_checks/miri_settling/recipe_check/`; proposed, no spectrum in use has changed]: first group kept, 390 Hz and RSCD off, 5 rows, no extra cleaning, a spot crossing masked only where the
+    visit's paper reports one, and the approved start rule, process and trace terms. Stages 1-4 stay as they are. The first group stays because dropping it only shifts the depths (+2 to +20 ppm on average, which the
+    free MIRI offset takes up) and makes HD 209458b's errors 16 % larger; no visit gains. An independent outside review reaches the same choices and finds no error in the test code.
+    Pipeline fits on our bins against production, mean / rms in ppm, median error: HAT-P-12b -32 / 59, 174 to 208; WASP-39b -20 / 68, 162 to 193; WASP-80b +9 / 49, 78 to 103; WASP-107b +4 / 41, 56 to 77; HD 209458b -4 / 38, 52 to 72.
+    Every channel's depth chain is at least 23 autocorrelation times long and its halves agree to 0.15 errors. WASP-80b's white light is not settled at 12000 steps: the process length moves between two solutions and the depth error
+    from 45 to 33 ppm; the orbit moves by 0.24 errors at most. A run three times longer is under way.
+    Shift of the saved retrieval samples by reweighting, in old errors (O/H, C/O, S/O): WASP-80b -0.31, -0.66, -0.81; HAT-P-12b -0.08, +0.14, -0.48; HD 209458b -0.32, -0.14, -0.38; WASP-39b -0.59, +0.29, +0.55. The last two are
+    rough (Pareto shape above 0.7), and WASP-107b has 4 effective samples, so no estimate. Best row's MIRI chi-square: 43.9 to 26.5, 27.8 to 14.1, 81.8 to 35.7 and 27.4 to 13.2, in part from the larger errors [E].
+  - Not established: width on HD 209458b and WASP-80b; cleaning on the other four visits; why MIRI at 5.0-5.5 um sits 260-450 ppm below NIRCam at 4.7-5.0 um on the three visits compared.
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
   `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4
