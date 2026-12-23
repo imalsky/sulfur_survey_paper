@@ -240,7 +240,7 @@ Detail: `extensive_methods.md`.
   and S/O by -0.6 sigma.
 - **Row-by-row 1/f noise on NIRCam:** the next full rerun removes it (decided; automatic). That
   cuts the slope error 9-17 % on two visits.
-- **Wider MIRI errors:** slow row drifts make them 1.1 to 1.8 times too small [E]. Open.
+- **Wider MIRI errors:** slow row drifts make them 1.1 to 1.8 times too small. Open.
 - **Correcting, by reweighting:** gas overlap in the spectrum code (all), MIRI sky light, SOSS wavelengths (`notes.md`).
 - **Free limb darkening:** no uniform rule passed its test. Fixed values may move C/O and O/H by 0.2-0.45 sigma on cool
   hosts [E].

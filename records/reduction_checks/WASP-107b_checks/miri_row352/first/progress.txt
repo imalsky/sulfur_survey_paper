@@ -1,0 +1,25 @@
+Tue Dec 22 10:00:38 PM PST 2026
+b01: fitter copy; published bin 6.8277-6.9710 = rows 350,351,(352)
+b05: Dyrek x3 = rows 350-352 incl. flagged row 352 (their errors = 3 rows); with 352 used, box: Eureka! +0.18, CASCADe -0.86, TEATRO -0.85 sigma; masked +3.20,+2.39,+2.41. flagged pixel (352,36) = trace centre, raw ramp normal
+b06: raw ramps (no refs, no flags): row 352 WITH its flagged centre pixel 19302+-139, still low (350: 19771, 351: 20560, 353: 20420; raw scale is -440 against production). 3-row bin 19803 raw ~ 20250 on production scale = published on our scale (20176 E!, 20287 C, 20285 T, 20353 W)
+b07: row light curves / band mean, WASP-107b raw: first principal component (30 % of variance) follows the transit (r=-0.96), loadings alternate odd/even rows; lag-2 row correlation +0.45, lag-1 -0.25 at 28 min -> odd-even row effect tied to the transit
+b08: NO steady odd-even depth difference in any visit (b07's PC0 includes the planet's spectrum; redo with the smooth spectrum removed)
+b09: every visit has ONE strong common row mode (eigenvalue 90-220 against white 6-10), slow in time (r with time 0.76-0.91), row loadings alternate; W107: correlates -0.46 with transit
+b10: the leading row mode is the SAME odd-even settling pattern in WASP-107b, -39b, -80b, HAT-P-12b (row loadings correlate 0.67-0.88 between visits), fastest at the start; row DEPTH residuals do not correlate between visits (|r|<0.2)
+b11 (raw, WASP-107b): flagged pixel (352,36) is NORMAL: noise 5057 vs 5079+-206, slow noise 2.39 vs 2.06, depth 20068+-214 vs col-36 median 19540 sd 1399. Every pixel's depth scatters by ~1400 ppm (7 % of the depth) whatever its flux => multiplicative per-pixel drift, the source of the row scatter
+b12: per-pixel drift 1100-1500 ppm rms at >1 h, independent pixel to pixel (nearest rows -0.25), not low-rank (top mode 13 % of excess), same ppm at 45 and 350 DN/group => multiplicative low-frequency pixel noise. Saturates at ~2 h lag. Real transit no worse than fake dips in absolute ppm.
+b13 (ramp rate free): fake transits, scatter/fit error. WASP-107b n=2 rows 1.88 (1.6-2.2), n=3 1.74, n=6 1.72; absolute sd for the 2-row bin at +-0.4T 202-217 ppm, real transit 230. Other visits n=6: W39 1.29, W80 1.45, H12 1.31, HD209 1.74. Free ramp does not remove it.
+b16 DEMONSTRATION (production rates, bin 6.90, offset from other bins): row 352 in: Dyrek Eureka! recipe +0.53 s (dropped pixel +0.23), TEATRO recipe -0.47, CASCADe -1.45; row 352 out: +2.68, +3.14, +1.11. Welbanks et al. mask 352 in their record: their recipe +0.33 with 352 out, -1.66 with it in.
+b17: published error ratios (bin 6.90 / neighbours) 1.14 1.22 1.19 = recipes with 352 in (1.14 1.00 1.16; out: 1.36 1.31 1.39); Welbanks 1.72 = 352 out (1.48; in 1.12)
+b11/b06 on WASP-39b and HD209458b raw: pixel (352,36) normal there too (noise ratio 0.97, 0.99; red 1.23/1.20, 2.31/2.22; depth inside the scatter)
+b18 placebo: leaving one row of three out changes a bin by sd 175 ppm; the +335 here has 8 % chance. Row 352 without its centre pixel is -1584 ppm (-3.1 sd, 1 row in ~100)
+b19: row 352 rises by ~2000 ppm about 0.4 h BEFORE ingress (all of cols 35-38), i.e. a detector drift, not the planet (fig b19.png)
+b21: pass bar with the cause out (352 in): 6.90 um +3.32 -> +0.68/+0.97; median 0.505/0.503 and 2 of 34 (5.10, 7.62) stay, so the bar still fails by the known reasons
+b22: survey bin 6.75-7.00 with the flagged pixel used instead of the row masked (raw): W107 -113, W39 +47, HD209 +7 ppm. Keeping the row but dropping only the pixel biases (HD209 +111..126)
+b23: residual permutation gives 0.8-2.2 x per row, 0.9 x for the bin: it misses the drift the fit absorbs; fake dips are the measure used
+b24: rows 351, 353 not special: Stage 3 leak +58/-15 vs all rows +65 sd 68; jump flags normal; opt - box normal; (351,36),(353,36) depths within 1 sd in three visits
+b16 on other Stage 1 choices (lin, dyr=all three of theirs, jump2, ipc): Dyrek Eureka! recipe with 352 in +4..+127 ppm (dyr +99 interp, +4 dropped), out +364..+434; TEATRO in -96..+30 (lin +6, other bins agree to 30 ppm rms), out +311..+391; CASCADe undecided (in -161..-297, out +17..+142); Welbanks (352 out by its own file) -16..+51, in -214..-318
+b25 (flag cleared, production pipeline): row 352 19674+-125 with its centre pixel, 19048+-150 without; bin 6.90 20146+-60 (352 out 20445); survey bin 6.75-7.00 20365+-49 (out 20475+-59)
+b16 rscd4, nojump, emi: same split (Dyrek E! in +28..+102, out +378..+407; TEATRO in -16..-40, out +340..+371; Welbanks out +9..+43, in -241..-264). b26: no Stage 1 choice (jump, first groups, EMI, flag) lowers the row scatter (355-374 ppm). b27: corrected bin z 1.8; placebo view 1.7 (p 0.09)
+b28 (closes the open test): survey 0.25 um bins, fake transits, ramp rate free / held: W107 1.83/1.85, W39 1.23/1.19, W80 1.71/1.70, H12 1.06/1.29, HD209 1.19/1.19
+END. rate/ holds only prod and unflag cut-outs (regenerable with s12.py, s12b.py, raw.py)

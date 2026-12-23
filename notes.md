@@ -779,7 +779,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
-  - The old WASP-107b run was stopped; the new one waits for its MIRI spectrum (one bin, under investigation) and the switch of the
+  - The old WASP-107b run was stopped; the new one waits for its MIRI spectrum (acceptance) and the switch of the
     UV cross sections. It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
     eight worst of the MIRI channel with or without a star term, so it does not cause the misfit [M, `resid.py`].
   - Leaving that bin out changes the shifts of HD 209458b, WASP-39b and WASP-80b by at most 0.06 sigma and their best chi-square by at
@@ -2414,8 +2414,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     -0.24 to -0.46), and the pattern does not repeat between planets. The same three-of-six choice at other rows moves the
     depth by 153-280 ppm rms, 1.5-3 times what the errors give (`placebo.log`). No steady odd-even row pattern.
   - Against the papers (`bar.log`, least squares): the bin goes from -1.7 to -0.2 sigma on HD 209458b, from +0.2 to
-    +3.2 on WASP-107b, and stays within 0.9 on the others. Three reductions of Dyrek et al. 2024 and that of Welbanks et
-    al. 2024 all dip there on WASP-107b, so part of that dip is in the data.
+    +3.2 on WASP-107b, and stays within 0.9 on the others. Three reductions of Dyrek et al. 2024 dip there on WASP-107b,
+    and Welbanks et al. 2024, whose file masks row 352, dip less (20470 +- 122): the dip is mostly row 352 (below).
   - Other detectors: leaving the neighbours in moves NIRCam and NIRSpec bins by 0.16-0.36 of their error (rms), without
     a preferred sign; WASP-166b NRS1 0.95, at most 2.2 (Stage 3 sums, not refits).
   - Cause of the row scatter: slow drifts of single rows over the visit, not the transit or the planet. A second,
@@ -2424,7 +2424,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - In the 0.25 um bins the same fake dips scatter by about 1.25 (HAT-P-12b), 1.1 (HD 209458b), 1.8 (WASP-107b), 1.5
     (WASP-39b) and 1.65 (WASP-80b) times their white error, the median over the dip positions (`fakebin.log`; ramp rate
     held at its median, so a part can be the ramp's shape) [M]. The quoted MIRI bin errors are then too small by
-    about these factors [I]. OPEN: a test with the ramp rate free.
+    about these factors [I].
+  - The same with the ramp rate free, by two separate codes [M, `records/reduction_checks/WASP-107b_checks/miri_row352/`]: WASP-107b 1.83 and 1.66 +- 0.13, WASP-80b 1.71 and
+    1.83 +- 0.37, WASP-39b 1.23 and 1.11 +- 0.07, HD 209458b 1.19 and 1.18 +- 0.09, HAT-P-12b 1.06 and 1.10 +- 0.11. The factor is larger below 7.5 um
+    than above on four visits (WASP-107b 2.0 against 1.15), so one number per visit is wrong at both ends. WASP-107b has room for only about two
+    independent fake transits. The size is measured; whether to widen the fit's errors is the maintainer's decision.
   - Verdict: the neighbour rows are good on MIRI and are kept (decided by the maintainer; `static_flag_neighbours`). All
     five spectra now have the new mask ("MIRI sky light under the trace").
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
@@ -3460,7 +3464,20 @@ shown to be ours.
     it probably keeps this sky too [I: its recipe for this visit is not published]. Not accepted: under investigation [M, the review].
   - WASP-107b rebuilt, with 12000 steps: its depths rise by 7, 63 (one bin, the row mask), 25, 50 and 33 ppm. Against Dyrek et al. the median is 0.510 (was
     0.515) and 3 of 34 bins are beyond 2 sigma: 5.10 um (+2.2) and 7.62 um (-2.1) as before, and now 6.90 um (+3.3), where the two rows are
-    no longer masked. Slope +2 +- 17 ppm/um. Not accepted: under investigation [M, `compare.json`].
+    no longer masked. Slope +2 +- 17 ppm/um [M, `compare.json`].
+    - The 6.90 um bin: its cause is row 352. The published bin holds rows 350-352. The static-flag rule drops 352, which reads 900-950 ppm low
+      (1400-1500 with its one flagged pixel, column 36, left out). With the row put back the bin is at +0.7 sigma (optimal) or +0.2 (box), and the
+      recipes of Dyrek et al.'s Eureka! and TEATRO spectra give +0.5 and -0.5 with it, +2.7 and +3.1 without [M]. That their spectrum uses the row is inferred: the paper
+      names no masked row, and its larger error in this bin fits the row being in.
+    - Why the row is low: detector drift on this visit, not the planet. Its flux rises 0.4 h before ingress; on the other four visits it reads high,
+      by 580-1270 ppm, and row residuals do not repeat between visits [M]. Leaving out one row of three elsewhere moves a bin this much in 8 % of cases.
+    - What is left with the row in: median 0.503 and 5.10 and 7.62 um, as before the rebuild. Two baseline models (ours and theirs) fitted to one simulated
+      light curve differ by 0.75 of the bar's sigma with white noise and 1.16 with the measured drift; the observed rms is 1.15. So the rest is what two
+      baseline models make of the same drift [M, an outside review with its own code]. Widening both spectra's errors also passes the bar, but
+      that proves little: the two share their photons.
+    - Rejected: clearing the flag of that pixel (it needs Stage 1 reruns and moves the 6.75-7.00 um bin by -110 ppm on WASP-107b, +47 on WASP-39b and +7 on HD 209458b, all below
+      the drift), and keeping the row without the pixel (biased, +111 ppm on HD 209458b). The rule stays: row 352 out, 351 and 353 in.
+    - Still failing: the acceptance is the maintainer's decision. Record: `records/reduction_checks/WASP-107b_checks/miri_row352/`.
   - The 6.75-7.00 um bin with one row masked, new minus old: HAT-P-12b +250 ppm, HD 209458b +267 ppm, WASP-107b +207, WASP-39b +26, WASP-80b -24. Are
     the two rows now used (351, 353) biased high? Together over the five visits they read +0.82 +- 0.66 % of the depth above their neighbours,
     and 11 % of other row pairs do as much, so there is no evidence of it, and 1-2 % is not excluded [M, the review]. The new value
