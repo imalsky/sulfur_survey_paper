@@ -190,9 +190,14 @@ allowed before seeing the data). "x solar" means relative to the Sun.
 | Internal temperature (Tint) | 100-700 K, uniform | The WASP-39b fit is flat below 250 K; top from Thorngren et al. 2019 |
 | Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
 | Power-law cloud, every planet | log10 kappa -7 to 1 at 3.5 um; slope 0-12 | Every planet has the same. The slope limit of 12 starts at the next full rerun; earlier runs had 6, which WASP-96b presses against |
-| Mineral (Mie) cloud, fits with MIRI only | log10 mass fraction -11 to 0; log10 radius -3 to 1 (um); width 0.5 fixed | Added where a MIRI spectrum is fitted. Open: the same mineral (enstatite) on all five planets; HD 209458b now has forsterite |
+| Mineral (Mie) cloud, fits with MIRI only | log10 mass fraction -11 to 0; log10 radius -3 to 1 (um); width 0.5 fixed | Added where a MIRI spectrum is fitted. The mineral is enstatite (MgSiO3) on all five planets |
 | Offset of each visit and detector | +-600 ppm | Measured JWST offsets reach 282-482 ppm |
 | Planet mass | Normal, at the most precise published value and its error | It sets the gravity |
+
+**Why enstatite.** One mineral for all five planets avoids a choice planet by planet, and no paper on them pins the mineral down. Theory expects enstatite in silicate
+clouds whatever the star's magnesium-to-silicon ratio (Calamari et al. 2024). With forsterite (Mg2SiO4) instead, the abundances move by 0.05 sigma or less on
+WASP-39b, HAT-P-12b and WASP-80b. HD 209458b fits better with enstatite, and the choice moves its C/O and S/O by about half a sigma. Chubb et al. 2026 prefer
+forsterite over enstatite alone for that planet once NIRCam and Hubble data join MIRI. WASP-107b could not be tested, because its run had not settled.
 
 The sampler is nautilus with 1000 live points, and a final run stops at 3000 effective samples. To save time, each chemistry solve starts from a
 similar solved case. Every run therefore ends with a **cold check**: a batch of results is solved again from scratch, and the run fails if the mean metallicity, C/O, Kzz

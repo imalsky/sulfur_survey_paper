@@ -1601,13 +1601,29 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 ### Clouds
 
 - Every planet has a power-law cloud.
-- A fit that includes MIRI adds one Mie condensate (`powerlaw_mie`): the material named by the MIRI paper, or
-  MgSiO3 if it names none.
-  - These are MgSiO3 for WASP-39b, HAT-P-12b, WASP-80b and WASP-107b, and Mg2SiO4 for HD 209458b.
-  - Open: MgSiO3 (enstatite) on all five, so that the mineral follows one rule.
-  - WASP-107b: Dyrek et al. 2024 prefer every silicate cloud they tried, MgSiO3 alone over a parametrised cloud at
-    6.6 sigma (their SI Table 3; `records/planet_papers/pdf/`).
-  - This follows Dubey et al. 2026.
+- A fit that includes MIRI adds one Mie condensate (`powerlaw_mie`), amorphous MgSiO3 (enstatite) on all five planets: WASP-39b, HD 209458b, HAT-P-12b,
+  WASP-80b and WASP-107b (the maintainer decided). It replaces the rule "the material the MIRI paper names, else MgSiO3", which gave HD 209458b Mg2SiO4.
+  - Why one mineral: one method for every planet. Taking each paper's mineral would need a paper that is confident of one, and none is ("What the papers on each
+    planet did"): no feature on WASP-39b, HAT-P-12b and WASP-80b, no material singled out on WASP-107b, Mg2SiO4 or its mix with MgSiO3 on HD 209458b.
+  - Why MgSiO3: Calamari et al. 2024 predict MgSiO3 with SiO2 below a bulk Mg/Si of about 0.9 and MgSiO3 with Mg2SiO4 above it, so it is in both cases
+    [M, `records/planet_papers/pdf/calamari24.pdf`].
+  - WASP-107b: Dyrek et al. 2024 prefer every silicate cloud they tried over a parametrised cloud: SiO alone at 7.8 sigma, MgSiO3 at 6.6, SiO2 at 5.1
+    (their SI Table 3; `records/planet_papers/pdf/`). So the silicate is detected and the mineral is not.
+  - Against it: on HD 209458b, Chubb et al. 2026 prefer Mg2SiO4 over MgSiO3 alone by 18.7 in ln Z once NIRCam and HST data join MIRI (1.4 on MIRI alone).
+  - What the choice does, on 400 saved models per planet at fixed chemistry, temperature and power-law cloud. Shifts are in sigma, from Mg2SiO4 to MgSiO3; a positive
+    ln B favours MgSiO3 [M, `records/retrieval_method_checks/cloud_mineral/`]:
+
+    | Planet | ln B | Best chi-square, MgSiO3 / Mg2SiO4 (bins) | O/H | C/O | S/O | Kzz | Tirr |
+    | --- | --- | --- | --- | --- | --- | --- | --- |
+    | HD 209458b (unfinished run) | +4.9 | 154.4 / 165.2 (91) | +0.19 | -0.56 | -0.50 | -0.03 | -0.55 |
+    | HD 209458b, published MIRI spectrum | +4.0 | 123.1 / 132.8 (99) | +0.16 | -0.47 | -0.33 | -0.03 | -0.48 |
+    | WASP-80b | -2.4 | 117.9 / 112.9 (91) | +0.01 | +0.02 | -0.05 | -0.18 | -0.27 |
+    | WASP-39b (unfinished run) | -0.1 | 231.7 / 231.8 (180) | 0.00 | 0.00 | 0.00 | 0.00 | -0.01 |
+    | HAT-P-12b (unfinished run) | -0.1 | 186.7 / 186.3 (178) | +0.01 | 0.00 | +0.01 | +0.01 | 0.00 |
+    | WASP-107b | no answer | 704.6 / 728.0 (178) | | | | | |
+
+    WASP-107b's saved models are not a settled posterior.
+  - The priors on the cloud's amount and grain size follow Dubey et al. 2026 and Mullens et al. 2024.
 - Cloud freedom moves S/O. On WASP-39b, changing only the cloud law from a deck to the power law moved S/O from
   0.17 to 2.70 x solar [M, vulcan-retrieval notes "Runs"].
 
@@ -2446,7 +2462,10 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
     K, which returns Tint 334 +- 180 K [I].
 - **HD 209458b**
   - Chubb et al. 2026: Mg silicates, Mg2SiO4 or Mg2SiO4 + MgSiO3; on LRS alone forsterite is not preferred over
-    amorphous enstatite (Delta ln Z 1.4); SiO2 mixes not preferred [I]. Host Mg/Si about 1 [I].
+    amorphous enstatite (Delta ln Z 1.4); SiO2 mixes not preferred [I]. With NIRCam and HST added, ln Z is 1759.46 for Mg2SiO4, 1758.47 for the
+    mix and 1740.72 for MgSiO3 alone (their Table 3), while their BPICS separates Mg2SiO4 from MgSiO3 by only 5. The mix holds 14 % MgSiO3 on LRS
+    alone and 90 % on all data, and they "cannot meaningfully distinguish" Mg2SiO4 from the mix [M, `records/planet_papers/pdf/chubb.pdf`]. Host Mg/Si
+    about 1 [I].
   - The MIRI reduction is ExoTiC-MIRI, not Eureka!; our spectrum is compared with its 1-leaf file [M,
     `targets.toml`].
   - NIRCam: Xue et al. 2024 archive rows; Maguire et al. 2026 limb spectra, whose paper gives no data link [I];
@@ -2544,8 +2563,8 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
   the 1-100 microbar layer where SO2 is counted. The survey's prior, 1e7-1e12 cm^2/s, holds these values; a
   constant cannot follow the profile ("Limitations to state in the paper").
 - **Mie material.** No multi-planet MIRI study fixes one silicate. Calamari et al. 2024: bulk Mg/Si below about 0.9
-  gives MgSiO3 + SiO2, above gives MgSiO3 + Mg2SiO4, so MgSiO3 is in both branches: the basis for the MgSiO3
-  default [I]. Dubey et al. 2026 use SiO2 only for WASP-17b, radius fixed at 0.06 um [I].
+  gives MgSiO3 + SiO2, above gives MgSiO3 + Mg2SiO4, so MgSiO3 is in both branches: the basis for MgSiO3 on every planet
+  ("Clouds") [M]. Dubey et al. 2026 use SiO2 only for WASP-17b, radius fixed at 0.06 um [I].
 - **Spot term per visit or shared.** One shared heterogeneity with data offsets has most precedent for quiet FGK
   hosts (Kepler-12b, WASP-79b, KELT-7b); per-visit fits only for TRAPPIST-1c; the WASP-52b combined fit failed [I].
   Common priors: f_het U(0, 0.5), T_het 0.5-1.2 T_phot (Pinhas et al. 2018), PHOENIX spectra [I]. Used in the

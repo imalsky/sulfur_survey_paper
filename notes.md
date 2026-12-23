@@ -529,8 +529,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **Where planets are treated differently, checked setting by setting** [M: every key of `targets.toml`, of the 15 run files and of the 15 chemistry files; no planet is named in the code of the driver or the builder]. One rule for all is the aim.
   - Run files: the values that differ are each planet's own numbers by one rule (radii, mass and its error, Tirr range from Teq, orbit, starting profile, UV file), the data it has, and what follows from the data: the bluest group as offset
     reference, and with MIRI the window to 10 um and a Mie cloud. The 147 other chemistry settings, the gases, the other priors, the offsets and the sampler are equal.
-  - Mie cloud only on the five MIRI planets, which adds two parameters. On WASP-39b (older run) leaving it out moves S/O by +0.19 and O/H by -0.15 sigma; HD 209458b's MIRI data need it (ln B 82). Its mineral is forsterite on HD 209458b and
-    enstatite on the other four (open).
+  - Mie cloud only on the five MIRI planets, which adds two parameters. On WASP-39b (older run) leaving it out moves S/O by +0.19 and O/H by -0.15 sigma; HD 209458b's MIRI data need it (ln B 82). Its mineral is enstatite on all
+    five (decided; HD 209458b had forsterite in the runs so far).
   - Errors: only the HD 189733b and GJ 3470b run files read the NIRCam errors with the column term; WASP-39b, HD 209458b, WASP-80b and WASP-107b, and all five MIRI spectra, still read those without the added term. The builder gives it to all when the
     files are built again.
   - SOSS order 2 enters no fit: it ends at 0.85 um and every fit starts at 1.02 um. So WASP-166b's missing order 2 and TOI-1130b's uncompared one change no result.
@@ -863,6 +863,15 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **S/O without the Mie cloud, power-law cloud free.** WASP-39b (older run): S/O +0.19+-0.05, O/H -0.15, ln B -0.1, so its
   sulfur does not rest on the Mie cloud [M]. HD 209458b (unfinished run): ln B -82, so the MIRI data need the Mie cloud
   and it has no answer without one.
+- **The Mie cloud's mineral.** Mg2SiO4 against MgSiO3 on 400 saved models per planet, at fixed chemistry, temperature and power-law cloud, with the Mie
+  cloud's amount and size, the radius and the offsets free. Decided: MgSiO3 for all five MIRI planets. The table of shifts is in `extensive_methods.md` "Clouds"
+  [M, `records/retrieval_method_checks/cloud_mineral/`].
+  - Only HD 209458b cares: MgSiO3 fits it better (ln B 4.9) and moves C/O by -0.56 and S/O by -0.50+-0.14 sigma, on 89 effective samples of an unfinished run. The depth
+    rises by 85-127 ppm (up to 2 sigma) at 8.1-9.1 um.
+  - The published MIRI spectrum of Chubb et al. 2026 out to 12 um in place of ours gives the same preference (ln B 4.0), so it comes from neither our reduction nor our 10 um
+    cut. Their fit to all data prefers Mg2SiO4; it differs from ours in the HST data, free chemistry, the cloud's height and the optical constants, and which of these matters
+    is not tested.
+  - WASP-107b: no answer, its saved models are not a settled posterior (best chi-square 705 for 178 bins).
 - **The MIRI sky bias alone, cloud free** ("MIRI sky light under the trace"), in sigma [E,
   `records/retrieval_method_checks/reweighting/`]: WASP-39b (older run, published MIRI depths) S/O +0.09, C/O +0.36, O/H
   +0.14, Kzz +0.23, and ln L rises by 7; HAT-P-12b (unfinished) S/O +0.31, C/O +0.22, ln L falls by 1.7; HD 209458b at most

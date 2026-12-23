@@ -84,7 +84,7 @@ PLANETS: list[dict[str, Any]] = [
     _p("hd209b", "hd209458b_all", "HD209458b", "HD 209458 b", "HD 209458",
        [*_nircam("HD209458b", "F322W2", "F322W2_1274_2"), *_nircam("HD209458b", "F444W", "F444W_1274_3"),
         *_miri("HD209458b", "MIRI_2667_51")],
-       mie=("Mg2SiO4_amorph_sol-gel", "amorphous forsterite, the material of Chubb et al. 2026")),
+       mie=(MGSIO3, "a silicate cloud, Mg2SiO4 or a mix (Chubb et al. 2026): MgSiO3, the default")),
     _p("hatp26b", "hatp26b_all", "HAT-P-26b", "HAT-P-26 b", "HAT-P-26", _ih("HAT-P-26b", *_g395h("G395H_1312_3"))),
     _p("hd189b", "hd189733b_all", "HD189733b", "HD 189733 b", "HD 189733",
        [*_nircam("HD189733b", "F322W2", "F322W2_1633_4"), *_nircam("HD189733b", "F444W", "F444W_1633_5")]),
