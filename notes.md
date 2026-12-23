@@ -712,9 +712,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - HD 209458b's cold check at the end failed: 19.3 % of the posterior weight did not certify from a cold start, against a limit of 15 % and at most
     5.3 % on the eleven finished runs [M, `spot_check.json`]. So it is not reportable as it stands. Cause not known yet; its 499 effective samples let a
     few heavy rows count for much.
-  - All 15 again: 400-520 at the old speed [E, 45-75 for each of the four not finished], 440-700 with the finer
-    photolysis grid and cross sections at the layers' temperature (1.1-1.35 times [E]: hot tables take 1.03 times the steps over 959 rows, all
-    eight gases 1.26 times the CPU time a row [M], and 396 lanes in place of 528 a few per cent [E]; the grid's part is a guess).
+  - All 15 again, UV cross sections at room temperature: 400-520 [E: the 219.5 above, and 45-75 for each of the four not finished], up to a tenth more for
+    the finer photolysis grid (a guess, not timed). With hot cross sections it would be 440-700 (all eight gases take 1.26 times the CPU time a row [M]).
     Before all 15 can start, the 11 NIRCam visits are reduced again with the row median: 48.5 h one after another (Stage 5 with up to 32 fits at a time), 9 h of it
     Stages 1-4 and 39.5 h Stage 5 (17.5 h survey grid, 22 h published grid) [M, the last wall time of each step in their `stage_log.jsonl`; the
     downloads and white-light fits come on top].
@@ -764,7 +763,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Limit: rows can't show a region the run never sampled.
   - Not in these numbers: the photolysis grid, which is the runs' own (2 nm above 240 nm). Starting the 2 nm bins at 360 nm instead
     moves the finished runs by at most 0.1 sigma [M, `gridshift.py`]. WASP-80b is the exception (S/O -0.38 ± 0.17), and
-    is refitted. Nor are the UV cross sections at the layers' temperature: "The rule with hot UV cross sections as well", below.
+    is refitted. The UV cross sections are at room temperature for every gas (decided by the maintainer); what hot ones would do: "The rule with hot UV cross
+    sections as well", below.
 
   | Planet | S/O | C/O | O/H | Kzz | Largest width change | Effective rows, before and after | k | Verdict |
   |---|---|---|---|---|---|---|---|---|
@@ -776,10 +776,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | WASP-15b | +0.02 | -0.08 | -0.11 | -0.01 | C/O x1.05 | 2409, 2389 | 0.49 | kept |
   | GJ 3470b | +0.05 | +0.14 | -0.12 | +0.01 | O/H x1.13 | 1402, 1135 | 0.63 | kept |
   | HAT-P-30b | +0.08 | -0.09 | -0.05 | -0.02 | O/H x0.93 | 2227, 2100 | 0.50 | kept |
-  | HAT-P-1b | -0.06 | -0.11 | -0.05 | -0.03 | O/H x1.12 | 2287, 1900 | 0.43 | kept on these cross sections; a new fit with the hot ones (below) |
+  | HAT-P-1b | -0.06 | -0.11 | -0.05 | -0.03 | O/H x1.12 | 2287, 1900 | 0.43 | kept |
   | NGTS-2b | +0.08 | -0.02 | -0.10 | -0.01 | S/O x1.02 | 2333, 1976 | 0.59 | kept |
 
-- **The rule with hot UV cross sections as well** [M, `hot_joint.py`, `hot_joint.txt` in the same record]. Posterior rows solved again with all
+- **The rule with hot UV cross sections as well**: not used, since the survey stays at room temperature; it is the size of that limitation [M, `hot_joint.py`, `hot_joint.txt` in the same record]. Posterior rows solved again with all
   eight gases that have hot tables at each layer's temperature, then given the final spectra and exact mixing. All corrections
   together, in posterior sigma; "share kept" is the effective rows over the rows, without and with the hot tables:
 
@@ -794,17 +794,16 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | WASP-96b | 154 | +0.19 | +0.06 | -0.19 | -0.14 | 0.84, 0.80 | 0.27 | yes |
   | WASP-166b | 382 | -0.02 | +0.06 | -0.07 | -0.18 | 0.65, 0.42 | 0.45 | yes |
   | TOI-1130b | 37 | -0.02 | +0.06 | +0.02 | -0.01 | 0.97, 0.97 | below 0 | yes |
-  | HAT-P-1b | 314 | -0.32 | +0.07 | +0.44 | +0.21 | 0.62, 0.21 | 0.73 | no: new fit |
+  | HAT-P-1b | 314 | -0.32 | +0.07 | +0.44 | +0.21 | 0.62, 0.21 | 0.73 | no |
   | WASP-80b | 219 | -0.09 | -1.09 | -0.26 | 0.00 | 0.22, 0.27 | 0.38 | no (C/O, not the hot tables) |
   | HD 209458b (unfinished) | 186 | -0.12 | -0.22 | -0.01 | +0.08 | 0.35, 0.40 | 0.23 | yes |
   | HAT-P-12b (unfinished) | 410 | -0.12 | -0.07 | -0.06 | -0.17 | 0.36, 0.38 | 0.19 | yes |
 
   - HAT-P-1b hangs on one row: hot tables raise its ln L by 7.1, to 1.1 below the run's best, by lowering its 4.0-4.4 um depths by up to 93 ppm.
     The run gave such states little weight, so few of its rows show them. Its smoothed share is not to be trusted: unsmoothed, 5 of 314 rows are
-    effective (2 for the hot tables alone, k 1.11), and 45 % of bootstrap samples of the rows pass the rule. Verdict: a new fit, unless all its saved
-    rows solved again hot pass.
-  - WASP-39b (359 rows, 11 effective) and WASP-107b (2 effective of about 307) change too much to reweight: new fits.
-  - Limit: a few hundred rows a planet. A corrected posterior on hot tables needs all saved rows solved again.
+    effective (2 for the hot tables alone, k 1.11), and 45 % of bootstrap samples of the rows pass the rule. Its size there is not known without a new fit.
+  - WASP-39b (359 rows, 11 effective) and WASP-107b (2 effective of about 307) change too much to reweight, so their shifts are not known either.
+  - Limit: a few hundred rows a planet.
 - **Estimated shifts of the others** [M/E, `combined.py`, `est_miri.py`; results `*_combined.json`], from a part of each run's rows:
   exact gas mixing, the added NIRCam error, the SOSS wavelength labels (the model read at the true wavelengths, to first order), and
   for MIRI an estimate (the depths of today minus the measured sky bias, one row masked). Each is replaced by the table above when its
@@ -813,16 +812,15 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | Planet | Run | S/O | C/O | O/H | Kzz | Effective rows, before and after | Waits for |
   |---|---|---|---|---|---|---|---|
   | HD 209458b | unfinished | -0.38 | -0.41 | +0.20 | +0.22 | 1590, 405 | the run (its MIRI spectrum is final); verdict open |
-  | WASP-39b | stand-in | +0.89 | +0.82 | -0.54 | -0.21 | 827, 125 | the run (its MIRI and SOSS spectra are final); a new fit: the hot UV cross sections change it too much to reweight |
-  | HAT-P-12b | unfinished | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet. UV cross sections at the layers' temperature add S/O -0.58, Kzz -0.34 |
-  | WASP-80b | finished | -0.22 | -1.08 | -0.27 | -0.02 | 2161, 729 | a new fit: its final MIRI spectrum puts C/O past the 1 sigma limit (± 0.05), the photolysis grid adds S/O -0.38, the UV cross sections C/O -0.18 and S/O -0.17 |
+  | WASP-39b | stand-in | +0.89 | +0.82 | -0.54 | -0.21 | 827, 125 | the run (its MIRI and SOSS spectra are final); verdict open |
+  | HAT-P-12b | unfinished | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet |
+  | WASP-80b | finished | -0.22 | -1.08 | -0.27 | -0.02 | 2161, 729 | a new fit: its final MIRI spectrum puts C/O past the 1 sigma limit (± 0.05), the photolysis grid adds S/O -0.38 |
   | WASP-107b | stand-in | - | - | - | - | 429, 1 | rerun (decided): its rows do not fit the corrected data |
 
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
-  - The old WASP-107b run was stopped; the new one waits for the switch of the
-    UV cross sections. It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
+  - The old WASP-107b run was stopped; the new one goes with the next rerun. It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
     eight worst of the MIRI channel with or without a star term, so it does not cause the misfit [M, `resid.py`].
   - Leaving that bin out changes the shifts of HD 209458b, WASP-39b and WASP-80b by at most 0.06 sigma and their best chi-square by at
     most 0.8 [M, `verdict.py`]. It stays in.
@@ -2476,7 +2474,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     80.5 in ln L over no widening, against 84.7 for ten factors (five visits, two bands), and 79.3 on visits left out, against 65.2 for one shared pair of factors. The positions of
     a visit amount to 2 to 4 independent ones, so factors per visit and band are not supported. White noise gives 0.95-0.98. The excess is independent between bins within the
     noise, except a common offset on HD 209458b (1.9 times expected). It may be too small by up to 1.7 times if drifts last hours [I]. The same with 0.32 % x sqrt(7 / rows) fits as well.
-    Not applied: the maintainer's decision.
+    Not adopted (decided by the maintainer): no published paper adds such a term.
     - The 0.35 % has no physical basis: the test fits a dip where there is no planet, so the scatter cannot know the depth. It is the number that fits five visits best, and a
       constant in ppm fits less well (ln L 74.9 against 80.5). Not established: what makes the rows drift, and how long the drifts last.
     - Published practice, 12 MIRI LRS papers searched for error terms: none adds a fraction of the depth. The common step beyond a white-noise multiplier is a Gaussian process on each
