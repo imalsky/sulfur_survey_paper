@@ -733,6 +733,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | GJ 3470b | +0.05 | +0.14 | -0.12 | +0.01 | O/H x1.13 | 1402, 1135 | 0.63 | kept |
   | HAT-P-30b | +0.08 | -0.09 | -0.05 | -0.02 | O/H x0.93 | 2227, 2100 | 0.50 | kept |
   | HAT-P-1b | -0.06 | -0.11 | -0.05 | -0.03 | O/H x1.12 | 2287, 1900 | 0.43 | kept |
+  | NGTS-2b | +0.08 | -0.02 | -0.10 | -0.01 | S/O x1.02 | 2333, 1976 | 0.59 | kept |
 
 - **Estimated shifts of the others** [M/E, `combined.py`, `est_miri.py`; results `*_combined.json`], from a part of each run's rows:
   exact gas mixing, the added NIRCam error, the SOSS wavelength labels (the model read at the true wavelengths, to first order), and
@@ -744,7 +745,6 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | TOI-1130b | finished | +0.03 | 0.00 | 0.00 | 0.00 | 961, 925 | its SOSS spectrum |
   | WASP-96b | finished | +0.01 | -0.07 | -0.14 | -0.02 | 1756, 1687 | its SOSS spectrum |
   | WASP-166b | finished | -0.02 | -0.35 | -0.10 | -0.03 | 1342, 1097 | its SOSS spectrum |
-  | NGTS-2b | sampled | +0.06 | -0.01 | -0.12 | 0.00 | 811, 1078 | its end check |
   | HD 209458b | sampling | -0.34 | -0.35 | +0.12 | +0.21 | 1590, 564 | the run and its MIRI spectrum; verdict open |
   | WASP-39b | older run | +0.12 | +0.14 | 0.00 | +0.26 | 1108, 671 | the run, its MIRI and SOSS spectra; verdict open, other data than the present run |
   | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet |
