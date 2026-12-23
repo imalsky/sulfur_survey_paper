@@ -154,6 +154,8 @@ Decided for the next full rerun:
 - **1/f noise on NIRCam** is removed row by row, which cuts the slope error by 9-17 % on two visits.
 - **MIRI errors** are now 1.1 to 1.8 times too small, because detector rows drift slowly. All five visits get the
   published WASP-80b noise model (a Gaussian process), and terms for the position and width of the star's trace.
+- **Two small errors are added to the bins** that a light-curve fit cannot see: uneven pixels on every NIRCam visit, and the uncertainty of
+  the sky-light correction on every MIRI visit ([detail](extensive_methods.md#errors-added-to-the-fits)).
 - **Neighbouring stars on SOSS:** their light is subtracted wherever it could move a fitted value by over 0.25 sigma: WASP-39b and WASP-96b.
 - **SOSS background** is scaled separately on each side of its step in brightness, as most papers do. WASP-166b's smaller subarray allows one scale only.
 

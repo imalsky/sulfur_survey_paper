@@ -893,6 +893,8 @@ measured; the HAT-P-30b file has 10).
   visit whose paper fits one, listed per visit in `targets.toml` (`ramp`, `ramp_source`), as tilt events are. It is
   never chosen from our data: a BIC choice proved fragile in three test rounds (`notes.md` "Reduction checks:
   results", the ramp entry). From the next full rerun every MIRI visit has one ("Where a setting comes from").
+  - NIRCam keeps this rule (decided): 9 of 12 NIRCam papers fit no ramp, HD 189733b needs one in both filters (BIC better by 99 and 35), and a ramp
+    on every visit fits six of the other nine worse and widens errors by up to 1.35 times [M]. Record: `notes.md` "One exponential ramp on every NIRCam visit".
   - The paper of each visit, read for this (`records/planet_selection/ramp_by_paper/ramp_by_paper.csv`), states
     an answer on 31 of the 34 visits. The compared papers fit an exponential ramp on five: HD 189733b F322W2 and
     F444W (Zhang et al. 2025), WASP-39b MIRI (Powell et al. 2024), WASP-80b MIRI (Triantafillides et al. 2026)
@@ -1313,14 +1315,17 @@ Reduction changes that were tested or proposed and are not in the survey spectra
 ### Errors added to the fit's
 
 Two errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
-`<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI.
+`<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
+a planet that lacks it. Decided for all 11 NIRCam and all five MIRI visits. Of the run files now in use, only those of HD 189733b and GJ 3470b
+have the NIRCam error and none has the MIRI one; building them again adds both.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
   out"). A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
 - **MIRI sky** (`miri_sky.py`, subtracted in Stage 3; `stage3_revision` 3). Per pixel, the sky under the trace over the mean of the two side
   regions, less 1, is measured on 27 blank-sky exposures (`data/miri_blank_skies/`). A line in 1/groups through the blanks within a factor 2 of
   the visit's groups gives the excess at its own ramp length, and that times each integration's background is subtracted.
-  - Error added: the prediction error of that line, and 15 % of the correction for its scale, in quadrature.
+  - Error added: the prediction error of that line, and 15 % of the correction for its scale, in quadrature. At 5-10 um it raises a
+    bin's error by a median of 0.3 % (HD 209458b) to 2.0 % (WASP-39b), and by at most 8.5 % (one WASP-107b bin) [M].
   - Limits: this error is mostly shared between bins but is treated as independent, so WASP-39b's MIRI slope error is about 13 % too
     small [E]. A few percent of the side regions' level is star light, so the correction is too large by that share of itself, inside its
     error. How the excess settles under a bright star is not measured. About 24 short background exposures in the archive are not used.
