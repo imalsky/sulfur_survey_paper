@@ -684,8 +684,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   NGTS-2b: S/O +0.19, C/O +0.17; HAT-P-30b: not resolved (10 effective rows). ln B is -0.7 to +0.9, so no run prefers the
   wider prior. Verdict: state WASP-96b's shifts, and about 0.2 sigma on the G395H-only planets.
   - WASP-96b's shifts checked against the saved output [M, `wasp96b_all_nautilus_cloud_spots.json`, 259 effective rows]: O/H +0.288+-0.060,
-    S/O -0.245+-0.047, Tirr -0.251+-0.039, C/O -0.083+-0.043, Kzz -0.041+-0.028. They are on its old NIRISS spectrum: check the pile-up again when
-    the new spectrum's correction is made.
+    S/O -0.245+-0.047, Tirr -0.251+-0.039, C/O -0.083+-0.043, Kzz -0.041+-0.028. They are on its old NIRISS spectrum. On the new one it still
+    piles up: 0.56 of the weight is above 5, against 0.60 [M, its corrected posterior].
   - Decided by the maintainer: every planet has the same priors. The limit is 6 for all now, with no rerun of WASP-96b for it, and 12 for all
     15 at the next full rerun. A few planets fitted again at 12 beside finished ones at 6 would break this.
   - A finished run can be moved to 12 without new chemistry: the cloud enters only the spectrum, so each saved column's spectrum is computed at slopes
@@ -698,6 +698,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     HAT-P-30b 19.7, HAT-P-1b 20.0, WASP-15b 20.3, NGTS-2b 20.6, HAT-P-26b 21.0, WASP-166b 21.0, WASP-80b 25.7: 219.5 for eleven. HD 209458b,
     WASP-39b and HAT-P-12b are past 23.8 each and still sampling. All 15 again: 320-380 at the old speed [E, 25-40 for each of the four not
     finished], 350-490 with the finer photolysis grid and cross sections at the layers' temperature (1.1-1.3 times, the second part a guess).
+    Before all 15 can start, the 11 NIRCam visits are reduced again with the row median: 48.5 h one after another (Stage 5 with up to 32 fits at a time), 9 h of it
+    Stages 1-4 and 39.5 h Stage 5 (17.5 h survey grid, 22 h published grid) [M, the last wall time of each step in their `stage_log.jsonl`; the
+    downloads and white-light fits come on top].
 - **TOI-1130b's pile-ups at the prior edges: not an error, too little signal.** O/H piles up at the 300 x solar ceiling
   (weight above 150 x is 3.3 times the prior's), C/O at the 0.025 floor (below 0.1: 3.2 times), and S/O and Kzz are nearly flat
   [M, `records/retrieval_method_checks/reweighting/`, `toi1130b_fakes.py`; the run's saved rows, reweighted].
@@ -749,6 +752,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
   | Planet | S/O | C/O | O/H | Kzz | Largest width change | Effective rows, before and after | k | Verdict |
   |---|---|---|---|---|---|---|---|---|
+  | WASP-96b | -0.04 | -0.15 | -0.12 | -0.04 | C/O x1.06 | 2797, 2522 | 0.50 | kept |
   | HD 189733b | -0.09 | -0.25 | +0.20 | +0.11 | O/H x1.41, S/O x1.38 | 3815, 2108 | 0.58 | kept |
   | HAT-P-26b | -0.02 | -0.15 | -0.02 | -0.01 | C/O x1.07 | 1813, 1190 | 0.58 | kept |
   | WASP-15b | +0.02 | -0.08 | -0.11 | -0.01 | C/O x1.05 | 2409, 2389 | 0.49 | kept |
@@ -765,7 +769,6 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | Planet | Run | S/O | C/O | O/H | Kzz | Effective rows, before and after | Waits for |
   |---|---|---|---|---|---|---|---|
   | TOI-1130b | finished | +0.03 | 0.00 | 0.00 | 0.00 | 961, 925 | its SOSS spectrum |
-  | WASP-96b | finished | +0.01 | -0.07 | -0.14 | -0.02 | 1756, 1687 | its SOSS spectrum |
   | WASP-166b | finished | -0.02 | -0.35 | -0.10 | -0.03 | 1342, 1097 | its SOSS spectrum |
   | HD 209458b | sampling | -0.38 | -0.41 | +0.20 | +0.22 | 1590, 405 | the run (its MIRI spectrum is final); verdict open |
   | WASP-39b | stand-in | +0.89 | +0.82 | -0.54 | -0.21 | 827, 125 | the run (its MIRI and SOSS spectra are final); verdict open, and the UV cross sections may ask for a new fit anyway |
