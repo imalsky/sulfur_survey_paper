@@ -23,8 +23,10 @@ Item numbers are kept because other files cite them.
     another name, the specs rebuilt. A visit that now fails the bar needs a new acceptance from you.
 25. **Correct or rerun every retrieval** (approved; `notes.md` "What the corrected code and spectra do to the runs"). For the gas overlap,
     the NIRCam error and item 24: reweight each finished run, and fit again only one that fails the rule there. WASP-107b is a rerun.
-    - First settle the photolysis grid: the 2 nm steps above 240 nm look too coarse, and 0.5 nm is being tested. No rerun starts before that,
-      and a correction made before it is labelled so.
+    - The photolysis grid is settled: 0.1 nm to 360 nm, in every case file (vulcan-retrieval `notes.md` "Physics assumptions and
+      limitations"). A correction of a run on the old grid is labelled so.
+    - [decision] UV cross sections at each layer's temperature, or at room temperature as now? Shifts per planet: the same section. No rerun
+      starts before the answer.
     - Then redraw the posteriors and the comparison figure.
 13. **The full suite.** Finished: TOI-1130b, WASP-15b, WASP-96b, HAT-P-26b, WASP-166b, HD 189733b. Not finished when last recorded: the other
     nine (GJ 3470b, HAT-P-30b, NGTS-2b, HAT-P-1b, HD 209458b, WASP-39b, HAT-P-12b, WASP-80b, WASP-107b). No checkout changes while a planet runs or
