@@ -616,13 +616,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     fitted again.
 - **Faculae and the spot prior, on the samples of the table above.**
   - Faculae with the spots are disfavoured on GJ 3470b (ln B -3.6), WASP-39b (-4.3) and HD 189733b (-23).
-  - Not tested yet: WASP-80b.
 - **A star term for every planet: recommendation, not decided.** No term in all 15, and no change to the reductions.
   - Reductions: spot crossings are already masked in five light curves, and every other visit is screened. Unocculted
     spots leave no mark in a light curve.
   - No term, the size stated in the paper: WASP-15b, HAT-P-30b, NGTS-2b, WASP-166b, HD 209458b, TOI-1130b, HAT-P-26b,
-    WASP-96b and HAT-P-1b (S/O within 0.1 sigma, C/O and O/H within about 0.3), GJ 3470b (S/O +0.16), WASP-39b (0.25) and HAT-P-12b
-    (S/O 0.1, C/O 0.9). WASP-80b (its paper: "virtually no impact") is expected to need none.
+    WASP-96b and HAT-P-1b (S/O within 0.1 sigma, C/O and O/H within about 0.3), GJ 3470b (S/O +0.16), WASP-39b (0.25), HAT-P-12b
+    (S/O 0.1, C/O 0.9) and WASP-80b (typical spots: S/O +0.01, C/O +0.36, O/H -0.03, ln B -2.6; its paper: "virtually no impact").
   - A second fit with a star term beside the main one: WASP-107b (needed, above). HD 189733b only if its C/O or temperature is to be
     quoted, or if the new samples do not settle them.
   - Cost: about 16-27 GPU-hours a fit [E, from the main runs]. The spec keys exist (`stellar_contamination`).
@@ -748,7 +747,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | HD 209458b | sampling | -0.34 | -0.35 | +0.12 | +0.21 | 1590, 564 | the run and its MIRI spectrum; verdict open |
   | WASP-39b | older run | +0.12 | +0.14 | 0.00 | +0.26 | 1108, 671 | the run, its MIRI and SOSS spectra; verdict open, other data than the present run |
   | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet |
-  | WASP-80b | stand-in | +0.7+-0.2 | +0.5 | -0.6+-0.2 | +0.4 | 401, 9 | its end check and its MIRI spectrum; verdict open, too few rows |
+  | WASP-80b | finished | -0.23 | -1.03 | -0.24 | -0.02 | 2161, 772 | its MIRI spectrum; C/O sits at the 1 sigma limit, so a new fit is likely |
   | WASP-107b | stand-in | - | - | - | - | 429, 1 | rerun (decided): its rows do not fit the corrected data |
 
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
