@@ -660,8 +660,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     not reproduced.
   - Their fit: H2O and CO2 "pushed towards their upper bounds" in the free retrieval and C/O piles up low (their Figure C11). Their
     metallicity is narrower, 63 [32, 158] x solar; they also fit data below 1.02 um and a haze slope to about 12 [I: the reason].
-  - Verdict: keep the run, no refit and no wider metallicity prior. Report C/O below 0.8 (95 %) and O/H, S/O and Kzz as
-    unconstrained. The 95 % lower bound on O/H is 0.9 x solar, set by the prior as much as by the data.
+  - Decided: keep the run, no refit and no wider metallicity prior. Report C/O below about 0.8 (95 %) and O/H, S/O and Kzz as
+    unconstrained (the drawing rule: `extensive_methods.md` "Reporting"). The 95 % lower bound on O/H is 0.9 x solar, set by the prior as much as by the data.
 - **S/O without the Mie cloud, power-law cloud free.** WASP-39b (older run): S/O +0.19+-0.05, O/H -0.15, ln B -0.1, so its
   sulfur does not rest on the Mie cloud [M]. HD 209458b (unfinished run): ln B -82, so the MIRI data need the Mie cloud
   and it has no answer without one.
@@ -4146,7 +4146,7 @@ transfer, sampled everywhere, or other.
 - extensive_methods.md claimed at most 10 ppm bottom error above 300 K against 398-628 ppm. REAL and fixed:
   `24eec2b`; the cold corner at 100 K is unmeasured (notes.md: a cold-corner test decided against).
 - S/O contrast is not recoverability; classes set after the fits. SETTLED: no classes; S/O is
-  reported as its posterior.
+  reported as its posterior, and one drawing rule marks limits (`extensive_methods.md` "Reporting").
 - Driver behind methods.md (column test, ramp, crossing). Column rule fixed (S4.ecf 7/21 [M]); ramp and
   crossings: coded (ramp by white-light BIC, `spot_windows`).
 - Pass bar ignores shared photons; WASP-166b 38-42 ppm and WASP-96b offsets unexplained. REAL: the WASP-166b

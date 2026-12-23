@@ -1656,6 +1656,11 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - When few rows lie there, the number is noisy, and the report says so with the weight. HD 209458b has none: its
     data need the Mie cloud in every row (`notes.md` "Clouds, mass and extreme sulfur in the finished runs").
 - S/O is reported as its posterior; no class is assigned (decided by the maintainer).
+- The figure of our values against published ones draws each as measured, a 95 % limit or unconstrained, by one rule for
+  every planet (decided by the maintainer).
+  - An end of the prior is open when the posterior density in its last twentieth is over a quarter of the peak.
+  - No open end: the median and 16-84 % range. One open end: the one-sided 95 % limit, if it rules out at least a third
+    of the prior range. Otherwise: the 16-84 % range, dashed, with no median.
 - Population trends reweight each posterior over its sampling prior.
 - Abundances describe the gas in the photosphere, so oxygen locked in deeper clouds is not in them.
 - Population claims apply to this sample.
@@ -1728,7 +1733,8 @@ Every planet is fitted with the same model. Its parameters and priors are:
   - The fit mass against other sources: the Archive composite differs by 4.1 of our sigma for HAT-P-30b, 3.1
     for HD 209458b and 2.7 for WASP-15b, and by at most 1.1 when both errors are combined [M,
     `mass_sources.csv`].
-- S/O may be only a limit for the three planets above 1500 K: HAT-P-30b, NGTS-2b and WASP-15b.
+- S/O may be only a limit for the three planets above 1500 K: HAT-P-30b, NGTS-2b and WASP-15b. In the finished runs it
+  is a limit on WASP-15b (below 3.3 x solar, 95 %) and WASP-166b (below 0.43), and unconstrained on TOI-1130b.
 - Kzz is constant with height. A profile that varies with pressure is not tested.
 - The HD 189733b H2S band can shift by -20 ppm at typical spot coverage [E]. The paper names the planets whose
   papers never tested for unocculted spots ("Starspots").

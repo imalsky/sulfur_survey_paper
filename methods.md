@@ -355,7 +355,7 @@ Detail: `extensive_methods.md`.
   retrievals fix it. A mass 1 sigma higher, with the chemistry held, moves the model's CO2 band by 131 ppm
   (3.9 sigma) on WASP-39b. The sampled mass sets the gravity of the chemistry and of the spectrum. The
   temperature profile keeps the published mass, which equals a shift of its sampled opacity.
-- S/O may be only a limit for the three planets above 1500 K.
+- S/O is a limit on WASP-15b and WASP-166b, unconstrained on TOI-1130b, perhaps a limit above 1500 K.
 - Cloud freedom moves S/O: on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
 - The sampler can miss a peak narrower than about 1 % of a prior's width.
 - HAT-P-26 has an unconfirmed candidate companion star (Piskorz et al. 2015). No correction is applied, as in
