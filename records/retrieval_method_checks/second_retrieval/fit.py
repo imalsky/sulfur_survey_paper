@@ -73,7 +73,7 @@ if __name__ == "__main__":
     np.savez(HERE / f"{tag}_fit.npz", x=x, log_w=lw, log_l=ll, names=np.array(prior.keys), log_z=sm.log_z, n_like=sm.n_like, bins=len(y))
     w = np.exp(lw - lw.max())
     w /= w.sum()
-    print(tag, f"{(time.time() - t0) / 60:.0f} min on {nproc} cores, {sm.n_like} spectra, ln Z {sm.log_z:.1f}, best chi2 {-2 * (ll.max() + 0.5 * np.log(2 * np.pi * s**2).sum()):.0f} for {len(y)} bins")
+    print(tag, f"{(time.time() - t0) / 60:.0f} min on {nproc} cores, {sm.n_like} spectra, ln Z {sm.log_z:.1f}, best chi2 {-2 * (ll.max() + 0.5 * np.log(2 * np.pi * s**2).sum()):.0f} (with the integrated offsets' term) for {len(y)} bins")
     for j, k in enumerate(prior.keys):
         i = np.argsort(x[:, j])
         print(f"{k:10s}", np.round(np.interp([0.16, 0.5, 0.84], np.cumsum(w[i]), x[i, j]), 2))

@@ -180,7 +180,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Reduction: light curves and fits
 
-- **One orbit per planet.** The maintainer's preference and the plan for the next full rerun, confirmed with the recipe: one a/R* and inclination from all of a planet's visits, a mid-transit time per detector. Not in the driver yet, nor in the spectra in use. In NIRCam 10 of 12
+- **One orbit per planet.** Decided by the maintainer for the next full rerun: one a/R* and inclination from all of a planet's visits, a mid-transit time per detector. Not in the spectra in use. In NIRCam 10 of 12
   papers share one orbit across visits [P].
   - Which rule gives truer depths [M, `records/reduction_checks/shared_orbit_position_terms/one_orbit_per_planet/`, `table.log`]: known planets in the real white-light noise of the 10 planets with several visits, 40 noise shifts each, the star's limb darkening
     set to what each curve prefers when it is free, ours held fixed, bins refitted at each orbit. Against one orbit per visit, one per planet cuts the rms error of a spectrum's slope by 18 % (95 % 11-27, planets resampled; 15 of 27 spectra
@@ -1024,7 +1024,7 @@ Approved by the maintainer, not run on the survey. The method, the planets and t
   - Only 21 effective samples are left without SO2, so ln B is rough. The chi-square difference is the safer number, and it is an upper bound: a new
     fit without SO2 could find a better place than the run's own samples hold.
   - Cost: 50 minutes a gas on the daw GPU while another job shared it.
-- **Does a simpler model agree?** [M, `records/retrieval_method_checks/second_retrieval/`] Two trials, 40 minutes each on 20 daw cores, one seed. Log10 mixing
+- **Does a simpler model agree?** [M, `records/retrieval_method_checks/second_retrieval/`] Two planets, 40 minutes a fit on 20 daw cores, one seed. Log10 mixing
   ratios, the main fit's averaged over 0.1-10 mbar:
 
   | Planet | Gas | Simple fit | Main fit |
@@ -1038,7 +1038,12 @@ Approved by the maintainer, not run on the survey. The method, the planets and t
   | HD 189733b | SO2 | -7.25 [-10.34, -6.03] | -5.78 [-6.22, -5.49] |
   | HD 189733b | H2S | -3.35 [-3.84, -2.96] | -3.70 [-4.21, -3.23] |
 
-  - The gases that both fits see agree within about 1.4 sigma. The simple fit is worse: chi-square 74 against 68 on HAT-P-26b, 60 against 43 on HD 189733b.
+  - The gases that both fits see agree within about 1.4 sigma. The simple fit is as good as the main one: best chi-square 67 against 68 on HAT-P-26b (60 bins) and
+    39 against 43 on HD 189733b (71 bins, the errors with the NIRCam column term). So chi-square does not choose between the two models.
+  - Fitted again without the sulfur gas: the simple model needs SO2 on HAT-P-26b (ln B 27, chi-square 67 to 128) and prefers H2S on HD 189733b (ln B 4.6, 39 to 49; 6.2
+    with the smaller errors of the finished run). For SO2 the first check gives ln B 34 and a chi-square 71 worse: the same verdict, with a somewhat larger gap, as
+    reweighting would give [I]. HD 189733b's fit with H2S was made with the finished run's errors and moved to the new ones by reweighting 1500 of its samples
+    (879 effective). H2S has not been tested by the first check on HD 189733b.
   - The sulfur in the visible gases is not the planet's sulfur. On HAT-P-26b SO2 and H2S give S/O 0.002 in the simple fit, and the chemistry gives 0.024 for the
     whole gas. So the simple fit confirms the gas amounts, and S/O rests on the chemistry model.
 
@@ -2780,6 +2785,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     et al. 2026 see no change. Five more name or describe the reset effect (the signal does not rise linearly after a reset); four give no reason. Cost: HD 209458b's errors 16 % larger, WASP-80b's 4 %, WASP-39b's, HAT-P-12b's
     and WASP-107b's 2 % or less. With it kept, the depths are lower by 2 to 20 ppm on average, clear of the noise on HAT-P-12b and WASP-107b. Reweighting moves O/H, C/O and S/O by at most 0.15 errors on WASP-80b and HD 209458b [E].
     The fits below still have the first group; the final combination is being run.
+    - The blank skies of the sky correction, remade with the first group dropped [M, `records/reduction_checks/miri_sky_shape/first_group_dropped/`, `compare_excess.csv`]: the depths change by at most 12 ppm (WASP-39b, 7-8 um), 7 ppm elsewhere. One
+      blank of 380 groups now fails the side-column test (1.03 against 1.00 %) and is left out; no visit's ramp is near its length.
+    - White light: at 12000 steps the depth chain of HAT-P-12b is 19 autocorrelation times long, under the driver's 20; at 36000 it is 42 there and 39 on WASP-80b. All five use 36000 (`white_nsteps`); the channels stay at 12000.
     Pipeline fits on our bins against production, mean / rms in ppm, median error: HAT-P-12b -32 / 59, 174 to 208; WASP-39b -20 / 68, 162 to 193; WASP-80b +9 / 49, 78 to 103; WASP-107b +4 / 41, 56 to 77; HD 209458b -4 / 38, 52 to 72.
     Every channel's depth chain is at least 23 autocorrelation times long and its halves agree to 0.15 errors. WASP-80b's white light is not settled at 12000 steps: the process length moves between two solutions and the depth error
     from 45 to 33 ppm; the orbit moves by 0.24 errors at most. A run three times longer is under way.
@@ -3651,7 +3659,7 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
       for the survey").
     - The other modes take their threshold with their own baseline.
 - **Item 11, WASP-80b F444W orbit:** The orbit mismatch does not change our pass bar.
-- **Item 13, old bad-pixel masks:** No effect: the survey runs `jwst_1535.pmap` (`code/reduction_pipeline/queue.sh`).
+- **Item 13, old bad-pixel masks:** No effect: the survey runs `jwst_1535.pmap` (`code/reduction_pipeline/run_queue.py`).
 - **Item 14, smaller Eureka! and stcal defects (none repaired by the driver):**
   - Read-noise term: it changes no result of ours, since each fit scales its errors to the scatter of its light curve. Not
     measured: the change of the optimal-extraction weights, which use this variance.
@@ -5001,7 +5009,7 @@ readings [I].
 - Three checks: limb darkening at the blue cut (Eureka! extends the G395H throughput by a polynomial,
   ExoTiC-JEDI cuts at 2.814 um, our NRS1 bins start at 2.7627 um); trace centring on every visit (the WASP-127b
   trace peaks at rows 17 and 18 against the extraction centre 15); an assertion and saved record of the CRDS
-  context, which only an `export` in `queue.sh` sets [M, code read]. OPEN, no todo item.
+  context, which only `run_queue.py` sets [M, code read]. OPEN, no todo item.
 - The audit listed native-resolution fitting (Barat et al. 2026) among candidate causes of the TOI-1130b failure.
   WRONG as a cause: ruled out (`notes.md` "TOI-1130b against the tabulated errors").
 - `extensive_methods.md` "Light curves" said pipeline errors are photon noise only; Eureka! 1.4 reads `VAR_RNOISE`
