@@ -1806,8 +1806,18 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   read as a measurement.
 - Each planet runs as its own NAS job on one GPU, one planet at a time, and its result is read before the next starts. There are no injection
   runs, no S/O classes and no separate pilots (decided by the maintainer).
-- Two checks are planned (approved, not run): a fit again without SO2 or H2S, to test that the sulfur gas is detected, and a second, simpler
-  retrieval of two or three planets (`notes.md` "Retrieval: planned checks").
+- Two checks follow the main runs (approved by the maintainer, not run). Neither needs NAS time. Trials: `notes.md` "Retrieval: planned checks".
+  - **Is the sulfur gas needed?** Every planet, one rule. The run keeps the chemistry of every certified sample. The spectra of all of them are
+    computed again without SO2, then without H2S, with nothing else changed, and the samples are reweighted with the new likelihood. The report
+    gives the ln Bayes factor, how much the best chi-square worsens and how far O/H, C/O, S/O and Kzz move. The gas is left out of the spectrum
+    only, so its sulfur stays in the chemistry. About one hour of the daw GPU per planet, 15-25 hours for all 15 [E]. The runs are one seed with
+    warm starts, so these numbers are a check and not an evidence claim (vulcan-retrieval `oracle.md`).
+  - **Does a simpler model agree?** WASP-39b (every instrument), HAT-P-26b (SO2) and HD 189733b (H2S). petitRADTRANS 3.4, the same bins, errors
+    and offsets, one temperature, one power-law cloud, and H2O, CO, CO2, CH4, NH3, HCN, SO2 and H2S each at one free abundance (log10 -12 to -0.5).
+    The k-tables and CIA are the main fit's own, so the test covers the chemistry, the temperature profile, the code and the sampler run, not the
+    line lists. What is compared: the mixing ratios of H2O, CO2, SO2 and H2S, the main fit's averaged over 0.1-10 mbar. It is not a second
+    measurement of S/O: it sees only the sulfur in SO2 and H2S. The fit is repeated without the sulfur gas the planet shows, a full refit that
+    tests the first check. About 40 minutes on 20 daw cores per fit, 1-2.5 hours for WASP-39b [E].
 - The figure of our values against published ones draws each as measured, a 95 % limit or unconstrained, by one rule for
   every planet (decided by the maintainer).
   - An end of the prior is open when the posterior density in its last twentieth is over a quarter of the peak.

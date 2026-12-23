@@ -943,10 +943,30 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Retrieval: planned checks
 
-Approved by the maintainer, not run. The planets, the exact method and the cost are not decided.
+Approved by the maintainer, not run on the survey. The method, the planets and the cost: `extensive_methods.md` "Reporting". The trials so far:
 
-- **Sulfur-gas removal test.** SO2 or H2S is taken out of the model and the planet is fitted again, to test that the gas is really detected.
-- **A second, simpler retrieval** of two or three planets, as a cross-check of the survey's own.
+- **Is the sulfur gas needed?** [M, `records/retrieval_method_checks/sulfur_gas/`] HAT-P-26b, all 54,659 certified samples of the finished run.
+  - Without SO2: ln B 34 for SO2, the best chi-square 71 worse (68 for 60 bins with it). It is needed.
+  - Only 21 effective samples are left without SO2, so ln B is rough. The chi-square difference is the safer number, and it is an upper bound: a new
+    fit without SO2 could find a better place than the run's own samples hold.
+  - Cost: 50 minutes a gas on the daw GPU while another job shared it.
+- **Does a simpler model agree?** [M, `records/retrieval_method_checks/second_retrieval/`] Two trials, 40 minutes each on 20 daw cores, one seed. Log10 mixing
+  ratios, the main fit's averaged over 0.1-10 mbar:
+
+  | Planet | Gas | Simple fit | Main fit |
+  | --- | --- | --- | --- |
+  | HAT-P-26b | H2O | -1.52 [-1.88, -1.26] | -1.80 [-2.29, -1.42] |
+  | HAT-P-26b | CO2 | -2.28 [-2.92, -1.83] | -3.47 [-4.19, -2.87] |
+  | HAT-P-26b | SO2 | -4.31 [-4.65, -4.01] | -4.66 [-5.00, -4.47] |
+  | HAT-P-26b | H2S | -4.74 [-9.43, -3.56] | -3.65 [-4.07, -3.14] |
+  | HD 189733b | H2O | -1.94 [-2.50, -1.63] | -2.45 [-2.61, -2.24] |
+  | HD 189733b | CO2 | -4.75 [-5.26, -4.40] | -5.25 [-5.47, -4.97] |
+  | HD 189733b | SO2 | -7.25 [-10.34, -6.03] | -5.78 [-6.22, -5.49] |
+  | HD 189733b | H2S | -3.35 [-3.84, -2.96] | -3.70 [-4.21, -3.23] |
+
+  - The gases that both fits see agree within about 1.4 sigma. The simple fit is worse: chi-square 74 against 68 on HAT-P-26b, 60 against 43 on HD 189733b.
+  - The sulfur in the visible gases is not the planet's sulfur. On HAT-P-26b SO2 and H2S give S/O 0.002 in the simple fit, and the chemistry gives 0.024 for the
+    whole gas. So the simple fit confirms the gas amounts, and S/O rests on the chemistry model.
 
 ## Retrieval: proposals not adopted and runs decided against
 

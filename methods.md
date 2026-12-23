@@ -236,8 +236,11 @@ Detail: [Starspots](extensive_methods.md#starspots).
   low-Kzz results is not read as a measurement.
 - A fit with MIRI also gives S/O from the samples where the mineral cloud is negligible, if there are any.
 - There are no injection runs, no S/O classes and no separate pilots (decided).
-- Two checks are approved but not run: a fit without SO2 or H2S, to test that the sulfur gas is detected, and a second, simpler
-  retrieval of two or three planets.
+- Two checks follow the main runs (approved, not run yet):
+  - **Is the sulfur gas needed?** For every planet, the finished run's spectra are computed again without SO2, then without H2S, and we report how
+    much worse the fit gets.
+  - **Does a simpler model agree?** WASP-39b, HAT-P-26b and HD 189733b are fitted again with another code (petitRADTRANS) and a model with one
+    temperature and a free, constant amount of each gas. Its gas amounts are compared with ours.
 
 Detail: [Reporting](extensive_methods.md#reporting).
 
