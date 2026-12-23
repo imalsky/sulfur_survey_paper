@@ -1718,6 +1718,25 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     SPARTA's error formula is not the cause: scaling the errors by 1.37 moves the depth errors by at most 2 %. Against it: their stated
     scatter factors, 1.0-1.35, are matched by none of our fits (1.41-1.78). OPEN for the Eureka! column: their
     light curves, chains and control files are not public.
+  - Unstated choices tried on every channel of both filters: none gives it, so it stays OPEN and is not shown to be an error
+    [M, `records/reduction_checks/paper_differences/hd209458b/error_factor/`; one analysis, not checked independently]. Their Eureka! errors are
+    1.174 +- 0.006 (F444W, 25 channels) and 1.191 +- 0.005 (F322W2, 37) times those of the fit the paper states on our light curves,
+    nearly the same in every channel (2.4 % scatter), while the depths agree to 11 ppm after a line.
+
+    | Choice | Errors times, F444W and F322W2 | Against it |
+    |---|---|---|
+    | Exponential ramp | 1.160, 1.129 | depth scatter against theirs doubles, 11 to 20 and 24 ppm |
+    | Limb darkening not held to the Kipping square | 1.095, 1.075 | half the size; F444W depths 21 ppm further off |
+    | y position and width | 1.019, 1.011 | too small |
+    | Gaussian limb-darkening prior, 0.1 | 1.043, 1.048 | too small |
+    | Quadratic baseline | 1.473, 1.409 | too large |
+    | Orbit free in each channel (3 channels) | 1.6 to 2.0 | too large |
+    | Eureka! 0.10.dev, jwst 1.12.2 in place of 1.4, 2.0.1 (F444W, one segment, light-curve scatter) | 0.988 | none |
+
+    A factor on the errors alone fits best: extra freedom should scatter their F444W depths by about 22 ppm around ours, and they scatter by
+    11.5 [I]. Their scatter factors of 1.0-1.35 equal ours over the square root of the gain (1.06-1.37), as if photon noise were
+    counted without it [I]; that cannot raise a depth error, since the multiplier is fitted. Missing: their Stage 5 control and
+    parameter files, or the fitted multiplier of each channel.
   - Offset against Maguire et al. 2026 (Zenodo 22896242), -20.0 +- 5.0 ppm: their background window is enough to make
     it. Moving ours from beyond 15 rows (F322W2 14) to their stated 8 moves F444W by +35 +- 2 ppm; the F322W2 shift, predicted beforehand as +23
     (+15 to +30), came out +26.7 +- 2.4. With all their stated Stage 3 settings +8.3 +- 1.1 (F444W) and -8.8 +- 1.5 ppm

@@ -1,0 +1,38 @@
+Tue Dec 22 03:11:54 PM PST 2026 : written before any test in this folder. Factor = error(candidate)/error(stated Xue fit) on the same light curves.
+Needed: F444W median 1.17 against our Eureka-chain light curves (1.10 beyond what our SPARTA run says about their SPARTA column).
+Discriminators: (i) size in both filters, (ii) channel-to-channel smoothness of the published errors (a factor made by a
+parameter that hits a prior edge changes from channel to channel; an unbounded linear-regime parameter gives a constant),
+(iii) per-channel depth shifts must follow Xue minus ours, not run against it.
+P1 quadratic u1,u2 with negative values allowed (U[-1,1] or wider), not the bounded Kipping square: 1.1-1.3, flat in wavelength.
+P2 a/R*, i free per channel, flat priors: 1.1-1.5; with t0 free as well: no further change.
+P3 a/R*, i with independent Gaussian priors of Table 1 (0.02, 0.04 deg): 1.00-1.05.
+P4 t0 free: 1.00.
+P5 linear position and width terms: 1.00-1.05.
+P6 beta (time-averaging) multiplier: 1.05-1.15, channel to channel scatter above 5 %.
+P7 exponential ramp free: about 1.16 (known from item2), depths run the wrong way.
+P8 time binning 1.00; Rp to depth 1.00.
+P9 four-parameter law free: above 1.3.
+P10 fitted after no trim, or other trim: 0.9-1.0.
+Tue Dec 22 03:25:45 PM PST 2026 : before any F322W2 posterior run. Linear-regime errors with u1,u2 unbounded are 1.26 x fixed in both filters. On F444W the
+Kipping square cuts this to about 1.11-1.13. If the Eureka column alone let u1,u2 go outside the square (P1), the factor U11/K must be
+about 1.08-1.12 on F444W and smaller, about 1.03-1.07, on F322W2 (stronger limb darkening, posterior further from the q1=0 and q2=0 edges);
+their Eureka/SPARTA ratio is 1.115 and 1.064. Refuted if U11/K is flat between filters or larger on F322W2, or if the depths
+of U11 follow their Eureka column no better than K does (rms of difference about its mean over channels), or if the published
+channel-to-channel error scatter is not reproduced better.
+Correlated orbit prior (K_aicorr, from a white-light covariance): size not known, tested after.
+Tue Dec 22 03:32:17 PM PST 2026 : source found for P1. Ahrer et al. 2023 (which Xue et al. say their Eureka! analysis follows), Extended Data Table 2, Eureka! column:
+"quadratic", "U,-1,1", multiplier "N,1.1,0.1". Eureka! v0.9 BatmanModels.py rejects only q1 <= 0 for kipping2013 and puts no
+bound on q2. So a kipping2013 fit with priors q1, q2 ~ U[-1,1] carried over from that template samples q2 in [-1,1], q1 in (0,1].
+Prediction for that recipe (Kq2m1): F444W 1.10 (1.08-1.12), F322W2 1.03-1.07, depths 10-35 ppm below K on F444W (the wrong way
+against the +20 ppm mean offset, which other choices also move).
+Tue Dec 22 04:02:55 PM PST 2026 : result so far and a new test, written before it is run. On both filters the plain stated fit (K) times one constant follows their
+Eureka errors to 2.4-2.8 % per channel (1/0.851 on F444W, 1/0.839 on F322W2), better than K with unbounded limb darkening (3.2-3.4 %).
+Hausman-type test: if their fit has a wider error because it uses less information (extra free parameters, noisier light curves,
+fewer data), then their depths must scatter about ours by at least sqrt(e_X^2 - e_K^2) (times about 0.77 on channel-relative scatter on
+F444W, for the 0.41 between-channel correlation). A pure rescaling of the error (reporting, scatter term larger than the true scatter)
+moves no depth. Calibrated on our own pairs (K to K_c2, K_ramp, Kq2m1). Prediction if rescaling: published scatter clearly below that
+floor in both filters. If a real loss of information: at or above it.
+Tue Dec 22 04:12:26 PM PST 2026 : old software chain, written before it is run. 360 integrations of one post-transit segment (F444W seg009), Stages 1-3 with group-level
+background, half-width 8, background beyond 13, in (A) Eureka! 1.4 + jwst 2.0.1 + CRDS 1535 and (B) Eureka! 0.10dev + jwst 1.12.2 + CRDS 1093.
+If the old software is the cause, B/A point-to-point scatter per 0.04 um bin is 1.10-1.17. I expect 0.98-1.03. The per-point error ratio
+B/A tests the stated scatter factors (needs 1.05-1.35 to bring ours under 1.6).
