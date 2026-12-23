@@ -3629,11 +3629,21 @@ shown to be ours.
 - **WASP-107b, NIRCam F322W2 against NIRSpec NRS1 (2.8-3.7 um):** the two visits disagree in shape after one offset: chi-square 37.6 for 8 in 0.1 um steps, F322W2 higher by 98 ppm at 3.0 um
   and lower by 147 ppm at 3.5 um (errors 35 ppm). The published spectra (Welbanks et al. 2024; Sing et al. 2024) disagree more, 74.9 for 8 with the same shape, so our reduction does not
   make it. WASP-39b, the only other planet with this overlap, agrees (10.4 for 8) [M, `records/reduction_checks/mode_and_detector_agreement/mode_overlap.log`]. The fit keeps NRS1 there and cuts
-  F322W2, so it does not see the conflict. Cause OPEN: the star between the two visits, or the next entry.
-- **NIRSpec NRS1, charge spreading between pixels:** not tested here. Alam et al. 2026 (arXiv:2601.04255) find NRS1 about 3 times further from linear than NRS2 on G395H and "caution users
-  against using small (<5 pixel half-width) extraction apertures"; ours is 4, from the baseline. Gordon et al. 2026 (arXiv:2511.18196) note that jwst has no correction for NIRSpec. The raw-ramp
-  injections cannot see it, because they undo and redo the same linearity polynomial. On WASP-107b the brightest NRS1 pixels reach about 42,000 DN and NRS2's about 21,000 [M]. Size on a
-  depth unknown. Test: WASP-107b NRS1 from raw data with a half-width of 6, and with the later half of the groups dropped, compared with F322W2.
+  F322W2, so it does not see the conflict. Cause not proven; what is known [M, same folder, `amplifier_steps.log`, `nrs1_readings_and_aperture.log`, `nircam_unlit_rows.log`]:
+  - Best lead: NIRCam's amplifiers. F322W2 minus NRS1 is a constant with two steps, +123 +- 40 ppm at 2.893 um and -146 +- 30 ppm at 3.391 um, where the amplifiers meet (columns 512 and 1024): chi-square
+    67.0 for 30 falls to 40.1 for 28, and none of 351 other pairs of places fits better. Noise shared between bins is in the errors. Against it: the place was noticed in these data, not predicted, and the
+    mechanism is not known. Unlit rows of the same amplifiers make false steps of only 14-29 ppm, so electronic noise alone is too small.
+  - The NRS1 ramp (next entry) explains part at most: with NRS1 taken to low signal, chi-square 32.5 for 8 falls to 23.5, partly because the errors grow.
+  - Not the cause: the NRS1 aperture (next entry); refits with one orbit for both, the time stamps, the spot window kept or widened, a quadratic baseline or parts of the transit left out keep
+    the shape (scripts not kept). Cool spots covering 4-5 % more of the star in the NIRCam visit would fit as well as the ramp does, but need an offset between the modes of about 600 ppm [E], so they are unlikely.
+- **NIRSpec NRS1: the depth depends on the part of the ramp used** [M, `records/reduction_checks/mode_and_detector_agreement/` (`nrs1_test_copy.py`, `nrs1_readings_and_aperture.log`)]. WASP-107b from raw data:
+  - Groups 1-10 give depths 168 +- 14 ppm (0.8 %) deeper than groups 11-20; all 20 lie halfway. The size over 2.8-3.7 um is 76-217 ppm (errors 36-43) and does not differ from a constant (13.6 for 8).
+    If the loss grows in step with the charge, the depth at low signal is about 170 ppm above ours [I].
+  - The half-width does not matter: 3, 6 and 8 move no 0.1 um step by more than 10 ppm, and 6 leaves the early-late difference at 164 +- 14. So 4 stays. This answers, for this visit, the caution of Alam et al. 2026
+    (arXiv:2601.04255) "against using small (<5 pixel half-width) extraction apertures". They find NRS1 about 3 times further from linear than NRS2 on G395H.
+  - Cause [I]: signal the linearity correction leaves, charge moving between pixels, or both. Gordon et al. 2026 (arXiv:2511.18196) note that jwst has no correction for NIRSpec. The raw-ramp injections cannot
+    see it, because they undo and redo the same linearity polynomial. The brightest pixels reach about 42,000 DN on NRS1 and 21,000 on NRS2.
+  - Effect on the fits: a constant shift goes into the free offset between detectors; the effect of any change of shape on C/O, O/H and S/O is unknown. Not tested: NRS2, and any other planet.
 - **WASP-96b G395H:** our depths sit +63.5 (NRS1) and +119.9 ppm (NRS2) above the paper's Eureka! spectrum (+69.6
   and +118.3 above its exoTEDRF spectrum), and the paper's own
   two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60). The 70 ppm offset of the NRS1
