@@ -776,8 +776,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
-  - The old WASP-107b run was stopped; the new one waits for the acceptance of its MIRI and SOSS spectra and the choice of UV
-    cross sections. It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
+  - The old WASP-107b run was stopped; the new one waits for its MIRI spectrum (one bin, under investigation) and the switch of the
+    UV cross sections. It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
     eight worst of the MIRI channel with or without a star term, so it does not cause the misfit [M, `resid.py`].
   - Leaving that bin out changes the shifts of HD 209458b, WASP-39b and WASP-80b by at most 0.06 sigma and their best chi-square by at
     most 0.8 [M, `verdict.py`]. It stays in.
@@ -1832,8 +1832,12 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     - Eureka! 1.4's own row fit fails: it runs before bad pixels are masked, so the frame comes out NaN; with that repaired it moves
       the injected mean by -8.5 ppm.
   - Adopting it means rerunning all 11 NIRCam visits from raw data (8-11 GB each, about an hour of Stages 1-3 on 22 cores, then Stages 4-5).
-  - Not tested: GJ 3470b and WASP-107b (no Stage 2 products on disk). Production is unchanged; adopting it is the
-    maintainer's decision.
+  - Not tested: GJ 3470b and WASP-107b (no Stage 2 products on disk). Adopted for the next full rerun (`nircam_rows.py`): the driver's NIRCam `stage3_revision` is 2, the 11 spectra in use are
+    at 1 and may be used only by cases built by name.
+  - The driver's step on 16 real integrations each of HD 189733b F322W2 and HD 209458b F444W, Stages 1-3: equal to the tested step to 0.0005 DN/s
+    in the frames and 1.5e-7 in the spectra, with the same errors and masks [M, an outside review, `records/reduction_checks/nircam_row_median/driver_step/`].
+    Not run yet: a full visit, or the 256-row subarray. The rerun needs each visit's queue markers cleared, and the 0.39 % column
+    error of `extra_errors.py` measured again, since it comes from spectra without this step.
 - **HD 189733b F322W2 slope trace** [M, `records/reduction_checks/HD189733b_checks/f322w2_slope/`: `fitlib322.py`,
   `s1_baseline.py` to `s12_r1fixed.py`, `s4run.py`, `run_s4.sh`, `summarize.py`, `logs/`; products of `b3d73cc`].
   Against Zhang et al. 2025 the visit fails two checks: median 0.81 and slope +55.5 +- 8.9 ppm/um (6.2 scaled
@@ -2418,9 +2422,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     (WASP-39b) and 1.65 (WASP-80b) times their white error, the median over the dip positions (`fakebin.log`; ramp rate
     held at its median, so a part can be the ramp's shape) [M]. The quoted MIRI bin errors are then too small by
     about these factors [I]. OPEN: a test with the ramp rate free.
-  - Verdict: the neighbour rows are good on MIRI and are kept (decided by the maintainer; `static_flag_neighbours`). The
-    five products on disk still have the old mask: their Stages 4-5 are not rerun yet. MIRI is at `stage3_revision` 2,
-    so the spec builder refuses them until then. WASP-107b, HAT-P-12b and WASP-80b will need new acceptances.
+  - Verdict: the neighbour rows are good on MIRI and are kept (decided by the maintainer; `static_flag_neighbours`). All
+    five spectra now have the new mask ("MIRI sky light under the trace").
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
   `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4
@@ -3436,7 +3439,7 @@ shown to be ours.
     outside review rebuilt the subtraction and the depths from the Stage 3 files and found nothing else changed.
     - It no longer passes against Powell et al. 2024: median 0.642, slope +97 +- 21 ppm/um (4.6 scaled errors). The cause is the sky left
       in theirs (`errors_found.md` item 36): with the blank-sky prediction added to their depths it passes all four checks (0.408, +42 +- 21, 2.0)
-      [M, `records/reduction_checks/paper_differences/wasp39b_miri_sky/results/new_spectrum_bar.txt`]. Waits for the maintainer's acceptance.
+      [M, `records/reduction_checks/paper_differences/wasp39b_miri_sky/results/new_spectrum_bar.txt`]. Accepted as a known difference.
     - Optimal minus box depth falls from 70, 149, 320 and 176 to 6, 65, 180 and -10 ppm at 6-7 to 9-10 um, so the star itself supports
       the correction; the 180 +- 48 ppm left at 8-9 um is not explained [M, the review].
   - HD 209458b rebuilt: passes (median 0.197, slope -9.1 +- 4.2 ppm/um, 2.2 scaled errors). Outside 6.75-7.00 um no bin moves by more than
@@ -3447,10 +3450,10 @@ shown to be ours.
   - HAT-P-12b rebuilt: its depths rise by 21, 102, 68, 130 and 156 ppm. It fails the same three checks against CASCADe, by more: median 0.626 (was
     0.546), the same 2 bins of 25 beyond 2 sigma, slope +155 +- 35 ppm/um (4.4 scaled errors, was 3.4). The rise is the sky correction (+36 of the
     +35 ppm/um); with our change added to CASCADe the old values return. CASCADe subtracts a side-column median on WASP-107b, so
-    it probably keeps this sky too [I: its recipe for this visit is not published]. Waits for the maintainer's acceptance [M, the review].
+    it probably keeps this sky too [I: its recipe for this visit is not published]. Not accepted: under investigation [M, the review].
   - WASP-107b rebuilt, with 12000 steps: its depths rise by 7, 63 (one bin, the row mask), 25, 50 and 33 ppm. Against Dyrek et al. the median is 0.510 (was
     0.515) and 3 of 34 bins are beyond 2 sigma: 5.10 um (+2.2) and 7.62 um (-2.1) as before, and now 6.90 um (+3.3), where the two rows are
-    no longer masked. Slope +2 +- 17 ppm/um. Waits for the maintainer's acceptance [M, `compare.json`].
+    no longer masked. Slope +2 +- 17 ppm/um. Not accepted: under investigation [M, `compare.json`].
   - The 6.75-7.00 um bin with one row masked, new minus old: HAT-P-12b +250 ppm, HD 209458b +267 ppm, WASP-107b +207, WASP-39b +26, WASP-80b -24. Are
     the two rows now used (351, 353) biased high? Together over the five visits they read +0.82 +- 0.66 % of the depth above their neighbours,
     and 11 % of other row pairs do as much, so there is no evidence of it, and 1-2 % is not excluded [M, the review]. The new value

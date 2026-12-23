@@ -175,6 +175,11 @@ def revision_of(target: str) -> int:
     return load_settings(target, detectors(target)[0])["stage3_revision"]
 
 
+def held_revisions_of(target: str) -> list[int]:
+    """Return the older Stage 1-3 revisions a target's spectrum may have until the next full rerun of the survey."""
+    return load_settings(target, detectors(target)[0])["held_stage3_revisions"]
+
+
 def dir_bytes(path: Path) -> int:
     """Return the size in bytes of the files under a folder, leaving out any it cannot stat."""
     total = 0
@@ -616,6 +621,10 @@ def run_stage(target: str, det: str, stage: int, variant: str = "") -> None:
         from miri_sky import repair_miri_background  # noqa: PLC0415  (as ld_repairs below)
 
         repair_miri_background()
+    if stage == 3 and s["template_set"] == "nircam":
+        from nircam_rows import repair_row_noise  # noqa: PLC0415  (as ld_repairs below)
+
+        repair_row_noise(s["unlit_columns"])
     if stage == 4:
         # Imported here, not at the top: the Stage 5 chunks run this file with -I, which leaves its folder off sys.path.
         from ld_repairs import repair_ld_bands, repair_ld_integration  # noqa: PLC0415  (see above)

@@ -130,15 +130,14 @@ class NotAcceptedError(Exception):
     """An in-house spectrum that may not enter a fit; the message says why."""
 
 
-def _driver_revision(target: str) -> int:
-    """Return the Stage 1-3 revision of a target's mode, read from the driver so that it is set in one place."""
+def _driver_revisions(target: str) -> tuple[int, list[int]]:
+    """Return the Stage 1-3 revision of a target's mode and the older ones still held in use, read from the driver."""
     spec = importlib.util.spec_from_file_location("reduction_driver", DRIVER / "reduce.py")
     if spec is None or spec.loader is None:
         raise ImportError(f"cannot load the reduction driver {DRIVER / 'reduce.py'}: check that the file exists")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    revision: int = module.revision_of(target)
-    return revision
+    return module.revision_of(target), module.held_revisions_of(target)
 
 
 def _reference_files() -> set[Path]:
@@ -244,11 +243,14 @@ def _inhouse_path(target: str, stem: str) -> Path:
         )
     if failed:
         _check_accepted(target, record, failed)
-    if rec.get("stage3_revision") != _driver_revision(target):
+    revision, held = _driver_revisions(target)
+    if rec.get("stage3_revision") not in (revision, *held):
         raise NotAcceptedError(
             f"{target} {name}: reduced under Stage 1-3 revision {rec.get('stage3_revision')}, the driver "
-            f"is at {_driver_revision(target)}: reduce it again"
+            f"is at {revision}: reduce it again"
         )
+    if rec["stage3_revision"] != revision:
+        print(f"note: {target} {name} is at the held Stage 1-3 revision {rec['stage3_revision']}, not {revision}")
     return _with_extra_error(path, stem) if fit_suffix(stem) else path
 
 
@@ -729,8 +731,33 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
     return []
 
 
+def refuse_held_spectra(planets: list[Planet]) -> None:
+    """Stop a full rerun that would read a spectrum made under a held, older Stage 1-3 revision.
+
+    Raises
+    ------
+    SystemExit
+        An in-house spectrum is not at its mode's current revision; the message names each visit.
+    """
+    targets = sorted({src[1].split("/")[0] for p in planets for *_, src in p["products"] if src[0] == "inhouse"})
+    old = []
+    for target in targets:
+        record, (revision, _) = REDUCED / target / "compare.json", _driver_revisions(target)
+        made = json.loads(record.read_text()).get("stage3_revision") if record.exists() else None
+        if made != revision:
+            old.append(f"{target}: made at Stage 1-3 revision {made}, the driver is at {revision}")
+    if old:
+        raise SystemExit(
+            "A full rerun needs every spectrum at the driver's current revision (NIRCam 2: the row-by-row noise "
+            "is subtracted). Reduce these visits again first:\n  " + "\n  ".join(old) + "\n"
+            "To build a single planet, name its case: it may use a revision in held_stage3_revisions (NIRCam 1)."
+        )
+
+
 def main(want: list[str]) -> None:
     """Build the cases named in `want`, or every case when it is empty, and print the reasons any was refused.
+
+    Building every case sets up a full rerun of the survey, so `refuse_held_spectra` is checked first.
 
     Parameters
     ----------
@@ -744,6 +771,8 @@ def main(want: list[str]) -> None:
     unknown = sorted(set(want) - {p["case"] for p in PLANETS})
     if unknown:
         raise SystemExit(f"unknown case(s) {unknown}; the cases are the `case` names in planets.py")
+    if not {p["case"] for p in PLANETS} - set(want or [p["case"] for p in PLANETS]):
+        refuse_held_spectra(PLANETS)
     refused = []
     for p in PLANETS:
         if not want or p["case"] in want:

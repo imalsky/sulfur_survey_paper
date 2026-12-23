@@ -80,7 +80,9 @@ def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
     """Build a one-planet survey in a temporary folder: an accepted in-house G395M spectrum and a published MIRI one."""
     repo, reduced, driver = tmp_path / "repo", tmp_path / "reduced", tmp_path / "driver"
     driver.mkdir()
-    (driver / "reduce.py").write_text("def revision_of(target):\n    return 7\n")
+    (driver / "reduce.py").write_text(
+        "def revision_of(target):\n    return 7\ndef held_revisions_of(target):\n    return [5]\n"
+    )
     (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/published/G395M.csv"\n')
     write_product(reduced / "Planet/spectrum/G395M_NRS1_R100.csv", [3.0, 3.1, 3.2, 3.3])
     record = reduced / "Planet/compare.json"
@@ -196,6 +198,25 @@ def test_a_reduction_that_is_not_accepted_is_refused_and_nothing_is_written(surv
     record.write_text(json.dumps(REFUSALS[why](json.loads(record.read_text()))))
     assert len(b.build(planet, *tables)) == 1
     assert written(repo) == []
+
+
+def test_a_spectrum_of_a_held_revision_builds_alone_but_stops_a_full_rerun(
+    survey: Survey, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    planet, tables, repo, record, _ = survey
+    monkeypatch.setattr(b, "PLANETS", [planet, planet | {"case": "other", "products": planet["products"][1:]}])
+    by_name = dict(
+        zip(("pscomppars.csv", "mass_most_precise.csv", "ars/ars_most_precise.csv"), tables[:3], strict=True)
+    )
+    monkeypatch.setattr(b, "_table", lambda name, _key: by_name.get(name, tables[3]))
+    record.write_text(json.dumps(json.loads(record.read_text()) | {"stage3_revision": 5}))
+    for every in ([], ["planet", "other"]):
+        with pytest.raises(SystemExit, match="Planet: made at Stage 1-3 revision 5, the driver is at 7"):
+            b.main(every)
+    assert written(repo) == []
+    b.main(["planet"])
+    assert (repo / "data/survey/planet/G395M_NRS1_R100.csv").exists()
+    assert "held Stage 1-3 revision 5, not 7" in capsys.readouterr().out
 
 
 SLOPE = "slope_within_3_scaled_errors"

@@ -1228,18 +1228,19 @@ Reduction changes that were tested or proposed and are not in the survey spectra
   from the planet. In an R = 100 bin this is 3 to 27 ppm of independent error that the quoted errors lack (medians 4 on GJ 3470b to 21 on
   WASP-80b F322W2). Alone it moves HD 189733b's abundances by at most 0.18 sigma and widens them by 13-23 %. Record: `notes.md` "NIRCam depth errors of single detector columns".
   Adopted: the next fits use it; the runs so far lack it.
-- **Row-by-row 1/f noise on NIRCam.** The baseline has no such step. On HD 189733b F444W a row median lowers
+- **Row-by-row 1/f noise on NIRCam.** The spectra in use have no such step. On HD 189733b F444W a row median lowers
   the bootstrap error of the offset from 26 to 22 ppm, of the slope from 34 to 31 ppm/um and of the SO2 band from 18 to 16
   ppm, and leaves that of the CO2 band at 10 ppm [M]; on HD 209458b F444W the slope error falls from 32 to 26 ppm/um. It takes no transit
-  signal on either; Eureka!'s own version failed the injection test. Decided: not now; all 11 NIRCam visits are reduced again with it
-  before the fits of the next full rerun (`notes.md` "NIRCam row-by-row 1/f subtraction").
+  signal on either; Eureka!'s own version failed the injection test. Decided: no visit is reduced again for it now, and
+  all 11 are before the fits of the next full rerun. The driver does it by default (`nircam_rows.py`, `stage3_revision` 2), and the
+  spec builder stops a full rerun that lacks it ("Building the fit input"; `notes.md` "NIRCam row-by-row 1/f subtraction").
 - **Wider MIRI errors.** Single detector rows drift slowly and the light-curve fit absorbs the drift, so the quoted bin
   errors are too small by about 1.1 (HD 209458b), 1.25 (HAT-P-12b), 1.5 (WASP-39b), 1.65 (WASP-80b) and 1.8 (WASP-107b)
   [E: the ramp rate was held fixed]. No factor is applied. Record: `notes.md` "MIRI neighbour rows of the static-flag rule". Open.
 - **Sky light under the MIRI trace.** The sky under the trace is about 1 % brighter than in the side columns, so the
   depths are too small: by 40 ppm at 5-6 um to 279 at 9-10 um on WASP-39b, up to 164 on HAT-P-12b, 51 on WASP-107b and
   39 on WASP-80b; on HD 209458b they are 9 to 26 too large (predictions of the adopted fit) [M]. The correction ("Errors added to the
-  fit's") is in the code and the five spectra are being rebuilt; every MIRI spectrum in use now lacks it. Record: `notes.md` "MIRI sky light under the trace".
+  fit's") is in the code and in all five spectra; the runs so far lack it. Record: `notes.md` "MIRI sky light under the trace".
 - **Gas overlap in the spectrum code.** Every run started before vulcan-forward 0.42.0 used a mixing step that loses opacity where
   gases overlap, 3 to 8 ppm on average and up to 77 ppm in one bin [M]. A finished run is corrected by reweighting its rows and is
   fitted again only if it fails the rule: at least 500 effective rows and 20 % of what they had before, a Pareto k of at most 0.7,
@@ -1284,8 +1285,11 @@ Two errors that a light-curve fit cannot see are added in quadrature to each bin
   - A product left with one bin is refused, because the retrieval reads two or more.
 - An in-house spectrum enters a case only when its `compare.json` lists it as a science file, records a passed
   comparison (or each failed check has a row of `data/inhouse_reductions/accepted_comparisons.csv` naming the commit of
-  that same `compare.json`), and records the reduction driver's current Stage 1-3 revision. If not, the case is refused
+  that same `compare.json`), and records the reduction driver's current Stage 1-3 revision, or an older one the mode still
+  holds in use (`held_stage3_revisions` in `targets.toml`: NIRCam 1). If not, the case is refused
   by name, none of its files is written, and the builder exits non-zero.
+- Building every case sets up a full rerun of the survey. It stops before writing anything, and names the visits, when a
+  spectrum is not at its mode's current revision. Cases built by name may use the held ones.
 - A case is also refused when a file it would write is a published reference of the pass bar (`targets.toml`).
 - A case with a Mie cloud keeps it only when a MIRI bin is fitted.
 - The blue edge is 1.02 um for every fit. An edge at 1.6 um would lose the 1.15 and 1.4 um water bands and the
@@ -2028,7 +2032,7 @@ C choices for G395M: ignore_low 766, bg_hw 8, the window start at column 766, bg
 #### NIRCam F322W2 and F444W (NRCALONG)
 
 Templates `templates/nircam/`; mode tables `[defaults.F322W2]`, `[defaults.F444W]` and their `.nrcalong` tables in
-`targets.toml` (`template_set nircam`, `stage3_revision` 1, `eureka_repairs = false`, `gain_from_stage1 = false`,
+`targets.toml` (`template_set nircam`, `stage3_revision` 2, `held_stage3_revisions` [1], `eureka_repairs = false`, `gain_from_stage1 = false`,
 `start_trim_s = 1800`). Where the two filters differ, the value gives F322W2 first. The Stage 4 template is the NIRSpec
 one with `maxiters` 20, the Stage 5 templates are the NIRSpec ones, unchanged. A pilot step is the pilot's arm minus its
 replica of the record, as mean, rms and largest bin in ppm
@@ -2065,6 +2069,7 @@ WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these St
 | 3 | p5thresh, prof_deg | 10, 3 | not read with `meddata` (`s3_meta.py`); W. E has `p5thresh` 7 |
 | 3 | poly_wavelength | True | decided ("Where a setting comes from"): W, the Eureka! template; E's file lacks it and the pilot set it. 1.4 NIRCam default False. Pilot, pipeline wavelengths: -1.9, 32.9, -63.1. The F444W check is owed |
 | 3 | nfiles | 1000: a ceiling; Eureka! 1.4 takes the smaller of it and RAM x `max_memory` / file size (`s3_reduce.py`). Every Stage 3 log kept on disk shows one batch (WASP-39b F322W2, HD 189733b F444W) [M] | decided ("Where a setting comes from"); the 1.4 default. W 4 and 100, E 4. Pilot, 1 against 4: -24.7, 5.7, -31.4 |
+| 3 | unlit_columns (`targets.toml`; `nircam_rows.py`) | F322W2 1894-2043, F444W 4-599 | the columns Zhang et al. (2025, section 2) take their row medians from. Each row's median there, per integration and without DO_NOT_USE pixels, is subtracted from the whole row as Stage 3 reads the frame, before the column background. Not in W or E ("Changes and data left out"). Since `stage3_revision` 2 |
 | 3 | bg_row_by_row, bg_x1, bg_x2 | False, None, None | decided ("Where a setting comes from"); the 1.4 defaults, which W and E leave in place |
 | 3 | dqmask | True | the 1.4 default (W leaves it out); E False. Pilot: 0.0 (jwst 2.0.1 already sets DO_NOT_USE pixels to NaN) |
 | 3 | record_ypos | True | W, the 1.4 default; E False. It records the trace position and width (`centroid_sy`), which the tilt screen of `white_fit.py` reads; no fit uses them |

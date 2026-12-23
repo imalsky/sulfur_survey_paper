@@ -25,7 +25,7 @@ Item numbers are kept because other files cite them.
 23. **Cloud slope limit of 12 in the next full rerun** (decided). It is 12 for every planet, with the same priors for all of them. The limit stays 6
     until then, with no rerun for it alone (`notes.md` "Pile-up at the cloud-slope limit of 6").
 27. **Row-by-row noise on NIRCam at the next full rerun** (decided). All 11 NIRCam visits are reduced again with the row median subtracted
-    before those fits start. Not now (`notes.md` "NIRCam row-by-row 1/f subtraction").
+    before those fits start. The driver does it by default, and `build_survey.py` stops a full rerun without it. Not now (`notes.md` "NIRCam row-by-row 1/f subtraction").
 13. **The full suite.** Finished: TOI-1130b, WASP-15b, WASP-96b, HAT-P-26b, WASP-166b, HD 189733b. Not finished when last recorded: the other
     nine (GJ 3470b, HAT-P-30b, NGTS-2b, HAT-P-1b, HD 209458b, WASP-39b, HAT-P-12b, WASP-80b, WASP-107b). No checkout changes while a planet runs or
     waits to resume. A result is copied only when finished, n_eff >= 3000 and the cold check (with its second solve of lost rows) done with no

@@ -66,7 +66,7 @@ was made (a script beside the table or log it wrote).
 
 | Path | What it is |
 | --- | --- |
-| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `soss_stage123.py` and `soss_to_specdata.py` (NIRISS SOSS Stages 1-3 in exoTEDRF, converted to Eureka! Stage 3 runs), `prefetch_ld.py` (the host's limb-darkening model), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `miri_sky.py` (the sky left under the MIRI trace, subtracted in Stage 3), `extra_errors.py` (the NIRCam column and MIRI sky errors, written to `*_total_err.csv`), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
+| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `soss_stage123.py` and `soss_to_specdata.py` (NIRISS SOSS Stages 1-3 in exoTEDRF, converted to Eureka! Stage 3 runs), `prefetch_ld.py` (the host's limb-darkening model), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `miri_sky.py` (the sky left under the MIRI trace, subtracted in Stage 3), `nircam_rows.py` (the row-by-row noise of NIRCam, subtracted in Stage 3), `extra_errors.py` (the NIRCam column and MIRI sky errors, written to `*_total_err.csv`), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
 | `code/retrieval_spec_builder/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval), with `tests/` (pytest, run from this folder with the workspace `.venv`) |
 | `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
@@ -151,7 +151,9 @@ Logs, saved control files and JSON results written before this layout name the o
 - Spec builder: from `code/retrieval_spec_builder/`, `<workspace python> build_survey.py [case ...]`;
   `comparison_status.py` prints each visit's status against its published spectrum; tests
   `<workspace python> -m pytest -q -p no:cacheprovider`. It writes into the `vulcan-retrieval` checkout beside
-  this folder; a refused case is named and nothing is written for it.
+  this folder; a refused case is named and nothing is written for it. With no case named it sets up a full rerun, and
+  stops if a spectrum is below its mode's current `stage3_revision`; cases built by name may use one in
+  `held_stage3_revisions`.
 - Builder settings: `planets.py` (cases, products, source files, Mie material), `spec_template.yaml` (run spec),
   `vulcan_template.yaml` (chemistry configuration), constants in `build_survey.py` (outlier listing, the helium line, opacity-grid
   wavenumber floor with and without MIRI, Tirr prior), `nominal.py` (starting profile), `uv.py` (blackbody tail);

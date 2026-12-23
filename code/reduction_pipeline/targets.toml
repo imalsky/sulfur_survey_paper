@@ -41,6 +41,9 @@ rp_check_frac = 0.3          # white-light Rp/R* must be within this fraction of
 fit_band_um = []             # [lowest, highest] um: bins outside are cut from both grids and the pass bar; [] cuts none
 min_file_integrations = 0    # a Stage 1 file with fewer integrations is refused (reduce.py); 0 refuses none
 static_flag_neighbours = 1   # columns masked on each side of a permanently flagged one (reduce.py static_dq_columns)
+# Older Stage 1-3 revisions of a mode whose finished spectra stay in use until the next full rerun of the survey, which
+# refuses them (build_survey.py). The driver itself reads the current revision only.
+held_stage3_revisions = []
 gain_from_stage1 = false     # Stage 3 names the gain file jwst used in Stage 1 (R_GAIN); false leaves it to Eureka!
 fixed_orbit = false          # true: a/R*, inclination and mid-transit held at this table's values in white light too
 # Exponential ramp (Eureka! expramp), fitted in white light and every channel with r0 and r1 free, only on a visit
@@ -120,17 +123,20 @@ sci_bins = "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka.
 # 25105532); choices closed on the WASP-39b F322W2 pilot (extensive_methods.md "Where a setting comes from").
 # The two Eureka! repairs are off: the gain-map repair changes nothing here, the median-frame repair harms one bin.
 # Start trim 30 min, no end trim, for both filters.
+# stage3_revision 2: each row's level, the median of unlit_columns, is subtracted (nircam_rows.py).
 [defaults.F322W2]
 ld_mode = "JWST_NIRCam_F322W2"
 template_set = "nircam"
-stage3_revision = 1
+stage3_revision = 2
+held_stage3_revisions = [1]
 eureka_repairs = false
 start_trim_s = 1800
 
 [defaults.F444W]
 ld_mode = "JWST_NIRCam_F444"     # the ExoTiC-LD throughput file name
 template_set = "nircam"
-stage3_revision = 1
+stage3_revision = 2
+held_stage3_revisions = [1]
 eureka_repairs = false
 start_trim_s = 1800
 # The science grid's range: the published grid is cut at 4.998 um too, the last row of the ExoTiC-LD F444
@@ -141,12 +147,14 @@ fit_band_um = [3.89, 4.998]
 # background). Bins: constant R = 100 over the baseline paper's wavelength ranges (Triantafillides et al. 2026
 # section 3.2.1, their Pegasus reduction: 2.45-3.95 um, 47 bins to 3.920 um; 3.89-5.06 um), F444W cut at 4.998 um,
 # the last row of the ExoTiC-LD F444 throughput file (25 bins to 4.995 um).
+# unlit_columns: detector columns [first, last) with no starlight (Zhang et al. 2025 section 2), for the row levels.
 [defaults.F322W2.nrcalong]
 xwindow = [15, 1709]
 ywindow = [5, 64]
 bg_hw = 14
 spec_hw = 9
 ignore_low = -1
+unlit_columns = [1894, 2044]
 sci_bins = "R100:2.45:3.95"
 
 [defaults.F444W.nrcalong]
@@ -155,6 +163,7 @@ ywindow = [5, 64]
 bg_hw = 15
 spec_hw = 5
 ignore_low = -1
+unlit_columns = [4, 600]
 sci_bins = "R100:3.89:4.998"
 
 # NIRISS SOSS (SUBSTRIP256: both orders; SUBSTRIP96: order 1). Stages 1-3 run in soss_stage123.py: exoTEDRF 2.0.0
