@@ -3710,7 +3710,10 @@ shown to be ours.
     without the per-ramp term). Not known: the origin of the shape, light from field stars in each visit, the effect on
     the abundances.
   - Agreement with published spectra does not argue against it: SPARTA and CASCADe also take the sky from side columns.
-  - Adopted, with a line in 1/groups in place of a median over blanks (`extensive_methods.md` "Errors added to the fit's"). Its predicted
+  - Adopted, with a line in 1/groups in place of a median over blanks (`extensive_methods.md` "Errors added to the fit's"). The correction's own uncertainty (the prediction error of the
+    line and 15 % of the correction, in quadrature) is added to the bins of all five MIRI visits (decided by the maintainer). At 5-10 um it raises a bin's error by a median of 0.3 % (HD 209458b) to
+    2.0 % (WASP-39b), and by at most 8.5 % (one WASP-107b bin) [M, `MIRI_LRS_MIRIMAGE_R100_total_err.csv` against `_R100.csv`]. It is not the 0.35 % depth term ("MIRI neighbour rows of the static-flag rule", not adopted). It should not count
+    the Gaussian process's noise twice: steady leftover sky changes the depth and leaves no drift in the light curve [I]. Its predicted
     depth to add at 5-6, 6-7, 7-8, 8-9 and 9-10 um, in ppm: WASP-39b 40, 89, 121, 225, 279;
     HAT-P-12b 27, 56, 75, 133, 164; WASP-107b 11, 20, 28, 51, 35; WASP-80b 9, 14, 21, 39, 14; HD 209458b -9, -18, -15, -11, -26.
   - WASP-39b rebuilt (`stage3_revision` 3) [M]: its depths rise by 31, 70, 118, 230 and 273 ppm, as predicted; errors as before. An
