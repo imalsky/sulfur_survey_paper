@@ -31,7 +31,7 @@ sys.path.insert(0, str(HERE / "exact"))
 from exact_spectra import DLNR0, write_bins  # noqa: E402
 
 N_COMP, DF, INFLATE, WIDE, FIT_ESS = 8, 6.0, 1.3, 0.1, 400  # components, their degrees of freedom, covariance factor, share of the wide component, effective points of a fit
-LANES, X_MAX = int(os.environ.get("LANES", "284")), 5.0
+LANES, X_MAX, RT_CHUNK = int(os.environ.get("LANES", "142")), 5.0, 8  # the card holds 142 lanes with room for the spectra
 
 
 def log_t(x, m, c):
@@ -147,7 +147,7 @@ def main():
     from retrieval_framework import config_schema as C
 
     kw = {k: tuple(v) if isinstance(v, list) else v for k, v in d.items() if k in {g.name for g in fields(C.Config)}}
-    kw.update(out_dir=out, obs_dir=write_bins(parts[0], d), cold_lanes=LANES, vulcan_cfg_name=str(copy / "vulcan_cfg.yaml"))
+    kw.update(out_dir=out, obs_dir=write_bins(parts[0], d), cold_lanes=LANES, smc_rt_chunk=RT_CHUNK, vulcan_cfg_name=str(copy / "vulcan_cfg.yaml"))
     cfg = C.Config(**kw)
     C.export_network(cfg)
     import jax.numpy as jnp

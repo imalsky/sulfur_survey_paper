@@ -35,7 +35,7 @@ FIXES = [
     "gases combined exactly (vulcan-forward 0.42.0)",
     "final spectra of the spec",
     "not in these numbers: the finer photolysis grid (2 nm bins from 360 nm, not 240), at most 0.1 sigma",
-    "not in these numbers: UV cross sections at the layers' temperature: not yet checked",
+    "not in these numbers: UV cross sections at the layers' temperature, at most 0.35 sigma on the planets solved again",
 ]
 KEPT_FILES = ("vulcan_cfg.yaml", "target_manifest.json", "target_digest.txt", "spec.yaml")  # the run's identity, not its results
 

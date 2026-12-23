@@ -721,8 +721,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     planet that fails any of these is fitted again with the same priors, settings and one seed.
   - Limit: rows can't show a region the run never sampled.
   - Not in these numbers: the photolysis grid, which is the runs' own (2 nm above 240 nm). Starting the 2 nm bins at 360 nm instead
-    moves the finished runs by at most 0.1 sigma [M, `gridshift.py`]. Nor are the UV cross sections at the layers' temperature, whose
-    effect is not measured yet.
+    moves the finished runs by at most 0.1 sigma [M, `gridshift.py`]. WASP-80b is the exception (S/O -0.38 ± 0.17), and
+    is refitted. Nor are the UV cross sections at the layers' temperature: at most 0.35 sigma on the planets kept here, by the solved rows
+    of WASP-15b, HAT-P-26b and HD 189733b [M, vulcan-retrieval notes "Physics assumptions and limitations"].
 
   | Planet | S/O | C/O | O/H | Kzz | Largest width change | Effective rows, before and after | k | Verdict |
   |---|---|---|---|---|---|---|---|---|
@@ -747,13 +748,15 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | HD 209458b | sampling | -0.34 | -0.35 | +0.12 | +0.21 | 1590, 564 | the run and its MIRI spectrum; verdict open |
   | WASP-39b | older run | +0.12 | +0.14 | 0.00 | +0.26 | 1108, 671 | the run, its MIRI and SOSS spectra; verdict open, other data than the present run |
   | HAT-P-12b | sampling | +0.62 | -0.38 | +0.08 | +0.21 | 504, 174 | the run, its MIRI and SOSS spectra; verdict open, no peak found yet |
-  | WASP-80b | finished | -0.23 | -1.03 | -0.24 | -0.02 | 2161, 772 | its MIRI spectrum; C/O sits at the 1 sigma limit, so a new fit is likely |
+  | WASP-80b | finished | -0.22 | -1.08 | -0.27 | -0.02 | 2161, 729 | a new fit: its final MIRI spectrum puts C/O past the 1 sigma limit (± 0.05), and the photolysis grid adds S/O -0.38 |
   | WASP-107b | stand-in | - | - | - | - | 429, 1 | rerun (decided): its rows do not fit the corrected data |
 
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
-  - The old WASP-107b run was stopped; the new one waits for its MIRI and SOSS spectra and the photolysis grid.
+  - The old WASP-107b run was stopped; the new one waits for its MIRI and SOSS spectra and two choices: a star term, and the helium bin at
+    1.083 um. Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
+    eight worst of the MIRI channel with or without a star term, so it does not cause the misfit [M, `resid.py`].
   - The solver's element bug touches no run: VULCAN 3 skipped its element repair in a layer with a fixed or condensing species (fixed in
     VULCAN 3 `460e343`). No survey run has either, and in the saved columns of all 15 planets C, N, O and S over H equal the
     composition asked for within 1.1 % in 99 % of the columns [M, `records/retrieval_method_checks/reweighting/results/element_check.txt`].
