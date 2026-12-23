@@ -222,7 +222,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     record's own two fits differ by up to 13 ppm. The light left over follows the star's transit, since the 1/f step scales each column by the white light curve [I], so the error stays small.
   - Finished fits by reweighting: WASP-96b at most 0.05 sigma, TOI-1130b with a borrowed change at most 0.09. Not worth a rerun alone.
   - Open: WASP-96b changes the most though its two scales agree; the change seems to enter at the group level [I], and which arm is nearer the truth there is not shown.
-- **One exponential ramp on every NIRCam visit, as on MIRI.** Open; proposed to stay with a line, plus a ramp only where the visit's paper fits one (HD 189733b, both filters). Of 12 NIRCam papers 9 fit no ramp, 2 fit one, both on HD 189733b,
+- **One exponential ramp on every NIRCam visit, as on MIRI.** Not adopted (decided by the maintainer): NIRCam stays with a line, plus a ramp only where the visit's paper fits one (HD 189733b, both filters). Of 12 NIRCam papers 9 fit no ramp, 2 fit one, both on HD 189733b,
   and 1 is split between its reductions [P]. Test: every bin of the 11 visits by least squares with a line and with a line plus a ramp, its rate from the white light inside the MIRI rule's 5-100 per day
   [M, `records/reduction_checks/nircam_ramp_rule/`].
   - HD 189733b needs it: white-light BIC better by 99 (F322W2) and 35 (F444W). Without it the fit moves by about 0.8 sigma in O/H and 0.65 in S/O, too far for reweighting to be trusted. HD 209458b prefers it slightly (11 and 5) and its
@@ -507,6 +507,18 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   driver holds nine machine paths. No reduction was run there.
 
 ## Retrieval: model and priors
+
+- **Where planets are treated differently, checked setting by setting** [M: every key of `targets.toml`, of the 15 run files and of the 15 chemistry files; no planet is named in the code of the driver or the builder]. One rule for all is the aim.
+  - Run files: the values that differ are each planet's own numbers by one rule (radii, mass and its error, Tirr range from Teq, orbit, starting profile, UV file), the data it has, and what follows from the data: the bluest group as offset
+    reference, and with MIRI the window to 10 um and a Mie cloud. The 147 other chemistry settings, the gases, the other priors, the offsets and the sampler are equal.
+  - Mie cloud only on the five MIRI planets, which adds two parameters. On WASP-39b (older run) leaving it out moves S/O by +0.19 and O/H by -0.15 sigma; HD 209458b's MIRI data need it (ln B 82). Its mineral is forsterite on HD 209458b and
+    enstatite on the other four (open).
+  - Errors: only the HD 189733b and GJ 3470b run files read the NIRCam errors with the column term; WASP-39b, HD 209458b, WASP-80b and WASP-107b, and all five MIRI spectra, still read those without the added term. The builder gives it to all when the
+    files are built again.
+  - SOSS order 2 enters no fit: it ends at 0.85 um and every fit starts at 1.02 um. So WASP-166b's missing order 2 and TOI-1130b's uncompared one change no result.
+  - Stellar UV: HAT-P-26 and HAT-P-12 have their own MUSCLES spectrum, the other 13 the star nearest in Teff, by one rule.
+  - Reductions: spots, tilts and removed integrations, light-spot masks and the NIRCam ramp follow the visit's paper; WASP-166b SOSS has one background scale; HD 209458b MIRI keeps a fixed orbit (part of a transit); WASP-107b G395H NRS2 is left out.
+    The MIRI start trims and ramps differ only until the next full rerun. Chain lengths and starting mid-transit times differ too and set no result.
 
 - **A grey cloud deck.** Eight fits ran under it. On WASP-39b the deck gave S/O 0.17 x solar against 2.70 under the
   power-law cloud, with a best log-likelihood 18.1 lower [M]. Failed: all eight fits withdrawn; the power-law cloud
