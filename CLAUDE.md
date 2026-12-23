@@ -2,7 +2,7 @@
 
 The survey's planet selection, in-house JWST reductions, checks and retrieval spec builder. The workspace root
 `CLAUDE.md` holds the shared rules; this file adds what is particular to this folder. It is a git repository
-(private, `imalsky/sulfur_survey_paper`), on `main`.
+(public, `imalsky/sulfur_survey_paper`), on `main`.
 
 ## Docs
 
