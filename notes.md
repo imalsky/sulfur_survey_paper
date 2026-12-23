@@ -643,7 +643,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Cold and warm solves of the changed UV agree (ln L within 0.03). 2-10 % of the weight does not certify under a
     raised UV, and 30 % on HAT-P-12b.
   - Verdict: the rule stands and no run is repeated for the UV. State about 0.3 sigma on WASP-39b's S/O and 0.2 on
-    GJ 3470b's. HAT-P-1b (unfinished): S/O at most 0.08, O/H up to +0.19, Kzz 0.18. Not tested yet: WASP-80b, WASP-107b.
+    GJ 3470b's. HAT-P-1b: S/O at most 0.08, O/H up to +0.19, Kzz 0.18. Not tested yet: WASP-80b, WASP-107b.
 - **A HAT-P-26 companion correction.** Not adopted: the candidate is unconfirmed and no paper corrects for it. Stated
   as a limitation. Record: `extensive_methods.md` "Notes on single visits".
 
@@ -732,6 +732,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | WASP-15b | +0.02 | -0.08 | -0.11 | -0.01 | C/O x1.05 | 2409, 2389 | 0.49 | kept |
   | GJ 3470b | +0.05 | +0.14 | -0.12 | +0.01 | O/H x1.13 | 1402, 1135 | 0.63 | kept |
   | HAT-P-30b | +0.08 | -0.09 | -0.05 | -0.02 | O/H x0.93 | 2227, 2100 | 0.50 | kept |
+  | HAT-P-1b | -0.06 | -0.11 | -0.05 | -0.03 | O/H x1.12 | 2287, 1900 | 0.43 | kept |
 
 - **Estimated shifts of the others** [M/E, `combined.py`, `est_miri.py`; results `*_combined.json`], from a part of each run's rows:
   exact gas mixing, the added NIRCam error, the SOSS wavelength labels (the model read at the true wavelengths, to first order), and
@@ -743,7 +744,6 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   | TOI-1130b | finished | +0.03 | 0.00 | 0.00 | 0.00 | 961, 925 | its SOSS spectrum |
   | WASP-96b | finished | +0.01 | -0.07 | -0.14 | -0.02 | 1756, 1687 | its SOSS spectrum |
   | WASP-166b | finished | -0.02 | -0.35 | -0.10 | -0.03 | 1342, 1097 | its SOSS spectrum |
-  | HAT-P-1b | finished | -0.10 | -0.11 | -0.04 | +0.08 | 224, 247 | its rows' exact spectra |
   | NGTS-2b | sampled | +0.06 | -0.01 | -0.12 | 0.00 | 811, 1078 | its end check |
   | HD 209458b | sampling | -0.34 | -0.35 | +0.12 | +0.21 | 1590, 564 | the run and its MIRI spectrum; verdict open |
   | WASP-39b | older run | +0.12 | +0.14 | 0.00 | +0.26 | 1108, 671 | the run, its MIRI and SOSS spectra; verdict open, other data than the present run |
