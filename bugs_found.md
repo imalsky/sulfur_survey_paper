@@ -22,7 +22,7 @@ The code is fixed for each of these; the spectra and retrievals in use still car
   reversed. To add on the others: WASP-96b +0.54, WASP-107b -1.02, TOI-1130b +0.62, HAT-P-12b -0.38, WASP-166b -0.86 nm; order 2 needs
   about three quarters of each, its own shift being half of order 1's. A scan against each host's model agrees within 0.23 nm.
   - **Changes a result?** Yes: every SOSS bin's wavelength, and on WASP-39b the 1.989-2.009 um bin by +232 ppm.
-  - **Status:** fixed in the code (`4cef1c5`, order 2 `df8f1d2`); four of the six visits are refitted (not yet TOI-1130b and HAT-P-12b). Spectra of `stage3_revision` 1 carry it.
+  - **Status:** fixed in the code (`4cef1c5`, order 2 `df8f1d2`); five of the six visits are refitted (not yet HAT-P-12b). Spectra of `stage3_revision` 1 carry it.
   - Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
 - **WASP-39b SOSS order 1 mask stops short of the contaminated columns** [M]: the mask copies Carter et al.'s gap and
   covers columns 821-839, but columns 840-846 read low as well. Masking them moves the 1.989-2.009 um bin from
