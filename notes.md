@@ -2482,8 +2482,16 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       HAT-P-12b in the slit (arXiv:2608.04110). The K2-18b paper's second pipeline scales the light-curve errors by the time-averaging factor (median 1.14). Bell et al. 2024 (WASP-43b,
       arXiv:2401.13027) find the scatter of the L 168-9b spectrum about twice the fitted errors at pixel resolution, advise coarse bins (0.5 um), and let the retrieval inflate the errors.
       Welbanks et al. 2024 and Bouwman et al. 2023 also report too-small errors on L 168-9b.
-    - On WASP-80b the published fit's Gaussian process raises our median error from 77 to 114 ppm, near what the 0.35 % term gives there. Not tested: the process on the
-      other four visits, and whether it brings the fake dips' scatter down to the errors.
+    - On WASP-80b the published fit's Gaussian process raises our median error from 77 to 114 ppm, near what the 0.35 % term gives there.
+    - One Gaussian process for all five visits, tested on the fake dips and checked by an outside review with its own code [M, `gp.py`, `gp_check/`]. Matern-3/2 on each light curve,
+      the prior ranges of the published WASP-80b fit (ln variance -22 to -8, length 29 s to 1 d; that the paper means variance is inferred from Eureka! 1.4), nothing set per visit.
+      Fake-dip scatter over the quoted error, white noise then process, and the rise in the median error at the real transit: WASP-107b 1.82, 1.25, 45 %; WASP-80b 1.66, 0.95,
+      46 %; WASP-39b 1.22, 1.07, 28 %; HD 209458b 1.15, 0.68, 55 %; HAT-P-12b 1.03, 0.91, 12 %. A right model scores 0.91-0.97 in simulations; on white noise it scores 0.78-0.86,
+      so it widens clean data by about 15-25 %. Verdict: enough on WASP-80b, WASP-39b and HAT-P-12b. On WASP-107b the errors stay about 1.3 times too small (0 of 100 simulations
+      reach its score). On HD 209458b it probably widens too much (99 % of simulations score higher; its light curves carry real noise 30-110 s long), on weak evidence: five fake
+      dips on a partial transit. If drifts last 2-5 h, errors stay too small by up to 1.34 (WASP-107b), 1.18 (WASP-80b) and 1.14 (WASP-39b).
+      Depths move by 46, 51, 33, 12 and 17 ppm rms (same order), at most 186. An amplitude range of our own, 0.003 to 1 of the sample noise, gives nearly the same scores.
+      Not adopted yet: the maintainer decides.
     - Its effect on the fits, from the runs' rows under the final spectra without and with it [M, `verdict_miri.py`, `miri_error_term.txt` in
       `records/retrieval_method_checks/reweighting/`; UV cross sections at room temperature]. It takes no planet off the list of new fits and probably adds
       HD 209458b. The rows were drawn under the small errors, so a wider posterior is reached by few of them. Shift in posterior sigma
