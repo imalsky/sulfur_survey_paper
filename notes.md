@@ -190,7 +190,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Open: whether the detectors also share the mid-transit time. The time stamps of NRS1 and NRS2 differ by a constant -2.7 to +9.3 s by visit, and on TOI-1130b by -8.1 s in the
     first exposure and +2.7 s after it. Our nine G395H visits fit a mid-transit difference equal to the stamp offset (chi-square 17.2) better than none (27.6), a weak sign that the
     detectors read together and the stamps are off. Sharing a/R* and the inclination, with one time per detector, avoids the question [M,
-    `records/reduction_checks/mode_and_detector_agreement/detector_times.log`]. The effect on a depth is expected to be under 1 ppm [E].
+    `records/reduction_checks/mode_and_detector_agreement/detector_times.log`]. Size: holding the time 4.65 s
+    wrong (half the largest stamp offset, 9.3 s) moves a detector's mean depth by 0.2-9 ppm, which the free offset between detectors takes up, and its tilt by at most 0.8 ppm across the band
+    [M, `records/reduction_checks/shared_orbit_position_terms/t0_offset.log`]. Proposed: a/R* and the inclination shared, one mid-transit time per detector.
   - One orbit across visits and modes is not adopted. It moves the four parameters by at most 0.11 sigma on the 11 finished runs, but WASP-107b's visits reject it
     (p 1e-5 with fixed limb darkening, 0.08 with free). In NIRCam 10 of 12 papers share one orbit across visits, so the maintainer still has to confirm this.
   - The first six reductions used a shared orbit; dropping it moved WASP-39b by 0.36 sigma median on NRS1, 0.72 at most [M].

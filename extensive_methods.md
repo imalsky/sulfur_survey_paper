@@ -798,6 +798,7 @@ measured; the HAT-P-30b file has 10).
   - Decided for the next full rerun, not in the spectra in use: the two NIRSpec detectors of a visit share one mid-transit time, a/R* and
     inclination, for every planet; each keeps its own radius, limb darkening, baseline and error multiplier. Until then the fits above hold.
     It does not cover the two NIRISS orders, nor different visits.
+  - Proposed detail: a/R* and inclination shared, but one mid-transit time per detector, because the detectors' time stamps differ by up to 9.3 s [M, the same entry].
   - Of 36 papers with both NIRSpec detectors, 17 adopt one orbit in the main reduction (Ashtari et al. 2026, arXiv:2608.28538, sec. 2.3: "using a
     simultaneous joint fit to the NRS1 and NRS2 light curves"), 10 in one of several reductions, and 9 fit each detector alone. BOWIE-ALIGN fits
     each alone in Eureka! and usually takes the weighted mean in Tiberius [P, `notes.md` "One orbit shared by the two detectors"].
