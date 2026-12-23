@@ -7,46 +7,47 @@ What each published error does to the survey's spectra, and how the driver avoid
 errors do to our spectra", by the same item number. A mismatch whose cause is not shown is not an error yet: it is in
 `notes.md` "Mismatches not shown to be errors".
 
-Each entry names the paper, record or code, and says what is wrong, the evidence, how big it is and whether it
-changes a published result. A survey reduction ("ours") appears only as the yardstick that shows an error.
+Each entry names the paper, record or code, and says what is wrong, the evidence, how big it is and what it does to
+the science: which result moves, from what to what, or that no conclusion changes. "I don't know" means nobody has
+worked it out. A survey reduction ("ours") appears only as the yardstick that shows an error.
 Numbers are tagged [M] measured, [E] estimated or [I] inferred. The evidence is in `notes.md` "Reduction checks:
 results" under the heading named, or in the file each entry names. The item numbers have gaps, since other files cite
 items by number.
 
-| # | Where | Error | Size | Changes a published result? |
+| # | Where | Error | Size | Does it change a result? |
 | --- | --- | --- | --- | --- |
-| 1 | Published WASP-15b spectrum (Eureka!) | Cosmic rays not flagged in the last third of the visit | NRS2 about 70 ppm too deep, with a false slope; NRS1 27 ppm | Details, not the headline |
-| 2 | Published WASP-15b spectrum (Eureka!) | Two hot pixels not removed | Two bins about 70 ppm low | Two bins |
-| 3 | Published WASP-15b files | The control files are not the ones that made the products | 21 to 27 ppm, only through error 1 | No |
-| 4 | Published TOI-1130b table | Errors carry no inflation | Errors 1.38 times too small | No (their fit inflates them). A reader of the table: yes |
-| 5 | Eureka! 1.4 and earlier | Gain map cut one pixel off | Up to 450 ppm in one bin | Not measured |
-| 6 | Eureka! 1.4 | Outlier test on the median frame does nothing | Up to 630 ppm in one bin | Probably the two WASP-15b bins of error 2 [I] |
-| 7 | Eureka! 1.4 | Whole-frame background option returns NaN | The run cannot be used | None known |
-| 8 | The jwst cosmic-ray step at a high threshold | How many hits it flags depends on the length of each archive file; at threshold 15 it flags few or none | Cause of error 1; 6 ppm at threshold 15 on that visit's raw data | Yes (error 1) |
-| 11 | Six published records | Text and files disagree, or a setting does nothing | Not measured; none moves a published result found | No |
-| 13 | Old CRDS NIRSpec bad-pixel masks | One hot pixel per detector not flagged | Two bins 130 and 64 ppm | Possibly one bin of error 2 [I] |
-| 14 | Eureka! 1.4 and stcal 1.22.0 | Smaller code defects, most fixed upstream since | Two sized: read-noise term, errors up to 17 % too small; MIRI gain, 12 % | Read-noise term: not where the fit scales its errors; the rest not known |
-| 15 | exoTEDRF | Code defects that break or mislabel a run; one integration per file left unmasked; a 96-row background model 10 rows off; the box extraction adds the wrong lower pixel; the 2.0.0 wavelength correction has the wrong sign | Wavelength sign: doubles the label error, 2 nm for a 1 nm error. Box edge: 23 ppm with 25 rows, 1.6 ppm with 35. The rest not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | Wavelength sign: labels of the HAT-P-12b record 0.38 nm off, far below a bin; the rest none known |
-| 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | None known; a reader who takes the column as written: yes |
-| 17 | Published WASP-166b spectrum (Eureka!, Mayo et al. 2025) | Posterior median with limb darkening free in 0-1 reads low where the coefficients are near zero | About 3 ppm at 3 um to 28 ppm at 5 um | A tilt of about -13 ppm/um, under half a bin error at 5 um |
-| 18 | ExoTiC-LD 3.2.1 with the MPS-ATLAS grids | Coarse model rows are treated as points, and a narrow bin takes one row | Up to 20 ppm in one G395 bin, 14 ppm in one NIRCam science bin | Not measured |
-| 19 | Eureka! 1.4 (`generate_LD.py`) | Band edges in angstroms are compared with the throughput edge in um, so the G395H and F444W throughput is always extended | 0 inside the shipped range | No |
-| 20 | Eureka! 1.4 (Stage 4 column outlier test) | A column with any masked integration gets a NaN scatter and escapes both column tests | 0 on HAT-P-12b NRS1: no usable column is partly masked | None known, while columns are masked whole |
-| 21 | CRDS NIRCam grism wavelength maps before 2023-09-08 (specwcs 0060, 0059) | Off by up to 47.5 nm in F322W2 and 26.4 nm in F444W | Xue et al. 2024 (HD 209458b): up to 89 ppm, 2.1 errors, in one F322W2 bin [I] | Not measured |
-| 23 | ExoTiC-LD 3.2.1 (`_integrate_I_mu`) | A band is integrated only between the first and last throughput sample and model row inside it | Against the same model integrated exactly: up to 86.7 ppm, 1.42 bin errors [E], in a SOSS science bin; MIRI LRS at most 0.036 | Any SOSS spectrum with fixed ExoTiC-LD coefficients; not measured |
-| 25 | Published WASP-96b NIRSpec tables (Radica et al. 2026, Zenodo 17065171) | The NRS1 tables sit at a constant offset from the paper's figure and from the record's own light curves | 70 ppm | No: the paper fits free offsets |
-| 26 | Eureka! 1.4 (and main), Stage 4 | The column test runs before `mask_columns`, so masked columns still shape it | Up to 0.51 of a bin error in one bin; white light 0.03 | None known |
-| 27 | batman 2.5.1 (with numpy 1.26.4) | A big-endian time array (`>f8`, the FITS and HDF5 byte order) gives a wrong light curve, with no error | Up to 0.0227 in flux (22,694 ppm) on a WASP-39b-like test | None known. Code that reads FITS or HDF5 time straight into batman is exposed |
-| 28 | Eureka! 1.4, Stage 1 (`bias_correction smooth`) | The bias scale factor is smoothed inside each raw file, so the integrations near a file edge depend on where the archive cut the visit | 12-15 ppm rms in white light, up to +-44 ppm near a cut, on a stand-in file; depths 2 ppm or less | None known |
-| 29 | Chubb et al. 2026 (HD 209458b MIRI LRS, Fig. 3 and Sec. 3.3) | The main spectrum is labelled a 2,000 cut with an exponential; it is the 10,000 cut with a linear baseline [I] | A reduction following the text: median 0.56 of the bar's error against 0.19 | Their spectrum: no. A reproduction that follows the text: yes |
-| 30 | Beatty et al. 2024 (GJ 3470b F322W2, App. B.2) | Table 3 is said not to carry the 163 ppm offset; it does | 163 ppm, a constant | No |
-| 31 | Ashtari et al. 2026 (HAT-P-1b G395H) | Limb darkening of the spectroscopic fits stated two ways: model values as priors, and free in U(0, 1) | Depth errors 1.2-1.9 times theirs if fitted freely | No |
-| 32 | Ashtari et al. 2026 (HAT-P-1b G395H, journal table) | The FIREFLy errors copy the Eureka! lower errors (65 of 65 on NRS2); past 4.45 um the FIREFLy depths match Eureka! one bin bluer | Errors replaced; depths about one 20 nm bin off past 4.45 um [I] | Not the Eureka! spectrum; the FIREFLy column is not an independent check |
-| 33 | Xue et al. 2024 (HD 209458b NIRCam, Sec. 2) | Both visits said to use BRIGHT2; the F444W raw headers say BRIGHT1 | A wrong description | No |
-| 34 | exoTEDRF 2.3.0 Stage 3 light-curve clip; Radica et al. 2026 WASP-96b G395H light curves | A 3-sigma running-median clip replaces real transit-edge points, and the last 5 integrations get a median taken across egress | Transits about 96 (NRS1) and 83 ppm (NRS2) too shallow | The exoTEDRF depths, about half an error on average, with bin-to-bin scatter of 100-130 ppm |
-| 35 | Feinstein et al. 2023 (WASP-39b NIRISS SOSS, supreme-SPOON box spectrum) | The extraction box follows a reference trace said to match the measured one "to within a pixel"; it is up to 1.6 pixels off in the red | Order 1 depths about 10 ppm in the mean and 38 ppm past 2.07 um | No: the paper's atmospheric results use another reduction |
-| 36 | Powell et al. 2024 (WASP-39b MIRI LRS), all three reductions | The background subtracted under the trace is about 1 % lower than the signal there in blank exposures, and that light does not dim in transit | Depths too small: about 40 ppm at 5-6 um to 260 +- 60 ppm at 9-10 um (Eureka!, SPARTA); 140 to 250 ppm past 8 um (Tiberius) | At most about one bin error; no sign that it weakens the SO2 detection. Retrievals not repeated |
-| 37 | CRDS NIRISS SOSS wavelength maps (`jwst_niriss_wavemap` 0022 and 0020), in use since July 2022 | The shape of the order 1 solution is wrong at the red end | Labels 0.5-0.9 nm too blue at 2.15-2.30 um and 1.2-1.5 nm at 2.30-2.60 um; under 0.4 nm below 2.1 um | No R = 100 bin tested moves by 1 sigma (largest 0.89); higher-resolution tables not measured |
+| 1 | Published WASP-15b spectrum (Eureka!) | Cosmic rays not flagged in the last third of the visit | NRS2 about 70 ppm too deep, with a false slope; NRS1 27 ppm | Likely, for C/O: 0.57 without a detector offset and 0.38 with the offset their spectrum prefers (metallicity 41 to 32 times solar), if this error is what causes that offset, as inferred. The paper calls neither change significant, and its conclusion (metal-rich, C/O solar or lower) holds. |
+| 2 | Published WASP-15b spectrum (Eureka!) | Two hot pixels not removed | Two bins about 70 ppm low | I don't know. Two points of their spectrum are about 70 ppm low (1 to 1.6 error bars); the effect on the atmosphere is not worked out. |
+| 3 | Published WASP-15b files | The control files are not the ones that made the products | 21 to 27 ppm, only through error 1 | No. On its own it moves no depth (3 ppm once error 1 is fixed), but the spectrum cannot be reproduced from the files. |
+| 4 | Published TOI-1130b table | Errors carry no inflation | Errors 1.38 times too small | No for their results. Fitting the table as printed overstates the detections: in their own fits, leaving out the extra noise raises CH4 from 2.6 to 3.7 sigma and H2O from 7.5 to 9.5 sigma. |
+| 5 | Eureka! 1.4 and earlier | Gain map cut one pixel off | Up to 450 ppm in one bin | I don't know. It can move a single point by hundreds of ppm, but it has not been measured on any published spectrum. |
+| 6 | Eureka! 1.4 | Outlier test on the median frame does nothing | Up to 630 ppm in one bin | I don't know. It is probably why two WASP-15b points are about 70 ppm low (error 2), with no atmosphere result worked out. |
+| 7 | Eureka! 1.4 | Whole-frame background option returns NaN | The run cannot be used | No. The run returns nothing usable, so it cannot put a wrong number into a result. |
+| 8 | The jwst cosmic-ray step at a high threshold | How many hits it flags depends on the length of each archive file; at threshold 15 it flags few or none | Cause of error 1; 6 ppm at threshold 15 on that visit's raw data | Yes, through error 1 (WASP-15b). I don't know about the two WASP-17b MIRI reductions that use the same threshold. |
+| 11 | Six published records | Text and files disagree, or a setting does nothing | Not measured; none moves a published result found | No, none found. These are mistakes in text or settings files, and none was found to move a published result. |
+| 13 | Old CRDS NIRSpec bad-pixel masks | One hot pixel per detector not flagged | Two bins 130 and 64 ppm | I don't know. HAT-P-30b's published points are likely unaffected; WASP-15b may have one point off. |
+| 14 | Eureka! 1.4 and stcal 1.22.0 | Smaller code defects, most fixed upstream since | Two sized: read-noise term, errors up to 17 % too small; MIRI gain, 12 % | I don't know. Some error bars come out up to 17 % too small, which does not matter where the light-curve fit rescales them. |
+| 15 | exoTEDRF | Code defects that break or mislabel a run; one integration per file left unmasked; a 96-row background model 10 rows off; the box extraction adds the wrong lower pixel; the 2.0.0 wavelength correction has the wrong sign | Wavelength sign: doubles the label error, 2 nm for a 1 nm error. Box edge: 23 ppm with 25 rows, 1.6 ppm with 35. The rest not separated: at most 1.5e-4 of one integration's flux, mixed with a file-end effect; the rest not measured | I don't know for most of these. The one published case traced, HAT-P-12b's wavelengths being 0.38 nm off, is far too small to matter. |
+| 16 | NASA Exoplanet Archive spectra tables | `BANDWIDTH` is a full width in most tables and a half width in 15 of 65 | Bins twice too narrow if read as written | I don't know of any result it changed. Anyone who reads the column as written would use bins half as wide. |
+| 17 | Published WASP-166b spectrum (Eureka!, Mayo et al. 2025) | Posterior median with limb darkening free in 0-1 reads low where the coefficients are near zero | About 3 ppm at 3 um to 28 ppm at 5 um | I don't know for their atmosphere (metallicity 37 times solar, C/O 0.28). Their spectrum is likely tilted by about 13 ppm per um, under half an error bar per point, shown with a test transit and not on their run. |
+| 18 | ExoTiC-LD 3.2.1 with the MPS-ATLAS grids | Coarse model rows are treated as points, and a narrow bin takes one row | Up to 20 ppm in one G395 bin, 14 ppm in one NIRCam science bin | I don't know. Single points can be off by up to about 20 ppm, not measured on any published spectrum. |
+| 19 | Eureka! 1.4 (`generate_LD.py`) | Band edges in angstroms are compared with the throughput edge in um, so the G395H and F444W throughput is always extended | 0 inside the shipped range | No. The numbers come out identical. |
+| 20 | Eureka! 1.4 (Stage 4 column outlier test) | A column with any masked integration gets a NaN scatter and escapes both column tests | 0 on HAT-P-12b NRS1: no usable column is partly masked | I don't know of any published result it changes. |
+| 21 | CRDS NIRCam grism wavelength maps before 2023-09-08 (specwcs 0060, 0059) | Off by up to 47.5 nm in F322W2 and 26.4 nm in F444W | Xue et al. 2024 (HD 209458b): up to 89 ppm, 2.1 errors, in one F322W2 bin [I] | I don't know whether Xue et al.'s C/O (0.11) or metallicity (3 times solar) moves. One point of their spectrum is likely off by up to 89 ppm (2 error bars). |
+| 23 | ExoTiC-LD 3.2.1 (`_integrate_I_mu`) | A band is integrated only between the first and last throughput sample and model row inside it | Against the same model integrated exactly: up to 86.7 ppm, 1.42 bin errors [E], in a SOSS science bin; MIRI LRS at most 0.036 | I don't know. Points in narrow SOSS bins can be off by up to about 87 ppm (1.4 error bars), not measured on any published spectrum. |
+| 25 | Published WASP-96b NIRSpec tables (Radica et al. 2026, Zenodo 17065171) | The NRS1 tables sit at a constant offset from the paper's figure and from the record's own light curves | 70 ppm | No. The paper's atmosphere fits let each detector shift freely. |
+| 26 | Eureka! 1.4 (and main), Stage 4 | The column test runs before `mask_columns`, so masked columns still shape it | Up to 0.51 of a bin error in one bin; white light 0.03 | I don't know of any published result it changes. In tests, a point moves by half an error bar at most. |
+| 27 | batman 2.5.1 (with numpy 1.26.4) | A big-endian time array (`>f8`, the FITS and HDF5 byte order) gives a wrong light curve, with no error | Up to 0.0227 in flux (22,694 ppm) on a WASP-39b-like test | I don't know of any affected result. A fit that hits it would be badly wrong, by up to 2 % in flux. |
+| 28 | Eureka! 1.4, Stage 1 (`bias_correction smooth`) | The bias scale factor is smoothed inside each raw file, so the integrations near a file edge depend on where the archive cut the visit | 12-15 ppm rms in white light, up to +-44 ppm near a cut, on a stand-in file; depths 2 ppm or less | No. In a test on a stand-in file, transit depths move by 2 ppm or less and single points by a few ppm (13 at most). |
+| 29 | Chubb et al. 2026 (HD 209458b MIRI LRS, Fig. 3 and Sec. 3.3) | The main spectrum is labelled a 2,000 cut with an exponential; it is the 10,000 cut with a linear baseline [I] | A reduction following the text: median 0.56 of the bar's error against 0.19 | No. Their spectrum and results stand; only the description is wrong, so someone following the text gets a different spectrum. |
+| 30 | Beatty et al. 2024 (GJ 3470b F322W2, App. B.2) | Table 3 is said not to carry the 163 ppm offset; it does | 163 ppm, a constant | No. It is a constant 163 ppm, which any fit with a free offset removes. |
+| 31 | Ashtari et al. 2026 (HAT-P-1b G395H) | Limb darkening of the spectroscopic fits stated two ways: model values as priors, and free in U(0, 1) | Depth errors 1.2-1.9 times theirs if fitted freely | No. Only the description of the fit is wrong, in one of the two places. |
+| 32 | Ashtari et al. 2026 (HAT-P-1b G395H, journal table) | The FIREFLy errors copy the Eureka! lower errors (65 of 65 on NRS2); past 4.45 um the FIREFLy depths match Eureka! one bin bluer | Errors replaced; depths about one 20 nm bin off past 4.45 um [I] | No for their atmosphere results, which use the Eureka! spectrum. The published FIREFLy column cannot be used to confirm it. |
+| 33 | Xue et al. 2024 (HD 209458b NIRCam, Sec. 2) | Both visits said to use BRIGHT2; the F444W raw headers say BRIGHT1 | A wrong description | No sign of it. Their code reads the setting from the data files. |
+| 34 | exoTEDRF 2.3.0 Stage 3 light-curve clip; Radica et al. 2026 WASP-96b G395H light curves | A 3-sigma running-median clip replaces real transit-edge points, and the last 5 integrations get a median taken across egress | Transits about 96 (NRS1) and 83 ppm (NRS2) too shallow | Likely not for the conclusions: the paper says they still hold when refit with its other spectra, including a G395H one without this clip. The clip makes its G395H transits about half an error bar too shallow, and I don't know how far that alone moves the retrieved numbers. |
+| 35 | Feinstein et al. 2023 (WASP-39b NIRISS SOSS, supreme-SPOON box spectrum) | The extraction box follows a reference trace said to match the measured one "to within a pixel"; it is up to 1.6 pixels off in the red | Order 1 depths about 10 ppm in the mean and 38 ppm past 2.07 um | No. The paper's atmosphere results use another reduction. |
+| 36 | Powell et al. 2024 (WASP-39b MIRI LRS), all three reductions | The background subtracted under the trace is about 1 % lower than the signal there in blank exposures, and that light does not dim in transit | Depths too small: about 40 ppm at 5-6 um to 260 +- 60 ppm at 9-10 um (Eureka!, SPARTA); 140 to 250 ppm past 8 um (Tiberius) | Not for the SO2 detection, as far as checked: the correction does not weaken it. I don't know whether the SO2 amount changes, since the atmosphere fits have not been redone. |
+| 37 | CRDS NIRISS SOSS wavelength maps (`jwst_niriss_wavemap` 0022 and 0020), in use since July 2022 | The shape of the order 1 solution is wrong at the red end | Labels 0.5-0.9 nm too blue at 2.15-2.30 um and 1.2-1.5 nm at 2.30-2.60 um; under 0.4 nm below 2.1 um | No at the resolution tested: no point moves by as much as one error bar. I don't know for higher-resolution tables. |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -74,13 +75,11 @@ items by number.
     `records/reduction_checks/baseline_w15/offset_close.log`]. On the same base NRS2 reads -71.1 ppm [M,
     `notes.md` "Setting steps on WASP-15b"].
   - So NRS2 sits about 44 ppm too high against NRS1.
-- **Does it change their results?** The paper already saw the symptom and could not explain it: a 38 ppm offset
-  and a slope on NRS2 between its Eureka! and Tiberius spectra, and a detector offset of 52 +22/-21 ppm preferred
-  at more than 3 sigma in its retrieval on the Eureka! spectrum. With that offset fitted, its C/O on the Eureka!
-  spectrum moves from 0.57 to 0.38 and its metallicity from 41 to 32 times solar; the paper calls neither change
-  significant, and states that its conclusion (metallicity above solar, C/O solar or below) holds on both
-  reductions. So the headline stands; the offset, the slope and the C/O shift on the Eureka! spectrum are what
-  the error explains [I].
+- **Does it change a result?** Likely, for C/O: 0.57 without a detector offset and 0.38 with the offset their spectrum prefers (metallicity 41 to 32 times solar), if this error is what causes that offset, as inferred. The paper calls neither change significant, and its conclusion (metal-rich, C/O solar or lower) holds.
+- **What the paper saw:** it could not explain a 38 ppm offset and a slope on NRS2 between its Eureka! and Tiberius
+  spectra, and its retrieval on the Eureka! spectrum prefers a detector offset of 52 +22/-21 ppm at more than 3 sigma.
+  It states that its conclusion (metallicity above solar, C/O solar or below) holds on both reductions. That the error
+  explains the offset, the slope and the C/O shift is inferred [I].
 - **Is it in other published spectra?** Not in the two we could test. TrES-4b's published images, from the same
   team, are flagged evenly in all files [M]. HAT-P-30b's published light curves mask 1 point of 56,425, and our
   reduction from raw data matches that spectrum to 13 and 11 ppm [M].
@@ -93,7 +92,7 @@ items by number.
   6659 ppm, against 8754 +- 413 ppm for the columns around them [M].
 - **How big:** the bins 3.578-3.614 um and 2.846-2.875 um are about 70 ppm low, 1.6 and 1.0 of the published
   error [M].
-- **Changes a result?** Two bins of their spectrum.
+- **Does it change a result?** I don't know. Two points of their spectrum are about 70 ppm low (1 to 1.6 error bars); the effect on the atmosphere is not worked out.
 - **Possible cause [I]:** their Stage 1 used jwst 1.12.2 with `jwst_1242.pmap` [M,
   `records/reduction_checks/baseline_w15/jump_flags.log`]. On HAT-P-30b the bad-pixel mask of `jwst_1253.pmap`
   leaves one hot pixel unflagged in NRS1 column 1861, inside the 3.596 um bin (item 13). The first of the two
@@ -109,7 +108,7 @@ items by number.
   the second limb-darkening coefficient is free in all fits; on NRS2 it is fixed [M].
 - **How big:** the 3 sigma clip against 5 sigma moves the mean depth by 21 to 27 ppm, but only because of
   error 1. With cosmic rays flagged, the two clips agree to 3 ppm [M].
-- **Changes a result?** No, but the spectrum cannot be reproduced from the files as written.
+- **Does it change a result?** No. On its own it moves no depth (3 ppm once error 1 is fixed), but the spectrum cannot be reproduced from the files.
 
 ## 4. Published TOI-1130b table: errors with no inflation
 
@@ -117,7 +116,9 @@ items by number.
 - **What:** the tabulated errors are the fitted ones. Their own retrievals have a reduced chi-square of 1.81
   (free chemistry) and 1.9 (equilibrium) on them; the free one falls to 1.01 once it fits an inflation. So the errors
   are about 1.35 to 1.38 times too small [M, `records/planet_papers/pdf/barat26.txt:493-500`, `:593`].
-- **Changes a result?** Theirs: no. Anyone who fits the table as it stands: yes, the fit is over-confident.
+- **Does it change a result?** No for their results. Fitting the table as printed overstates the detections: in their own fits, leaving out the extra noise raises CH4 from 2.6 to 3.7 sigma and H2O from 7.5 to 9.5 sigma.
+- **In their own fits:** without the inflation term H2O, CH4, CO2 and SO2 are detected at 9.5, 3.7, 4.2 and 3.9 sigma;
+  with it at 7.5, 2.6, 3.3 and 3.6 [M, `records/planet_papers/pdf/barat26.txt:377`, `:497-501`].
 
 ## 5. Eureka! 1.4: the gain map is cut one pixel off
 
@@ -128,7 +129,7 @@ items by number.
   trackers"; not re-read].
 - **How big:** it matters where the neighbour is a bad pixel. In a reduction of WASP-166b's raw data two pixels on the trace peak read
   563 and 591 electrons against about 37,000 around them, in a bin that was 447 ppm too deep (5.8 sigma) [M].
-- **Changes a result?** Not measured on any published spectrum.
+- **Does it change a result?** I don't know. It can move a single point by hundreds of ppm, but it has not been measured on any published spectrum.
 
 ## 6. Eureka! 1.4: the outlier test on the median frame does nothing
 
@@ -138,17 +139,19 @@ items by number.
   issue trackers"; not re-read].
 - **How big:** an unflagged hot pixel stays in the extraction. On HAT-P-12b one column read 14,729 ppm against
   about 19,500 ppm around it, and its bin was 628 ppm too shallow (3.8 sigma) [M]. Error 2 is the same effect.
-- **Changes a result?** Probably: the published WASP-15b files set `median_thresh 5` [M], and on the same visit's raw
-  data a working test removes the two hot pixels of error 2 and raises
-  their bins by 73 and 64 ppm [M, `records/reduction_checks/baseline_w15/repair_bins_nrs1.log`]; that the test
-  did nothing in the Eureka! build the paper ran is not checked [I].
+- **Does it change a result?** I don't know. It is probably why two WASP-15b points are about 70 ppm low (error 2), with no atmosphere result worked out.
+- **On WASP-15b:** the published files set `median_thresh 5` [M], and on the same visit's raw data a working test
+  removes the two hot pixels of error 2 and raises their bins by 73 and 64 ppm [M,
+  `records/reduction_checks/baseline_w15/repair_bins_nrs1.log`]; that the test did nothing in the Eureka! build the
+  paper ran is not checked [I].
 
 ## 7. Eureka! 1.4: the whole-frame background option returns NaN
 
 - **What:** with `bg_deg` below 0 the background is the median of the masked pixels, which is NaN [M]. The
   WASP-15b record's NRS2 file uses this option, so it cannot run in 1.4 as written.
-- **Changes a result?** None known. Fixed upstream after 1.4 (commit 1643f38cf1) [I, as the
-  search read it, `notes.md` "Outside reviews: public code and issue trackers"; not re-read].
+- **Does it change a result?** No. The run returns nothing usable, so it cannot put a wrong number into a result.
+- **State:** fixed upstream after 1.4 (commit 1643f38cf1) [I, as the search read it, `notes.md` "Outside reviews:
+  public code and issue trackers"; not re-read].
 
 ## 8. The cosmic-ray step depends on how the archive cuts the visit into files
 
@@ -176,13 +179,15 @@ items by number.
   integration count), Eureka! issue 846 (`notes.md` "Outside reviews: public code and issue trackers"), and
   Carter et al. 2025 (arXiv:2505.05571: SOSS jump and ramp methods differ by tens to hundreds of ppm). No
   published account of the dependence on the file length was found.
-- **Changes a result?** Yes: it is the cause of error 1.
+- **Does it change a result?** Yes, through error 1 (WASP-15b). I don't know about the two WASP-17b MIRI reductions that use the same threshold.
 
 ## 11. Published records: text and files disagree, or a setting does nothing
 
 None of these moves a published result that we found; each costs a replica a step. Each is shown by the file and
 line named; where it is the paper against its own record, that is all the evidence says. State: none reported to
 the authors; the replicas follow the files.
+
+- **Does it change a result?** No, none found. These are mistakes in text or settings files, and none was found to move a published result.
 
 - **WASP-39b MIRI, Powell et al. 2024 (Zenodo 10055845):** the text trims "the first 10 integrations" and
   extracts "columns 11–61" (`records/planet_papers/pdf/powell.txt:773`, `:739`). The record's Stage 5 file (in
@@ -251,8 +256,7 @@ the authors; the replicas follow the files.
   1353, full-frame rows 973 and 981 [M, `records/reduction_checks/HAT-P-30b_checks/testB_version_bins/result.json`].
 - **How big:** HAT-P-30b rerun under jwst 1.12.2 and `jwst_1253.pmap`: the 3.596 um bin moves by -129.5 ppm and
   the 4.736 um bin by -63.7 ppm; with that one column masked, by -1.1 and +2.3 ppm [M, same file].
-- **Changes a result?** The published HAT-P-30b bins match the run without the step, probably through its column mask [I]. The published
-  WASP-15b spectrum (context 1242, mask not checked): possibly one of the two bins of item 2 [I].
+- **Does it change a result?** I don't know. HAT-P-30b's published points are likely unaffected; WASP-15b may have one point off.
 
 ## 14. Eureka! 1.4 and stcal 1.22.0: smaller defects
 
@@ -302,6 +306,8 @@ issue trackers"; not re-read].
   is never called and no error is raised [M, code read]. WASP-96b NRS1 with `uniform`: every bin depth equals the
   default run's [M, `records/reduction_checks/WASP-96b_checks/stage1_rerun/`]. A user of those options gets
   the default fit.
+
+- **Does it change a result?** I don't know. Some error bars come out up to 17 % too small, which does not matter where the light-curve fit rescales them.
 
 ## 15. exoTEDRF
 
@@ -360,8 +366,10 @@ issue trackers"; not re-read].
   `results/sign.txt`).
   - The one shift, found on order 1, is also applied to order 2 in full. It is an offset of the trace in pixels, so order 2, with pixels
     half as wide, needs about half [M, `results/all_visits.txt`]. 2.1.0 and 2.3.0 do the same (`stage3.py:1106`, `:1249`) [M, code read].
-  - Changes a published result? Heinke et al. 2026's HAT-P-12b record carries it: a rerun of 2.0.0 that logs a shift of 0.19 nm gives the
+  - In a published record: Heinke et al. 2026's HAT-P-12b record carries it: a rerun of 2.0.0 that logs a shift of 0.19 nm gives the
     record's labels exactly, so they are 0.38 nm too red [M]. That is far below its R = 100 bins. Other papers that used 2.0.0 were not checked.
+
+- **Does it change a result?** I don't know for most of these. The one published case traced, HAT-P-12b's wavelengths being 0.38 nm off, is far too small to matter.
 
 ## 16. NASA Exoplanet Archive spectra tables: `BANDWIDTH` has two meanings
 
@@ -369,7 +377,7 @@ issue trackers"; not re-read].
   centres, a half width; in the others it equals the spacing, a full width. The half-width tables: WASP-94Ab
   5700_1-4, WASP-39b 4988_1 and 5078_1, TrES-4b 5676_2 (its 5676_1 is a full width), WASP-107b 5453_* and
   5534_1 [M, `records/reduction_checks/archive_bandwidth/bandwidth.py`, `bandwidth.log`].
-- **Changes a result?** None known. A reader who takes the column as written gets bins half as wide.
+- **Does it change a result?** I don't know of any result it changed. Anyone who reads the column as written would use bins half as wide.
 
 ## 17. Published WASP-166b spectrum: the posterior median with free limb darkening reads low in the red
 
@@ -388,7 +396,8 @@ issue trackers"; not re-read].
 - **Limits:** our light curves and our sampler (emcee), not their files or their nested sampling; the
   transit is synthetic and the geometry is held at the published orbit. So it is shown for the published
   model and priors, not on the published run itself.
-- **Changes a result?** A tilt of about -13 ppm/um over 2.9-5.2 um, against bin errors near 54 ppm.
+- **Does it change a result?** I don't know for their atmosphere (metallicity 37 times solar, C/O 0.28). Their spectrum is likely tilted by about 13 ppm per um, under half an error bar per point, shown with a test transit and not on their run.
+- **Size of the tilt:** about -13 ppm/um over 2.9-5.2 um, against bin errors near 54 ppm.
 
 ## 18. ExoTiC-LD treats the coarse rows of its MPS-ATLAS grids as points, and takes one row for a narrow bin
 
@@ -408,8 +417,9 @@ issue trackers"; not re-read].
 - **Limits:** the truth is a model, not a star, and the orbit is held fixed. Two other integrations lower the
   largest bin to 8 ppm, but one is worse in the SO2 band, so this is a limit of a coarse grid more than a
   wrong formula.
-- **Changes a result?** Any published spectrum fitted with fixed ExoTiC-LD coefficients from MPS-ATLAS at R = 100 or
-  finer has the term; it is not measured on any.
+- **Does it change a result?** I don't know. Single points can be off by up to about 20 ppm, not measured on any published spectrum.
+- **Which spectra carry it:** any published spectrum fitted with fixed ExoTiC-LD coefficients from MPS-ATLAS at
+  R = 100 or finer.
 - **NIRCam:** the same test on the 7 NIRCam visits gives at most 13.9 ppm on a science bin (WASP-80b F444W,
   0.28 of its error) and 28.3 ppm on a 0.015 um published bin [M,
   `records/reduction_checks/ld_grids/band_rows_nircam/`].
@@ -428,8 +438,9 @@ issue trackers"; not re-read].
 - **Proof:** read in the installed source. Coefficients computed both ways for four G395H bands and three F444W
   bands inside the shipped range are identical (difference 0) [M,
   `records/reduction_checks/ld_grids/band_rows_nircam/throughput_extension.py`, `logs/throughput_extension.log`].
-- **Changes a result?** No. Inside the shipped range the curve is unchanged, and a band past the shipped edge
-  gets the polynomial, which is what the extension is for.
+- **Does it change a result?** No. The numbers come out identical.
+- **Why:** inside the shipped range the curve is unchanged, and a band past the shipped edge gets the polynomial,
+  which is what the extension is for.
 
 ## 20. Eureka! 1.4: a column with one masked integration escapes the Stage 4 column test
 
@@ -439,8 +450,9 @@ issue trackers"; not re-read].
   a NaN scatter are then left out of both outlier tests, so a column with one masked integration is never masked,
   however noisy.
 - **Proof:** read in the installed source; the statistic of a 500-point series with one NaN is NaN [M].
-- **Changes a result?** None known. A reduction whose Stage 3 masks single integrations of a column loses the column
-  test there; one that masks columns whole does not.
+- **Does it change a result?** I don't know of any published result it changes.
+- **When it bites:** a reduction whose Stage 3 masks single integrations of a column loses the column test there;
+  one that masks columns whole does not.
 
 ## 21. CRDS NIRCam grism wavelength maps before September 2023
 
@@ -451,9 +463,9 @@ issue trackers"; not re-read].
   from the JWST Help Desk); Ahrer et al. 2023 report about 50 nm at the blue end.
 - **Proof:** `records/reduction_checks/nircam_wavelength/` (`crds_specwcs_history.log`, `nircam_wavelength.log`);
   SPARTA's two hard-coded maps match the old and new files to 0.4 and 0.15 nm [M].
-- **Changes a result?** The Xue et al. 2024 HD 209458b spectrum appears to be on the old map [I], which moves its bins by
-  up to 1.24 bin widths, up to 89 ppm (2.1 errors) in one F322W2 bin; its effect on their conclusions is not
-  measured.
+- **Does it change a result?** I don't know whether Xue et al.'s C/O (0.11) or metallicity (3 times solar) moves. One point of their spectrum is likely off by up to 89 ppm (2 error bars).
+- **Which spectrum:** Xue et al. 2024's HD 209458b spectrum appears to be on the old map [I], which moves its bins by
+  up to 1.24 bin widths, up to 89 ppm (2.1 errors) in one F322W2 bin.
 
 ## 23. ExoTiC-LD integrates a band only between its first and last throughput samples and model rows
 
@@ -473,8 +485,8 @@ issue trackers"; not re-read].
   (WASP-107b, Ca II); 43 of 859 SOSS science bins and 53 of 1051 published SOSS bins over 0.1 of their error.
   MIRI LRS: at most 0.036 of a bin error [M, `records/reduction_checks/ld_band_soss_miri/step_repair/`;
   `notes.md` "Limb darkening: model rows per band on the SOSS and MIRI LRS bins"].
-- **Changes a result?** Any published SOSS spectrum fitted with fixed ExoTiC-LD coefficients on narrow bins carries the
-  term; it is not measured on any.
+- **Does it change a result?** I don't know. Points in narrow SOSS bins can be off by up to about 87 ppm (1.4 error bars), not measured on any published spectrum.
+- **Which spectra carry it:** any published SOSS spectrum fitted with fixed ExoTiC-LD coefficients on narrow bins.
 
 ## 25. Published WASP-96b NRS1 tables: a constant offset
 
@@ -482,7 +494,7 @@ issue trackers"; not re-read].
 - **What:** the NRS1 R300 table (and its R100) sits 70.02 ppm above the paper's R300 comparison figure, constant to
   0.015 ppm, and 62 +- 16 ppm above the record's own NRS1 light curves refitted with the paper's orbit and limb
   darkening [M, `records/reduction_checks/WASP-96b_checks/offsets_trace/`]. NRS2 agrees with both.
-- **Changes a result?** Not the paper's retrievals, which fit free offsets between detectors.
+- **Does it change a result?** No. The paper's atmosphere fits let each detector shift freely.
 
 ## 26. Eureka! 1.4: the column test runs before `mask_columns`
 
@@ -493,7 +505,7 @@ issue trackers"; not re-read].
   published SOSS masks (WASP-39b, WASP-96b) the flagged columns are the same either way and a full Stage 4 pair is
   identical. With static-flag columns masked first, 6 of 46 runs flag 1-3 more columns: bins move -4
   to +10 ppm, at most 0.51 of a bin error (HD 189733b F322W2, 3.27-3.31 um, least-squares error), white light 0.03.
-- **Changes a result?** No published result known.
+- **Does it change a result?** I don't know of any published result it changes. In tests, a point moves by half an error bar at most.
 
 ## 27. batman 2.5.1: a big-endian time array gives a wrong light curve
 
@@ -504,8 +516,9 @@ issue trackers"; not re-read].
 - **How big:** on a WASP-39b-like transit (Rp/R* 0.1457, a/R* 11.39, i 87.32 deg, quadratic 0.2, 0.2), the
   largest difference between the two light curves is 0.0227 in flux (22,694 ppm) [M,
   `records/reduction_checks/batman_byte_order/` (`repro.py`, `repro.log`)].
-- **Changes a result?** No published result is known to be affected; any code that reads FITS or HDF5 time directly into
-  batman is exposed. Eureka! 1.4 is not: it hands batman native float64.
+- **Does it change a result?** I don't know of any affected result. A fit that hits it would be badly wrong, by up to 2 % in flux.
+- **Who is exposed:** code that reads FITS or HDF5 time directly into batman. Eureka! 1.4 is not: it hands batman
+  native float64.
 
 ## 28. Eureka! 1.4: the Stage 1 bias is smoothed inside each raw file
 
@@ -526,8 +539,9 @@ issue trackers"; not re-read].
   each edge, by 1.0-3.3e-3 against a raw scatter of 4-5e-3. Stage 3 with `nfiles 1` adds per-file white levels
   of 3 ppm or less while the group-level background is on; with both Stage 1 steps off, optimal extraction per
   file gives larger levels (up to 73 ppm), from a step not pinned.
-- **Changes a result?** None known. A transient of this size moves the white depth by 0.2-0.3 ppm and bins by 1.9-3.0 ppm
-  rms (largest 12.8 ppm).
+- **Does it change a result?** No. In a test on a stand-in file, transit depths move by 2 ppm or less and single points by a few ppm (13 at most).
+- **Effect on depths:** a transient of this size moves the white depth by 0.2-0.3 ppm and bins by 1.9-3.0 ppm rms
+  (largest 12.8 ppm).
 
 ## 29. Chubb et al. 2026, HD 209458b MIRI LRS: the main spectrum's branch is mislabelled
 
@@ -545,8 +559,7 @@ issue trackers"; not re-read].
   `records/reduction_checks/miri_pass_bar_traces/hd209458b/`.
 - **How big:** on our light curves in least squares with their orbit and limb darkening, the bar's median against
   column 3 is 0.56 with the 2,000 cut and 0.19 with the 10,000 cut (`cut_scan.log`).
-- **Changes a result?** Their spectrum is as released; only its description is wrong. A reproduction that follows
-  the text gets a different spectrum.
+- **Does it change a result?** No. Their spectrum and results stand; only the description is wrong, so someone following the text gets a different spectrum.
 
 ## 30. Beatty et al. 2024, GJ 3470b NIRCam: Table 3's offset is described both ways
 
@@ -568,8 +581,7 @@ issue trackers"; not re-read].
   the figure comes from another version of the spectrum; which one is final is not stated [M,
   `records/reduction_checks/paper_differences/gj3470b/jwst1102/results/digitize_nicecomp.txt`].
 - **How big:** 163 ppm, a constant.
-- **Changes a result?** No: a constant offset, removed by any comparison or retrieval that fits one; a user who
-  applies the offset again from the text shifts F322W2 by 163 ppm against F444W.
+- **Does it change a result?** No. It is a constant 163 ppm, which any fit with a free offset removes.
 
 ## 31. Ashtari et al. 2026, HAT-P-1b G395H: limb darkening stated two ways
 
@@ -581,7 +593,7 @@ issue trackers"; not re-read].
 - **How big:** fitted freely on our light curves the depth errors are 1.2-1.9 times theirs, against 1.05 with fixed
   coefficients, so their table reads as a fixed or tight-prior fit [I;
   `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/logs/`].
-- **Changes a result?** No: it is the description of the fit that is wrong in one of the two places.
+- **Does it change a result?** No. Only the description of the fit is wrong, in one of the two places.
 
 ## 32. Ashtari et al. 2026, HAT-P-1b G395H: the FIREFLy columns of the journal table
 
@@ -594,8 +606,7 @@ issue trackers"; not re-read].
   two 30 nm bins at 4.418 and 4.448 um. Record: `records/reduction_checks/HAT-P-1b_checks/firefly_table/`.
 - **How big:** FIREFLy errors replaced by another reduction's; FIREFLy depths past 4.45 um about one 20 nm bin
   off in wavelength [I from the scatter].
-- **Changes a result?** Not the paper's Eureka! spectrum. It weakens any comparison that uses the FIREFLy column as
-  an independent check.
+- **Does it change a result?** No for their atmosphere results, which use the Eureka! spectrum. The published FIREFLy column cannot be used to confirm it.
 
 ## 33. Xue et al. 2024, HD 209458b NIRCam: the F444W readout pattern
 
@@ -604,7 +615,7 @@ issue trackers"; not re-read].
   GROUPGAP 1, 6 groups); the 13 F322W2 files say BRIGHT2 (NFRAMES 2, GROUPGAP 0, 4 groups) [M,
   `records/reduction_checks/HD209458b_checks/readout_pattern/`].
 - **How big:** a wrong description of the observation.
-- **Changes a result?** No sign of it: their SPARTA code reads the readout from the headers.
+- **Does it change a result?** No sign of it. Their code reads the setting from the data files.
 
 ## 34. exoTEDRF 2.3.0: the Stage 3 light-curve clip makes transits shallower
 
@@ -629,14 +640,16 @@ issue trackers"; not re-read].
   shallower than an unclipped reduction, 0.4-0.5 of a bin error on average. It is not the same in every bin: the
   change scatters by 103 (NRS1) and 128 ppm (NRS2) from bin to bin, and 16 of 75 and 22 of 90 bins deepen (an
   outside review's replay; a cruder fit of ours also finds large scatter and 12 and 22 deepening bins) [M].
-- **Changes a result?** The exoTEDRF depths of the paper, by about half an error on average. Its retrievals fit
-  free offsets, which absorb the mean but not the bin-to-bin scatter. The rest, +24 and +55 ppm, sits where the reset artifact crosses
-  the extraction box; it depends on how the time-domain jump step treats the artifact, and the release that did it is
-  not settled ("WASP-96b G395H offsets" in `notes.md`). The paper's Eureka! spectrum
-  agrees with its exoTEDRF one on average and does not use this clip. It does not carry the clip's bin-by-bin
-  signature (correlation -0.05 and +0.05, against 0.90 and 0.86 for the exoTEDRF tables, an outside review [M]), so
-  its shallowness has another cause: its points equal ours minus a flat 110 (NRS1) and 128 ppm (NRS2), most likely a
-  shift made when plotting, which is not demonstrated (`notes.md` "WASP-96b G395H offsets").
+- **Does it change a result?** Likely not for the conclusions: the paper says they still hold when refit with its other spectra, including a G395H one without this clip. The clip makes its G395H transits about half an error bar too shallow, and I don't know how far that alone moves the retrieved numbers.
+- **The paper's fits and the rest of the gap:** the retrievals fit free offsets, which absorb the mean but not the
+  bin-to-bin scatter; the paper reports that its inferences still hold on its alternate NAMELESS NIRISS and Eureka!
+  NIRSpec spectra (`records/planet_papers/pdf/radica26.pdf`). The rest of the shallowness, +24 and +55 ppm, sits where
+  the reset artifact crosses the extraction box; it depends on how the time-domain jump step treats the artifact, and
+  the release that did it is not settled ("WASP-96b G395H offsets" in `notes.md`). The paper's Eureka! spectrum agrees
+  with its exoTEDRF one on average and does not use this clip. It does not carry the clip's bin-by-bin signature
+  (correlation -0.05 and +0.05, against 0.90 and 0.86 for the exoTEDRF tables, an outside review [M]), so its
+  shallowness has another cause: its points equal ours minus a flat 110 (NRS1) and 128 ppm (NRS2), most likely a shift
+  made when plotting, which is not demonstrated (`notes.md` "WASP-96b G395H offsets").
 
 ## 35. Feinstein et al. 2023, WASP-39b NIRISS SOSS: the box spectrum is extracted off the trace
 
@@ -649,7 +662,7 @@ issue trackers"; not re-read].
 - **How big:** moving the box to their measured trace changes order 1 by about -10 ppm in the mean and -38 ppm past 2.07 um, by emulation
   on our images [E]. It makes most of the slope between their box spectrum and ours (`notes.md`, "A common depth shift of NIRCam
   and SOSS against published reductions").
-- **Changes a result?** No: the paper's atmospheric analysis uses its nirHiss reduction. A user of the box spectrum: yes.
+- **Does it change a result?** No. The paper's atmosphere results use another reduction.
 
 ## 36. Powell et al. 2024, WASP-39b MIRI LRS: steady signal left under the trace
 
@@ -675,9 +688,11 @@ issue trackers"; not re-read].
 
 - **Limits:** ramps under about 20 groups show the opposite sign, so part of the excess is the detector settling. It is stable at 80-144
   groups (this visit has 100), but how it settles under a bright star is not measured. The shape of the excess is not confirmed with the star on.
-- **Changes a result?** Each shift is at most about one published bin error (0.9 Eureka!, 1.1 SPARTA, 0.65 Tiberius). Against the
-  record's two models, with and without SO2, at a free offset and no refit, the correction moves chi-square toward SO2 in all three;
-  with a free slope the preference is weak with or without it. The significance and the abundance need the retrievals.
+- **Does it change a result?** Not for the SO2 detection, as far as checked: the correction does not weaken it. I don't know whether the SO2 amount changes, since the atmosphere fits have not been redone.
+- **Against the atmosphere:** each shift is at most about one published bin error (0.9 Eureka!, 1.1 SPARTA, 0.65
+  Tiberius). Against the record's two models, with and without SO2, at a free offset and no refit, the correction moves
+  chi-square toward SO2 in all three; with a free slope the preference is weak with or without it. The significance
+  and the abundance need the retrievals.
 
 ## 37. CRDS NIRISS SOSS wavelength maps: wrong shape at the red end of order 1
 
@@ -693,5 +708,7 @@ issue trackers"; not re-read].
 - **Cause [I]:** the calibration star's strong lines end at 2.17 um, and degree 4 is too low.
 - **Who carries it:** the ERS WASP-39b stellar spectra of supreme-SPOON and nirHiss (shown); WASP-17b supreme-SPOON, Barat et al. (TOI-1130b) and Carter et al. (WASP-39b), whose labels match this map to
   about 0.01 nm. WASP-17b Ahsoka uses PASTASOSS.
-- **Changes a result?** Not at R = 100: the largest change in any order 1 bin of six visits is 0.89 of its error, and the mean change past 2.14 um is under 7 ppm.
+- **Does it change a result?** No at the resolution tested: no point moves by as much as one error bar. I don't know for higher-resolution tables.
+- **At R = 100:** the largest change in any order 1 bin of six visits is 0.89 of its error, and the mean change past
+  2.14 um is under 7 ppm.
 - **Limits:** no line list of a second standard star redward of 2.2 um yet, and nothing measured past 2.57 um.
