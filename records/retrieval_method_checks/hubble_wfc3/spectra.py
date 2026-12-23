@@ -14,7 +14,6 @@ import numpy as np
 CHECKS = Path("/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_checks")
 REPO = CHECKS.parents[1]
 HERE = REPO / "scratch/hubble_test"
-sys.path.insert(0, str(CHECKS / "exact"))
 from exact_spectra import DLNR0, write_bins
 
 name = sys.argv[1]

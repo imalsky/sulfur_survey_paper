@@ -1,10 +1,8 @@
 """Take every row of each corrected posterior within exp(-14) of the largest weight, for the Hubble test."""
 
 import argparse
-import sys
 import numpy as np
 
-sys.path.insert(0, "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_checks")
 import hfit, spotcube
 import spots as S
 

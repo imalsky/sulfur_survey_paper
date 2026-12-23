@@ -4,13 +4,11 @@ The depths are the corrected ones.
 """
 
 import argparse
-import sys
 from pathlib import Path
 import numpy as np
 
 D = Path("/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_checks")
 W = D.parent / "hubble_test"
-sys.path.insert(0, str(D))
 import hfit, spotcube
 import spots as S
 

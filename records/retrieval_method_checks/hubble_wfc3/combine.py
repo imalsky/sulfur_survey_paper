@@ -2,8 +2,8 @@
 
 lnR0 and all offsets are integrated over (spots.Run). Reported: effective rows before and after, the Pareto shape k of
 the largest weight ratios, chi-square of the WFC3 bins, the result from half the pull (errors x sqrt 2) as a check on
-the trend, and the mean width change for Hubble data simulated from the posterior (simulations that keep over 50
-effective rows). Run in vulcan-retrieval scratch/hubble_test after pick.py, pick_hd209458b.py and spectra.sh.
+the trend, and the median width change for Hubble data simulated from the posterior (simulations that keep over 50
+effective rows). Run with vulcan-retrieval scratch/survey_checks on PYTHONPATH, after pick.py, pick_hd209458b.py and spectra.sh.
 """
 
 import sys
@@ -13,7 +13,6 @@ from scipy.stats import genpareto
 
 D = Path("/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/survey_checks")
 W = D.parent / "hubble_test"
-sys.path.insert(0, str(D))
 import hfit
 import spots as S
 
