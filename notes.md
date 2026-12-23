@@ -2477,6 +2477,15 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     a visit amount to 2 to 4 independent ones, so factors per visit and band are not supported. White noise gives 0.95-0.98. The excess is independent between bins within the
     noise, except a common offset on HD 209458b (1.9 times expected). It may be too small by up to 1.7 times if drifts last hours [I]. The same with 0.32 % x sqrt(7 / rows) fits as well.
     Not applied: the maintainer's decision.
+    - The 0.35 % has no physical basis: the test fits a dip where there is no planet, so the scatter cannot know the depth. It is the number that fits five visits best, and a
+      constant in ppm fits less well (ln L 74.9 against 80.5). Not established: what makes the rows drift, and how long the drifts last.
+    - Published practice, 12 MIRI LRS papers searched for error terms: none adds a fraction of the depth. The common step beyond a white-noise multiplier is a Gaussian process on each
+      light curve: K2-18b (Madhusudhan et al. 2025, arXiv:2504.12267; errors up by 0-30 %, most at short wavelengths), HD 106315c (arXiv:2609.09893), TOI-270d (arXiv:2607.00950) and
+      HAT-P-12b in the slit (arXiv:2608.04110). The K2-18b paper's second pipeline scales the light-curve errors by the time-averaging factor (median 1.14). Bell et al. 2024 (WASP-43b,
+      arXiv:2401.13027) find the scatter of the L 168-9b spectrum about twice the fitted errors at pixel resolution, advise coarse bins (0.5 um), and let the retrieval inflate the errors.
+      Welbanks et al. 2024 and Bouwman et al. 2023 also report too-small errors on L 168-9b.
+    - On WASP-80b the published fit's Gaussian process raises our median error from 77 to 114 ppm, near what the 0.35 % term gives there. Not tested: the process on the
+      other four visits, and whether it brings the fake dips' scatter down to the errors.
     - Its effect on the fits, from the runs' rows under the final spectra without and with it [M, `verdict_miri.py`, `miri_error_term.txt` in
       `records/retrieval_method_checks/reweighting/`; UV cross sections at room temperature]. It takes no planet off the list of new fits and probably adds
       HD 209458b. The rows were drawn under the small errors, so a wider posterior is reached by few of them. Shift in posterior sigma
