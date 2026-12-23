@@ -187,6 +187,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     0.03 sigma on all seven planets with both detectors and a finished run.
   - Weak point: with our fixed limb darkening the two detectors agree on one orbit only at p 0.002 summed over nine planets, mostly HAT-P-1b; with free
     limb darkening p is 0.65 [M].
+  - Open: whether the detectors also share the mid-transit time. The time stamps of NRS1 and NRS2 differ by a constant -2.7 to +9.3 s by visit, and on TOI-1130b by -8.1 s in the
+    first exposure and +2.7 s after it. Our nine G395H visits fit a mid-transit difference equal to the stamp offset (chi-square 17.2) better than none (27.6), a weak sign that the
+    detectors read together and the stamps are off. Sharing a/R* and the inclination, with one time per detector, avoids the question [M,
+    `records/reduction_checks/mode_and_detector_agreement/detector_times.log`]. The effect on a depth is expected to be under 1 ppm [E].
   - One orbit across visits and modes is not adopted. It moves the four parameters by at most 0.11 sigma on the 11 finished runs, but WASP-107b's visits reject it
     (p 1e-5 with fixed limb darkening, 0.08 with free). In NIRCam 10 of 12 papers share one orbit across visits, so the maintainer still has to confirm this.
   - The first six reductions used a shared orbit; dropping it moved WASP-39b by 0.36 sigma median on NRS1, 0.72 at most [M].
@@ -3556,6 +3560,14 @@ Differences and suspicions met in published work, public code or our replicas wh
 to `errors_found.md` only when it is shown to be an error of the published work, and to `bugs_found.md` when it is
 shown to be ours.
 
+- **WASP-107b, NIRCam F322W2 against NIRSpec NRS1 (2.8-3.7 um):** the two visits disagree in shape after one offset: chi-square 37.6 for 8 in 0.1 um steps, F322W2 higher by 98 ppm at 3.0 um
+  and lower by 147 ppm at 3.5 um (errors 35 ppm). The published spectra (Welbanks et al. 2024; Sing et al. 2024) disagree more, 74.9 for 8 with the same shape, so our reduction does not
+  make it. WASP-39b, the only other planet with this overlap, agrees (10.4 for 8) [M, `records/reduction_checks/mode_and_detector_agreement/mode_overlap.log`]. The fit keeps NRS1 there and cuts
+  F322W2, so it does not see the conflict. Cause OPEN: the star between the two visits, or the next entry.
+- **NIRSpec NRS1, charge spreading between pixels:** not tested here. Alam et al. 2026 (arXiv:2601.04255) find NRS1 about 3 times further from linear than NRS2 on G395H and "caution users
+  against using small (<5 pixel half-width) extraction apertures"; ours is 4, from the baseline. Gordon et al. 2026 (arXiv:2511.18196) note that jwst has no correction for NIRSpec. The raw-ramp
+  injections cannot see it, because they undo and redo the same linearity polynomial. On WASP-107b the brightest NRS1 pixels reach about 42,000 DN and NRS2's about 21,000 [M]. Size on a
+  depth unknown. Test: WASP-107b NRS1 from raw data with a half-width of 6, and with the later half of the groups dropped, compared with F322W2.
 - **WASP-96b G395H:** our depths sit +63.5 (NRS1) and +119.9 ppm (NRS2) above the paper's Eureka! spectrum (+69.6
   and +118.3 above its exoTEDRF spectrum), and the paper's own
   two reductions differ by more than our pass bar allows (error ratios 1.45 and 1.60). The 70 ppm offset of the NRS1
