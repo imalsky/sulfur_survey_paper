@@ -580,11 +580,21 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **Spots on the four exposed planets, larger samples** (7,300 to 23,500 rows each, exact gas mixing, corrected or estimated spectra) [M,
   `spotcube.py`, `spotprior.py`, `spotsplit.py` in the same record]. "Own" is a cover set by the host's measured variability, with
   the amplitude-cover relation of Rackham et al. 2019.
-  - **HD 189733b: spots are real, S/O holds, C/O and the temperature are open.** Fu et al. 2024 estimate that unocculted spots
+  - **HD 189733b: spots are real, S/O holds, C/O moves by up to 0.7 sigma either way.** Fu et al. 2024 estimate that unocculted spots
     dim the star by about 2.7 and 1 percent at the two visits. Our fitted F444W offset, +69 [54, 85] ppm, has the sign and about the
-    size their covers predict (+73 to +172 ppm). S/O is 4.4 [2.2, 8.8] x solar without spots, 3.6 [1.6, 7.5] with their covers
-    (-0.40+-0.08 sigma) and 3.8 [2.0, 8.2] with a broad prior (-0.14+-0.03). With typical spots only 2 effective rows are left: C/O and
-    Tirr may move by 1-2 sigma. New samples around the spotted solution are being drawn (`pmc.py`).
+    size their covers predict (+73 to +172 ppm). The run's rows do not
+    reach the spotted solution (2 effective rows with typical spots), so 3408 new points were drawn around it, each with its own chemistry
+    [M, `pmc.py`, `pmc_shift.py`, `hd189733b_spot_samples.txt`; three rounds, the last two agree within 0.02 in every median C/O]:
+
+    | Spots | ln B | Effective points | C/O | O/H, x solar | S/O, x solar | Shift in sigma: C/O, O/H, S/O, Tirr |
+    |---|---|---|---|---|---|---|
+    | none | 0 | 265 | 0.19 [0.12, 0.28] | 4.7 [3.5, 7.1] | 4.2 [1.8, 8.1] | - |
+    | typical of its type | -0.5 | 247 | 0.27 [0.16, 0.45] | 4.4 [3.1, 9.5] | 5.1 [1.8, 9.7] | +0.74, +0.15, +0.08, -0.56 |
+    | broad (0-40 %, any temperature) | -2.1 | 370 | 0.21 [0.12, 0.31] | 5.1 [3.6, 8.2] | 4.2 [1.7, 8.2] | +0.16, +0.24, -0.06, -0.13 |
+    | the covers of Fu et al. | -1.0 | 133 | 0.16 [0.09, 0.26] | 5.4 [3.8, 10.5] | 3.6 [1.2, 8.1] | -0.43, +0.54, -0.28, -0.62 |
+
+    The errors of the shifts are 0.03-0.12. The data do not prefer any of the spot models. Verdict: no parameter moves by 1 sigma, the 84 % point of C/O stays
+    at or below 0.45 in every case, and the paper states C/O with this range.
   - **WASP-107b: a star term may be needed** [I]; stated as a caveat, not fitted (next entries). Krishnamurthy et al. 2026 find a cover of 4.7 % at 980 K below the photosphere, 5.2 sigma, on the
     NIRISS visit we fit. No row of our stopped run, which was still searching, fits the corrected spectra (best chi-square 704 for 178
     bins). Those rows were drawn with no spots in the model, yet the best chi-square falls by 101 with that cover and temperature on
@@ -630,7 +640,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - No term, the size stated in the paper: WASP-15b, HAT-P-30b, NGTS-2b, WASP-166b, HD 209458b, TOI-1130b, HAT-P-26b,
     WASP-96b and HAT-P-1b (S/O within 0.1 sigma, C/O and O/H within about 0.3), GJ 3470b (S/O +0.16), WASP-39b (0.25), HAT-P-12b
     (S/O 0.1, C/O 0.9) and WASP-80b (typical spots: S/O +0.01, C/O +0.36, O/H -0.03, ln B -2.6; its paper: "virtually no impact").
-  - Caveat stated instead: WASP-107b (above), and HD 189733b's C/O and temperature unless the new samples settle them.
+  - Caveat stated instead: WASP-107b (above). For HD 189733b the paper states the size: C/O -0.4 to +0.7 sigma, O/H up to +0.6, Tirr -0.6, S/O -0.3.
   - If it is taken up again: about 16-27 GPU-hours a fit [E, from the main runs]. The spec keys exist (`stellar_contamination`).
   - Published practice: no JWST population study fits a spot term. Single-planet papers that tested one on our sample found
     no need for it on HAT-P-26b, HAT-P-30b, WASP-80b and GJ 3470b (`extensive_methods.md` "Starspots").

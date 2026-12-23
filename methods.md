@@ -301,7 +301,7 @@ Detail: `extensive_methods.md`.
 
 - No fit has a spot term (decided); the free offsets absorb the grey part.
 - Typical spots move S/O by at most 0.1 sigma on nine planets and 0.16 on GJ 3470b (`extensive_methods.md`
-  "Starspots"). HD 189733b's C/O is open.
+  "Starspots"). HD 189733b's C/O moves by -0.4 to +0.7 sigma.
 - No paper on the 13 planets that pass the spot rule ("Cuts") prefers spots, but 8 never tested for them.
 - Caveat: WASP-107b, in by the sulfur rule, may need a spot term. Its NIRISS paper finds spots at 5.2 sigma, and
   about 40 times too much water without them (Krishnamurthy et al. 2026).
