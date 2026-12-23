@@ -2,14 +2,16 @@
 
 usage: query_mast.py PROGRAM OBS OUTDIR {list,download} DETECTORS   (DETECTORS e.g. nrs1+nrs2, mirimage)
 The observation and the detector names in the file names select the files, whatever the instrument.
-A downloaded file whose size differs from the MAST product size is kept only when it is at most one FITS block
-off and is structurally whole: its last HDU is the ASDF extension and ends exactly at the end of the file (MAST's
-listed size can be one block short of the served file; uncal files carry no FITS checksums to verify instead).
-Otherwise it is an error and the file is deleted.
+A file whose size differs from the MAST product size is accepted only when it is at most one FITS block off and is
+structurally whole: its last HDU is the ASDF extension and ends exactly at the end of the file (MAST's listed size can
+be one block short of the served file; uncal files carry no FITS checksums to verify instead).
+Files are fetched into OUTDIR/partial and moved to OUTDIR once accepted; one that is not is deleted there. A file
+already in OUTDIR is never fetched again, changed or deleted: if it is not acceptable, that is an error.
 A download that writes nothing for STALL_LIMIT_S ends with exit code 3, so the caller's retry can run.
 """
 
 import os
+import shutil
 import sys
 import threading
 import time
@@ -28,7 +30,7 @@ STALL_POLL_S = 30
 FITS_BLOCK_BYTES = 2880  # FITS files grow in whole blocks of this size
 
 
-def exit_on_stall(folder: str, limit_s: float, poll_s: float) -> None:
+def exit_on_stall(folder: str | Path, limit_s: float, poll_s: float) -> None:
     """End the process once the files in `folder` have not grown for `limit_s` seconds."""
     size, since = -1, time.monotonic()
     while True:
@@ -55,6 +57,17 @@ def fits_complete(path: str) -> bool:
     return name == "ASDF" and end == Path(path).stat().st_size
 
 
+def acceptable(path: Path, listed: int) -> bool:
+    """Return whether a file on disk has the listed size, or is whole and within one FITS block of it."""
+    size = path.stat().st_size
+    if size == listed:
+        return True
+    whole = abs(size - listed) <= FITS_BLOCK_BYTES and fits_complete(str(path))
+    if whole:
+        print(f"SIZE_DIFFERS_FILE_COMPLETE {path.name}: {size} bytes on disk, MAST says {listed}", flush=True)
+    return whole
+
+
 def main() -> None:
     """List or download the observation's files and verify them (see the module docstring)."""
     prog, obs, outdir, action, dets = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5].split("+")
@@ -76,33 +89,37 @@ def main() -> None:
         print(r["productFilename"], r["size"])
     print("total bytes", sum(int(s) for s in sel["size"]), flush=True)
     if action == "download":
-        os.makedirs(outdir, exist_ok=True)
-        threading.Thread(target=exit_on_stall, args=(outdir, STALL_LIMIT_S, STALL_POLL_S), daemon=True).start()
+        listed = {str(r["productFilename"]): int(r["size"]) for r in sel}
+        there = [name for name in listed if (Path(outdir) / name).exists()]
+        bad = [name for name in there if not acceptable(Path(outdir) / name, listed[name])]
+        if bad:
+            raise SystemExit(
+                f"{outdir} already holds {bad}, not whole or not of the size MAST lists; look at them first"
+            )
+        missing = [i for i, r in enumerate(sel) if str(r["productFilename"]) not in there]
+        partial = Path(outdir) / "partial"
+        partial.mkdir(parents=True, exist_ok=True)
+        threading.Thread(target=exit_on_stall, args=(partial, STALL_LIMIT_S, STALL_POLL_S), daemon=True).start()
 
         def fetch(i: int) -> None:
             client = ObservationsClass()  # one client, and so one HTTP session, per thread
             client.TIMEOUT = Observations.TIMEOUT
-            client.download_products(sel[i : i + 1], download_dir=outdir, flat=True, cache=True)
+            client.download_products(sel[i : i + 1], download_dir=str(partial), flat=True, cache=True)
 
         with ThreadPoolExecutor(N_PARALLEL) as pool:
-            list(pool.map(fetch, range(len(sel))))  # list() re-raises the first download error
+            list(pool.map(fetch, missing))  # list() re-raises the first download error
         wrong = []
-        for r in sel:
-            path = os.path.join(outdir, str(r["productFilename"]))
-            size = os.path.getsize(path) if os.path.exists(path) else -1
-            if size != int(r["size"]):
-                if size >= 0 and abs(size - int(r["size"])) <= FITS_BLOCK_BYTES and fits_complete(path):
-                    print(
-                        f"SIZE_DIFFERS_FILE_COMPLETE {r['productFilename']}: {size} bytes on disk, MAST says "
-                        f"{int(r['size'])}",
-                        flush=True,
-                    )
-                    continue
-                wrong.append(f"{r['productFilename']}: {size} bytes on disk, MAST says {int(r['size'])}")
-                if size >= 0:
-                    os.remove(path)
+        for name in (str(sel[i]["productFilename"]) for i in missing):
+            path = partial / name
+            if path.exists() and acceptable(path, listed[name]):
+                path.replace(Path(outdir) / name)
+                continue
+            size = path.stat().st_size if path.exists() else -1
+            wrong.append(f"{name}: {size} bytes on disk, MAST says {listed[name]}")
+            path.unlink(missing_ok=True)
         if wrong:
             raise SystemExit("incomplete download: " + "; ".join(wrong))
+        shutil.rmtree(partial)
         print("DOWNLOAD_VERIFIED", len(sel), "files", flush=True)
 
 

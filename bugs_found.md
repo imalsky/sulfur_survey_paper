@@ -38,14 +38,11 @@ None of these is known to change a result.
 
 - **Guard gaps in the driver, none with an effect on disk** [code reads by two reviews; each checked against the
   products on disk, where nothing slipped through]:
-  - The CRDS context (`jwst_1535.pmap`) is pinned only in `queue.sh`: a hand run of Stages 1-3 would use the
+  - The CRDS context (`jwst_1535.pmap`) is pinned only in `run_queue.py`: a hand run of Stages 1-3 would use the
     server's live context, and the Stage 3 record stores no context or jwst/exoTEDRF version. Every Stage 3 log
     on disk names context 1535 (Eureka!) or 1293 (exoTEDRF, its own pin).
   - The revision stamp covers Stage 3 only: a settings or template change between Stage 1 and Stage 3 would be
     stamped current. The rendered Stage 1-3 files of every target match today's settings.
-  - `queue.sh` `kept_stage3` reads any Python failure as "stale" and fetches the visit again; the download loop
-    waits silently when home is full, and failed targets keep their raw files; three lanes check the disk floor
-    only when they start.
   - A setting no template of the mode uses (`gain_from_stage1` on NIRSpec, `spec_hw` on G395 or MIRI) is
     silently ignored.
   - A raw segment under the 100 MB floor of `query_mast.py` would be dropped with no count check (the smallest
@@ -104,7 +101,6 @@ None of these is known to change a result.
 - **`query_mast.py` verifies the files it downloads, but Stage 1 reads every `*_<det>_uncal.fits` in the folder**
   [M, code read]: a leftover file of another visit would enter Stage 1. Fix: record the verified names and
   require Stage 1's set to match.
-- **A lane that stops on low quota leaves its target claimed until the queue restarts** (`queue.sh`) [M, code read].
 - **SOSS Stage 1 keeps a raw data-quality array where exoTEDRF's own run makes it binary** (`soss_stage123.py`,
   `write_pixelflags` on a copy, Stage 1 run with `save_results=False`) [PLAUSIBLE, low]: Stage 2's hot-pixel map
   then misses pixels carrying only another flag, and the reset-artefact rows (about y 242-246, far from the

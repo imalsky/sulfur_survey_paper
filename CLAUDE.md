@@ -67,7 +67,7 @@ was made (a script beside the table or log it wrote).
 
 | Path | What it is |
 | --- | --- |
-| `code/reduction_pipeline/` | The reduction code: `queue.sh` (the run), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `soss_stage123.py` and `soss_to_specdata.py` (NIRISS SOSS Stages 1-3 in exoTEDRF, converted to Eureka! Stage 3 runs), `prefetch_ld.py` (the host's limb-darkening model), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `compare.py` (the pass bar), `least_squares_fit.py` (its fits of the published bins on a detector with no ramp, and the check of the sampled spectrum), `miri_sky.py` (the sky left under the MIRI trace, subtracted in Stage 3), `nircam_rows.py` (the row-by-row noise of NIRCam, subtracted in Stage 3), `extra_errors.py` (the NIRCam column and MIRI sky errors, written to `*_total_err.csv`), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
+| `code/reduction_pipeline/` | The reduction code: `run_queue.py` (the run), `trial_check.py` (the limits the first visits must meet before the others start), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `soss_stage123.py` and `soss_to_specdata.py` (NIRISS SOSS Stages 1-3 in exoTEDRF, converted to Eureka! Stage 3 runs), `prefetch_ld.py` (the host's limb-darkening model), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `planet_orbit.py` (one orbit for all visits of a planet), `soss_field_stars.py` (the light of neighbouring stars on NIRISS), `compare.py` (the pass bar), `least_squares_fit.py` (its fits of the published bins on a detector with no ramp, and the check of the sampled spectrum), `miri_sky.py` (the sky left under the MIRI trace, subtracted in Stage 3), `nircam_rows.py` (the row-by-row noise of NIRCam, subtracted in Stage 3), `extra_errors.py` (the NIRCam column and MIRI sky errors, written to `*_total_err.csv`), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
 | `code/retrieval_spec_builder/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval), with `tests/` (pytest, run from this folder with the workspace `.venv`) |
 | `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
@@ -92,25 +92,29 @@ Logs, saved control files and JSON results written before this layout name the o
 - The run is the user unit `reductions`:
   `systemd-run --user --collect --unit=reductions --working-directory=<paper>/code/reduction_pipeline
   -E TMPDIR=/home/imalsky/tmp -p StandardOutput=append:<paper>/data/inhouse_reductions/queue/unit.log
-  -p StandardError=append:<paper>/data/inhouse_reductions/queue/unit.log /bin/bash
-  <paper>/code/reduction_pipeline/queue.sh`,
+  -p StandardError=append:<paper>/data/inhouse_reductions/queue/unit.log
+  /home/imalsky/VULCAN_Project/.eureka-env/bin/python -E -s <paper>/code/reduction_pipeline/run_queue.py`,
   with `<paper>` this folder's absolute path. Check it with `systemctl --user is-active reductions`; status
   lines are in `data/inhouse_reductions/queue/queue.log`.
-- Markers in `data/inhouse_reductions/queue/markers/`: `.downloaded`, `.claimed` (a lane took it), `.staged` (raw files
-  deleted), `.done`, `.failed`. The queue clears every marker except `.done` at startup. To redo a target, delete
-  its markers. A target whose Stage 3 output is kept, and was made at its mode's `stage3_revision`, resumes at
+- Markers in `data/inhouse_reductions/queue/markers/`: `VISIT.white` (white-light fits made), `PLANET.orbit`, `VISIT.done`,
+  `trial.passed`, and `.failed` with the reason. A restarted queue goes on from them. To redo a visit, delete its markers and
+  the `.orbit` and `.done` ones of its planet; before a full rerun, move the folder aside. A target whose Stage 3 output is kept, and was made at its mode's `stage3_revision`, resumes at
   Stage 4; older Stage 3 output is refused and the target starts from raw data. Raise a mode's `stage3_revision`
   (targets.toml `[defaults.<mode>]`) with every change that alters a visit's Stage 3 products (spectra, errors,
   masks, positions); a change shown to leave them identical (a new subarray path, a header-only keyword) does not
   raise it.
-- Never edit `queue.sh` or another script while a unit runs it (bash reads a script as it runs). Runs outside the
+- Never edit a script of the driver while the queue runs: each step starts it anew. Runs outside the
   queue use a frozen copy of the code: `git archive <commit> code | tar -x -C scratch/frozen/<commit>`, with `data`
   and `records` links to this folder, so the code can be edited, tested and committed while they run. Run work in
   parallel up to the CPU cap and the disk floor; do not hold a run back for an unrelated edit or review.
-- The queue uses three lanes. Before a start, check what else runs and set the lanes inside the free CPUs:
-  `LANES`, `DL_CPUS` and the thread counts in `queue.sh`, and `ncpu` in `targets.toml` (the CPUs of one lane).
-- The queue downloads nothing below 40 GB of free home quota, and one G395M visit of a bright star peaks at 27 GB.
-- MAST downloads fail now and then; the queue tries four times. Zenodo refuses this machine: the maintainer
+- The queue uses five lanes of 16 CPUs, all 80 this machine allows. Before a start, check what else runs and set `LANES` in
+  `run_queue.py` inside the free CPUs, and `ncpu` in `targets.toml` (the CPUs of one lane).
+- The visits of `TRIAL` go first. Until `trial_check.py` passes them the others are not started, or, with
+  `EXTRACT_DURING_TRIAL`, only downloaded and extracted.
+- A download starts once home has room for the visit's peak (57 GB for HD 189733b F322W2) and `FLOOR_GIB` beside it; below
+  `PAUSE_GIB` nothing starts. The queue then waits and says so in `queue.log`.
+- Raw files are deleted after Stage 1, but never those of MIRI. Earlier products are moved to `superseded_<time>/`.
+- MAST downloads fail now and then; the queue tries again for about six hours. Zenodo refuses this machine: the maintainer
   downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Investigate before bringing it to the maintainer:
   trace the difference step by step, first to an explainable error in the published reduction (its code, control
@@ -125,13 +129,13 @@ Logs, saved control files and JSON results written before this layout name the o
 ## Code
 
 - Driver steps, run by hand from `code/reduction_pipeline/` with the Eureka! Python `-E -s`: `reduce.py T DET stage
-  {1,2,3}`, `reduce.py T DET s4 {sci,pub}`, `reduce.py T s5 {sci,pub}`, `white_fit.py T`, `compare.py T`,
+  {1,2,3}`, `reduce.py T DET s4 {sci,pub}`, `reduce.py T s5 {sci,pub}`, `white_fit.py T`, `planet_orbit.py PLANET` (after `white_fit.py` on all its visits), `compare.py T`,
   `extra_errors.py T`;
   `query_mast.py PROG OBS OUTDIR {list,download} DET[+DET]` (exit 3: stalled); `manifest.py MAST_TIMESERIES_CSV`;
   `prefetch_ld.py DIR GRID M_H TEFF LOGG MODE OUT` (writes the host's interpolated limb-darkening model, the file
   Stage 4 gives Eureka!; `reduce.py` runs it); pass-bar references of a BOWIE-ALIGN
   spectrum: `records/reduction_checks/bowie_align_references/make_reference.py OUT_DIR WIDTH DEPTH_UNIT TABLE...`.
-- Machine-dependent paths: the paper folder, Eureka! Python and CRDS cache in `queue.sh`.
+- Machine-dependent paths: the paper folder, exoTEDRF Python, parked raw files and CRDS cache in `run_queue.py`.
 - `reduce.py` refuses any Eureka! release other than `EUREKA_VERSION_REPAIRED`. Stage 5 splits bins over the fixed
   `S5_NCHUNK` processes with fixed seeds, so results do not depend on the lane's CPUs.
 - `targets.toml` tables merge `[defaults]`, `[defaults.<mode>]`, `[defaults.<mode>.<det>]`, `[<target>]`,
@@ -144,9 +148,8 @@ Logs, saved control files and JSON results written before this layout name the o
   limb-darkening grid); `ld_repairs.py` (limb-darkening row distance, the model's interval edge);
   `white_fit.py` (seed, screen limits and window, prior-edge check); `compare.py` (pass bar, agreement of the two kinds of fit);
   `query_mast.py` (parallel downloads, stall limit, smallest science file).
-- `queue.sh` top: `TARGETS` (order), `LANES`, `DL_CPUS`, `DL_AHEAD`, `MIN_FREE_GB` (a lane's floor) and
-  `MIN_DL_FREE_GB`, retries, the CRDS cache and context. CPU steps wait while the unit `UV_UNIT` is active.
-- A rerun after Stage 3 moves the earlier Stage 4-5 products to `<Planet>/superseded_<time>/` first.
+- `run_queue.py` top: `TRIAL`, `ORDER`, `LANES`, the disk limits, retries, the CRDS cache and context.
+  `trial_check.py` top: its limits; the spectra it expects are in `data/inhouse_reductions/trial_expected/`.
 - The driver handles the modes that have a `[defaults.<mode>]` table in `targets.toml`; `manifest.py` knows each
   mode's MAST filter token (its `MODES`) and refuses a visit whose filters do not hold it.
 - Spec builder: from `code/retrieval_spec_builder/`, `<workspace python> build_survey.py [case ...]`;
