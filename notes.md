@@ -3285,6 +3285,8 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
   - The SOSS replica works around two of these defects and matches its record.
   - Wavelength sign: repaired in `soss_to_specdata.py`; every spectrum made before revision 2 has it (`bugs_found.md` "SOSS wavelength
     labels"). Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
+    WASP-39b refitted: passes on both orders (median 0.32 and 0.37). The 2.00 um bin rises by 530 ppm, 147 from the labels and 386 from the
+    wider mask, and keeps 8 columns, all in its blue half. Its errors are as before [M, an outside review checked labels, mask and depths].
 - **Item 16, Archive `BANDWIDTH`:** No effect: the spec builder takes the median width over spacing, doubles a half width and refuses anything else
   (`code/retrieval_spec_builder/build_survey.py` `_edges`, `WIDTH_RATIO_TOL`).
 - **Item 17, WASP-166b posterior median:** No effect: the survey holds the coefficients at the model. It is two fifths of the slope between the two spectra
@@ -3401,6 +3403,13 @@ shown to be ours.
   - Adopted, with a line in 1/groups in place of a median over blanks (`extensive_methods.md` "Errors added to the fit's"). Its predicted
     depth to add at 5-6, 6-7, 7-8, 8-9 and 9-10 um, in ppm, provisional until the spectra are rebuilt: WASP-39b 40, 89, 121, 225, 279;
     HAT-P-12b 27, 56, 75, 133, 164; WASP-107b 11, 20, 28, 51, 35; WASP-80b 9, 14, 21, 39, 14; HD 209458b -9, -18, -15, -11, -26.
+  - WASP-39b rebuilt (`stage3_revision` 3) [M]: its depths rise by 31, 70, 118, 230 and 273 ppm, as predicted; errors as before. An
+    outside review rebuilt the subtraction and the depths from the Stage 3 files and found nothing else changed.
+    - It no longer passes against Powell et al. 2024: median 0.642, slope +97 +- 21 ppm/um (4.6 scaled errors). The cause is the sky left
+      in theirs (`errors_found.md` item 36): with the blank-sky prediction added to their depths it passes all four checks (0.408, +42 +- 21, 2.0)
+      [M, `records/reduction_checks/paper_differences/wasp39b_miri_sky/results/new_spectrum_bar.txt`]. Waits for the maintainer's acceptance.
+    - Optimal minus box depth falls from 70, 149, 320 and 176 to 6, 65, 180 and -10 ppm at 6-7 to 9-10 um, so the star itself supports
+      the correction; the 180 +- 48 ppm left at 8-9 um is not explained [M, the review].
 - **WASP-39b MIRI past 10 um** (Powell et al. 2024): the spectrum steps down from 10.0 um in all three published
   reductions and in ours; the other four survey MIRI visits through one recipe give 10-10.5 against 9-10 um of
   -0.91 +- 0.21 % together and no step at 10.0 um, WASP-39b -4.01 +- 1.13 % (2.7 sigma apart; a step beats a line
