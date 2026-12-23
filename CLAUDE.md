@@ -89,11 +89,11 @@ Logs, saved control files and JSON results written before this layout name the o
 
 - Python: `/home/imalsky/VULCAN_Project/.eureka-env/bin/python` (Eureka! 1.4, jwst 2.0.1). Run it with `-E -s`.
 - Tests: from `code/reduction_pipeline/`, `MPLBACKEND=Agg taskset -c 8-11 <python> -m pytest -q -p no:cacheprovider`.
-- The run is the user unit `reductions`:
-  `systemd-run --user --collect --unit=reductions --working-directory=<paper>/code/reduction_pipeline
+- The run is the user unit `reductions`, started from a frozen copy of the committed code (`<frozen>`, made as below):
+  `systemd-run --user --collect --unit=reductions --working-directory=<frozen>/code/reduction_pipeline
   -E TMPDIR=/home/imalsky/tmp -p StandardOutput=append:<paper>/data/inhouse_reductions/queue/unit.log
   -p StandardError=append:<paper>/data/inhouse_reductions/queue/unit.log
-  /home/imalsky/VULCAN_Project/.eureka-env/bin/python -E -s <paper>/code/reduction_pipeline/run_queue.py`,
+  /home/imalsky/VULCAN_Project/.eureka-env/bin/python -E -s <frozen>/code/reduction_pipeline/run_queue.py`,
   with `<paper>` this folder's absolute path. Check it with `systemctl --user is-active reductions`; status
   lines are in `data/inhouse_reductions/queue/queue.log`.
 - Markers in `data/inhouse_reductions/queue/markers/`: `VISIT.white` (white-light fits made), `PLANET.orbit`, `VISIT.done`,
@@ -103,8 +103,8 @@ Logs, saved control files and JSON results written before this layout name the o
   (targets.toml `[defaults.<mode>]`) with every change that alters a visit's Stage 3 products (spectra, errors,
   masks, positions); a change shown to leave them identical (a new subarray path, a header-only keyword) does not
   raise it.
-- Never edit a script of the driver while the queue runs: each step starts it anew. Runs outside the
-  queue use a frozen copy of the code: `git archive <commit> code | tar -x -C scratch/frozen/<commit>`, with `data`
+- Never edit a script in the copy a run uses: each step starts it anew. The queue and the runs outside it
+  use a frozen copy of the code: `git archive <commit> code | tar -x -C scratch/frozen/<commit>`, with `data`
   and `records` links to this folder, so the code can be edited, tested and committed while they run. Run work in
   parallel up to the CPU cap and the disk floor; do not hold a run back for an unrelated edit or review.
 - The queue uses five lanes of 16 CPUs, all 80 this machine allows. Before a start, check what else runs and set `LANES` in
