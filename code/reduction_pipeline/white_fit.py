@@ -11,7 +11,8 @@ only part of the transit) holds a/R*, inclination and mid-transit at its targets
 The fit is Eureka!'s own white-light fit (its 'white_fixed' parameters) on the Stage 4 science light curves, with
 every spectroscopic channel skipped. Each mirror tilt event listed in targets.toml is fitted as a flux step at its
 integration and removed (Alderson et al. 2023). Two screens stop the target on an unlisted step: the Stage 3 trace
-width before the fit and the white-light residuals after it. Writes TARGET/orbit.json for Stage 5 and compare.py.
+width before the fit and the white-light residuals after it. Writes TARGET/orbit.json, to which
+planet_orbit.py adds the planet's shared orbit, for Stage 5 and compare.py.
 """
 
 import glob

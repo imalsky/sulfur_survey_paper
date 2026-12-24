@@ -42,8 +42,8 @@ rp_check_frac = 0.3          # white-light Rp/R* must be within this fraction of
 fit_band_um = []             # [lowest, highest] um: bins outside are cut from both grids and the pass bar; [] cuts none
 min_file_integrations = 0    # a Stage 1 file with fewer integrations is refused (reduce.py); 0 refuses none
 static_flag_neighbours = 1   # columns masked on each side of a permanently flagged one (reduce.py static_dq_columns)
-# Older Stage 1-3 revisions of a mode whose finished spectra stay in use until the next full rerun of the survey, which
-# refuses them (build_survey.py). The driver itself reads the current revision only.
+# Older Stage 1-3 revisions of a mode, those of the spectra before the full rerun. A case built by name may still read
+# them; a build of the whole survey refuses them (build_survey.py). The driver itself reads the current revision only.
 held_stage3_revisions = []
 gain_from_stage1 = false     # Stage 3 names the gain file jwst used in Stage 1 (R_GAIN); false leaves it to Eureka!
 fixed_orbit = false          # true: a/R*, inclination and mid-transit held at this table's values in white light too

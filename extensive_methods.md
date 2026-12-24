@@ -957,7 +957,7 @@ measured; the HAT-P-30b file has 10).
     choice ("Published control files", decision 3).
   - The WASP-15b baseline files have 50 walkers, 1000 steps and 500 burn-in.
   - The published files use 50 x 1000, 40 x 2500 and 450 x 20000, so our length is inside the range in use.
-  - The kept gated chain is 24-127 autocorrelation times long in the white-light fits and at least 25 in the
+  - The kept gated chain is 24-127 autocorrelation times long in the white-light fits and at least 21 in the
     channels [M, each `orbit.json` and `compare.json`]. emcee advises 50 for a trusted estimate.
   - At this length a white-light median carries sampling noise of about 0.05 sigma [E].
   - The driver refuses a fit whose Rp/R* chain, or in white light whose Rp/R*, t0, a/R* or inclination chain, is
@@ -1290,7 +1290,7 @@ measured; the HAT-P-30b file has 10).
   - "passes";
   - "differs, known explanation": the maintainer accepted it, and a test shows that every failed check passes once the stated cause is
     taken out. Its rows say `known`, with the numbers and the record. Most of these tests were run on the light curves before the full rerun; each row says so;
-  - "differs, accepted, cause open": accepted for another stated reason (row `open`): HAT-P-12b MIRI, which passes against TEATRO;
+  - "differs, accepted, cause open": accepted for another stated reason (row `open`); no accepted visit has it now;
   - "FAILS": all else. A row names the commit of the `compare.json` it accepts, so a rerun fails until it is accepted again.
 - A visit with no published spectrum is accepted when all three of these hold, after a literature search. Its
   result is marked "no published comparison".
@@ -1395,7 +1395,7 @@ The entries below are changes that were tested or proposed. Each says whether it
 Two errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
 `<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
 a planet that lacks it. Decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
-both where they apply; those of HD 189733b, HAT-P-1b and HD 209458b still hold the spectra before the full rerun. Of the runs so far, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
+both where they apply; those of HAT-P-1b and HD 209458b still hold the spectra before the full rerun. Of the runs so far, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
   out"), measured on the spectra before the row-by-row noise step and not measured again since. A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
@@ -1468,7 +1468,7 @@ both where they apply; those of HD 189733b, HAT-P-1b and HD 209458b still hold t
   assigned to stated choices and accepted (`data/inhouse_reductions/accepted_comparisons.csv`). WASP-94Ab, out
   of the sample, stopped at the chain floor [M, each `data/inhouse_reductions/<Planet>/compare.json`].
 - NIRCam visits accepted with a failed check (each reason in `accepted_comparisons.csv`): WASP-80b F322W2 (slope 6.3 scaled errors against the paper's Eureka! table; 1.1 with their limb darkening, tested before the full rerun),
-  HD 189733b F322W2 (its spectrum before the full rerun; running the SPARTA pipeline of Zhang et al. 2025 reproduces their slope; ours minus Fu
+  HD 189733b F322W2 (median 0.84 sigma, slope 6.6 scaled errors; running the SPARTA pipeline of Zhang et al. 2025 reproduces their slope; ours minus Fu
   et al. 2024 passes), GJ 3470b F322W2 and F444W (their Kurucz limb darkening; +24 +- 8 ppm/um on F322W2 has no single
   cause), WASP-107b F322W2 (their limb darkening and quadratic trend) and HD 209458b F322W2 (error ratio 0.62; the row-by-row noise step lowers our errors by 13 %).
   HD 209458b F444W (error ratio 0.58) is not accepted. WASP-80b F444W and HD 189733b F444W pass since the full rerun [M, `accepted_comparisons.csv`;
@@ -2008,10 +2008,10 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   columns masked), WASP-39b SOSS near 2.54 um (80 %) and order 2 near 0.72 um (69-76 %); the depth is labelled at
   the bin's centre but samples part of it [M, `records/reduction_checks/masked_columns/check_masks.log`]. Every
   masked visit's products lack exactly their masked columns, no more [M, same].
-- Our F322W2 spectra lean the same way against the published ones: all five slopes of ours minus theirs are
-  positive (+16 to +67 ppm/um, mean about +46, about 70 ppm across the band), against five different references.
-  Each slope trace puts most of it on the reference's limb darkening, so the shared element is our fixed MPS-ATLAS
-  rule. Our light curves prefer our coefficients over
+- Our F322W2 spectra lean the same way against the published ones: all six slopes of ours minus theirs are
+  positive (+10 to +74 ppm/um, mean +45, about 70 ppm across the band) [M, each `compare.json`].
+  The slope traces, made on the light curves before the full rerun, put most of it on the reference's limb darkening, except on HD 189733b (the published pipeline itself), so the shared element is probably our fixed MPS-ATLAS
+  rule [I]. Our light curves prefer our coefficients over
   the references' where tested, but want a small drift from them on cool hosts (`notes.md` "Limb-darkening drift") [M]. F444W is mixed; near the SO2 band at 4.05 um
   its tilts are at most 13 ppm across 0.1 um [M].
 - The mass is sampled, with a normal prior at the most precise published value and its error (decided). A mass 1 sigma
@@ -2049,7 +2049,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots"). Its composition also depends on leaving its NIRISS spectrum out ("Changes and data left out"). GJ 3470b breaks the host, mass and temperature cuts.
   Every result is given with and without both.
 - HD 209458b's MIRI visit holds a partial transit, fitted with the planet's orbit held fixed; its mid-transit comes from our own full NIRCam transits of the planet.
-- WASP-96b's cloud slope presses its prior limit of 6: up to 12, O/H moves by +0.29 and S/O by -0.25 sigma (prior 10 above).
+- WASP-96b's cloud slope pressed its prior limit of 6 in the finished fit: up to 12, the limit of the next fits, O/H moves by +0.29 and S/O by -0.25 sigma.
 - The HD 189733b H2S band can shift by -20 ppm at typical spot coverage [E]. The paper names the planets whose
   papers never tested for unocculted spots ("Starspots").
 - A free offset per group absorbs a constant difference between modes only.
@@ -2234,7 +2234,7 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | Integrations with a near-zero error | removed from the white fit and both grids: any integration whose Stage 4 error, in any channel or the white light, is under `LOW_ERROR_FRAC` = 0.5 of that channel's median over time (`reduce.py` `low_error_integrations`); more than `MAX_LOW_ERROR_INTEGRATIONS` = 3 stop the visit; listed in `orbit.json`. A whole-frame jump that leaves one group gives a near-zero error and, in Eureka! 1.4, an enormous weight: WASP-107b SOSS integration 443. Every other integration of every visit on disk is at least 0.908 of its channel's median (`notes.md` "SOSS pass-bar trace: WASP-107b") | ours (measured) |
 | Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |
 | t0 start | catalogue ephemeris; TOI-1130b from its MAST x1dints (2460543.0656 BJD_TDB; `ephem_check/`), because the catalogue ephemeris misses this visit by 44 h | C |
-| Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chains of Rp/R*, t0, a/R* and i (Rp/R* alone on a fixed orbit) at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: 24-127 for white-light fits, at least 25 for channels). `compare.py` applies the floor to the Rp/R* chain of every sampled channel. Ramp, baseline, step and error-multiplier chains are recorded per parameter in `orbit.json` and `compare.json`, not gated (`reduce.py` `CHAIN_GATED`); any chain with no finite positive autocorrelation time stops the fit | C |
+| Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chains of Rp/R*, t0, a/R* and i (Rp/R* alone on a fixed orbit) at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: 24-127 for white-light fits, at least 21 for channels). `compare.py` applies the floor to the Rp/R* chain of every sampled channel. Ramp, baseline, step and error-multiplier chains are recorded per parameter in `orbit.json` and `compare.json`, not gated (`reduce.py` `CHAIN_GATED`); any chain with no finite positive autocorrelation time stops the fit | C |
 | Bins, G395H | the HAT-P-30b published R100 edges (30 NRS1, 31 NRS2) for every planet; the last NRS2 bin is dropped by the coverage rule | M |
 | Bins, G395M | constant R = 100 (edge ratio 201/199) from 2.88 um: 58 bins to 5.144 um | M (R = 100), C (range) |
 | Pass-bar grid | Stage 4 runs a second time on the published spectrum's own bin edges; bins less than half covered are dropped; the bins are fitted by least squares, or by the sampler on a detector with a ramp ("Accepting a spectrum") | C (exact bin match) |

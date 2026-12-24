@@ -48,7 +48,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - Errors found in published reductions, public software and the archives are listed in `errors_found.md`;
   what each does to our spectra is under "What the published errors do to our spectra"; defects of our own work are in `bugs_found.md`; mismatches with no shown cause are under "Mismatches not shown to be
   errors".
-- Retrieval: twelve of the fifteen run files are on the spectra of the full rerun (vulcan-retrieval `adfe894`); HAT-P-1b, HD 189733b and HD 209458b follow. No fit has run on them: every finished and corrected posterior
+- Retrieval: thirteen of the fifteen run files are on the spectra of the full rerun (vulcan-retrieval `adfe894`, `0a8a4ff`); HAT-P-1b and HD 209458b follow. No fit has run on them: every finished and corrected posterior
   is from our spectra before it (`649e0d2`). Earlier, on interim
   specs of published spectra, the HD 189733b fit finished; the WASP-39b fit stopped unfinished and
   failed its cold check. On that saved WASP-39b posterior the full-batch cold check passes its shift limit and

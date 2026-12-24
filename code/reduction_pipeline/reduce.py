@@ -9,8 +9,8 @@ usage:
 Each step reads the newest output folder of the step before it. Every setting comes from targets.toml; a
 missing key is an error. A target is one visit; its `mode` (G395H, G395M, F322W2, F444W, MIRI_LRS, SOSS) picks
 the mode's settings in [defaults.<mode>], its detectors and its templates (templates/<template_set>/).
-Stage 5 fixes each detector's orbit (a/R*, inclination, mid-transit time) to that detector's white-light fit,
-which white_fit.py writes to orbit.json.
+Stage 5 fixes a/R* and inclination to the planet's shared orbit (planet_orbit.py) and the mid-transit time to the
+detector's own (white_fit.py), both read from orbit.json.
 """
 
 import glob
@@ -42,7 +42,7 @@ MIN_BIN_COVERAGE = 0.5  # fraction of a bin's width the extracted spectrum must 
 BIN_EDGE_DECIMALS = 6  # decimals of the bin edges, in um, as written for Eureka!
 # Kept steps per autocorrelation time below which a fit is refused as not sampled. emcee's estimate saturates:
 # a chain that does not mix at all (a random walk of 200 steps) still scores 9.5, so the floor is twice that.
-# On the products in use the white-light fits have 22-92 and the channels at least 20.6.
+# On the spectra of the full rerun the white-light fits have 24-127 and the channels at least 21.
 MIN_CHAIN_OVER_TAU = 20.0
 # The Eureka! parameters the floor gates, by fit: Rp/R*, plus the orbit where the white light fits it. Every one
 # must be in the samples file. The ramp, baseline, step and error-multiplier chains are reported, not gated: on
@@ -183,7 +183,7 @@ def revision_of(target: str) -> int:
 
 
 def held_revisions_of(target: str) -> list[int]:
-    """Return the older Stage 1-3 revisions a target's spectrum may have until the next full rerun of the survey."""
+    """Return the older Stage 1-3 revisions a target's spectrum may still have."""
     return load_settings(target, detectors(target)[0])["held_stage3_revisions"]
 
 

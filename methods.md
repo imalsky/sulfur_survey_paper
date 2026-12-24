@@ -6,8 +6,7 @@ main result is the sulfur-to-oxygen ratio (S/O).
 
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **The spectra are new, the fits are not.** Every visit was reduced again in December 2026 with the choices on this page. For one of the 33, HD 189733b
-  with NIRCam F322W2, the new comparison with the published spectrum is not accepted yet. The finished atmospheric fits used the earlier spectra, and no fit has been run on the new ones yet.
+- **The spectra are new, the fits are not.** Every visit was reduced again in December 2026 with the choices on this page. The finished atmospheric fits used the earlier spectra, and no fit has been run on the new ones yet.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
