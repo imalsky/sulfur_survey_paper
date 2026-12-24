@@ -63,11 +63,12 @@ changes. H2S alone does not count. We state each broken cut as a limitation, and
     surface is the likely cause, not proven, and our model has no term for it. The SO2 bands near 4 and 7-9 um stay in. The visit is still reduced, because it helps
     to set the orbit. The composition depends on this choice. [Detail](extensive_methods.md#changes-and-data-left-out).
 - **GJ 3470b** (0.044 MJ, 681 K, host 3600 K; 2.46-4.97 um) breaks the mass, temperature and star cuts. Data: NIRCam F322W2 and F444W.
-  Its paper (SO2 at 4.0 sigma) gives no test with other bins, so the condition on the binning is not shown to be met.
-  Open: it stays in for now. We will test its published spectrum with wider bins after the rerun, and the maintainer then decides.
+  Its paper (SO2 at 4.0 sigma) gives no test with other bins. We fitted its published NIRCam spectrum at two bin widths: SO2 is preferred at 2.8 sigma
+  in 0.015 um bins and 2.95 in 0.03 um. That is just under the 3 sigma mark we set beforehand, but SO2 does not weaken when the bins widen.
+  Open: it stays in until the maintainer decides. [Detail](extensive_methods.md#added-by-the-sulfur-rule).
 
 With them, the sample holds the four clear SO2 detections (WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b; Crossfield et al. 2025) and
-TOI-1130b (3.6 sigma, also not tested with other bins, but it passes every cut). Detail: [Added by the sulfur rule](extensive_methods.md#added-by-the-sulfur-rule).
+TOI-1130b (3.6 sigma, not tested with other bins, but it passes every cut). Detail: [Added by the sulfur rule](extensive_methods.md#added-by-the-sulfur-rule).
 
 ### Planets that could still be added
 

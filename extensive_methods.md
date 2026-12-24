@@ -169,11 +169,20 @@
   | WASP-39b | the cuts | yes | MIRI: "insensitive to the chosen bin size (smaller bins of 0.15 um derive the same results)" (Powell et al. 2024, 0.25 um bins). Also 4.8 sigma on G395H in 10-pixel bins (Alderson et al. 2023) and 2.7 sigma on PRISM (Rustamkulov et al. 2023) |
   | HAT-P-26b | the cuts | yes | R of about 100 in the fit; "We also tested higher-resolution versions of the spectra and found that they yielded consistent constraints" (Gressier et al. 2025) |
   | WASP-107b | this rule | yes, across spectra | 5.5 sigma on G395H (Sing et al. 2024; one of their reductions has 0.01 um bins), 9 sigma with NIRCam in 0.015 um bins (Welbanks et al. 2024), about 9 sigma on MIRI in 0.15 um bins (Dyrek et al. 2024). No paper refits one spectrum in other bins |
-  | GJ 3470b | this rule | not tested | 4.0 sigma in 0.015 um bins; three reductions agree and the detection does not depend on the offset between the filters, but no other bin width is reported (Beatty et al. 2024) |
+  | GJ 3470b | this rule | our test: same abundance and preference, but just under 3 sigma at both widths | 4.0 sigma in 0.015 um bins; three reductions agree and the detection does not depend on the offset between the filters, but no other bin width is reported (Beatty et al. 2024). Our fits of its NIRCam spectrum alone: 2.8 sigma in 0.015 um bins, 2.95 in 0.03 um |
   | TOI-1130b | the cuts | not tested | 3.6 sigma in 50-pixel (0.03 um) bins, a width chosen from the noise of NRS1; over 3 sigma in all their free retrievals, but none uses other bins (Barat et al. 2026) |
 
-  TOI-1130b passes every cut, so it does not need the rule. GJ 3470b is in by the rule alone. Open: it stays in for now, its published
-  spectrum is being fitted with and without SO2 at two bin widths, and the maintainer then decides.
+  TOI-1130b passes every cut, so it does not need the rule. GJ 3470b is in by the rule alone. We fitted its
+  published NIRCam spectrum with and without SO2 (petitRADTRANS, free abundances, one temperature, a free offset between the filters, one seed a fit), as published and
+  with the bins joined in pairs. The mark, set before the fits, was SO2 preferred at 3 sigma at both widths (ln B 3.14; Sellke et al. 2001). It narrowly misses it:
+
+  | Bins | ln B for SO2 | Sigma | log10 SO2 (16, 50, 84 %) |
+  | --- | --- | --- | --- |
+  | 0.015 um (172) | 2.56 | 2.8 | -4.98, -4.33, -3.84 |
+  | 0.03 um (86) | 3.01 | 2.95 | -4.88, -4.31, -3.86 |
+
+  SO2 does not weaken when the bins widen. The paper's 4.0 sigma also uses Hubble and Spitzer data and another model, so the two are not directly
+  comparable. Open: GJ 3470b stays in until the maintainer decides. Record: `records/retrieval_method_checks/gj3470b_so2_binning/`.
 - V1298 Tau b is out ("Planets left out").
 - WASP-107b: SO2 at 9 sigma in MIRI LRS (Dyrek et al. 2024), also in Welbanks et al. 2024 and Sing et al. 2024.
   It fails the spot rule at 5.2 sigma and may need a spot term, which our fit does not have ("Starspots"). Visits used: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W 1185/9,

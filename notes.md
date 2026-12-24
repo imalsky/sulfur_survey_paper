@@ -81,8 +81,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     written: 4 sigma in 10-pixel bins, not found in 20-pixel bins (Barat et al. 2025). It was missed at first because the search looked only at planets
     that pass the mass and Teq cuts. The change came after the first fits of ten planets had been seen, and the methods say so.
   - Checked in the papers: WASP-39b and HAT-P-26b hold; WASP-107b holds across three instruments; GJ 3470b and TOI-1130b were never tested in
-    other bins. TOI-1130b passes the cuts without the rule; GJ 3470b does not. OPEN: it stays in for now; its published spectrum is being
-    fitted with and without SO2 at two bin widths, and the maintainer then decides.
+    other bins. TOI-1130b passes the cuts without the rule; GJ 3470b does not.
+  - **GJ 3470b's SO2 with wider bins** [M, `records/retrieval_method_checks/gj3470b_so2_binning/`]: just short of the mark, and no weaker in wider bins. The
+    published NIRCam spectrum (Beatty et al. 2024) was fitted with and without SO2 (petitRADTRANS, free abundances, one temperature, one seed a fit).
+    The mark, set before the fits, was 3 sigma at both widths. In 0.015 um bins SO2 is preferred at 2.8 sigma (ln B 2.56), in 0.03 um bins at 2.95 sigma (ln B 3.01);
+    3 sigma needs 3.14. Log SO2 is the same, -4.33 (-4.98 to -3.84) and -4.31 (-4.88 to -3.86). The paper's 4.0 sigma also uses Hubble and
+    Spitzer data and another model, so the two are not directly comparable. OPEN: it stays in until the maintainer decides.
   - No other planet was found with a claimed SO2 detection in transmission [I, arXiv abstracts to December 2026]. Weaker claims, not counted: WASP-15b,
     WASP-96b, HIP 67522b (1.8 sigma), WASP-166b, TOI-421b, and the rocky L 98-59b ("evidence", 3.6 sigma, where an airless model also fits).
 - **Lowering the 700 K floor to bracket the SO2 shoreline.** Asked by an outside review. Crossfield et al. 2025
