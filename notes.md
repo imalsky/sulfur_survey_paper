@@ -896,8 +896,18 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     value, 3 at it), started cold and solved for 20,000 steps with convergence limits at least ten times stricter, were still changing (`long_cold.log`), with ln L
     3 to 31 below the run's own column in 11 of 12. Continued with the solver's absolute error floor raised to 1e4 cm-3, so that trace gases no
     longer set the step, all 12 came to within 0.32 in ln L of the run's own column (`own.log`). Started cold with
-    that floor, all 24 rows tried certified, 16 lost ones among them (`cold_atol.log`). Open: whether the check's second solve should use that floor
-    (the maintainer decides).
+    that floor, all 24 rows tried certified, 16 lost ones among them (`cold_atol.log`).
+  - Test of that floor for the check's second solve only (30,000 steps, cold starts, ln L against the run's own column) [M, `big.log`, `two.log` in the same folder]:
+
+    | Planet | Rows the check had lost, now certified | Rows certified in its second solve, certified again | Mean ln L difference of both | Largest |
+    | --- | --- | --- | --- | --- |
+    | HD 209458b | 83 of 84 | 17 of 18 | -0.09 | 0.90 |
+    | HAT-P-1b | 30 of 30 | 8 of 8 | +0.05 | 0.65 |
+    | WASP-15b | 10 of 10 | 8 of 8 | +0.01 | 0.17 |
+
+    No trend toward low Kzz: on HD 209458b the mean is -0.06 in the lowest quarter in Kzz and -0.17 in the highest. Its check would lose about 1 % of the weight in place of
+    19.3 %, with a judged shift near 0.03 sigma against the limit of 0.125 [E, `judged_shift.log`]. The floor does not belong in the first solve or in a run: of 18 rows
+    of HD 209458b that certify without it, 4 moved by 1.1 to 2.5 in ln L. Not in the code yet: the maintainer decides.
   - A certified cold row can also stop too early: 29 of the 1064 rows certified by the check's first solve and 36 of the 133 certified by its second are more
     than 1 in ln L from the run's own value, all but one below it, and 9 in 10 of them at Kzz below 4e7 cm2/s [M, the check's saved rows]. The three such
     rows tried with the raised floor came back to the run's value, within the offset between the two machines (`cold_atol.log`) [M].
