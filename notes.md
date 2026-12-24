@@ -36,7 +36,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - Errors found in published reductions, public software and the archives are listed in `errors_found.md`;
   what each does to our spectra is under "What the published errors do to our spectra"; defects of our own work are in `bugs_found.md`; mismatches with no shown cause are under "Mismatches not shown to be
   errors".
-- Retrieval: all 15 run files are on the spectra of the full rerun (vulcan-retrieval `adfe894`, `0a8a4ff`, `9da86e1`, `79bfa4f`). The 15 new fits wait for the GPU tests. No fit has run on them: every finished and corrected posterior
+- Retrieval: all 15 run files are on the spectra of the full rerun (vulcan-retrieval `adfe894`, `0a8a4ff`, `9da86e1`, `79bfa4f`). The 15 new fits have been running on the NAS since 2026-12-24, 13:17 PT, one job per planet: HAT-P-12b
+  and WASP-107b on `gpu_long` (72 h, so to about 13:20 on Dec 27), the other 13 on `gpu_normal` (24 h, to about 13:20 on Dec 25). The GPU solver test passed first, and so did one-batch tests of the five largest models
+  (the MIRI planets); the other ten planets had no test of their own. No results yet: every finished and corrected posterior
   is from our spectra before it (`649e0d2`). Earlier, on interim
   specs of published spectra, the HD 189733b fit finished; the WASP-39b fit stopped unfinished and
   failed its cold check. On that saved WASP-39b posterior the full-batch cold check passes its shift limit and
@@ -293,7 +295,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     darkening removes, 1.4). WASP-166b G395M (2.2 left) and HD 209458b F322W2 (curve, 4.1 left) carry slow drifts that a quadratic baseline removes (1.1, 0.9), but BIC in white light rejects it on both.
     HD 209458b's are 15-60 min wiggles of about 100 ppm, nearly the same in all colours and in both NIRCam visits: the star's surface [I].
   - Tried and not enough: a Gaussian process in each bin (Matern-3/2) cures 1 of the 7 (HD 189733b F444W); trace position and width, and the white-light residual as a term, cure none.
-- **Error matrix from the light-curve residuals (Holmberg & Madhusudhan 2023).** Decided by the maintainer for the next fits, every planet and detector by one rule. In the code: `shared_noise.py` measures it, the spec builder writes it and
+- **Error matrix from the light-curve residuals (Holmberg & Madhusudhan 2023).** Decided by the maintainer for the new fits, every planet and detector by one rule. In the code: `shared_noise.py` measures it, the spec builder writes it and
   the likelihood reads it. It replaces the decision under "Noise shared between wavelength bins". Bins i and j of one detector or order get the error matrix C_ij = R_ij s_i s_j, with s the quoted light-curve errors and R the smoothed correlation of the light-curve residuals.
   Added errors (the NIRCam column error, the MIRI sky error) go on the diagonal only [I]; most of the
   MIRI one is in truth shared (`extensive_methods.md` "Errors added to the fit's"). Published for SOSS: Holmberg & Madhusudhan 2023 (MNRAS 524, 377, section 6.3), and in the retrievals of Constantinou & Madhusudhan 2024
@@ -370,7 +372,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   review; WASP-166b's white-light ratio is 1.67 and would stop [M]. Not adopted: the ratio is listed only, as in the
   papers the recipe follows. Record: `records/reduction_checks/red_noise/white_beta.log`;
   `register/outside_choices.csv`.
-- **Noise shared between wavelength bins (HD 189733b, NIRCam).** Superseded for the next fits by "Error matrix from the light-curve residuals". The likelihood of the runs so far treats bins as independent. A joint block
+- **Noise shared between wavelength bins (HD 189733b, NIRCam).** Superseded for the new fits by "Error matrix from the light-curve residuals". The likelihood of the earlier runs treats bins as independent. A joint block
   bootstrap of the light curves (5 min blocks) gives neighbouring bins a correlation of 0.51 (F322W2) and 0.60 (F444W), and
   a slope error, with slow drifts added from transit-shaped dips fitted elsewhere in the visit, of 35 and 47 ppm/um where
   the quoted errors give 12 and 18 [M]; the drift part is uncertain by about 2, from about 3 independent dips [E].
@@ -401,7 +403,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     chi-square 84.1 to 49.9 for 45.
   - Effect: 17 and 14 ppm added to the quoted errors move HD 189733b's C/O by +0.18 sigma and O/H, S/H and S/O by at most
     0.09, and widen them by 13-23 % [M, `column_excess/fixed_term.log`]. Adopted: the next
-    fits use it, and the runs so far lack it ("What the corrected code and spectra do to the runs").
+    fits use it, and the earlier runs lack it ("What the corrected code and spectra do to the runs").
 - **No error multiplier.** The HAT-P-30b run without one; adding a free multiplier gave 0.25 and 0.32 sigma from the
   published bins [M]. Worked: a multiplier on every light curve. Record: `records/reduction_checks/HAT-P-30b_checks/`.
 - **Chain length 50 x 3000.** Kept chains are 26-31 autocorrelation times (white light) and at least 36 (channels)
@@ -576,8 +578,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Run files: the values that differ are each planet's own numbers by one rule (radii, mass and its error, Tirr range from Teq, orbit, starting profile, UV file), the data it has, and what follows from the data: the bluest group as offset
     reference, and with MIRI the window to 10 um and a Mie cloud. The 147 other chemistry settings, the gases, the other priors, the offsets and the sampler are equal.
   - Mie cloud only on the five MIRI planets, which adds two parameters. On WASP-39b (older run) leaving it out moves S/O by +0.19 and O/H by -0.15 sigma; HD 209458b's MIRI data need it (ln B 82). Its mineral is enstatite on all
-    five (decided; HD 209458b had forsterite in the runs so far).
-  - Errors: the run files read the NIRCam and MIRI errors with the added terms on every planet. Of the runs so far only HD 189733b's and GJ 3470b's had the
+    five (decided; HD 209458b had forsterite in the earlier runs).
+  - Errors: the run files read the NIRCam and MIRI errors with the added terms on every planet. Of the earlier runs only HD 189733b's and GJ 3470b's had the
     NIRCam term, and none the MIRI one.
   - WASP-107b's NIRISS spectrum is reduced and not fitted (decided; "WASP-107b without its NIRISS spectrum"). It is the one spectrum left out for its fit.
   - SOSS order 2 enters no fit: it ends at 0.85 um and every fit starts at 1.02 um. So WASP-166b's missing order 2 and TOI-1130b's uncompared one change no result.
@@ -1064,7 +1066,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
-  - The old WASP-107b run was stopped; the new one goes with the next rerun. It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
+  - The old WASP-107b run was stopped; the new one is running ("Current state"). It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
     eight worst of the MIRI channel with or without a star term, so it does not cause the misfit [M, `resid.py`].
   - Leaving that bin out changes the shifts of HD 209458b, WASP-39b and WASP-80b by at most 0.06 sigma and their best chi-square by at
     most 0.8 [M, `verdict.py`]. It stays in.
@@ -4956,7 +4958,7 @@ Both say the inputs are ready and the run is not, until the items below are clos
   checked before that, WASP-15b and WASP-80b at S/O 1 certified in the lane evaluator; WASP-39b at S/O 1 certified
   solo but its lanes stopped at the 10000-step cap [M].)
 - Submission: 15 runs at 46 h plus 8 h headroom do not fit in one job of 8 nodes (108 h). SETTLED by the
-  maintainer: each planet its own job on one GPU, and all 15 submitted together once the GPU tests pass (`todo.md` item 13).
+  maintainer: each planet its own job on one GPU, and all 15 at the same time (`todo.md` item 13; "Current state").
 - The old WASP-39b and HD 189733b run folders on the NAS share the new specs' names and would refuse a fresh run.
   REAL, inferred: move them aside, not delete, before submission (`todo.md` item 13).
 - Gates on shared settings, run on daw before the suite: the RT ladders on the four planets the 14-case ladder did

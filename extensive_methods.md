@@ -1334,7 +1334,7 @@ Left out of every fit:
   ("MIRI LRS past 10 um").
 - NIRSpec PRISM: only WASP-39b has it, other modes cover its band at higher resolution, and its saturated part needs a rule of its own ("Light curves").
 - WASP-107b G395H NRS2 (below; open).
-- WASP-107b NIRISS SOSS, from the next fit on (below; decided).
+- WASP-107b NIRISS SOSS, from the new fits on (below; decided).
 - The NIRISS bin near 1.083 um, which holds a line of helium escaping from the planet ("Building the fit input").
 
 The entries below are changes that were tested or proposed. Each says whether it is in the spectra. "Earlier spectra" are those before the full rerun, which every finished fit used. Open means the test is not finished.
@@ -1343,31 +1343,31 @@ The entries below are changes that were tested or proposed. Each says whether it
   states explains it; free limb darkening in every bin removes it. It returns to the fit only with a shown cause. NRS1 of the same visit is
   used. Record: `notes.md` "WASP-107b G395H slope trace". Open.
 - **WASP-107b NIRISS SOSS (1201/8).** Decided by the maintainer: reduced with the other visits, since it helps to set the planet's one orbit, and not fitted. It is the one
-  whole spectrum left out because the model cannot fit it. The builder leaves it out, and the run file is rebuilt without it; no fit has run on it yet.
+  whole spectrum left out because the model cannot fit it. The builder leaves it out, and the run file is rebuilt without it; its fit has been running since 2026-12-24.
   - No model tried without a star term fits it: at best chi-square 265 for 80 bins from 26 random starts, and 182 on the published spectrum (Krishnamurthy et al. 2026) [M]. It
     fits (89-93 for 86 bins) only with three changes together: free limb darkening, the brightening at third contact masked, and about 5 % of the star at another temperature [M]. So the
     star is the likely cause, not proven, and the survey uses no spot term.
   - In the best saved model NIRISS carries 382 of the misfit of 656 (177 bins). Without it the best saved model has 175 for 91 bins, still not a good fit [M]. The saved models are
     from an unfinished search led by NIRISS, so a new fit should do better [I].
-  - No SO2 band is lost: NIRCam F444W covers 4.0 um and MIRI 7-9 um. The fit then covers 2.45-10 um (bin centres 2.46-9.88; 1.02-9.88 in the runs so far), with offsets measured from NIRCam F322W2. What is lost is the water bands at
+  - No SO2 band is lost: NIRCam F444W covers 4.0 um and MIRI 7-9 um. The fit then covers 2.45-10 um (bin centres 2.46-9.88; 1.02-9.88 in the earlier runs), with offsets measured from NIRCam F322W2. What is lost is the water bands at
     1.02-2.43 um and most of the hold on the cloud slope [I].
   - Caveat: the composition depends on this. Over the 30 best saved models (not a posterior) O/H goes from 13 to 86 x solar and S/O from 0.60 to 0.19 x solar when NIRISS is left out [M].
   - Record: `notes.md` "WASP-107b without its NIRISS spectrum".
 - **Noise shared between wavelength bins.** On HD 189733b the slope error with the shared part is 35 (F322W2) and 47
   ppm/um (F444W), against 12 and 18 quoted [M], the slow-drift part uncertain by about 2 [E]. The finished posterior reweighted to that error matrix moves C/O by
   +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. That matrix added a drift and a 20 ppm term of our own.
-  - Decided for the next fits: the published matrix (Holmberg & Madhusudhan 2023, section 6.3), one rule for every planet and detector. Bins i and j get C_ij = R_ij s_i s_j, with s the quoted errors and R the correlation of the
+  - Decided for the new fits: the published matrix (Holmberg & Madhusudhan 2023, section 6.3), one rule for every planet and detector. Bins i and j get C_ij = R_ij s_i s_j, with s the quoted errors and R the correlation of the
     light-curve residuals, smoothed as a + b exp(-|i-j|/L) with 1 on the diagonal. There is no matrix between detectors, orders or visits. Errors added to the fit's go on the diagonal only. `shared_noise.py`
     measures R, run by hand on each visit once its comparison is done, and the spec builder writes the whole case's matrix beside its spectra. On MIRI the residuals are those left after the Gaussian process; the process's noise stays in each bin's own error and is hardly shared
     between bins. In a test on known answers the error over the quoted error falls from 1.19 to 1.08 on the ten planets
-    with NIRCam or SOSS and stays 0.99 on NIRSpec. It moves the finished fits by at most 0.45 sigma (WASP-80b S/O). The runs so far lack it.
+    with NIRCam or SOSS and stays 0.99 on NIRSpec. It moves the finished fits by at most 0.45 sigma (WASP-80b S/O). The earlier runs lack it.
     On the spectra of the full rerun, the part shared at any distance is 0.03-0.16 on NIRCam and at most 0.03 elsewhere; neighbouring bins share up to 0.30 more on NIRCam. The matrix makes a
     detector's slope error 1.01-1.56 times as large on NIRCam, 1.27-1.34 on SOSS order 1, 1.01-1.06 on NIRSpec and 1.02-1.04 on MIRI [M]. It is in the run file of every planet.
   - Record: `notes.md` "Error matrix from the light-curve residuals" and "Noise shared between wavelength bins".
 - **Column errors on NIRCam.** Each detector column's depth is off by about 0.4 % of the depth, from the pixels' response and not
   from the planet. In an R = 100 bin this is 3 to 27 ppm of independent error that the quoted errors lack (medians 4 on GJ 3470b to 21 on
   WASP-80b F322W2). Alone it moves HD 189733b's abundances by at most 0.18 sigma and widens them by 13-23 %. Record: `notes.md` "NIRCam depth errors of single detector columns".
-  Adopted: the next fits use it; the runs so far lack it.
+  Adopted: the new fits use it; the earlier runs lack it.
 - **Row-by-row 1/f noise on NIRCam.** In the spectra since the full rerun; the earlier ones have no such step. On HD 189733b F444W a row median lowers
   the bootstrap error of the offset from 26 to 22 ppm, of the slope from 34 to 31 ppm/um and of the SO2 band from 18 to 16
   ppm, and leaves that of the CO2 band at 10 ppm [M]; on HD 209458b F444W the slope error falls from 32 to 26 ppm/um. That is quoted as 9-17 % on the two visits. It takes no transit
@@ -1388,7 +1388,7 @@ The entries below are changes that were tested or proposed. Each says whether it
 - **Sky light under the MIRI trace.** The sky under the trace is about 1 % brighter than in the side columns, so the
   depths are too small: by 40 ppm at 5-6 um to 279 at 9-10 um on WASP-39b, up to 164 on HAT-P-12b, 51 on WASP-107b and
   39 on WASP-80b; on HD 209458b they are 9 to 26 too large (predictions of the adopted fit) [M]. The correction ("Errors added to the
-  fit's") is in the code and in all five spectra; the runs so far lack it. Record: `notes.md` "MIRI sky light under the trace".
+  fit's") is in the code and in all five spectra; the earlier runs lack it. Record: `notes.md` "MIRI sky light under the trace".
 - **Gas overlap in the spectrum code.** Every run started before vulcan-forward 0.42.0 used a mixing step that loses opacity where
   gases overlap, 3 to 8 ppm on average and up to 77 ppm in one bin [M]. A finished run is corrected by reweighting its rows and is
   fitted again only if it fails the rule: at least 500 effective rows and 20 % of what they had before, a Pareto k of at most 0.7,
@@ -1421,7 +1421,7 @@ The entries below are changes that were tested or proposed. Each says whether it
 Two errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
 `<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
 a planet that lacks it. Decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
-both where they apply, with the spectra of the full rerun. Of the runs so far, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
+both where they apply, with the spectra of the full rerun. Of the earlier runs, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
   out"). Measured again on the spectra with the row-by-row noise step it is the same (0.400 +- 0.011 % on the four HD spectra, 0.389 +- 0.010 % on all 11 visits). A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
@@ -1471,7 +1471,7 @@ both where they apply, with the spectra of the full rerun. Of the runs so far, o
 - The bin that holds the metastable helium triplet (He I, 1.0833 um in vacuum) is left out of every fit (the
   maintainer decided). Gas escaping from the planet makes this line, and the model has no such gas.
   - On our R = 100 grid it is the NIRISS bin at 1.0806-1.0914 um. It touches the six planets with NIRISS data: WASP-39b,
-    WASP-96b, WASP-166b, TOI-1130b, HAT-P-12b and WASP-107b, whose whole NIRISS spectrum leaves the next fit ("Changes and data left out"). The builder leaves it out and says so in the spec header.
+    WASP-96b, WASP-166b, TOI-1130b, HAT-P-12b and WASP-107b, whose whole NIRISS spectrum leaves the new fit ("Changes and data left out"). The builder leaves it out and says so in the spec header.
     The reduced spectra and the pass bar keep it.
   - Size: the bin sits 7.1 of its errors above the fit on WASP-107b and at most 2.5 on the others. Without it no parameter of
     the others moves by more than 0.14 sigma (`notes.md`, "The helium line at 1.0833 um") [M].
@@ -1753,7 +1753,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     lost in both batches. The maintainer decided: the 15 % limit stays, and a row counts as lost only after a
     second cold solve of the lost rows at a higher step cap (30,000). It ran in the eleven finished survey runs, which lost
     at most 5.3 % of the weight. HD 209458b's unfinished run failed with it (19.3 %).
-  - In the next fits that second solve also takes the solver's absolute error floor (`atol`) at 1e4 cm-3 in place of 0.1 (the
+  - In the new fits that second solve also takes the solver's absolute error floor (`atol`) at 1e4 cm-3 in place of 0.1 (the
     maintainer decided). At Kzz near 1e7 cm2/s trace gases hold a cold start at tiny steps, so it met the step cap before it was steady.
     At the looser floor 156 of 158 rows of HD 209458b, HAT-P-1b and WASP-15b that the first solve had lost certify, within 0.9 in ln L of
     the run's own columns and 0.09 or less on average [M, `records/retrieval_method_checks/starts/hd209458b_end_check/`]. WASP-39b, HAT-P-12b
@@ -1793,7 +1793,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     heterogeneity, or 5.2σ". Without it "the water abundance is overestimated by about a factor of 40", because the muted water
     bands and the blueward slope "are fitted with a haze slope and a higher-metallicity atmosphere". Adding faculae is
     "strongly disfavored (ΔlnZ=−5.55)" (section 2.6.1).
-  - That preference comes from the NIRISS spectrum, which is left out of the next fit ("Changes and data left out"). The caveat stays: the same star is behind the other spectra, and
+  - That preference comes from the NIRISS spectrum, which is left out of the new fit ("Changes and data left out"). The caveat stays: the same star is behind the other spectra, and
     whether they need a spot term is not known.
   - So our O/H for WASP-107b may be too high, and its cloud slope too steep [I]. The factor of 40 is for NIRISS alone. Its size in our
     fit, which adds NIRSpec, NIRCam and MIRI, is not known, nor is the effect on S/O and C/O.
@@ -1929,7 +1929,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - Each planet's Kzz and S/O are reported beside the share of the prior its chemistry rejected, by fifth of the Kzz, S/O, metallicity and C/O priors
   (the certificate's `prior_batch` block, from the run's first batch). A deficit of posterior weight at low Kzz, where that share is largest, is not
   read as a measurement.
-- Each planet runs as its own NAS job on one GPU, and all 15 are submitted together once the GPU tests pass (decided). There are no injection
+- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; running since 2026-12-24). There are no injection
   runs, no S/O classes and no separate pilots (decided by the maintainer).
 - Two checks follow the main runs (approved by the maintainer, not run). Neither needs NAS time. Trials: `notes.md` "Retrieval: planned checks".
   - **Is the sulfur gas needed?** Every planet, one rule. The run keeps the chemistry of every certified sample. The spectra of all of them are
@@ -1984,10 +1984,17 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - In `SNCHO_photo_network_2025.txt` HSO is a reactant in one listed reaction, HSO + M -> SO + H + M. Four others make it (HO2 + SH, HO2 + H2S, SH + O2, SH + NO2), and their
     reverses destroy it with OH, H2O, O and NO [M, the file]. Only the one with O is fast: about 1e-10 cm3/s at 600-1200 K, against 1e-16 or less for the others [M, from the network's
     rates and vulcan3's NASA9 data], and it needs free O. Reactions with H, SH and S, the channels OH + HSO -> H2O + SO and O + HSO -> OH + SO, and photolysis are missing.
-  - On a WASP-39b test column (evening limb, 10 x solar, one model and no fit) HSO holds up to 40 % of the sulfur near 0.2 mbar. Nine added HSO reactions, with the rates of
-    photochem's `zahnle_earth` network, nearly remove it. Mean SO2 at 0.01-10 mbar rises by 11 %, and SO2 at 0.2 mbar by 40 % [reported from a separate test, not rerun here].
+  - Tests on single models at 10 x solar, no fits: nine added HSO reactions with the rates of photochem's `zahnle_earth` network [reported from a separate test, not rerun here].
+
+    | Planet | Largest share of the sulfur in HSO, before | Mean SO2 at 0.01-10 mbar, after |
+    |---|---|---|
+    | WASP-39b (evening limb) | 40 %, near 0.2 mbar | +11 % (+40 % at 0.2 mbar) |
+    | HD 189733b | 11 %, near 0.45 mbar | +4 % |
+    | HD 209458b (about 1540 K at 1 mbar) | not given | no effect |
+
+    The other 12 planets are untested, and so is the effect on any fitted S/O.
   - Size [E]: 11 % more SO2 is about 0.045 dex, some 0.2 of the 0.25 dex S/O error of the earlier WASP-39b fit. Expected direction, not tested: a fit needs more sulfur for the
-    same SO2, so S/O comes out high. No other planet has a number.
+    same SO2, so S/O comes out high.
 - The UV cross sections are for room temperature in every layer (decided; reason under "Chemistry, radiative transfer, temperature").
   - The hot tables are worse for SO2 and doubtful for NH3 (the ExoMol 2020 paper lists its "562 K" data at 289 and 296 K). For CO2, H2O, SH, H2S, COS and
     CS2 they are better than the room ones for hot layers: CO2 absorbs 100 times or more as much above 195 nm at 600 K. So this is a known error, not only a noise term.
@@ -2029,7 +2036,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     removed). Sources differ by up to 0.55 dex in [S/H] - [O/H],
     against a 0.20 dex error on WASP-39b's S/O [M]. One homogeneous source for every host would be needed.
   - Record: `extensive_methods.md` "What the papers on each planet did".
-- The likelihood of the runs so far is diagonal; the run files now name an error matrix ("Noise shared between wavelength bins").
+- The likelihood of the earlier runs is diagonal; the run files now name an error matrix ("Noise shared between wavelength bins").
 - NIRCam bin errors are partly shared across wavelength. The channel residuals of every NIRCam visit correlate
   across wavelength (mean r 0.18-0.41, neighbours 0.24-0.54; NIRSpec, SOSS and MIRI 0.01-0.04) and the white
   light scatter is 2.6-6.7 times the pipeline error: leftover 1/f noise along the dispersion direction, which no
@@ -2037,7 +2044,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   part. The diagonal errors understate the error of a NIRCam slope, by a factor of 1.2 to 2 in three separate
   estimates that disagree on F322W2, and that of a feature 5 bins wide by about 10-25 % [E]. A common-mode term on GJ 3470b
   F322W2 moves no depth (at most 3.9 ppm, 0.07 of an error) and shrinks the bin errors to 0.76 and 0.85 of ours [M, `notes.md` "Outside reviews: reductions"]. The term is not used;
-  the error matrix of the next fits takes its place (`notes.md` "Error matrix from the light-curve residuals").
+  the error matrix of the new fits takes its place (`notes.md` "Error matrix from the light-curve residuals").
 - A kept bin can be mostly masked: the static-flag and published masks remove columns inside a bin, and the 50 %
   coverage rule counts only the extracted spectrum's ends. The worst are WASP-107b SOSS near 1.10 um (91 % of its
   columns masked), WASP-39b SOSS near 2.54 um (80 %) and order 2 near 0.72 um (69-76 %); the depth is labelled at
@@ -2084,7 +2091,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots"). Its composition also depends on leaving its NIRISS spectrum out ("Changes and data left out"). GJ 3470b breaks the host, mass and temperature cuts.
   Every result is given with and without both.
 - HD 209458b's MIRI visit holds a partial transit, fitted with the planet's orbit held fixed; its mid-transit comes from our own full NIRCam transits of the planet.
-- WASP-96b's cloud slope pressed its prior limit of 6 in the finished fit: up to 12, the limit of the next fits, O/H moves by +0.29 and S/O by -0.25 sigma.
+- WASP-96b's cloud slope pressed its prior limit of 6 in the finished fit: up to 12, the limit of the new fits, O/H moves by +0.29 and S/O by -0.25 sigma.
 - The HD 189733b H2S band can shift by -20 ppm at typical spot coverage [E]. The paper names the planets whose
   papers never tested for unocculted spots ("Starspots").
 - A free offset per group absorbs a constant difference between modes only.

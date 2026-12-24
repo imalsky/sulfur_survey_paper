@@ -12,7 +12,7 @@ Item numbers are kept because other files cite them.
 ## Work
 
 25. **Correct or rerun every retrieval** (approved; `notes.md` "What the corrected code and spectra do to the runs"). All 15 are
-    fitted again on the spectra of the full rerun, submitted together once the GPU tests pass. Until then the finished runs are quoted with their corrections, which used the spectra before it.
+    being fitted again on the spectra of the full rerun, running since 2026-12-24. Until they finish the earlier runs are quoted with their corrections, which used the spectra before it.
     - The photolysis grid is settled: 0.1 nm to 360 nm, in every case file (vulcan-retrieval `notes.md` "Physics assumptions and
       limitations"). A correction of a run on the old grid is labelled so.
     - The UV cross sections stay at room temperature for every gas (decided; `methods.md` "Atmospheric model and retrieval").

@@ -6,7 +6,7 @@ main result is the sulfur-to-oxygen ratio (S/O).
 
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **The spectra are new, the fits are not.** Every visit was reduced again in December 2026 with the choices on this page. The finished atmospheric fits used the earlier spectra, and no fit has been run on the new ones yet.
+- **The spectra are new, the fits are not.** Every visit was reduced again in December 2026 with the choices on this page. The finished atmospheric fits used the earlier spectra. The fits of the new ones have been running since 2026-12-24 and have no results yet.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -59,7 +59,7 @@ spectrum changes. GJ 3470b is a stated exception (below). H2S alone does not cou
 
 - **WASP-107b** (0.104 MJ, 734 K, host 4425 K; 2.46-9.88 um) fails the spot rule at 5.2 sigma. Data: NIRSpec G395H (its NRS1 detector only),
   NIRCam F322W2 and F444W, MIRI LRS.
-  - **Its NIRISS spectrum is left out of the next fit** (decided). It is the one planet with a whole spectrum left out because the model cannot fit it. The star's
+  - **Its NIRISS spectrum is left out of the new fit** (decided). It is the one planet with a whole spectrum left out because the model cannot fit it. The star's
     surface is the likely cause, not proven, and our model has no term for it. The SO2 bands near 4 and 7-9 um stay in. The visit is still reduced, because it helps
     to set the orbit. The composition depends on this choice. [Detail](extensive_methods.md#changes-and-data-left-out).
 - **GJ 3470b** (0.044 MJ, 681 K, host 3600 K; 2.46-4.97 um) breaks the mass, temperature and star cuts. Data: NIRCam F322W2 and F444W.
@@ -175,7 +175,7 @@ tests, so C/O and O/H may be slightly off on cool hosts.
 
 ### Error bars and noise shared between bins
 
-The size of the errors is fitted for each light curve, and the atmospheric fit inflates them no further. Two things are new for the next fits (decided):
+The size of the errors is fitted for each light curve, and the atmospheric fit inflates them no further. Two things are new in the fits now running (decided):
 
 - **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as the finished fits do, makes slopes look too certain. Every new retrieval will
   use a published error matrix that describes the sharing (Holmberg & Madhusudhan 2023), measured from what is left of each light curve after its fit.
@@ -410,7 +410,7 @@ allowed before seeing the data). "x solar" means relative to the Sun.
 | Visible-to-infrared opacity ratio, log10 gamma | -3 to log10 2, uniform | Allows mild temperature inversions |
 | Internal temperature (Tint) | 100-700 K, uniform | The WASP-39b fit is flat below 250 K; top from Thorngren et al. 2019 |
 | Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
-| Power-law cloud, every planet | log10 kappa -7 to 1 at 3.5 um; slope 0-12 | Every planet has the same. The slope limit of 12 is for the next fits; the finished ones had 6, which WASP-96b presses against |
+| Power-law cloud, every planet | log10 kappa -7 to 1 at 3.5 um; slope 0-12 | Every planet has the same. The slope limit of 12 is for the new fits; the finished ones had 6, which WASP-96b presses against |
 | Mineral (Mie) cloud, fits with MIRI only | log10 mass fraction -11 to 0; log10 radius -3 to 1 (um); width 0.5 fixed | Added where a MIRI spectrum is fitted. The mineral is enstatite (MgSiO3) on all five planets |
 | Offset of each visit and detector | +-600 ppm | Measured JWST offsets reach 282-482 ppm |
 | Planet mass | Normal, at the most precise published value and its error | It sets the gravity |
@@ -440,7 +440,7 @@ Detail: [Stellar UV](extensive_methods.md#stellar-uv).
 - Typical spots move S/O by at most 0.1 sigma on nine planets and 0.16 on GJ 3470b. HD 189733b's C/O moves by -0.4 to +0.7 sigma.
 - No paper on the 13 planets that pass the cuts prefers spots, but 8 never tested for them.
 - **WASP-107b may need a spot term.** Its NIRISS paper prefers spots at 5.2 sigma, and finds about 40 times too much water without them
-  (Krishnamurthy et al. 2026). That spectrum is left out of our next fit, so the 5.2 sigma no longer rests on data we fit. The caveat stays, since the same star
+  (Krishnamurthy et al. 2026). That spectrum is left out of our new fit, so the 5.2 sigma no longer rests on data we fit. The caveat stays, since the same star
   is behind the other spectra.
 
 Detail: [Starspots](extensive_methods.md#starspots).
@@ -471,8 +471,9 @@ The numbers and sources behind each point are in [the same section of the long f
 - **Kzz is one number** for every height and gas. Circulation models give a Kzz that changes with height, temperature and gas.
 - **UV cross sections ignore temperature.** Hot tables would move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets. The shifts on WASP-39b,
   WASP-107b and HAT-P-1b are not known without a new fit.
-- **The network has few reactions that destroy HSO**, a minor sulfur gas, so it may hold sulfur that should be in SO2. In one WASP-39b test, adding the missing ones
-  raised SO2 by 11 % on average. We expect S/O to come out slightly high, by about 0.2 of its error on WASP-39b [E]; no fit has tested this.
+- **The network has few reactions that destroy HSO**, a minor sulfur gas, so it may hold sulfur that should be in SO2. In tests on single models, adding the missing ones
+  raised the mean SO2 by 11 % on WASP-39b and 4 % on HD 189733b, and did nothing on the hotter HD 209458b. The other 12 planets are untested. We expect S/O to come out slightly high,
+  by about 0.2 of its error on WASP-39b [E]; no fit has tested this.
 - **UV from similar stars** ignores stellar activity. WASP-107 is active, and GJ 3470b's stand-in star has a likely artefact (0.2 sigma in S/O).
 - **C/O above 1 is for the gas only**, since the model has no graphite. We report such a result as carbon-rich, never as a value (decided). Near C/O 1.2 about a quarter of
   the prior samples do not solve, so the prior is thinner there [M].
