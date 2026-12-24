@@ -9,7 +9,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 - The full rerun of the reductions, with every choice marked "next full rerun" below, has 32 of its 33 visits done (commit `d5ed2f0b`; code `5ef6a79f`, and `dae2318f` for HD 189733b); HD 189733b F322W2 is being refitted with
   longer chains (`extensive_methods.md`, the NIRCam "Steps" row). Unless an entry says otherwise, the spectra, comparisons and fits described in this file are from before it.
-  - 18 of the 32 visits pass every check, HD 189733b F444W, WASP-80b F444W and MIRI and WASP-107b MIRI now among them. Twelve fail a check for a known cause and are accepted (`accepted_comparisons.csv`): the ten the maintainer accepted because the cause is known and documented
+  - 18 of the 32 visits pass every check, HD 189733b F444W, WASP-80b F444W and MIRI and WASP-107b MIRI now among them. Twelve fail a check and are accepted (`accepted_comparisons.csv`): the ten the maintainer accepted because the cause is known and documented
     (GJ 3470b F322W2 and F444W, WASP-107b F322W2, NRS1 and SOSS, WASP-80b F322W2, WASP-166b NRS1, HAT-P-30b NRS2, HAT-P-12b SOSS, HD 209458b F322W2), WASP-39b MIRI, and HAT-P-12b MIRI, which passes against TEATRO ("MIRI pass-bar traces: WASP-80b and HAT-P-12b").
   - Not accepted on the new spectra, since the cause is not fully known: HAT-P-1b NRS2 (slope 4.4 scaled errors) and HD 209458b F444W (error ratio 0.58).
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the

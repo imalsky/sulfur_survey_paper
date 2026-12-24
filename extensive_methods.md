@@ -1292,7 +1292,7 @@ measured; the HAT-P-30b file has 10).
     taken out. Its rows say `known`, with the numbers and the record. One exception, decided by the maintainer: WASP-107b MIRI, where a dropped
     detector row explains the largest outlier (that the published spectrum uses the row is inferred) and a simulation of the measured drift explains
     the size of the rest, but the checks still fail by a little with the row put back (`notes.md` "MIRI sky light under the trace");
-  - "differs, accepted, cause open": accepted for another stated reason (row `open`): none on the full rerun;
+  - "differs, accepted, cause open": accepted for another stated reason (row `open`): HAT-P-12b MIRI, which passes against TEATRO;
   - "FAILS": all else. A row names the commit of the `compare.json` it accepts, so a rerun fails until it is accepted again.
 - A visit with no published spectrum is accepted when all three of these hold, after a literature search. Its
   result is marked "no published comparison".
