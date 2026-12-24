@@ -8,6 +8,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 ## Current state
 
 - The full rerun of the reductions started on 2026-12-23 (code `5ef6a79f`), with every choice marked "next full rerun" below. The test on WASP-39b's four visits passed (`trial_check.py`), and the other 29 visits are being fitted.
+  HD 189733b F444W was refused, one depth chain being too short, and is to be refitted with longer chains (`extensive_methods.md`, the NIRCam "Steps" row).
   Every spectrum, comparison and fit described in this file is from before it.
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
   sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
