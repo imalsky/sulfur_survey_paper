@@ -308,10 +308,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - MIRI, whose light curves have a Gaussian process: the slow noise is not counted twice, so the rule is the same [M, `miri/miri_gp.log`, five visits fitted with the process]. It is 0.26-0.57 of a depth's variance (median bin) and
     stays in each bin's own error, which the matrix does not touch. Its series are hardly shared between bins (mean correlation -0.01 to +0.08), and the matrix is the same with the process in or out of the residuals. The matrix is
     small on MIRI: slope errors grow by 1.02-1.04, against 1.00-1.07 with the slow noise given its own correlation.
-  - On the spectra of the full redo, all but HD 189733b F322W2 [M, `spectrum/*_correlation.csv`]: a, the part shared at any distance, is 0.03-0.16 on NIRCam and at most 0.03 elsewhere; b, the part shared by neighbours, is 0.07-0.30 on
-    NIRCam and at most 0.07 elsewhere (0.12 over one bin on WASP-96b SOSS order 2). In the 12 run files built on them, with the added errors on the diagonal, the slope error of a detector grows by 1.01-1.56 on NIRCam, 1.27-1.34 on SOSS
-    order 1, 1.01-1.06 on NIRSpec and 1.02-1.04 on MIRI. HAT-P-1b, HD 189733b and HD 209458b still have the files of the earlier spectra.
-  - The redo barely changes the spectra a fit reads [M, new minus old in those 12 planets' files, bins matched by wavelength]: the shape about a detector's median moves by at most 0.05 of its error on NIRSpec, 0.24 on NIRCam, 0.48 on SOSS
+  - On the spectra of the full redo [M, `spectrum/*_correlation.csv`]: a, the part shared at any distance, is 0.03-0.16 on NIRCam and at most 0.03 elsewhere; b, the part shared by neighbours, is 0.07-0.30 on
+    NIRCam and at most 0.07 elsewhere (0.12 over one bin on WASP-96b SOSS order 2). In the 15 run files built on them, with the added errors on the diagonal, the slope error of a detector grows by 1.01-1.56 on NIRCam, 1.27-1.34 on SOSS
+    order 1, 1.01-1.06 on NIRSpec and 1.02-1.04 on MIRI.
+  - The redo barely changes the spectra a fit reads [M, new minus old in 12 planets' files, without HAT-P-1b, HD 189733b and HD 209458b, bins matched by wavelength]: the shape about a detector's median moves by at most 0.05 of its error on NIRSpec, 0.24 on NIRCam, 0.48 on SOSS
     and 0.51 on MIRI (rms over the bins). The median itself, which the offsets take up, moves by at most 39 ppm, and by 80 ppm on HAT-P-12b MIRI. The errors of MIRI bins are 1.15-1.31 times the old ones, those of NIRCam 0.87-0.97.
 - **An automatic step search on the white-light residuals.** A jump over 10 "sigma" was added as a step. Injected
   jumps of 100-2500 ppm escaped and biased depths by +49 to +169 ppm, and by -207 ppm on WASP-96b, whose
