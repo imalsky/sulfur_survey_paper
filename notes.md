@@ -881,9 +881,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     5.3 % on the eleven finished runs [M, `spot_check.json`]. So it is not reportable as it stands. Cause: a cold start is too slow for these rows,
     and the run's own columns hold. The lost rows sit low in Kzz (median 1.3e7 cm2/s, 99 % below 3e7; the prior starts at 1e7). There, trace gases
     near the layer where photochemistry sets in keep the solver's step short, so a cold start uses up its steps before it is steady. Evidence [M,
-    `records/retrieval_method_checks/starts/hd209458b_end_check/`]: 12 lost rows were still not steady after two solves of 10,000 steps each
-    (`long_cold.log`), with ln L 3 to 31 below the run's own column in 11 of 12. Continued with the solver's absolute error floor raised to
-    1e4 cm-3, so that trace gases no longer set the step, all 12 came to within 0.32 in ln L of the run's own column (`own.log`). Started cold with
+    `records/retrieval_method_checks/starts/hd209458b_end_check/`]: 12 of the check's rows (5 lost, 4 certified away from the run's
+    value, 3 at it), started cold and solved for 20,000 steps with convergence limits at least ten times stricter, were still changing (`long_cold.log`), with ln L
+    3 to 31 below the run's own column in 11 of 12. Continued with the solver's absolute error floor raised to 1e4 cm-3, so that trace gases no
+    longer set the step, all 12 came to within 0.32 in ln L of the run's own column (`own.log`). Started cold with
     that floor, all 24 rows tried certified, 16 lost ones among them (`cold_atol.log`). Open: whether the check's second solve should use that floor
     (the maintainer decides).
   - A certified cold row can also stop too early: 29 of the 1064 rows certified by the check's first solve and 36 of the 133 certified by its second are more
