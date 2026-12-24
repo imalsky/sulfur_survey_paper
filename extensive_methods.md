@@ -39,8 +39,8 @@
 - The host is hotter than 4000 K, because M dwarfs have a different UV field and stronger spots.
 - The planet has a public JWST NIRSpec or NIRCam transit over 3.9-4.6 um.
   - Only transits of the named planet count. Eclipses and transits of other planets in the system do not.
-  - The 4 um transit has a paper by its own team. Data that nobody has published are not used ("Data possible by
-    email").
+  - The 4 um transit has a paper by its own team. Data that nobody has published are not used
+    ("Unpublished data, not used").
 - The planet's own paper does not find strong starspot contamination ("Starspots").
 - The planet needs no H- opacity, which the model does not have. WASP-17b is left out because its paper detects H-, and the 2000 K
   ceiling removes the planets where thermal dissociation matters.
@@ -173,7 +173,7 @@
   | TOI-1130b | the cuts | not tested | 3.6 sigma in 50-pixel (0.03 um) bins, a width chosen from the noise of NRS1; over 3 sigma in all their free retrievals, but none uses other bins (Barat et al. 2026) |
 
   TOI-1130b passes every cut, so it does not need the rule. GJ 3470b is in by the rule alone. Open: it stays in for now, its published
-  spectrum is to be fitted at two bin widths after the full rerun of the reductions, and the maintainer then decides.
+  spectrum is being fitted with and without SO2 at two bin widths, and the maintainer then decides.
 - V1298 Tau b is out ("Planets left out").
 - WASP-107b: SO2 at 9 sigma in MIRI LRS (Dyrek et al. 2024), also in Welbanks et al. 2024 and Sing et al. 2024.
   It fails the spot rule at 5.2 sigma and may need a spot term, which our fit does not have ("Starspots"). Visits used: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W 1185/9,
@@ -268,7 +268,7 @@
   HAT-P-30b, NGTS-2b and HAT-P-1b.
 - The reductions' start values (ephemeris, orbit, host) of every sample planet, the two sulfur-rule planets
   included, are in `records/planet_parameters/reduction_params.csv`.
-- The visits of every mode, the two sulfur-rule planets included, are listed with their transit test, reference
+- The NIRCam, MIRI and SOSS visits, and every visit of the two sulfur-rule planets, are listed with their transit test, reference
   file, trims, tilt and spot settings in `records/planet_selection/visit_plan/visits.csv`.
 - Hubble spectra are left out (decided by the maintainer). Adding the WFC3 spectra of Tsiaras et al. 2018 to the six planets without NIRISS data that have one is
   expected to change the widths of O/H, C/O and S/O by x0.88 to x1.08 (WASP-80b: C/O x0.73, S/O x0.80) [M, simulated data]. Record: `notes.md` "Adding the Hubble WFC3
@@ -380,13 +380,13 @@
     3900 K) is modelled with a PHOENIX spectrum and dilutes up to about 100 ppm over a wide range. Both are
     subtracted from every integration's spectrum as a function of wavelength: no single dilution factor, and
     Zenodo 17065171 holds only the corrected light curves. Our SOSS reduction masks the zeroth order (columns
-    783-797, 2.0437-2.0584 um; "Published masks" in "Reduction settings and their sources") and does not yet correct the
-    first-order field star (the next full rerun does, "Neighbouring stars on SOSS" below), while the pass-bar reference is corrected for both. The subtraction cannot be repeated exactly
+    783-797, 2.0437-2.0584 um; "Published masks" in "Reduction settings and their sources") and subtracts the
+    first-order field star ("Neighbouring stars on SOSS" below), while the pass-bar reference is corrected for both. The subtraction cannot be repeated exactly
     from published information, though the star's place and stellar model are given (`notes.md` "Light of neighbouring stars on the SOSS trace"): exoTEDRF has no such step (2.0.0, 2.5.0, GitHub main), Zenodo 17065171 holds only the
     corrected spectra (`WASP-96_box_spectra_fullres_contamcorr.fits`), and neither paper gives the order-0 column range
     and flux or the contaminant's extraction box, PHOENIX normalisation and smoothing. Wang et al. 2026 (sec. 2) repeat
-    the correction on the images (order 0 over about 11 columns, order-1 contaminant mainly 1.3-1.5 um). The
-    first-order field star left in [E, from the papers' numbers on the reference grid]: up to about 100 ppm, at most
+    the correction on the images (order 0 over about 11 columns, order-1 contaminant mainly 1.3-1.5 um). Before
+    the full rerun the first-order field star was left in [E, from the papers' numbers on the reference grid]: up to about 100 ppm, at most
     0.75 of the median error, over 1.27-1.75 um (95 of 361 order-1 bins; range read from Radica et al. 2023 Fig. C3).
     The mask leaves the two R=300 reference bins 2.0452-2.0589 um without a fit; the pass bar excludes them
     (`pass_bar_excluded_um`, Radica et al. 2023 sec. 2.2.4) (decided).
@@ -489,17 +489,17 @@
     record's (exoTEDRF 2.0.0, jwst 1.12.5; Heinke et al. 2026, Zenodo 19356398) for every SOSS visit, so that
     no step between that version and a newer one is unmeasured. Build:
     `records/reduction_checks/baseline_soss/env_baseline/build.sh`.
-  - Decided for the next full rerun, not in the spectra in use: every MIRI visit cuts the first 30 min and fits a line and one exponential ramp, HD 209458b
-    included [`notes.md` "MIRI: one settling rule"]. Until then the rule below holds.
+  - Every MIRI visit cuts the first 30 min and fits a line and one exponential ramp, HD 209458b
+    included [`notes.md` "MIRI: one settling rule"]. The per-visit trims below are those of the spectra before the full rerun.
   - The start trim is an elapsed time. NIRCam: 30 min for both filters and no end trim (the baseline gives
     29 min and 42 min and an end trim; cadence runs from 2 s to 81 s over the eleven visits) [I]. MIRI settles for up to about an hour after the exposure
-    starts, by a different amount on each visit. It trims 144 s,
+    starts, by a different amount on each visit. Before the full rerun it trimmed 144 s,
     the baseline's 9 integrations, which is 9, 114, 6, 31 and 23 integrations on WASP-39b, HD 209458b, HAT-P-12b,
     WASP-80b and WASP-107b [M for WASP-39b, HAT-P-12b and WASP-80b, from their Stage 4 time arrays; I for the
     other two, from the cadences in `records/planet_selection/visit_plan/visits.csv`]. The 9 is the
     record's Stage 5 file (`manual_clip [[None,9]]`, Zenodo 10055845); the paper's text says it trimmed the
     first 10 [M, `records/planet_papers/pdf/powell.txt`]. A MIRI visit whose compared reduction trimmed more
-    takes that trim, its record's Stage 5 file over its text (listed in `targets.toml` with its source; never chosen from our data):
+    took that trim, its record's Stage 5 file over its text (never chosen from our data):
     - WASP-107b 1630 s: the 250 integrations of Dyrek et al. 2024 Methods 1.2 (Welbanks et al. 2024 trim 800,
       CASCADe 744, TEATRO 1.4 h) [M, `records/planet_papers/pdf/dyrek.txt` lines 1152-1155; `notes.md` "MIRI
       start trim: WASP-107b"].
@@ -528,18 +528,18 @@
       the first file only, a step of -25 ppm here. `bg_row_by_row False` is written in every Stage 3 file.
   - MIRI acceptance: the four checks of "Accepting a spectrum", as for every mode, read from 5 to 10 um;
     `compare.py` applies them to every compared detector and a failure stops the visit. Against the record of
-    Powell et al. 2024 WASP-39b fails two of them since the sky under the trace is subtracted: median 0.642 sigma, 0 % beyond
-    2 sigma, error ratio 0.82, slope 4.6 of its scaled error [M, `data/inhouse_reductions/WASP-39b_MIRI_LRS/compare.json`]. With the
-    predicted sky added to the published depths all four pass, and the maintainer accepted it (`accepted_comparisons.csv`). For scale, from 5 to
+    Powell et al. 2024 WASP-39b fails two of them since the sky under the trace is subtracted: median 0.567 sigma, 0 % beyond
+    2 sigma, error ratio 1.00, slope 4.7 of its scaled error [M, `data/inhouse_reductions/WASP-39b_MIRI_LRS/compare.json`]. With the
+    predicted sky added to the published depths all four pass [M, tested on our spectrum before the full rerun, not repeated on the new one], and the maintainer accepted it (`accepted_comparisons.csv`). For scale, from 5 to
     10 um the published WASP-39b reductions differ pairwise by a median of 0.46 (Eureka!, SPARTA), 0.59 (Eureka!,
     Tiberius) and 0.48 sigma (SPARTA, Tiberius), and the four published HD 209458b spectra by 0.26 to 0.57 [I, an
     outside review of the draft recipe]. Its published-grid bins at 5.5-6.2 um read 0.3 to 0.7 of an error below
     the published Eureka! spectrum: that is the record's free limb darkening against the survey's fixed values
-    (`notes.md` "MIRI pilot").
-  - Decided for the next full rerun, not in the spectra in use: every MIRI visit takes two linear terms, trace position and width, prior N(0, 0.1) each as in the
-    WASP-80b files. 9 of 14 MIRI LRS transit papers use them; depths move by 3-7 ppm rms on the five visits [M, `notes.md` "MIRI: one settling rule"]. Until then:
-  - MIRI decorrelation against trace position and width: none, for every MIRI visit. The baseline and 15
-    of 16 public MIRI files use it and the NIRSpec recipe has none; the run on WASP-39b decided it. Without
+    [M, `notes.md` "MIRI pilot"].
+  - Every MIRI visit takes two linear terms, trace position and width, prior N(0, 0.1) each as in the
+    WASP-80b files. 9 of 14 MIRI LRS transit papers use them; depths move by 3-7 ppm rms on the five visits [M, `notes.md` "MIRI: one settling rule"].
+  - The spectra before the full rerun had no such terms. The baseline and 15
+    of 16 public MIRI files use them and the NIRSpec recipe has none; a run on WASP-39b had decided it. Without
     the terms the 5-10 um depths move by 7 ppm rms (at most 0.08 sigma), and BIC prefers the fit without
     them in white light (by 7.5) and in 25 of 28 channels, none the other way [M, `notes.md` "MIRI pilot"].
   - MIRI Stage 3 gain: the gain file the jwst pipeline itself used, named in the Stage 3 file. Eureka! 1.4
@@ -556,7 +556,7 @@
     100 integrations, where jwst would fall back to two-point. Threshold 6 against 7 is 7 ppm rms [M,
     `notes.md` "MIRI pilot"; an outside review agrees, "Outside reviews" "MIRI pilot: jump step, first
     group and the blue bins"].
-  - MIRI groups: decided for the next full rerun, the first and the last are dropped; the spectra in use keep the first, as the baseline does. Dropping the first as
+  - MIRI groups: the first and the last are dropped. The spectra before the full rerun kept the first, as the baseline does. Dropping the first as
     well moves the 5-10 um depths by +42 ppm in the mean and 63 ppm rms under two-point; under clipping it
     is measured on WASP-39b: +10.7 ppm in the mean, 28.6 ppm rms, at most 67 ppm (0.35 errors), and the
     spectrum still passes the bar (median 0.497). A rerun of the production recipe from raw data is
@@ -615,7 +615,7 @@
       a 3 sigma clip in a 5-point box; dynesty with 2000 live points; the orbit fixed; both limb-darkening
       coefficients free; trace position and width terms; Eureka! v0.10 [M,
       `notes.md` "Published records on disk"].
-    - With the survey's limb darkening the offset is +28.7 ppm and the slope +23.1 +- 3.9 ppm/um (6000-step refit),
+    - With the survey's limb darkening the offset is +30.7 ppm and the slope +23.5 +- 3.9 ppm/um (6.1 scaled errors),
       which fails the slope check; the visit is used on its assigned slope (`notes.md` "Refit with the MPS-ATLAS
       limb darkening"). The split below was measured with the earlier model (Stagger at the nearest node).
     - Ours passed the three checks on single bins, with a constant offset of +35.8 ppm. About 29 ppm of it
@@ -654,8 +654,8 @@
   lists the source of each setting.
 - **Choices that are ours.** No paper is behind these:
 
-  1. the ramp on HAT-P-12b MIRI, whose paper gives no answer, taken from Wu et al.'s uniform reanalysis of that
-     visit (ExoEcho III, its public Stage 5 file);
+  1. one ramp rule for all five MIRI visits, taken from Triantafillides et al. 2026 (WASP-80b); a paper on the visit itself
+     fits an exponential on four of the five;
   2. two screens that stop a visit with an unlisted step (trace width over 8, white-light residual over 7);
      locating an event from the trace width has a paper (Alderson et al. 2023, "Tilt events"), stopping a visit
      on it has none;
@@ -849,10 +849,10 @@ measured; the HAT-P-30b file has 10).
 
 - Each detector's white light curve is fitted alone for the mid-transit time, a/R*, inclination, Rp/R*, baseline
   and error multiplier.
-  - The spectral fits of that detector then hold its mid-transit time, a/R* and inclination fixed.
+  - The spectral fits of that detector then hold its mid-transit time fixed, and the planet's shared a/R* and inclination (below).
   - The white-light fit is Eureka!'s own (`white_fixed`).
-  - Decided for the next full rerun, not in the spectra in use: one a/R* and one inclination per planet, from one fit to the white light curves of all
-    its visits and modes, MIRI included (`planet_orbit.py`, run after `white_fit.py` on every visit and before the spectral fits). Until then the fits above hold.
+  - One a/R* and one inclination per planet (decided), from one fit to the white light curves of all
+    its visits and modes, MIRI included (`planet_orbit.py`, run after `white_fit.py` on every visit and before the spectral fits). The spectral fits hold these; each detector's own fit is kept beside them in `orbit.json`.
     - Each detector keeps its own radius, limb darkening (fixed, as now), baseline, ramp and error multiplier, and its own mid-transit time, because the time stamps of
       the two NIRSpec detectors differ by up to 9.3 s [M, `notes.md` "One orbit shared by the two detectors"].
     - A curve's weight is 1/(sigma s beta)^2, with s its fitted error multiplier and beta its ratio of binned to white scatter over 2 to 30 minutes, at least 1. The baseline is solved exactly and the ramp rate held at the detector's own fit. Its terms add up, where Eureka! multiplies the line and the ramp: the product left out is at most 1.4 ppm of the flux (HAT-P-12b MIRI), under 0.4 elsewhere [M]. NIRISS order 2 uses the orbit
@@ -865,8 +865,8 @@ measured; the HAT-P-30b file has 10).
   - The HAT-P-30b paper tested a joint fit. Its spectra moved by 32 ppm on NRS1 and 26 ppm on NRS2 with no
     change of shape, and the free offset per group absorbs such a shift
     [I, `extensive_methods.md` "Reduction settings and their sources", `notes.md` "Outside reviews"].
-- Each visit is fitted alone in the spectra in use, including those of the planets with several visits (WASP-39b, HD 189733b,
-  HD 209458b, WASP-80b); the next full rerun fits them together (above). Published practice:
+- The visits of a planet with several share that orbit (WASP-39b, HD 189733b, HD 209458b, WASP-80b and others); before the full rerun
+  each visit was fitted alone. Published practice:
   - The public control files fit each visit alone. In 10 of 12 NIRCam papers the visits share one orbit [P].
   - The Kepler-12b paper fits its two visits jointly, and Carter, May et al. 2024 fit seven light curves
     jointly.
@@ -921,9 +921,9 @@ measured; the HAT-P-30b file has 10).
 ### Light curves
 
 - The baseline is a line in time. An exponential ramp (Eureka! `expramp`, 1 + r0 exp(-r1 t)) is added only on a
-  visit whose paper fits one, listed per visit in `targets.toml` (`ramp`, `ramp_source`), as tilt events are. It is
+  visit whose paper fits one, listed in `targets.toml` (`ramp`, `ramp_source`), as tilt events are. It is
   never chosen from our data: a BIC choice proved fragile in three test rounds (`notes.md` "Reduction checks:
-  results", the ramp entry). From the next full rerun every MIRI visit has one ("Where a setting comes from").
+  results", the ramp entry). Every MIRI visit has one, by one rule for the mode ("Where a setting comes from").
   - NIRCam keeps this rule (decided): 9 of 12 NIRCam papers fit no ramp, HD 189733b needs one in both filters (BIC better by 99 and 35), and a ramp
     on every visit fits six of the other nine worse and widens errors by up to 1.35 times [M]. Record: `notes.md` "One exponential ramp on every NIRCam visit".
   - The paper of each visit, read for this (`records/planet_selection/ramp_by_paper/ramp_by_paper.csv`), states
@@ -936,9 +936,9 @@ measured; the HAT-P-30b file has 10).
     (Alderson et al. 2023, WASP-39b G395H, fitting pipeline 6), so a free time scale per channel is the practice
     of the compared reductions, not of every one.
   - The three visits with no stated answer: HAT-P-1b takes no ramp (the paper's other reductions fit none);
-    WASP-107b G395H takes none (the paper's TEATRO reduction fits none); HAT-P-12b MIRI takes one: Heinke et al. leave
+    WASP-107b G395H takes none (the paper's TEATRO reduction fits none); HAT-P-12b MIRI takes one by the MIRI rule: Heinke et al. leave
     the MIRI fit to another paper, and Wu et al.'s uniform reanalysis of this visit fits an exponential ramp
-    (`records/planet_selection/ramp_by_paper/`; a choice that is ours, "Where a setting comes from").
+    (`records/planet_selection/ramp_by_paper/`).
   - Where it is fitted, r0 and r1 are free in the white light and in every channel; the channels start r1 at the
     white-light median. r1 is uniform over 5-100 per day, the prior of Powell et al. 2024's WASP-39b MIRI fit file
     (Zenodo 10055845, `S5_wasp39b_transit_lrs_fitpar.epf`), the compared paper. Its upper end, 100, is also the
@@ -952,12 +952,12 @@ measured; the HAT-P-30b file has 10).
   - Every published BOWIE-ALIGN fit file in hand has the same multiplier free [M].
 - The fits of the current driver use emcee with 50 walkers, 6000 steps and 2000 burn-in steps, for the
   white-light and the channel fits [M, `code/reduction_pipeline/targets.toml`]; every visit
-  in the fit has them, and the fits that stopped under the floor have more steps (`nsteps` there).
+  in the fit has them, except MIRI (16000 steps in the channels, 36000 in white light) and the fits that stopped under the floor, which have more (`nsteps` there).
   - This is twice the length the HAT-P-30b paper states for its white-light fit. Using it for the channels is our
     choice ("Published control files", decision 3).
   - The WASP-15b baseline files have 50 walkers, 1000 steps and 500 burn-in.
   - The published files use 50 x 1000, 40 x 2500 and 450 x 20000, so our length is inside the range in use.
-  - The kept gated chain is 22-92 autocorrelation times long in the white-light fits and at least 20.6 in the
+  - The kept gated chain is 24-127 autocorrelation times long in the white-light fits and at least 25 in the
     channels [M, each `orbit.json` and `compare.json`]. emcee advises 50 for a trusted estimate.
   - At this length a white-light median carries sampling noise of about 0.05 sigma [E].
   - The driver refuses a fit whose Rp/R* chain, or in white light whose Rp/R*, t0, a/R* or inclination chain, is
@@ -1189,7 +1189,7 @@ measured; the HAT-P-30b file has 10).
   - The paper gives no integration and no time system. 217 is the integration nearest 60546.56 BMJD_TDB, the time
     exoTEDRF writes; it would be 240 in UTC. The MAST order-1 white light shows no clear step within 0.01 d
     (largest score 3.1) [M, `records/reduction_checks/TOI-1130b_checks/soss_kink.log`]. In our own fits
-    the step is +123 ppm (order 1) and +110 ppm (order 2), and the largest step left scores 6.2 and 4.6, under the
+    the step is +123 ppm (order 1) and +112 ppm (order 2), and the largest step left scores 6.1 and 4.6, under the
     limit of 7 [M, `orbit.json`]. The choice of integration is not tested further.
 - WASP-96b SOSS 2734/2 has no step. Radica et al. 2023 see a tilt event about integration 200 in the trace width
   but no discontinuity in their 25-pixel box, and a jump term is disfavoured (Delta ln Z 9.2); Radica et al. 2026
@@ -1202,7 +1202,7 @@ measured; the HAT-P-30b file has 10).
 - Two screens stop a visit that has a step nobody listed. Neither fits anything
   [M, `code/reduction_pipeline/white_fit.py`].
   - The trace-width screen has a limit of 8. The WASP-39b event scores 11.6 on NRS1 but only 3.5 on NRS2. The
-    largest score on a visit with no reported event is 5.7 on G395 (WASP-166b) and 7.1 on the other modes (WASP-107b
+    largest score on a visit with no reported event is 5.7 on G395 (WASP-166b) and 7.5 on the other modes (HD 189733b
     F444W) [M, each `orbit.json` `tilt_screen`]. The width alone therefore cannot clear a visit.
   - The white-light residual screen has a limit of 7 (decided; it was 10). The WASP-39b event scored 36.8 and 22.7
     with the step left out of the model (measured with one integration removed). With the step fitted, the largest
@@ -1212,7 +1212,7 @@ measured; the HAT-P-30b file has 10).
   - A step the screen stops on, once inspected and shown to be no tilt event, is kept as the compared reduction
     kept it: `screen_cleared` in `targets.toml` lists its time, the largest score allowed and the source, and the
     screen passes only a step within its 15-integration window of that time. Used once: WASP-107b SOSS, a
-    -200 ppm dip at second contact (7.7 against 7), which Krishnamurthy et al. 2026 keep and do not fit
+    -200 ppm dip at second contact (7.5 against 7), which Krishnamurthy et al. 2026 keep and do not fit
     (`notes.md` "SOSS white-light screen: WASP-107b").
   - The field's method, which this follows: a tilt event is found by looking at the white light curve and the
     trace position and width, and a step is fitted only where one shows (Alderson et al. 2023 search a running
@@ -1282,16 +1282,14 @@ measured; the HAT-P-30b file has 10).
   - The cause is found with a test that reproduces the difference or shows which reduction is wrong.
   - The maintainer then decides which spectrum the planet uses.
   - A visit that fails only the slope check, with its slope assigned by tests to stated choices, is used
-    (decided): WASP-166b (+23.1 +- 3.9 ppm/um: 15.6 the published limb darkening and its estimator, 6.8 three
-    small choices) and HAT-P-30b NRS2 (-35.8 +- 8.7 ppm/um: -28.7 predicted from the stellar model, MPS-ATLAS
+    (decided): WASP-166b (+23.5 +- 3.9 ppm/um, +23.1 when it was traced: 15.6 the published limb darkening and its estimator, 6.8 three
+    small choices) and HAT-P-30b NRS2 (-36.3 +- 8.6 ppm/um: -28.7 predicted from the stellar model, MPS-ATLAS
     against the published Stagger) [M, `notes.md` "Refit with the MPS-ATLAS limb darkening"].
 - Each visit has one of four statuses, which `code/retrieval_spec_builder/comparison_status.py` prints from `compare.json` and
   `data/inhouse_reductions/accepted_comparisons.csv` (decided). The four checks and their limits are the same for all:
   - "passes";
   - "differs, known explanation": the maintainer accepted it, and a test shows that every failed check passes once the stated cause is
-    taken out. Its rows say `known`, with the numbers and the record. One exception, decided by the maintainer: WASP-107b MIRI, where a dropped
-    detector row explains the largest outlier (that the published spectrum uses the row is inferred) and a simulation of the measured drift explains
-    the size of the rest, but the checks still fail by a little with the row put back (`notes.md` "MIRI sky light under the trace");
+    taken out. Its rows say `known`, with the numbers and the record. Most of these tests were run on the light curves before the full rerun; each row says so;
   - "differs, accepted, cause open": accepted for another stated reason (row `open`): HAT-P-12b MIRI, which passes against TEATRO;
   - "FAILS": all else. A row names the commit of the `compare.json` it accepts, so a rerun fails until it is accepted again.
 - A visit with no published spectrum is accepted when all three of these hold, after a literature search. Its
@@ -1313,7 +1311,7 @@ Left out of every fit:
 - WASP-107b NIRISS SOSS, from the next fit on (below; decided).
 - The NIRISS bin near 1.083 um, which holds a line of helium escaping from the planet ("Building the fit input").
 
-The entries below are reduction changes that were tested or proposed and are not in the survey spectra. Open means the test is not finished.
+The entries below are changes that were tested or proposed. Each says whether it is in the spectra. "Earlier spectra" are those before the full rerun, which every finished fit used. Open means the test is not finished.
 
 - **WASP-107b G395H NRS2.** Its slope against Sing et al. 2024 is +82 ppm/um (4.5 scaled errors). No choice their paper
   states explains it; free limb darkening in every bin removes it. It returns to the fit only with a shown cause. NRS1 of the same visit is
@@ -1344,24 +1342,23 @@ The entries below are reduction changes that were tested or proposed and are not
   from the planet. In an R = 100 bin this is 3 to 27 ppm of independent error that the quoted errors lack (medians 4 on GJ 3470b to 21 on
   WASP-80b F322W2). Alone it moves HD 189733b's abundances by at most 0.18 sigma and widens them by 13-23 %. Record: `notes.md` "NIRCam depth errors of single detector columns".
   Adopted: the next fits use it; the runs so far lack it.
-- **Row-by-row 1/f noise on NIRCam.** The spectra in use have no such step. On HD 189733b F444W a row median lowers
+- **Row-by-row 1/f noise on NIRCam.** In the spectra since the full rerun; the earlier ones have no such step. On HD 189733b F444W a row median lowers
   the bootstrap error of the offset from 26 to 22 ppm, of the slope from 34 to 31 ppm/um and of the SO2 band from 18 to 16
   ppm, and leaves that of the CO2 band at 10 ppm [M]; on HD 209458b F444W the slope error falls from 32 to 26 ppm/um. That is quoted as 9-17 % on the two visits. It takes no transit
-  signal on either; Eureka!'s own version failed the injection test. Decided: no visit is reduced again for it now, and
-  all 11 are before the fits of the next full rerun. The driver does it by default (`nircam_rows.py`, `stage3_revision` 2), and the
+  signal on either; Eureka!'s own version failed the injection test. The driver does it by default (`nircam_rows.py`, `stage3_revision` 2), and the
   spec builder stops a full rerun that lacks it ("Building the fit input"; `notes.md` "NIRCam row-by-row 1/f subtraction").
-- **SOSS background, two scales.** The spectra in use scale the background model once per visit, before its step in brightness. Decided for the next full rerun: one scale on each side of the step, at the group and the
+- **SOSS background, two scales.** The earlier spectra scale the background model once per visit, before its step in brightness. Since the full rerun: one scale on each side of the step, at the group and the
   integration level (exoTEDRF 2.0.0 `BackgroundStep: differential: True`, its default boxes: columns 350-550, rows 230-250, and columns 715-750, rows 235-250), as 14 of the 21 SUBSTRIP256 papers that state a method do. WASP-166b
   (SUBSTRIP96) keeps one scale: starlight fills the area past the step, and exoTEDRF refuses two there. It changes no bin by more than 0.33 of its error on the two visits run both ways. Record: `notes.md` "Two background scales on NIRISS SOSS".
-- **Neighbouring stars on SOSS.** A star whose dispersed trace falls in the extraction box adds light that makes the transit look shallower. Decided for the next full rerun, one rule for every
+- **Neighbouring stars on SOSS.** A star whose dispersed trace falls in the extraction box adds light that makes the transit look shallower. In the spectra since the full rerun, by one rule for every
   visit: each Gaia DR3 star that can reach the box is modelled as the target's own trace, moved and scaled by a PHOENIX flux ratio (after Holmberg & Madhusudhan 2023, arXiv:2306.04676), its place and
   brightness are fitted in the deep frame, and its light is subtracted, before the 1/f step, where it could move any fitted parameter by more than 0.25 sigma. That is WASP-39b (up to about 200 ppm) and WASP-96b (up to about 105 ppm). TOI-1130b's stars
   move no parameter by more than 0.08 sigma, and those of WASP-166b, WASP-107b and HAT-P-12b change no bin by more than 4 ppm, so they are left. Code: `soss_field_stars.py`; settings: `field_stars` below. Record: `notes.md` "Light of neighbouring stars on the SOSS trace".
 - **Wider MIRI errors.** Single detector rows drift slowly and the light-curve fit absorbs the drift, so the quoted bin
   errors are too small by about 1.1 (HAT-P-12b), 1.2 (HD 209458b and WASP-39b), 1.7-1.8 (WASP-80b) and 1.7-1.8 (WASP-107b)
   [M, ramp rate free, two codes], more below 7.5 um than above. One published Gaussian process setup for all five visits
-  brings them to 0.8-1.1 when averaged over small shifts of the bin edges [M]. Decided for the next full rerun, with the same settings on all five: a Matern-3/2 process on time in
-  each light curve, ln variance -22 to -8 and ln length in days -8 to 0 (Triantafillides et al. 2026, Zenodo 25105532). About 5 of 14 MIRI LRS transit papers use a process. The spectra in use lack it. Record: `notes.md` "MIRI neighbour rows of the static-flag rule".
+  brings them to 0.8-1.1 when averaged over small shifts of the bin edges [M]. In the spectra since the full rerun, with the same settings on all five: a Matern-3/2 process on time in
+  each light curve, ln variance -22 to -8 and ln length in days -8 to 0 (Triantafillides et al. 2026, Zenodo 25105532). About 5 of 14 MIRI LRS transit papers use a process. The earlier spectra lack it, and the factors above are theirs. Record: `notes.md` "MIRI neighbour rows of the static-flag rule".
 - **Sky light under the MIRI trace.** The sky under the trace is about 1 % brighter than in the side columns, so the
   depths are too small: by 40 ppm at 5-6 um to 279 at 9-10 um on WASP-39b, up to 164 on HAT-P-12b, 51 on WASP-107b and
   39 on WASP-80b; on HD 209458b they are 9 to 26 too large (predictions of the adopted fit) [M]. The correction ("Errors added to the
@@ -1372,11 +1369,11 @@ The entries below are reduction changes that were tested or proposed and are not
   and no shift above 1 sigma. Record: `notes.md` "What the corrected code and spectra do to the runs".
 - **SOSS wavelengths.** The wavelength correction had the wrong sign in the first SOSS spectra ("Reduction settings and their sources"). The spectra are
   corrected; finished fits are corrected by the same reweighting as for the gas overlap.
-- **MIRI: first and last groups, RSCD step, extraction window and 390 Hz signal.** Decided for the next full rerun: the first and last groups are dropped, the RSCD step is off,
-  the half-width stays 5 rows, no outlier cleaning is added, and a spot crossing is masked only where the visit's paper reports one. The spectra in use keep the first group.
+- **MIRI: first and last groups, RSCD step, extraction window and 390 Hz signal.** In the spectra since the full rerun: the first and last groups are dropped, the RSCD step is off,
+  the half-width stays 5 rows, no outlier cleaning is added, and a spot crossing is masked only where the visit's paper reports one. The earlier spectra keep the first group.
   - Why the first group is dropped: 14 of 15 MIRI transit papers drop it (Bouwman et al. 2023 keep it), the first groups after a reset do not rise in a straight line, and Welbanks et al. 2024 and Chubb et al. 2026 got
     their best fits without the first and last. The STScI and Eureka! defaults keep it, so this is a deliberate choice. Cost: errors 16 % larger on HD 209458b, 4 % or less on the others [M].
-  - The 390 Hz signal is removed at the next full rerun (decided), by jwst's `emicorr` step with its `joint` algorithm, which STScI's settings for MIRI time series also run; the spectra in use keep it. Eureka!'s own `remove_390hz` does the same job
+  - The 390 Hz signal is removed (decided), by jwst's `emicorr` step with its `joint` algorithm, which STScI's settings for MIRI time series also run; the earlier spectra keep it. Eureka!'s own `remove_390hz` does the same job
     and stays off, since only one of the two may run. 7 of 14 papers remove the signal, most of them with `emicorr`; of those that say, only Bouwman et al. 2023 leave it. It changes the depth of a 0.5 um band by 3 ppm at most on all five visits [M, `records/reduction_checks/miri_settling/emi_step.log`]. Record: `notes.md` "MIRI: one settling rule, trace terms and extraction width".
 - **NIRSpec NRS1 depth and the readings used.** Settled by test: all groups are kept and nothing is corrected. The first half of the groups gives deeper NRS1 transits than the second, by 168 +- 14 ppm (0.8 %)
   on WASP-107b (groups 1-10 against 11-20) and 101 +- 18 ppm (0.7 %) on HAT-P-1b; all groups together lie halfway on WASP-107b. NRS2 has no mean difference on either planet, but a tilt [M]. The cause is not proven [I], no paper found
@@ -1397,11 +1394,11 @@ The entries below are reduction changes that were tested or proposed and are not
 
 Two errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
 `<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
-a planet that lacks it. Decided for all 11 NIRCam and all five MIRI visits. The run files have both, except
-HAT-P-12b's, which is built again once its MIRI comparison is accepted. Of the runs so far, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
+a planet that lacks it. Decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
+both where they apply; those of HD 189733b, HAT-P-1b and HD 209458b still hold the spectra before the full rerun. Of the runs so far, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
-  out"). A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
+  out"), measured on the spectra before the row-by-row noise step and not measured again since. A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
 - **MIRI sky** (`miri_sky.py`, subtracted in Stage 3; `stage3_revision` 3). Per pixel, the sky under the trace over the mean of the two side
   regions, less 1, is measured on 26 blank-sky exposures (`data/miri_blank_skies/`), reduced with the visits' own Stage 1 settings. A line in 1/groups through the blanks within a factor 2 of
   the visit's groups gives the excess at its own ramp length, and that times each integration's background is subtracted.
@@ -1431,7 +1428,7 @@ HAT-P-12b's, which is built again once its MIRI comparison is accepted. Of the r
 - An in-house spectrum enters a case only when its `compare.json` lists it as a science file, records a passed
   comparison (or each failed check has a row of `data/inhouse_reductions/accepted_comparisons.csv` naming the commit of
   that same `compare.json`), and records the reduction driver's current Stage 1-3 revision, or an older one the mode still
-  holds in use (`held_stage3_revisions` in `targets.toml`: NIRCam 1). If not, the case is refused
+  holds in use (`held_stage3_revisions` in `targets.toml`: NIRCam 1, SOSS 2, MIRI 3, those of the spectra before the full rerun). If not, the case is refused
   by name, none of its files is written, and the builder exits non-zero.
 - Building every case sets up a full rerun of the survey. It stops before writing anything, and names the visits, when a
   spectrum is not at its mode's current revision. Cases built by name may use the held ones.
@@ -1470,18 +1467,16 @@ HAT-P-12b's, which is built again once its MIRI comparison is accepted. Of the r
   are accepted: seven pass the bar, and WASP-166b (G395M) and HAT-P-30b NRS2 fail only the slope check, each slope
   assigned to stated choices and accepted (`data/inhouse_reductions/accepted_comparisons.csv`). WASP-94Ab, out
   of the sample, stopped at the chain floor [M, each `data/inhouse_reductions/<Planet>/compare.json`].
-- NIRCam visits accepted with a failed check (each reason in `accepted_comparisons.csv`): WASP-80b F444W (slope 1.9 scaled errors against the paper's
-  fiducial Pegasus spectrum; the failed slope against its Eureka! table is their shifted limb darkening and spot
-  model), WASP-80b F322W2 (7.3 against the Eureka! table, 1.1 with their limb darkening; 2.6 against Pegasus),
-  HD 189733b F322W2 and F444W (running the SPARTA pipeline of Zhang et al. 2025 reproduces their slope; ours minus Fu
-  et al. 2024 passes), GJ 3470b F322W2 and F444W (their Kurucz limb darkening; +24 +- 8 ppm/um on F322W2 is not
-  explained), WASP-107b F322W2 (their limb darkening and quadratic trend) and HD 209458b F444W (error ratio 0.66; a
-  factor of 1.17 is not explained) [M, `accepted_comparisons.csv`;
+- NIRCam visits accepted with a failed check (each reason in `accepted_comparisons.csv`): WASP-80b F322W2 (slope 6.3 scaled errors against the paper's Eureka! table; 1.1 with their limb darkening, tested before the full rerun),
+  HD 189733b F322W2 (its spectrum before the full rerun; running the SPARTA pipeline of Zhang et al. 2025 reproduces their slope; ours minus Fu
+  et al. 2024 passes), GJ 3470b F322W2 and F444W (their Kurucz limb darkening; +24 +- 8 ppm/um on F322W2 has no single
+  cause), WASP-107b F322W2 (their limb darkening and quadratic trend) and HD 209458b F322W2 (error ratio 0.62; the row-by-row noise step lowers our errors by 13 %).
+  HD 209458b F444W (error ratio 0.58) is not accepted. WASP-80b F444W and HD 189733b F444W pass since the full rerun [M, `accepted_comparisons.csv`;
   `notes.md` "WASP-80b F444W slope trace", "WASP-80b F322W2 slope trace", "HD 189733b F322W2 slope trace"].
 - The WASP-15b baseline passes on both detectors from raw data ("Where a setting comes from").
-- TOI-1130b passes only against the published errors times the paper's own inflation of 1.38 (medians 0.41 and
-  0.49 sigma). WASP-96b passes against the paper's own Eureka! reduction (medians 0.10 and 0.12 sigma), not its
-  exoTEDRF table; the weighted offsets against that reduction are +64 ppm (NRS1) and +120 ppm (NRS2), absorbed
+- TOI-1130b passes only against the published errors times the paper's own inflation of 1.38 (medians 0.39 and
+  0.49 sigma). WASP-96b passes against the paper's own Eureka! reduction (medians 0.10 and 0.11 sigma), not its
+  exoTEDRF table; the weighted offsets against that reduction are +91 ppm (NRS1) and +119 ppm (NRS2), absorbed
   by the free offset [M, `compare.json`].
 - The driver handles G395H, G395M, F322W2, F444W, MIRI_LRS and SOSS (Stages 1-3 in exoTEDRF, `soss_stage123.py`).
 - HAT-P-1b's published G395H reduction is the Eureka! table of the journal's data behind Figure 2, AJ 172, 275 (106
@@ -1731,7 +1726,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     lost in both batches. The maintainer decided: the 15 % limit stays, and a row counts as lost only after a
     second cold solve of the lost rows at a higher step cap (30,000). It ran in the eleven finished survey runs, which lost
     at most 5.3 % of the weight. HD 209458b's unfinished run failed with it (19.3 %).
-  - From the next full rerun that second solve also takes the solver's absolute error floor (`atol`) at 1e4 cm-3 in place of 0.1 (the
+  - In the next fits that second solve also takes the solver's absolute error floor (`atol`) at 1e4 cm-3 in place of 0.1 (the
     maintainer decided). At Kzz near 1e7 cm2/s trace gases hold a cold start at tiny steps, so it met the step cap before it was steady.
     At the looser floor 156 of 158 rows of HD 209458b, HAT-P-1b and WASP-15b that the first solve had lost certify, within 0.9 in ln L of
     the run's own columns and 0.09 or less on average [M, `records/retrieval_method_checks/starts/hd209458b_end_check/`]. WASP-39b, HAT-P-12b
@@ -2003,7 +1998,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - NIRCam bin errors are partly shared across wavelength. The channel residuals of every NIRCam visit correlate
   across wavelength (mean r 0.18-0.41, neighbours 0.24-0.54; NIRSpec, SOSS and MIRI 0.01-0.04) and the white
   light scatter is 2.6-6.7 times the pipeline error: leftover 1/f noise along the dispersion direction, which no
-  Stage 1 or Stage 3 step behind the spectra in use removes [M]; the next full rerun subtracts a row median. The free offset per group takes only the flat
+  Stage 1 or Stage 3 step behind the earlier spectra removes [M]; since the full rerun a row median is subtracted, and these numbers are from before it. The free offset per group takes only the flat
   part. The diagonal errors understate the error of a NIRCam slope, by a factor of 1.2 to 2 in three separate
   estimates that disagree on F322W2, and that of a feature 5 bins wide by about 10-25 % [E]. A common-mode term on GJ 3470b
   F322W2 moves no depth (at most 3.9 ppm, 0.07 of an error) and shrinks the bin errors to 0.76 and 0.85 of ours [M, `notes.md` "Outside reviews: reductions"]. The term is not used;
@@ -2053,7 +2048,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   varies with pressure is not tested.
 - WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots"). Its composition also depends on leaving its NIRISS spectrum out ("Changes and data left out"). GJ 3470b breaks the host, mass and temperature cuts.
   Every result is given with and without both.
-- HD 209458b's MIRI visit holds a partial transit, fitted with a fixed orbit; its mid-transit comes from our own full NIRCam transits of the planet.
+- HD 209458b's MIRI visit holds a partial transit, fitted with the planet's orbit held fixed; its mid-transit comes from our own full NIRCam transits of the planet.
 - WASP-96b's cloud slope presses its prior limit of 6: up to 12, O/H moves by +0.29 and S/O by -0.25 sigma (prior 10 above).
 - The HD 189733b H2S band can shift by -20 ppm at typical spot coverage [E]. The paper names the planets whose
   papers never tested for unocculted spots ("Starspots").
@@ -2136,7 +2131,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | bg_y1, bg_y2 | 16, 16 | B. Eureka! ignores both when the trace is masked |
 | window_len | 11 | D |
 | ignore_low | 600 (NRS1), none (NRS2) | B for NRS1; T for NRS2: 600 holds the trace mask at its column-600 position over columns that hold light there ("The four settings adopted from the published control files", arm `ignlow`) |
-| maximum_cores | `ncpu` of `targets.toml` (18 in the current run, 32 before) | machine limit; it can change cosmic-ray flags, see `notes.md` "Mismatches not shown to be errors" |
+| maximum_cores | `ncpu` of `targets.toml` (16; 18 or 32 in some of the runs) | machine limit; it can change cosmic-ray flags, see `notes.md` "Mismatches not shown to be errors" |
 | everything else (saturation, refpix, linearity, dark, ramp fit OLS_C, gain scale) | | D |
 | jwst and CRDS | jwst 2.0.1, context pmap 1535 (current at run time) | installed environment; the paper used jwst 1.12.2, pmap 1253 |
 
@@ -2228,18 +2223,18 @@ Sources as above, plus M = maintainer decision. Changes from the HAT-P-30b run, 
 | System and stellar parameters | pscomppars (P, T0, a/R*, i, Rp/R*, Teff, log g, [Fe/H]); T14 from the archive pl_trandur | P |
 | CRDS context | pinned to jwst_1535.pmap | C (same as HAT-P-30b) |
 | Error term | `scatter_mult` free per light curve, Normal N(1.1, 1), start 1.1 (F), in the white and every spectroscopic fit | M; as records/reduction_checks/HAT-P-30b_checks/test1_error_multiplier (0.25/0.32 sigma from the published spectrum). The published WASP-15b and TrES-4b fit files also have it free (`records/reduction_recipe_notes/public_control_files/bowie_align_settings.log`) |
-| Orbit | each detector fitted alone, as BOWIE-ALIGN's Eureka! fits (from the next full rerun one orbit per planet, "Orbit"): Eureka!'s own white-light fit (`white_fixed` on t0, a/R*, i) on the Stage 4 science light curve, run by `white_fit.py` with every channel skipped; Rp/R*, c0, c1, scatter_mult free; LD fixed to the Stage 4 white values; `lsq_first`, then emcee 50 walkers, 6000 steps, 2000 burn-in (`targets.toml` `[defaults]`) | M (per detector, per visit); R (fit and chain) |
-| Tilt events | listed per visit in `targets.toml` (`tilt_events`: the first affected integration, the number of integrations removed, and the source). So far WASP-39b 1366/3: Alderson et al. 2023 report the event and their Eureka! fit removes "the three integrations during the tilt event"; they give no integration number, and 270 is where this reduction's white light curve drops, so integrations 270-272 are removed (`manual_clip`); and TOI-1130b SOSS 3385/4, integration 217, provisional (Barat et al. 2026 date a kink to about 60546.56 MJD; "Tilt events"). Each event is a flux step from its first integration on (`step`, free, uniform +-0.1). `steptime` is fixed there: with the event's integrations removed, any step time inside them gives the same model, so fitting it (as the KELT-7b paper does, without a clip) would change nothing. Before the fit, the Stage 3 trace width (`centroid_sy`) of each detector is screened: with M_k the median of the k-th block of 15 integrations from a candidate (M_-1 ends there), step = 1.5 (M_0 - M_-1) - 0.5 (M_1 - M_-2), significance = abs(step) / (sigma_pt sqrt(5/15)). A step above 8 that is not listed stops the target (WASP-39b NRS1: 11.6; largest on a visit with no reported event: 5.7 on G395, WASP-166b, and 7.1 on the other modes, WASP-107b F444W) [M, each `orbit.json` `tilt_screen`]. The width does not see every event: the listed WASP-39b event scores 3.5 on NRS2. So after the fit the same statistic is run on the white-light residuals (data less model), and a step above 7 stops the target for a look (WASP-39b with its step fitted: 4.2 and 5.1 on the current products; with the step left out of the model: 36.8 and 22.7)  The screens only stop a visit and do not show that it has no event: they do not see the first and last 30 integrations, a step under about 800 ppm, or a listed integration that is a few integrations off (`notes.md` "Outside reviews"). Eureka!'s white-light figures of every visit are looked at as well | M (follow the paper); C (the two screens, their limits, the +-0.1 step prior) |
+| Orbit | each detector fitted alone, as BOWIE-ALIGN's Eureka! fits, then one a/R* and i per planet from all its detectors ("Orbit"): Eureka!'s own white-light fit (`white_fixed` on t0, a/R*, i) on the Stage 4 science light curve, run by `white_fit.py` with every channel skipped; Rp/R*, c0, c1, scatter_mult free; LD fixed to the Stage 4 white values; `lsq_first`, then emcee 50 walkers, 6000 steps, 2000 burn-in (`targets.toml` `[defaults]`) | M (per detector, per visit); R (fit and chain) |
+| Tilt events | listed per visit in `targets.toml` (`tilt_events`: the first affected integration, the number of integrations removed, and the source). So far WASP-39b 1366/3: Alderson et al. 2023 report the event and their Eureka! fit removes "the three integrations during the tilt event"; they give no integration number, and 270 is where this reduction's white light curve drops, so integrations 270-272 are removed (`manual_clip`); and TOI-1130b SOSS 3385/4, integration 217, provisional (Barat et al. 2026 date a kink to about 60546.56 MJD; "Tilt events"). Each event is a flux step from its first integration on (`step`, free, uniform +-0.1). `steptime` is fixed there: with the event's integrations removed, any step time inside them gives the same model, so fitting it (as the KELT-7b paper does, without a clip) would change nothing. Before the fit, the Stage 3 trace width (`centroid_sy`) of each detector is screened: with M_k the median of the k-th block of 15 integrations from a candidate (M_-1 ends there), step = 1.5 (M_0 - M_-1) - 0.5 (M_1 - M_-2), significance = abs(step) / (sigma_pt sqrt(5/15)). A step above 8 that is not listed stops the target (WASP-39b NRS1: 11.6; largest on a visit with no reported event: 5.7 on G395, WASP-166b, and 7.5 on the other modes, HD 189733b F444W) [M, each `orbit.json` `tilt_screen`]. The width does not see every event: the listed WASP-39b event scores 3.5 on NRS2. So after the fit the same statistic is run on the white-light residuals (data less model), and a step above 7 stops the target for a look (WASP-39b with its step fitted: 4.2 and 5.1 on the current products; with the step left out of the model: 36.8 and 22.7)  The screens only stop a visit and do not show that it has no event: they do not see the first and last 30 integrations, a step under about 800 ppm, or a listed integration that is a few integrations off (`notes.md` "Outside reviews"). Eureka!'s white-light figures of every visit are looked at as well | M (follow the paper); C (the two screens, their limits, the +-0.1 step prior) |
 | Tilt events in spectroscopic fits | `run_myfuncs [batman_tr,polynomial,step]`, `steptimeN` fixed at the first listed integration, `stepN` free per channel, uniform +-0.1, the same integrations removed | M |
-| Spectroscopic fits | a/R*, i, t0 `fixed` to that detector's white-light medians (`orbit.json`); rp, c0, c1, scatter_mult free; LD fixed | R |
-| Ramp | `expramp` (1 + r0 exp(-r1 t)) only on the visits listed with `ramp = true` and a `ramp_source` in `targets.toml` (`load_settings` refuses a ramp with no source): HD 189733b F322W2 and F444W, and WASP-39b, WASP-80b, WASP-107b and HAT-P-12b MIRI (not HD 209458b: its compared branch fits a linear baseline only, `errors_found.md` item 29) ("Light curves"); all five MIRI visits from the next full rerun. One white-light fit per detector, with the ramp where listed; r0 uniform +-0.05 (start 1e-4), r1 uniform 5-100 per day (start 30), both free in the white light and in every channel, the channels starting r1 at the white-light median. The chain, radius and prior-edge checks apply to the white-light fit, with r1 refused within 1 % of the prior width from either bound, as a/R* is, and the pass bar refuses a channel whose median r1 does the same (`compare.py`) | the visit's paper; the r1 bound Powell et al. 2024's WASP-39b MIRI file; r0's uniform +-0.05 is ours (Powell's file has N(0, 0.1), the WASP-80b MIRI file N(0, 0.05)); the fitted r0 is 0.004 (WASP-39b) and 0.002 (WASP-80b), far inside either; HAT-P-12b MIRI's ramp from the public Stage 5 file of Wu et al. (ExoEcho III) for this visit (`ramp_source`); the form as Eureka!'s `expramp` |
-| Start trim | `start_trim_s` per mode, elapsed time from the first integration: G395 0, NIRCam and MIRI 1800 s (the MIRI spectra in use: 144 s, WASP-107b 1630 s, HD 209458b 12724 s, WASP-80b 3816 s) (see "Where a setting comes from"). With a tilt event as well, the step time counts from the first kept integration, as Eureka!'s `StepModel` does after `manual_clip`; an event that starts before it is refused | C, B |
+| Spectroscopic fits | a/R* and i `fixed` to the planet's shared orbit, t0 to that detector's own (`orbit.json`); rp, c0, c1, scatter_mult free; LD fixed | R |
+| Ramp | `expramp` (1 + r0 exp(-r1 t)) only on the visits listed with `ramp = true` and a `ramp_source` in `targets.toml` (`load_settings` refuses a ramp with no source): HD 189733b F322W2 and F444W, and all five MIRI visits by one rule for the mode ("Light curves"). One white-light fit per detector, with the ramp where listed; r0 uniform +-0.05 (start 1e-4), r1 uniform 5-100 per day (start 30), both free in the white light and in every channel, the channels starting r1 at the white-light median. The chain, radius and prior-edge checks apply to the white-light fit, with r1 refused within 1 % of the prior width from either bound, as a/R* is, and the pass bar refuses a channel whose median r1 does the same (`compare.py`) | the visit's paper; the r1 bound Powell et al. 2024's WASP-39b MIRI file; r0's uniform +-0.05 is ours (Powell's file has N(0, 0.1), the WASP-80b MIRI file N(0, 0.05)); the fitted r0 is 0.004 (WASP-39b) and 0.002 (WASP-80b), far inside either; the MIRI rule from Triantafillides et al. 2026 (`ramp_source`); the form as Eureka!'s `expramp` |
+| Start trim | `start_trim_s` per mode, elapsed time from the first integration: G395 0, NIRCam and MIRI 1800 s (see "Where a setting comes from"). With a tilt event as well, the step time counts from the first kept integration, as Eureka!'s `StepModel` does after `manual_clip`; an event that starts before it is refused | C, B |
 | Spot-crossing windows | `spot_windows` per visit in `targets.toml` (BMJD_TDB start and end, with the source), removed with `manual_clip`; WASP-107b 1224/3: 60118.457165-60118.465285, integrations 800-836 of the Sing et al. 2024 record; WASP-80b F444W and MIRI from the Triantafillides et al. records ("Light curves") | ours; the windows from the papers' records |
 | Integrations a paper removed for another reason | `removed_integrations` per visit in `targets.toml` (first integration counted from 0, number removed, source), removed with `manual_clip`, no step fitted. WASP-107b F444W 1185/9: 475-489, the noise spike Welbanks et al. 2024 remove (their Stage 5 file clips [[475,490]]) | the visit's paper |
 | Integrations with a near-zero error | removed from the white fit and both grids: any integration whose Stage 4 error, in any channel or the white light, is under `LOW_ERROR_FRAC` = 0.5 of that channel's median over time (`reduce.py` `low_error_integrations`); more than `MAX_LOW_ERROR_INTEGRATIONS` = 3 stop the visit; listed in `orbit.json`. A whole-frame jump that leaves one group gives a near-zero error and, in Eureka! 1.4, an enormous weight: WASP-107b SOSS integration 443. Every other integration of every visit on disk is at least 0.908 of its channel's median (`notes.md` "SOSS pass-bar trace: WASP-107b") | ours (measured) |
 | Orbit priors | a/R* uniform 0.6-1.4 x catalogue; i uniform 75-90 deg; t0 uniform over the data span less T14/4 at each end (about +-2.5 h or more around the visit centre: wide enough for TOI-1130b's TTVs) | C |
 | t0 start | catalogue ephemeris; TOI-1130b from its MAST x1dints (2460543.0656 BJD_TDB; `ephem_check/`), because the catalogue ephemeris misses this visit by 44 h | C |
-| Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chains of Rp/R*, t0, a/R* and i (Rp/R* alone on a fixed orbit) at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: 22-92 for white-light fits, at least 20.6 for channels). `compare.py` applies the floor to the Rp/R* chain of every sampled channel. Ramp, baseline, step and error-multiplier chains are recorded per parameter in `orbit.json` and `compare.json`, not gated (`reduce.py` `CHAIN_GATED`); any chain with no finite positive autocorrelation time stops the fit | C |
+| Guards on the white-light fit | Rp/R* within 30 % of the catalogue, a/R* and t0 off their prior bounds, kept chains of Rp/R*, t0, a/R* and i (Rp/R* alone on a fixed orbit) at least 20 integrated autocorrelation times long by emcee's estimate, else the target fails (the estimate saturates: a chain that does not mix at all still scores 9.5, so the floor is twice that; measured: 24-127 for white-light fits, at least 25 for channels). `compare.py` applies the floor to the Rp/R* chain of every sampled channel. Ramp, baseline, step and error-multiplier chains are recorded per parameter in `orbit.json` and `compare.json`, not gated (`reduce.py` `CHAIN_GATED`); any chain with no finite positive autocorrelation time stops the fit | C |
 | Bins, G395H | the HAT-P-30b published R100 edges (30 NRS1, 31 NRS2) for every planet; the last NRS2 bin is dropped by the coverage rule | M |
 | Bins, G395M | constant R = 100 (edge ratio 201/199) from 2.88 um: 58 bins to 5.144 um | M (R = 100), C (range) |
 | Pass-bar grid | Stage 4 runs a second time on the published spectrum's own bin edges; bins less than half covered are dropped; the bins are fitted by least squares, or by the sampler on a detector with a ramp ("Accepting a spectrum") | C (exact bin match) |
@@ -2283,8 +2278,8 @@ Templates `templates/nircam/`; mode tables `[defaults.F322W2]`, `[defaults.F444W
 one with `maxiters` 20, the Stage 5 templates are the NIRSpec ones, unchanged. A pilot step is the pilot's arm minus its
 replica of the record, as mean, rms and largest bin in ppm
 (`records/reduction_checks/baseline_nircam/pilot_f322w2/logs/steps_*.log`); every arm passed the bar's statistics. The
-WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these Stage 1-4 files: offset -79.0 ppm, median
-0.24 sigma, no bin beyond 2 sigma, error ratio 1.07, slope 1.9 scaled errors [M,
+WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these Stage 1-4 files: offset -61.8 ppm, median
+0.23 sigma, no bin beyond 2 sigma, error ratio 1.02, slope 1.4 scaled errors [M,
 `data/inhouse_reductions/WASP-39b_F322W2/compare.json`; its control files in `ecf/` match the templates]. Its fits ran
 6000 steps with 2000 burned. F444W passed on WASP-107b (1185/9) [M,
 `data/inhouse_reductions/WASP-107b_F444W/compare.json`].
@@ -2298,7 +2293,7 @@ WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these St
 | 1 | bias_correction, custom_bias, custom_linearity, custom_mask, update_sat_flags, refpix_corr | None, False, False, False, False, False | W F444W (it lacks `custom_mask`); also the 1.4 defaults. So `bias_group` 1, `bias_smooth_length` 201, `expand_prev_group`, `dq_sat_mode`, `dq_sat_percentile`, `dq_sat_columns`, `npix_top` and `npix_bot` (W F444W's values) are not read. G395H uses the smooth bias (R) |
 | 1 | skip_saturation, skip_superbias, skip_refpix, skip_linearity, skip_dark_current, skip_jump, skip_ramp_fitting, skip_gain_scale | all False | W, E; as G395H (D) |
 | 1 | skip_group_scale, skip_dq_init, skip_ipc, skip_persistence, skip_clean_flicker_noise, ramp_fit_algorithm, default_ramp_fit_weighting (left out) | False, False, True, True, True, OLS_C, default | 1.4 default; W and E set the same (their `default` algorithm is OLS_C in 1.4); neither file has the flicker-noise key |
-| 1 | maximum_cores | `ncpu` of `targets.toml` (18 a lane; 16 in the WASP-39b run) | machine limit, as G395H; W F444W `'all'`, W F322W2 leaves it out (1.4: `'half'`) |
+| 1 | maximum_cores | `ncpu` of `targets.toml` (16) | machine limit, as G395H; W F444W `'all'`, W F322W2 leaves it out (1.4: `'half'`) |
 | 1 | min_file_integrations | 0: no short-file guard | `[defaults]`; MIRI LRS has 100. The two-point method on short files is the `minimum_sigclip_groups` row |
 | 2 | skip_flat_field | False | W, E; the 1.4 default and G395H skip the flat (D). Pilot, no flat: +2.9, 4.0, +14.2 |
 | 2 | skip_photom, skip_extract_1d | True, True | W, E; as G395H |
@@ -2347,7 +2342,7 @@ Unmeasured: `bg_thresh` [5,5] and `window_len` 13 against E's [7,7] and 7.
 
 #### MIRI LRS (MIRIMAGE)
 
-The table is the recipe of the next full rerun, `stage3_revision` 4. The spectra in use are at revision 3; where they differ, the row gives their value as "in use".
+The table is the recipe of the full rerun, `stage3_revision` 4. The spectra before it, which the finished fits used, are at revision 3; where they differ, the row gives their value as "before".
 
 Templates `templates/miri/`; mode tables `[defaults.MIRI_LRS]` and `[defaults.MIRI_LRS.mirimage]` in `targets.toml`
 (`eureka_repairs = false`, `gain_from_stage1 = true`, `start_trim_s = 1800`, `fit_band_um = [5.0, 10.0]`,
@@ -2360,9 +2355,9 @@ rows (dispersion) and `ywindow` is in detector rows, `xwindow` in detector colum
 |---|---|---|---|
 | 1 | jump_rejection_threshold | 7.0 | K; decided ("Where a setting comes from"). Threshold 6: 7 ppm rms under clipping |
 | 1 | minimum_sigclip_groups | 100 (`min_file_integrations`): the jump step clips across integrations | decided: the jump step as released. K's jwst 1.8.3 had the two-point difference only; step +53, 70, +137. `reduce.py` refuses a segment file with fewer than 100 integrations (`check_segment_lengths`), where jwst would fall back to two-point |
-| 1 | skip_firstframe, skip_lastframe | False, False: the first and last groups dropped. In use: the first kept | 14 of 15 MIRI transit papers; K keeps the first. Step +42, 63, +135 (two-point), +11, 29, +67 (clipping) |
+| 1 | skip_firstframe, skip_lastframe | False, False: the first and last groups dropped. Before: the first kept | 14 of 15 MIRI transit papers; K keeps the first. Step +42, 63, +135 (two-point), +11, 29, +67 (clipping) |
 | 1 | skip_ipc, skip_rscd; the other Stage 1 steps (group scale, DQ init, saturation, reference pixels, linearity, dark, jump, ramp fit, gain scale) | True, True; run, except reference pixels: `skip_refpix False` as K, and jwst skips the step on this subarray (S_REFPIX = SKIPPED in the Stage 2 headers of WASP-39b [M]) | K |
-| 1 | skip_reset; skip_emicorr, emicorr_algorithm; skip_clean_flicker_noise; remove_390hz, grouplevel_bg | False; False, joint; True; False, False | C: keys K's versions lack. The reset step runs as in jwst 1.8.3. `emicorr` removes the 390 Hz noise (decided; STScI's MIRI time-series file, CRDS `jwst_miri_pars-detector1pipeline_0006`, runs it); in use: skipped. The flicker-noise step is skipped [I]; no group-level background, as K |
+| 1 | skip_reset; skip_emicorr, emicorr_algorithm; skip_clean_flicker_noise; remove_390hz, grouplevel_bg | False; False, joint; True; False, False | C: keys K's versions lack. The reset step runs as in jwst 1.8.3. `emicorr` removes the 390 Hz noise (decided; STScI's MIRI time-series file, CRDS `jwst_miri_pars-detector1pipeline_0006`, runs it); before: skipped. The flicker-noise step is skipped [I]; no group-level background, as K |
 | 1 | ramp_fit_algorithm, default_ramp_fit_weighting | 'default', default | K |
 | 1 | maximum_cores | `ncpu` of `targets.toml` | machine limit; K `ramp_fit_max_cores 'all'` |
 | 2 | skip_flat_field, skip_srctype; skip_photom, skip_extract_1d, skip_bkg_subtract, skip_wavecorr and the NIRSpec steps | False, False; True | K, with the 1.4 names `skip_imprint` and `skip_msaflagopen` |
@@ -2380,14 +2375,14 @@ rows (dispersion) and `ywindow` is in detector rows, `xwindow` in detector colum
 | 4 | clip_binned, sigma, box_width, maxiters | True, 5, 20, 20 | L for `sigma` (K 4); K for the rest |
 | 4 | recordDrift, correctDrift, drift_*, sub_mean, sub_continuum, highpassWidth | True, False, K's values, True, True, 10 | K |
 | 4 | Limb darkening | ExoTiC-LD, MPS-ATLAS set 1, quadratic, `exotic_ld_grid custom`, minmu 0.1, throughput JWST_MIRI_LRS | L, as G395H. K fits it free (`compute_ld False`). MPS set 1 has no rows from 10.02 to 20 um |
-| 5 | Start trim | 1800 s from the first integration on every visit. In use: 144 s (9 integrations of 2783/1, K), WASP-107b 1630 s, HD 209458b 12724 s, WASP-80b 3816 s | one rule for the five visits: "Where a setting comes from"; `notes.md` "MIRI: one settling rule" |
+| 5 | Start trim | 1800 s from the first integration on every visit. Before: 144 s (9 integrations of 2783/1, K), WASP-107b 1630 s, HD 209458b 12724 s, WASP-80b 3816 s | one rule for the five visits: "Where a setting comes from"; `notes.md` "MIRI: one settling rule" |
 | 5 | lsq_tol | 1e-8 | T: at 1e-6 Powell stops up to 110 ppm short in 5-10 um; 1e-8 is within 1.2 ppm rms of 1e-10 |
-| 5 | Steps | channels 16000, white light 36000 (`nsteps`, `white_nsteps`), burn-in 2000. In use: 6000, HAT-P-12b 9000, WASP-80b and WASP-107b 12000 | T: at 12000 steps the shortest depth chain of a channel is 22 autocorrelation times long (HAT-P-12b), too close to the driver's 20, so 16000. At 12000 the white-light depth chain is 19 on HAT-P-12b, below the driver's 20, and the process length is unsettled on WASP-80b; at 36000 they are 42 and 39 [M] |
-| 5 | Noise process | `noise_gp`: Matern-3/2 in time (`GP_LN_VARIANCE`, `GP_LN_LENGTH` in `reduce.py`), free in the white light and in every channel. In use: none | Triantafillides et al. 2026 (Zenodo 25105532); "Changes and data left out" |
-| 5 | Ramp | one exponential on every visit. In use: not on HD 209458b | Triantafillides et al. 2026 Sec. 3.6 |
-| 5 | Trace position and width terms | `trace_terms`: linear in each, normal priors of width `TRACE_TERM_SD`. In use: none | K; Triantafillides et al. 2026 Sec. 3.8.1; 9 of 14 papers. Step +0.2, 7, -16 |
+| 5 | Steps | channels 16000, white light 36000 (`nsteps`, `white_nsteps`), burn-in 2000. Before: 6000, HAT-P-12b 9000, WASP-80b and WASP-107b 12000 | T: at 12000 steps the shortest depth chain of a channel is 22 autocorrelation times long (HAT-P-12b), too close to the driver's 20, so 16000. At 12000 the white-light depth chain is 19 on HAT-P-12b, below the driver's 20, and the process length is unsettled on WASP-80b; at 36000 they are 42 and 39 [M] |
+| 5 | Noise process | `noise_gp`: Matern-3/2 in time (`GP_LN_VARIANCE`, `GP_LN_LENGTH` in `reduce.py`), free in the white light and in every channel. Before: none | Triantafillides et al. 2026 (Zenodo 25105532); "Changes and data left out" |
+| 5 | Ramp | one exponential on every visit. Before: not on HD 209458b | Triantafillides et al. 2026 Sec. 3.6 |
+| 5 | Trace position and width terms | `trace_terms`: linear in each, normal priors of width `TRACE_TERM_SD`. Before: none | K; Triantafillides et al. 2026 Sec. 3.8.1; 9 of 14 papers. Step +0.2, 7, -16 |
 | 5 | Fitter, error term, ramp, orbit | as G395H ("Survey reductions"); K: NUTS with starry (dropped from Eureka! 1.4, `s5_fit.py`) and free limb darkening (possible in 1.4; the survey fixes it by the rule in "Light curves") | L |
-| 5 | Orbit of a partial transit | `fixed_orbit = true` per target: a/R*, inclination and mid-transit held at the `targets.toml` values (mid-transit `t0_bjd` plus whole periods, or `t0_start_bjd`) in the white-light fit too; Rp/R*, baseline, ramp and error term fitted as usual. Rp/R* is 'white_free' in that white-light fit, free as before: Eureka! 1.4 runs a white-light fit only when a parameter is 'white_free' or 'white_fixed' (`s5_fit.py`, `meta.whitep`), and with the orbit fixed none was. `white_fit.py` then needs one contact inside the data, and `manifest.py` takes the visit as a partial transit. Only HD 209458b 2667/51: catalogue a/R* 8.81 and i 86.71 deg; mid-transit from our own two full NIRCam transits of the planet (weighted mean, +94.1 +- 1.5 s after the stale catalogue ephemeris; predicted 2460140.48362 BJD_TDB) | L (`methods.md` "Data"; the mid-transit source decided by the maintainer: measured on the same instrument era, against a stale catalogue); published practice in "A visit without a complete transit": Chubb et al. 2026 fix the orbit too, at a/R* 8.78 and mid-transit 2460140.48408 with no source named |
+| 5 | Orbit of a partial transit | `fixed_orbit = true` per target: a/R* and inclination held at the planet's shared orbit from its other visits ("Orbit"), mid-transit at the `targets.toml` value (mid-transit `t0_bjd` plus whole periods, or `t0_start_bjd`) in the white-light fit too; Rp/R*, baseline, ramp and error term fitted as usual. Rp/R* is 'white_free' in that white-light fit, free as before: Eureka! 1.4 runs a white-light fit only when a parameter is 'white_free' or 'white_fixed' (`s5_fit.py`, `meta.whitep`), and with the orbit fixed none was. `white_fit.py` then needs one contact inside the data, and `manifest.py` takes the visit as a partial transit. Only HD 209458b 2667/51: a/R* 8.838 and i 86.74 deg, from its two NIRCam visits; mid-transit from our own two full NIRCam transits of the planet (weighted mean, +94.1 +- 1.5 s after the stale catalogue ephemeris; predicted 2460140.48362 BJD_TDB) | L (`methods.md` "Data"; the mid-transit source decided by the maintainer: measured on the same instrument era, against a stale catalogue); published practice in "A visit without a complete transit": Chubb et al. 2026 fix the orbit too, at a/R* 8.78 and mid-transit 2460140.48408 with no source named |
 
 #### NIRISS SOSS (SUBSTRIP256: orders 1 and 2; SUBSTRIP96: order 1)
 
@@ -2401,9 +2396,9 @@ baseline record (Heinke et al. 2026, HAT-P-12b 1281/3, Zenodo 19356398, `Reducti
 `create_lcurves.py`, `fit_lcurves.py`).
 
 The HAT-P-12b known-answer visit (1281/3) is accepted: order 2 passes all four checks, order 1 fails only the slope [M,
-`data/inhouse_reductions/HAT-P-12b_SOSS/compare.json`]. Order 1 (149 bins): offset +30.4 ppm, median 0.32 sigma, no bin
-beyond 2 sigma, error ratio 1.07, slope +43.4 ppm/um, 4.9 scaled errors (bar 3). Order 2 (36 bins): +7.2 ppm, 0.30
-sigma, none beyond 2 sigma, 1.07, -355 ppm/um, 1.6 scaled errors (refit `ae16b63`). The slope is traced with the
+`data/inhouse_reductions/HAT-P-12b_SOSS/compare.json`]. Order 1 (149 bins): offset -5.4 ppm, median 0.31 sigma, no bin
+beyond 2 sigma, error ratio 1.07, slope +49.5 ppm/um, 5.6 scaled errors (bar 3). Order 2 (36 bins): -11.9 ppm, 0.30
+sigma, none beyond 2 sigma, 1.08, -366 ppm/um, 1.6 scaled errors. The slope was traced on the light curves before the full rerun (+43.4 ppm/um then), with the
 replica's least-squares copy of the record's own fit, switching on our choices one at a time [M,
 `records/reduction_checks/baseline_soss/known_answer/trace_fit.log`; order-1 slope in ppm/um, the published spectrum as
 reference]. The record's fit on the record's Stage 3 gives -0.5 (the least-squares stand-in for its dynesty fit); on our
@@ -2428,7 +2423,7 @@ fraction of 4.3e-5 (order 1) and 2.5e-4 (order 2), with identical wavelengths [M
 | Passes | a first pass with the three first-pass inputs (`soss_timeseries`, `outlier_maps`, `centroids`) unset, then the standard pass fed its pixel flags (written between the ramp fit and the gain scale), white light curve and trace centroids | M (`methods.md` "Data"); `notes.md` "SOSS, both passes from raw data" |
 | First-pass white light curve | order 1 summed over every column, divided by its mean over the out-of-transit integrations without integration 0 | H (`create_lcurves.py`, `first_run/make_lcurves.ipynb`) |
 | baseline_ints (out-of-transit integrations; they also give the median frames of the background scale and the 1/f correction) | one rule for every visit, set in `soss_stage123.py` from the ephemeris: integrations that end more than 15 min before the predicted first contact, or start more than 15 min after the last; mid-transit `t0_start_bjd` when given, else `t0_bjd` plus whole periods; T14 `t14_h`. The numbers go to the run's log. HAT-P-12b 1281/3: [93, -44], 15.1 and 16.0 min from the predicted contacts. H's [95, -52] stop 12.2 and 4.3 min from the same contacts (8.4 and 8.1 min from its fitted mid-transit, 3.8 min earlier). WASP-39b 1366/1 gives `t0_start_bjd` from its own white-light fit: the catalogue epoch is 21.2 min late there [M], so the baseline ran about 5 min into ingress [M]; every other SOSS visit is within 4 min [M] | M (the rule); ours (the 15 min margin, for ephemeris error); P |
-| Background | H's `model_background256.npy` (`soss_background_file`), cut to the rows the visit's subarray reads (uncal `SUBSTRT2`, `SUBSIZE2`; the model starts at full-frame row 1793): SUBSTRIP256 uses the whole file, SUBSTRIP96 (corner row 1803) its rows 10-105. Scaled in the median frame of the out-of-transit integrations, in exoTEDRF's default boxes. SUBSTRIP256: `differential`, one scale before the step (rows 230-250, columns 350-550) and one after it (rows 235-250, columns 715-750), in Stages 1 and 2 (in use: the first only). SUBSTRIP96: one scale (rows 5-21, columns 5-401, the box Mayo et al. 2025 App. B used on WASP-166b) | H; the row offset: JDox "NIRISS Detector Subarrays" Table 1, the CRDS SUBSTRIP96 superbias (SUBSTRT2 1803) and trace (10 rows below SUBSTRIP256's), Mayo et al. 2025 App. B.3 [M]; the same cut as the STScI pipeline's SOSS background step (jwst 2.0.1 `background_sub_soss.py`, `SUBSTRIP96_ROWSTART = 10`) |
+| Background | H's `model_background256.npy` (`soss_background_file`), cut to the rows the visit's subarray reads (uncal `SUBSTRT2`, `SUBSIZE2`; the model starts at full-frame row 1793): SUBSTRIP256 uses the whole file, SUBSTRIP96 (corner row 1803) its rows 10-105. Scaled in the median frame of the out-of-transit integrations, in exoTEDRF's default boxes. SUBSTRIP256: `differential`, one scale before the step (rows 230-250, columns 350-550) and one after it (rows 235-250, columns 715-750), in Stages 1 and 2 (before the full rerun: the first only). SUBSTRIP96: one scale (rows 5-21, columns 5-401, the box Mayo et al. 2025 App. B used on WASP-166b) | H; the row offset: JDox "NIRISS Detector Subarrays" Table 1, the CRDS SUBSTRIP96 superbias (SUBSTRT2 1803) and trace (10 rows below SUBSTRIP256's), Mayo et al. 2025 App. B.3 [M]; the same cut as the STScI pipeline's SOSS background step (jwst 2.0.1 `background_sub_soss.py`, `SUBSTRIP96_ROWSTART = 10`) |
 | Stellar values (wavelength calibration, `st_teff`, `st_logg`, `st_met`) | the target table's teff, logg, feh: HAT-P-12b 4650, 4.61, -0.29 | M (one source for every planet), P. H used 4665, 4.614, -0.20 (Mancini et al. 2018) |
 | planet_letter | the last letter of the target's `planet` | H |
 | Wavelength correction | exoTEDRF 2.0.0 finds one shift per visit on order 1 against the stellar model and applies it to both orders with the wrong sign (`errors_found.md` item 15). `soss_to_specdata.py` reads the applied shift from the Stage 3 log, removes it and adds it with the right sign, times the order's pixel size over order 1's (0.47 for order 2), since the shift is an offset of the trace in pixels. Added, order 1 and order 2, nm: WASP-39b +1.82, +1.34; WASP-96b +0.54, +0.40; WASP-107b -1.02, -0.75; TOI-1130b +0.62, +0.46; HAT-P-12b -0.38, -0.28; WASP-166b -0.86 | O. A scan of offsets against each host's model agrees within 0.23 nm in order 1 and 0.11 in order 2; with order 1's shift, order 2 was off by up to 0.37. An outside review agrees from stellar lines [M, `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/results/all_visits.txt`]. Releases 2.1.0 and later add the shift |
@@ -2438,7 +2433,7 @@ fraction of 4.3e-5 (order 1) and 2.5e-4 (order 2), with identical wavelengths [M
 | Bins | constant R = 100: order 1 0.85-2.81 um, order 2 0.63-0.85 um; `fit_band_um` per order the same, so on the published grid only bins wholly inside are fitted and compared (no published grid for a `not_compared` order: TOI-1130b order 2) | L (R = 100); ranges of the H paper section 3.1 (0.85-2.83 and 0.6-0.85 um), cut to the ExoTiC-LD throughput files (SOSSo1 0.83-2.81 um, SOSSo2 0.63-1.26 um) |
 | Limb darkening | ExoTiC-LD, MPS-ATLAS set 1, quadratic, throughput JWST_NIRISS_SOSSo1 and JWST_NIRISS_SOSSo2 (`ld_mode` per order) | L, as G395H. H frees it in the white light only and fixes it per channel (`fit_lcurves.py`) |
 | Neighbouring stars | `field_stars`: WASP-39b and WASP-96b, one star each, with its Gaia id, RP magnitudes, Teff and starting offset. Fitted in the first pass's deep frame (offset +-40 px along and +-12 px across the trace, brightness 0.5-2 of Gaia's, else refused) and subtracted from every integration in the second pass's Stage 2, after the background and before the 1/f step at the integration level. That step takes constant light for noise in transit, so a star subtracted after it leaves the depth up to 85 ppm too large. Trace shape: `clean_trace_profiles.csv` (visits with no star beside the trace), positions from CRDS `soss_spectrace_file`; colour: PHOENIX fluxes in `phoenix_rp_spectra.csv` | Holmberg & Madhusudhan 2023 (arXiv:2306.04676); "Neighbouring stars on SOSS" |
-| `stage3_revision` | 3: two background scales, neighbouring stars. In use: 2, the wavelength correction repaired | C |
+| `stage3_revision` | 3: two background scales, neighbouring stars. The spectra before the full rerun: 2, the wavelength correction repaired | C |
 | Other Stage 4 keys | the NIRSpec template unchanged; `mask_columns` holds only the columns of the visit's published masks (row above) | as G395H |
 | Steps (TOI-1130b 3385/4 order 2 only) | 14000 (`nsteps` of that order in `targets.toml`; every other SOSS fit 6000), burn-in 2000 | T: the order-2 white-light inclination chain reached 17 autocorrelation times at 6000 and 18 at 9000, under the 20 floor |
 | Start trim | 87 s, an elapsed time: integration 0 at the 87.9 s cadence of 1281/3; by cadence 1 to 14 integrations on the other visits (2 WASP-39b and WASP-96b, 3 WASP-107b, 6 TOI-1130b, 14 WASP-166b). It applies at Stages 4-5 only: exoTEDRF's baseline frames (background scale, 1/f median frame, deep stack) leave out integration 0 alone (`SKIP_INTEGRATIONS`), medians over hundreds of integrations [I] | H (`fit_lcurves.py` line 17 masks integration 0) |
