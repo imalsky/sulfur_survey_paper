@@ -7,21 +7,18 @@ Item numbers are kept because other files cite them.
 
 ## Decisions for you
 
-- **30. HAT-P-12b MIRI's published CASCADe bins sit on the wrong wavelength map** (`bugs_found.md`). Yours to decide: putting them on the right one. The spectrum itself is accepted, since it passes against TEATRO.
+- **30. HAT-P-12b MIRI's published CASCADe bins sit on the wrong wavelength map** (`bugs_found.md`). Yours to decide: putting them on the right one. The spectrum itself is accepted: its gap to CASCADe is mostly the model of the start of the visit, and it passes against TEATRO.
 
 ## Work
 
-24. **New MIRI and SOSS spectra** (`bugs_found.md` "Reductions"). All five MIRI and six SOSS visits are in place and checked
-    (old ones beside them as `*_rev1.csv`). Left: rebuild the specs.
 25. **Correct or rerun every retrieval** (approved; `notes.md` "What the corrected code and spectra do to the runs"). For the gas overlap,
-    the NIRCam error and item 24: reweight each finished run, and fit again only one that fails the rule there. WASP-107b is a rerun.
+    the NIRCam error and the spectra of the full rerun: reweight each finished run, and fit again only one that fails the rule there. WASP-107b is a rerun.
+    The corrections so far used the spectra before the full rerun.
     - The photolysis grid is settled: 0.1 nm to 360 nm, in every case file (vulcan-retrieval `notes.md` "Physics assumptions and
       limitations"). A correction of a run on the old grid is labelled so.
     - The UV cross sections stay at room temperature for every gas (decided; `methods.md` "Atmospheric model and retrieval").
     - Then redraw the posteriors and the comparison figure.
-27. **Row-by-row noise on NIRCam at the next full rerun** (decided). All 11 NIRCam visits are reduced again with the row median subtracted
-    before those fits start. The driver does it by default, and `build_survey.py` stops a full rerun without it. Not now (`notes.md` "NIRCam row-by-row 1/f subtraction").
-13. **The full suite.** Finished: TOI-1130b, WASP-15b, WASP-96b, HAT-P-26b, WASP-166b, HD 189733b, GJ 3470b, HAT-P-30b, NGTS-2b, HAT-P-1b, and WASP-80b (to be
+13. **The full suite.** Finished, on the spectra before the full rerun: TOI-1130b, WASP-15b, WASP-96b, HAT-P-26b, WASP-166b, HD 189733b, GJ 3470b, HAT-P-30b, NGTS-2b, HAT-P-1b, and WASP-80b (to be
     fitted again). Not finished: HD 209458b, WASP-39b and HAT-P-12b (time limit reached twice), and WASP-107b (stopped, to be rerun). No checkout changes while a planet runs or
     waits to resume. A result is copied only when finished, n_eff >= 3000 and the cold check (with its second solve of lost rows) done with no
     warning (the governor can exit 0 unfinished).
@@ -31,11 +28,11 @@ Item numbers are kept because other files cite them.
     posterior with the spectrum made from a second stellar grid, and quote the shift as that planet's systematic (`extensive_methods.md`
     "Light curves"). No second set of retrievals. GJ 3470b has no second grid that covers its star, so its shift cannot be measured this way.
 3b. **Differences from published spectra with no shown cause.** Blocked on files that are not public: HAT-P-1b NRS2 (a 51 ppm step at 4.65 um),
-    WASP-107b NRS2 (left out of the fit), WASP-39b SOSS order 2, and +24 and +55 ppm of WASP-96b G395H's offset. The same holds for the HD 209458b Eureka! error
-    bars of Xue et al. 2024 (1.17 to 1.19 times ours). The WASP-39b MIRI drop past 10 um (not fitted) needs a second visit. Each is in `notes.md`.
+    WASP-107b NRS2 (left out of the fit), and +24 and +55 ppm of WASP-96b G395H's offset. The same holds for the HD 209458b Eureka! error
+    bars of Xue et al. 2024 (a factor of about 1.17 left in F444W, kept with the cause unknown). The WASP-39b MIRI drop past 10 um (not fitted) needs a second visit. Each is in `notes.md`.
 28. **Clear the last test files in `scratch/`** (approved; about 10 GB). The rest and the injection tests are gone; their scripts and logs are in
     `scratch/_archive/`. What is left is behind item 30: clear it when that is decided. The MIRI error term is decided: not used (`notes.md` "MIRI neighbour rows of the static-flag rule").
-29. **Time K2-18b for the vulcan3 paper** when no survey job runs on the workstation. Kept here because it waits for items 24 and 25.
+29. **Time K2-18b for the vulcan3 paper** when no survey job runs on the workstation. Kept here because it waits for item 25.
 22. **Later, not to be built yet: average over radius and cloud after each chemistry solve.** The likelihood would
     integrate the radius and the two power-law cloud numbers on a grid of spectra per solved column, so the sampler
     has 9 dimensions in place of 12.
