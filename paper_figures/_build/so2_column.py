@@ -27,6 +27,7 @@ from vulcan3.state import RunState, legacy_view
 from vulcan3.steady_state_grad import audit_adjoint_scope, make_body_terms, make_photo_recompute_k
 
 YCONV = 1e-3  # both steady-state thresholds; the shipped ones are 1e-2 and 0.1
+FINE_BINS_TO = 360.0  # nm, end of the 0.1 nm bins: past the lines of SH, which the 2 nm bins above them miss
 P_TOP, P_BOTTOM = 1e-5, 1e-2  # bar, the layers whose SO2 is averaged
 BAR = 1e6  # dyn cm^-2
 
@@ -67,6 +68,7 @@ def converged_column(cache_dir: Path) -> Column:
     cfg.network = os.environ["VULCAN3_NETWORK"]
     cfg.use_print_prog = False
     cfg.yconv_cri = cfg.yconv_min = YCONV
+    cfg.dbin_12trans = FINE_BINS_TO
     run = RunState.with_pre_loop_setup(cfg)
     _, atm_data, para = legacy_view(run)
     solver = op_jax.Ros2JAX()
