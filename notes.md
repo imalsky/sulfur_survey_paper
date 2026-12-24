@@ -1907,6 +1907,17 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: INCONCLUSIVE on the cause; the tilt belongs to their published Eureka! NRS2 spectrum (Stages 1-4 tuned,
     no public control files), not to any stated choice or to ours. It was accepted before
     the full rerun on agreement with their other two reductions; on the new spectrum it is not (next entry).
+- **HAT-P-1b NRS2 slope: extraction window, background, ramp readings and flat field** [M, `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/window_ramp_flat/`; box extraction from our images, each published
+  bin fitted by least squares with our orbit and limb darkening; the error is the slope's own]. On the new spectrum ours minus the published Eureka! spectrum is +52.6 ppm/um (4.4 scaled errors), about 70 ppm from end to end. None of these is the cause.
+  - Extraction window: half-widths of 2 to 5 rows, on images made with our Stage 1 settings and with theirs, leave +41 to +60.
+  - Background: of 36 windows only those touching the trace cancel the slope, and they add scatter the published spectrum does not have (48-50 ppm rms about the line against 31).
+  - Ramp readings: all 19 give +49 +- 9, without the first +38 +- 10, without the last +47 +- 12, the first 16 +25 +- 17, the first 13 -23 +- 25, 1-9 +19 +- 34 and 11-19 +182 +- 36. So the slope does depend on the part of the ramp
+    used ("NIRSpec G395H: the depth depends on the part of the ramp used"), but the change does not follow the published pattern from bin to bin (correlation 0.12 with a line taken out), and the paper says that all
+    three of its reductions fit the ramp the standard way. One of the three (Tswift) agrees with ours.
+  - Flat field, which the paper applies to its Eureka! spectrum and we do not: +40 +- 10 with it, +41 +- 10 without, no background taken off. The flat leaves only 7 to 8 lit rows each side of the trace; a background from those rows raises the scatter
+    about the line from 20-40 to 60-110 ppm, which the published spectrum does not show.
+  - An outside review that rebuilt the reduction with the paper's settings left +49 +- 7 and also finds the published Eureka! spectrum the likelier outlier: Tswift minus Eureka! is +64 +- 20.
+  - Verdict: CAUSE NOT KNOWN. Every step the paper states is tested. What would settle it is their NRS2 light curves (`S4_*_LCData.h5`), then their Stage 3 spectra, control files and fit chains.
 - **WASP-107b G395H slope trace** [M, `records/reduction_checks/WASP-107b_checks/g395h_slope/` (`fitlib.py`,
   `s0`-`s6`, `summarize.py`; `logs/summary.csv`); a least-squares refit of our Stage 4 pub light curves that
   reproduces production to 2.6 and 3.9 ppm rms; products `34d272c`]. Against Sing et al. 2024's table (FIREFLy; it
@@ -3884,7 +3895,7 @@ shown to be ours.
   - The half-width does not matter: 3, 6 and 8 move no 0.1 um step by more than 10 ppm, and 6 leaves the early-late difference at 164 +- 14. So 4 stays. This answers, for this visit, the caution of Alam et al. 2026
     (arXiv:2601.04255) "against using small (<5 pixel half-width) extraction apertures". They find NRS1 about 3 times further from linear than NRS2 on G395H.
   - Cause [I]: signal the linearity correction leaves, charge moving between pixels, or both. Gordon et al. 2026 (arXiv:2511.18196) note that jwst has no correction for NIRSpec. The raw-ramp injections cannot
-    see it, because they undo and redo the same linearity polynomial. The brightest pixels reach about 42,000 DN on NRS1 and 21,000 on NRS2.
+    see it, because they undo and redo the same linearity polynomial. The brightest pixels reach about 42,000 DN on NRS1 and 21,000 on NRS2. Rerun on HAT-P-1b NRS2 in seven parts: "HAT-P-1b NRS2 slope: extraction window, background, ramp readings and flat field".
   - The same on HAT-P-1b: NRS1 +101 +- 18 ppm (0.7 %). NRS2 has no mean difference on either planet (-13 +- 21 and -18 +- 25 ppm) but a tilt: early is deeper at 3.9-4.1 um and shallower beyond 4.4 um.
     One line fits all four sets: early minus late = 1.2 % of the depth x (column flux / 1e5 electrons per integration) - 0.8 %, chi-square 42.9 for 40 (a constant 150.9 for 41, in step with the flux 80.0 for 41).
   - Which part of the ramp is right is not known. Adding the line (the depth at low signal) is ruled out on NRS2 by F444W of WASP-107b: the data want -0.03 +- 0.27 of it. On NRS1 F322W2 cannot tell:
