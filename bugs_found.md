@@ -119,17 +119,6 @@ None of these is known to change a result.
   profile with fixed gravity (22 km on HAT-P-26b); the C/O prior ends are 0.06 % high [all from one review's reads
   and in-memory checks; not yet re-checked here].
 
-## Retrieval
-
-- **The cold spot-check may stop a hard planet's run on lost rows**
-  - **What:** it re-solves a batch of posterior rows from a cold start. On the saved WASP-39b posterior 19 to 21 % of the rows were
-    lost, against the 15 % limit [M, `records/retrieval_method_checks/starts/cold_check/decompose.log`]. A row now counts as lost only
-    after a second solve at a higher step cap. All eleven finished runs passed with it (at most 5.3 % lost). HD 209458b's unfinished run failed
-    (19.3 %): at Kzz near 1e7 cm2/s a cold start runs out of steps before it is steady, while the run's own columns hold (`notes.md`
-    "Clouds, mass and extreme sulfur in the finished runs"). WASP-39b stopped at its time limit before the check.
-  - **Changes a result?** No reported number.
-  - **Status:** open until HD 209458b and WASP-39b finish (`todo.md` item 13).
-
 ## Records
 
 - **`compare_now.py` pools both detectors in its line "fig eureka - fig exo"** [M, CONFIRMED]

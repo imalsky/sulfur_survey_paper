@@ -56,7 +56,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   solve of the lost rows is built and has run on a GPU inside the runs on our own spectra. Eleven of the fifteen finished and passed the cold
   check (VR notes "Runs"); ten of them are kept with corrected posteriors and WASP-80b is to be fitted again ("What the corrected code and spectra do to the runs").
   HD 209458b, WASP-39b and HAT-P-12b reached their time limits unfinished, HD 209458b also failing the cold check, and WASP-107b is to be rerun without its NIRISS spectrum ("WASP-107b without its NIRISS spectrum";
-  "Clouds, mass and extreme sulfur in the finished runs"). WASP-39b is not yet tested with the second solve. The Kzz prior stays 1e7-1e12 (decided).
+  "Clouds, mass and extreme sulfur in the finished runs"). WASP-39b is not yet tested with the second solve. That solve now also loosens the floor for trace gases, which fixes the loss on HD 209458b's rows (same entry). The Kzz prior stays 1e7-1e12 (decided).
 
 ## Sample selection
 
@@ -716,7 +716,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   cold result in both batches (157 of 159 shared rows). Counting the lost rows as wrong would move Kzz by +0.2
   sigma and S/O by -0.08. Verdict: the shift limit works; one cold solve is too few for the lost-rows
   limit. A row now counts as lost only after a second cold solve at a higher step cap, which all eleven finished runs passed
-  (VR notes "Runs") and HD 209458b's unfinished run failed; WASP-39b is not yet tested with it. Record:
+  (VR notes "Runs") and HD 209458b's unfinished run failed. With a looser floor for trace gases in that solve HD 209458b would lose about 1 % ("Clouds, mass and
+  extreme sulfur in the finished runs"), and the code now uses it; WASP-39b is not yet tested with it. Record:
   `records/retrieval_method_checks/starts/cold_check/` and `cold_rows/`; VR notes "Runs" and "Warm starts".
 - **Solving every rejected draw cold.** Moved percentiles by up to 0.52 sigma on HD 189733b, mostly the lower Kzz
   edge; lnZ, C/O and S/O by 0.07 or less [M]. Not adopted per run: the rejected draws are a stated limit. Record: VR
@@ -907,7 +908,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
     No trend toward low Kzz: on HD 209458b the mean is -0.06 in the lowest quarter in Kzz and -0.17 in the highest. Its check would lose about 1 % of the weight in place of
     19.3 %, with a judged shift near 0.03 sigma against the limit of 0.125 [E, `judged_shift.log`]. The floor does not belong in the first solve or in a run: of 18 rows
-    of HD 209458b that certify without it, 4 moved by 1.1 to 2.5 in ln L. Not in the code yet: the maintainer decides.
+    of HD 209458b that certify without it, 4 moved by 1.1 to 2.5 in ln L. Adopted for the second solve alone (the maintainer decided; VR notes "Warm starts").
   - A certified cold row can also stop too early: 29 of the 1064 rows certified by the check's first solve and 36 of the 133 certified by its second are more
     than 1 in ln L from the run's own value, all but one below it, and 9 in 10 of them at Kzz below 4e7 cm2/s [M, the check's saved rows]. The three such
     rows tried with the raised floor came back to the run's value, within the offset between the two machines (`cold_atol.log`) [M].

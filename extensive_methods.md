@@ -1729,9 +1729,13 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     and +0.091 sigma (Kzz), under the limit, and lose 21.3 % and 19.2 % of the rows, over the 15 % limit [M,
     `records/retrieval_method_checks/starts/cold_check/`]. The lost rows sit low in Kzz, and the same row is
     lost in both batches. The maintainer decided: the 15 % limit stays, and a row counts as lost only after a
-    second cold solve of the lost rows at a higher step cap. It is built and ran in
-    the eleven finished survey runs, which lost at most 5.3 % of the weight. HD 209458b's unfinished run failed with it (19.3 %); WASP-39b
-    has not run with it.
+    second cold solve of the lost rows at a higher step cap (30,000). It ran in the eleven finished survey runs, which lost
+    at most 5.3 % of the weight. HD 209458b's unfinished run failed with it (19.3 %).
+  - From the next full rerun that second solve also takes the solver's absolute error floor (`atol`) at 1e4 cm-3 in place of 0.1 (the
+    maintainer decided). At Kzz near 1e7 cm2/s trace gases hold a cold start at tiny steps, so it met the step cap before it was steady.
+    At the looser floor 156 of 158 rows of HD 209458b, HAT-P-1b and WASP-15b that the first solve had lost certify, within 0.9 in ln L of
+    the run's own columns and 0.09 or less on average [M, `records/retrieval_method_checks/starts/hd209458b_end_check/`]. WASP-39b, HAT-P-12b
+    and WASP-107b have not run with it. The run and the check's first solve keep 0.1.
   - A guard counts warm rows with no physical start. A guard past its limit, or a check that crashes or is
     skipped, also ends the run with an error once its files are written [same entry].
   - This is the only per-planet evidence against bias from the starting state.

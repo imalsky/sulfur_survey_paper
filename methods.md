@@ -213,7 +213,8 @@ forsterite over enstatite alone for that planet once NIRCam and Hubble data join
 
 The sampler is nautilus with 1000 live points, and a final run stops at 3000 effective samples. To save time, each chemistry solve starts from a
 similar solved case. Every run therefore ends with a **cold check**: a batch of results is solved again from scratch, and the run fails if the mean metallicity, C/O, Kzz
-or S/O shifts by more than 0.125 sigma, or if more than 15 % of them do not solve.
+or S/O shifts by more than 0.125 sigma, or if more than 15 % of them do not solve. A result that does not solve gets one second try, with more steps and with
+very rare gases no longer slowing the solver. The second try only serves the check: the fit itself never uses it.
 
 Detail: [Atmospheric model and retrieval](extensive_methods.md#atmospheric-model-and-retrieval) and
 [Sampler and warm starts](extensive_methods.md#sampler-and-warm-starts).
