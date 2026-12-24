@@ -113,7 +113,7 @@ Logs, saved control files and JSON results written before this layout name the o
   others use and 32 more free: it moves onto fewer CPUs and starts no job that does not fit, and after 10 minutes cancels
   the newest jobs, which are done again later. It gets the CPUs back after 10 quieter minutes. `queue.log` says each change.
 - The visits of `TRIAL` go first. Until `trial_check.py` passes them the others are only downloaded and extracted.
-- A download starts once home has room for the visit's peak (57 GB for HD 189733b F322W2) and `FLOOR_GIB` beside it; below
+- A download starts once home has room for the visit's peak and `FLOOR_GIB` beside it; below
   `PAUSE_GIB` nothing starts. The queue then waits and says so in `queue.log`.
 - The queue deletes no raw file; the maintainer decides when any go. It deletes only the Stage 1 and 2 files it wrote itself. Earlier products are moved to `superseded_<time>/`.
 - MAST downloads fail now and then; the queue tries again for about six hours. Zenodo refuses this machine: the maintainer
