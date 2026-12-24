@@ -1,7 +1,9 @@
-"""Draw each survey planet's in-house transmission spectrum, one figure a planet and one colour a mode.
+"""Draw the spectrum each survey retrieval fits, one figure a planet and one colour a mode.
 
 Run: python paper_figures/_build/plot_spectra.py [planet ...]. It writes <planet>_spectrum.png to paper_figures/ and
-the same figure as a PDF beside this script. Depths are as measured: no offset between modes is removed.
+the same figure as a PDF beside this script. The bins are those of the planet's run file in the vulcan-retrieval
+checkout beside this folder, so a mode, detector or wavelength range that is not fitted is not drawn. Depths are as
+measured: no offset between modes is removed.
 """
 
 import argparse
@@ -13,19 +15,19 @@ import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import yaml
 from matplotlib.axes import Axes
 from matplotlib.ticker import NullFormatter
 
 BUILD = Path(__file__).resolve().parent
-PAPER = BUILD.parents[1]
-REDUCED = PAPER / "data/inhouse_reductions"
+RETRIEVAL = BUILD.parents[2] / "vulcan-retrieval"  # the run files and the bins they fit
 PPM = 1e6
 MARKER_PT = 3.5
 LEGEND_GAP_PX = 10  # clear space kept around the legend
 LOG_SPAN = 3.0  # a spectrum whose longest wavelength is this many times its shortest gets a log axis
-WAVELENGTH_TICKS = (0.7, 1, 1.5, 2, 3, 4, 5, 7, 10)  # um, on the log axis
+WAVELENGTH_TICKS = (1.2, 1.5, 2, 3, 4, 5, 7, 10)  # um, on the log axis
 
-# mode: legend entry, colour. A mode keeps its colour in every figure.
+# start of a product's file name: legend entry, colour. A mode keeps its colour in every figure.
 MODES = {
     "SOSS": ("NIRISS SOSS", "#0072B2"),
     "F322W2": ("NIRCam F322W2", "#D55E00"),
@@ -35,45 +37,23 @@ MODES = {
     "MIRI_LRS": ("MIRI LRS", "#56B4E9"),
 }
 
-# planet: its visits, as (folder under data/inhouse_reductions, mode)
+# planet: its run file, runs/survey/<name>.yaml
 PLANETS = {
-    "GJ3470b": [("GJ3470b_F322W2", "F322W2"), ("GJ3470b_F444W", "F444W")],
-    "HAT-P-1b": [("HAT-P-1b", "G395H")],
-    "HAT-P-12b": [("HAT-P-12b_SOSS", "SOSS"), ("HAT-P-12b", "G395M"), ("HAT-P-12b_MIRI_LRS", "MIRI_LRS")],
-    "HAT-P-26b": [("HAT-P-26b", "G395H")],
-    "HAT-P-30b": [("HAT-P-30b", "G395H")],
-    "HD189733b": [("HD189733b_F322W2", "F322W2"), ("HD189733b_F444W", "F444W")],
-    "HD209458b": [
-        ("HD209458b_F322W2", "F322W2"),
-        ("HD209458b_F444W", "F444W"),
-        ("HD209458b_MIRI_LRS", "MIRI_LRS"),
-    ],
-    "NGTS-2b": [("NGTS-2b", "G395H")],
-    "TOI-1130b": [("TOI-1130b_SOSS", "SOSS"), ("TOI-1130b", "G395H")],
-    "WASP-15b": [("WASP-15b", "G395H")],
-    "WASP-39b": [
-        ("WASP-39b_SOSS", "SOSS"),
-        ("WASP-39b_F322W2", "F322W2"),
-        ("WASP-39b", "G395H"),
-        ("WASP-39b_MIRI_LRS", "MIRI_LRS"),
-    ],
-    "WASP-80b": [("WASP-80b_F322W2", "F322W2"), ("WASP-80b_F444W", "F444W"), ("WASP-80b_MIRI_LRS", "MIRI_LRS")],
-    "WASP-96b": [("WASP-96b_SOSS", "SOSS"), ("WASP-96b", "G395H")],
-    "WASP-107b": [
-        ("WASP-107b_SOSS", "SOSS"),
-        ("WASP-107b_F322W2", "F322W2"),
-        ("WASP-107b_F444W", "F444W"),
-        ("WASP-107b_G395H", "G395H"),
-        ("WASP-107b_MIRI_LRS", "MIRI_LRS"),
-    ],
-    "WASP-166b": [("WASP-166b_SOSS", "SOSS"), ("WASP-166b", "G395M")],
-}
-
-# Reduced but left out of the planet's retrieval (planets.py of the spec builder): (folder, detector or order), legend
-NOT_FITTED = {
-    ("WASP-107b_SOSS", "ORDER1"): "NIRISS SOSS (not fitted)",
-    ("WASP-107b_SOSS", "ORDER2"): "NIRISS SOSS (not fitted)",
-    ("WASP-107b_G395H", "NRS2"): "NIRSpec G395H NRS2 (not fitted)",
+    "GJ3470b": "gj3470b_all",
+    "HAT-P-1b": "hatp1b_all",
+    "HAT-P-12b": "hatp12b_all",
+    "HAT-P-26b": "hatp26b_all",
+    "HAT-P-30b": "hatp30b_all",
+    "HD189733b": "hd189733b_all",
+    "HD209458b": "hd209458b_all",
+    "NGTS-2b": "ngts2b_all",
+    "TOI-1130b": "toi1130b_all",
+    "WASP-15b": "wasp15b_all",
+    "WASP-39b": "wasp39b_all",
+    "WASP-80b": "wasp80b_all",
+    "WASP-96b": "wasp96b_all",
+    "WASP-107b": "wasp107b_all",
+    "WASP-166b": "wasp166b_all",
 }
 
 
@@ -103,15 +83,11 @@ def read_spectrum(path: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return np.array([low, high]), PPM * rp**2, 2 * PPM * rp * np.array([err_low, err_high])
 
 
-def spectrum_files(visit: str) -> list[tuple[str, Path]]:
-    """Return (detector or order, table) of a visit: with the added errors, or the copy made for figures, if any."""
-    found = []
-    for path in sorted((REDUCED / visit / "spectrum").glob("*_R100.csv")):
-        variants = [path.with_name(f"{path.stem}{end}.csv") for end in ("_for_plots", "_total_err")]
-        found.append((path.stem.split("_")[-2], next((v for v in variants if v.exists()), path)))
-    if not found:
-        raise FileNotFoundError(f"no *_R100.csv in {REDUCED / visit / 'spectrum'}: reduce the visit first")
-    return found
+def fitted_files(planet: str) -> list[Path]:
+    """Return the spectrum tables that the planet's run file fits, cut to the fitted bins by the spec builder."""
+    path = RETRIEVAL / "runs/survey" / f"{PLANETS[planet]}.yaml"
+    config = yaml.safe_load(path.read_text())["config"]
+    return [RETRIEVAL / config["obs_dir"] / name for group in config["combo"] for name in config["obs_products"][group]]
 
 
 def place_legend(ax: Axes, wave: np.ndarray, low: np.ndarray, high: np.ndarray) -> None:
@@ -129,26 +105,24 @@ def draw(planet: str) -> None:
     """Draw and save one planet's figure."""
     fig, ax = plt.subplots(figsize=(6.5, 6.5))
     all_edges, bars, labels = [], [], set()
-    for visit, mode in PLANETS[planet]:
-        name, colour = MODES[mode]
-        for group, path in spectrum_files(visit):
-            label = NOT_FITTED.get((visit, group), name)
-            edges, depth, err = read_spectrum(path)
-            wave = edges.mean(axis=0)
-            ax.errorbar(
-                wave,
-                depth,
-                yerr=err,
-                fmt="o" if label == name else "^",
-                ms=MARKER_PT,
-                color=colour,
-                elinewidth=0.8,
-                capsize=0,
-                label=None if label in labels else label,
-            )
-            labels.add(label)
-            all_edges.append(edges)
-            bars.append([wave, depth - err[0], depth + err[1]])
+    for path in fitted_files(planet):
+        label, colour = next(MODES[mode] for mode in MODES if path.name.startswith(mode))
+        edges, depth, err = read_spectrum(path)
+        wave = edges.mean(axis=0)
+        ax.errorbar(
+            wave,
+            depth,
+            yerr=err,
+            fmt="o",
+            ms=MARKER_PT,
+            color=colour,
+            elinewidth=0.8,
+            capsize=0,
+            label=None if label in labels else label,
+        )
+        labels.add(label)
+        all_edges.append(edges)
+        bars.append([wave, depth - err[0], depth + err[1]])
     blue, red = np.min(np.hstack(all_edges)), np.max(np.hstack(all_edges))
     if red > LOG_SPAN * blue:
         ax.set_xscale("log")
