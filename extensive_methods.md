@@ -1980,6 +1980,14 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   opacity at 800-2000 K is therefore incomplete, and a CS2 abundance is less certain than the others.
   - The run report's 1e-4 check for unmodelled species is too loose for CS2: a mixing ratio of 1e-5 adds about
     420 ppm at 4.5-4.7 um [M, vulcan-forward].
+- The network has few reactions that destroy HSO (decided: unchanged for these runs, since the survey uses a published upstream network and no self-made one).
+  - In `SNCHO_photo_network_2025.txt` HSO is a reactant in one listed reaction, HSO + M -> SO + H + M. Four others make it (HO2 + SH, HO2 + H2S, SH + O2, SH + NO2), and their
+    reverses destroy it with OH, H2O, O and NO [M, the file]. Only the one with O is fast: about 1e-10 cm3/s at 600-1200 K, against 1e-16 or less for the others [M, from the network's
+    rates and vulcan3's NASA9 data], and it needs free O. Reactions with H, SH and S, the channels OH + HSO -> H2O + SO and O + HSO -> OH + SO, and photolysis are missing.
+  - On a WASP-39b test column (evening limb, 10 x solar, one model and no fit) HSO holds up to 40 % of the sulfur near 0.2 mbar. Nine added HSO reactions, with the rates of
+    photochem's `zahnle_earth` network, nearly remove it. Mean SO2 at 0.01-10 mbar rises by 11 %, and SO2 at 0.2 mbar by 40 % [reported from a separate test, not rerun here].
+  - Size [E]: 11 % more SO2 is about 0.045 dex, some 0.2 of the 0.25 dex S/O error of the earlier WASP-39b fit. Expected direction, not tested: a fit needs more sulfur for the
+    same SO2, so S/O comes out high. No other planet has a number.
 - The UV cross sections are for room temperature in every layer (decided; reason under "Chemistry, radiative transfer, temperature").
   - The hot tables are worse for SO2 and doubtful for NH3 (the ExoMol 2020 paper lists its "562 K" data at 289 and 296 K). For CO2, H2O, SH, H2S, COS and
     CS2 they are better than the room ones for hot layers: CO2 absorbs 100 times or more as much above 195 nm at 600 K. So this is a known error, not only a noise term.

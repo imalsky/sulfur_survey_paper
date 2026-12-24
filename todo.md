@@ -26,6 +26,8 @@ Item numbers are kept because other files cite them.
 32. **Limb-darkening systematic for each planet, after the retrievals finish** (decided; nothing to run before then). Reweight each finished
     posterior with the spectrum made from a second stellar grid, and quote the shift as that planet's systematic (`extensive_methods.md`
     "Light curves"). No second set of retrievals. GJ 3470b has no second grid that covers its star, so its shift cannot be measured this way.
+33. **Test the missing HSO reactions, after the retrievals finish** (decided: the network stays as it is for these runs). The 2025 network has few ways
+    to destroy HSO, so it may make too little SO2. Measure what the missing reactions do to S/O (`extensive_methods.md` "Limitations to state in the paper").
 3b. **Differences from published spectra with no shown cause.** Blocked on files that are not public: HAT-P-1b NRS2 (a 51 ppm step at 4.65 um; kept with the cause unknown),
     WASP-107b NRS2 (left out of the fit), and +24 and +55 ppm of WASP-96b G395H's offset. The same holds for the HD 209458b Eureka! error
     bars of Xue et al. 2024 (about 1.7 times ours in F444W, of which a factor of about 1.17 is unexplained; kept). The WASP-39b MIRI drop past 10 um (not fitted) needs a second visit. Each is in `notes.md`.
