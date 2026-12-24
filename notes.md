@@ -8,13 +8,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 ## Current state
 
 - The full rerun of the reductions started on 2026-12-23 (code `5ef6a79f`), with every choice marked "next full rerun" below. The test on WASP-39b's four visits passed (`trial_check.py`), and the other 29 visits are being fitted.
-  HD 189733b F444W was refused, one depth chain being too short, and is to be refitted with longer chains (`extensive_methods.md`, the NIRCam "Steps" row).
+  HD 189733b F322W2 and F444W were refused, one depth chain being too short in each, and are to be refitted with longer chains (`extensive_methods.md`, the NIRCam "Steps" row).
   Every spectrum, comparison and fit described in this file is from before it.
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
   sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
   is reduced in house and passes its comparison or is accepted on a traced cause, except HAT-P-12b MIRI, HAT-P-1b NRS2 (accepted, cause open) and WASP-107b NRS2
-  (left out). HD 189733b F322W2: at
-  26000 steps its chains pass the floor (`b3d73cc`); it fails the bar against Zhang et al. 2025 and is accepted
+  (left out). HD 189733b F322W2: the spectrum in use, at
+  26000 steps, passes the floor on chain length (`b3d73cc`); it fails the bar against Zhang et al. 2025 and is accepted
   (confirmed by the maintainer) on agreement with Fu et al. 2024 and on a traced cause: their pipeline run end to end and
   its ramp sampling reproduce their table to 5 ppm rms ("HD 189733b F322W2 slope trace").
   WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
