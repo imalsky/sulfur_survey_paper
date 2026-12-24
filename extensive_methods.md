@@ -1043,6 +1043,8 @@ measured; the HAT-P-30b file has 10).
     visit's measured grid-minus-ours depths, about one GPU-hour a planet. Rejected: fitting several grids (doubles
     a planet's GPU time) and a free slope per detector (more sampler time, and it can absorb a real molecular
     slope). GJ 3470 has no other grid with a node near the star, so its grid systematic cannot be measured.
+  - Planned, not done (decided): after the retrievals finish, each planet also gets an error on S/O and C/O from the uncertainty of the laboratory reaction rates, computed with the model's
+    gradients. It is quoted next to the retrieval's own error bar and the limb-darkening shift.
   - Stagger has no node within 140 K of TOI-1130 or 357 K of WASP-80, and none above [M/H] 0. MPS-ATLAS sets 1
     and 2 have a node near every host [M, `notes.md` "Limb-darkening grid"].
   - The grid is interpolated to each host (decided by the maintainer). Eureka! 1.4 calls ExoTiC-LD with no
@@ -1929,7 +1931,9 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - Each planet's Kzz and S/O are reported beside the share of the prior its chemistry rejected, by fifth of the Kzz, S/O, metallicity and C/O priors
   (the certificate's `prior_batch` block, from the run's first batch). A deficit of posterior weight at low Kzz, where that share is largest, is not
   read as a measurement.
-- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; running since 2026-12-24). There are no injection
+- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; running since 2026-12-24). A run that reaches its time limit before
+  3000 effective samples is resumed from its checkpoint automatically, at most twice (decided); HAT-P-12b and WASP-107b are not covered, and a run that crashes or fails its end check
+  is looked into first (vulcan-retrieval `notes.md` "HPC (NAS GH200) and daw"). There are no injection
   runs, no S/O classes and no separate pilots (decided by the maintainer).
 - Two checks follow the main runs (approved by the maintainer, not run). Neither needs NAS time. Trials: `notes.md` "Retrieval: planned checks".
   - **Is the sulfur gas needed?** Every planet, one rule. The run keeps the chemistry of every certified sample. The spectra of all of them are

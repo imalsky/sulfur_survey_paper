@@ -420,7 +420,7 @@ clouds whatever the star's magnesium-to-silicon ratio (Calamari et al. 2024). Wi
 WASP-39b, HAT-P-12b and WASP-80b. HD 209458b fits better with enstatite, and the choice moves its C/O and S/O by about half a sigma. Chubb et al. 2026 prefer
 forsterite over enstatite alone for that planet once NIRCam and Hubble data join MIRI. WASP-107b could not be tested, because its run had not settled.
 
-The sampler is nautilus with 1000 live points, and a final run stops at 3000 effective samples. To save time, each chemistry solve starts from a
+The sampler is nautilus with 1000 live points, and a final run stops at 3000 effective samples. Most runs that reach their time limit first are continued, at most twice. To save time, each chemistry solve starts from a
 similar solved case. Every run therefore ends with a **cold check**: a batch of results is solved again from scratch, and the run fails if the mean metallicity, C/O, Kzz
 or S/O shifts by more than 0.125 sigma, or if more than 15 % of them do not solve. A result that does not solve gets one second try, with more steps and with
 very rare gases no longer slowing the solver. The second try only serves the check: the fit itself never uses it.
@@ -451,6 +451,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
 - Kzz and S/O are reported beside the share of the prior that the chemistry could not solve. That share is largest at low Kzz, so a lack of
   low-Kzz results is not read as a measurement.
 - A fit with MIRI also gives S/O from the samples where the mineral cloud is negligible, if there are any.
+- Planned, not done: an error on S/O and C/O for each planet from the uncertainty of the laboratory reaction rates, quoted next to the fit's own error and the limb-darkening shift.
 - There are no injection runs, no S/O classes and no separate pilots (decided).
 - Two checks follow the main runs (approved, not run yet):
   - **Is the sulfur gas needed?** For every planet, the finished run's spectra are computed again without SO2, then without H2S, and we report how
