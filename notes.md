@@ -313,8 +313,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - The smooth form is a little too small on NIRCam F322W2: with the raw matrix the slope error is 5-8 % larger on all five visits, and 0-5 % smaller on F444W [M, independent review of the code]. The rest of the pattern is the
     amplifier structure below. On SOSS order 1 the scatter about the smooth form is sampling noise.
   - What it does not mend: drifts slower than the residuals show (HD 209458b F322W2, WASP-166b), a misfit inside the transit (WASP-107b SOSS), and the stronger correlation inside one NIRCam amplifier (+0.07 [M, outside review]).
-  - Before the next fits: the matrix is measured again on the new light curves, and the fake-dip test repeated on NIRCam, since the row step lowers the shared part (mean correlation 0.60 to 0.49, 0.56 to 0.45 and 0.41 to 0.25 on three
-    visits [M, "NIRCam row-by-row 1/f subtraction"]).
+  - Repeated on the light curves of the full redo (NIRCam with the row step, same scripts and same rule, all 42 sets) [M, `known_answer/redo/`]: all four conditions hold again, and the matrix now matters more. Error over
+    quoted error, rms of the four parameters: NIRCam planets 1.46 with independent bins and 1.10 with the matrix (C/O alone 1.93 and 1.13), SOSS planets 1.18 and 1.09, NIRSpec 0.99 both ways. The recovered values are 21 % closer to the truth on
+    the NIRCam planets. ln probability of a fake dip's spectrum: +1.4 on NIRCam (95 % +0.7 to +2.3), +0.8 on SOSS, 0.0 on NIRSpec. The row step made each bin's error smaller and left part of the noise the bins share, so independent bins
+    are now worse than before it (1.27 then). False slopes over their errors on NIRCam: 1.80 independent, 1.26 with the matrix. Still high: HD 209458b (1.28 with the matrix), from the curve its drifts put on F322W2 (5.1 sigma, 4.8 before).
   - MIRI, whose light curves have a Gaussian process: the slow noise is not counted twice, so the rule is the same [M, `miri/miri_gp.log`, five visits fitted with the process]. It is 0.26-0.57 of a depth's variance (median bin) and
     stays in each bin's own error, which the matrix does not touch. Its series are hardly shared between bins (mean correlation -0.01 to +0.08), and the matrix is the same with the process in or out of the residuals. The matrix is
     small on MIRI: slope errors grow by 1.02-1.04, against 1.00-1.07 with the slow noise given its own correlation.
