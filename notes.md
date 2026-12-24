@@ -2113,6 +2113,13 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: their stated aperture and free limb darkening bring the ratio to about 0.85; a factor of about 1.17
     stays unexplained (OPEN; our errors match our own scatter). Accepted by the maintainer on the traced
     part (`accepted_comparisons.csv`).
+- **HD 209458b F322W2 error ratio after the full rerun** [M, `records/reduction_checks/HD209458b_checks/f322w2_errors/` (`row_step.py`, `.log`)]. The new spectrum
+  fails only the error ratio against Xue et al. 2024: 0.62 (limit 0.7); median 0.26, none beyond 2 sigma, slope 1.8 scaled errors.
+  - Cause: the NIRCam row-by-row noise step. The earlier light curves, made without it, fitted with the same code, orbit and trims, give 0.71 and pass all four checks. The step
+    lowers the scatter over the given errors from 1.51 to 1.30 and the depth errors by 13 % (9 to 15 % over the 37 bins).
+  - The rest of the gap to 1 was there before and is that of F444W (above): their free limb darkening would widen our errors by 1.26 (least squares); the remainder is not traced.
+    F444W itself went from 0.66 to 0.58, from the same step.
+  - Verdict: the new failure is traced and tested.
 - **NIRCam row-by-row 1/f subtraction, measured on three visits** [M, `records/reduction_checks/paper_differences/hd189733b/item4_rowstep.py`,
   `logs/item4_*.log`]. The median of each row's unlit columns, subtracted per integration before our column background
   (SPARTA's step; Eureka!'s `bg_row_by_row`, off in our control files). Visits: HD 189733b F444W and F322W2, HD 209458b F444W.
@@ -2426,6 +2433,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - One independent review: correct; the axes, the 0-based counting `manual_clip` uses and the margin were checked
     by runs. Its one caveat is taken: a point Eureka! masked has an error of 0 and is now left out of the rule, so
     a fully masked bin cannot remove an integration (same result on every visit: only integration 443).
+  - After the full rerun (revision 3, one orbit for the planet) order 1 fails the median as well as the slope: 0.538 (limit 0.5; 0.496 before) and +59.7 +- 6.8 ppm/um (8.7 scaled errors;
+    7.7 before). Same cause, tested on the new light curves: with the paper's free limb darkening all four checks pass (0.456, slope 1.4) [M, `redo_median/` in the same folder].
+    Order 2 passes either way.
 - **MIRI: HD 209458b ramp** [M, `records/reduction_checks/miri_hd209458b_ramp/` (white-light logs of two
   variants on the 2000-integration cut, code of 87bbd8c); Chubb et al.'s record, Zenodo 20089901]. With the ramp
   and r1 bounded at 5-100 per day the white fit stops: r1 5.26 at its lower bound.
