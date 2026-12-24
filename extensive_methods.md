@@ -1289,8 +1289,9 @@ measured; the HAT-P-30b file has 10).
   `data/inhouse_reductions/accepted_comparisons.csv` (decided). The four checks and their limits are the same for all:
   - "passes";
   - "differs, known explanation": the maintainer accepted it, and a test shows that every failed check passes once the stated cause is
-    taken out. Its rows say `known`, with the numbers and the record. Most of these tests were run on the light curves before the full rerun; each row says so;
-  - "differs, accepted, cause open": accepted for another stated reason (row `open`); no accepted visit has it now;
+    taken out. Its rows say `known`, with the numbers and the record, and say so where the test was run on the light curves before the full rerun;
+  - "differs, accepted, cause open": accepted though the cause is unknown or only partly explained (row `open`). HD 209458b F444W (error ratio, a factor of about 1.17
+    unknown), GJ 3470b F322W2 (slope, about half explained) and WASP-166b (slope, on the limit once the causes are out);
   - "FAILS": all else. A row names the commit of the `compare.json` it accepts, so a rerun fails until it is accepted again.
 - A visit with no published spectrum is accepted when all three of these hold, after a literature search. Its
   result is marked "no published comparison".
@@ -1398,7 +1399,7 @@ a planet that lacks it. Decided for all 11 NIRCam and all five MIRI visits. All 
 both where they apply; those of HAT-P-1b and HD 209458b still hold the spectra before the full rerun. Of the runs so far, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
-  out"), measured on the spectra before the row-by-row noise step and not measured again since. A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
+  out"). Measured again on the spectra with the row-by-row noise step it is the same (0.400 +- 0.011 % on the four HD spectra, 0.389 +- 0.010 % on all 11 visits). A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
 - **MIRI sky** (`miri_sky.py`, subtracted in Stage 3; `stage3_revision` 3). Per pixel, the sky under the trace over the mean of the two side
   regions, less 1, is measured on 26 blank-sky exposures (`data/miri_blank_skies/`), reduced with the visits' own Stage 1 settings. A line in 1/groups through the blanks within a factor 2 of
   the visit's groups gives the excess at its own ramp length, and that times each integration's background is subtracted.

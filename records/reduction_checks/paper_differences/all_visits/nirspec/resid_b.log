@@ -1,0 +1,40 @@
+WASP-96b nrs2: n90 off +119.2 slope -28.4+-27.7 (1.0) med|r| 0.11 >2: 0.00 ratio med 0.99 (blue half 0.99 red half 1.00, range 0.58-1.14) chi2/dof line 0.05
+   largest |resid| (wave, sigma, ppm diff incl offset): [(4.432, 0.68, 462.0), (4.301, 0.66, 404.0), (4.105, -0.64, -130.0), (4.202, 0.47, 286.0)] | runs>=3 beyond 1sigma: []
+   not compared published bins: []
+NGTS-2b nrs1: n30 off -39.6 slope -11.1+-11.3 (1.0) med|r| 0.18 >2: 0.00 ratio med 0.97 (blue half 0.96 red half 0.99, range 0.87-1.03) chi2/dof line 0.06
+   largest |resid| (wave, sigma, ppm diff incl offset): [(3.456, -0.52, -72.0), (3.007, 0.38, -17.0), (2.861, 0.36, -14.0), (3.422, -0.36, -61.0)] | runs>=3 beyond 1sigma: []
+   not compared published bins: []
+NGTS-2b nrs2: n30 off -46.2 slope +10.5+-18.9 (0.6) med|r| 0.29 >2: 0.00 ratio med 0.92 (blue half 0.92 red half 0.92, range 0.84-0.98) chi2/dof line 0.18
+   largest |resid| (wave, sigma, ppm diff incl offset): [(4.039, 0.81, 12.0), (4.736, 0.76, 35.0), (3.881, -0.7, -96.0), (5.027, -0.7, -132.0)] | runs>=3 beyond 1sigma: []
+   not compared published bins: [[5.1538945, 5.2054335]]
+HAT-P-30b nrs1: n30 off +62.3 slope +12.4+-11.4 (1.1) med|r| 0.09 >2: 0.00 ratio med 1.02 (blue half 1.02 red half 1.03, range 0.97-1.06) chi2/dof line 0.04
+   largest |resid| (wave, sigma, ppm diff incl offset): [(3.192, 0.56, 103.0), (2.804, -0.52, 3.0), (3.037, 0.32, 87.0), (3.669, 0.3, 84.0)] | runs>=3 beyond 1sigma: []
+   not compared published bins: []
+HAT-P-30b nrs2: n30 off +44.6 slope -36.3+-8.6 (4.2) med|r| 0.11 >2: 0.00 ratio med 1.00 (blue half 1.01 red half 0.98, range 0.94-1.06) chi2/dof line 0.03
+   largest |resid| (wave, sigma, ppm diff incl offset): [(3.959, 0.45, 82.0), (4.978, -0.44, -16.0), (4.597, -0.38, 1.0), (4.039, 0.32, 73.0)] | runs>=3 beyond 1sigma: []
+   not compared published bins: [[5.153894166, 5.205433166]]
+HAT-P-1b nrs1: n41 off -17.5 slope +10.9+-17.4 (0.6) med|r| 0.19 >2: 0.00 ratio med 1.02 (blue half 1.02 red half 1.01, range 0.83-1.13) chi2/dof line 0.15
+   largest |resid| (wave, sigma, ppm diff incl offset): [(3.006, 1.74, 90.0), (2.886, -0.57, -59.0), (3.146, -0.54, -52.0), (3.486, 0.45, 13.0)] | runs>=3 beyond 1sigma: []
+   not compared published bins: []
+HAT-P-1b nrs2: n65 off -13.8 slope +52.6+-12.1 (4.4) med|r| 0.22 >2: 0.00 ratio med 1.05 (blue half 1.03 red half 1.06, range 0.86-1.13) chi2/dof line 0.10
+   largest |resid| (wave, sigma, ppm diff incl offset): [(4.653, 0.92, 104.0), (5.133, 0.91, 147.0), (4.713, 0.89, 102.0), (4.973, 0.75, 105.0)] | runs>=3 beyond 1sigma: []
+   not compared published bins: []
+WASP-166b nrs1: n128 off +30.7 slope +23.5+-3.9 (6.1) med|r| 0.25 >2: 0.00 ratio med 0.94 (blue half 0.93 red half 0.96, range 0.86-1.26) chi2/dof line 0.13
+   largest |resid| (wave, sigma, ppm diff incl offset): [(4.966, 1.08, 209.0), (4.104, -0.96, -47.0), (4.139, 0.88, 97.0), (4.876, 0.87, 150.0)] | runs>=3 beyond 1sigma: []
+   not compared published bins: [[2.800411, 2.818385], [2.818385, 2.836359], [2.836359, 2.854333], [2.854333, 2.872307]]
+WASP-107b_G395H nrs1: n286 off -71.4 slope -71.8+-19.7 (3.6) med|r| 0.33 >2: 0.01 ratio med 0.96 (blue half 0.96 red half 0.95, range 0.77-1.58) chi2/dof line 0.34
+   largest |resid| (wave, sigma, ppm diff incl offset): [(3.68, -2.27, -522.0), (2.966, 2.21, 336.0), (3.024, 1.94, 190.0), (2.987, -1.86, -384.0)] | runs>=3 beyond 1sigma: []
+   not compared published bins: [[2.73381, 2.73721], [2.73721, 2.74061]]
+Traceback (most recent call last):
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/differences/nirspec/lib/resid_report.py", line 13, in <module>
+    fits = LS.fit_channels(s, topdir, "pub", orb)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/dae2318f/code/reduction_pipeline/least_squares_fit.py", line 95, in fit_channels
+    with h5py.File(lc_file(topdir, det, variant), "r") as h:
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/dae2318f/code/reduction_pipeline/reduce.py", line 660, in lc_file
+    found = glob.glob(str(topdir / newest_dir(topdir, det, f"Stage4_{variant}") / "*" / "S4_*_LCData.h5"))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/dae2318f/code/reduction_pipeline/reduce.py", line 266, in newest_dir
+    raise FileNotFoundError(f"no output under {topdir / detector / folder}; run that step first")
+FileNotFoundError: no output under /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/dae2318f/data/inhouse_reductions/WASP-107b_G395H/nrs2/Stage4_pub; run that step first

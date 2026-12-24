@@ -1,0 +1,12 @@
+baseline (current compare, our orbit, fixed MPS LD):
+   offset +30.7 ppm | slope +23.5 +- 3.9 ppm/um (6.09 scaled errors) | median|resid| 0.254 | frac>2sig 0.000 | error ratio 0.942 | checks [1, 1, 1, 0] PASS=False
+A: Mayo orbit + free LD + line+trace terms, LEAST SQUARES (rung 6, unbinned):
+   offset +14.6 ppm | slope +17.1 +- 2.7 ppm/um (6.31 scaled errors) | median|resid| 0.139 | frac>2sig 0.000 | error ratio 1.031 | checks [1, 1, 1, 0] PASS=False
+B: same, POSTERIOR MEDIAN (emcee, time-binned x8), errors = posterior 16-84:
+   offset +8.2 ppm | slope +9.1 +- 2.7 ppm/um (3.36 scaled errors) | median|resid| 0.150 | frac>2sig 0.000 | error ratio 1.031 | checks [1, 1, 1, 0] PASS=False
+  median-LS depth, mean ppm: -10.2  scatter 12.5
+drv_nf1 vs nf6 rows: 128 128 columns ['wave_low', 'wave_hig', 'masked_points', 'published_ppm', 'published_err_ppm', 'fixed_ppm', 'fixed_err_ppm', 'free_ppm', 'free_err_ppm']
+  frame correction (nf6-nf1, free LD), ppm: n=128 mean -1.3; by third: [-0.3, -0.8, -2.8]
+C: B + all-six-files median frame (depth shift from drv_nf6 - drv_nf1 tables; NOT a Stage 4 rerun):
+   offset +7.5 ppm | slope +7.9 +- 2.6 ppm/um (3.01 scaled errors) | median|resid| 0.155 | frac>2sig 0.000 | error ratio 1.031 | checks [1, 1, 1, 0] PASS=False
+   unmatched bins in the correction: 0

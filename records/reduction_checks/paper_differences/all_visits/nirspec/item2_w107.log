@@ -1,0 +1,7 @@
+ld_coeffs wave vs current bins, max diff um: 4.440892098500626e-16 286 286
+our current orbit {'t0': 60118.44885886092, 'a': 18.079479278931654, 'inc': 89.65158063935553} 
+their orbit [E] {'t0': 60118.44888526987, 'a': 18.08690748402475, 'inc': 89.62371921501881}
+base (our current orbit/LD, production clip)      : offset -71.4 ppm | slope -71.8 +- 19.7 ppm/um (3.65 scaled errors) | median|resid| 0.326 | frac>2sig 0.007 | error ratio 0.956 | checks [1, 1, 1, 0] PASS=False
+Sing LD (mu_min 0) + their orbit [E] + trim 3     : offset -13.5 ppm | slope +9.6 +- 19.7 ppm/um (0.48 scaled errors) | median|resid| 0.305 | frac>2sig 0.007 | error ratio 0.959 | checks [1, 1, 1, 1] PASS=True
+same + spot template, no clip (their recipe)      : offset -1.9 ppm | slope -3.4 +- 19.2 ppm/um (0.18 scaled errors) | median|resid| 0.279 | frac>2sig 0.007 | error ratio 0.994 | checks [1, 1, 1, 1] PASS=True
+Sing LD (mu_min 0.1) + their orbit + trim + spot  : offset +95.8 ppm | slope +1.5 +- 19.3 ppm/um (0.08 scaled errors) | median|resid| 0.278 | frac>2sig 0.007 | error ratio 1.000 | checks [1, 1, 1, 1] PASS=True

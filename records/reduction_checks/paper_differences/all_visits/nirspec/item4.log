@@ -1,0 +1,10 @@
+steps: [] n bins 114 median LS err ratio ours/pub (compare): 0.8623054243571926
+nearest-centre match max |dwave| um: 8.881784197001252e-16
+median error ratios ours/CASCADe | ours/TEATRO:
+  base (line, fixed LD, LS)           : 0.862 | 0.886   [compare's own 0.86 uses driver errors: 0.862]
+  (a) CASCADe model: quad + trace x2  : 1.193 | 1.226   [error of (a) / base error: 1.383]
+  split: quadratic only 1.366x base (ratio to CASCADe 1.178); trace terms only 1.015x base (ratio to CASCADe 0.874)
+  (b) TEATRO rule max(post sd, resid-based): resid-based/ours 0.946; max/ours 1.000; ratio to TEATRO 0.886; to CASCADe 0.862
+  rms(residual)/stated error median 1.252; reduced chi2 median 1.582
+  bar with (a): offset -15.6 ppm | slope +7.2 +- 12.0 ppm/um (0.61 scaled errors) | median|resid| 0.222 | frac>2sig 0.000 | error ratio 1.193 | checks [1, 1, 1, 1] PASS=True
+  bar with line baseline errors: offset +21.6 ppm | slope -11.1 +- 16.5 ppm/um (0.67 scaled errors) | median|resid| 0.425 | frac>2sig 0.000 | error ratio 0.862 | checks [1, 1, 1, 1] PASS=True

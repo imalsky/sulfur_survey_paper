@@ -1,0 +1,38 @@
+ours_NRS1                        n=  75 2.900-3.711 um  median depth    14233 ppm  median err  211.1
+exoTEDRF_NRS1(Zenodo)            n=  86 2.805-3.718 um  median depth    14244 ppm  median err  145.6
+Eureka_fig_NRS1                  n=  75 2.900-3.711 um  median depth    14149 ppm  median err  204.5
+ours_NRS2                        n=  90 3.828-5.149 um  median depth    14264 ppm  median err  309.2
+exoTEDRF_NRS2(Zenodo)            n=  91 3.831-5.169 um  median depth    14238 ppm  median err  195.8
+Eureka_fig_NRS2                  n=  90 3.828-5.149 um  median depth    14173 ppm  median err  315.2
+ours_SOSS_o1                     n= 119 0.854-2.780 um  median depth    14087 ppm  median err  103.3
+exoTEDRF_SOSS(Zenodo)            n= 466 0.601-2.827 um  median depth    14138 ppm  median err  170.5
+SOSS_o1_passbar_ref(Radica)      n= 361 0.853-2.827 um  median depth    14138 ppm  median err  153.5
+Radica2023_5310                  n=2605 0.600-2.829 um  median depth    14388 ppm  median err  417.9
+Wang2026_5995                    n= 278 0.606-2.824 um  median depth    14150 ppm  median err  188.5
+
+== NRS1, 2.87-5.2 um (0.1 um bins; first bins below 2.87 have errors of 500 ppm and are left out) ==
+ours_NRS1                      - exoTEDRF_NRS1(Zenodo)         : n=  9 offset   +28.8 +-  17.1 ppm  slope   -47.1 +-  75.4 ppm/um  rms 48.4
+ours_NRS1                      - Eureka_fig_NRS1               : n=  9 offset   +85.7 +-   7.0 ppm  slope   +31.5 +-  29.6 ppm/um  rms 19.8
+exoTEDRF_NRS1(Zenodo)          - Eureka_fig_NRS1               : n=  9 offset   +56.7 +-  15.9 ppm  slope   +80.5 +-  64.7 ppm/um  rms 44.9
+
+== NRS2, 2.87?-5.2 ==
+ours_NRS2                      - exoTEDRF_NRS2(Zenodo)         : n= 12 offset  +110.9 +-  26.5 ppm  slope   +67.6 +-  86.2 ppm/um  rms 87.8
+ours_NRS2                      - Eureka_fig_NRS2               : n= 12 offset  +113.9 +-   8.3 ppm  slope    -6.4 +-  28.1 ppm/um  rms 27.4
+exoTEDRF_NRS2(Zenodo)          - Eureka_fig_NRS2               : n= 12 offset    +3.1 +-  22.8 ppm  slope   -72.0 +-  73.6 ppm/um  rms 75.8
+
+== SOSS order 1, whole range 0.85-2.8, ours against the others ==
+ours_SOSS_o1                   - exoTEDRF_SOSS(Zenodo)         : n= 19 offset   -30.8 +-   9.1 ppm  slope   -10.6 +-  25.7 ppm/um  rms 38.6
+ours_SOSS_o1                   - SOSS_o1_passbar_ref(Radica)   : n= 19 offset   -30.8 +-   9.1 ppm  slope   -10.6 +-  25.7 ppm/um  rms 38.6
+ours_SOSS_o1                   - Radica2023_5310               : n= 19 offset  -241.7 +-  15.2 ppm  slope   -92.2 +-  36.3 ppm/um  rms 64.6
+ours_SOSS_o1                   - Wang2026_5995                 : n= 19 offset   -16.1 +-  27.4 ppm  slope  -260.8 +-  45.1 ppm/um  rms 116.0
+exoTEDRF_SOSS(Zenodo)          - SOSS_o1_passbar_ref(Radica)   : n= 19 offset    +0.0 +-   0.0 ppm  slope    -0.0 +-   0.0 ppm/um  rms 0.0
+
+== the junction: mean depth in the last SOSS bins (2.60-2.83) and the first good NRS1 bins (2.87-3.00), ppm ==
+  ours_SOSS_o1                     SOSS 2.60-2.83: (14585.719208745273, 116.51951243898269, 7)
+  exoTEDRF_SOSS(Zenodo)            SOSS 2.60-2.83: (14728.883874075129, 86.8980105048636, 26)
+  SOSS_o1_passbar_ref(Radica)      SOSS 2.60-2.83: (14728.883874980083, 86.8980105104432, 26)
+  Radica2023_5310                  SOSS 2.60-2.83: (14826.248766608383, 73.12601080962567, 229)
+  Wang2026_5995                    SOSS 2.60-2.83: (15108.713136848308, 114.93697853598977, 25)
+  ours_NRS1                        NRS1 2.87-3.00: (14579.448486470328, 69.8264598987343, 11)  3.00-3.20: (14310.134044417746, 47.33540106982862, 19)
+  exoTEDRF_NRS1(Zenodo)            NRS1 2.87-3.00: (14518.545019810857, 41.181484041974805, 14)  3.00-3.20: (14278.968265245943, 31.997078022071168, 19)
+  Eureka_fig_NRS1                  NRS1 2.87-3.00: (14508.901110017903, 65.94277641499369, 11)  3.00-3.20: (14235.928704926559, 45.9529017902205, 19)

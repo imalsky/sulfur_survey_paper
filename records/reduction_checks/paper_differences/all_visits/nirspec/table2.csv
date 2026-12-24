@@ -1,0 +1,29 @@
+item,visit,run,offset_ppm,slope_ppm_per_um,slope_scaled_err,slope_in_scaled_errors,median_abs_resid,frac_beyond_2sigma,error_ratio,checks_pass_order_resid_frac_ratio_slope,bar_pass,answer,measured_or_guess,caveat
+1,WASP-166b,current compare (our orbit; fixed MPS LD; line+steps),+30.7,+23.5,3.9,6.09,0.254,0.000,0.942,1 1 1 0,fail,start,M,
+1,WASP-166b,A: current Stage 4 pub LC; Mayo orbit; u1 u2 free 0-1; line + trace position + width; least squares (128 bins; no time binning),+14.5,+17.2,2.7,6.34,0.142,0.000,1.025,1 1 1 0,fail,estimator not yet in,M,
+1,WASP-166b,B seed 1: A + posterior median (emcee 32 walkers 600 burn 1500 steps; error multiplier prior 1.74+-0.75; LC time-binned x8),+8.0,+8.3,2.7,3.08,0.159,0.000,1.025,1 1 1 0,fail by 0.08,single run with all published choices EXCEPT the all-files frame; M,LC binned x8 for speed; masked columns (54 vs 10) and our Stage 1 not removed in any LC-level run
+1,WASP-166b,B seed 2 (different emcee seed),+8.1,+7.9,2.7,2.91,0.150,0.000,1.031,1 1 1 1,pass by 0.09,same; M,
+1,WASP-166b,B seed 3,+8.2,+9.1,2.7,3.36,0.150,0.000,1.031,1 1 1 0,fail by 0.36,same; M,
+1,WASP-166b,B mean of three seeds,+8.1,+8.4,2.7,3.1,,,,,at the bar,slope left +8.4 +- 2.7 (seed scatter 0.6); at 3 scaled errors: not decided,M,two of three seeds fail the slope check by a hair; one passes
+1,WASP-166b,C side estimate only: B + (drv_nf6 - drv_nf1) free-LD table difference per bin (all-six-files median frame),+7.2 to +7.5,+6.8 to +7.9,2.6-2.7,2.56-3.01,,,1.025-1.031,seeds 1-3: pass pass fail,not a run,NOT a Stage 4 run: adds a least-squares table shift to posterior medians,E,all-six-files Stage 4 LCs are not on disk (scratch/w166_red is gone; only arms/*.csv depth tables remain); the frame shift is -1.3 ppm mean and about -1 ppm/um
+1,WASP-166b,posterior median minus least squares (estimator alone),-10.7,,,,,,,,,estimator moves the offset by -10.7 ppm (scatter 12.3) and the slope by -8.9 ppm/um,M,
+2,HAT-P-30b NRS2,current compare,+44.6,-36.3,8.6,4.23,0.113,0.000,1.003,1 1 1 0,fail,start,M,
+2,HAT-P-30b NRS2,paper Stagger LD (recovered per-bin coefficients) only,-16.9,-8.4,8.0,1.05,0.115,0.000,0.999,1 1 1 1,pass,yes for the slope,M,paper LD recovered from the record's own models (depth_offsets/hatp30b)
+2,HAT-P-30b NRS2,paper Stagger LD + paper orbit (a 6.7989 i 82.7175),+2.0,-8.2,8.0,1.03,0.116,0.000,1.001,1 1 1 1,pass,yes (slope and offset),M,paper orbit alone: +64.2 / -36.5 fail
+2,WASP-107b NRS1,current compare (our orbit and MPS LD; production clip),-71.4,-71.8,19.7,3.65,0.326,0.007,0.956,1 1 1 0,fail,start,M,
+2,WASP-107b NRS1,Sing LD (mu_min 0 + q offsets -0.0378 +0.175) + their orbit [E] + trim 3,-13.5,+9.6,19.7,0.48,0.305,0.007,0.959,1 1 1 1,pass,yes,M,their orbit is an estimate [E] from their white-light record
+2,WASP-107b NRS1,same + spot template and no clip (their recipe),-1.9,-3.4,19.2,0.18,0.279,0.007,0.994,1 1 1 1,pass,yes (slope and offset),M,mu_min 0 is inferred from the offset and not stated by the paper
+2,WASP-107b NRS1,same with mu_min 0.1,+95.8,+1.5,19.3,0.08,0.278,0.007,1.000,1 1 1 1,pass,slope: yes whatever mu_min; offset: only if mu_min 0,M,the four checks do not test the offset
+3,WASP-96b NRS1,ours minus exoTEDRF Zenodo table (0.1 um bins 2.87-3.7 um; n 9),+28.8 +- 17.1,-47 +- 75,,,,,,,,,M,the Zenodo NRS1 table carries a +70 ppm constant (errors_found item 25)
+3,WASP-96b NRS1,ours minus Eureka! figure points,+85.7 +- 7.0,+31.5 +- 29.6,,,,,,,,,M,pass-bar run gives +91.2
+3,WASP-96b NRS1,exoTEDRF Zenodo minus Eureka! figure,+56.7 +- 15.9,+80 +- 65,,,,,,,,,M,
+3,WASP-96b NRS2,ours minus exoTEDRF Zenodo table (0.1 um bins; n 12),+110.9 +- 26.5,+68 +- 86,,,,,,,,,M,
+3,WASP-96b NRS2,ours minus Eureka! figure points,+113.9 +- 8.3,-6 +- 28,,,,,,,,,M,pass-bar run gives +119.2
+3,WASP-96b NRS2,exoTEDRF Zenodo minus Eureka! figure,+3.1 +- 22.8,-72 +- 74,,,,,,,,,M,
+3,WASP-96b SOSS o1,ours minus exoTEDRF Zenodo SOSS (0.1 um bins 0.9-2.8; n 19),-30.8 +- 9.1,-11 +- 26,,,,,,,,,M,
+3,WASP-96b SOSS o1,ours minus Radica 2023 (Archive 5310) / minus Wang 2026 (Archive 5995),-241.7 +- 15.2 / -16.1 +- 27.4,-92 +- 36 / -261 +- 45,,,,,,,,,M,published SOSS reductions differ among themselves by 250 ppm; parse checked on one row (rp^2 = depth %)
+3,WASP-96b junction,NRS1 2.87-3.00 um minus SOSS 2.60-2.83 um: ours / exoTEDRF Zenodo / Eureka! fig NRS1 minus exoTEDRF SOSS,-7 +- 136 / -210 +- 96 / -220 +- 109,,,,,,,,,inconclusive at 100 ppm,M,windows do not overlap; spectrum falls ~270 ppm across 2.9-3.1 um; window errors 70-117 ppm
+4,HAT-P-12b,base: line + fixed LD; LS errors; error ratio to CASCADe | TEATRO,,,,,,,0.862 | 0.886,,,start,M,
+4,HAT-P-12b,CASCADe systematics model: quadratic in time + trace row and FWHM terms,-15.6,+7.2,12.0,0.61,0.222,0.000,1.193 | 1.226,1 1 1 1,pass,quadratic term alone 1.37x our error (ratio 1.18); trace terms alone 1.015x. Large enough to cover 0.86; overshoots to 1.19; not reproduced,M,CASCADe errors are bootstrap; its and TEATRO's published errors differ by 4% (139 vs 133 ppm mean) although their models differ
+4,HAT-P-12b,TEATRO error rule max(posterior sd; in/out residual rms / sqrt N) on our line fit,,,,,,,1.000x our error (0.886 | 0.862),,,no (no change),M,TEATRO's model is ours (line; LD and orbit fixed); its 0.89 is untested
+4,HAT-P-12b,white-light out-of-transit rms at 28 s,,,,,,,154 ppm ours vs 306 ppm TEATRO,,,observation only,M,our stated white-light error 99 ppm; the 2x scatter difference does not appear in the spectral errors (1.1x)
