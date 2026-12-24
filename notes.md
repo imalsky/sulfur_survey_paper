@@ -266,6 +266,10 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Masking only what the search finds, 15 columns each [M, `mask_rule/` in the same folder]: it lets back WASP-39b columns that read shallow (2.019 um +202 ppm, 1.4 of its error; "Published masks" in the methods) and moves its 2.541 um bin
     by -566 ppm (1.9), so the search misses bad columns the paper caught. WASP-96b does not change; HAT-P-12b loses one bin; WASP-107b bins move by up to 1.2 of an error.
   - Fits, linear approximation: WASP-39b C/O +0.13 and cloud terms up to 0.31 sigma, WASP-107b at most 0.09.
+  - WASP-39b order 1 near 0.98 um, outside the fit (which starts at 1.02 um) and not masked [M, `records/reduction_checks/soss_field_stars/light_at_098um/`]. The bin at 0.983 um is 304 +- 53 ppm shallower than a line through
+    its neighbours, those at 0.973 and 0.993 um 112 and 135. Extra light lies on one side of the trace, over about 12 columns (near column 1897) and 20 rows. It is 1.15 % of the box in the 0.983 um bin, which predicts -239 ppm, so it explains most
+    of the dip. Carter et al. 2024's spectrum has the dip too: its 0.985 um bin is about 190 ppm below its neighbours. The search above missed it because it starts at 1.0 um; taken down to 0.86 um it finds
+    this one and no other on the six visits. The compact shape is that of a zeroth order of another star [I]; no Gaia star could be tied to it. Proposed: mask 0.973-0.990 um before this spectrum is plotted or refitted below 1.02 um.
 - **Trace position and width terms in the NIRSpec, NIRCam and SOSS light-curve fits.** Not used: proposed to stay so (MIRI has its own entry). In the main reduction 13 of 38 NIRSpec, 4 of 15 NIRCam and 12 of 32
   SOSS papers use them [P]. With y and y-width added, the median bin's BIC gets worse by 8 to 15 on every NIRSpec and NIRCam detector. By reweighting the 11 finished runs
   the largest shifts are C/O -0.31 sigma (HD 189733b) and O/H -0.23 (WASP-96b); the rest are at most 0.17 [M, same folder; SOSS position terms not tested]. The clearest case
@@ -2128,6 +2132,11 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     window alone overshoots, -13 to +14, so the mechanism is shown and the attribution is not complete [M, the same folder;
     `records/reduction_checks/cause_reviews/review_nircam_round4.txt`]. The star's wings still dim at 16-21 rows, so the wider window is the safer one; which depth is
     nearer the truth is not measured.
+  - A dip inside the transit, not the cause of the error gap [M, `records/reduction_checks/HD209458b_checks/f444w_transit_dip/`]. From 0.83 to 1.08 h after mid-transit (15 min) the white light curve is 249 ppm low, 8.8 times its white noise; the
+    next strongest window is -154 ppm (4.9), 3.3 h before mid-transit. The dip is the same in all 25 channels (-275 +- 11 ppm, chi-square 26 for 24). Trace position, width and background do not change then. Maguire et al. 2026's light curves of
+    the visit have it too (-212 +- 34 ppm), so it is in the data and not made by our reduction. Its cause is not known: a star or detector effect is not told apart.
+    Leaving it out moves the depths by -27 ppm together and no bin's shape by more than 0.54 of its error, the mid-transit by 0.2 s, and the channel scatter by 0.1 %. Our errors grow by 3 %, from the lost integrations, and the ratio to Xue et al. goes from 0.58 to
+    0.60. Both reductions hold the same integrations, so it cannot give the factor of 1.17. No mask and no refit.
   - Verdict: their stated aperture and free limb darkening bring the ratio to about 0.85; a factor of about 1.17
     stays unexplained (OPEN; our errors match our own scatter). On the new light curves their free limb darkening, orbit and trim together
     give 0.74, which passes all four checks; the gap that their aperture does not close is the factor above. Kept on the spectrum of the full rerun
@@ -3984,6 +3993,7 @@ shown to be ours.
     without the per-ramp term). Not known: the origin of the shape, light from field stars in each visit, the effect on
     the abundances.
   - Agreement with published spectra does not argue against it: SPARTA and CASCADe also take the sky from side columns.
+  - It is our own step: a word search of the saved texts of the MIRI LRS papers on our planets finds no use of blank-sky exposures, and an outside review of seven MIRI papers finds none either. The paper has to say so.
   - Adopted, with a line in 1/groups in place of a median over blanks (`extensive_methods.md` "Errors added to the fit's"). The correction's own uncertainty (the prediction error of the
     line and 15 % of the correction, in quadrature) is added to the bins of all five MIRI visits (decided by the maintainer). At 5-10 um it raises a bin's error by a median of 0.3 % (HD 209458b) to
     2.0 % (WASP-39b), and by at most 8.5 % (one WASP-107b bin) [M, `MIRI_LRS_MIRIMAGE_R100_total_err.csv` against `_R100.csv`]. It is not the 0.35 % depth term ("MIRI neighbour rows of the static-flag rule", not adopted). It should not count

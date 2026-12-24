@@ -125,6 +125,7 @@ where a rule for all planets replaces it. [Every setting and its source](extensi
 - **NIRISS:** the background has a step in brightness, so each side gets its own scale. Light from neighbouring stars is subtracted where it could move
   a fitted value by more than a quarter of its error.
 - **MIRI:** the sky under the star's image is brighter than the sky beside it. We measure the difference on 26 blank-sky exposures and subtract it.
+  This is our own step: no MIRI paper on these planets does it.
   A faint electronic signal (390 Hz) is removed too, as most papers that mention it do. It changes the depths by 3 ppm at most [M].
 
 ### Fitting the light curves
@@ -223,7 +224,7 @@ Data: NIRISS, NIRCam F322W2, NIRSpec G395H, MIRI.
 7. **Overlaps.** We dropped NIRISS at 2.44 to 2.78 um, most of NIRCam at 2.78 to 3.90 um, and one MIRI bin at 5.12 um, in favour of the instrument with smaller errors.
 8. **Accepted difference.** Our MIRI spectrum slopes against the published one, because that paper left the extra sky light in.
 
-Left alone: a jump in the NIRCam spectrum at 2.89 um with no known cause (that stretch is left out of the fit, because NIRSpec covers it), and two NIRCam outlier bins near 3.75 and 3.79 um, which stay in. The borrowed ultraviolet spectrum is about a third too faint at the wavelengths that matter most. The NIRSpec PRISM visit is not used.
+Left alone: a jump in the NIRCam spectrum at 2.89 um with no known cause (that stretch is left out of the fit, because NIRSpec covers it), and two NIRCam outlier bins near 3.75 and 3.79 um, which stay in. The borrowed ultraviolet spectrum is about a third too faint at the wavelengths that matter most. The NIRSpec PRISM visit is not used. The NIRISS bin at 0.98 um is about 300 ppm too shallow, mostly because of extra light beside the trace, probably another star's image. It is not masked, because the fit starts at 1.02 um.
 
 ### HD 209458b
 
@@ -237,7 +238,7 @@ Data: NIRCam F322W2 and F444W, MIRI.
 6. **Accepted difference, F322W2.** Our errors are smaller than the published ones. Removing the row noise explains part of it.
 7. **Accepted difference, F444W, cause unknown.** Our errors are much smaller than the published ones, and part of the gap is not explained.
 
-Left alone: with so little of the MIRI transit observed, the settling curve could trade off against the transit depth. This is not tested.
+Left alone: with so little of the MIRI transit observed, the settling curve could trade off against the transit depth. This is not tested. The F444W light curve has a 15-minute dip of about 250 ppm inside the transit, with no known cause. Another team's light curves show it too. Leaving it out would lower all depths by about 27 ppm and barely change their shape, and it does not explain item 7.
 
 ### HAT-P-26b
 

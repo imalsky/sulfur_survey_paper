@@ -1405,11 +1405,11 @@ The entries below are changes that were tested or proposed. Each says whether it
 Two errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
 `<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
 a planet that lacks it. Decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
-both where they apply; those of HAT-P-1b and HD 209458b still hold the spectra before the full rerun. Of the runs so far, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
+both where they apply, with the spectra of the full rerun. Of the runs so far, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
   out"). Measured again on the spectra with the row-by-row noise step it is the same (0.400 +- 0.011 % on the four HD spectra, 0.389 +- 0.010 % on all 11 visits). A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
-- **MIRI sky** (`miri_sky.py`, subtracted in Stage 3; `stage3_revision` 3). Per pixel, the sky under the trace over the mean of the two side
+- **MIRI sky** (`miri_sky.py`, subtracted in Stage 3; `stage3_revision` 3). This correction is our own: no MIRI paper on our planets makes it (`notes.md` "MIRI sky light under the trace"). Per pixel, the sky under the trace over the mean of the two side
   regions, less 1, is measured on 26 blank-sky exposures (`data/miri_blank_skies/`), reduced with the visits' own Stage 1 settings. A line in 1/groups through the blanks within a factor 2 of
   the visit's groups gives the excess at its own ramp length, and that times each integration's background is subtracted.
   - Error added: the prediction error of that line, and 15 % of the correction for its scale, in quadrature. At 5-10 um it raises a
