@@ -166,8 +166,8 @@ The size of the errors is fitted for each light curve, and the atmospheric fit i
 ### Accepting a spectrum
 
 Each spectrum must agree with a published one of the same visit within the errors and show no clear slope against it
-([exact limits](extensive_methods.md#accepting-a-spectrum)). A failure stops the planet until the maintainer accepts it, with a traced cause or marked
-"cause open" (HAT-P-1b, one detector). HAT-P-12b MIRI fails and waits for a decision. Every other visit in the fits passes or has been accepted.
+([exact limits](extensive_methods.md#accepting-a-spectrum)). A failure stops the planet until the maintainer accepts it with a known cause.
+Two visits wait for that: HAT-P-1b (one detector) and HD 209458b NIRCam F444W, whose causes are not fully known. Every other visit in the fits passes or has been accepted.
 
 ### Still open
 

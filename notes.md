@@ -7,9 +7,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Current state
 
-- The full rerun of the reductions started on 2026-12-23 (code `5ef6a79f`), with every choice marked "next full rerun" below. The test on WASP-39b's four visits passed (`trial_check.py`), and the other 29 visits are being fitted.
-  HD 189733b F322W2 and F444W were refused, one depth chain being too short in each, and are to be refitted with longer chains (`extensive_methods.md`, the NIRCam "Steps" row).
-  Every spectrum, comparison and fit described in this file is from before it.
+- The full rerun of the reductions, with every choice marked "next full rerun" below, has 32 of its 33 visits done (commit `d5ed2f0b`; code `5ef6a79f`, and `dae2318f` for HD 189733b); HD 189733b F322W2 is being refitted with
+  longer chains (`extensive_methods.md`, the NIRCam "Steps" row). Unless an entry says otherwise, the spectra, comparisons and fits described in this file are from before it.
+  - 18 of the 32 visits pass every check, HD 189733b F444W, WASP-80b F444W and MIRI and WASP-107b MIRI now among them. Twelve fail a check for a known cause and are accepted (`accepted_comparisons.csv`): the ten the maintainer accepted because the cause is known and documented
+    (GJ 3470b F322W2 and F444W, WASP-107b F322W2, NRS1 and SOSS, WASP-80b F322W2, WASP-166b NRS1, HAT-P-30b NRS2, HAT-P-12b SOSS, HD 209458b F322W2), WASP-39b MIRI, and HAT-P-12b MIRI, which passes against TEATRO ("MIRI pass-bar traces: WASP-80b and HAT-P-12b").
+  - Not accepted on the new spectra, since the cause is not fully known: HAT-P-1b NRS2 (slope 4.4 scaled errors) and HD 209458b F444W (error ratio 0.58).
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
   sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
   is reduced in house and passes its comparison or is accepted on a traced cause, except HAT-P-12b MIRI, HAT-P-1b NRS2 (accepted, cause open) and WASP-107b NRS2
@@ -36,8 +38,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   (agreement with the paper's other two reductions), WASP-107b MIRI (the paper's own Stage 1 choices with its fit's limb darkening and orbit) and WASP-107b
   G395H NRS1 (stated limb darkening); WASP-107b
   G395H NRS2 is left out (`not_compared`) until TEATRO's spectrum or the authors settle it (free limb darkening is
-  strongly supported as the cause, not demonstrated). HAT-P-12b MIRI fails on its rebuilt spectrum (median 0.63, 2 of 25 bins beyond 2 sigma, slope 4.4) and the
-  spec builder refuses it until the maintainer decides (`todo.md` item 30). HD 209458b MIRI passed
+  strongly supported as the cause, not demonstrated). HAT-P-12b MIRI: accepted on the full rerun (above). HD 209458b MIRI passed
   on its 10,000-integration cut (median 0.26, slope 0.87) with the stale catalogue mid-transit; it now holds the
   mid-transit of our NIRCam fits (decided) and passes on it with the sky subtracted (offset -48.0 ppm, median 0.20, error ratio 0.97,
   slope 2.17, `5854ce5c`). WASP-166b SOSS passes (`d95db28`).
@@ -2564,6 +2565,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     median |resid| 0.562 (limit 0.5), none beyond 2 sigma, error ratio 1.15, slope +51 ppm/um (2.0 scaled errors).
     It fails the median only. Against CASCADe: median 0.583 and slope +121 (3.5). CASCADe against TEATRO, with no
     fit: median 0.617, slope -80 (2.9). The two published reductions fail each other's bar.
+    After the full rerun, with the Gaussian process and trace terms, our light curves on TEATRO's 23 bins pass all four checks: median 0.46, none beyond 2 sigma, error ratio 1.32, slope 2.8
+    [M, `records/reduction_checks/miri_pass_bar_traces/hatp12b_teatro_bins/`]. So the visit is accepted by the rule above. Against CASCADe it fails the error ratio (1.45), the slope (5.2) and has 2 of 25 bins beyond 2 sigma.
   - The CASCADe slope matches a different start-of-visit treatment (CASCADe's own treatment of this visit is not
     published, so this is a match, not a demonstrated cause). Our light curves sit 2000-4200 ppm below the late baseline in
     integrations 6-50 redward of 6 um; our exponential ramp absorbs it, and its effect on the depths has a slope of

@@ -428,7 +428,7 @@
   1366/1 and WASP-96b 2734/2.
 - A mode's spectra enter a fit only after its known-answer visit passes.
 - The modes are done in this order: G395H and G395M, NIRCam, MIRI LRS, NIRISS SOSS. Each visit has passed or is
-  accepted for a stated reason (`accepted_comparisons.csv`), except HAT-P-12b MIRI, which waits for a decision; the published SOSS and MIRI spectra are comparisons only.
+  accepted for a stated reason (`accepted_comparisons.csv`), except HAT-P-1b NRS2 and HD 209458b F444W, which wait for a decision; the published SOSS and MIRI spectra are comparisons only.
 - **NIRISS SOSS (decided by the maintainer).** exoTEDRF does Stages 1-3 for every SOSS visit, followed by the
   survey's light-curve fits (`records/reduction_recipe_notes/register/outside_choices.csv`). The rule was that
   Eureka! reduces it if its pilot on WASP-39b and WASP-96b passes the bar against the published spectra; the
@@ -1251,7 +1251,7 @@ measured; the HAT-P-30b file has 10).
 
 - Each of our spectra is compared with a published spectrum of the same visit, after one constant per group is
   fitted.
-- HAT-P-12b MIRI fails and waits for a decision. Every other visit in the fits passes or has been accepted.
+- HAT-P-1b NRS2 and HD 209458b F444W fail on the full rerun and wait for a decision, their causes not being fully known. Every other visit in the fits passes or has been accepted.
 - It passes when all four of these hold:
   1. the median absolute difference is under 0.5 sigma;
   2. under 5 % of bins lie beyond 2 sigma;
@@ -1292,7 +1292,7 @@ measured; the HAT-P-30b file has 10).
     taken out. Its rows say `known`, with the numbers and the record. One exception, decided by the maintainer: WASP-107b MIRI, where a dropped
     detector row explains the largest outlier (that the published spectrum uses the row is inferred) and a simulation of the measured drift explains
     the size of the rest, but the checks still fail by a little with the row put back (`notes.md` "MIRI sky light under the trace");
-  - "differs, accepted, cause open": accepted for another stated reason (row `open`): HAT-P-1b NRS2;
+  - "differs, accepted, cause open": accepted for another stated reason (row `open`): none on the full rerun;
   - "FAILS": all else. A row names the commit of the `compare.json` it accepts, so a rerun fails until it is accepted again.
 - A visit with no published spectrum is accepted when all three of these hold, after a literature search. Its
   result is marked "no published comparison".
