@@ -224,7 +224,7 @@ Data: NIRISS, NIRCam F322W2, NIRSpec G395H, MIRI.
 7. **Overlaps.** We dropped NIRISS at 2.44 to 2.78 um, most of NIRCam at 2.78 to 3.90 um, and one MIRI bin at 5.12 um, in favour of the instrument with smaller errors.
 8. **Accepted difference.** Our MIRI spectrum slopes against the published one, because that paper left the extra sky light in.
 
-Left alone: a jump in the NIRCam spectrum at 2.89 um with no known cause (that stretch is left out of the fit, because NIRSpec covers it), and two NIRCam outlier bins near 3.75 and 3.79 um, which stay in. The borrowed ultraviolet spectrum is about a third too faint at the wavelengths that matter most. The NIRSpec PRISM visit is not used. The NIRISS bin at 0.98 um is about 300 ppm too shallow, mostly because of extra light beside the trace, probably another star's image. It is not masked, because the fit starts at 1.02 um.
+Left alone: a jump in the NIRCam spectrum at 2.89 um with no known cause (that stretch is left out of the fit, because NIRSpec covers it), and two NIRCam outlier bins near 3.75 and 3.79 um, which stay in. The borrowed ultraviolet spectrum is about 40% fainter, at the wavelengths that matter most, than the one the published WASP-39b model used. That one is borrowed too. The NIRSpec PRISM visit is not used. The NIRISS bin at 0.98 um is about 300 ppm too shallow, mostly because of extra light beside the trace, probably another star's image. It is not masked, because the fit starts at 1.02 um.
 
 ### HD 209458b
 
@@ -238,7 +238,7 @@ Data: NIRCam F322W2 and F444W, MIRI.
 6. **Accepted difference, F322W2.** Our errors are smaller than the published ones. Removing the row noise explains part of it.
 7. **Accepted difference, F444W, cause unknown.** Our errors are much smaller than the published ones, and part of the gap is not explained.
 
-Left alone: with so little of the MIRI transit observed, the settling curve could trade off against the transit depth. This is not tested. The F444W light curve has a 15-minute dip of about 250 ppm inside the transit, with no known cause. Another team's light curves show it too. Leaving it out would lower all depths by about 27 ppm and barely change their shape, and it does not explain item 7.
+Left alone: with so little of the MIRI transit observed, the settling curve could trade off against the transit depth. In simulations it biased the depth by only 7 ppm. The F444W light curve has a 15-minute dip of about 250 ppm inside the transit, with no known cause. Another team's light curves show it too. Leaving it out would lower all depths by about 27 ppm and barely change their shape, and it does not explain item 7.
 
 ### HAT-P-26b
 
@@ -258,7 +258,7 @@ Data: NIRCam F322W2 and F444W.
 4. **Overlap.** We dropped the F322W2 bin at 3.90 um in favour of F444W.
 5. **Accepted difference, F322W2.** Our spectrum slopes against the published one, which comes from a different pipeline (SPARTA). It agrees with a second published reduction (Fu et al. 2024).
 
-Left alone: starspots the planet does not cross. They could move C/O by -0.4 to +0.7 error bars. The borrowed ultraviolet spectrum is also several times too faint at the shortest wavelengths.
+Left alone: starspots the planet does not cross. They could move C/O by -0.4 to +0.7 error bars. The borrowed ultraviolet spectrum is also about three to five times fainter below 200 nm than the one published models used. That one is borrowed too.
 
 ### HAT-P-12b
 
@@ -306,7 +306,7 @@ Data: NIRISS, NIRSpec G395H.
 3. **Overlap.** We dropped two NIRISS bins at 2.75 to 2.78 um in favour of NIRSpec.
 4. **Wider cloud slope.** The earlier fit pressed against the old limit of 6. The limit is now 12, for every planet.
 
-Left alone: a mirror tilt reported near NIRISS integration 200, because no paper finds a step in brightness there. The NIRSpec depths are about 90 to 120 ppm off the published ones for an unknown reason. The free offsets absorb that. The published NIRSpec spectrum had to be read off a figure. The NIRSpec files are short, so the software uses a different cosmic-ray method there, and its effect is not measured.
+Left alone: a mirror tilt reported near NIRISS integration 200, because no paper finds a step in brightness there. The NIRSpec depths are about 90 to 120 ppm off the published ones for an unknown reason. The free offsets absorb that. The published NIRSpec spectrum had to be read off a figure. The NIRSpec files are short, so the software uses a different cosmic-ray method there. On WASP-15b the two methods gave the same depths within 1 ppm on average.
 
 ### TOI-1130b
 
@@ -340,7 +340,7 @@ Data: NIRCam F322W2 and F444W, MIRI.
 
 1. **F444W starspot crossings.** We masked two stretches (integrations 321 to 330 and 357 to 450). Together they are 58 minutes, or 46% of the transit.
 2. **MIRI starspot crossings.** We masked two stretches (integrations 2232 to 2326 and 2690 to 3193). Together they are 48 minutes, or 37% of the transit.
-3. **MIRI start of visit.** The paper cut 800 integrations. We used our common 30 minutes.
+3. **MIRI start of visit.** The paper's own files cut 800 integrations, though its text says 200. We used our common 30 minutes.
 4. **Limb darkening.** The star falls between points of the model grid. Using the nearest point instead of interpolating would cost up to 40 ppm.
 5. **MIRI sky.** The correction is about 40 ppm.
 6. **Overlap.** We dropped the F444W bin at 3.91 um in favour of F322W2.
@@ -380,7 +380,7 @@ Data: NIRCam F322W2 and F444W. In the sample because of its SO2, although it bre
 2. **Longer light-curve fits.** F322W2 needed more sampling steps.
 3. **Accepted difference, F322W2, about half explained.** Our spectrum slopes strongly against the published one.
 4. **Accepted difference, F444W.** Our spectrum slopes against the published one because the paper used different limb darkening.
-5. **No limb-darkening systematic.** The second set of stellar models does not reach a star this cool.
+5. **No limb-darkening systematic.** No other set of stellar models has a point near this star.
 
 Left alone: the paper masks rows with a background star, but those rows are outside our strip. The borrowed ultraviolet spectrum has a likely artefact, worth about 0.2 error bars in S/O. It is unclear whether the NIRCam jump at 2.89 um is present here. Removing it would move S/O by up to about 0.5 error bars. A second transit with NIRSpec exists but is not published, so we do not use it.
 

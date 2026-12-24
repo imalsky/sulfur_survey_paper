@@ -1665,7 +1665,8 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - A host with its own MUSCLES spectrum uses it.
 - Any other host uses the MUSCLES star nearest in Teff, scaled to sigma Teff^4 with a blackbody tail.
 - The published composites are not used, because they are proxies too: Tsai et al. 2023 for WASP-39, and Moses
-  et al. 2011 for HD 189733 (eps Eri's UV with solar/10 above).
+  et al. 2011 for HD 189733 (eps Eri's UV with solar/10 above). Our file over the composite: WASP-39 0.58-0.64 at 122-219 nm;
+  HD 189733 0.20-0.37 at 122-200 nm and 0.72 at 200-219 nm [M, the run's UV files against vulcan3's `sflux-W39b_Tsai2023.txt` and `sflux-HD189_Moses11.txt`].
 - All 15 hosts checked (the 13 of the sample, WASP-94A and Kepler-12) obey the rule, and the 15 UV files
   built are identical to the rule's output
   [M, `records/planet_parameters/uv_check.log`].

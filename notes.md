@@ -2487,7 +2487,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Chubb et al.'s branch 2 ("Linear+exp", the netCDF light curves; first read as leaf 3): r0 2e-4 to 1.7e-3,
     r1 0.8 to 170 per day with errors near 60 (free and
     unconstrained), c1 -9e-4 to 4e-3 per day, by channel. Their model is linear in effect.
-  - Verdict: linear baseline, no ramp (confirmed by the maintainer). The reason is now that the compared branch fits
+  - Verdict then: linear baseline, no ramp. Superseded: with the 30 min cut every MIRI visit takes the ramp, this one included ("MIRI: one settling rule, trace terms and extraction width"). The reason then was that the compared branch fits
     a linear baseline only ("MIRI pass-bar traces: HD 209458b"); the branch-2 coefficients above are not negligible
     (column 2 is reproduced to 16 ppm rms with them, 40 without).
 - **MIRI pass-bar traces: WASP-107b** [M, `records/reduction_checks/miri_pass_bar_traces/wasp107b/` (`mcmc.py`, a
