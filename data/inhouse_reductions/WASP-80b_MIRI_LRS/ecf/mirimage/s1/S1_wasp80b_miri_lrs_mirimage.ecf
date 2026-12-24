@@ -6,7 +6,7 @@
 
 suffix              mirimage_uncal
 
-maximum_cores       '18'  #Options are 'none', quarter', 'half', 'all'
+maximum_cores       '16'  #Options are 'none', quarter', 'half', 'all'
 
 # Control ramp fitting method
 ramp_fit_algorithm  'default'   # Eureka! 1.4 reads 'default' as OLS_C
@@ -16,7 +16,7 @@ skip_group_scale    False
 skip_dq_init        False
 skip_saturation     False
 skip_ipc            True
-skip_firstframe     True        # the first group is kept (baseline; decided by the maintainer)
+skip_firstframe     False       # the first group is dropped, as in 14 of 15 MIRI transit papers (notes.md)
 skip_lastframe      False       # the last group is dropped (baseline)
 skip_reset          False
 skip_refpix         False
@@ -26,7 +26,8 @@ skip_dark_current   False
 skip_jump           False
 skip_ramp_fitting   False
 skip_gain_scale     False
-skip_emicorr        True
+skip_emicorr        False       # removes the detector's 390 Hz noise; remove_390hz is Eureka!'s own step for it
+emicorr_algorithm   joint
 skip_clean_flicker_noise True
 remove_390hz        False
 grouplevel_bg       False
@@ -47,7 +48,7 @@ verbose             True
 testing_S1          False
 
 # Project directory
-topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_sky/tree4/data/inhouse_reductions/WASP-80b_MIRI_LRS/
+topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/inhouse_reductions/WASP-80b_MIRI_LRS/
 
 # Directories relative to topdir
 inputdir            uncal/

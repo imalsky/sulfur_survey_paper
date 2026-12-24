@@ -1,7 +1,8 @@
 # exoTEDRF 2.0.0 configuration of one NIRISS SOSS pass, filled by soss_stage123.py.
 # Every fixed value is that of the SOSS baseline record's Reduction/run_DMS.yaml (Heinke et al. 2026, HAT-P-12b,
 # Zenodo 19356398), byte for byte apart from the placeholders, which are this machine's paths, the
-# visit's settings (baseline_ints, the host star, the planet letter) and the three first-pass products, which are
+# visit's settings (baseline_ints, the host star, the planet letter), the background's step keywords (two scales on
+# SUBSTRIP256; extensive_methods.md "SOSS background, two scales") and the three first-pass products, which are
 # None in the first pass (notes.md "SOSS, both passes from raw data"). run_stages and save_results are not used:
 # soss_stage123.py runs each part itself, saving only what the next part reads.
 # ========================= BEGIN DMS CONFIG FILE =============================
@@ -12,7 +13,7 @@
 # Path to CRDS cache.
 crds_cache_path : '/scratch/imalsky/crds_cache'
 # Input data file directory.
-input_dir : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/inhouse_reductions/WASP-39b_SOSS/uncal/'
+input_dir : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/inhouse_reductions/WASP-39b_SOSS/uncal/'
 # Input file tag.
 input_filetag : 'uncal'
 # Instrument mode used. Currently tested are 'NIRISS/SOSS' and 'NIRSpec/G395H', though other NIRSpec gratings are
@@ -35,7 +36,7 @@ RampFitStep : 'run'
 GainScaleStep : 'run'
 # (SOSS only) Background model for NIRISS/SOSS. Default model available here:
 # https://jwst-docs.stsci.edu/jwst-near-infrared-imager-and-slitless-spectrograph/niriss-observing-strategies/niriss-soss-recommended-strategies
-soss_background_file : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy'
+soss_background_file : '/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy'
 # 1/f correction method. For SOSS, options are 'scale-achromatic', 'scale-achromatic-window', 'scale-chromatic', or
 # 'solve'. For NIRSpec, options are 'median', or 'slope'.
 oof_method : 'scale-achromatic'
@@ -61,7 +62,7 @@ flag_in_time : True
 # For time domain jump detection; sigma threshold for a pixel to be flagged as an outlier.
 time_jump_threshold : 10
 # DMS Stage 1 kwargs. Format should be: {'step_name': {'kwd': value}}.
-stage1_kwargs : {}
+stage1_kwargs : {"BackgroundStep": {"differential": true}}
 
 # ===== Stage 2 Input Files & Parameters =====
 # List of stage 2 steps to run or skip.
@@ -92,7 +93,7 @@ generate_order0_mask : False
 # necessary if generate_order0_mask is True.
 f277w : None
 # DMS Stage 2 kwargs. Format should be: {'step_name': {'kwd': value}}.
-stage2_kwargs : {}
+stage2_kwargs : {"BackgroundStep": {"differential": true}}
 
 # ===== Stage 3 Input Files & Parameters =====
 # Extraction method. For SOSS, options are 'box' or 'atoca'. For NIRSpec, only 'box' is offered.

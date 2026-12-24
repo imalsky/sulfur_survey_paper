@@ -2,7 +2,7 @@
 
 # Stage 3 Documentation: https://eurekadocs.readthedocs.io/en/latest/ecf.html#stage-3
 
-ncpu            18       # Number of CPUs
+ncpu            16       # Number of CPUs
 nfiles          1000        # Every file of a visit at once, so the median frame is made from the whole visit
 max_memory      0.5         # The maximum fraction of memory you want utilized by read-in frames (this will reduce nfiles if need be)
 indep_batches   False       # Independently treat each batch of files? Strongly recommended to leave this as False unless you have a clear reason to set it to True.
@@ -59,8 +59,8 @@ save_fluxdata   False       # Save the much larger FluxData.h5 outputs which can
 verbose         True        # If True, more details will be printed about steps
 
 # Project directory
-topdir          /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/66d4a26/data/inhouse_reductions/WASP-80b_F322W2/
+topdir          /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/inhouse_reductions/WASP-80b_F322W2/
 
 # Directories relative to topdir
-inputdir        nrcalong/Stage2/S2_2026-12-18_wasp80b_f322w2_nrcalong_run1/   # The folder containing the outputs from Eureka!'s S2 or JWST's S2 pipeline (will be overwritten if calling S2 and S3 sequentially)
+inputdir        nrcalong/Stage2/S2_2026-12-24_wasp80b_f322w2_nrcalong_run1/   # The folder containing the outputs from Eureka!'s S2 or JWST's S2 pipeline (will be overwritten if calling S2 and S3 sequentially)
 outputdir       nrcalong/Stage3/

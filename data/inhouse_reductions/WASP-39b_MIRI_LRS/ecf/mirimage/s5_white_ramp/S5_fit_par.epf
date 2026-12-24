@@ -31,3 +31,11 @@ scatter_mult 1.1            'free'          1.1         1           N
 # Exponential ramp, listed per visit with its paper (targets.toml ramp_source); r0 and r1 free.
 r0           0.0001   'free'   -0.05   0.05   U
 r1           3.000000e+01   'free'   5.0   100.0   U
+
+# Linear terms in the trace's position and width.
+ypos   0.0   'free'   0.0   0.1   N
+ywidth   0.0   'free'   0.0   0.1   N
+
+# Matern-3/2 process on time: ln variance and ln length in days.
+A   -15   'free'   -22   -8   U
+m   -1   'free'   -8   0   U

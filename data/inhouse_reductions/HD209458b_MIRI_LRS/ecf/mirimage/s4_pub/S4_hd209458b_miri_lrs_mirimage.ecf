@@ -9,7 +9,7 @@ compute_white       True            # Also compute the white-light lightcurve
 s4_order            None
 wave_min            5.214379 # Minimum wavelength: the lowest kept bin edge
 wave_max            9.997291 # Maximum wavelength: the highest kept bin edge
-wave_input          /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_sky/tree4/data/inhouse_reductions/HD209458b_MIRI_LRS/mirimage/bins_pub.txt     # the bins kept by reduce.py write_bins (inside the mode's fit_band_um)
+wave_input          /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/inhouse_reductions/HD209458b_MIRI_LRS/mirimage/bins_pub.txt     # the bins kept by reduce.py write_bins (inside the mode's fit_band_um)
 allapers            False
 
 # Detector rows masked by index number (Eureka!'s x on MIRI): the driver's static-flag rule (reduce.py
@@ -42,10 +42,10 @@ fill_value          mask
 # Limb-darkening parameters
 compute_ld          exotic-ld   # Options: exotic-ld, spam, False
 minmu               0.1     # minimum mu to use when calculating LD in ExoTiC-LD
-exotic_ld_direc     /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_sky/tree4/data/reduction_reference_files/exotic_ld_data # Directory for ancillary files for exotic-ld (the instrument throughput)
+exotic_ld_direc     /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/reduction_reference_files/exotic_ld_data # Directory for ancillary files for exotic-ld (the instrument throughput)
 exotic_ld_grid      custom  # the stellar model is custom_si_grid: reduce.py LD_GRID interpolated to the host's Teff,
                             # logg and [M/H] (targets.toml) by prefetch_ld.py
-custom_si_grid      /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_sky/tree4/data/inhouse_reductions/HD209458b_MIRI_LRS/ecf/mirimage/s4_pub/S4_mps1_interpolated_intensity.txt  # Custom Stellar Intensity profile, written by prefetch_ld.py
+custom_si_grid      /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/inhouse_reductions/HD209458b_MIRI_LRS/ecf/mirimage/s4_pub/S4_mps1_interpolated_intensity.txt  # Custom Stellar Intensity profile, written by prefetch_ld.py
 
 # Diagnostics
 isplots_S4          1
@@ -56,8 +56,8 @@ hide_plots          True
 verbose             True
 
 # Project directory
-topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_sky/tree4/data/inhouse_reductions/HD209458b_MIRI_LRS/
+topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/inhouse_reductions/HD209458b_MIRI_LRS/
 
 # Directories relative to topdir
-inputdir            mirimage/Stage3/S3_2026-12-22_hd209458b_miri_lrs_mirimage_run1/
+inputdir            mirimage/Stage3/S3_2026-12-23_hd209458b_miri_lrs_mirimage_run1/
 outputdir           mirimage/Stage4_pub/

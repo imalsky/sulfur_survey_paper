@@ -8,12 +8,13 @@ compute_white   True        # Also compute the white-light lightcurve
 s4_order        None        # For NIRISS, specify spectral order
 wave_min            3.823792         # Minimum wavelength. Set to None to use the shortest extracted wavelength from Stage 3.
 wave_max            5.153894         # Maximum wavelength. Set to None to use the longest extracted wavelength from Stage 3.
-wave_input          /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/66d4a26/data/inhouse_reductions/TOI-1130b/nrs2/bins_sci.txt        # Full path to a txt file with pre-defined wavelength bins in two columns separated by whitespace.
+wave_input          /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/inhouse_reductions/TOI-1130b/nrs2/bins_sci.txt        # Full path to a txt file with pre-defined wavelength bins in two columns separated by whitespace.
 allapers        False       # Run S4 on all of the apertures considered in S3? Otherwise will use newest output in the inputdir
 
 # Pixel columns masked by index number: the driver's static-flag rule (reduce.py static_dq_columns)
 mask_columns        [287, 288, 289, 292, 293, 294, 305, 306, 307, 328, 329, 330, 537, 538, 539, 581, 582, 583, 608, 609, 610, 685, 686, 687, 752, 753, 754, 820, 821, 822, 1004, 1005, 1006, 1102, 1103, 1104, 1127, 1128, 1129, 1146, 1147, 1148, 1149, 1150, 1317, 1318, 1319, 1382, 1383, 1384, 1445, 1446, 1447, 1587, 1588, 1589, 1611, 1612, 1613, 1614, 1615, 1748, 1749, 1750, 1943, 1944, 1945, 2013, 2014, 2015, 2016, 2017, 2019, 2020, 2021]
-mad_sigma           7       # Sigma threshold on the unbinned MAD vs a rolling median; outlier columns are masked (installed 1.4 name; main calls it maed_sigma)
+mad_sigma           7       # Sigma threshold on the unbinned MAD vs a rolling median; outlier columns are masked
+                            # (installed 1.4 name; main calls it maed_sigma)
 mad_box_width       21      # Rolling-median box width for that test
 
 # Parameters for drift correction of 1D spectra
@@ -33,9 +34,10 @@ fill_value      mask    # Either the string 'mask' to mask the outlier values (r
 compute_ld          exotic-ld   # Options: exotic-ld, spam, False
 # Options for ExoTiC-LD
 minmu               0.1     # minimum mu to use when calculating LD in ExoTiC-LD
-exotic_ld_direc     /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/66d4a26/data/reduction_reference_files/exotic_ld_data # Directory for ancillary files for exotic-ld (the instrument throughput)
-exotic_ld_grid      custom  # the stellar model is custom_si_grid: reduce.py LD_GRID interpolated to the host's Teff, logg and [M/H] (targets.toml) by prefetch_ld.py
-custom_si_grid      /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/66d4a26/data/inhouse_reductions/TOI-1130b/ecf/nrs2/s4_sci/S4_mps1_interpolated_intensity.txt  # Custom Stellar Intensity profile, written by prefetch_ld.py
+exotic_ld_direc     /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/reduction_reference_files/exotic_ld_data # Directory for ancillary files for exotic-ld (the instrument throughput)
+exotic_ld_grid      custom  # the stellar model is custom_si_grid: reduce.py LD_GRID interpolated to the host's Teff,
+                            # logg and [M/H] (targets.toml) by prefetch_ld.py
+custom_si_grid      /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/inhouse_reductions/TOI-1130b/ecf/nrs2/s4_sci/S4_mps1_interpolated_intensity.txt  # Custom Stellar Intensity profile, written by prefetch_ld.py
 # rescale_phoenix  True   # If True and when exotic_ld_grid = phoenix, rescale the mu grid for PHOENIX models.
 # exotic_ld_file  /home/User/exotic-ld_data/Custom_throughput_file.csv # Custom throughput file, for examples see Eureka/demos/JWST/Custom_throughput_files
 # Options for SPAM
@@ -50,7 +52,7 @@ hide_plots      True    # If True, plots will automatically be closed rather tha
 verbose         True    # If True, more details will be printed about steps
 
 # Project directory
-topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/66d4a26/data/inhouse_reductions/TOI-1130b/
+topdir              /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/5ef6a79f/data/inhouse_reductions/TOI-1130b/
 
 # Directories relative to topdir
 inputdir            nrs2/Stage3/S3_2026-12-16_toi1130b_nrs2_run1/    # The folder containing the outputs from Eureka!'s S3 or JWST's S3 pipeline (will be overwritten if calling S3 and S4 sequentially)
