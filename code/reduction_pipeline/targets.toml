@@ -583,6 +583,8 @@ feh = -0.02
 pub_label = "Zhang et al. 2025 (AJ 169, 38; arXiv:2410.22398), uncorrected"
 ramp = true
 ramp_source = "Zhang et al. 2025 (arXiv:2410.22398) Sec. 3: F (1 + A exp(-t/tau) + ...) in the white light and every channel, 'the same systematics model with the same priors'; r1 prior not given"
+nsteps = 12000  # at 6000 one science channel 19.3 autocorrelation times (depth), median 32
+white_nsteps = 6000  # its white-light chains pass at 6000, and the planet's shared orbit is made from them
 [HD189733b_F444W.nrcalong]
 # The archive table of Zhang et al., split by filter (records/reduction_checks/hd189733b_reference):
 # not corrected for nightside or stellar contamination, as ours.
