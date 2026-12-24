@@ -1,0 +1,46 @@
+**The main tilt is still unexplained.** My measurements favor a difference specific to the published Eureka! reduction, but the available files do not establish which processing step produced it. I can reproduce much of the channel-to-channel disagreement without reproducing the tilt.
+
+### 1. Measured discrepancy
+
+I refitted the Stage 4 light curves with batman, using the orbit in `orbit.json`, fixed quadratic limb darkening and a linear baseline. I recovered the original comparison independently.
+
+| Ours minus published | Slope (ppm/µm) | Red-minus-blue step (ppm) |
+|---|---:|---:|
+| Eureka! NRS1 | +10.9 ± 17.4 | — |
+| Eureka! NRS2 | +52.6 ± 12.1 | +53.1 ± 10.0 |
+| FIREFLy NRS2 | +15.8 ± 28.0 | +18.9 ± 24.4 |
+| Tswift NRS2 | −10.9 ± 21.0 | −10.0 ± 18.4 |
+
+Errors are scatter-scaled regression errors, accounting approximately for the shared photons. The NRS2 Eureka! slope error before scaling is 37.7 ppm/µm.
+
+**Measured:** The best break is at 4.643 µm, with a conditional bootstrap 68% interval of 4.603–4.683 µm. The weighted residual RMS is 32.6 ppm for the step and 34.4 ppm for the line. The trace changes integer extraction rows at 4.638 µm, but removing eight channels around that transition still gives +50.0 ± 11.7 ppm/µm.
+
+**Inferred:** Eureka! is the more likely outlier. Tswift minus Eureka! gives +64.2 ± 19.6 ppm/µm. FIREFLy is a less reliable control because its red-channel fluctuations match ours best after shifting its wavelength labels by −20 nm (bootstrap 68% interval −22 to −18 nm). Eureka!’s corresponding shift is 0 to +1 nm.
+
+### 2. Measured processing effects
+
+Each entry is the original slope minus the slope after changing that ingredient. These are separate experiments and should not be added.
+
+| Change | Contribution (ppm/µm) |
+|---|---:|
+| Substitute Table A1 orbit | +0.3 ± 0.2 |
+| Substitute MPS2 coefficients digitized from Fig. A2 | +0.4 ± 1.1 |
+| Standard instead of optimal extraction | +1.5 ± 1.0 |
+| Restore masked columns | +3.3 ± 5.4 |
+| Fig. A1 Stage 4 clipping, 3σ and width 10 | −0.4 ± 5.3 |
+| Add centroid and width detrending | −0.1 ± 0.9 |
+| Change Stage 1 settings, common extraction and outlier rejection | +0.5 ± 5.6 |
+
+**Measured local cause:** Our masking of columns 1974–1976 raises the 5.133 µm depth by 163 ± 71 ppm (30-integration block error), contributing +6.1 ± 2.6 ppm/µm alone. Other masked columns partly cancel it.
+
+### 3. What survives
+
+**Measured approximation:** I re-extracted all 1,336 integrations from the paper-settings no-flat images using fivefold spatial interpolation, three-pixel aperture half-width, six-pixel background exclusion, temporal background clipping, column means, Fig. A1 time clipping, Table A1 orbit and MPS2 coefficients. The background width and rejection implementation are approximations.
+
+The resulting difference from published Eureka! is **+49.3 ± 7.3 ppm/µm**, or **+39.7 ± 6.7 ppm** as a step. The weighted scatter about the line falls from 34.4 to 20.9 ppm. Thus this reconstruction accounts for approximately 63% of the variance about the line, but only 3.3 ± 9.5 ppm/µm of the slope.
+
+**Inferred:** Limb darkening remains ambiguous. Section 2.4 and Fig. A2 disagree about priors. Approximate marginalization over independent uniform coefficients leaves +71 ± 16 ppm/µm. Both supplied image sets skip flat-fielding, so the actual flat-field contribution is unmeasured.
+
+### 4. Decisive missing evidence
+
+Request the authors’ final **NRS2 `S4_*_LCData.h5` used for the published spectrum**, including times, fluxes, uncertainties, masks and bin edges. Refitting it identically would separate extraction and calibration effects from fitting effects. If the discrepancy is already present there, their corresponding `S3_*_SpecData.h5`, flat-fielded `*_calints.fits` and actual ECF files would locate it further. If it appears only during fitting, their spectroscopic fit configuration, priors and posterior chains would settle that branch.

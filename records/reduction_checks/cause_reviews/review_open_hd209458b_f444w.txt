@@ -1,0 +1,47 @@
+**I reproduce the factor, but cannot uniquely identify its cause.** The strongest constraint is that simply adding independent noise to the light curves is inconsistent with how closely the measured depths agree. There is also a tension between the published errors and the paper’s 1.6× photon-noise cutoff.
+
+All ± values below are one standard deviation across channels, unless otherwise indicated. They measure dispersion, not uncertainty in a common systematic.
+
+### 1. Accounting for the difference
+
+I fitted the 25 F444W and 37 F322W2 non-overlapping channels using the published trims, Table 1 geometry, batman, a multiplicative linear baseline, fitted noise amplitude and uniform Kipping parameters on [0,1]. I used the 16th–84th percentile half-width, checking the covariance approximation against numerical posterior integration to within 0.3%.
+
+| Quantity | F444W | F322W2 |
+|---|---:|---:|
+| Published / supplied-light-curve error, measured | 1.320 ± 0.033 | 1.196 ± 0.033 |
+| Changing aperture to eight rows either side, estimated | 1.114 ± 0.017 | 0.978 ± 0.004 |
+| Moving background boundary to 13, estimated | 0.983 ± 0.004 | 0.994 ± 0.002 |
+| Group-level subtraction including changed extraction weights, estimated | 1.023 ± 0.011 | 1.026 ± 0.006 |
+| **Published / matched-extraction error, inferred** | **1.178 ± 0.028** | **1.199 ± 0.033** |
+
+I measured the extraction effects from paired reductions of four raw exposure segments per visit, using approximate ramp weights, reference-pixel correction, jump rejection, trace alignment and Horne extraction. The control reproduced Stage 3 first-difference noise to 1.016 ± 0.046 and 1.022 ± 0.035. These are differential estimates, with additional calibration uncertainty.
+
+The aperture therefore explains the larger initial F444W discrepancy. It leaves essentially the entire factor in the question unexplained.
+
+### 2. What I tested
+
+| Change | F444W error multiplier | F322W2 error multiplier |
+|---|---:|---:|
+| December 23 versus December 18 extraction, measured | 0.873 ± 0.019 | 0.878 ± 0.017 |
+| Remove wavelength-column masks, measured | 0.991 ± 0.012 | 0.991 ± 0.017 |
+| Allow unrestricted quadratic limb darkening, estimated | 1.103 ± 0.022 | 1.081 ± 0.033 |
+| Fit mid-transit time, measured | 1.0009 ± 0.0003 | 1.0012 ± 0.0004 |
+| Add quadratic time baseline, estimated | 1.474 ± 0.007 | 1.410 ± 0.013 |
+
+The row correction explains part of the difference from our **current** spectra. The supplied light curves already exclude it. Rounding the published geometry changes errors by at most approximately 4% in my tests.
+
+Eureka! 0.9’s source uses ordinary Gaussian scatter scaling, posterior percentiles and squared radius-ratio endpoints. I found no built-in 1.18 multiplier. Its dynesty fitter uses static nested sampling, whereas the paper specifies dynamic sampling. Their precise fitting implementation is therefore uncertain.
+
+### 3. What constrains the missing factor
+
+**Measured:** SPARTA’s published errors are themselves 1.053 ± 0.032 and 1.123 ± 0.036 times my matched estimates. Eureka!/SPARTA gives 1.119 ± 0.024 and 1.069 ± 0.035.
+
+**Inferred:** Reproducing Eureka!’s errors solely through residual scatter requires approximately 1.90 ± 0.10 and 1.80 ± 0.08 times the supplied formal uncertainties. All 62 channels exceed 1.6 under that assumption. Their photon-noise denominator could differ from ours.
+
+**Conditional rejection:** Independent additional Gaussian noise sufficient to explain the errors predicts depth-difference dispersions of 21.5 and 15.6 ppm in 500,000 posterior simulations. I measure only 11.3 and 11.0 ppm after removing visit offsets. Lower-tail probabilities are 0.00025 and 0.0046. Fully common additional noise instead predicts white-light timing uncertainties around 41–44 and 31–32 microdays, exceeding their reported 30 ± 5 and 20 ± 5 microdays, where ±5 represents rounding.
+
+My **guess** is an undocumented fitting or uncertainty convention, or differently correlated extraction noise. I cannot assign either a defensible fraction of the residual.
+
+### 4. The decisive missing files
+
+Request their **`S5_<event>_ap8_bg13_Table_Save_chNN.txt`** files, containing time, flux, fitted uncertainty, model and residuals. These would separate actual light-curve scatter from posterior broadening. Their **`S5_dynesty_samples_chNN.h5`**, fitting parameter file (`.epf`) and fitting script would then establish the priors, covariance and reported interval. Their Stage 4 **`S4_<event>_ap8_bg13_LCData.h5`** would independently settle the formal-noise denominator.

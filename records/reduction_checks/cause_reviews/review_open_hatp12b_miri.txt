@@ -1,0 +1,58 @@
+**I favor our deeper spectrum.** The strongest evidence is the curvature of the light curve outside transit. A straight-line baseline substantially underestimates the stellar brightness during transit, making the transit appear shallower. Residual background light can explain another appreciable fraction of the discrepancy.
+
+The exact division between these effects in the published reductions remains uncertain.
+
+## 1. How large is the discrepancy?
+
+**Measured.** I squared our radius ratios and compared the depths against the original published tables and Zenodo spectra. The latter two agree within 0.05 ppm.
+
+| Comparison, 5–10 µm | Ours minus published |
+|---|---:|
+| CASCADe, weighted mean from Stage 5 | +254 ± 53 ppm |
+| CASCADe, median of paired differences | +292 ± 65 ppm |
+| TEATRO, independent refit on its detector rows | +267 ± 41 ppm |
+
+The 254 ppm in `compare.json` is a weighted mean. The CASCADe discrepancy increases with wavelength by **161 ± 31 ppm/µm**.
+
+## 2. What explains it?
+
+**Measured sensitivities, inferred attribution.** I reconstructed alternative reductions using all eight raw segments, the extracted time series and seven applicable blank skies. I used Dyrek's MIRI recipe and Crouzet's orbital parameters as proxies for the unpublished HAT-P-12b settings.
+
+The table gives sequential contributions toward making the published spectra shallower, in ppm.
+
+| Change from our reduction | CASCADe | TEATRO |
+|---|---:|---:|
+| Linear baseline, discard 1.3 / 1.4 hours | +152 ± 21 | +90 ± 18 |
+| Alternative ramp calibration and 8 / 12-pixel aperture | −1 ± 15 | +1 ± 18 |
+| Side-column background without our excess-sky correction | +83 ± 17 | +90 ± 23 |
+| Adopt respective Crouzet orbital geometry | −7 ± 8 | +69 ± 21 |
+| **Total explained in this reconstruction** | **226 ± 34** | **250 ± 43** |
+| **Remaining difference** | **35 ± 44** | **18 ± 38** |
+
+My starting refits gave 261 and 267 ppm respectively. Errors are approximate 1σ estimates from paired residuals in 12-minute blocks, wavelength scatter and blank-sky dispersion. They exclude uncertainty about the authors' actual choices.
+
+**Measured.** The seven blank skies independently predict dilution of 78 ± 14 and 101 ± 18 ppm for those apertures. The effect grows toward longer wavelengths as the star becomes fainter relative to the background.
+
+## 3. Which depth is more credible?
+
+**Measured.** Using our CASCADe comparison weights, after trimming 30 minutes, the out-of-transit flux slope is +715 ± 55 ppm/hour before ingress and −75 ± 47 ppm/hour after egress. A single line cannot describe both.
+
+Fitting only out-of-transit points, an exponential plus linear baseline predicts **329 ± 59 ppm more stellar flux** during transit than a straight line.
+
+| Independent broadband fit | Depth, ppm |
+|---|---:|
+| Linear baseline | 18,394 ± 58 |
+| Exponential plus linear | 18,705 ± 43 |
+| Cubic baseline | 18,757 ± 32 |
+| Exponential, geometry and limb darkening free | 18,608 ± 97 |
+| Raw reads, empirical cubic detector linearization | 18,720 ± 62 |
+
+**Inferred.** Approximately 18,650–18,750 ppm is better supported than CASCADe's weighted 18,407 ppm. The absolute calibration remains model-dependent.
+
+**Measured exclusions.** Switching optimal to summed extraction changes the weighted depth by −2 ± 10 ppm, reverting to December 22 Stage 3 by −14 ± 2 ppm, and using nominal rather than pinned CASCADe wavelengths by −21 ± 8 ppm. None explains the discrepancy.
+
+## 4. What would settle the attribution?
+
+**Unresolved.** Heinke defers the MIRI methodology to Bouwman et al., in preparation. The reconstruction above establishes plausibility, not the authors' actual processing history.
+
+Request each reduction's **pre-detrending spectroscopic light-curve file**, containing integration times, fluxes, uncertainties, retained-integration masks, fitted baseline vectors, orbital parameters and limb-darkening coefficients. For the background and detector contributions, also request their **pre-background-subtraction calibrated rateints FITS**, extraction configuration and custom linearity reference FITS. These would allow controlled substitution of each processing step.

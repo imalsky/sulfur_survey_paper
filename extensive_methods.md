@@ -428,7 +428,7 @@
   1366/1 and WASP-96b 2734/2.
 - A mode's spectra enter a fit only after its known-answer visit passes.
 - The modes are done in this order: G395H and G395M, NIRCam, MIRI LRS, NIRISS SOSS. Each visit has passed or is
-  accepted for a stated reason (`accepted_comparisons.csv`), except HAT-P-1b NRS2 and HD 209458b F444W, which wait for a decision; the published SOSS and MIRI spectra are comparisons only.
+  accepted for a stated reason (`accepted_comparisons.csv`), except HAT-P-1b NRS2, which waits for a decision; the published SOSS and MIRI spectra are comparisons only.
 - **NIRISS SOSS (decided by the maintainer).** exoTEDRF does Stages 1-3 for every SOSS visit, followed by the
   survey's light-curve fits (`records/reduction_recipe_notes/register/outside_choices.csv`). The rule was that
   Eureka! reduces it if its pilot on WASP-39b and WASP-96b passes the bar against the published spectra; the
@@ -1251,7 +1251,7 @@ measured; the HAT-P-30b file has 10).
 
 - Each of our spectra is compared with a published spectrum of the same visit, after one constant per group is
   fitted.
-- HAT-P-1b NRS2 and HD 209458b F444W fail on the full rerun and wait for a decision, their causes not being fully known. Every other visit in the fits passes or has been accepted.
+- HAT-P-1b NRS2 fails on the full rerun and waits for a decision, its cause not being known. Every other visit in the fits passes or has been accepted. Every difference, its cause and what is left: `records/reduction_checks/paper_differences/all_visits/differences.csv`.
 - It passes when all four of these hold:
   1. the median absolute difference is under 0.5 sigma;
   2. under 5 % of bins lie beyond 2 sigma;
@@ -1283,7 +1283,7 @@ measured; the HAT-P-30b file has 10).
   - The maintainer then decides which spectrum the planet uses.
   - A visit that fails only the slope check, with its slope assigned by tests to stated choices, is used
     (decided): WASP-166b (+23.5 +- 3.9 ppm/um, +23.1 when it was traced: 15.6 the published limb darkening and its estimator, 6.8 three
-    small choices) and HAT-P-30b NRS2 (-36.3 +- 8.6 ppm/um: -28.7 predicted from the stellar model, MPS-ATLAS
+    small choices; the first two in one run on the new spectrum leave +8 +- 2.7, on the limit) and HAT-P-30b NRS2 (-36.3 +- 8.6 ppm/um: -28.7 predicted from the stellar model, MPS-ATLAS
     against the published Stagger) [M, `notes.md` "Refit with the MPS-ATLAS limb darkening"].
 - Each visit has one of four statuses, which `code/retrieval_spec_builder/comparison_status.py` prints from `compare.json` and
   `data/inhouse_reductions/accepted_comparisons.csv` (decided). The four checks and their limits are the same for all:
@@ -1468,11 +1468,11 @@ both where they apply; those of HAT-P-1b and HD 209458b still hold the spectra b
   are accepted: seven pass the bar, and WASP-166b (G395M) and HAT-P-30b NRS2 fail only the slope check, each slope
   assigned to stated choices and accepted (`data/inhouse_reductions/accepted_comparisons.csv`). WASP-94Ab, out
   of the sample, stopped at the chain floor [M, each `data/inhouse_reductions/<Planet>/compare.json`].
-- NIRCam visits accepted with a failed check (each reason in `accepted_comparisons.csv`): WASP-80b F322W2 (slope 6.3 scaled errors against the paper's Eureka! table; 1.1 with their limb darkening, tested before the full rerun),
+- NIRCam visits accepted with a failed check (each reason in `accepted_comparisons.csv`): WASP-80b F322W2 (slope 6.3 scaled errors against the paper's Eureka! table; 0.3 with their limb darkening),
   HD 189733b F322W2 (median 0.84 sigma, slope 6.6 scaled errors; running the SPARTA pipeline of Zhang et al. 2025 reproduces their slope; ours minus Fu
-  et al. 2024 passes), GJ 3470b F322W2 and F444W (their Kurucz limb darkening; +24 +- 8 ppm/um on F322W2 has no single
+  et al. 2024 passes), GJ 3470b F322W2 and F444W (their Kurucz limb darkening, which on F322W2 explains only about half: +36 of +74 ppm/um has no single
   cause), WASP-107b F322W2 (their limb darkening and quadratic trend) and HD 209458b F322W2 (error ratio 0.62; the row-by-row noise step lowers our errors by 13 %).
-  HD 209458b F444W (error ratio 0.58) is not accepted. WASP-80b F444W and HD 189733b F444W pass since the full rerun [M, `accepted_comparisons.csv`;
+  HD 209458b F444W (error ratio 0.58) is accepted with the cause unknown. WASP-80b F444W and HD 189733b F444W pass since the full rerun [M, `accepted_comparisons.csv`;
   `notes.md` "WASP-80b F444W slope trace", "WASP-80b F322W2 slope trace", "HD 189733b F322W2 slope trace"].
 - The WASP-15b baseline passes on both detectors from raw data ("Where a setting comes from").
 - TOI-1130b passes only against the published errors times the paper's own inflation of 1.38 (medians 0.39 and

@@ -2126,7 +2126,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     `records/reduction_checks/cause_reviews/review_nircam_round4.txt`]. The star's wings still dim at 16-21 rows, so the wider window is the safer one; which depth is
     nearer the truth is not measured.
   - Verdict: their stated aperture and free limb darkening bring the ratio to about 0.85; a factor of about 1.17
-    stays unexplained (OPEN; our errors match our own scatter). Kept on the spectrum of the full rerun
+    stays unexplained (OPEN; our errors match our own scatter). On the new light curves their free limb darkening, orbit and trim together
+    give 0.74, which passes all four checks; the gap that their aperture does not close is the factor above. Kept on the spectrum of the full rerun
     (ratio 0.58) by the maintainer's decision, with the cause recorded as unknown.
 - **HD 209458b F322W2 error ratio after the full rerun** [M, `records/reduction_checks/HD209458b_checks/f322w2_errors/` (`row_step.py`, `.log`)]. The new spectrum
   fails only the error ratio against Xue et al. 2024: 0.62 (limit 0.7); median 0.26, none beyond 2 sigma, slope 1.8 scaled errors.
@@ -4298,6 +4299,10 @@ The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.m
   tilt was then traced to the position of the published box (`errors_found.md` item 35); order 2 is OPEN.
 - HD 209458b F444W, Stage 1-3 settings: the shift is demonstrated on our fit; it does not survive the paper's orbit,
   trim and free limb darkening (-19.1 ppm), and an error factor of 1.16-1.18 stays in a joint fit. OPEN.
+- The three visits left open after the full rerun, asked again without our conclusions (`review_open_*.txt` in the same folder):
+  - HAT-P-12b MIRI: favours our deeper spectrum. A straight baseline, their background and the orbit rebuild 226 +- 34 of 254 ppm (CASCADe) and 250 +- 43 of 267 (TEATRO). REAL; agrees with our own test, and the visit is accepted.
+  - HAT-P-1b NRS2: the slope is unexplained and the published Eureka! spectrum the likelier outlier; a rebuild with the paper's settings leaves +49 +- 7 ppm/um. REAL. It noted that the flat field was unmeasured: tested since, not the cause.
+  - HD 209458b F444W: reproduces the error factor (1.18 on F444W, 1.20 on F322W2) and finds no cause; more independent noise is ruled out by how closely the depths agree. REAL, OPEN.
 
 #### Code cleanup `52c9295..62c20da` (an independent static check against the pushed code)
 
@@ -5421,7 +5426,7 @@ reviews are not kept.
 - Saturation and the jump step are untested on the 3- to 6-group visits (HD 189733b, HD 209458b); Fu et al.
   2024 turned the jump step off.
 - `nfiles 1` makes the median frame from the first file only (the settling part of a visit); the baseline
-  used 4 and 100. Fixed: the driver uses every file (`nfiles` 1000).
+  used 4 and 100. Fixed on NIRCam and MIRI, where the driver uses every file; NIRSpec still has 1 (`bugs_found.md`).
 - 1/f: none, as the baseline; Bell et al. 2023 report a 157-161 ppm constant shift of unknown cause with it
   on. One measured run with it on.
 - No science bin may start below 2.40 um or end above 5.045 um: the limb-darkening passbands end there.
