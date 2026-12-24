@@ -204,6 +204,7 @@ def loop(tmp_path, monkeypatch):
     monkeypatch.setattr(q, "POLL_S", 0.01)
     monkeypatch.setattr(q, "say", said.append)
     monkeypatch.setattr(q.os, "sched_setaffinity", lambda _pid, _cpus: None)
+    monkeypatch.setattr(q, "be_idle", lambda: None)
 
     def run(job, _cpus):
         ran.append((job.kind, job.name))
@@ -225,6 +226,23 @@ def test_a_failed_trial_starts_no_fit_of_another_visit(loop):
     assert ("extract", "A_SOSS") not in ran
     assert ran.index(("fit", "A_SOSS")) < ran.index(("white", "B"))
     assert {n for k, n in ran if k == "fit"} >= {"A_SOSS", "B", "C_F322W2"}
+
+
+def test_a_cancelled_job_is_done_again_and_is_no_failure(loop, monkeypatch):
+    ran, _, said = loop
+    run, once = q.run, [("fit", "A_SOSS"), ("extract", "B")]
+
+    def cancelled_once(job, cpus):
+        run(job, cpus)
+        if (job.kind, job.name) in once:
+            once.remove((job.kind, job.name))
+            raise q.CancelledError("for others")
+
+    monkeypatch.setattr(q, "run", cancelled_once)
+    assert q.main() == 0
+    assert ran.count(("fit", "A_SOSS")) == ran.count(("extract", "B")) == 2
+    assert not list(q.MARKERS.glob("*.failed"))
+    assert not any("TRIAL FAILED" in line for line in said)
 
 
 def test_a_refused_trial_is_checked_again_on_a_restart_and_a_redone_one_too(loop):

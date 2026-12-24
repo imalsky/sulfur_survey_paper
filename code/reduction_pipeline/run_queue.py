@@ -10,8 +10,9 @@ planet's visits meet at its shared orbit:
     orbit      one job a planet, when all its visits have their white-light fit: planet_orbit.py
     fit        Stage 5, the comparison with the published spectrum and the added errors
 
-A failed job stops its visit, its planet's orbit and the fits after it. Products of an earlier pass are moved aside,
-not deleted. The markers in queue/markers/ let a restarted queue go on (CLAUDE.md); the log is queue/queue.log.
+A failed job stops its visit, its planet's orbit and the fits after it; one cancelled to make room for other users
+(make_room.py) is done again. Products of an earlier pass are moved aside, not deleted. The markers in queue/markers/
+let a restarted queue go on (CLAUDE.md); the log is queue/queue.log.
 """
 
 import csv
@@ -27,6 +28,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from compare import FAILED_BAR
+from make_room import MIN_FREE_GIB, Room, be_idle, place
 from planet_orbit import visits_of
 from reduce import PAPER, detectors, dir_bytes, load_targets, newest_dir, revision_of
 from trial_check import missing_references
@@ -86,6 +88,10 @@ class StepError(RuntimeError):
     def __init__(self, text: str, code: int) -> None:
         super().__init__(text)
         self.code = code
+
+
+class CancelledError(RuntimeError):
+    """A job ended by the queue itself, to make room for the machine's other users."""
 
 
 class Job(NamedTuple):
@@ -185,6 +191,10 @@ class Plan:
             after = {"download": "downloaded", "extract": "extracted", "white": "white", "fit": "done"}
             self.reached[job.name] = after[job.kind] if ok else "failed"
 
+    def put_back(self, job: Job) -> None:
+        """Return a cancelled job to those that could start; its visit was not moved on when the job started."""
+        self.running.discard(job)
+
     def trial_finished(self) -> bool:
         """Return whether every trial visit is done."""
         return all(self.reached[v] == "done" for v in self.trial)
@@ -274,6 +284,17 @@ def in_manifest(visit: str) -> bool:
     return len(rows) == 1
 
 
+CANCELLED: set[str] = set()  # visits whose job is being cancelled
+RUNNING: dict[str, tuple[subprocess.Popen[bytes], list[int]]] = {}  # each visit's present step, and its CPUs
+
+
+def cancel(visit: str) -> None:
+    """End a visit's job: its present step now, and no further step starts."""
+    CANCELLED.add(visit)
+    if visit in RUNNING:
+        RUNNING[visit][0].terminate()  # `timeout` passes it on to all it started
+
+
 def step(visit: str, name: str, hours: float, cpus: list[int] | None, *command: str) -> None:
     """Run one step of a visit on its CPUs, its output added to logs/<name>.log; raise when it fails."""
     logfile = REDUCTIONS / visit / "logs" / f"{name}.log"
@@ -286,11 +307,18 @@ def step(visit: str, name: str, hours: float, cpus: list[int] | None, *command: 
     say(f"{visit} {name} start" + (f" (CPUs {pin[2]})" if cpus else ""))
     t0 = time.monotonic()
     with logfile.open("a") as f:
-        code = subprocess.run(
-            ["timeout", f"{hours}h", *pin, sys.executable, *command], stdout=f, stderr=subprocess.STDOUT, env=env,
-            check=False,
-        ).returncode  # fmt: skip
+        process = subprocess.Popen(
+            ["timeout", f"{hours}h", *pin, sys.executable, *command], stdout=f, stderr=subprocess.STDOUT, env=env
+        )
+        if cpus:
+            RUNNING[visit] = process, cpus
+        if visit in CANCELLED:  # since before it was listed
+            process.terminate()
+        code = process.wait()
+        RUNNING.pop(visit, None)
     minutes = (time.monotonic() - t0) / 60
+    if visit in CANCELLED:
+        raise CancelledError(f"{name} cancelled after {minutes:.0f} min to make room for others")
     if code:
         tail = "\n    ".join(logfile.read_text(errors="replace").splitlines()[-5:])
         raise StepError(f"{name} ended with code {code} after {minutes:.0f} min; {logfile} ends:\n    {tail}", code)
@@ -439,6 +467,8 @@ def main() -> int:
     if not plan.trial_passed and (missing := missing_references()):
         raise FileNotFoundError(f"trial_check.py needs the expected spectra {missing}")
     os.sched_setaffinity(0, {c for lane in LANES for c in lane})  # downloads inherit it; other jobs get their own CPUs
+    be_idle()
+    room = Room(len(LANES), WIDE)
     disk = Disk({v: peak_gib(v) for v in ORDER}, used_gib)
     cpus, futures = Cpus(), {}  # type: ignore[var-annotated]
     say(f"queue start (pid {os.getpid()}): {plan.reached}")
@@ -452,11 +482,12 @@ def main() -> int:
                     if plan.trial_passed:
                         (MARKERS / "trial.passed").touch()
                 stopped = refused or (plan.trial_failed() and not plan.trial_passed)
-                short = "" if stopped else start_jobs(plan, disk, cpus, futures, pool)
+                most = make_room(room, futures)
+                short = "" if stopped else start_jobs(plan, disk, cpus, futures, pool, most)
                 if not futures and not short:
                     break
                 if short and (waiting_since is None or time.monotonic() - waiting_since > PAUSE_LOG_S):
-                    say(f"PAUSED for disk: {short}")
+                    say(f"PAUSED: {short}")
                     waiting_since = time.monotonic()
                 elif not short:
                     waiting_since = None
@@ -478,10 +509,32 @@ def main() -> int:
     return 1 if left else 0
 
 
+def make_room(room: Room, futures: dict[Future[None], tuple[Job, list[int]]]) -> int:
+    """Give other users the CPUs and memory they need; return the CPUs the queue's jobs may take, 0 for no new job."""
+    before = room.now
+    due = room.read()
+    if room.now != before:
+        say(f"others use {room.others:.0f} CPUs: this queue may use {room.now * WIDE}, before {before * WIDE}")
+    if room.now < room.most or before < room.most:
+        groups = {process.pid: own for process, own in list(RUNNING.values())}
+        place(groups, None if room.now == room.most else [c for lane in LANES[: room.now] for c in lane])
+    if due:
+        jobs = [j for j, taken in futures.values() if taken and j.kind != "orbit" and j.name not in CANCELLED]
+        used, gone = sum(j.cpus for j in jobs), 0
+        for j in reversed(jobs):  # the newest first: it loses the least
+            if used <= room.lasting * WIDE and not (room.memory_short and gone == 0):
+                break
+            say(f"{j.name} {j.kind} cancelled: others use {room.others:.0f} CPUs, {room.free_memory:.0f} GiB free")
+            cancel(j.name)
+            used, gone = used - j.cpus, gone + 1
+    return 0 if room.memory_short else room.now * WIDE
+
+
 def start_jobs(
-    plan: Plan, disk: Disk, cpus: Cpus, futures: dict[Future[None], tuple[Job, list[int]]], pool: ThreadPoolExecutor
-) -> str:
-    """Start every job that has its CPUs, and the downloads that have their disk; return what lacks disk, if any."""
+    plan: Plan, disk: Disk, cpus: Cpus, futures: dict[Future[None], tuple[Job, list[int]]], pool: ThreadPoolExecutor,
+    most: int,
+) -> str:  # fmt: skip
+    """Start the jobs that have their CPUs, `most` in all, and the downloads that have their disk; return what lacks."""
     ready, to_download = plan.ready(), plan.to_download()
     if not ready and not to_download:
         return ""
@@ -491,7 +544,13 @@ def start_jobs(
         return f"the free quota cannot be read, so no job starts ({problem!r})"
     if free < PAUSE_GIB:
         return f"home has {free:.0f} GiB free, under {PAUSE_GIB:.0f}: no job starts"
-    started = [(job, taken) for job in ready if (taken := cpus.take(job.cpus))]
+    if not most:
+        return f"under {MIN_FREE_GIB:.0f} GiB of memory is free on the machine: no job starts"
+    used, started = sum(len(taken) for _, taken in futures.values()), []
+    for job in ready:
+        if used + job.cpus <= most and (taken := cpus.take(job.cpus)):
+            started.append((job, taken))
+            used += job.cpus
     extracting = {j.name for j in plan.running if j.kind == "extract"} | {j.name for j, _ in started}
     admitted = {j.name: False for j in plan.running if j.kind == "download"}
     downloading = len(admitted)
@@ -517,6 +576,11 @@ def start_jobs(
 def end_job(plan: Plan, job: Job, future: Future[None]) -> None:
     """Record how a job ended, with its marker and its line in the log."""
     problem = future.exception()
+    CANCELLED.discard(job.name)
+    if isinstance(problem, CancelledError):
+        plan.put_back(job)
+        say(f"{job.name} {job.kind} will be done again: {problem}")
+        return
     plan.finish(job, ok=problem is None)
     if problem is not None:
         say(f"{job.name} {job.kind} FAILED: {problem}")
