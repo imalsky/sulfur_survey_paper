@@ -587,7 +587,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     the MIRI test spectrum (618).
   - What is lost: 1.02-2.43 um, so the water bands there and most of the leverage on the cloud slope [I]. No SO2 band is lost: eight F444W bins cover 3.89-4.21 um (errors 44-52 ppm) and MIRI
     covers 7-9.25 um. 91 bins stay, 2.45-10 um. The offset reference becomes F322W2, by the rule of the bluest group; the best row's offsets against it are +86 (NRS1), -171 (F444W) and
-    -420 ppm (MIRI), inside the +-600 prior. The reference radius moves by -0.07 %. No prior changes.
+    -420 ppm (MIRI), inside the +-600 prior. On the spectra of the full rerun the 1,304 saved rows give MIRI -387 to +220 ppm against F322W2, median -151
+    [M, `records/retrieval_method_checks/reweighting/scripts/w107_miri_offset.py`]; those rows are not a settled posterior, so check the new fit's own. The reference radius moves by -0.07 %. No prior changes.
   - What is left [M]: the best row then has 175 for 91, with no single culprit: each instrument alone is fitted (7/16, 36/30, 26/25, 29/20) and leaving out any one more does not mend the rest.
     The largest misses are at 6.5-7.0 um (+344 ppm), 4.3-4.5 (-100) and 4.5-4.7 (+91); the 4.0-4.12 um SO2 bins fit (3.6 for 3). The run searched where NIRISS led it, so a new fit should do better [I].
   - The composition depends on the choice [M, 30 best rows, 16-84 %, not a posterior]: O/H 13 [6, 19] x solar with NIRISS and 86 [21, 154] without; S/O 0.60 [0.25, 1.65] and 0.19 [0.08, 0.46].
