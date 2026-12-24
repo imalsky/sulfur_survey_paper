@@ -557,8 +557,9 @@ spot_windows = [{start_bmjd = 59820.936584, end_bmjd = 59820.953207, source = "F
 pub_label = "Zhang et al. 2025 (AJ 169, 38; arXiv:2410.22398), uncorrected"
 ramp = true
 ramp_source = "Zhang et al. 2025 (arXiv:2410.22398) Sec. 3: F (1 + A exp(-t/tau) + ...) in the white light and every channel, 'the same systematics model with the same priors'; r1 prior not given"
-nsteps = 26000  # white-light depth chain 18 autocorrelation times at 6000; science channels 16-19 at 9000, one 18 at
-# 14000; at 20000 one science channel 19.9 and one published-grid channel 18.9 (depth), median 41-44
+nsteps = 52000  # science channels 16-19 autocorrelation times at 9000, one 18 at 14000, one 19.9 at 20000 and one 16.3
+# at 26000 (depth), median 53: it hops between a slow and a fast ramp
+white_nsteps = 26000  # its white-light chains pass at 26000, and the planet's shared orbit is made from them
 [HD189733b_F322W2.nrcalong]
 # The archive table of Zhang et al., split by filter (records/reduction_checks/hd189733b_reference):
 # not corrected for nightside or stellar contamination, as ours.
