@@ -97,7 +97,6 @@ def folders(tmp_path, monkeypatch):
     """Set up a reductions folder and a parked folder, with every step recorded instead of run."""
     home, parked, ran = tmp_path / "home", tmp_path / "parked", []
     monkeypatch.setattr(q, "REDUCTIONS", home)
-    monkeypatch.setattr(q, "PARKED", parked)
     monkeypatch.setattr(q, "detectors", lambda _v: ["d1", "d2"])
     monkeypatch.setattr(q, "load_targets", lambda: {v: {"mode": m} for v, m in MODE.items()})
     monkeypatch.setattr(q, "say", lambda _text: None)
@@ -124,32 +123,23 @@ def test_only_files_on_home_that_will_be_used_count_towards_a_peak(folders):
     assert q.used_gib("C_F322W2", False) == 0.0
 
 
-def test_raw_files_are_deleted_after_stage_1_also_behind_a_link_and_miri_keeps_them(folders):
+def test_an_extraction_deletes_its_stage_1_and_2_files_and_no_raw_file(folders):
     home, parked, ran = folders
-    raw = parked / "C_F322W2" / "uncal"
-    raw.mkdir(parents=True)
+    (parked / "C_F322W2" / "uncal").mkdir(parents=True)
     (home / "C_F322W2").mkdir(parents=True)
-    (home / "C_F322W2" / "uncal").symlink_to(raw)
-    (home / "A_MIRI_LRS" / "uncal").mkdir(parents=True)
+    (home / "C_F322W2" / "uncal").symlink_to(parked / "C_F322W2" / "uncal")
+    for v in ("A_MIRI_LRS", "A_SOSS", "B"):
+        (home / v / "uncal").mkdir(parents=True)
     (home / "C_F322W2" / "d1" / "Stage1").mkdir(parents=True)  # left by an extraction that was cut short
-    for v in ("C_F322W2", "A_MIRI_LRS"):
+    for v in ("C_F322W2", "A_MIRI_LRS", "B", "A_SOSS"):
+        raw = home / v / "uncal" / "raw_uncal.fits"
+        raw.write_text(v)
         q.extract(v, [8])
-        assert sorted(p.name for p in (home / v / "d1").iterdir()) == ["Stage3"]
+        assert raw.read_text() == v
+        if v != "A_SOSS":
+            assert sorted(p.name for p in (home / v / "d1").iterdir()) == ["Stage3"]
     assert ran[:6] == [f"{d}_stage{k}" for k in "123" for d in ("d1", "d2")]
-    assert not raw.exists()
-    assert not (home / "C_F322W2" / "uncal").is_symlink()
-    assert (home / "A_MIRI_LRS" / "uncal").exists()
-
-
-def test_a_link_to_anywhere_else_is_not_followed(folders):
-    home, parked, _ = folders
-    other = parked / "someone" / "uncal"
-    other.mkdir(parents=True)
-    (home / "C_F322W2").mkdir(parents=True)
-    (home / "C_F322W2" / "uncal").symlink_to(other)
-    with pytest.raises(RuntimeError, match="nothing was deleted"):
-        q.delete_raw("C_F322W2")
-    assert other.exists()
+    assert ran[-1] == "soss_stage123"
 
 
 def test_earlier_products_are_moved_aside_whole(folders):

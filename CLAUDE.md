@@ -112,7 +112,7 @@ Logs, saved control files and JSON results written before this layout name the o
 - The visits of `TRIAL` go first. Until `trial_check.py` passes them the others are only downloaded and extracted.
 - A download starts once home has room for the visit's peak (57 GB for HD 189733b F322W2) and `FLOOR_GIB` beside it; below
   `PAUSE_GIB` nothing starts. The queue then waits and says so in `queue.log`.
-- Raw files are deleted after Stage 1, but never those of MIRI. Earlier products are moved to `superseded_<time>/`.
+- The queue deletes no raw file; the maintainer decides when any go. It deletes only the Stage 1 and 2 files it wrote itself. Earlier products are moved to `superseded_<time>/`.
 - MAST downloads fail now and then; the queue tries again for about six hours. Zenodo refuses this machine: the maintainer
   downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Investigate before bringing it to the maintainer:
@@ -134,7 +134,7 @@ Logs, saved control files and JSON results written before this layout name the o
   `prefetch_ld.py DIR GRID M_H TEFF LOGG MODE OUT` (writes the host's interpolated limb-darkening model, the file
   Stage 4 gives Eureka!; `reduce.py` runs it); pass-bar references of a BOWIE-ALIGN
   spectrum: `records/reduction_checks/bowie_align_references/make_reference.py OUT_DIR WIDTH DEPTH_UNIT TABLE...`.
-- Machine-dependent paths: the paper folder, exoTEDRF Python, parked raw files and CRDS cache in `run_queue.py`.
+- Machine-dependent paths: the paper folder, exoTEDRF Python and CRDS cache in `run_queue.py`.
 - `reduce.py` refuses any Eureka! release other than `EUREKA_VERSION_REPAIRED`. Stage 5 splits bins over the fixed
   `S5_NCHUNK` processes with fixed seeds, so results do not depend on the lane's CPUs.
 - `targets.toml` tables merge `[defaults]`, `[defaults.<mode>]`, `[defaults.<mode>.<det>]`, `[<target>]`,

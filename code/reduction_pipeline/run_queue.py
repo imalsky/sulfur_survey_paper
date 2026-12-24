@@ -5,7 +5,7 @@ extracted, on CPUs the trial leaves free; if it refuses, the queue ends there. A
 planet's visits meet at its shared orbit:
 
     download   raw files, once the disk has room for the visit's peak
-    extract    Stages 1-3; each stage's input is deleted once it is read, but MIRI's raw files are kept
+    extract    Stages 1-3; the Stage 1 and 2 files it writes are deleted once they are read, the raw files never
     white      Stage 4 on both grids and each detector's white-light fit
     orbit      one job a planet, when all its visits have their white-light fit: planet_orbit.py
     fit        Stage 5, the comparison with the published spectrum and the added errors
@@ -37,7 +37,6 @@ QUEUE = REDUCTIONS / "queue"
 MARKERS = QUEUE / "markers"
 ACCEPTED = REDUCTIONS / "accepted_comparisons.csv"
 EXOTEDRF_PYTHON = "/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python"  # SOSS Stages 1-3
-PARKED = Path("/scratch/imalsky/parked_uncal")  # raw files kept off home; a visit's uncal is then a link into it
 ENVIRONMENT = {
     "CRDS_PATH": "/scratch/imalsky/crds_cache",
     "CRDS_SERVER_URL": "https://jwst-crds.stsci.edu",
@@ -47,8 +46,7 @@ ENVIRONMENT = {
 }
 
 TRIAL = ("WASP-39b_SOSS", "WASP-39b_F322W2", "WASP-39b_MIRI_LRS", "WASP-39b")
-# After the trial: the visits that need the most disk and the longest fits first, and the raw files parked on /scratch
-# early, to free that disk
+# After the trial: the visits that need the most disk and the longest fits first
 ORDER = (
     *TRIAL,
     "HD189733b_F322W2", "GJ3470b_F322W2", "WASP-107b_F322W2", "WASP-107b_F444W", "WASP-80b_F444W",
@@ -69,13 +67,9 @@ POLL_S = 60
 PAUSE_LOG_S = 3600
 DOWNLOAD_WAITS_S = (120, 600, 1800, *[3600] * 5)  # between attempts: an archive outage can last hours
 HOURS = 3600.0
-# Raw files of the largest visits, GiB (records/reduction_checks/visit_sizes/raw_sizes.log). They are deleted after
-# Stage 1 and the peak comes in Stage 2, but the peaks of earlier runs still hold them.
-RAW_BEFORE_PEAK_GIB = {
-    "HD189733b_F322W2": 7.6, "HD189733b_F444W": 7.7, "HD209458b_F322W2": 11.5, "HD209458b_F444W": 10.4,
-}  # fmt: skip
-# The same for NIRISS, whose extraction leaves no record of its peak: beside the raw files, the jump files are 4.5 times
-# their size (measured), and the first pass leaves up to about 4 GiB
+# Raw files of the NIRISS visits, GiB (records/reduction_checks/visit_sizes/raw_sizes.log): their extraction leaves no
+# record of its peak. Beside the raw files, the jump files are 4.5 times their size (measured), and the first pass
+# leaves up to about 4 GiB
 SOSS_RAW_GIB = {
     "WASP-39b_SOSS": 4.8, "WASP-96b_SOSS": 3.9, "WASP-107b_SOSS": 3.4, "WASP-166b_SOSS": 3.6, "TOI-1130b_SOSS": 2.6,
     "HAT-P-12b_SOSS": 3.7,
@@ -255,7 +249,7 @@ def peak_gib(visit: str) -> float:
     if visit in SOSS_RAW_GIB:
         return SOSS_PEAK_OVER_RAW * SOSS_RAW_GIB[visit] + SOSS_FIRST_PASS_GIB
     lines = (REDUCTIONS / visit / "stage_log.jsonl").read_text().splitlines()
-    return max(json.loads(line)["peak_topdir_bytes"] for line in lines) / 2**30 - RAW_BEFORE_PEAK_GIB.get(visit, 0.0)
+    return max(json.loads(line)["peak_topdir_bytes"] for line in lines) / 2**30
 
 
 def stage3_kept(visit: str) -> bool:
@@ -321,19 +315,6 @@ def set_aside(visit: str, names: tuple[str, ...]) -> None:
         say(f"{visit} earlier products moved to {old}")
 
 
-def delete_raw(visit: str) -> None:
-    """Delete a visit's raw files, also where uncal is a link to a folder under PARKED."""
-    uncal = REDUCTIONS / visit / "uncal"
-    if uncal.is_symlink():
-        parked = PARKED / visit / "uncal"
-        if uncal.resolve() != parked:
-            raise RuntimeError(f"{uncal} links to {uncal.resolve()}, not to {parked}: nothing was deleted")
-        shutil.rmtree(parked)
-        uncal.unlink()
-    else:
-        shutil.rmtree(uncal)
-
-
 def download(visit: str) -> None:
     """Fetch a visit's raw files; files already on disk are kept."""
     t = load_targets()[visit]
@@ -356,14 +337,13 @@ def download(visit: str) -> None:
 
 
 def extract(visit: str, cpus: list[int]) -> None:
-    """Run Stages 1-3, deleting each stage's input once every detector is through it; MIRI's raw files stay."""
-    mode, dets = load_targets()[visit]["mode"], detectors(visit)
-    if mode == "SOSS":
+    """Run Stages 1-3, deleting the Stage 1 and 2 files once every detector is through them; the raw files stay."""
+    dets = detectors(visit)
+    if load_targets()[visit]["mode"] == "SOSS":
         for p in [p for name in SOSS_LARGE_FILES for p in (REDUCTIONS / visit / "exotedrf").rglob(name)]:
             p.unlink()  # left by an extraction that was cut short; its raw files are still there
         set_aside(visit, ("exotedrf",))
         step(visit, "soss_stage123", 10, cpus, *script("soss_stage123.py"), visit, "--exotedrf-python", EXOTEDRF_PYTHON)
-        delete_raw(visit)
         return
     for folder in (REDUCTIONS / visit / det / f"Stage{k}" for det in dets for k in (1, 2)):
         if folder.exists():  # left by an extraction that was cut short; its raw files are still there
@@ -374,8 +354,6 @@ def extract(visit: str, cpus: list[int]) -> None:
         if stage != "1":
             for det in dets:
                 shutil.rmtree(REDUCTIONS / visit / det / f"Stage{int(stage) - 1}")
-        elif mode != "MIRI_LRS":
-            delete_raw(visit)
 
 
 def white(visit: str, cpus: list[int]) -> None:
