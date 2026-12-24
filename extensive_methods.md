@@ -85,7 +85,7 @@
 
 - The planets that pass were ranked by four things: the sulfur information expected (one scale height against
   the bin error near 4 um), mass precision, wavelength coverage, and how they cover the population.
-- The sample was fixed before any sulfur result was seen. Detections played no part in the ranking.
+- The ranked sample was fixed before any sulfur result was seen. Detections played no part in the ranking.
 - A planet whose S/O turns out to be an upper limit or unconstrained stays in.
 - The 13 were fixed before any of our fits. The two planets with limb asymmetry were removed later, by a rule that uses no sulfur
   result. The sulfur rule was added after interim fits of WASP-39b and HD 189733b on published spectra, and before any final fit; it
@@ -172,8 +172,8 @@
   | GJ 3470b | this rule | not tested | 4.0 sigma in 0.015 um bins; three reductions agree and the detection does not depend on the offset between the filters, but no other bin width is reported (Beatty et al. 2024) |
   | TOI-1130b | the cuts | not tested | 3.6 sigma in 50-pixel (0.03 um) bins, a width chosen from the noise of NRS1; over 3 sigma in all their free retrievals, but none uses other bins (Barat et al. 2026) |
 
-  TOI-1130b passes every cut, so it does not need the rule. GJ 3470b is in by the rule alone; it stays in unless the maintainer decides
-  otherwise.
+  TOI-1130b passes every cut, so it does not need the rule. GJ 3470b is in by the rule alone. Open: it stays in for now, its published
+  spectrum is to be fitted at two bin widths after the full rerun of the reductions, and the maintainer then decides.
 - V1298 Tau b is out ("Planets left out").
 - WASP-107b: SO2 at 9 sigma in MIRI LRS (Dyrek et al. 2024), also in Welbanks et al. 2024 and Sing et al. 2024.
   It fails the spot rule at 5.2 sigma and may need a spot term, which our fit does not have ("Starspots"). Visits used: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W 1185/9,
@@ -231,7 +231,7 @@
 
 ### Planets left out
 
-- Five planets pass every cut and are left out, so adding one of them would change a sample rule.
+- Five planets pass the cuts on mass, temperature, star and data but fail another, so adding one of them would change a sample rule. One of them, WASP-107b, is back in.
   - WASP-107b (0.104 MJ, 734 K, host 4425 K; G395H 1224/3, F444W 1185/9): its paper prefers spots at 5.2 sigma.
     It is in the sample by the sulfur rule ("Added by the sulfur rule").
   - WASP-52b (0.460 MJ, 1301 K, host 5000 K; G395H 3969/3): its paper prefers spots at 3.8 sigma on G395H.

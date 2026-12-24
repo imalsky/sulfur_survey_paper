@@ -7,7 +7,7 @@ main result is the sulfur-to-oxygen ratio (S/O).
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
 - **Decided for the next full rerun** marks a choice that is settled but is not in the present spectra and fits.
-  That rerun of the reductions started on 2026-12-23: WASP-39b's four visits go first as a test, and the other 29 follow if they pass.
+  That rerun of the reductions started on 2026-12-23: the test on WASP-39b's four visits passed, and the other 29 visits are being fitted.
   Until it ends, the present spectra are still the old ones.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
@@ -66,9 +66,10 @@ changes. H2S alone does not count. We state each broken cut as a limitation, and
     to set the orbit. The composition depends on this choice. [Detail](extensive_methods.md#changes-and-data-left-out).
 - **GJ 3470b** (0.044 MJ, 681 K, host 3600 K; 2.46-4.97 um) breaks the mass, temperature and star cuts. Data: NIRCam F322W2 and F444W.
   Its paper (SO2 at 4.0 sigma) gives no test with other bins, so the condition on the binning is not shown to be met.
+  Open: it stays in for now. We will test its published spectrum with wider bins after the rerun, and the maintainer then decides.
 
 With them, the sample holds the four clear SO2 detections (WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b; Crossfield et al. 2025) and
-TOI-1130b (3.6 sigma). Detail: [Added by the sulfur rule](extensive_methods.md#added-by-the-sulfur-rule).
+TOI-1130b (3.6 sigma, also not tested with other bins, but it passes every cut). Detail: [Added by the sulfur rule](extensive_methods.md#added-by-the-sulfur-rule).
 
 ### Planets that could still be added
 

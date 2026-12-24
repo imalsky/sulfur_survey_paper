@@ -7,7 +7,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Current state
 
-- The full rerun of the reductions started on 2026-12-23 (code `5ef6a79f`), with every choice marked "next full rerun" below. WASP-39b's four visits go first as the test; the other 29 follow only if `trial_check.py` passes them.
+- The full rerun of the reductions started on 2026-12-23 (code `5ef6a79f`), with every choice marked "next full rerun" below. The test on WASP-39b's four visits passed (`trial_check.py`), and the other 29 visits are being fitted.
   Every spectrum, comparison and fit described in this file is from before it.
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
   sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
@@ -76,7 +76,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   et al. 2025's index would remove WASP-39b (`extensive_methods.md` "Cuts"). WASP-94Ab's G395H visit stays as a
   reduction check; Kepler-12b's PRISM visits are not reduced; PRISM was then one visit and was dropped. Record:
   `methods.md` "Cuts", `extensive_methods.md` "Cuts".
-- **A sulfur rule: every planet with a published JWST SO2 detection is in.** Asked by an outside review, since the
+- **A sulfur rule: every planet with a published JWST SO2 detection is in, since tightened (below).** Asked by an outside review, since the
   cuts removed two of the four clear SO2 detections of Crossfield et al. 2025. Decided by the maintainer: such a
   planet is in whatever cut it breaks, each broken cut is stated as a limitation, and every result is given with and
   without these planets. The threshold is a published SO2 detection: it adds WASP-107b (spot rule failed at 5.2
@@ -92,7 +92,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     written: 4 sigma in 10-pixel bins, not found in 20-pixel bins (Barat et al. 2025). It was missed at first because the search looked only at planets
     that pass the mass and Teq cuts. The change came after the first fits of ten planets had been seen, and the methods say so.
   - Checked in the papers: WASP-39b and HAT-P-26b hold; WASP-107b holds across three instruments; GJ 3470b and TOI-1130b were never tested in
-    other bins. TOI-1130b passes the cuts without the rule; GJ 3470b does not, and stays in unless the maintainer decides otherwise.
+    other bins. TOI-1130b passes the cuts without the rule; GJ 3470b does not. OPEN: it stays in for now; its published spectrum is to be
+    fitted with and without SO2 at two bin widths after the full rerun, and the maintainer then decides.
   - No other planet was found with a claimed SO2 detection in transmission [I, arXiv abstracts to December 2026]. Weaker claims, not counted: WASP-15b,
     WASP-96b, HIP 67522b (1.8 sigma), WASP-166b, TOI-421b, and the rocky L 98-59b ("evidence", 3.6 sigma, where an airless model also fits).
 - **Lowering the 700 K floor to bracket the SO2 shoreline.** Asked by an outside review. Crossfield et al. 2025
@@ -4956,8 +4957,8 @@ readings [I].
 - Other published JWST sulfur claims found beyond the review's list: TOI-1130b (SO2, 3.6 sigma; in the sample),
   WASP-15b (SO2 evidence; in the sample), HAT-P-12b (H2S in Heinke et al. 2026; in the sample), TOI-5205b
   (H2S), Kepler-12b (H2S evidence). REAL: a rule "every planet with a published JWST sulfur detection" needs a
-  stated threshold, or it also brings in TOI-5205b and Kepler-12b. Decided: SO2 detections only ("Sample
-  selection", the sulfur rule).
+  stated threshold, or it also brings in TOI-5205b and Kepler-12b. Decided: SO2 detections only, and only those that hold when the binning
+  changes ("Sample selection", the sulfur rule).
 - GJ 3470b (Beatty et al. 2024): 11.1 +- 0.9 Earth masses (0.035 MJ), host 3650 K, Teq 600 K. REAL: the review
   had 0.044 MJ and 594 K (the Archive composite values were not checked here).
 
