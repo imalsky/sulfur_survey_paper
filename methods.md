@@ -224,7 +224,7 @@ Data: NIRISS, NIRCam F322W2, NIRSpec G395H, MIRI.
 7. **Overlaps.** We dropped NIRISS at 2.44 to 2.78 um, most of NIRCam at 2.78 to 3.90 um, and one MIRI bin at 5.12 um, in favour of the instrument with smaller errors.
 8. **Accepted difference.** Our MIRI spectrum slopes against the published one, because that paper left the extra sky light in.
 
-Left alone: a jump in the NIRCam spectrum at 2.89 um with no known cause (that stretch is left out of the fit, because NIRSpec covers it), and two NIRCam outlier bins near 3.75 and 3.79 um, which stay in. The borrowed ultraviolet spectrum is about 40% fainter, at the wavelengths that matter most, than the one the published WASP-39b model used. That one is borrowed too. The NIRSpec PRISM visit is not used. The NIRISS bin at 0.98 um is about 300 ppm too shallow, mostly because of extra light beside the trace, probably another star's image. It is not masked, because the fit starts at 1.02 um.
+Left alone: a jump in the NIRCam spectrum at 2.89 um with no known cause (that stretch is left out of the fit, because NIRSpec covers it), and two NIRCam outlier bins near 3.75 and 3.79 um, which stay in. The borrowed ultraviolet spectrum is about 40% fainter, at the wavelengths that matter most, than the one the published WASP-39b model used. That one is borrowed too. The NIRSpec PRISM visit is not used. The NIRISS bin at 0.98 um is about 300 ppm too shallow, mostly because of extra light beside the trace, probably another star's image. The fit starts at 1.02 um, so it is not affected. Figures leave out 0.973 to 0.990 um (decided).
 
 ### HD 209458b
 

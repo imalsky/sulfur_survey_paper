@@ -506,7 +506,8 @@
     saturation handling and the integrations trimmed at the start.
   - A published hand-made mask of bad pixels or columns is never copied. It is used as a test: the automatic rule must catch what it
     holds, or the difference is measured. Columns that a paper or its record masks for light from another star are copied, with their source
-    (SOSS only: "Published masks" in the SOSS table). One is widened: WASP-39b SOSS near 2 um, by six columns that read low in both light curves.
+    (SOSS only: "Published masks" in the SOSS table). One is widened: WASP-39b SOSS near 2 um, by six columns that read low in both light curves. One range is
+    left out of figures only: WASP-39b SOSS at 0.973-0.990 um, below the fit's blue edge (`notes.md` "One automatic mask for zeroth orders").
   - MIRI: the pass bar is read inside 5.0 to 10.0 um, since the only full Eureka! record of a survey visit is
     the WASP-39b reduction with the unexplained drop.
   - SOSS: exoTEDRF runs in its own Python environment beside the Eureka! one. The version is the baseline

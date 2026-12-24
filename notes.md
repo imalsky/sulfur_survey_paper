@@ -271,10 +271,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Masking only what the search finds, 15 columns each [M, `mask_rule/` in the same folder]: it lets back WASP-39b columns that read shallow (2.019 um +202 ppm, 1.4 of its error; "Published masks" in the methods) and moves its 2.541 um bin
     by -566 ppm (1.9), so the search misses bad columns the paper caught. WASP-96b does not change; HAT-P-12b loses one bin; WASP-107b bins move by up to 1.2 of an error.
   - Fits, linear approximation: WASP-39b C/O +0.13 and cloud terms up to 0.31 sigma, WASP-107b at most 0.09.
-  - WASP-39b order 1 near 0.98 um, outside the fit (which starts at 1.02 um) and not masked [M, `records/reduction_checks/soss_field_stars/light_at_098um/`]. The bin at 0.983 um is 304 +- 53 ppm shallower than a line through
+  - WASP-39b order 1 near 0.98 um, outside the fit (which starts at 1.02 um) and left out of figures [M, `records/reduction_checks/soss_field_stars/light_at_098um/`]. The bin at 0.983 um is 304 +- 53 ppm shallower than a line through
     its neighbours, those at 0.973 and 0.993 um 112 and 135. Extra light lies on one side of the trace, over about 12 columns (near column 1897) and 20 rows. It is 1.15 % of the box in the 0.983 um bin, which predicts -239 ppm, so it explains most
     of the dip. Carter et al. 2024's spectrum has the dip too: its 0.985 um bin is about 190 ppm below its neighbours. The search above missed it because it starts at 1.0 um; taken down to 0.86 um it finds
-    this one and no other on the six visits. The compact shape is that of a zeroth order of another star [I]; no Gaia star could be tied to it. Proposed: mask 0.973-0.990 um before this spectrum is plotted or refitted below 1.02 um.
+    this one and no other on the six visits. The compact shape is that of a zeroth order of another star [I]; no Gaia star could be tied to it. Decided by the maintainer: figures leave out 0.973-0.990 um. A figure
+    reads `SOSS_ORDER1_R100_for_plots.csv` beside the spectrum (`mask_for_plots.py`), which lacks the three bins that touch the range (0.968-0.997 um). The spectrum itself, the reduction settings and the run files are unchanged.
 - **Trace position and width terms in the NIRSpec, NIRCam and SOSS light-curve fits.** Not used: proposed to stay so (MIRI has its own entry). In the main reduction 13 of 38 NIRSpec, 4 of 15 NIRCam and 12 of 32
   SOSS papers use them [P]. With y and y-width added, the median bin's BIC gets worse by 8 to 15 on every NIRSpec and NIRCam detector. By reweighting the 11 finished runs
   the largest shifts are C/O -0.31 sigma (HD 189733b) and O/H -0.23 (WASP-96b); the rest are at most 0.17 [M, same folder; SOSS position terms not tested]. The clearest case
