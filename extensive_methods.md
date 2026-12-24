@@ -1927,7 +1927,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - Each planet's Kzz and S/O are reported beside the share of the prior its chemistry rejected, by fifth of the Kzz, S/O, metallicity and C/O priors
   (the certificate's `prior_batch` block, from the run's first batch). A deficit of posterior weight at low Kzz, where that share is largest, is not
   read as a measurement.
-- Each planet runs as its own NAS job on one GPU, one planet at a time, and its result is read before the next starts. There are no injection
+- Each planet runs as its own NAS job on one GPU, and all 15 are submitted together once the GPU tests pass (decided). There are no injection
   runs, no S/O classes and no separate pilots (decided by the maintainer).
 - Two checks follow the main runs (approved by the maintainer, not run). Neither needs NAS time. Trials: `notes.md` "Retrieval: planned checks".
   - **Is the sulfur gas needed?** Every planet, one rule. The run keeps the chemistry of every certified sample. The spectra of all of them are

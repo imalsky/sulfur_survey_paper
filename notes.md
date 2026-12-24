@@ -26,7 +26,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - WASP-39b SOSS (3b6951e) and WASP-96b SOSS pass in both orders.
 - Reductions, other modes, on the full rerun: which visits pass, are accepted or are not is in the first entry of this section, with the numbers in each `compare.json` and the cause of each
   accepted check in `accepted_comparisons.csv`. The difference of every visit, its cause and what is left are in one table, `records/reduction_checks/paper_differences/all_visits/`.
-  TOI-1130b SOSS order 2 has no published spectrum with enough bins. WASP-107b G395H NRS2 is left out (`not_compared`) until TEATRO's spectrum or the authors settle it (free limb darkening is
+  TOI-1130b SOSS order 2 has no published spectrum with enough bins. WASP-107b G395H NRS2 is left out (`not_compared`; free limb darkening is
   strongly supported as the cause, not demonstrated). HD 209458b MIRI holds the mid-transit of our NIRCam fits (decided) and passes: offset -52.7 ppm, median 0.46, error ratio 1.37, slope 1.6 scaled errors.
   PRISM is dropped ("PRISM baseline form and why PRISM was left out").
 - The G395H baseline (WASP-15b): the published Stage 1 images reproduce the published spectrum. From raw data, NRS2
@@ -36,7 +36,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - Errors found in published reductions, public software and the archives are listed in `errors_found.md`;
   what each does to our spectra is under "What the published errors do to our spectra"; defects of our own work are in `bugs_found.md`; mismatches with no shown cause are under "Mismatches not shown to be
   errors".
-- Retrieval: thirteen of the fifteen run files are on the spectra of the full rerun (vulcan-retrieval `adfe894`, `0a8a4ff`); HAT-P-1b and HD 209458b follow. No fit has run on them: every finished and corrected posterior
+- Retrieval: all 15 run files are on the spectra of the full rerun (vulcan-retrieval `adfe894`, `0a8a4ff`, `9da86e1`, `79bfa4f`). The 15 new fits wait for the GPU tests. No fit has run on them: every finished and corrected posterior
   is from our spectra before it (`649e0d2`). Earlier, on interim
   specs of published spectra, the HD 189733b fit finished; the WASP-39b fit stopped unfinished and
   failed its cold check. On that saved WASP-39b posterior the full-batch cold check passes its shift limit and
@@ -878,6 +878,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **Pile-up at the cloud-slope limit of 6.** Weight above 5: WASP-96b 0.60, HD 189733b 0.20, WASP-15b 0.18, HAT-P-26b
   0.14, TOI-1130b 0.09, WASP-39b (older run) 0.001; unfinished: NGTS-2b 0.21, HAT-P-30b 0.16, HD 209458b 0.15, WASP-166b
   0.05 [M]. A flat posterior gives 0.17, so only WASP-96b piles up.
+- **All priors checked before the new fits.** The 15 run files have the same priors, and no change is recommended. Weight at the prior edges in the ten corrected posteriors [M,
+  vulcan-retrieval `output/survey/*_corrected/run/nautilus_posterior.npz`]:
+  - O/H above 150 x solar holds 6.7 times the prior's weight on GJ 3470b and 3.6 on TOI-1130b, and less than the prior's on the other eight. Both are lower limits at most (entries on each planet in this section).
+  - C/O below 0.1 holds 5.2 times the prior's weight on HAT-P-30b and 2.9 on TOI-1130b, so upper limits; at most 1.9 on the others. A check reports the same for HD 209458b, from its unfinished run [I].
+  - To look at in the new fits: HD 209458b's Kzz at the 1e7 floor, and WASP-107b's MIRI offset against its 600 ppm limit. An upper limit on S/O is quoted with the prior's lower edge (0.01 x solar), since it depends on it.
 - **A slope limit of 12, with the cloud integrated over.** S/O moves by at most 0.1 sigma on HD 189733b, WASP-15b,
   HAT-P-26b, TOI-1130b, WASP-166b, WASP-39b (older run), and the unfinished HD 209458b and GJ 3470b [M,
   `records/retrieval_method_checks/reweighting/`]. WASP-96b: O/H +0.29, S/O -0.25. Unfinished HAT-P-1b: S/O +0.26, C/O +0.17;
@@ -4950,8 +4955,7 @@ Both say the inputs are ready and the run is not, until the items below are clos
   checked before that, WASP-15b and WASP-80b at S/O 1 certified in the lane evaluator; WASP-39b at S/O 1 certified
   solo but its lanes stopped at the 10000-step cap [M].)
 - Submission: 15 runs at 46 h plus 8 h headroom do not fit in one job of 8 nodes (108 h). SETTLED by the
-  maintainer: one planet at a time, each its own job on one GPU, read before the next; the first planet is the
-  end-to-end test of the final path (`todo.md` item 13).
+  maintainer: each planet its own job on one GPU, and all 15 submitted together once the GPU tests pass (`todo.md` item 13).
 - The old WASP-39b and HD 189733b run folders on the NAS share the new specs' names and would refuse a fresh run.
   REAL, inferred: move them aside, not delete, before submission (`todo.md` item 13).
 - Gates on shared settings, run on daw before the suite: the RT ladders on the four planets the 14-case ladder did
