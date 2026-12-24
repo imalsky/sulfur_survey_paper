@@ -6,9 +6,8 @@ main result is the sulfur-to-oxygen ratio (S/O).
 
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **Decided for the next full rerun** marks a choice that is settled but is not in the present spectra and fits.
-  That rerun of the reductions started on 2026-12-23: the test on WASP-39b's four visits passed, and the other 29 visits are being fitted.
-  Until it ends, the present spectra are still the old ones.
+- **The spectra are new, the fits are not.** Every visit was reduced again in December 2026 with the choices on this page. One of the 33, HD 189733b
+  with NIRCam F322W2, is still being refitted. The finished atmospheric fits used the earlier spectra, and no fit has been run on the new ones yet.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -98,7 +97,7 @@ We reduce every published JWST transit of the sample planets ourselves, in five 
 and never enter a fit. Hubble spectra are left out (decided): a test on six planets showed little gain.
 
 A light curve is the star's brightness through the transit. We fit the sum of all wavelengths for the orbit, then each
-wavelength bin for the planet's radius. Below, "now" means the present spectra and fits.
+wavelength bin for the planet's radius.
 
 ### One published recipe per mode
 
@@ -109,28 +108,28 @@ shows that it is defective, or where a rule for all planets replaces it. For NIR
 ### Orbit
 
 **Orbit:** circular for every planet, although five have published eccentricities (0.02 to 0.12); that moves a depth by under 0.3 ppm [M]. Each
-detector now has its own orbit. Decided for the next full rerun: one orbit per planet, fitted to all its visits together, with a separate mid-transit
-time for each detector. A planet has one orbit, and on known planets in our real noise this cuts the error in a spectrum's slope by about 18 % [M].
+planet has one orbit, fitted to all its visits together, with a separate mid-transit time for each detector. In tests with known planets in our real noise,
+this cuts the error in a spectrum's slope by about 18 % compared with an orbit for each detector [M].
 [Detail](extensive_methods.md#orbit).
 
 ### Slow drifts and the start of a visit
 
 The brightness drifts during a visit, so we fit a straight line in time. The detector also settles at the start. A curve that dies away is
-added only where that visit's paper fits one, never chosen from our data.
+added only by a rule set beforehand, never chosen from our data.
 
-- **NIRCam** keeps this rule: only HD 189733b gets the curve.
-- **MIRI** settles for up to about an hour, and the time cut now differs by planet. Decided for the next full rerun: cut 30 min and fit
-  a line and one such curve on all five planets, and correct for small shifts of the star's image on the detector. The first reading of each integration, taken just after the
+- **NIRCam** gets the curve only where that visit's paper fits one, which is HD 189733b.
+- **MIRI** settles for up to about an hour. On all five planets we cut the first 30 min, fit
+  a line and one such curve, and correct for small shifts of the star's image on the detector. The first reading of each integration, taken just after the
   detector is reset, is dropped too, as in 14 of 15 MIRI papers. That makes the errors of HD 209458b 16 % larger, and the others' 4 % or less [M]. A faint electronic signal (390 Hz) is removed too, as
   most papers that mention it do. It changes the depths by 3 ppm at most [M].
 
 ### Gaussian process for MIRI
 
-MIRI's detector also drifts in ways that no simple curve describes. The fits now treat this as random noise, so their errors are 1.1 to 1.8
+MIRI's detector also drifts in ways that no simple curve describes. Our earlier light-curve fits treated this as random noise, which made their errors 1.1 to 1.8
 times too small. A Gaussian process is a flexible noise model: it takes points close in time to be related, and learns from the light curve how
 strongly and for how long. The drift then widens the error on the depth, as it should.
 
-Decided for the next full rerun: the process published for WASP-80b (Triantafillides et al. 2026), with the same settings on all five planets. In
+We use the process published for WASP-80b (Triantafillides et al. 2026), with the same settings on all five planets. In
 tests it makes the errors about the right size. The other modes get none, since most of their light curves pass the same test without it.
 [Detail](extensive_methods.md#changes-and-data-left-out).
 
@@ -141,19 +140,18 @@ effect of another set of models as a systematic error. No rule for fitting it fr
 
 ### Background and neighbouring stars
 
-- **MIRI:** the sky under the star's image differs slightly from the sky beside it. We measure this on blank-sky exposures and subtract it (now in the
-  spectra, not yet in every fit).
-- **NIRISS,** decided for the next full rerun: the background has a step in brightness, so each side gets its own scale (WASP-166b allows only one).
+- **MIRI:** the sky under the star's image differs slightly from the sky beside it. We measure this on blank-sky exposures and subtract it.
+- **NIRISS:** the background has a step in brightness, so each side gets its own scale (WASP-166b allows only one).
   Light from neighbouring stars is subtracted where it matters: WASP-39b and WASP-96b.
-- **NIRCam,** decided for the next full rerun: electronic noise is removed row by row.
+- **NIRCam:** electronic noise is removed row by row.
 
 ### Error bars and noise shared between bins
 
-The size of the errors is fitted for each light curve, and the atmospheric fit inflates them no further. Decided for the next fits:
+The size of the errors is fitted for each light curve, and the atmospheric fit inflates them no further. Two things are new for the next fits (decided):
 
-- **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as now, makes slopes look too certain. Every retrieval will
+- **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as the finished fits do, makes slopes look too certain. Every new retrieval will
   use a published error matrix that describes the sharing (Holmberg & Madhusudhan 2023), measured from what is left of each light curve after its fit.
-  In the present spectra, 12 to 34 % of the noise is common to all bins of a detector on NIRCam, and at most 3 % on the other instruments [M].
+  On NIRCam, 3 to 16 % of the noise is common to all bins of a detector, and neighbouring bins share up to 30 % more. Elsewhere at most 3 % is common to all bins [M].
 - **[Two added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, and the uncertainty of the
   sky correction on MIRI.
 
@@ -201,7 +199,7 @@ allowed before seeing the data). "x solar" means relative to the Sun.
 | Visible-to-infrared opacity ratio, log10 gamma | -3 to log10 2, uniform | Allows mild temperature inversions |
 | Internal temperature (Tint) | 100-700 K, uniform | The WASP-39b fit is flat below 250 K; top from Thorngren et al. 2019 |
 | Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
-| Power-law cloud, every planet | log10 kappa -7 to 1 at 3.5 um; slope 0-12 | Every planet has the same. The slope limit of 12 starts at the next full rerun; earlier runs had 6, which WASP-96b presses against |
+| Power-law cloud, every planet | log10 kappa -7 to 1 at 3.5 um; slope 0-12 | Every planet has the same. The slope limit of 12 is for the next fits; the finished ones had 6, which WASP-96b presses against |
 | Mineral (Mie) cloud, fits with MIRI only | log10 mass fraction -11 to 0; log10 radius -3 to 1 (um); width 0.5 fixed | Added where a MIRI spectrum is fitted. The mineral is enstatite (MgSiO3) on all five planets |
 | Offset of each visit and detector | +-600 ppm | Measured JWST offsets reach 282-482 ppm |
 | Planet mass | Normal, at the most precise published value and its error | It sets the gravity |
