@@ -63,8 +63,8 @@ Rules:
 
 ## Where things are
 
-Three top folders: `code/` is what runs, `data/` is spectra and reduction products, `records/` is how each choice
-was made (a script beside the table or log it wrote).
+Four top folders: `code/` is what runs, `data/` is spectra and reduction products, `records/` is how each choice
+was made (a script beside the table or log it wrote), `paper_figures/` is the figures of the paper.
 
 | Path | What it is |
 | --- | --- |
@@ -80,6 +80,7 @@ was made (a script beside the table or log it wrote).
 | `records/reduction_recipe_notes/` | Sources behind the recipe: the choice register, public control files, the driver check |
 | `records/reduction_checks/` | Checks of single reductions (`<Planet>_checks/`, `audit/`, `ephem_check/`) |
 | `records/retrieval_method_checks/` | Checks of the retrieval method (grid, model, opacity, sampler, spots, starts) |
+| `paper_figures/` | The paper's figures as PNG, one file each. `_build/` holds the script of each, the shared style `science.mplstyle` and the PDFs (not in git) |
 | `scratch/` | Throwaway work, not in git. Nothing tracked imports from it |
 
 Logs, saved control files and JSON results written before this layout name the old one (`reductions/`,
