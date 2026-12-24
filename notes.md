@@ -88,6 +88,13 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   (`extensive_methods.md` "Added by the sulfur rule"). The reductions, UV files and specs are done
   (vulcan-retrieval `649e0d2`). Record:
   `methods.md` "Cuts", "Added by the sulfur rule".
+  - **Tightened: the detection must hold when the binning changes** (decided by the maintainer). V1298 Tau b would have been in by the rule as first
+    written: 4 sigma in 10-pixel bins, not found in 20-pixel bins (Barat et al. 2025). It was missed at first because the search looked only at planets
+    that pass the mass and Teq cuts. The change came after the first fits of ten planets had been seen, and the methods say so.
+  - Checked in the papers: WASP-39b and HAT-P-26b hold; WASP-107b holds across three instruments; GJ 3470b and TOI-1130b were never tested in
+    other bins. TOI-1130b passes the cuts without the rule; GJ 3470b does not, and stays in unless the maintainer decides otherwise.
+  - No other planet was found with a claimed SO2 detection in transmission [I, arXiv abstracts to December 2026]. Weaker claims, not counted: WASP-15b,
+    WASP-96b, HIP 67522b (1.8 sigma), WASP-166b, TOI-421b, and the rocky L 98-59b ("evidence", 3.6 sigma, where an airless model also fits).
 - **Lowering the 700 K floor to bracket the SO2 shoreline.** Asked by an outside review. Crossfield et al. 2025
   put the temperature edge of SO2 near 600 K; the sample starts at 824 K. Not adopted (decided by the
   maintainer): the limit is stated in the paper. Which planets a lower floor would add was not searched (the
@@ -4809,8 +4816,8 @@ transfer, sampled everywhere, or other.
   sensitivity. REAL. Orbit and limb darkening are settled; S/H, UV and mass are open (todo.md item 12).
 - "Sample fixed before any sulfur result" conflicts with the pilots and later additions. REAL, and still true
   in part: the sulfur rule was added after interim fits of WASP-39b and HD 189733b. It picks planets by published
-  detections, not by our results, before any final fit, and every result is given with and without them; the
-  methods say so (methods.md "Cuts").
+  detections, not by our results, before any final fit, and every result is given with and without them; its
+  condition on the binning came after the first fits of ten planets. The methods say so (methods.md "Cuts").
 - 3000 effective samples need repeats. notes.md lists repeat seeds as decided against.
 - Cosmic rays at 6 (NIRSpec, NIRCam), 7 (MIRI). REAL and fixed for NIRSpec: extensive_methods.md "Reduction";
   across four cuts the SO2 band contrast moves 2.4 ppm at most [M, recut_compare.log].

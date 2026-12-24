@@ -89,7 +89,8 @@
 - A planet whose S/O turns out to be an upper limit or unconstrained stays in.
 - The 13 were fixed before any of our fits. The two planets with limb asymmetry were removed later, by a rule that uses no sulfur
   result. The sulfur rule was added after interim fits of WASP-39b and HD 189733b on published spectra, and before any final fit; it
-  picks planets by published detections only, never by our results.
+  picks planets by published detections only, never by our results. Its condition on the binning was added after the first fits of ten planets
+  had been seen, and after reading the paper on V1298 Tau b, the one planet it leaves out. The paper must say so.
 
 ### The two masses
 
@@ -157,9 +158,23 @@
 
 ### Added by the sulfur rule
 
-- The rule: a planet with a published JWST detection of SO2 is in the sample, whatever cut it breaks, and each broken cut is stated as a
-  limitation. The four clear SO2 detections (Crossfield et al. 2025: WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b) and TOI-1130b (3.6
+- The rule: a planet with a published JWST detection of SO2 that holds when the binning of the spectrum changes is in the sample, whatever cut
+  it breaks, and each broken cut is stated as a limitation. The four clear SO2 detections (Crossfield et al. 2025: WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b) and TOI-1130b (3.6
   sigma) are then all in. A claim of H2S alone does not count (TOI-5205b, Kepler-12b). Why SO2 and not H2S: `notes.md` "Sample selection".
+- The condition on the binning is met by a test in the paper, or by SO2 found again in another spectrum of the planet with other bins. Each
+  planet with a published detection, checked in its papers:
+
+  | Planet | In by | Holds when the bins change? | Evidence |
+  | --- | --- | --- | --- |
+  | WASP-39b | the cuts | yes | MIRI: "insensitive to the chosen bin size (smaller bins of 0.15 um derive the same results)" (Powell et al. 2024, 0.25 um bins). Also 4.8 sigma on G395H in 10-pixel bins (Alderson et al. 2023) and 2.7 sigma on PRISM (Rustamkulov et al. 2023) |
+  | HAT-P-26b | the cuts | yes | R of about 100 in the fit; "We also tested higher-resolution versions of the spectra and found that they yielded consistent constraints" (Gressier et al. 2025) |
+  | WASP-107b | this rule | yes, across spectra | 5.5 sigma on G395H (Sing et al. 2024; one of their reductions has 0.01 um bins), 9 sigma with NIRCam in 0.015 um bins (Welbanks et al. 2024), about 9 sigma on MIRI in 0.15 um bins (Dyrek et al. 2024). No paper refits one spectrum in other bins |
+  | GJ 3470b | this rule | not tested | 4.0 sigma in 0.015 um bins; three reductions agree and the detection does not depend on the offset between the filters, but no other bin width is reported (Beatty et al. 2024) |
+  | TOI-1130b | the cuts | not tested | 3.6 sigma in 50-pixel (0.03 um) bins, a width chosen from the noise of NRS1; over 3 sigma in all their free retrievals, but none uses other bins (Barat et al. 2026) |
+
+  TOI-1130b passes every cut, so it does not need the rule. GJ 3470b is in by the rule alone; it stays in unless the maintainer decides
+  otherwise.
+- V1298 Tau b is out ("Planets left out").
 - WASP-107b: SO2 at 9 sigma in MIRI LRS (Dyrek et al. 2024), also in Welbanks et al. 2024 and Sing et al. 2024.
   It fails the spot rule at 5.2 sigma and may need a spot term, which our fit does not have ("Starspots"). Visits used: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W 1185/9,
   MIRI LRS 1280/1 (Dyrek et al.). NIRISS SOSS 1201/8 is reduced but left out of the fit ("Changes and data left out"). G395M 1201/502 is an eclipse and is not used. Sing et al.
@@ -192,8 +207,10 @@
   3. **WASP-63b** (0.370 MJ, 1529 K, host 5550 K; G395H 5924/9). SOSS 2113/5 is also unpublished.
   4. **HATS-72b** (0.125 MJ, 740 K, host 4656 K; PRISM 5924/10). MIRI 7849/1 is proprietary until 2027.
   5. **WASP-6b** (0.467 MJ, 1148 K, host 5438 K; PRISM 5924/16). Fu et al. have a paper in preparation.
-- Five reserves pass every cut and rank below the sample. None is added for now. Each would add one or two visits
-  to reduce, and the two PRISM ones would need that mode back.
+- Five reserves rank below the sample. None is added for now. Each would add one or two visits to reduce, and the two PRISM ones would need
+  that mode back.
+- WASP-127b (Fu et al. 2025, with the program's PI) and HAT-P-11b (arXiv:2612.27513, which finds no SO2) pass every cut. TOI-4010c, HAT-P-65b and
+  TOI-2031 Ab pass all but the one on the data: no paper by their own teams on these visits was found [I, arXiv searches of December 2026].
 - The notes come from the ranked table and were not rechecked
   [I, `git show 3d73562:methods/drafts/sample_ranking_codex_2026-12-13.md`].
 - In rank order:
@@ -231,6 +248,12 @@
     are kept as records.
 - DS Tuc Ab (under 1.30 MJ, 851 K, host 5428 K; G395H 6670/1) fails the mass cut: its Archive mass is an upper
   limit (flag 1) [M, 14 Dec 2026].
+- V1298 Tau b (0.041 MJ, 688 K, host 4970 K; G395H 2149, Barat et al. 2025, arXiv:2507.08837) is below the mass and Teq floors, and the sulfur
+  rule does not bring it in.
+  - The paper finds SO2 at 4 sigma in 10-pixel bins. In 20-pixel bins, "we do not find SO2". The authors say wider bins may dilute a narrow
+    feature. Their self-consistent grid does not predict SO2.
+  - The host is 10-30 Myr old and active, and it flared during the transit.
+  - The rule had no condition on the binning when the paper was read. Without that condition the planet would be in.
 - Some planets with public data in the band miss one cut. Their transit status was not checked
   [M, `records/planet_selection/near_miss.txt`].
   - Five PRISM targets have hosts below 4000 K: TOI-3757b (3913 K), HATS-75b (3790 K), HATS-6b (3724 K),
@@ -255,7 +278,7 @@
 
 - The survey uses only published visits. It neither waits for nor asks for data with no paper by their own team (decided). They are listed as a
   record of what is left out [I, `extensive_methods.md` "What the papers on each planet did"]:
-  - the 4 um visits of the five planets that could still be added;
+  - the 4 um visits of the five planets that could still be added, and of the reserves TOI-4010c, HAT-P-65b and TOI-2031 Ab;
   - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 13 planets that pass the cuts";
   - WASP-39b G140H 8017/1 and G235H 8017/2 ("Notes on single visits").
   - GJ 3470b G395H 4536/1 (program 4536, "Constraining the SO2 Abundance of GJ 3470 b"; public

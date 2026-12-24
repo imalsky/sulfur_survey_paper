@@ -29,7 +29,8 @@ The sample is 15 planets: 13 that pass every cut below, and 2 added by the sulfu
 
 The 13 were fixed before any of our fits. The limb cut came later and uses no sulfur result. The sulfur rule came after interim fits
 of WASP-39b and HD 189733b on published spectra, and before any final fit. It uses published detections only, never our
-results. A planet stays in even if its S/O turns out to be only a limit. Detail: [Cuts](extensive_methods.md#cuts).
+results. A planet stays in even if its S/O turns out to be only a limit. Its condition on the binning was added later still, after we had seen the
+first fits of ten planets and read the paper on the one planet it leaves out (V1298 Tau b). The paper must say so. Detail: [Cuts](extensive_methods.md#cuts).
 
 ### The 13 planets that pass the cuts
 
@@ -55,8 +56,8 @@ mass ([The two masses](extensive_methods.md#the-two-masses)). Visit numbers and 
 
 ### Added by the sulfur rule
 
-A planet with a published JWST detection of SO2 is in the sample, whatever cut it breaks. H2S alone does not count. We state each broken cut as a
-limitation, and give every result with and without these two planets.
+A planet with a published JWST detection of SO2 is in the sample, whatever cut it breaks, if the detection holds when the binning of the spectrum
+changes. H2S alone does not count. We state each broken cut as a limitation, and give every result with and without these two planets.
 
 - **WASP-107b** (0.104 MJ, 734 K, host 4425 K; 2.46-9.88 um) fails the spot rule at 5.2 sigma. Data: NIRSpec G395H (its NRS1 detector only),
   NIRCam F322W2 and F444W, MIRI LRS.
@@ -64,6 +65,7 @@ limitation, and give every result with and without these two planets.
     surface is the likely cause, not proven, and our model has no term for it. The SO2 bands near 4 and 7-9 um stay in. The visit is still reduced, because it helps
     to set the orbit. The composition depends on this choice. [Detail](extensive_methods.md#changes-and-data-left-out).
 - **GJ 3470b** (0.044 MJ, 681 K, host 3600 K; 2.46-4.97 um) breaks the mass, temperature and star cuts. Data: NIRCam F322W2 and F444W.
+  Its paper (SO2 at 4.0 sigma) gives no test with other bins, so the condition on the binning is not shown to be met.
 
 With them, the sample holds the four clear SO2 detections (WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b; Crossfield et al. 2025) and
 TOI-1130b (3.6 sigma). Detail: [Added by the sulfur rule](extensive_methods.md#added-by-the-sulfur-rule).
@@ -71,8 +73,8 @@ TOI-1130b (3.6 sigma). Detail: [Added by the sulfur rule](extensive_methods.md#a
 ### Planets that could still be added
 
 WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b pass every cut, but nobody has published their 4 um visit. They join only if it is
-published. Five more planets pass every cut and are held in reserve: WASP-127b, HAT-P-11b, TOI-4010c,
-HAT-P-65b and TOI-2031 Ab. Detail: [Planets that could still be added](extensive_methods.md#planets-that-could-still-be-added).
+published. Five more planets are held in reserve. WASP-127b and HAT-P-11b pass every cut. HAT-P-65b, TOI-4010c and TOI-2031 Ab pass
+all but one: we found no paper by their own teams on their 4 um visits. Detail: [Planets that could still be added](extensive_methods.md#planets-that-could-still-be-added).
 
 ### Unpublished data, not used
 
@@ -86,6 +88,8 @@ The survey uses only JWST visits that their own team has published. It does not 
 - TrES-4b: its published masses differ by a factor of 1.85.
 - WASP-17b: its paper detects H-.
 - DS Tuc Ab: only an upper limit on its mass.
+- V1298 Tau b: below the mass and temperature floors (0.041 MJ, 688 K). Its paper reports SO2 at 4 sigma, but not when the spectrum is put in wider
+  bins, so the sulfur rule does not bring it in.
 
 ## Data
 
