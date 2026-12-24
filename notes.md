@@ -878,8 +878,17 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     ended exploration; HD 209458b had filled all 48 shells again, WASP-39b 35 of 53 and HAT-P-12b 31 of 47 [M, the checkpoints], and the last two
     wrote no posterior. To finish each from its saved state [E, from the shells' weights and the hours a batch took]: 13-25, 10-50 and 20-60.
   - HD 209458b's cold check at the end failed: 19.3 % of the posterior weight did not certify from a cold start, against a limit of 15 % and at most
-    5.3 % on the eleven finished runs [M, `spot_check.json`]. So it is not reportable as it stands. Cause not known yet; its 499 effective samples let a
-    few heavy rows count for much.
+    5.3 % on the eleven finished runs [M, `spot_check.json`]. So it is not reportable as it stands. Cause: a cold start is too slow for these rows,
+    and the run's own columns hold. The lost rows sit low in Kzz (median 1.3e7 cm2/s, 99 % below 3e7; the prior starts at 1e7). There, trace gases
+    near the layer where photochemistry sets in keep the solver's step short, so a cold start uses up its steps before it is steady. Evidence [M,
+    `records/retrieval_method_checks/starts/hd209458b_end_check/`]: 12 lost rows were still not steady after two solves of 10,000 steps each
+    (`long_cold.log`), with ln L 3 to 31 below the run's own column in 11 of 12. Continued with the solver's absolute error floor raised to
+    1e4 cm-3, so that trace gases no longer set the step, all 12 came to within 0.32 in ln L of the run's own column (`own.log`). Started cold with
+    that floor, all 24 rows tried certified, 16 lost ones among them (`cold_atol.log`). Open: whether the check's second solve should use that floor
+    (the maintainer decides).
+  - A certified cold row can also stop too early: 29 of the 1064 rows certified by the check's first solve and 36 of the 133 certified by its second are more
+    than 1 in ln L from the run's own value, all but one below it, and 9 in 10 of them at Kzz below 4e7 cm2/s [M, the check's saved rows]. The three such
+    rows tried with the raised floor came back to the run's value, within the offset between the two machines (`cold_atol.log`) [M].
   - All 15 again, UV cross sections at room temperature: 400-520 [E: the 219.5 above, and 45-75 for each of the four not finished], up to a tenth more for
     the finer photolysis grid (a guess, not timed). With hot cross sections it would be 440-700 (all eight gases take 1.26 times the CPU time a row [M]).
     Before all 15 can start, the 11 NIRCam visits are reduced again with the row median: 48.5 h one after another (Stage 5 with up to 32 fits at a time), 9 h of it
