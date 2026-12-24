@@ -7,6 +7,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Current state
 
+- The full rerun of the reductions started on 2026-12-23 (code `5ef6a79f`), with every choice marked "next full rerun" below. WASP-39b's four visits go first as the test; the other 29 follow only if `trial_check.py` passes them.
+  Every spectrum, comparison and fit described in this file is from before it.
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
   sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
   is reduced in house and passes its comparison or is accepted on a traced cause, except HAT-P-12b MIRI, HAT-P-1b NRS2 (accepted, cause open) and WASP-107b NRS2
@@ -556,8 +558,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     reference, and with MIRI the window to 10 um and a Mie cloud. The 147 other chemistry settings, the gases, the other priors, the offsets and the sampler are equal.
   - Mie cloud only on the five MIRI planets, which adds two parameters. On WASP-39b (older run) leaving it out moves S/O by +0.19 and O/H by -0.15 sigma; HD 209458b's MIRI data need it (ln B 82). Its mineral is enstatite on all
     five (decided; HD 209458b had forsterite in the runs so far).
-  - Errors: only the HD 189733b and GJ 3470b run files read the NIRCam errors with the column term; WASP-39b, HD 209458b, WASP-80b and WASP-107b, and all five MIRI spectra, still read those without the added term. The builder gives it to all when the
-    files are built again.
+  - Errors: the run files read the NIRCam and MIRI errors with the added terms on every planet but HAT-P-12b, whose file is built again once its MIRI comparison is accepted. Of the runs so far only HD 189733b's and GJ 3470b's had the
+    NIRCam term, and none the MIRI one.
   - WASP-107b's NIRISS spectrum is reduced and not fitted (decided; "WASP-107b without its NIRISS spectrum"). It is the one spectrum left out for its fit.
   - SOSS order 2 enters no fit: it ends at 0.85 um and every fit starts at 1.02 um. So WASP-166b's missing order 2 and TOI-1130b's uncompared one change no result.
   - Stellar UV: HAT-P-26 and HAT-P-12 have their own MUSCLES spectrum, the other 13 the star nearest in Teff, by one rule.

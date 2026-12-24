@@ -1296,7 +1296,7 @@ The entries below are reduction changes that were tested or proposed and are not
   states explains it; free limb darkening in every bin removes it. It returns to the fit only with a shown cause. NRS1 of the same visit is
   used. Record: `notes.md` "WASP-107b G395H slope trace". Open.
 - **WASP-107b NIRISS SOSS (1201/8).** Decided by the maintainer: reduced with the other visits, since it helps to set the planet's one orbit, and not fitted. It is the one
-  whole spectrum left out because the model cannot fit it. The builder leaves it out; the run file in use was built before and still lists it.
+  whole spectrum left out because the model cannot fit it. The builder leaves it out, and the run file is rebuilt without it; no fit has run on it yet.
   - No model tried without a star term fits it: at best chi-square 265 for 80 bins from 26 random starts, and 182 on the published spectrum (Krishnamurthy et al. 2026) [M]. It
     fits (89-93 for 86 bins) only with three changes together: free limb darkening, the brightening at third contact masked, and about 5 % of the star at another temperature [M]. So the
     star is the likely cause, not proven, and the survey uses no spot term.
@@ -1314,6 +1314,8 @@ The entries below are reduction changes that were tested or proposed and are not
     measures R, run by hand on each visit once its comparison is done, and the spec builder writes the whole case's matrix beside its spectra. On MIRI the residuals are those left after the Gaussian process; the process's noise stays in each bin's own error and is hardly shared
     between bins. In a test on known answers the error over the quoted error falls from 1.19 to 1.08 on the ten planets
     with NIRCam or SOSS and stays 0.99 on NIRSpec. It moves the finished fits by at most 0.45 sigma (WASP-80b S/O). The runs so far lack it.
+    On the present spectra the shared part is 0.12-0.34 on NIRCam and at most 0.03 elsewhere. The matrix makes a detector's slope error 0.97-1.40 times as large on NIRCam, 1.27-1.33 on SOSS order 1,
+    1.01-1.06 on NIRSpec and 1.01-1.04 on MIRI [M]. It is in 14 of the 15 run files; HAT-P-12b's waits for its MIRI comparison to be accepted. It is measured again on the new light curves.
   - Record: `notes.md` "Error matrix from the light-curve residuals" and "Noise shared between wavelength bins".
 - **Column errors on NIRCam.** Each detector column's depth is off by about 0.4 % of the depth, from the pixels' response and not
   from the planet. In an R = 100 bin this is 3 to 27 ppm of independent error that the quoted errors lack (medians 4 on GJ 3470b to 21 on
@@ -1372,8 +1374,8 @@ The entries below are reduction changes that were tested or proposed and are not
 
 Two errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
 `<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
-a planet that lacks it. Decided for all 11 NIRCam and all five MIRI visits. Of the run files now in use, only those of HD 189733b and GJ 3470b
-have the NIRCam error and none has the MIRI one; building them again adds both.
+a planet that lacks it. Decided for all 11 NIRCam and all five MIRI visits. The run files have both, except
+HAT-P-12b's, which is built again once its MIRI comparison is accepted. Of the runs so far, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
   out"). A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].

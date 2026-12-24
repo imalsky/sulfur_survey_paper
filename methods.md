@@ -7,6 +7,8 @@ main result is the sulfur-to-oxygen ratio (S/O).
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
 - **Decided for the next full rerun** marks a choice that is settled but is not in the present spectra and fits.
+  That rerun of the reductions started on 2026-12-23: WASP-39b's four visits go first as a test, and the other 29 follow if they pass.
+  Until it ends, the present spectra are still the old ones.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -146,6 +148,7 @@ The size of the errors is fitted for each light curve, and the atmospheric fit i
 
 - **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as now, makes slopes look too certain. Every retrieval will
   use a published error matrix that describes the sharing (Holmberg & Madhusudhan 2023), measured from what is left of each light curve after its fit.
+  In the present spectra, 12 to 34 % of the noise is common to all bins of a detector on NIRCam, and at most 3 % on the other instruments [M].
 - **[Two added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, and the uncertainty of the
   sky correction on MIRI.
 
