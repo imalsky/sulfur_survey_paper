@@ -27,9 +27,9 @@ Item numbers are kept because other files cite them.
 32. **Limb-darkening systematic for each planet, after the retrievals finish** (decided; nothing to run before then). Reweight each finished
     posterior with the spectrum made from a second stellar grid, and quote the shift as that planet's systematic (`extensive_methods.md`
     "Light curves"). No second set of retrievals. GJ 3470b has no second grid that covers its star, so its shift cannot be measured this way.
-3b. **Differences from published spectra with no shown cause.** Blocked on files that are not public: HAT-P-1b NRS2 (a 51 ppm step at 4.65 um),
+3b. **Differences from published spectra with no shown cause.** Blocked on files that are not public: HAT-P-1b NRS2 (a 51 ppm step at 4.65 um; kept with the cause unknown),
     WASP-107b NRS2 (left out of the fit), and +24 and +55 ppm of WASP-96b G395H's offset. The same holds for the HD 209458b Eureka! error
-    bars of Xue et al. 2024 (a factor of about 1.17 left in F444W, kept with the cause unknown). The WASP-39b MIRI drop past 10 um (not fitted) needs a second visit. Each is in `notes.md`.
+    bars of Xue et al. 2024 (about 1.7 times ours in F444W, of which a factor of about 1.17 is unexplained; kept). The WASP-39b MIRI drop past 10 um (not fitted) needs a second visit. Each is in `notes.md`.
 28. **Clear the last test files in `scratch/`** (approved; about 10 GB). The rest and the injection tests are gone; their scripts and logs are in
     `scratch/_archive/`. What is left is behind item 30: clear it when that is decided. The MIRI error term is decided: not used (`notes.md` "MIRI neighbour rows of the static-flag rule").
 29. **Time K2-18b for the vulcan3 paper** when no survey job runs on the workstation. Kept here because it waits for item 25.
