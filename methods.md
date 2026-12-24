@@ -94,38 +94,64 @@ The survey uses only JWST visits that their own team has published. It does not 
 ## Data
 
 We reduce every published JWST transit of the sample planets ourselves, in five modes, at a resolution of R = 100. Published spectra only check ours
-and never enter a fit. Hubble spectra are left out (decided): a test on six planets showed little gain.
-
-A light curve is the star's brightness through the transit. We fit the sum of all wavelengths for the orbit, then each
-wavelength bin for the planet's radius.
+and never enter a fit. Hubble spectra are left out (decided): a test on six planets showed little gain. This section gives the methods used for every
+planet. What single planets needed on top is in [Corrections for each planet](#corrections-for-each-planet).
 
 ### One published recipe per mode
 
-For each mode we start from one published reduction and reproduce its spectrum. We change a setting only where a test
-shows that it is defective, or where a rule for all planets replaces it. For NIRSpec the starting point is the BOWIE-ALIGN reduction of WASP-15b
-(Kirk et al. 2025). [Every setting and its source](extensive_methods.md#reduction-settings-and-their-sources).
+For each mode we start from one published reduction and reproduce its spectrum. We change a setting only where a test shows that it is defective, or
+where a rule for all planets replaces it. [Every setting and its source](extensive_methods.md#reduction-settings-and-their-sources).
+
+| Mode | Published recipe we start from |
+| --- | --- |
+| NIRSpec G395H and G395M | WASP-15b (Kirk et al. 2025) |
+| NIRCam F322W2 and F444W | WASP-80b (Triantafillides et al. 2026) |
+| MIRI LRS | WASP-39b (Powell et al. 2024) |
+| NIRISS SOSS | HAT-P-12b (Heinke et al. 2026) |
+
+### From raw images to light curves
+
+- **Software:** Eureka! for every mode, except that exoTEDRF does the early NIRISS steps.
+- **Cosmic rays:** sudden jumps in a pixel are flagged and left out.
+- **Extraction:** the light is collected in a strip of fixed width along the star's trace. The width is the same for every planet in that mode and filter.
+- **Software repairs:** on NIRSpec, a gain map that was off by one pixel and an outlier test that did nothing. On NIRISS, a small wavelength shift that was
+  applied with the wrong sign on all six spectra.
+- **Bad pixels:** one automatic rule finds bad detector columns. On MIRI only the bad row itself is masked, not its neighbours. NIRISS columns lit by another
+  star are masked as in the visit's paper.
+
+### Background and neighbouring stars
+
+- **NIRSpec** is cleaned column by column, and **NIRCam** row by row and then column by column. This removes electronic noise as well as sky light.
+- **NIRISS:** the background has a step in brightness, so each side gets its own scale. Light from neighbouring stars is subtracted where it could move
+  a fitted value by more than a quarter of its error.
+- **MIRI:** the sky under the star's image is brighter than the sky beside it. We measure the difference on 26 blank-sky exposures and subtract it.
+  A faint electronic signal (390 Hz) is removed too, as most papers that mention it do. It changes the depths by 3 ppm at most [M].
+
+### Fitting the light curves
+
+A light curve is the star's brightness through the transit. We fit a transit model together with the slow drifts described below, and explore the possible
+answers with a standard sampler (MCMC). The sum of all wavelengths is fitted first and gives the orbit and the mid-transit time. Those are then held fixed while each
+wavelength bin is fitted for the planet's radius. Points more than 5 sigma from the rest of a light curve are removed. A fit whose sampler has not run long
+enough stops the visit.
 
 ### Orbit
 
-**Orbit:** circular for every planet, although five have published eccentricities (0.02 to 0.12); that moves a depth by under 0.3 ppm [M]. Each
-planet has one orbit, fitted to all its visits together, with a separate mid-transit time for each detector. In tests with known planets in our real noise,
-this cuts the error in a spectrum's slope by about 18 % compared with an orbit for each detector [M].
-[Detail](extensive_methods.md#orbit).
+Each planet has one circular orbit, fitted to all its visits together, with a separate mid-transit time for each detector. In tests with known planets in our real
+noise, this cuts the error in a spectrum's slope by about 18 % compared with an orbit for each detector [M]. Five planets have published eccentricities (0.02 to
+0.12); ignoring them moves a depth by under 0.3 ppm [M]. [Detail](extensive_methods.md#orbit).
 
 ### Slow drifts and the start of a visit
 
-The brightness drifts during a visit, so we fit a straight line in time. The detector also settles at the start. A curve that dies away is
-added only by a rule set beforehand, never chosen from our data.
-
-- **NIRCam** gets the curve only where that visit's paper fits one, which is HD 189733b.
-- **MIRI** settles for up to about an hour. On all five planets we cut the first 30 min, fit
-  a line and one such curve, and correct for small shifts of the star's image on the detector. The first reading of each integration, taken just after the
-  detector is reset, is dropped too, as in 14 of 15 MIRI papers. That makes the errors of HD 209458b 16 % larger, and the others' 4 % or less [M]. A faint electronic signal (390 Hz) is removed too, as
-  most papers that mention it do. It changes the depths by 3 ppm at most [M].
+- Every light curve gets a straight line in time, because the brightness drifts during a visit.
+- We cut the first 30 min on NIRCam and MIRI, about a minute and a half on NIRISS, and nothing on NIRSpec.
+- The detector also settles at the start. A curve that dies away is added only by a rule set beforehand, never chosen from our data: on every MIRI visit,
+  and on NIRCam only where that visit's paper fits one, which is HD 189733b.
+- MIRI is also corrected for small shifts of the star's image on the detector. The first and last readings of each integration are dropped. Most MIRI papers
+  drop the first one (14 of 15).
 
 ### Gaussian process for MIRI
 
-MIRI's detector also drifts in ways that no simple curve describes. Our earlier light-curve fits treated this as random noise, which made their errors 1.1 to 1.8
+MIRI's detector also drifts in ways that no simple curve describes. Our earlier fits treated this as random noise, which made their errors 1.1 to 1.8
 times too small. A Gaussian process is a flexible noise model: it takes points close in time to be related, and learns from the light curve how
 strongly and for how long. The drift then widens the error on the depth, as it should.
 
@@ -135,15 +161,16 @@ tests it makes the errors about the right size. The other modes get none, since 
 
 ### Limb darkening
 
-A star looks darker toward its edge, which changes the shape of a transit. We fix this from stellar models, and quote the
-effect of another set of models as a systematic error. No rule for fitting it freely passed our tests, so C/O and O/H may be slightly off on cool hosts.
+A star looks darker toward its edge, which changes the shape of a transit. We fix this from stellar models (MPS-ATLAS), matched to each star, and repaired how the
+software averages it over a wavelength bin. The effect of another set of models will be quoted as a systematic error. No rule for fitting it freely passed our
+tests, so C/O and O/H may be slightly off on cool hosts.
 
-### Background and neighbouring stars
+### Spots, mirror tilts and bad integrations
 
-- **MIRI:** the sky under the star's image differs slightly from the sky beside it. We measure this on blank-sky exposures and subtract it.
-- **NIRISS:** the background has a step in brightness, so each side gets its own scale (WASP-166b allows only one).
-  Light from neighbouring stars is subtracted where it matters: WASP-39b and WASP-96b.
-- **NIRCam:** electronic noise is removed row by row.
+- Times when the planet crosses a starspot are masked, not modelled.
+- A sudden mirror tilt gets a step in brightness only where a paper identified it. An automatic check stops any visit with a large unexplained step. It cannot
+  see steps under about 800 ppm.
+- An integration (one exposure of the time series) with an impossibly small error is removed automatically.
 
 ### Error bars and noise shared between bins
 
@@ -155,27 +182,208 @@ The size of the errors is fitted for each light curve, and the atmospheric fit i
 - **[Two added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, and the uncertainty of the
   sky correction on MIRI.
 
-### Spots, mirror tilts and bad pixels
-
-- Times when the planet crosses a starspot are masked, not modelled.
-- A sudden mirror tilt gets a step in brightness only where a paper identified it. An automatic check stops any visit with an unexplained step.
-- Bad pixels are found by one automatic rule. NIRISS columns lit by another star are masked as in the visit's paper.
-
 ### Accepting a spectrum
 
 Each spectrum must agree with a published one of the same visit within the errors and show no clear slope against it
 ([exact limits](extensive_methods.md#accepting-a-spectrum)). A failure stops the planet until the maintainer accepts it.
-Of the 33 visits, 18 pass, 11 differ for a known and tested reason, and 4 were kept with the cause unknown or only partly known: HAT-P-1b NIRSpec (one detector), HD 209458b NIRCam F444W, GJ 3470b NIRCam F322W2 and WASP-166b NIRSpec. One of the accepted, HAT-P-12b with MIRI, agrees with one of its two published spectra. Our
-depths are about 250 ppm larger than both, mostly because we follow the star's brightening at the start of the visit with a curve and remove the sky under the star's image. The published recipe is not public,
-so what its authors did is inferred.
+Of the 33 visits, 18 pass, 11 differ for a known and tested reason, and 4 were kept with the cause unknown or only partly known: HAT-P-1b NIRSpec (one detector),
+HD 209458b NIRCam F444W, GJ 3470b NIRCam F322W2 and WASP-166b NIRSpec.
+
+### Building the fit input
+
+- We fit 1.02 to 5.1 um, and MIRI from 5 to 10 um. Its longer wavelengths are not reliable enough. MIRI bins are 0.25 um wide.
+- Where two instruments overlap, the one with the smaller error is kept.
+- Each detector can shift by up to 600 ppm against the bluest one.
+- The NIRISS point at the 1.083 um helium line is dropped, because it traces escaping gas that our model does not have.
+- Outlier points in the final spectra are listed but never dropped.
+
+[Detail](extensive_methods.md#building-the-fit-input). The long file also says [what is left out](extensive_methods.md#changes-and-data-left-out).
 
 ### Still open
 
 - **NIRCam:** on some planets the shorter-wavelength spectrum jumps at 2.89 or 3.39 um, where two of the detector's amplifiers meet. The cause is not known. A test
   on WASP-107b from raw data shows that it is not the detector's electronic noise there. Stating it as a caveat is proposed.
 
-The long file says [what is left out](extensive_methods.md#changes-and-data-left-out) (MIRI past 10 um, NIRSpec PRISM, one WASP-107b detector and that planet's NIRISS spectrum) and how
-[the fit input is built](extensive_methods.md#building-the-fit-input).
+## Corrections for each planet
+
+The numbered items are what we did for that planet beyond the common methods above, or where a common rule had a notable effect on it. "Left alone" lists known issues that we did not correct. Integrations are numbered from the start of the visit.
+
+"Left out of the fit" means a retrieval never sees that data. "Slope" means our spectrum tilts relative to the published one by more than our limit of 3 errors.
+
+### WASP-39b
+
+Data: NIRISS, NIRCam F322W2, NIRSpec G395H, MIRI.
+
+1. **NIRSpec mirror tilt.** The mirror moved during the transit. We removed integrations 270 to 272 and fitted a step in brightness there.
+2. **NIRISS bad columns.** We masked the ten narrow wavelength ranges that the published paper masks, plus one in the second order.
+3. **NIRISS near 2 um.** We widened that paper's mask by six columns, because they were still about 900 ppm too shallow.
+4. **NIRISS neighbouring star.** We subtracted the light of one star, worth up to about 200 ppm.
+5. **NIRISS transit time.** The catalogue time is 21 minutes off for this visit, so we started from our own fit.
+6. **MIRI sky.** This planet has the largest correction, from about 40 ppm at 5 to 6 um to about 280 ppm at 9 to 10 um.
+7. **Overlaps.** We dropped NIRISS at 2.44 to 2.78 um, most of NIRCam at 2.78 to 3.90 um, and one MIRI bin at 5.12 um, in favour of the instrument with smaller errors.
+8. **Accepted difference.** Our MIRI spectrum slopes against the published one, because that paper left the extra sky light in.
+
+Left alone: a jump in the NIRCam spectrum at 2.89 um with no known cause (that stretch is left out of the fit, because NIRSpec covers it), and two NIRCam outlier bins near 3.75 and 3.79 um, which stay in. The borrowed ultraviolet spectrum is about a third too faint at the wavelengths that matter most. The NIRSpec PRISM visit is not used.
+
+### HD 209458b
+
+Data: NIRCam F322W2 and F444W, MIRI.
+
+1. **MIRI covers only part of the transit** (about the first 28%). We fixed the orbit to the planet's shared orbit and took the mid-transit time from our own two NIRCam visits.
+2. **MIRI sky.** The correction is small (up to about 26 ppm) and has the opposite sign to the other planets.
+3. **MIRI first reading.** Dropping it, as on every MIRI planet, makes this planet's errors 16% larger. The cost is 4% or less on the others.
+4. **Overlap.** We dropped the F444W bin at 3.91 um in favour of F322W2.
+5. **Mineral cloud.** We use enstatite, as on the other MIRI planets. One paper prefers forsterite here. The choice moves C/O and S/O by about half an error bar.
+6. **Accepted difference, F322W2.** Our errors are smaller than the published ones. Removing the row noise explains part of it.
+7. **Accepted difference, F444W, cause unknown.** Our errors are much smaller than the published ones, and part of the gap is not explained.
+
+Left alone: with so little of the MIRI transit observed, the settling curve could trade off against the transit depth. This is not tested.
+
+### HAT-P-26b
+
+Data: NIRSpec G395H.
+
+1. **No special corrections.** The spectrum passes every check.
+
+Left alone: a possible companion star, never confirmed. If real, it would dilute the depths. No paper on this planet corrects for it.
+
+### HD 189733b
+
+Data: NIRCam F322W2 and F444W.
+
+1. **Starspot crossing.** We masked about 24 minutes of the F322W2 transit (integrations 6500 to 7200).
+2. **Settling curve.** Both filters get a curve that dies away at the start of the visit, because the published analysis uses one. No other NIRCam planet has it.
+3. **Longer light-curve fits.** Both filters needed more sampling steps to settle.
+4. **Overlap.** We dropped the F322W2 bin at 3.90 um in favour of F444W.
+5. **Accepted difference, F322W2.** Our spectrum slopes against the published one, which comes from a different pipeline (SPARTA). It agrees with a second published reduction (Fu et al. 2024).
+
+Left alone: starspots the planet does not cross. They could move C/O by -0.4 to +0.7 error bars. The borrowed ultraviolet spectrum is also several times too faint at the shortest wavelengths.
+
+### HAT-P-12b
+
+Data: NIRISS, NIRSpec G395M, MIRI.
+
+1. **NIRISS likely starspot crossing.** We masked 0.4 to 0.8 hours after mid-transit. The published paper kept this stretch.
+2. **NIRSpec hot pixel.** One bad pixel near 4.18 um was not flagged by the detector files. Our outlier repair removed it.
+3. **MIRI sky.** The correction is the second largest, up to about 164 ppm.
+4. **Overlap.** We dropped the MIRI bin at 5.12 um in favour of NIRSpec.
+5. **Accepted difference, NIRISS.** Our spectrum slopes against the published one because of the shared orbit, the spot mask and the limb darkening.
+6. **Accepted difference, MIRI.** Our depths are about 250 ppm larger than both published spectra, mostly from the settling curve and the sky correction. We pass against one of the two (TEATRO) and fail against the other (CASCADe). Our copy of the CASCADe spectrum also sits on slightly wrong wavelengths, which affects this comparison only. The published recipe is not public, so what its authors did is inferred.
+7. **Longer retrieval.** The run gets a 72-hour limit instead of 24.
+
+Left alone: starspots the planet does not cross. They could move C/O by up to 0.9 error bars, but S/O by only 0.1. These numbers come from an unfinished run.
+
+### WASP-15b
+
+Data: NIRSpec G395H. This is the reference planet for the NIRSpec recipe.
+
+1. **Stricter cosmic-ray cut.** The published settings let some cosmic rays through after the transit, which made the published depths too deep by about 70 ppm on the redder detector and 27 ppm on the bluer one. The stricter cut is now the rule for all NIRSpec planets.
+2. **Hot pixels.** Two bad columns on the bluer detector were not flagged by the detector files. Our outlier repair fixed them.
+
+### HAT-P-30b
+
+Data: NIRSpec G395H.
+
+1. **Accepted difference.** Our redder-detector spectrum slopes against the published one, because the paper used different limb darkening. Nothing else needed special treatment.
+
+### WASP-166b
+
+Data: NIRISS, NIRSpec G395M.
+
+1. **NIRISS small detector window.** The background step cannot be measured on both sides, so there is one background scale instead of two.
+2. **NIRISS first order only.** The small window does not record the second order. This costs nothing, because no fit uses it.
+3. **NIRISS cleaning.** We used our standard strip width and cosmic-ray step instead of the paper's own.
+4. **NIRSpec bad column.** The automatic rule fixed a bin near 3.47 um that was about 500 ppm too deep. The paper masks ten columns by hand instead.
+5. **Accepted difference, NIRSpec, partly explained.** Our spectrum slopes against the published one. Most of the slope is explained, and the rest is right at our limit.
+
+### WASP-96b
+
+Data: NIRISS, NIRSpec G395H.
+
+1. **NIRISS image of another star.** We masked 2.044 to 2.058 um, where another star's image lands on the spectrum (an effect of about 750 ppm).
+2. **NIRISS neighbouring star.** We also subtracted the fainter, spread-out light of one neighbouring star, worth up to about 105 ppm.
+3. **Overlap.** We dropped two NIRISS bins at 2.75 to 2.78 um in favour of NIRSpec.
+4. **Wider cloud slope.** The earlier fit pressed against the old limit of 6. The limit is now 12, for every planet.
+
+Left alone: a mirror tilt reported near NIRISS integration 200, because no paper finds a step in brightness there. The NIRSpec depths are about 90 to 120 ppm off the published ones for an unknown reason. The free offsets absorb that. The published NIRSpec spectrum had to be read off a figure. The NIRSpec files are short, so the software uses a different cosmic-ray method there, and its effect is not measured.
+
+### TOI-1130b
+
+Data: NIRISS, NIRSpec G395H.
+
+1. **Transit time.** The other planet in the system pulls this one off schedule, and the catalogue time is wrong by many hours. We measured the time from the data.
+2. **NIRISS kink.** The paper reports a kink before the transit, probably a mirror tilt or an antenna move. We removed integration 217 and fitted a step there. The exact integration is provisional.
+3. **NIRSpec comparison errors.** The published errors were scaled up by 1.38 before we compared.
+4. **NIRISS second order.** It was not compared with a published spectrum. No fit uses it.
+5. **Overlap.** We dropped two NIRISS bins at 2.75 to 2.78 um in favour of NIRSpec.
+
+Left alone: the NIRSpec visit is three separate exposures. An offset between them of up to about 30 ppm (60 ppm on the bluer detector) cannot be told apart from the transit, so we fit none.
+
+### NGTS-2b
+
+Data: NIRSpec G395H.
+
+1. **No special corrections.** The spectrum passes. It was compared with the paper's Tiberius reduction, because the paper gives no Eureka! one.
+
+### HAT-P-1b
+
+Data: NIRSpec G395H.
+
+1. **Accepted difference, cause unknown.** Our redder-detector spectrum slopes by about 70 ppm from end to end against the published one. It agrees with the same paper's second reduction (Tswift).
+
+Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings. If half of this effect were real and corrected, S/O would drop by about 0.6 error bars.
+
+### WASP-80b
+
+Data: NIRCam F322W2 and F444W, MIRI.
+
+1. **F444W starspot crossings.** We masked two stretches (integrations 321 to 330 and 357 to 450). Together they are 58 minutes, or 46% of the transit.
+2. **MIRI starspot crossings.** We masked two stretches (integrations 2232 to 2326 and 2690 to 3193). Together they are 48 minutes, or 37% of the transit.
+3. **MIRI start of visit.** The paper cut 800 integrations. We used our common 30 minutes.
+4. **Limb darkening.** The star falls between points of the model grid. Using the nearest point instead of interpolating would cost up to 40 ppm.
+5. **MIRI sky.** The correction is about 40 ppm.
+6. **Overlap.** We dropped the F444W bin at 3.91 um in favour of F322W2.
+7. **Accepted difference, F322W2.** Our spectrum slopes against the published one because the paper shifted its limb darkening.
+8. **CS2.** This planet is the reason CS2 is included in every fit.
+
+Left alone: a jump in the NIRCam spectrum at 2.89 um with no known cause. Here it is inside the fitted data. We have also not measured how much masking this much of the transit weakens the orbit, or how our mask compares with the paper's spot model.
+
+### WASP-107b
+
+Data in the fit: NIRCam F322W2 and F444W, NIRSpec G395H (bluer detector only), MIRI. In the sample because of its SO2, although it fails our starspot cut.
+
+1. **NIRISS left out of the fit.** The model cannot fit it. The star's surface is the likely cause, not proven. We still reduce it, because it helps set the orbit.
+2. **NIRSpec redder detector left out.** It has a slope we cannot explain.
+3. **NIRSpec starspot crossing.** We masked integrations 800 to 836, about 0.2 to 0.4 hours after mid-transit.
+4. **F444W noise spike.** We removed integrations 475 to 489.
+5. **NIRISS bad integration.** We removed integration 443, where the whole image jumped. The automatic low-error rule was written because of it.
+6. **NIRISS bad columns.** We masked four narrow ranges, near 0.94, 1.10, 1.78 and 1.84 um.
+7. **Overlaps.** We dropped F322W2 at 2.78 to 3.71 um in favour of NIRSpec, and the F444W bin at 3.91 um in favour of F322W2.
+8. **MIRI sky.** The correction is up to about 50 ppm.
+9. **Accepted differences.** F322W2, the bluer NIRSpec detector and NIRISS slope against the published spectra. The main cause is that the papers treat limb darkening differently. On F322W2 the paper's curved time trend matters as well.
+10. **Longer retrieval.** The run gets a 72-hour limit instead of 24.
+
+Left alone:
+
+- NIRCam and NIRSpec disagree in shape between 2.8 and 3.7 um. The likely cause is two jumps in the NIRCam spectrum, at 2.89 and 3.39 um. The fit uses only NIRSpec there, so it does not see the conflict.
+- Four outlier bins are kept.
+- There is a dip in the NIRISS light curve as the planet finishes entering the star.
+- On the bluer NIRSpec detector, the first half of the readings within each integration gives transits about 170 ppm deeper than the second half.
+- The star is active, but its borrowed ultraviolet spectrum does not account for that. Without a starspot term, the metallicity may also come out too high.
+
+### GJ 3470b
+
+Data: NIRCam F322W2 and F444W. In the sample because of its SO2, although it breaks the mass, temperature and star cuts. We tested its published spectrum: SO2 is preferred at 2.8 sigma in 0.015 um bins and 2.95 sigma in 0.03 um bins. That is just under the 3 sigma mark set beforehand, but the signal does not weaken in wider bins. Whether the planet stays in the sample is still open.
+
+1. **Overlap.** We dropped the F322W2 bin at 3.90 um in favour of F444W.
+2. **Longer light-curve fits.** F322W2 needed more sampling steps.
+3. **Accepted difference, F322W2, about half explained.** Our spectrum slopes strongly against the published one.
+4. **Accepted difference, F444W.** Our spectrum slopes against the published one because the paper used different limb darkening.
+5. **No limb-darkening systematic.** The second set of stellar models does not reach a star this cool.
+
+Left alone: the paper masks rows with a background star, but those rows are outside our strip. The borrowed ultraviolet spectrum has a likely artefact, worth about 0.2 error bars in S/O. It is unclear whether the NIRCam jump at 2.89 um is present here. Removing it would move S/O by up to about 0.5 error bars. A second transit with NIRSpec exists but is not published, so we do not use it.
+
+Numbers, sources and tests behind each item: [Notes on single visits](extensive_methods.md#notes-on-single-visits) and [Accepting a spectrum](extensive_methods.md#accepting-a-spectrum).
 
 ## Atmospheric model and retrieval
 
