@@ -22,7 +22,7 @@ import nominal
 import numpy as np
 import uv
 from numpy.typing import NDArray
-from planets import PLANETS, RAW, fit_suffix
+from planets import LONG_RUNS, PLANETS, RAW, fit_suffix
 
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1]
@@ -473,9 +473,10 @@ def _insert_after(t: str, key: str, lines: list[str]) -> str:
 def _spec_text(p: Planet, f: dict[str, Any]) -> str:
     """Return the run spec: the template with this case's products, radii, priors and header (`f` from `build`)."""
     t = (HERE / "spec_template.yaml").read_text()
+    queue = "gpu_long" if p["case"] in LONG_RUNS else "gpu_normal"
     head = (
         "\n".join(f"# {ln}" for ln in f["header"])
-        + f"\n#\n#   python tools/submit.py runs/survey/{p['spec']}.yaml [--dry-run]\n\n"
+        + f"\n#\n#   python tools/submit.py runs/survey/{p['spec']}.yaml --queue {queue} [--dry-run]\n\n"
     )
     t = head + "runtime:" + t.split("runtime:", 1)[1]
     prod = "{" + ", ".join(f"{g}: [{', '.join(v)}]" for g, v in f["products"].items()) + "}"
@@ -544,6 +545,8 @@ def _spec_text(p: Planet, f: dict[str, Any]) -> str:
         "stellar_contamination",
         "false                # no unocculted-spot term (Dubey et al. 2026; Ahrer et al. 2026)",
     )
+    if queue == "gpu_long":
+        t = _setkey(t, "walltime_seconds", "244800             # 68 h governor: gpu_long (72 h) less the 4 h headroom")
     t = _setkey(t, "infer_cloud_fraction", "false          # one cloud over the whole limb")
     t = _setkey(t, "cloud_model", "powerlaw_mie" if f["mie"] else "powerlaw")
     if f["mie"]:

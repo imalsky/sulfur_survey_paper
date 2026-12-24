@@ -18,6 +18,7 @@ from typing import Any
 RAW = Path(__file__).resolve().parents[2] / "data/published_spectra/raw"
 MGSIO3 = "MgSiO3_amorph_sol-gel"
 TOTAL_ERROR = "_total_err"  # file ending of the driver's extra_errors.py
+LONG_RUNS = ("hatp12b", "w107b")  # the two cases for gpu_long (72 h), which runs two jobs a user
 
 Source = tuple[Any, ...]  # ("inhouse", ...), ("csv", ...) or (reader, path, lo, hi, keep): see the module docstring
 Product = tuple[str, str, str, Source]  # (group, visit, file written, source)
