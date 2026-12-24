@@ -7,16 +7,14 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Current state
 
-- The full rerun of the reductions, with every choice marked "next full rerun" below, has 32 of its 33 visits done (commit `d5ed2f0b`; code `5ef6a79f`, and `dae2318f` for HD 189733b); HD 189733b F322W2 is being refitted with
-  longer chains (`extensive_methods.md`, the NIRCam "Steps" row). Unless an entry says otherwise, the spectra, comparisons and fits described in this file are from before it.
-  - 18 of the 32 visits pass every check, HD 189733b F444W, WASP-80b F444W and MIRI and WASP-107b MIRI now among them. Twelve fail a check and are accepted (`accepted_comparisons.csv`): the ten the maintainer accepted because the cause is known and documented
-    (GJ 3470b F322W2 and F444W, WASP-107b F322W2, NRS1 and SOSS, WASP-80b F322W2, WASP-166b NRS1, HAT-P-30b NRS2, HAT-P-12b SOSS, HD 209458b F322W2), WASP-39b MIRI, and HAT-P-12b MIRI, which passes against TEATRO ("MIRI pass-bar traces: WASP-80b and HAT-P-12b").
+- The full rerun of the reductions, with every choice marked "next full rerun" below, is done for all 33 visits (commits `d5ed2f0b` and, for HD 189733b F322W2 with 52000-step chains, `bc6b859f`; code `5ef6a79f`, and `dae2318f` for HD 189733b). Unless an entry says otherwise, the spectra, comparisons and fits described in this file are from before it.
+  - 18 of the 33 visits pass every check, HD 189733b F444W, WASP-80b F444W and MIRI and WASP-107b MIRI now among them. Thirteen fail a check and are accepted (`accepted_comparisons.csv`): the eleven the maintainer accepted because the cause is known and documented
+    (GJ 3470b F322W2 and F444W, WASP-107b F322W2, NRS1 and SOSS, WASP-80b F322W2, WASP-166b NRS1, HAT-P-30b NRS2, HAT-P-12b SOSS, HD 209458b F322W2, HD 189733b F322W2), WASP-39b MIRI, and HAT-P-12b MIRI, which passes against TEATRO and whose gap to CASCADe is mostly the start-of-visit model ("MIRI pass-bar traces: WASP-80b and HAT-P-12b").
   - Not accepted on the new spectra, since the cause is not fully known: HAT-P-1b NRS2 (slope 4.4 scaled errors) and HD 209458b F444W (error ratio 0.58).
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
   sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
-  is reduced in house and passes its comparison or is accepted on a traced cause, except HAT-P-12b MIRI, HAT-P-1b NRS2 (accepted, cause open) and WASP-107b NRS2
-  (left out). HD 189733b F322W2: the spectrum in use, at
-  26000 steps, passes the floor on chain length (`b3d73cc`); it fails the bar against Zhang et al. 2025 and is accepted
+  is reduced in house and passes its comparison or is accepted on a traced cause, except HAT-P-1b NRS2 and HD 209458b F444W (above) and WASP-107b NRS2
+  (left out). HD 189733b F322W2 fails the bar against Zhang et al. 2025 and is accepted
   (confirmed by the maintainer) on agreement with Fu et al. 2024 and on a traced cause: their pipeline run end to end and
   its ramp sampling reproduce their table to 5 ppm rms ("HD 189733b F322W2 slope trace").
   WASP-94Ab and Kepler-12b left the sample for limb asymmetry ("Sample selection").
@@ -2559,8 +2557,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     integrations 4.26. None passes. Each spectrum's own slope over 5.2-10 um: CASCADe -168 +- 24, TEATRO -68 +- 24,
     ours -29 +- 28 ppm/um. The two published reductions differ by about 100 ppm/um, and our ramp, chosen with no
     published answer, swings ours by about 125 ppm/um either way.
-  - Verdict: WASP-80b traced to a stated difference of choice (their GP); HAT-P-12b's gap is the
-    start-of-visit model, a match and not a demonstrated cause, since the reference's method is not published (below). Decided by the maintainer: WASP-80b is accepted on that cause, with no GP
+  - Verdict: WASP-80b traced to a stated difference of choice (their GP); HAT-P-12b's gap is mostly the
+    start-of-visit model and the sky under the trace. Both are measured on our side; that the reference did so is inferred, since its method is not published (below). Decided by the maintainer: WASP-80b is accepted on that cause, with no GP
     added (one method for every planet); HAT-P-12b is compared with both CASCADe and TEATRO, and is accepted if it
     passes against TEATRO (as HD 189733b F444W against Fu et al. 2024).
   - HAT-P-12b against TEATRO [M, `records/reduction_checks/miri_pass_bar_traces/hatp12b_teatro/`; reference
@@ -2571,6 +2569,24 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     fit: median 0.617, slope -80 (2.9). The two published reductions fail each other's bar.
     After the full rerun, with the Gaussian process and trace terms, our light curves on TEATRO's 23 bins pass all four checks: median 0.46, none beyond 2 sigma, error ratio 1.32, slope 2.8
     [M, `records/reduction_checks/miri_pass_bar_traces/hatp12b_teatro_bins/`]. So the visit is accepted by the rule above. Against CASCADe it fails the error ratio (1.45), the slope (5.2) and has 2 of 25 bins beyond 2 sigma.
+  - What makes our depth about 250 ppm larger than both published spectra (weighted mean +254 +- 53 against CASCADe, +267 +- 41 against TEATRO) [M,
+    `records/reduction_checks/paper_differences/hatp12b_miri/start_of_visit/`, and an outside rebuild of both published recipes from the raw files, with Dyrek et al.'s MIRI recipe and Crouzet et al.'s
+    orbits standing in for the unpublished settings]:
+
+    | Taken over from the published side, ppm | CASCADe | TEATRO |
+    |---|---|---|
+    | A straight line after a cut of 1.3 or 1.4 h, for our exponential | +152 +- 21 | +90 +- 18 |
+    | The sky left under the trace | +83 +- 17 | +90 +- 23 |
+    | Ramp calibration and a wider aperture | -1 +- 15 | +1 +- 18 |
+    | The orbit | -7 +- 8 | +69 +- 21 |
+    | Left over | 35 +- 44 | 18 +- 38 |
+
+    - The checks against CASCADe with a line on our light curves (`takeout.log`): slope 0.1, 0.7 and 2.0 scaled errors for a cut of 1.0, 1.3 and 1.6 h, error ratio 0.98-1.03. The bin at 5.26 um stays 2.5 to 3.2 sigma low in every
+      fit; CASCADe rises 450 ppm there above its next bin, as TEATRO does. No cause found for that bin.
+    - The light outside the transit decides for the exponential: after a 1.3 h cut it still rises by +757 +- 96 ppm/h before the transit and is flat after it (-56 +- 61), which no line follows (chi-square 50 for 12 time
+      bins, 8 with the exponential). The line puts the star +284 +- 39 ppm too faint under the transit, so the planet comes out too small.
+    - Not the cause: optimal against box extraction (-2 +- 10 ppm), the Stage 3 products before the full rerun (-14 +- 2), the wavelength map (-21 +- 8).
+    - What stays inferred: that the published fits used a line, and that they left the sky in. The paper defers its MIRI method to a paper in preparation. Its light curves with the fitted baselines would settle it.
   - The CASCADe slope matches a different start-of-visit treatment (CASCADe's own treatment of this visit is not
     published, so this is a match, not a demonstrated cause). Our light curves sit 2000-4200 ppm below the late baseline in
     integrations 6-50 redward of 6 um; our exponential ramp absorbs it, and its effect on the depths has a slope of
@@ -4249,7 +4265,7 @@ The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.m
 - HD 189733b F444W, SPARTA's background step: numbers reproduced; "mostly explained" was too strong. A second review
   confirmed a substantial part (56-75 %) through optimal extraction. Kept with that wording.
 - HAT-P-12b MIRI, CASCADe's method: "explained" was too strong; now a match. The box-extraction part was later
-  withdrawn by a blind test. OPEN.
+  withdrawn by a blind test. Since rebuilt with the sky under the trace added: 35 +- 44 ppm of the offset is left ("MIRI pass-bar traces: WASP-80b and HAT-P-12b").
 - WASP-107b F444W, a quadratic baseline under a prior: numbers reproduced; the prior width is inferred. Kept as inferred.
 - WASP-39b SOSS, box and background order: demonstrated for most of the mean offset, not for the shape. The order 1
   tilt was then traced to the position of the published box (`errors_found.md` item 35); order 2 is OPEN.

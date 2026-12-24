@@ -6,8 +6,8 @@ main result is the sulfur-to-oxygen ratio (S/O).
 
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **The spectra are new, the fits are not.** Every visit was reduced again in December 2026 with the choices on this page. One of the 33, HD 189733b
-  with NIRCam F322W2, is still being refitted. The finished atmospheric fits used the earlier spectra, and no fit has been run on the new ones yet.
+- **The spectra are new, the fits are not.** Every visit was reduced again in December 2026 with the choices on this page. For one of the 33, HD 189733b
+  with NIRCam F322W2, the new comparison with the published spectrum is not accepted yet. The finished atmospheric fits used the earlier spectra, and no fit has been run on the new ones yet.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -165,7 +165,9 @@ The size of the errors is fitted for each light curve, and the atmospheric fit i
 
 Each spectrum must agree with a published one of the same visit within the errors and show no clear slope against it
 ([exact limits](extensive_methods.md#accepting-a-spectrum)). A failure stops the planet until the maintainer accepts it with a known cause.
-Two visits wait for that: HAT-P-1b (one detector) and HD 209458b NIRCam F444W, whose causes are not fully known. Every other visit in the fits passes or has been accepted.
+Two visits wait for that: HAT-P-1b (one detector) and HD 209458b NIRCam F444W, whose causes are not fully known. Every other visit in the fits passes or has been accepted. One of the accepted, HAT-P-12b with MIRI, agrees with one of its two published spectra. Our
+depths are about 250 ppm larger than both, mostly because we follow the star's brightening at the start of the visit with a curve and remove the sky under the star's image. The published recipe is not public,
+so what its authors did is inferred.
 
 ### Still open
 
