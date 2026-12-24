@@ -164,7 +164,7 @@ The size of the errors is fitted for each light curve, and the atmospheric fit i
 
 Each spectrum must agree with a published one of the same visit within the errors and show no clear slope against it
 ([exact limits](extensive_methods.md#accepting-a-spectrum)). A failure stops the planet until the maintainer accepts it.
-One visit waits for that: HAT-P-1b (one detector), whose cause is not known. Of the other 32, 18 pass, 11 differ for a known and tested reason, and 3 were kept with the cause unknown or only partly known: HD 209458b NIRCam F444W, GJ 3470b NIRCam F322W2 and WASP-166b NIRSpec. One of the accepted, HAT-P-12b with MIRI, agrees with one of its two published spectra. Our
+Of the 33 visits, 18 pass, 11 differ for a known and tested reason, and 4 were kept with the cause unknown or only partly known: HAT-P-1b NIRSpec (one detector), HD 209458b NIRCam F444W, GJ 3470b NIRCam F322W2 and WASP-166b NIRSpec. One of the accepted, HAT-P-12b with MIRI, agrees with one of its two published spectra. Our
 depths are about 250 ppm larger than both, mostly because we follow the star's brightening at the start of the visit with a curve and remove the sky under the star's image. The published recipe is not public,
 so what its authors did is inferred.
 

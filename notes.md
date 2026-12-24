@@ -8,13 +8,12 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 ## Current state
 
 - The full rerun of the reductions is done for all 33 visits (commits `d5ed2f0b` and, for HD 189733b F322W2 with 52000-step chains, `bc6b859f`; code `5ef6a79f`, and `dae2318f` for HD 189733b). Unless an entry says otherwise, the spectra, comparisons and fits described in this file are from before it.
-  - 18 of the 33 visits pass every check, HD 189733b F444W, WASP-80b F444W and MIRI and WASP-107b MIRI now among them. Fourteen fail a check and are accepted (`accepted_comparisons.csv`). Eleven have a known cause
+  - 18 of the 33 visits pass every check, HD 189733b F444W, WASP-80b F444W and MIRI and WASP-107b MIRI now among them. Fifteen fail a check and are accepted (`accepted_comparisons.csv`). Eleven have a known cause
     (GJ 3470b F444W, WASP-107b F322W2, NRS1 and SOSS, WASP-80b F322W2, HAT-P-30b NRS2, HAT-P-12b SOSS, HD 209458b F322W2, HD 189733b F322W2), WASP-39b MIRI, and HAT-P-12b MIRI, which passes against TEATRO and whose gap to CASCADe is mostly the start-of-visit model ("MIRI pass-bar traces: WASP-80b and HAT-P-12b").
-  - Three are accepted with the cause open: GJ 3470b F322W2 (slope, about half explained), WASP-166b NRS1 (slope, on the limit once the causes are out) and HD 209458b F444W (error ratio 0.58, a factor of about 1.17 unknown).
-  - Not accepted: HAT-P-1b NRS2 (slope 4.4 scaled errors, cause not known).
+  - Four are accepted with the cause open: HAT-P-1b NRS2 (slope 4.4 scaled errors, cause not known), GJ 3470b F322W2 (slope, about half explained), WASP-166b NRS1 (slope, on the limit once the causes are out) and HD 209458b F444W (error ratio 0.58, a factor of about 1.17 unknown).
 - Sample: 15 planets (`methods.md` "The 13 planets that pass the cuts"; WASP-107b and GJ 3470b are in by the
   sulfur rule). Every visit of every mode (NIRSpec G395H and G395M, NIRCam F322W2 and F444W, MIRI LRS, NIRISS SOSS)
-  is reduced in house and passes its comparison or is accepted (above), except HAT-P-1b NRS2 and WASP-107b NRS2
+  is reduced in house and passes its comparison or is accepted (above), except WASP-107b NRS2
   (left out). HD 189733b F322W2 fails the bar against Zhang et al. 2025 and is accepted
   (confirmed by the maintainer) on agreement with Fu et al. 2024 and on a traced cause: their pipeline run end to end and
   its ramp sampling reproduce their table to 5 ppm rms ("HD 189733b F322W2 slope trace").
@@ -1906,7 +1905,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     better than a line.
   - Verdict: INCONCLUSIVE on the cause; the tilt belongs to their published Eureka! NRS2 spectrum (Stages 1-4 tuned,
     no public control files), not to any stated choice or to ours. It was accepted before
-    the full rerun on agreement with their other two reductions; on the new spectrum it is not (next entry).
+    the full rerun on agreement with their other two reductions, and is accepted again since with the cause unknown (next entry).
 - **HAT-P-1b NRS2 slope: extraction window, background, ramp readings and flat field** [M, `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/window_ramp_flat/`; box extraction from our images, each published
   bin fitted by least squares with our orbit and limb darkening; the error is the slope's own]. On the new spectrum ours minus the published Eureka! spectrum is +52.6 ppm/um (4.4 scaled errors), about 70 ppm from end to end. None of these is the cause.
   - Extraction window: half-widths of 2 to 5 rows, on images made with our Stage 1 settings and with theirs, leave +41 to +60.
@@ -1917,7 +1916,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Flat field, which the paper applies to its Eureka! spectrum and we do not: +40 +- 10 with it, +41 +- 10 without, no background taken off. The flat leaves only 7 to 8 lit rows each side of the trace; a background from those rows raises the scatter
     about the line from 20-40 to 60-110 ppm, which the published spectrum does not show.
   - An outside review that rebuilt the reduction with the paper's settings left +49 +- 7 and also finds the published Eureka! spectrum the likelier outlier: Tswift minus Eureka! is +64 +- 20.
-  - Verdict: CAUSE NOT KNOWN. Every step the paper states is tested. What would settle it is their NRS2 light curves (`S4_*_LCData.h5`), then their Stage 3 spectra, control files and fit chains.
+  - Verdict: CAUSE NOT KNOWN; accepted by the maintainer as such. Every step the paper states is tested. What would settle it is their NRS2 light curves (`S4_*_LCData.h5`), then their Stage 3 spectra, control files and fit chains.
 - **WASP-107b G395H slope trace** [M, `records/reduction_checks/WASP-107b_checks/g395h_slope/` (`fitlib.py`,
   `s0`-`s6`, `summarize.py`; `logs/summary.csv`); a least-squares refit of our Stage 4 pub light curves that
   reproduces production to 2.6 and 3.9 ppm rms; products `34d272c`]. Against Sing et al. 2024's table (FIREFLy; it
