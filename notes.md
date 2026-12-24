@@ -2582,7 +2582,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     | Left over | 35 +- 44 | 18 +- 38 |
 
     - The checks against CASCADe with a line on our light curves (`takeout.log`): slope 0.1, 0.7 and 2.0 scaled errors for a cut of 1.0, 1.3 and 1.6 h, error ratio 0.98-1.03. The bin at 5.26 um stays 2.5 to 3.2 sigma low in every
-      fit; CASCADe rises 450 ppm there above its next bin, as TEATRO does. No cause found for that bin.
+      fit, because the comparison bins sit on the wrong wavelength map (`bugs_found.md`). With the published bins as printed (`edges.log`, least squares) no bin misses by 2 sigma in any fit, and with a line after 1.0 h and
+      the sky left in all four checks pass: median 0.45, slope 0.8 scaled errors, ratio 0.93.
     - The light outside the transit decides for the exponential: after a 1.3 h cut it still rises by +757 +- 96 ppm/h before the transit and is flat after it (-56 +- 61), which no line follows (chi-square 50 for 12 time
       bins, 8 with the exponential). The line puts the star +284 +- 39 ppm too faint under the transit, so the planet comes out too small.
     - Not the cause: optimal against box extraction (-2 +- 10 ppm), the Stage 3 products before the full rerun (-14 +- 2), the wavelength map (-21 +- 8).
@@ -3825,6 +3826,17 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
 - **Item 36, steady signal under the MIRI trace:** our MIRI reductions had the same defect; Stage 3 now subtracts the measured excess
   (`code/reduction_pipeline/miri_sky.py`). Part of the side columns' level dims with the star (6.7, 5.7, 3.8, 2.4 and 1.3 % at 5-6 to 9-10 um on
   WASP-39b), so scaling the excess to it corrects too much by those fractions of the correction, inside its error [M, `records/reduction_checks/paper_differences/wasp39b_miri_sky/second_check/`].
+
+## What was wrong in the spectra before the full rerun
+
+Fixed in the code and in every spectrum since `d5ed2f0b`. The retrievals finished before then used the old spectra.
+
+- NIRISS wavelength labels carried the wrong sign of a shift: 0.4 to 1.8 nm by visit, largest on WASP-39b, whose 2.00 um bin rises by 530 ppm with the next fix ("Wavelength sign") [M].
+- The WASP-39b NIRISS mask stopped short of the contaminated columns; it now covers 822-846 and changes the 2.00 um bin only [M].
+- The static-flag rule masked good MIRI rows and removed half of the 6.75-7.00 um bin, at the blue edge of the 7.3 um SO2 band: +274 ppm on HD 209458b, +198 on WASP-107b, +220 on HAT-P-12b, -26 on WASP-39b, -30 on WASP-80b [M].
+- The MIRI background left sky light under the trace: depths too small by 31 (5-6 um) to 273 ppm (9-10 um) on WASP-39b and less on the others ("MIRI sky light under the trace") [M].
+- The NIRCam errors left out the scatter between detector columns, about 0.4 % of a column's depth: 3 to 27 ppm of independent error an R = 100 bin. Alone it moves no abundance by more than 0.15 sigma on HD 189733b and widens
+  them by up to 24 %; nothing on GJ 3470b (`30027e1`, `_total_err.csv`; "NIRCam depth errors of single detector columns") [M].
 
 ## Mismatches not shown to be errors
 

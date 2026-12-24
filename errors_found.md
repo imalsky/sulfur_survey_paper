@@ -327,24 +327,17 @@ issue trackers"; not re-read].
   - Seen in the published record's flag files: about 7,300 to 8,000 fewer pixels are flagged at 0-based
     integrations 93, 187 and 253, the last of each of its files, than at their neighbours [M,
     `records/reduction_checks/baseline_soss/replica/logs/flags_vs_record_firstpass.csv`, column
-    `flagged_record`]. Our own flags in that table are built with the same loop, so they show the code and
-    are not a second measurement.
-  - Size: not separated. Our jump step skips the mask at integrations 85 and 169 and the record's at 93 and
-    187 [I, from the code and the file ends]. The median flux difference between the two runs at 85, 93
-    and 187 is at the floor of the whole comparison. At 169 it is 1.5e-4 in order 2, but 169 is a file end
-    of our run, and its neighbours 168 and 170, where no mask is skipped, hold the comparison's worst
-    points [M, `logs/stage3_vs_record_where.csv` in the same folder]. So 1.5e-4 of one integration's flux
-    is an upper limit, mixed with the jump step's file-end effect. Both runs read the same flag files in
-    the 1/f step, so that site is not tested. The effect on a depth is not measured.
+    `flagged_record`].
+  - Size: not separated. Against a rerun whose file ends fall elsewhere, the flux at those integrations differs by at most 1.5e-4 of one
+    integration's flux, mixed with the jump step's file-end effect [M, `logs/stage3_vs_record_where.csv` in the same folder]. The effect on
+    a depth is not measured.
   - State: not reported upstream.
 - **exoTEDRF 2.0.0 with jwst 1.12.5 (the software of the HAT-P-12b record) stops on the raw files MAST serves
   now:** exoTEDRF opens each file with `datamodels.open`, which returns the raw 16-bit model
   (`DATAMODL = Level1bModel`), and the superbias step then fails on an in-place subtraction (`UFuncTypeError`,
   float32 into uint16) [M, `records/reduction_checks/baseline_soss/replica/logs/probe_dtype.log`: the visit's
   third file and a sample, with results saved and not saved].
-  - Every package of our environment has the record's version; only Python differs, 3.10.12 against 3.10.4
-    (`records/reduction_checks/baseline_soss/env_baseline/pins_vs_record.csv`). So why the record's run did
-    not stop is not known. Its raw files were an older archive product [I].
+  - Why the record's own run did not stop is not known. Its raw files were an older archive product [I].
 - **exoTEDRF's 96-row background model is 10 rows off:** the repository's `files/model_background96.npy` equals rows
   0-95 of its `model_background256.npy`, while SUBSTRIP96 reads full-frame rows 1803-1898, rows 10-105 of the
   256-row model (JDox subarray table; CRDS SUBSTRIP96 superbias SUBSTRT2 1803; its trace lies 10 rows below
@@ -648,8 +641,7 @@ issue trackers"; not re-read].
   the release that did it is not settled ("WASP-96b G395H offsets" in `notes.md`). The paper's Eureka! spectrum agrees
   with its exoTEDRF one on average and does not use this clip. It does not carry the clip's bin-by-bin signature
   (correlation -0.05 and +0.05, against 0.90 and 0.86 for the exoTEDRF tables, an outside review [M]), so its
-  shallowness has another cause: its points equal ours minus a flat 110 (NRS1) and 128 ppm (NRS2), most likely a shift
-  made when plotting, which is not demonstrated (`notes.md` "WASP-96b G395H offsets").
+  shallowness has another cause, not demonstrated (`notes.md` "WASP-96b G395H offsets").
 
 ## 35. Feinstein et al. 2023, WASP-39b NIRISS SOSS: the box spectrum is extracted off the trace
 
@@ -660,8 +652,7 @@ issue trackers"; not re-read].
   median frame summed over 25 rows on the reference trace returns their box flux to 0.035 %; on their published trace it misses by 0.21 % in the
   median and by 1.8 % at 2.76 um.
 - **How big:** moving the box to their measured trace changes order 1 by about -10 ppm in the mean and -38 ppm past 2.07 um, by emulation
-  on our images [E]. It makes most of the slope between their box spectrum and ours (`notes.md`, "A common depth shift of NIRCam
-  and SOSS against published reductions").
+  on our images [E].
 - **Does it change a result?** No. The paper's atmosphere results use another reduction.
 
 ## 36. Powell et al. 2024, WASP-39b MIRI LRS: steady signal left under the trace

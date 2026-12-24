@@ -12,25 +12,12 @@ an effect on a quoted result) moves to `notes.md` or the methods first; git hist
 
 ## Reductions
 
-The code and the spectra are fixed for all but the first. The finished retrievals were run on the old spectra and still carry the rest (`todo.md` item 25;
-effect on the abundances: `notes.md` "What the corrected code and spectra do to the runs").
-
 - **The HAT-P-12b MIRI pass-bar reference is on the wrong wavelength map** [M]: `MIRI_LRS_Heinke_pinned.csv` carries the published edges from specwcs_0006, but they
-  are on 0009, up to 0.17 um away at the blue end. **Changes a result?** The comparison only (the -3.8 sigma blue bin), not our spectrum. **Left:** use the published
-  edges as they are, and correct the comments in `targets.toml` (`todo.md` item 30). Record: `records/reduction_checks/paper_differences/hatp12b_miri/cascade_rerun/`.
-- **SOSS wavelength labels had the wrong sign of a shift** [M]: 0.4 to 1.8 nm by visit, largest on WASP-39b. **Changes a result?** Every SOSS bin's wavelength; on
-  WASP-39b the 2.00 um bin rises by 530 ppm, with the mask below. **Left:** the retrievals (`notes.md` "Wavelength sign").
-- **The WASP-39b SOSS mask stopped short of the contaminated columns** [M]: it now covers columns 822-846. **Changes a result?** The 2.00 um bin only. **Left:** the retrieval.
-- **The static-flag rule masked good MIRI rows** [M, CONFIRMED]: it removed half of the 6.75-7.00 um bin, at the blue edge of the 7.3 um SO2 band. **Changes a result?** That
-  bin: +274 ppm on HD 209458b, +198 on WASP-107b, +220 on HAT-P-12b, -26 on WASP-39b, -30 on WASP-80b. **Left:** the retrievals.
-- **The MIRI background left sky light under the trace** [M, CONFIRMED by an independent check]: depths were too small, by 31 (5-6 um) to 273 ppm (9-10 um) on WASP-39b and less on the
-  others (`notes.md` "MIRI sky light under the trace"). **Changes a result?** Yes. **Left:** the retrievals.
-- **The quoted NIRCam errors left out the scatter between detector columns** [M]: a depth fitted to one column is off by about
-  0.4 % of itself, from the pixels and not the planet, so an R = 100 bin lacks 3 to 27 ppm of independent error.
-  - **Changes a result?** Little: alone it moves no abundance by more than 0.15 sigma on HD 189733b and widens them by up to
-    24 %; nothing on GJ 3470b.
-  - **Status:** the spectra are fixed: the extra error is in every NIRCam bin (`30027e1`, `_total_err.csv`). The runs so far lack it
-    (`notes.md` "NIRCam depth errors of single detector columns").
+  are on 0009, up to 0.17 um away at the blue end. **Changes a result?** The comparison only (the 5.26 um bin, now -3.6 sigma), not our spectrum. **Left:** use the published
+  edges as they are, and correct the comments in `targets.toml` (`todo.md` item 30, the maintainer's decision). With them no bin misses by 2 sigma [M, `notes.md` "MIRI pass-bar traces: WASP-80b and HAT-P-12b"]. Record: `records/reduction_checks/paper_differences/hatp12b_miri/cascade_rerun/`.
+- **The finished retrievals were run on spectra from before the full rerun** [M]. Those spectra had five faults, fixed in the code and in every spectrum since `d5ed2f0b`: the sign of the NIRISS wavelength shift, a
+  NIRISS mask on WASP-39b that was too short, good MIRI rows masked, sky light left under the MIRI trace, and NIRCam errors without the scatter between detector columns. **Changes a result?** Yes: the size of each
+  is in `notes.md` "What was wrong in the spectra before the full rerun", and what it does to the abundances in "What the corrected code and spectra do to the runs". **Left:** the new retrievals (`todo.md` item 25).
 
 ## Driver and spec builder
 
