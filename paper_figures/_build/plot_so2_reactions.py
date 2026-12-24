@@ -22,6 +22,7 @@ BUILD = Path(__file__).resolve().parent
 RATE_FACTOR = 1.1
 INK, RED, BLUE, ORANGE = "#2b2b2b", "#CC3311", "#0072B2", "#D55E00"
 GUIDE = "#c0c0c0"  # the lines from zero to a point
+RANKS_DRAWN = 25  # below a score of about 1e-8 the numbers have no physical meaning
 OFFSET = 0.12  # rows, between the two points of one reaction
 MODEL = (
     "WASP-39b evening limb, 10x solar, VULCAN 3 with the 2025 S-N-C-H-O network. SO2 is the mean mixing ratio between "
@@ -101,9 +102,10 @@ def draw_ranking() -> None:
 
 
 def draw_scores(ax: Axes, score: dict[str, float]) -> None:
-    """Draw the size of each score against its rank."""
-    size = np.abs(np.array(list(score.values())))
-    hso = np.array(["HSO" in name for name in score])
+    """Draw the size of the `RANKS_DRAWN` largest scores against their rank."""
+    drawn = list(score)[:RANKS_DRAWN]  # the table is sorted by size
+    size = np.abs(np.array([score[name] for name in drawn]))
+    hso = np.array(["HSO" in name for name in drawn])
     rank = np.arange(1, size.size + 1)
     for chosen, marker, colour, label in (
         (hso, "o", ORANGE, "involves HSO"),
@@ -144,7 +146,7 @@ def draw_missing() -> None:
         "this one lacks, among species it carries; the added rates come from zahnle_earth. 'score' is a gradient: the "
         "change of ln(SO2) to first order if the reaction were added at its real rate. It ranks the reactions and is "
         "not a prediction where it is large. 'full_rerun_percent' is the SO2 change when the reaction is added and the "
-        "model is run again."
+        f"model is run again. The figure shows ranks 1 to {RANKS_DRAWN}: smaller scores have no physical meaning."
     )
     values = {
         "score": score,
