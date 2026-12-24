@@ -54,8 +54,8 @@ mass ([The two masses](extensive_methods.md#the-two-masses)). Visit numbers and 
 
 ### Added by the sulfur rule
 
-A planet with a published JWST detection of SO2 is in the sample, whatever cut it breaks, if the detection holds when the binning of the spectrum
-changes. H2S alone does not count. We state each broken cut as a limitation, and give every result with and without these two planets.
+A planet with a published JWST detection of SO2 at 3 sigma or more is in the sample, whatever cut it breaks, if the detection holds when the binning of the
+spectrum changes. GJ 3470b is a stated exception (below). H2S alone does not count. We state each broken cut as a limitation, and give every result with and without these two planets.
 
 - **WASP-107b** (0.104 MJ, 734 K, host 4425 K; 2.46-9.88 um) fails the spot rule at 5.2 sigma. Data: NIRSpec G395H (its NRS1 detector only),
   NIRCam F322W2 and F444W, MIRI LRS.
@@ -65,7 +65,7 @@ changes. H2S alone does not count. We state each broken cut as a limitation, and
 - **GJ 3470b** (0.044 MJ, 681 K, host 3600 K; 2.46-4.97 um) breaks the mass, temperature and star cuts. Data: NIRCam F322W2 and F444W.
   Its paper (SO2 at 4.0 sigma) gives no test with other bins. We fitted its published NIRCam spectrum at two bin widths: SO2 is preferred at 2.8 sigma
   in 0.015 um bins and 2.95 in 0.03 um. That is just under the 3 sigma mark we set beforehand, but SO2 does not weaken when the bins widen.
-  Open: it stays in until the maintainer decides. [Detail](extensive_methods.md#added-by-the-sulfur-rule).
+  **It stays in as an exception to the rule** (decided after we had seen this result; the mark stays at 3 sigma). The paper must say so. [Detail](extensive_methods.md#added-by-the-sulfur-rule).
 
 With them, the sample holds the four clear SO2 detections (WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b; Crossfield et al. 2025) and
 TOI-1130b (3.6 sigma, not tested with other bins, but it passes every cut). Detail: [Added by the sulfur rule](extensive_methods.md#added-by-the-sulfur-rule).
@@ -89,7 +89,7 @@ The survey uses only JWST visits that their own team has published. It does not 
 - WASP-17b: its paper detects H-.
 - DS Tuc Ab: only an upper limit on its mass.
 - V1298 Tau b: below the mass and temperature floors (0.041 MJ, 688 K). Its paper reports SO2 at 4 sigma, but not when the spectrum is put in wider
-  bins, so the sulfur rule does not bring it in.
+  bins, so the sulfur rule does not bring it in. Left out (decided).
 
 ## Data
 
@@ -374,7 +374,7 @@ Left alone:
 
 ### GJ 3470b
 
-Data: NIRCam F322W2 and F444W. In the sample because of its SO2, although it breaks the mass, temperature and star cuts. We tested its published spectrum: SO2 is preferred at 2.8 sigma in 0.015 um bins and 2.95 sigma in 0.03 um bins. That is just under the 3 sigma mark set beforehand, but the signal does not weaken in wider bins. Whether the planet stays in the sample is still open.
+Data: NIRCam F322W2 and F444W. In the sample because of its SO2, although it breaks the mass, temperature and star cuts. We tested its published spectrum: SO2 is preferred at 2.8 sigma in 0.015 um bins and 2.95 sigma in 0.03 um bins. That is just under the 3 sigma mark set beforehand, but the signal does not weaken in wider bins. The planet stays in as a stated exception to the 3 sigma mark.
 
 1. **Overlap.** We dropped the F322W2 bin at 3.90 um in favour of F444W.
 2. **Longer light-curve fits.** F322W2 needed more sampling steps.

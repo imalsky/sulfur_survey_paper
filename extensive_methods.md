@@ -158,7 +158,7 @@
 
 ### Added by the sulfur rule
 
-- The rule: a planet with a published JWST detection of SO2 that holds when the binning of the spectrum changes is in the sample, whatever cut
+- The rule: a planet with a published JWST detection of SO2 at 3 sigma or more that holds when the binning of the spectrum changes is in the sample, whatever cut
   it breaks, and each broken cut is stated as a limitation. The four clear SO2 detections (Crossfield et al. 2025: WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b) and TOI-1130b (3.6
   sigma) are then all in. A claim of H2S alone does not count (TOI-5205b, Kepler-12b). Why SO2 and not H2S: `notes.md` "Sample selection".
 - The condition on the binning is met by a test in the paper, or by SO2 found again in another spectrum of the planet with other bins. Each
@@ -182,8 +182,23 @@
   | 0.03 um (86) | 3.01 | 2.95 | -4.88, -4.31, -3.86 |
 
   SO2 does not weaken when the bins widen. The paper's 4.0 sigma also uses Hubble and Spitzer data and another model, so the two are not directly
-  comparable. Open: GJ 3470b stays in until the maintainer decides. Record: `records/retrieval_method_checks/gj3470b_so2_binning/`.
-- V1298 Tau b is out ("Planets left out").
+  comparable. Decided after this result was seen: GJ 3470b stays in as a stated exception, and the mark stays at 3 sigma. The paper must say so. Record: `records/retrieval_method_checks/gj3470b_so2_binning/`.
+- V1298 Tau b is out (decided; "Planets left out").
+- Weaker published SO2 claims, below the 3 sigma mark [the papers' own numbers; for WASP-96b our conversion of the Bayes factor by Sellke et al. 2001]:
+
+  | Planet | SO2 against the same model without it | Bins | Tested in wider bins? | In the sample? |
+  | --- | --- | --- | --- | --- |
+  | WASP-96b | ln B 2.69, about 2.8 sigma (arXiv:2604.05049) | R = 300 | partly: at R = 100 SO2 is "not fully resolved" and its abundance "not well constrained" | yes, by the cuts |
+  | TOI-421b | 2.4 and 1.7 sigma in two reductions; a second code prefers no SO2 (arXiv:2501.01498) | R = 50 | no | no |
+  | L 98-59b | 2.2 to 2.4 sigma; the paper's 3.6 sigma is against a flat line (arXiv:2501.18680) | 0.01 um | yes, about 2 sigma in 0.02 and 0.04 um bins too | no: rocky |
+  | L 98-59d | "about 2 sigma" (arXiv:2408.15707) | R about 100 | no | no |
+  | HIP 67522b | 1.8 sigma (arXiv:2409.16355) | 15 pixels (about 0.01 um) | not checked | no |
+  | WASP-166b | 1.5 sigma (Mayo et al. 2025) | 0.018 um | not checked | yes, by the cuts |
+  | WASP-15b | no significant gain from SO2 alone (Kirk et al. 2025) | R = 100 and 400 | not reported for SO2 | yes, by the cuts |
+
+  WASP-17b has 2.3 sigma in its nightside emission (arXiv:2510.06169), which is not a transit. TOI-270d has "potential signatures" without a significance (Benneke et al. 2024).
+  A mark of 2.5 sigma would add no planet and would make the exception for GJ 3470b unnecessary. A mark of 2 sigma would add L 98-59b, and TOI-421b and L 98-59d on
+  a loose reading. No mark brings in V1298 Tau b, because its paper does not find SO2 in wider bins, and no mark removes a planet that passes the cuts.
 - WASP-107b: SO2 at 9 sigma in MIRI LRS (Dyrek et al. 2024), also in Welbanks et al. 2024 and Sing et al. 2024.
   It fails the spot rule at 5.2 sigma and may need a spot term, which our fit does not have ("Starspots"). Visits used: NIRSpec G395H 1224/3, NIRCam F322W2 1185/8 and F444W 1185/9,
   MIRI LRS 1280/1 (Dyrek et al.). NIRISS SOSS 1201/8 is reduced but left out of the fit ("Changes and data left out"). G395M 1201/502 is an eclipse and is not used. Sing et al.

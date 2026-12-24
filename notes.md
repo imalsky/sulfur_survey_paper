@@ -86,9 +86,14 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     published NIRCam spectrum (Beatty et al. 2024) was fitted with and without SO2 (petitRADTRANS, free abundances, one temperature, one seed a fit).
     The mark, set before the fits, was 3 sigma at both widths. In 0.015 um bins SO2 is preferred at 2.8 sigma (ln B 2.56), in 0.03 um bins at 2.95 sigma (ln B 3.01);
     3 sigma needs 3.14. Log SO2 is the same, -4.33 (-4.98 to -3.84) and -4.31 (-4.88 to -3.86). The paper's 4.0 sigma also uses Hubble and
-    Spitzer data and another model, so the two are not directly comparable. OPEN: it stays in until the maintainer decides.
-  - No other planet was found with a claimed SO2 detection in transmission [I, arXiv abstracts to December 2026]. Weaker claims, not counted: WASP-15b,
-    WASP-96b, HIP 67522b (1.8 sigma), WASP-166b, TOI-421b, and the rocky L 98-59b ("evidence", 3.6 sigma, where an airless model also fits).
+    Spitzer data and another model, so the two are not directly comparable. Decided by the
+    maintainer after seeing this: it stays in as a stated exception, and the mark stays at 3 sigma. Lowering the mark to 2.5 or 2 sigma was
+    considered and not adopted, since the result was already known.
+  - V1298 Tau b was looked at again and stays out (decided by the maintainer). It would also need a curved baseline and a flare model that no other planet has.
+  - No other planet was found with a claimed SO2 detection in transmission [I, arXiv abstracts to December 2026]. Weaker claims, not counted: WASP-96b
+    (about 2.8 sigma, in by the cuts), TOI-421b (1.7 and 2.4), the rocky L 98-59b (2.2 to 2.4; its 3.6 sigma is against a flat line) and L 98-59d (about 2),
+    HIP 67522b (1.8), WASP-166b (1.5) and WASP-15b. 2.5 sigma would add no planet; 2 sigma would add L 98-59b and perhaps TOI-421b and L 98-59d. Table:
+    `extensive_methods.md` "Added by the sulfur rule".
 - **Lowering the 700 K floor to bracket the SO2 shoreline.** Asked by an outside review. Crossfield et al. 2025
   put the temperature edge of SO2 near 600 K; the sample starts at 824 K. Not adopted (decided by the
   maintainer): the limit is stated in the paper. Which planets a lower floor would add was not searched (the
