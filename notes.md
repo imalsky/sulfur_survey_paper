@@ -2181,7 +2181,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     nearer the truth is not measured.
   - A dip inside the transit, not the cause of the error gap [M, `records/reduction_checks/HD209458b_checks/f444w_transit_dip/`]. From 0.83 to 1.08 h after mid-transit (15 min) the white light curve is 249 ppm low, 8.8 times its white noise; the
     next strongest window is -154 ppm (4.9), 3.3 h before mid-transit. The dip is the same in all 25 channels (-275 +- 11 ppm, chi-square 26 for 24). Trace position, width and background do not change then. Maguire et al. 2026's light curves of
-    the visit have it too (-212 +- 34 ppm), so it is in the data and not made by our reduction. Its cause is not known: a star or detector effect is not told apart.
+    the visit have it too (-212 +- 34 ppm), so it is in the data and not made by our reduction. Most likely the long-wave detector made it [I]: the short-wave channel, which images the same star at 2.12 um at the same time, shows
+    -59 +- 81 ppm in that window against the data on either side, where F444W shows -302 +- 60 by the same measure (errors: scatter of 57 other windows); a dip of the star or the planet would be about as deep in both
+    (3 sigma apart) [M, `records/reduction_checks/unexplained_features/f444w_dip/`; light curve made from the archive's raw readings, 540 ppm per integration].
     Leaving it out moves the depths by -27 ppm together and no bin's shape by more than 0.54 of its error, the mid-transit by 0.2 s, and the channel scatter by 0.1 %. Our errors grow by 3 %, from the lost integrations, and the ratio to Xue et al. goes from 0.58 to
     0.60. Both reductions hold the same integrations, so it cannot give the factor of 1.17. No mask and no refit.
   - Verdict: their stated aperture and free limb darkening bring the ratio to about 0.85; a factor of about 1.17
@@ -2846,7 +2848,16 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     noise, except a common offset on HD 209458b (1.9 times expected). It may be too small by up to 1.7 times if drifts last hours [I]. The same with 0.32 % x sqrt(7 / rows) fits as well.
     Not adopted (decided by the maintainer): no published paper adds such a term.
     - The 0.35 % has no physical basis: the test fits a dip where there is no planet, so the scatter cannot know the depth. It is the number that fits five visits best, and a
-      constant in ppm fits less well (ln L 74.9 against 80.5). Not established: what makes the rows drift, and how long the drifts last.
+      constant in ppm fits less well (ln L 74.9 against 80.5). What the drifts are and how long they last: "What the row drifts are" below.
+    - What the row drifts are [M, `records/reduction_checks/unexplained_features/miri_rows/`; Stage 3 rows of the finished spectra, and linearised pixels of WASP-107b, WASP-80b and HD 209458b]. Two parts:
+      1. One odd-even row pattern that settles over the first 1-3 h, about constant in counts from 5 to 10 um: -1073 to +200 ppm on WASP-107b, -1882 to +500 on WASP-39b, -1463 to +500 on HAT-P-12b, -669 to +150 on WASP-80b
+         (20 min means); none on HD 209458b. It takes 30-40 % of the slow row variance on the first four visits. A 0.25 um bin holds nearly as many odd as even rows, so the transit depths move by 4-14 ppm rms and 31 at most, and the
+         bins' extra scatter in the fake-dip test stays the same without it (WASP-107b 1.66 and 1.65).
+      2. Neighbouring pixels trade light. A core pixel drifts by 840-1160 ppm of its own flux (20 min means); the drifts of touching pixels correlate at -0.23 to -0.29 along a column and -0.12 to -0.22 along a row, where independent
+         pixels give -0.07 and 0. Rows then drift by 200-660 ppm at the same fraction of the flux from 5 to 10 um and on all five visits, so it is a change of response and not of dark or sky level. The covariance falls to half after
+         15-30 min and is gone after 1-1.5 h. The early and the late readings of the ramp show the same drift (correlation 0.52, 0.82, 0.90). It does not follow the trace: position, width and a shift along the spectrum each take what
+         chance gives (WASP-80b's width 0.18 against 0.09).
+      This second part is what widens the bins' scatter, and the Gaussian process below covers it. What moves the light between pixels inside the detector cannot be told from these data.
     - Published practice, 12 MIRI LRS papers searched for error terms: none adds a fraction of the depth. The common step beyond a white-noise multiplier is a Gaussian process on each
       light curve: K2-18b (Madhusudhan et al. 2025, arXiv:2504.12267; errors up by 0-30 %, most at short wavelengths), HD 106315c (arXiv:2609.09893), TOI-270d (arXiv:2607.00950) and
       HAT-P-12b in the slit (arXiv:2608.04110). The K2-18b paper's second pipeline scales the light-curve errors by the time-averaging factor (median 1.14). Bell et al. 2024 (WASP-43b,
@@ -2888,7 +2899,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       -0.3 to -0.5), and what crosses a bin edge does not cancel. Groups of 8 adjacent rows have less excess scatter than groups of every other row (1.49 against 2.19 on WASP-107b; the same sign on all).
       Not the cause: trace position and width, sky, box or optimal extraction, a quadratic baseline, longer trims, a particular row. Neighbouring blue bins' depths are
       anticorrelated, down to about -0.4 in simulations [I for the data]. A 1/f kernel scores 1.03, 1.04, 0.98, 0.60, 1.02 averaged over the shifts, but widens HD 209458b's errors 2.5 times. Verdict: keep the
-      Matern-3/2 process. Not established: the detector physics of the exchange.
+      Matern-3/2 process. The exchange is between touching pixels ("What the row drifts are" above); its physics is not established.
     - Why the process scores 0.67-0.68 on HD 209458b [M, `hd209458b_cause/`, a third independent code]: the prior on a partial transit, plus chance. On pure white noise
       the same fit already gives errors 1.37 times the white-noise ones there, against 1.13-1.19 on the other four visits; the data give 1.56. The blue bins do carry slow noise (2-3
       times white power at periods above 450 s). Noise simulated with the measured spectrum scores 0.88 (16-84 %: 0.77-0.98); 1 % of the simulations reach the data's value.
@@ -4124,6 +4135,8 @@ shown to be ours.
   curvature, not the response to a transit. Missing: a second LRS visit of the planet; the archive holds none, nor a MIRI eclipse. The
   survey fits MIRI from 5.0 to 10.0 um only. Later tests [M, `wasp39b_miri_step/later_tests/`]; the fall is the
   10-11 minus the 9-10 um depth. OPEN:
+  - No sign that it depends on the readings used: 10-10.55 minus 9-10 um from the four quarters of the ramp is -1998, -1308, -233 and -1057 ppm, each +- 1600 [M, `records/reduction_checks/unexplained_features/wasp39b_red/`]. The errors are too large to
+    exclude the reset effect or a charge effect.
   - Flat diffuse light: a level free in every integration changes the fall by -214 +- 164 ppm where that cause
     predicts +640, so it is excluded (2.8 sigma at 10-10.5 um alone).
   - Not the cause: charge moved from core to wing (-1002 +- 342 ppm left), the linearity file (-914 to -1243), light left
