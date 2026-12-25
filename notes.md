@@ -1084,6 +1084,39 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   sources differ by up to 0.55 dex in [S/H] - [O/H], more than
   the 0.20 dex error on WASP-39b's S/O [M]. Decided: solar references. Record: `records/planet_parameters/host_abundances/`.
 
+## Retrieval: SO2 significance
+
+The method: `extensive_methods.md` "Detection significance of SO2". Every number here is a quick best-fit estimate, not a result: the evidences come from `code/so2_significance/` once all 15 retrievals have passed.
+
+- **Quick least-squares numbers against the published ones** [M, `records/retrieval_method_checks/so2_literature/`, `refit.py` and `literature.csv`; ln B is a Laplace estimate].
+  The same fit on the published spectrum and on ours separates a data difference from a model difference. Chi-square gained with SO2, equilibrium gases / free gases at one temperature:
+  | Planet | Published | Their spectrum | Ours |
+  | --- | --- | --- | --- |
+  | GJ 3470b | 4.0 sigma (Beatty et al. 2024) | 11.7 / 6.6 | 1.7 / 2.4 |
+  | TOI-1130b | 3.6 sigma (Barat et al. 2026) | 5.0 / 2.4 | 2.3 / 0.8 |
+  | WASP-96b | ln B 2.69 (Radica et al. 2026) | 22.3 / 19.5, a poor fit (chi-square 858-875 for 483 bins) | 3.1 / 2.2 |
+  | WASP-166b | 1.5 sigma (Mayo et al. 2025) | 10.7 / 4.9 | 10.4 / 4.4 |
+  | WASP-15b | ln Z +0.3 from SO2 once H2S is in (Kirk et al. 2025) | 1.9 / 4.6 | 3.7 / 6.0 |
+  | HAT-P-26b | ln B 13.5 (Gressier et al. 2025) | 47.3 / 44.2 | 62 / 61 |
+  | WASP-39b G395H | ln B 9.7, 4.8 sigma (Alderson et al. 2023) | 40.1 / 35.1 | not run |
+  | WASP-39b PRISM | ln B 2.2, 2.7 sigma (Rustamkulov et al. 2023) | 42.5 / 27.8 | not run |
+- **GJ 3470b: the reduction.** The paper's three reductions differ where SO2 absorbs (its Fig. 7). Its Table 4, moved by the figure's smoothed differences, gives 9.3 / 5.0 (tshirt) and 6.2 / 4.0 (Eureka!)
+  against 11.7 / 6.6 (Pegasus, the one it fits). Our F444W in its bins gives 0.8 / 3.2. None of the 14 light-curve refits of "GJ 3470b F444W slope trace" brings the bump back (40-50 ppm
+  against 77 +- 25), their limb darkening included, so the difference is made before the light-curve fit; which step is OPEN. Leaving H2S out, as the paper does, changes nothing (6.6).
+  The paper's fit also holds Hubble and Spitzer data; what they add is not tested [I].
+- **TOI-1130b: the detector offset.** The paper describes one offset, between NIRISS and NIRSpec. With NRS1 and NRS2 tied, temperature under 600 K and SO2 removed with nothing refitted (its method), the
+  chi-square rises by 18.3 on its table (9.6 with the errors 1.38 times larger), against the 15 (14 with jitter) it prints; refitted, 6.6. With one offset a detector it is 3.1 refitted. The table prefers separate offsets by
+  14.5 in chi-square, NRS2 58 ppm above NRS1. That the paper tied them is read from its text, which names no NRS1-NRS2 offset [I].
+- **WASP-96b: the error bars.** The 4 um bump is the same within the errors: 145 +- 95 ppm in ours, 175 +- 61 and 158 +- 96 in the paper's exoTEDRF and Eureka! spectra. Our errors and its Eureka! ones are about 1.5 times
+  its exoTEDRF ones ("WASP-96b against the exoTEDRF table"). Its Eureka! points give 5.3 / 5.4, against 22.3 / 19.5. Why the exoTEDRF errors are smaller is OPEN.
+- **WASP-166b: the chemistry.** The spectra agree (bump 11 +- 23 and 21 +- 22 ppm). Free gases take the estimate from 3.0 to 1.2 sigma, the paper's 1.5. So an SO2 significance on equilibrium gases can read high.
+- **WASP-39b PRISM: the published number is at the low end.** A refit of the same spectrum past 2 um (arXiv:2510.00169) gains 20 in chi-square, a Bayes factor of 221 and 3.7 sigma. Taking out other gases in our model
+  agrees with Rustamkulov et al. Table 4 on H2O, CO2 and CO (half the chi-square change 438, 355, 17 against ln B 537.7, 374.3, 24.6) and not on H2S (+30 against -44.9). A model with too much H2S near 4 um would hide SO2 [I].
+- **Equilibrium table** (`chemistry_table.py`). Off-grid errors stay under 0.5 dex, except up to 3.3 dex for CO2, NH3 and CO at 293 x solar, C/O 0.84 and T under 550 K, where hydrogen runs out. Kept: check that no
+  posterior sits above about 200 x solar and below about 600 K.
+- **Later option: the same test with photochemistry.** Not run (decided by the maintainer: equilibrium gases first, no new large jobs). Refitting the 15 planets without SO2's opacity: about 340-400 GPU-hours, 6,000-7,500 SBU [E].
+  Reweighting the finished samples: about 15 GPU-hours, 300 SBU [E], sound only with good overlap; HAT-P-26b kept 21 effective samples of 54,659 ("Is the sulfur gas needed?" below).
+
 ## Retrieval: planned checks
 
 Approved by the maintainer, not run on the survey. The method, the planets and the cost: `extensive_methods.md` "Reporting". The trials so far:
@@ -4991,6 +5024,20 @@ Both say the inputs are ready and the run is not, until the items below are clos
   one false stop in 15 runs if all were as hard [I]. SETTLED: a stop is a hard error by the maintainer's rule.
 - Several taken small decisions set fit inputs (small decisions 1, 2, 7, 13 of the list then in `todo.md`): one reversed after launch
   costs that planet's run. REAL: all confirmed by the maintainer (`0abf988`).
+
+#### SO2 significance: the method and its code
+
+Verdict of the review: the general Bayesian gas-removal method is right, and is a fair extension of the WASP-39b papers with equilibrium gases and free SO2.
+
+- The likelihood with its opacity tables was sent to the workers with every batch (1.2 GB a copy). REAL, fixed: each worker holds the model once.
+- The chemistry table was too coarse near C/O 1 (H2O off by 0.7 dex at 0.99 and 1.01). REAL, fixed: 31 C/O nodes, closely spaced around 1.
+- An equilibrium background can turn misfit into SO2 evidence. REAL, documented: the best chi-square is given beside each sigma. The quick tests show its size on WASP-166b ("Retrieval: SO2 significance").
+- Samples and results could be reused after the calculation changed. REAL, fixed: a fingerprint of the inputs, settings and method is checked first.
+- The SO2 prior reached a mixing ratio of 0.32. REAL, fixed: it ends at 1e-2, set before any result.
+- The reported chi-square used offsets outside their prior, and the correlation and offset assumptions were not checked. REAL, fixed.
+- The sigma from ln B was called an upper bound. REAL, fixed: under this conversion it is a minimum equivalent, and it is a convention, not a false-alarm rate.
+- The WASP-39b check differs from the papers: PRISM starts at 1.02 um (157 of 207 bins), and the G395H bins are near the opacity tables' resolution. SETTLED: it is a transfer test, with G395H also run in pairs of bins.
+- Limits set before the check: ln B 1.2-3.2 on PRISM and 7.7-11.7 on G395H, at most 0.2 between seeds, an abundance at the ppm level, and the improvement at 4.05 um. OPEN until the check is judged here.
 
 ### Outside reviews: survey design
 

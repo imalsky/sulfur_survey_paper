@@ -1936,17 +1936,17 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   is looked into first (vulcan-retrieval `notes.md` "HPC (NAS GH200) and daw"). There are no injection
   runs, no S/O classes and no separate pilots (decided by the maintainer).
 - Two checks follow the main runs (approved by the maintainer, not run). Neither needs NAS time. Trials: `notes.md` "Retrieval: planned checks".
-  - **Is the sulfur gas needed?** Every planet, one rule. The run keeps the chemistry of every certified sample. The spectra of all of them are
-    computed again without SO2, then without H2S, with nothing else changed, and the samples are reweighted with the new likelihood. The report
+  - **Is H2S needed?** Every planet, one rule. The run keeps the chemistry of every certified sample. The spectra of all of them are
+    computed again without H2S, with nothing else changed, and the samples are reweighted with the new likelihood. The report
     gives the ln Bayes factor, how much the best chi-square worsens and how far O/H, C/O, S/O and Kzz move. The gas is left out of the spectrum
-    only, so its sulfur stays in the chemistry. About one hour of the daw GPU per planet, 15-25 hours for all 15 [E]. The runs are one seed with
+    only, so its sulfur stays in the chemistry. About one hour of the daw GPU per planet [E]. For SO2, "Detection significance of SO2" below replaces this check. The runs are one seed with
     warm starts, so these numbers are a check and not an evidence claim (vulcan-retrieval `oracle.md`).
   - **Does a simpler model agree?** WASP-39b (every instrument), HAT-P-26b (SO2) and HD 189733b (H2S). petitRADTRANS 3.4, the same bins, errors
     and offsets, one temperature, one power-law cloud, and H2O, CO, CO2, CH4, NH3, HCN, SO2 and H2S each at one free abundance (log10 -12 to -0.5).
     The k-tables and CIA are the main fit's own, so the test covers the chemistry, the temperature profile, the code and the sampler run, not the
     line lists. What is compared: the mixing ratios of H2O, CO2, SO2 and H2S, the main fit's averaged over 0.1-10 mbar. It is not a second
-    measurement of S/O: it sees only the sulfur in SO2 and H2S. The fit is repeated without the sulfur gas the planet shows, a full refit that
-    tests the first check. About 40 minutes on 20 daw cores per fit, 1-2.5 hours for WASP-39b [E].
+    measurement of S/O: it sees only the sulfur in SO2 and H2S. The fit is repeated without the sulfur gas the planet shows. For H2S (HD 189733b)
+    this full refit tests the check above; for SO2 (HAT-P-26b) it stands beside "Detection significance of SO2". About 40 minutes on 20 daw cores per fit, 1-2.5 hours for WASP-39b [E].
 - The figure of our values against published ones draws each as measured, a 95 % limit or unconstrained, by one rule for
   every planet (decided by the maintainer).
   - An end of the prior is open when the posterior density in its last twentieth is over a quarter of the peak.
@@ -1956,6 +1956,27 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - Abundances describe the gas in the photosphere, so oxygen locked in deeper clouds is not in them.
 - Population claims apply to this sample.
 - There is no spin-orbit comparison, because the UV proxy confounds it among the hot hosts.
+
+### Detection significance of SO2
+
+Code: `code/so2_significance/`. Results: `data/so2_significance/`. Tests and numbers: `notes.md` "Retrieval: SO2 significance".
+
+- **Source of the method.** Tsai et al. 2023 quote "2.7 sigma detection with NIRSpec PRISM and 4.8 sigma with G395H" for WASP-39b. The two numbers are from Rustamkulov et al. 2023
+  (arXiv:2211.10487) and Alderson et al. 2023 (arXiv:2211.10488). Both add SO2 at one mixing ratio to equilibrium models, leave the gas out of the spectrum, sample again and compare the
+  evidences.
+- **Two fits.** The same nested sampling (nautilus, 1000 live points, at least 1000 effective samples, exploration samples discarded) with log10 SO2 uniform from -12 to -2, and with
+  no SO2. The top of that prior is about all the sulfur of a gas at 300 x solar. A wider prior lowers ln B by the log of the added width, so the range was set before any result.
+- **ln B to sigma.** B = -1 / (e p ln p) (Sellke et al. 2001; Trotta 2008), with p the two-sided p-value of that sigma. `sigma_from_ln_b` gives the values printed in both papers. If the
+  fit without SO2 has the larger evidence, no sigma is given.
+- **Taken from the planet's retrieval.** Its bins, errors, noise shared between bins, detector offsets, planet and star numbers, Mie material and priors, read from the run's own folder.
+  The offsets are integrated in closed form over their prior.
+- **Model** (`atmosphere.py`). petitRADTRANS 3.4 with the main fit's k-tables and CIA, 80 layers from 1e-8 to 10 bar (bins within 5 ppm of 160 layers [M]). Guillot profile, power-law
+  cloud and Mie cloud as in the main fit. H2O, CO, CO2, CH4, NH3, HCN, H2S, C2H2 and OCS come from a table of equilibrium abundances made with VULCAN 3's equilibrium solver
+  (`chemistry_table.py`): 0.1-316 x solar, C/O 0.025-1.2, 200-3000 K. S/O and Kzz are not in the model.
+- **What differs from the main fit.** No photochemistry and no mixing. On a planet whose CH4 or NH3 is set by mixing (the warm Neptunes), the equilibrium gases may fit badly, and
+  a bad fit makes the sigma less trustworthy. So each sigma is given beside the best chi-square of both fits and the number of bins.
+- **When it runs.** The user timer `so2-significance` starts `run_survey.py` every 15 minutes. It starts once the retrievals of all 15 planets are finished and their end checks gave no warning,
+  and takes a planet again only if the spectrum, the run's settings, the table or the method changes. It uses the threads that are free under this account's cap.
 
 ## Limitations to state in the paper
 

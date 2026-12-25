@@ -453,9 +453,12 @@ Detail: [Starspots](extensive_methods.md#starspots).
 - A fit with MIRI also gives S/O from the samples where the mineral cloud is negligible, if there are any.
 - Planned, not done: an error on S/O and C/O for each planet from the uncertainty of the laboratory reaction rates, quoted next to the fit's own error and the limb-darkening shift.
 - There are no injection runs, no S/O classes and no separate pilots (decided).
+- **How sure is the SO2?** Each planet gets the number that the WASP-39b papers give (Rustamkulov et al. 2023, 2.7 sigma; Alderson et al. 2023, 4.8 sigma; both quoted by
+  Tsai et al. 2023). The spectrum is fitted twice, once with a free amount of SO2 and once with none, and the ratio of the two evidences is turned into sigma. As in those
+  papers, the other gases are in chemical equilibrium and SO2 has one amount at every height. This model is simpler than the main fit's, so the number says how clearly the
+  spectrum shows SO2. It is not a second measurement of S/O. It runs by itself once the retrievals of all 15 planets have passed their end checks.
 - Two checks follow the main runs (approved, not run yet):
-  - **Is the sulfur gas needed?** For every planet, the finished run's spectra are computed again without SO2, then without H2S, and we report how
-    much worse the fit gets.
+  - **Is H2S needed?** For every planet, the finished run's spectra are computed again without H2S, and we report how much worse the fit gets.
   - **Does a simpler model agree?** WASP-39b, HAT-P-26b and HD 189733b are fitted again with another code (petitRADTRANS) and a model with one
     temperature and a free, constant amount of each gas. Its gas amounts are compared with ours.
 

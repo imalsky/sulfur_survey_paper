@@ -70,6 +70,8 @@ was made (a script beside the table or log it wrote), `paper_figures/` is the fi
 | --- | --- |
 | `code/reduction_pipeline/` | The reduction code: `run_queue.py` (the run), `make_room.py` (how the run gives way to other users), `trial_check.py` (the limits the first visits must meet before the others start), `reduce.py` (Eureka! Stages 1-5), `ld_repairs.py` (the Stage 4 limb-darkening repairs), `soss_stage123.py` and `soss_to_specdata.py` (NIRISS SOSS Stages 1-3 in exoTEDRF, converted to Eureka! Stage 3 runs), `prefetch_ld.py` (the host's limb-darkening model), `white_fit.py` (each detector's white-light fit and the tilt-event screens), `planet_orbit.py` (one orbit for all visits of a planet), `soss_field_stars.py` (the light of neighbouring stars on NIRISS), `compare.py` (the pass bar), `least_squares_fit.py` (its fits of the published bins on a detector with no ramp, and the check of the sampled spectrum), `miri_sky.py` (the sky left under the MIRI trace, subtracted in Stage 3), `nircam_rows.py` (the row-by-row noise of NIRCam, subtracted in Stage 3), `extra_errors.py` (the NIRCam column and MIRI sky errors, written to `*_total_err.csv`), `shared_noise.py` (the noise the bins of a detector share, written to `*_correlation.csv`), `query_mast.py`, `manifest.py`, `targets.toml` (per-visit settings), `templates/` (Eureka! control files), `tests/` (pytest) |
 | `code/retrieval_spec_builder/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval), with `tests/` (pytest, run from this folder with the workspace `.venv`) |
+| `code/so2_significance/` | The SO2 significance of each planet: `chemistry_table.py` (equilibrium gas table), `atmosphere.py` (the model), `gas_removal.py` (the two fits of one planet), `run_survey.py` (every planet that is due), `published_wasp39b.py` (the check cases), `tests/` |
+| `data/so2_significance/` | Its results: `<run>/result.json` and `so2_significance.csv`. Samples and logs are not in git |
 | `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
 | `data/published_spectra/` | Published spectra and their manifest; `raw/` holds downloads and is not in git |
@@ -166,6 +168,10 @@ Logs, saved control files and JSON results written before this layout name the o
   `vulcan_template.yaml` (chemistry configuration), constants in `build_survey.py` (outlier listing, the helium line, opacity-grid
   wavenumber floor with and without MIRI, Tirr prior), `nominal.py` (starting profile), `uv.py` (blackbody tail);
   system numbers from `records/planet_parameters/`. Nothing in `code/` imports `records/` or `scratch/`.
+- SO2 significance, from `code/so2_significance/`: `<workspace>/.prt-env/bin/python run_survey.py` fits every planet once all 15 retrievals have passed their end checks; the user timer `so2-significance` runs it every 15
+  minutes (`systemctl --user list-timers`), with its log in `data/so2_significance/run.log`. Edits reach the next planet it starts, so stop the timer and the service before changing the
+  code. A change of the model or likelihood raises `REVISION` in `gas_removal.py`. The gas table is in `<workspace>/.prt-data/so2_significance/`; rebuild it with
+  `JAX_PLATFORMS=cpu <workspace python> chemistry_table.py OUT.npz`. Tests: `<workspace python> -m pytest -q -p no:cacheprovider`.
 - `records/reduction_recipe_notes/register/build_register.py`: run with the Eureka! Python and the CRDS variables;
   it rebuilds `choice_register.csv`. Lint: Ruff and mypy in `pyproject.toml`, hooks in `.pre-commit-config.yaml`,
   `tools/check_size_limits.py`.
