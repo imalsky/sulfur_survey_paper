@@ -33,7 +33,6 @@ Item numbers are kept because other files cite them.
     bars of Xue et al. 2024 (about 1.7 times ours in F444W, of which a factor of about 1.17 is unexplained; kept). The WASP-39b MIRI drop past 10 um (not fitted) needs a second visit. Each is in `notes.md`.
 28. **Clear the last test files in `scratch/`** (approved; about 10 GB). The rest and the injection tests are gone; their scripts and logs are in
     `scratch/_archive/`. What is left is behind item 30: clear it when that is decided. The MIRI error term is decided: not used (`notes.md` "MIRI neighbour rows of the static-flag rule").
-29. **Time K2-18b for the vulcan3 paper** when no survey job runs on the workstation. Kept here because it waits for item 25.
 22. **Later, not to be built yet: average over radius and cloud after each chemistry solve.** The likelihood would
     integrate the radius and the two power-law cloud numbers on a grid of spectra per solved column, so the sampler
     has 9 dimensions in place of 12.

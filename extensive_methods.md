@@ -1988,7 +1988,10 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - In `SNCHO_photo_network_2025.txt` HSO is a reactant in one listed reaction, HSO + M -> SO + H + M. Four others make it (HO2 + SH, HO2 + H2S, SH + O2, SH + NO2), and their
     reverses destroy it with OH, H2O, O and NO [M, the file]. Only the one with O is fast: about 1e-10 cm3/s at 600-1200 K, against 1e-16 or less for the others [M, from the network's
     rates and vulcan3's NASA9 data], and it needs free O. Reactions with H, SH and S, the channels OH + HSO -> H2O + SO and O + HSO -> OH + SO, and photolysis are missing.
-  - Tests on single models at 10 x solar, no fits: nine added HSO reactions with the rates of photochem's `zahnle_earth` network [reported from a separate test, not rerun here].
+  - WASP-39b, one model of its evening limb at 10 x solar and no fit, on the survey's wavelength grid (`dbin_12trans` 360) [M, `paper_figures/_build/so2_missing_reactions.json`]. Of the 134 reactions
+    that photochem's `zahnle_earth` network has and ours lacks, seven stand out, all with HSO: H + HSO (three sets of products), S + HSO, SH + HSO, OH + HSO, and H2S + O -> H + HSO. Any one of them raises
+    mean SO2 at 0.01-10 mbar by 11.3 to 11.9 %, all seven together by 11.6 %, and the other 127 together by 0.3 %.
+  - An earlier test of three planets used VULCAN 3's stock wavelength grid, with nine added HSO reactions [reported, not rerun here]. HD 189733b and HD 209458b have not been redone on the survey's grid.
 
     | Planet | Largest share of the sulfur in HSO, before | Mean SO2 at 0.01-10 mbar, after |
     |---|---|---|
@@ -1997,7 +2000,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     | HD 209458b (about 1540 K at 1 mbar) | not given | no effect |
 
     The other 12 planets are untested, and so is the effect on any fitted S/O.
-  - Size [E]: 11 % more SO2 is about 0.045 dex, some 0.2 of the 0.25 dex S/O error of the earlier WASP-39b fit. Expected direction, not tested: a fit needs more sulfur for the
+  - Size [E]: 12 % more SO2 is about 0.05 dex, some 0.2 of the 0.25 dex S/O error of the earlier WASP-39b fit. Expected direction, not tested: a fit needs more sulfur for the
     same SO2, so S/O comes out high.
 - The UV cross sections are for room temperature in every layer (decided; reason under "Chemistry, radiative transfer, temperature").
   - The hot tables are worse for SO2 and doubtful for NH3 (the ExoMol 2020 paper lists its "562 K" data at 289 and 296 K). For CO2, H2O, SH, H2S, COS and
