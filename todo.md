@@ -8,9 +8,8 @@ Item numbers are kept because other files cite them.
 ## Decisions for you
 
 - **30. HAT-P-12b MIRI's published CASCADe bins sit on the wrong wavelength map** (`bugs_found.md`). Yours to decide: putting them on the right one. The spectrum itself is accepted: its gap to CASCADe is mostly the model of the start of the visit, and it passes against TEATRO.
-- **34. MIRI reads transits too shallow in the first 1-2 s after each detector reset**, and our spectra leave out only the first reading. Leaving out the whole first second moves WASP-80b's MIRI offset
-  from -184 to -125 ppm, and two seconds to -51 ppm (rough), raises its 5.0-5.5 um depths by 100-250 ppm, and moves C/O by up to +0.2, O/H by up to -0.35 and S/O by up to -0.5 of their error bars.
-  WASP-107b shows a smaller effect, WASP-39b none. Yours to decide: refit the affected MIRI planets without those readings, or state it as a known limitation.
+- **34. MIRI counts that depend on brightness make transits too shallow at the blue end** (`notes.md`, entry of that name). Two effects, measured on stars alone, now enter every MIRI planet's fit as shared errors; no new reduction is needed.
+  Left: a new fit of HD 209458b, whose finished fit cannot be reweighted to them, and the reweighting check of WASP-80b, WASP-107b, WASP-39b and HAT-P-12b.
 
 ## Work
 

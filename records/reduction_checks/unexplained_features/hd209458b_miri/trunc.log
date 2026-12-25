@@ -1,0 +1,45 @@
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/unknowns/trunc.py:9: RuntimeWarning: invalid value encountered in divide
+  k = [i for i, w in enumerate(L["wave"]) if lo <= w < hi]; d = L["d"]; t = L["t"]; f = d.data.values[k].astype(float); e = d.err.values[k].astype(float); m = d.mask.values[k].astype(bool); f[m] = np.nan; med = np.nanmedian(f, 1, keepdims=True); w = (med / np.nanmedian(e, 1, keepdims=True))**2; x = f / med; ok = np.isfinite(x); y = np.nansum(np.where(ok, x, 0) * w, 0) / np.sum(ok * w, 0); keep = np.isfinite(y); idx = np.arange(len(t))
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/unknowns/trunc.py:9: RuntimeWarning: invalid value encountered in divide
+  k = [i for i, w in enumerate(L["wave"]) if lo <= w < hi]; d = L["d"]; t = L["t"]; f = d.data.values[k].astype(float); e = d.err.values[k].astype(float); m = d.mask.values[k].astype(bool); f[m] = np.nan; med = np.nanmedian(f, 1, keepdims=True); w = (med / np.nanmedian(e, 1, keepdims=True))**2; x = f / med; ok = np.isfinite(x); y = np.nansum(np.where(ok, x, 0) * w, 0) / np.sum(ok * w, 0); keep = np.isfinite(y); idx = np.arange(len(t))
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/unknowns/trunc.py:9: RuntimeWarning: invalid value encountered in divide
+  k = [i for i, w in enumerate(L["wave"]) if lo <= w < hi]; d = L["d"]; t = L["t"]; f = d.data.values[k].astype(float); e = d.err.values[k].astype(float); m = d.mask.values[k].astype(bool); f[m] = np.nan; med = np.nanmedian(f, 1, keepdims=True); w = (med / np.nanmedian(e, 1, keepdims=True))**2; x = f / med; ok = np.isfinite(x); y = np.nansum(np.where(ok, x, 0) * w, 0) / np.sum(ok * w, 0); keep = np.isfinite(y); idx = np.arange(len(t))
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/unknowns/trunc.py:9: RuntimeWarning: invalid value encountered in divide
+  k = [i for i, w in enumerate(L["wave"]) if lo <= w < hi]; d = L["d"]; t = L["t"]; f = d.data.values[k].astype(float); e = d.err.values[k].astype(float); m = d.mask.values[k].astype(bool); f[m] = np.nan; med = np.nanmedian(f, 1, keepdims=True); w = (med / np.nanmedian(e, 1, keepdims=True))**2; x = f / med; ok = np.isfinite(x); y = np.nansum(np.where(ok, x, 0) * w, 0) / np.sum(ok * w, 0); keep = np.isfinite(y); idx = np.arange(len(t))
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/unknowns/trunc.py:9: RuntimeWarning: invalid value encountered in divide
+  k = [i for i, w in enumerate(L["wave"]) if lo <= w < hi]; d = L["d"]; t = L["t"]; f = d.data.values[k].astype(float); e = d.err.values[k].astype(float); m = d.mask.values[k].astype(bool); f[m] = np.nan; med = np.nanmedian(f, 1, keepdims=True); w = (med / np.nanmedian(e, 1, keepdims=True))**2; x = f / med; ok = np.isfinite(x); y = np.nansum(np.where(ok, x, 0) * w, 0) / np.sum(ok * w, 0); keep = np.isfinite(y); idx = np.arange(len(t))
+
+HD209458b: T14 3.10 h, 6.3 h before first contact, data end 0.86 h after it
+  5-6 um: lin 3.2 h 14249+-48; lin 1 h 14263+-110; lin 2 h 14246+-65; lin 6.3 h 14086+-41; quad 3.2 h 14243+-80; quad 6.3 h 14462+-54; exp 6.3 h 14214+-42
+  6-7.5 um: lin 3.2 h 14389+-45; lin 1 h 14305+-99; lin 2 h 14356+-61; lin 6.3 h 14217+-33; quad 3.2 h 14361+-75; quad 6.3 h 14560+-44; exp 6.3 h 14341+-34
+  7.5-9 um: lin 3.2 h 14493+-48; lin 1 h 14548+-105; lin 2 h 14535+-61; lin 6.3 h 14439+-39; quad 3.2 h 14517+-80; quad 6.3 h 14608+-51; exp 6.3 h 14493+-39
+  9-10 um: lin 3.2 h 14609+-68; lin 1 h 14611+-131; lin 2 h 14661+-78; lin 6.3 h 14591+-49; quad 3.2 h 14688+-114; quad 6.3 h 14629+-64; exp 6.3 h 14620+-60
+  5-10 um: lin 3.2 h 14392+-40; lin 1 h 14399+-94; lin 2 h 14379+-54; lin 6.3 h 14266+-30; quad 3.2 h 14399+-66; quad 6.3 h 14550+-39; exp 6.3 h 14364+-30
+
+WASP-107b: T14 2.72 h, 3.4 h before first contact, data end 4.82 h after it
+  5-6 um: full lin 20346, exp 20230; cut less full(exp): | 0.87 h lin -271+-75 | 0.87 h exp +118+-84 | 0.284 T14 lin -287+-79 | 0.284 T14 exp +93+-87
+  6-7.5 um: full lin 20673, exp 20567; cut less full(exp): | 0.87 h lin -307+-69 | 0.87 h exp +21+-70 | 0.284 T14 lin -282+-73 | 0.284 T14 exp +45+-73
+  7.5-9 um: full lin 20777, exp 20686; cut less full(exp): | 0.87 h lin -327+-88 | 0.87 h exp -38+-86 | 0.284 T14 lin -347+-93 | 0.284 T14 exp -60+-89
+  9-10 um: full lin 20731, exp 20593; cut less full(exp): | 0.87 h lin -502+-121 | 0.87 h exp +303+-161 | 0.284 T14 lin -489+-127 | 0.284 T14 exp +290+-163
+  5-10 um: full lin 20581, exp 20485; cut less full(exp): | 0.87 h lin -322+-58 | 0.87 h exp -55+-60 | 0.284 T14 lin -321+-61 | 0.284 T14 exp -60+-63
+
+WASP-80b: T14 2.06 h, 2.4 h before first contact, data end 3.55 h after it
+  5-6 um: full lin 29383, exp 29230; cut less full(exp): | 0.87 h lin -887+-119 | 0.87 h exp -184+-132 | 0.284 T14 lin -879+-138 | 0.284 T14 exp -214+-149
+  6-7.5 um: full lin 29626, exp 29472; cut less full(exp): | 0.87 h lin -839+-112 | 0.87 h exp -111+-124 | 0.284 T14 lin -768+-129 | 0.284 T14 exp -82+-139
+  7.5-9 um: full lin 29501, exp 29374; cut less full(exp): | 0.87 h lin -416+-119 | 0.87 h exp -11+-148 | 0.284 T14 lin -426+-137 | 0.284 T14 exp -45+-161
+  9-10 um: full lin 29426, exp 29332; cut less full(exp): | 0.87 h lin -66+-150 | 0.87 h exp -135+-166 | 0.284 T14 lin -63+-170 | 0.284 T14 exp -128+-183
+  5-10 um: full lin 29521, exp 29362; cut less full(exp): | 0.87 h lin -667+-106 | 0.87 h exp -136+-117 | 0.284 T14 lin -637+-122 | 0.284 T14 exp -136+-132
+
+WASP-39b: T14 2.83 h, 3.2 h before first contact, data end 4.77 h after it
+  5-6 um: full lin 21491, exp 21162; cut less full(exp): | 0.87 h lin -1569+-111 | 0.87 h exp -352+-123 | 0.284 T14 lin -1589+-114 | 0.284 T14 exp -378+-126
+  6-7.5 um: full lin 21737, exp 21302; cut less full(exp): | 0.87 h lin -1480+-116 | 0.87 h exp +18+-145 | 0.284 T14 lin -1430+-120 | 0.284 T14 exp +53+-147
+  7.5-9 um: full lin 21674, exp 21059; cut less full(exp): | 0.87 h lin -879+-167 | 0.87 h exp +119+-268 | 0.284 T14 lin -853+-172 | 0.284 T14 exp +119+-269
+  9-10 um: full lin 21514, exp 21109; cut less full(exp): | 0.87 h lin -619+-312 | 0.87 h exp -821+-362 | 0.284 T14 lin -504+-318 | 0.284 T14 exp -712+-366
+  5-10 um: full lin 21634, exp 21242; cut less full(exp): | 0.87 h lin -1402+-85 | 0.87 h exp -306+-99 | 0.284 T14 lin -1356+-87 | 0.284 T14 exp -268+-101
+
+HAT-P-12b: T14 2.33 h, 2.4 h before first contact, data end 3.79 h after it
+  5-6 um: full lin 18675, exp 18634; cut less full(exp): | 0.87 h lin -166+-111 | 0.87 h exp +122+-141 | 0.284 T14 lin -135+-119 | 0.284 T14 exp +132+-145
+  6-7.5 um: full lin 18358, exp 18703; cut less full(exp): | 0.87 h lin +963+-114 | 0.87 h exp -199+-168 | 0.284 T14 lin +890+-123 | 0.284 T14 exp -198+-171
+  7.5-9 um: full lin 17947, exp 18806; cut less full(exp): | 0.87 h lin +1325+-137 | 0.87 h exp +41+-235 | 0.284 T14 lin +1190+-144 | 0.284 T14 exp +575+-176
+  9-10 um: full lin 17721, exp 18630; cut less full(exp): | 0.87 h lin +1119+-230 | 0.87 h exp -38+-315 | 0.284 T14 lin +968+-250 | 0.284 T14 exp +96+-303
+  5-10 um: full lin 18344, exp 18677; cut less full(exp): | 0.87 h lin +682+-77 | 0.87 h exp +129+-105 | 0.284 T14 lin +621+-84 | 0.284 T14 exp +202+-102

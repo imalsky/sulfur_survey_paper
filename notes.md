@@ -2965,7 +2965,30 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     from 45 to 33 ppm; the orbit moves by 0.24 errors at most. A run three times longer is under way.
     Shift of the saved retrieval samples by reweighting, in old errors (O/H, C/O, S/O): WASP-80b -0.31, -0.66, -0.81; HAT-P-12b -0.08, +0.14, -0.48; HD 209458b -0.32, -0.14, -0.38; WASP-39b -0.59, +0.29, +0.55. The last two are
     rough (Pareto shape above 0.7), and WASP-107b has 4 effective samples, so no estimate. Best row's MIRI chi-square: 43.9 to 26.5, 27.8 to 14.1, 81.8 to 35.7 and 27.4 to 13.2, in part from the larger errors [E].
-  - Not established: width on HD 209458b and WASP-80b; cleaning on the other four visits; why MIRI at 5.0-5.5 um sits 260-450 ppm below NIRCam at 4.7-5.0 um on the three visits compared.
+  - Not established: width on HD 209458b and WASP-80b; cleaning on the other four visits. MIRI at 5.0-5.5 um sits 260-450 ppm below NIRCam at 4.7-5.0 um on the three visits compared: partly the counts of the next entry.
+- **MIRI counts that depend on brightness** [M, `records/reduction_checks/miri_count_rate/` (`measure.py`, `measure.log`, `mean_ramps.npz`) and `records/reduction_checks/unexplained_features/hd209458b_miri/`]. Two effects make a
+  transit read too shallow, most at the blue end. Both are measured on stars alone.
+  - *After a reset.* Each reading step holds counts beyond the star's own, falling over about 10 readings (1.6 s). They are added counts, not a gain change, and depend only on the charge the row held at the end of the
+    last integration: one curve per step fits four stars. HD 209458's counts fall 1.8 times as fast as the curves. In transit the added counts drop by less than the light. Early readings against late ones on the raw
+    ramps: WASP-107b -3.1 +- 0.3 % in depth, -1.0 +- 0.3 with the curves taken off; WASP-80b -1.5 +- 0.3 and 0.0 +- 0.3. On WASP-39b and HAT-P-12b it overshoots (+3.9 +- 1.7, +7.2 +- 2.5); a common factor of about 0.7 fits all four.
+    The pipeline's slope gives the first steps of a long ramp little weight, so the effect on our depths is half as large there (WASP-39b 47 ppm at 5.1 um against 87 with equal weights).
+  - *At a high count rate.* Thirteen exposures of nine CALSPEC stars, 1,200 to 56,000 DN per reading per row, response against rate with a zero point and a drift with date per 0.25 um band and one level per star:
+    1.40 +- 0.17 % lost at 20,000 (chi-square 177 for 256 bands). A power of the rate from 0.75 to 2.5 fits as well; A stars alone give 0.98 %. A separate fit with its own ramps and date law gives 1.24 +- 0.36 %.
+    HD 209458b's depth is then low by 180 +- 70 ppm at 5-6 um, 73 +- 60 at 6-7 and under 50 at 9-10; WASP-80b's by up to 80 at 5 um if the loss is linear and under 10 if it is quadratic; less on the others.
+    A first estimate from two pairs of stars was twice as large, because each pair was observed on different dates and MIRI's sensitivity drifts by about 1 % a year between 5 and 10 um.
+  - In the pixels of a bright star the centre loses 4-5 % at 5-5.5 um and its neighbours gain, as when charge pushes light outward. An aperture of 10 rows either side does not bring the lost 1-2 % back, so a wider
+    aperture is no remedy. What removes it is not known [I].
+  - *Test on HD 209458b*, whose size was not used above: its finished model with gas amounts, haze and mineral cloud free gives chi-square 93-103 for 91 bins as fitted, and 84-87 with the two measured corrections in and nothing
+    tuned. Left free, their size comes out at 1.0 +- 0.2 of the measured one. So the change of its MIRI depths with wavelength is explained.
+  - *What stays is an even shift*: MIRI 165 +- 20 ppm (1.1 %) below NIRCam F322W2 on HD 209458b, which the free offset takes up. Not an even loss with brightness (the stars give -0.3 +- 0.3 % per factor e in rate, and
+    +1.1 is needed). The visit ends 0.86 h after first contact, so its depth leans on what the fit holds fixed: baseline +-40 ppm, orbit +-25, all of the limb darkening 130. With the 40 % error of the corrections the shift is about two of its
+    errors [E]. HD 209458b's full transits on NIRCam cut the same way do not show it. Verdict: no further cause needed, none shown.
+  - Published practice (`records/reduction_checks/miri_settling/recipe_check/papers_miri_steps.csv`): most papers drop the first reading, a few the first four, five or twelve; none corrects either effect. Skipping every
+    reading that holds a reset signal needs about ten, and HD 209458b has seven.
+  - Verdict: not corrected; two errors shared by all bins of a visit (`extensive_methods.md` "Errors added to the fit's"). An outside review checked the code and the size, found the ramp weights and the gain by row missing, now in, and
+    would rather correct the depths.
+    HD 209458b's finished fit reweighted to the two errors [M, 3,081 rows computed again]: O/H -0.4, S/O -0.55 and the mineral -1.2 of the old widths, C/O unchanged, with 6 % of the effective rows left, so it fails the reweighting rule and
+    needs a new fit. With the depths corrected instead: O/H -0.8, S/O -0.75, mineral -2.0, from too few rows to trust [E].
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
   `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4
@@ -3959,7 +3982,16 @@ shown to be ours.
     amplifier pattern on HD 209458b. None found masks the edges or fits a jump there (keyword search of the papers on disk).
   - Effect of taking the jump out, by reweighting: GJ 3470b at most 0.51 sigma (S/O), HD 189733b at most 0.18 for 34 ppm (its own fitted -25 ppm: 0.31, too few rows). WASP-80b, half the jump: C/O -0.24 and S/O +0.31;
     all of it: C/O -0.3 and S/O +0.5, too few rows to trust. HD 209458b: not measurable before its run is finished.
+  - Looked at again, with an outside analysis of the same data [M, `records/reduction_checks/unexplained_features/nircam_blue/`]: with noise shared between bins in, WASP-107b +140 +- 42 and -154 +- 31 ppm against NRS1, WASP-39b
+    +216 +- 74 and -58 +- 48. WASP-80b's jump comes from its low blue bins (next entry): without them it is +2 +- 28, so it does not count as a third case. A fixed error of the amplifiers' levels would have to be 0.9 %. Star over
+    star, the step in counts is +0.08 +- 0.07 % between WASP-107b and HD 189733b and -0.33 +- 0.07 % between WASP-107b and HD 209458b, so a simple level error is too small, but the response is not the same for all stars.
   - Verdict: a caveat for these planets, no mask, no jump term and no change to the noise steps. The cause is not known.
+- **NIRCam F322W2: low bins at 2.45-2.58 um on WASP-80b** [M, `records/reduction_checks/unexplained_features/nircam_blue/`, and an outside analysis of the same residuals]. The first five bins sit 141 +- 35 ppm below the finished model
+  (chi-square falls by 16). In pure noise, five neighbouring bins anywhere do this in 0.2 % of cases, so chance is not a good explanation.
+  - WASP-107b's F322W2 shows the same against NIRISS in the same bins (-257 +- 64 ppm; -187 in the published spectra). GJ 3470b is unclear (-57 +- 33); HD 189733b (+6 +- 23) and HD 209458b (-18 +- 15) show nothing.
+  - Parts found: the fixed limb darkening makes 28 % of it, and our mask of noisy columns lowers the 2.89 um bin by 88 +- 39 ppm (12 of its 30 columns; no other visit moves by 1 sigma), but not the first five.
+  - Not the cause: starspots (3 % cover, 500 K cooler, give +12 ppm), sky, optimal against plain extraction (3 ppm), first or last reading, one gas of the model scaled.
+  - Open: whether the rest is the detector on faint stars or the model's water and methane there. It needs a second F322W2 visit of either planet. The bins stay in the fit.
 - **NIRSpec G395H: the depth depends on the part of the ramp used** [M, `records/reduction_checks/mode_and_detector_agreement/` (`nrs1_test_copy.py`, `nrs1_readings_and_aperture.log`, `ramp_halves_and_flux.log`)]. WASP-107b from raw data:
   - Groups 1-10 give depths 168 +- 14 ppm (0.8 %) deeper than groups 11-20; all 20 lie halfway. The size over 2.8-3.7 um is 76-217 ppm (errors 36-43) and does not differ from a constant (13.6 for 8).
     If the loss grows in step with the charge, the depth at low signal is about 170 ppm above ours [I].
@@ -3971,6 +4003,8 @@ shown to be ours.
     One line fits all four sets: early minus late = 1.2 % of the depth x (column flux / 1e5 electrons per integration) - 0.8 %, chi-square 42.9 for 40 (a constant 150.9 for 41, in step with the flux 80.0 for 41).
   - Which part of the ramp is right is not known. Adding the line (the depth at low signal) is ruled out on NRS2 by F444W of WASP-107b: the data want -0.03 +- 0.27 of it. On NRS1 F322W2 cannot tell:
     0.87 +- 0.27 alone, 0.05 +- 0.43 with NIRCam's amplifier steps in the fit.
+  - Optimal or plain extraction gives the same (156-159 and 102-104 ppm). On NRS1 the fall of the depth follows the fall of the count rate along the ramp (slope 1.04 +- 0.13); with NRS2 in, one line fails (chi-square 87 for 23), so a
+    loss that depends only on the count rate does not explain both detectors [M, `records/reduction_checks/unexplained_features/nirspec_ramp/`, and an outside check].
   - Kept: all groups, no correction. No paper found corrects this, and the one independent test that can tell favours the full ramp.
   - Effect if the line did hold on NRS1 (reweighting, `nrs1_flux_law_shifts.log`; a constant goes into the free offset): the 2.8 um end falls by up to 125 ppm against the rest. C/O, O/H and S/O move by at most
     0.46 sigma on HAT-P-26b, HAT-P-30b, NGTS-2b, TOI-1130b, WASP-15b and WASP-96b. HAT-P-1b is the exception: S/O -0.63 and O/H +0.39 sigma with half the line; with all of it about -0.9 and +0.5,
