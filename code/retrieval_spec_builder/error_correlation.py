@@ -1,9 +1,10 @@
 """The correlation of a case's bin errors, from the matrices of the driver's shared_noise.py.
 
 Bins i and j of one detector or order have the error covariance R_ij s_i s_j, with s the light-curve errors and R the
-driver's matrix. An error that extra_errors.py adds is each bin's own, so the correlation of the total errors S is
-R_ij s_i s_j / (S_i S_j) off the diagonal. Two detectors, orders or visits share nothing (extensive_methods.md "Noise
-shared between wavelength bins").
+driver's matrix. Of the errors that extra_errors.py adds, those of its shared file, e, move all bins of a MIRI visit
+together and the others are each bin's own, so the correlation of the total errors S is (R_ij s_i s_j + e_i e_j) /
+(S_i S_j) off the diagonal, summed over the e. Two detectors, orders or visits share nothing (extensive_methods.md
+"Noise shared between wavelength bins").
 """
 
 import io
@@ -11,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 from numpy.typing import NDArray
-from planets import Source, fit_suffix
+from planets import SHARED_ERROR, Source, fit_suffix
 
 FloatArray = NDArray[np.float64]
 # group, centre, lower edge, upper edge, depth error, correlation
@@ -46,7 +47,7 @@ def product_correlation(src: Source, reduced: Path, n_bins: int) -> FloatArray:
     Raises
     ------
     NoMatrixError
-        The matrix is missing or was measured for another version of the spectrum.
+        The matrix or a MIRI visit's shared errors are missing, or belong to another version of the spectrum.
     """
     if src[0] != "inhouse":
         return np.eye(n_bins)
@@ -62,6 +63,15 @@ def product_correlation(src: Source, reduced: Path, n_bins: int) -> FloatArray:
         raise NoMatrixError(f"{path} belongs to another version of {spectrum.name}: run shared_noise.py again")
     own_share = ours[:, 5:].sum(axis=1) / fitted[:, 5:].sum(axis=1)  # s / S, from the lower and upper errors
     correlation = table[:, columns:] * np.outer(own_share, own_share)
+    if stem.startswith("MIRI_LRS"):
+        path = spectrum.with_name(f"{stem}_R100{SHARED_ERROR}.csv")
+        if not path.exists():
+            raise NoMatrixError(f"{path} is missing: run the driver's extra_errors.py for {target}")
+        shared = np.loadtxt(path, delimiter=",", skiprows=1, ndmin=2)
+        if not np.array_equal(shared[:, :columns], fitted):  # the two files repeat the total errors
+            raise NoMatrixError(f"{path} belongs to another version of {total.name}: run extra_errors.py again")
+        share = shared[:, columns:] / (0.5 * fitted[:, 5:].sum(axis=1))[:, None]  # e / S
+        correlation += share @ share.T
     np.fill_diagonal(correlation, 1.0)
     order = np.argsort(ours[:, 1])  # as build_survey.load
     return correlation[np.ix_(order, order)]

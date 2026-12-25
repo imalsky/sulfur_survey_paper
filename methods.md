@@ -180,8 +180,9 @@ The size of the errors is fitted for each light curve, and the atmospheric fit i
 - **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as the finished fits do, makes slopes look too certain. Every new retrieval will
   use a published error matrix that describes the sharing (Holmberg & Madhusudhan 2023), measured from what is left of each light curve after its fit.
   On NIRCam, 3 to 16 % of the noise is common to all bins of a detector, and neighbouring bins share up to 30 % more. Elsewhere at most 3 % is common to all bins [M].
-- **[Two added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, and the uncertainty of the
-  sky correction on MIRI.
+- **[Three added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, the uncertainty of the
+  sky correction on MIRI, and MIRI counts that do not follow a star's light exactly. The last makes transits look slightly too shallow at the blue end of MIRI, most on the
+  brightest star. We measured it on stars alone, by one rule for all five planets. We do not correct the depths: the fit may shift the MIRI spectrum by this known shape.
 
 ### Accepting a spectrum
 

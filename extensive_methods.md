@@ -1359,7 +1359,8 @@ The entries below are changes that were tested or proposed. Each says whether it
   ppm/um (F444W), against 12 and 18 quoted [M], the slow-drift part uncertain by about 2 [E]. The finished posterior reweighted to that error matrix moves C/O by
   +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. That matrix added a drift and a 20 ppm term of our own.
   - Decided for the new fits: the published matrix (Holmberg & Madhusudhan 2023, section 6.3), one rule for every planet and detector. Bins i and j get C_ij = R_ij s_i s_j, with s the quoted errors and R the correlation of the
-    light-curve residuals, smoothed as a + b exp(-|i-j|/L) with 1 on the diagonal. There is no matrix between detectors, orders or visits. Errors added to the fit's go on the diagonal only. `shared_noise.py`
+    light-curve residuals, smoothed as a + b exp(-|i-j|/L) with 1 on the diagonal. There is no matrix between detectors, orders or visits. Errors added to the fit's go on the diagonal only, except the two that all bins of a MIRI visit share
+    ("Errors added to the fit's"). `shared_noise.py`
     measures R, run by hand on each visit once its comparison is done, and the spec builder writes the whole case's matrix beside its spectra. On MIRI the residuals are those left after the Gaussian process; the process's noise stays in each bin's own error and is hardly shared
     between bins. In a test on known answers the error over the quoted error falls from 1.19 to 1.08 on the ten planets
     with NIRCam or SOSS and stays 0.99 on NIRSpec. It moves the finished fits by at most 0.45 sigma (WASP-80b S/O). The earlier runs lack it.
@@ -1420,9 +1421,9 @@ The entries below are changes that were tested or proposed. Each says whether it
 
 ### Errors added to the fit's
 
-Two errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
+Errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
 `<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
-a planet that lacks it. Decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
+a planet that lacks it. The NIRCam and the MIRI sky error came first; the MIRI count error is not yet in a run file. Decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
 both where they apply, with the spectra of the full rerun. Of the earlier runs, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
@@ -1435,6 +1436,18 @@ both where they apply, with the spectra of the full rerun. Of the earlier runs, 
   - Limits: this error is mostly shared between bins but is treated as independent, so WASP-39b's MIRI slope error is about 13 % too
     small [E]. A few percent of the side regions' level is star light, so the correction is too large by that share of itself, inside its
     error. How the excess settles under a bright star is not measured. About 24 short background exposures in the archive are not used.
+
+- **MIRI counts that depend on brightness** (`notes.md` "MIRI counts that depend on brightness"). A row's counts do not follow its light exactly, for two reasons, so a transit reads too shallow by an amount that changes
+  with wavelength. Both sizes come from starlight alone, never from a transit, and one rule holds for every visit:
+  - *After a reset*, the charge a row held at the end of the last integration, D, adds E_j(D) DN to reading step j. A depth d then changes by -d sum(c_j E_j (1 - dlnE_j/dlnD)) / R, with R the row's rate and c_j the weight of
+    step j in the fitted slope (stcal's |reading - middle|^10). E_j is one curve per step, measured outside transit on WASP-107b, WASP-80b, WASP-39b and HAT-P-12b.
+  - *At a high count rate* a row loses 1.3 % of its counts per 20,000 DN per reading, so d changes by -d k R with k = 6.5e-7, the mean of two separate fits (7.0e-7 and 6.2e-7) to 13 exposures of nine calibration stars.
+  - Neither is corrected. For each visit the two changes, s and r over its bins, enter the error matrix at full size as s s^T + r r^T: two shifts that all bins share, each of unknown strength with its measured size as one sigma.
+    `extra_errors.py` writes them to `<mode>_<DET>_R100_shared_err.csv`, and the spec builder adds them off the diagonal too.
+  - Size at 5.1, 7.4 and 9.9 um, ppm [M]: after a reset HD 209458b 51, 38, -16; WASP-80b 105, 76, -61; WASP-107b 65, 52, -37; WASP-39b 47, 9, -42; HAT-P-12b 30, 23, -21. Count rate HD 209458b 222, 68, 19; WASP-80b 74, 24, 7;
+    WASP-107b 39, 13, 3; at most 9 on the other two.
+  - Why not corrected: the loss at a high rate is known to about 40 % and its form is open (a power of the rate between 0.75 and 2.5 fits as well), and no paper makes either correction, so the spectra stay comparable to published
+    ones. With the terms in, each fit sets the strength from its own data. An outside review would rather correct the depths and add the calibration's error; the shift that makes is given beside each fit.
 
 ### Building the fit input
 
@@ -2453,6 +2466,7 @@ rows (dispersion) and `ywindow` is in detector rows, `xwindow` in detector colum
 | 5 | Trace position and width terms | `trace_terms`: linear in each, normal priors of width `TRACE_TERM_SD`. Before: none | K; Triantafillides et al. 2026 Sec. 3.8.1; 9 of 14 papers. Step +0.2, 7, -16 |
 | 5 | Fitter, error term, ramp, orbit | as G395H ("Survey reductions"); K: NUTS with starry (dropped from Eureka! 1.4, `s5_fit.py`) and free limb darkening (possible in 1.4; the survey fixes it by the rule in "Light curves") | L |
 | 5 | Orbit of a partial transit | `fixed_orbit = true` per target: a/R* and inclination held at the planet's shared orbit from its other visits ("Orbit"), mid-transit at the `targets.toml` value (mid-transit `t0_bjd` plus whole periods, or `t0_start_bjd`) in the white-light fit too; Rp/R*, baseline, ramp and error term fitted as usual. Rp/R* is 'white_free' in that white-light fit, free as before: Eureka! 1.4 runs a white-light fit only when a parameter is 'white_free' or 'white_fixed' (`s5_fit.py`, `meta.whitep`), and with the orbit fixed none was. `white_fit.py` then needs one contact inside the data, and `manifest.py` takes the visit as a partial transit. Only HD 209458b 2667/51: a/R* 8.838 and i 86.74 deg, from its two NIRCam visits; mid-transit from our own two full NIRCam transits of the planet (weighted mean, +94.1 +- 1.5 s after the stale catalogue ephemeris; predicted 2460140.48362 BJD_TDB) | L (`methods.md` "Data"; the mid-transit source decided by the maintainer: measured on the same instrument era, against a stale catalogue); published practice in "A visit without a complete transit": Chubb et al. 2026 fix the orbit too, at a/R* 8.78 and mid-transit 2460140.48408 with no source named |
+| 5 | Errors added after the fits (`extra_errors.py`) | the sky correction's error; two errors shared by all bins, for counts left after a reset (`AFTER_RESET_CURVES`) and lost at a high count rate (`COUNT_RATE_LOSS` 6.5e-7). Before the last two: the sky error alone | T: `records/reduction_checks/miri_count_rate/`; "Errors added to the fit's" |
 
 #### NIRISS SOSS (SUBSTRIP256: orders 1 and 2; SUBSTRIP96: order 1)
 

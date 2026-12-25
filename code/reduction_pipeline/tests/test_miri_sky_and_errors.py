@@ -3,11 +3,13 @@
 from types import SimpleNamespace
 
 import extra_errors
+import h5py
 import miri_sky
 import numpy as np
 import pandas as pd
 import pytest
 import xarray as xr
+from astropy.io import fits
 from eureka.S3_data_reduction import background
 
 ROWS, COLUMNS = np.arange(392, 372, -1), np.arange(11, 60)
@@ -134,3 +136,48 @@ def test_the_miri_error_is_the_depth_change_of_the_blanks_scatter_and_of_the_sca
     error = extra_errors.miri_error(np.full(2, depth), in_bin, spec, maps)
     leftover = 11 * 0.01 * sky / star  # the sky left in the spectrum, over the star
     assert error == pytest.approx(depth * leftover * np.hypot(0.2, 0.15), rel=1e-6)
+
+
+def fitted_slope(light, n_groups, left_over, loss):
+    """Return the rate that a ramp fit with the readings' weights gives for a row of `light` DN per reading."""
+    curves = extra_errors.AFTER_RESET_CURVES
+    x = np.log(light * (n_groups - 2) / extra_errors.AFTER_RESET_CHARGE)
+    steps = np.full(n_groups - 3, light * (1 - loss * light))  # between the readings of the slope
+    n = min(steps.size, len(curves))
+    steps[:n] += [left_over * np.exp(np.polyval(c, x)) for c in curves[:n]]
+    reading = np.arange(n_groups - 2)
+    distance = np.abs(reading - reading.mean())
+    return np.polyfit(reading, np.r_[0.0, np.cumsum(steps)], 1, w=distance**5)[0]  # polyfit squares its weights
+
+
+@pytest.mark.parametrize(
+    ("rate", "n_groups", "sign"), [(24000.0, 7, 1), (3900.0, 29, 1), (690.0, 100, 1), (60.0, 100, -1)]
+)
+def test_the_shared_miri_errors_are_the_depth_changes_of_a_simulated_transit(rate, n_groups, sign):
+    """Ramps with counts left over from the integration before, and with counts lost at a high rate, give these."""
+    depth = 1e-5  # small, for the formula is the limit of a shallow transit
+
+    def change(left_over, loss):
+        in_transit = fitted_slope(rate * (1 - depth), n_groups, left_over, loss)
+        return 1 - in_transit / fitted_slope(rate, n_groups, left_over, loss) - depth
+
+    after_reset, count_rate = extra_errors.miri_shared_errors(np.array([depth]), np.array([rate]), n_groups)
+    assert np.sign(after_reset[0]) == sign
+    assert change(1.0, 0.0) == pytest.approx(-after_reset[0], rel=0.03)
+    assert change(0.0, extra_errors.COUNT_RATE_LOSS) == pytest.approx(-count_rate[0], rel=0.03)
+
+
+def test_the_count_rate_is_that_of_the_ramp(tmp_path):
+    """Stage 3 holds the electrons of a rate over the readings and the reset; a bin's rate is the mean of its rows."""
+    n_groups, rate, rows = 40, np.array([2800.0, 2600.0, 2000.0, 1000.0]), np.array([380, 379, 378, 377])
+    gain = np.ones((1024, 1032))
+    gain[528 + rows, 36] = [3.9, 4.0, 4.2, 4.6]  # electrons per DN, under the trace
+    fits.writeto(tmp_path / "gain.fits", gain)
+    with h5py.File(tmp_path / "S3_x_SpecData.h5", "w") as f:
+        f["optspec"] = np.tile(rate * gain[528 + rows, 36] * (n_groups + 1), (5, 1))
+        f["time"] = 59938.0 + 0.15904 * (n_groups + 1) * np.arange(5) / 86400
+        f["x"], f["y"], f["centroid_y"] = rows, COLUMNS, np.full(5, 25.2)
+        f.attrs["gainfile"] = str(tmp_path / "gain.fits")
+    got, readings = extra_errors.read_count_rate(tmp_path, np.array([[1, 1, 0, 0], [0, 0, 1, 1]], bool))
+    assert readings == n_groups
+    assert got == pytest.approx([2700.0, 1500.0])

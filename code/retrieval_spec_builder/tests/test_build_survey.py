@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import build_survey as b
+import error_correlation
 import numpy as np
 import planets
 import pytest
@@ -358,6 +359,42 @@ def test_the_matrix_of_the_kept_bins_is_fitted_and_that_of_another_reduction_is_
     with np.load(repo / "data/survey/planet/bin_correlation.npz") as f:
         assert f["group"].tolist() == ["G395M"] * 2 + ["MIRI"] * 2
         assert np.allclose(f["correlation"][:2, :2], [[1.0, 0.4], [0.4, 1.0]])
+
+
+def test_the_shared_errors_of_a_miri_visit_correlate_its_bins(tmp_path: Path) -> None:
+    """The builder gives the covariance of the light curves' and the shared errors and refuses files of two versions."""
+    source, edges = ("inhouse", "Planet_MIRI_LRS/MIRI_LRS_MIRIMAGE"), np.array([5.0, 5.25, 5.5, 5.75])
+    folder = tmp_path / "Planet_MIRI_LRS/spectrum"
+    folder.mkdir(parents=True)
+    stem, header = "MIRI_LRS_MIRIMAGE_R100", ",wave,wave_low,wave_hig,rp/rs,rp/rs_err_low,rp/rs_err_hih"
+    centre, rp = 0.5 * (edges[:-1] + edges[1:]), np.full(3, 0.1)
+    bins = np.stack([np.arange(3), centre, edges[:-1], edges[1:], rp], axis=1)
+    low, high, own = 2.9e-4, 3.1e-4, 1.5e-4  # errors of Rp/R*
+    together = np.array([[4e-4, 2e-4, -1e-4], [2.5e-4, 1.5e-4, 0.5e-4]])
+
+    def write(ending: str, shared: b.FloatArray, extra: b.FloatArray) -> b.FloatArray:
+        added = own**2 + np.sum(shared**2, axis=0)
+        table = np.column_stack([bins, np.sqrt(low**2 + added), np.sqrt(high**2 + added), extra.T])
+        more = "".join(f",e{k}" for k in range(len(extra)))
+        np.savetxt(folder / f"{stem}{ending}.csv", table, "%r", ",", header=header + more, comments="")
+        return table[:, 5:7].mean(axis=1)
+
+    none = np.empty((0, 3))
+    spectrum = folder / f"{stem}.csv"
+    np.savetxt(spectrum, np.column_stack([bins, [low] * 3, [high] * 3]), "%r", ",", header=header, comments="")
+    write_correlation(spectrum, 0.1)
+    total = write("_total_err", together, none)
+    with pytest.raises(error_correlation.NoMatrixError, match=r"extra_errors\.py"):
+        error_correlation.product_correlation(source, tmp_path, 3)
+    write("_shared_err", together, together)
+    covariance = np.full((3, 3), 0.1 * 3e-4**2) + together.T @ together
+    np.fill_diagonal(covariance, total**2)
+    got = error_correlation.product_correlation(source, tmp_path, 3)
+    assert np.allclose(got, covariance / np.outer(total, total), rtol=0, atol=1e-9)
+    assert np.linalg.eigvalsh(got).min() > 0
+    write("_total_err", np.zeros((2, 3)), none)  # total errors from before the shared ones
+    with pytest.raises(error_correlation.NoMatrixError, match="another version"):
+        error_correlation.product_correlation(source, tmp_path, 3)
 
 
 def test_the_checks_required_of_a_comparison_are_the_checks_the_driver_makes() -> None:
