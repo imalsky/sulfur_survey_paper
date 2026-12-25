@@ -1931,7 +1931,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - Each planet's Kzz and S/O are reported beside the share of the prior its chemistry rejected, by fifth of the Kzz, S/O, metallicity and C/O priors
   (the certificate's `prior_batch` block, from the run's first batch). A deficit of posterior weight at low Kzz, where that share is largest, is not
   read as a measurement.
-- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; started 2026-12-24; WASP-96b, TOI-1130b, WASP-15b and HD 189733b finished, the other 11 running at 05:16 PT on 2026-12-25). A run that reaches its time limit before
+- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; started 2026-12-24; nine finished and six running at 09:47 PT on 2026-12-25, `notes.md` "Current state"). A run that reaches its time limit before
   3000 effective samples is resumed from its checkpoint automatically, at most twice (decided); HAT-P-12b and WASP-107b are not covered, and a run that crashes or fails its end check
   is looked into first (vulcan-retrieval `notes.md` "HPC (NAS GH200) and daw"). There are no injection
   runs, no S/O classes and no separate pilots (decided by the maintainer).

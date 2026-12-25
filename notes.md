@@ -38,8 +38,9 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   errors".
 - Retrieval: all 15 run files are on the spectra of the full rerun (vulcan-retrieval `adfe894`, `0a8a4ff`, `9da86e1`, `79bfa4f`). The 15 new fits started on the NAS on 2026-12-24, 13:17 PT, one job per planet: HAT-P-12b
   and WASP-107b on `gpu_long` (72 h, so to about 13:20 on Dec 27), the other 13 on `gpu_normal` (24 h, to about 13:20 on Dec 25). The GPU solver test passed first, and so did one-batch tests of the five largest models
-  (the MIRI planets); the other ten planets had no test of their own. WASP-96b, TOI-1130b, WASP-15b and HD 189733b have finished and passed the end check (values: vulcan-retrieval notes "Survey: the fits on the full-rerun spectra");
-  the other 11 were running at 05:16 PT on 2026-12-25. Every other finished or corrected posterior
+  (the MIRI planets); the other ten planets had no test of their own. WASP-96b, TOI-1130b, WASP-15b, HD 189733b, NGTS-2b, WASP-166b, HAT-P-1b, WASP-80b and HAT-P-26b have finished and passed the end check (values, provisional until all 15 are in: vulcan-retrieval notes "Survey: the fits on the full-rerun spectra").
+  At 09:47 PT on 2026-12-25 six were left: HD 209458b and WASP-39b, restarted automatically at 09:31 and 09:47 after their time limits, HD 209458b from its 1426 effective samples; HAT-P-30b, at its limit
+  too, its restart due about 11:00; GJ 3470b; and HAT-P-12b and WASP-107b. Every other finished or corrected posterior
   is from our spectra before it (`649e0d2`). Earlier, on interim
   specs of published spectra, the HD 189733b fit finished; the WASP-39b fit stopped unfinished and
   failed its cold check. On that saved WASP-39b posterior the full-batch cold check passes its shift limit and
