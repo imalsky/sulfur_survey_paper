@@ -1345,7 +1345,7 @@ The entries below are changes that were tested or proposed. Each says whether it
   states explains it; free limb darkening in every bin removes it. It returns to the fit only with a shown cause. NRS1 of the same visit is
   used. Record: `notes.md` "WASP-107b G395H slope trace". Open.
 - **WASP-107b NIRISS SOSS (1201/8).** Decided by the maintainer: reduced with the other visits, since it helps to set the planet's one orbit, and not fitted. It is the one
-  whole spectrum left out because the model cannot fit it. The builder leaves it out, and the run file is rebuilt without it; its fit has been running since 2026-12-24.
+  whole spectrum left out because the model cannot fit it. The builder leaves it out, and the run file is rebuilt without it; its fit was launched on 2026-12-24.
   - No model tried without a star term fits it: at best chi-square 265 for 80 bins from 26 random starts, and 182 on the published spectrum (Krishnamurthy et al. 2026) [M]. It
     fits (89-93 for 86 bins) only with three changes together: free limb darkening, the brightening at third contact masked, and about 5 % of the star at another temperature [M]. So the
     star is the likely cause, not proven, and the survey uses no spot term.
@@ -1931,7 +1931,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - Each planet's Kzz and S/O are reported beside the share of the prior its chemistry rejected, by fifth of the Kzz, S/O, metallicity and C/O priors
   (the certificate's `prior_batch` block, from the run's first batch). A deficit of posterior weight at low Kzz, where that share is largest, is not
   read as a measurement.
-- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; started 2026-12-24; nine finished and six running at 09:47 PT on 2026-12-25, `notes.md` "Current state"). A run that reaches its time limit before
+- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; launched 2026-12-24, results provisional until all are in; current status: vulcan-retrieval `notes.md` "Current state"). A run that reaches its time limit before
   3000 effective samples is resumed from its checkpoint automatically, at most twice (decided); HAT-P-12b and WASP-107b are not covered, and a run that crashes or fails its end check
   is looked into first (vulcan-retrieval `notes.md` "HPC (NAS GH200) and daw"). There are no injection
   runs, no S/O classes and no separate pilots (decided by the maintainer).
