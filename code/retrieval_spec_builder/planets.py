@@ -41,6 +41,14 @@ def _g395h(visit: str) -> tuple[Triple, Triple]:
     return (("NRS1", visit, "G395H_NRS1"), ("NRS2", visit, "G395H_NRS2"))
 
 
+def _repeat(planet: str, n: int, visit: str) -> list[Product]:
+    """Return the two G395H detectors of visit n of a planet seen more than once: each has its own offset and file."""
+    return [
+        (f"{det}_v{n}", visit, f"G395H_{det}_v{n}_R100.csv", ("inhouse", f"{planet}_visit{n}/G395H_{det}"))
+        for det in ("NRS1", "NRS2")
+    ]
+
+
 def _nircam(planet: str, band: str, visit: str) -> list[Product]:
     """Return the in-house product of one NIRCam grism visit (target <Planet>_<filter>, long-wave detector)."""
     return _ih(f"{planet}_{band}", (band, visit, f"{band}_NRCALONG"))
@@ -119,5 +127,11 @@ PLANETS: list[dict[str, Any]] = [
        mie=(MGSIO3, "silicate clouds detected (Dyrek et al. 2024): MgSiO3, the default")),
     _p("gj3470b", "gj3470b_all", "GJ 3470b", "GJ 3470 b", "GJ 3470",
        [*_nircam("GJ3470b", "F322W2", "F322W2_1185_16"), *_nircam("GJ3470b", "F444W", "F444W_1185_17")]),
+    # Added on 26 Dec 2026 (extensive_methods.md "Extension of the sample, fixed before its fits")
+    _p("tres4b", "tres4b_all", "TrES-4b", "TrES-4 b", "TrES-4", _ih("TrES-4b", *_g395h("G395H_3838_1"))),
+    _p("hatp11b", "hatp11b_all", "HAT-P-11b", "HAT-P-11 b", "HAT-P-11",
+       [*_repeat("HAT-P-11b", 1, "G395H_4105_2"), *_repeat("HAT-P-11b", 2, "G395H_4105_1")]),
+    _p("ltt9779b", "ltt9779b_all", "LTT 9779b", "LTT 9779 b", "LTT 9779",
+       [*_soss("LTT9779b", "SOSS_1201_2", 2), *_ih("LTT9779b", *_g395h("G395H_3231_1"))]),
 ]
 # fmt: on
