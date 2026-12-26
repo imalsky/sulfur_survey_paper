@@ -2990,7 +2990,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     reading that holds a reset signal needs about ten, and HD 209458b has seven.
   - Verdict: not corrected; two errors shared by all bins of a visit (`extensive_methods.md` "Errors added to the fit's"). An outside review checked the code and the size, found the ramp weights and the gain by row missing, now in, and
     would rather correct the depths.
-    HD 209458b's finished fit reweighted to the two errors [M, 3,081 rows computed again]: O/H -0.4, S/O -0.55 and the mineral -1.2 of the old widths, C/O unchanged, with 6 % of the effective rows left, so it fails the reweighting rule.
+    HD 209458b's finished fit reweighted to the two errors [M, 3,081 rows computed again; `records/retrieval_method_checks/reweighting/` (`scripts/miri_shared.py`, `results/miri_shared_<case>.log`)]: O/H -0.4, S/O -0.55 and the mineral -1.2 of the old widths, C/O unchanged, with 91 of 1,492 effective rows left (6 %), so it fails the reweighting rule.
     WASP-80b's keeps 29 of 1,222 and fails too. Both are being fitted again (vulcan-retrieval notes "Survey: the fits on the full-rerun spectra"). For HD 209458b with the depths corrected instead: O/H -0.8, S/O -0.75, mineral -2.0, from too few rows to trust [E].
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
