@@ -1978,7 +1978,9 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`. Tests and num
 - **Source of the method.** Tsai et al. 2023 quote "2.7 sigma detection with NIRSpec PRISM and 4.8 sigma with G395H" for WASP-39b. The two numbers are from Rustamkulov et al. 2023
   (arXiv:2211.10487) and Alderson et al. 2023 (arXiv:2211.10488). Both add SO2 at one mixing ratio to equilibrium models, leave the gas out of the spectrum, sample again and compare the
   evidences.
-- **Two fits.** The same nested sampling (nautilus, 1000 live points, at least 1000 effective samples, exploration samples discarded) with log10 SO2 uniform from -12 to -2, and with
+- **Two chemistries (decided by the maintainer).** Every planet gets the test with equilibrium gases and again with free gases, and both numbers are quoted. Reason: on WASP-166b the quick estimate
+  is 3.0 sigma with the first and 1.2 with the second, so one number would hide what the chemistry assumes.
+- **Two fits.** For each chemistry, the same nested sampling (nautilus, 1000 live points, at least 1000 effective samples, exploration samples discarded) with log10 SO2 uniform from -12 to -2, and with
   no SO2. The top of that prior is about all the sulfur of a gas at 300 x solar. A wider prior lowers ln B by the log of the added width, so the range was set before any result.
 - **ln B to sigma.** B = -1 / (e p ln p) (Sellke et al. 2001; Trotta 2008), with p the two-sided p-value of that sigma. `sigma_from_ln_b` gives the values printed in both papers. If the
   fit without SO2 has the larger evidence, no sigma is given.
@@ -1987,7 +1989,9 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`. Tests and num
 - **Model** (`atmosphere.py`). petitRADTRANS 3.4 with the main fit's k-tables and CIA, 80 layers from 1e-8 to 10 bar (bins within 5 ppm of 160 layers [M]). Guillot profile, power-law
   cloud and Mie cloud as in the main fit. H2O, CO, CO2, CH4, NH3, HCN, H2S, C2H2 and OCS come from a table of equilibrium abundances made with VULCAN 3's equilibrium solver
   (`chemistry_table.py`): 0.1-316 x solar, C/O 0.025-1.2, 200-3000 K. S/O and Kzz are not in the model.
-- **What differs from the main fit.** No photochemistry and no mixing. On a planet whose CH4 or NH3 is set by mixing (the warm Neptunes), the equilibrium gases may fit badly, and
+- **The free-gas model.** H2O, CO, CO2, CH4, NH3, HCN and H2S each at one amount (log10 -12 to -0.5, as in "Does a simpler model agree?" above), one temperature (220-2980 K, the limits of the
+  opacity tables), and H2 and He in solar proportion for the rest. SO2, cloud, radius, mass, offsets, bins and errors as in the equilibrium fit.
+- **What differs from the main fit.** No photochemistry and no mixing. With equilibrium gases, on a planet whose CH4 or NH3 is set by mixing (the warm Neptunes), the equilibrium gases may fit badly, and
   a bad fit makes the sigma less trustworthy. So each sigma is given beside the best chi-square of both fits and the number of bins.
 - **When it runs.** The user timer `so2-significance` starts `run_survey.py` every 15 minutes. It starts once the retrievals of all 15 planets are finished and their end checks gave no warning.
   A retrieval counts only if its bins, errors and correlations are the ones its run files hold now, so changed errors hold everything until the new fit is in. It

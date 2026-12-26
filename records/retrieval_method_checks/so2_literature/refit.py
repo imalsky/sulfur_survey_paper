@@ -3,9 +3,9 @@
     python refit.py free|equilibrium RUN_FOLDER START_FOLDER [--t-max K]
 
 RUN_FOLDER is a run folder as ``code/so2_significance/gas_removal.py`` reads it, so the likelihood and the atmosphere
-are the ones of the SO2 significance. ``free`` replaces its equilibrium gases and temperature profile with one mixing
-ratio a gas and one temperature. START_FOLDER is the planet's finished retrieval; the fits start from its samples. The
-ln B is a Laplace estimate: half the chi-square change plus ln(sqrt(2 pi) width / prior range) of log10 SO2.
+are the ones of the SO2 significance. START_FOLDER is the planet's finished retrieval; the fits start from its
+samples. The ln B is a Laplace estimate: half the chi-square change plus ln(sqrt(2 pi) width / prior range) of log10
+SO2.
 """
 
 import argparse
@@ -19,32 +19,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "code/so2_significa
 from gas_removal import Case, sigma_from_ln_b  # noqa: E402  (needs the path above)
 
 GASES = {"H2O": -1.8, "CO2": -3.5, "CO": -2.5, "CH4": -5.0, "H2S": -3.5, "NH3": -5.5, "HCN": -7.0}  # start, log10
-H2_FRACTION = 0.8547  # of the gas left over, the rest is He (solar)
 FROM_RUN = {"t_irr": "Tirr", "t_int": "Tint", "log_kappa": "log10kappa", "log_gamma": "log10gamma", "ln_r": "lnR0"}
 FROM_RUN |= {"log_cloud": "log10kappa_cloud", "cloud_slope": "cloud_alpha"}
-EQUILIBRIUM_ONLY = ("log_z", "c_to_o", "t_irr", "t_int", "log_kappa", "log_gamma")
+MIE_FROM_RUN = {"log_mie": "log10X_mie", "log_r_mie": "log10r_mie"}
 N_STARTS = 3
 
 
-def free_depth(case: Case, p: dict[str, float]) -> np.ndarray | None:
-    """Return the binned depths of an isothermal atmosphere with one mixing ratio a gas."""
-    c, model = case.config, case.model
-    vmr = {g: 10.0 ** p[g] for g in GASES} | {"SO2": 10.0 ** p.get("log_so2", -np.inf)}
-    heavy = sum(vmr.values())
-    if heavy > 0.9:
-        return None
-    vmr |= {"H2": H2_FRACTION * (1 - heavy), "He": (1 - H2_FRACTION) * (1 - heavy)}
-    mu = sum(x * model.molar_mass[g] for g, x in vmr.items())
-    layers = np.ones(model.p_bar.size)
-    gases = {g: vmr.get(g, 0.0) * layers for g in {*vmr, *model.gases}}
-    gravity = c["tp_gravity_cgs"] * p["mass"] * np.exp(-2 * p["ln_r"])
-    cloud = (p["log_cloud"], p["cloud_slope"])
-    return model.depth(
-        (p["T"] * layers, gases, mu * layers), c["rp_cm"] * np.exp(p["ln_r"]), gravity, c["rstar_cm"], cloud
-    )
-
-
-def fit(case: Case, box: dict, start: dict[str, float], free: bool) -> tuple[float, dict[str, float], np.ndarray]:
+def fit(case: Case, box: dict, start: dict[str, float]) -> tuple[float, dict[str, float], np.ndarray]:
     """Return the chi-square, the parameters and their covariance (of the unit box) at the best fit from ``start``."""
     names = list(box)
     lo, hi = np.array(list(box.values())).T
@@ -53,7 +34,7 @@ def fit(case: Case, box: dict, start: dict[str, float], free: bool) -> tuple[flo
 
     def residuals(u: np.ndarray) -> np.ndarray:
         p = dict(zip(names, lo + (hi - lo) * u, strict=True))
-        depth = free_depth(case, p) if free else case.depth(p)
+        depth = case.depth(p)
         if depth is None:
             return np.full(like.y.size + 1, 50.0)
         r = like.whiten @ (like.y - depth)
@@ -73,7 +54,8 @@ def start_point(case: Case, posterior: Path, seed: int) -> dict[str, float]:
         i = np.argmax(f["log_l"]) if seed == 0 else rng.choice(weight.size, p=weight / weight.sum())
         row = dict(zip(f["param_names"].tolist(), f["theta"][i], strict=True))
     c = case.config
-    p = {k: row[v] for k, v in FROM_RUN.items()} | {"mass": np.exp(row["lnM"]), "T": 0.7 * row["Tirr"] / 2**0.5}
+    names = FROM_RUN | (MIE_FROM_RUN if c["mie_species"] else {})
+    p = {k: row[v] for k, v in names.items()} | {"mass": np.exp(row["lnM"]), "t": 0.7 * row["Tirr"] / 2**0.5}
     p["log_z"] = np.log10(c["baseline_metallicity_solar"]) + row["lnZ"] / np.log(10)
     p["c_to_o"] = 0.025 * np.exp(row["c_o"] - c["prior_c_o"][0])
     return p | {g: v + (rng.normal(0, 0.5) if seed else 0) for g, v in GASES.items()}
@@ -87,26 +69,25 @@ def main() -> None:
     a.add_argument("start", type=Path)
     a.add_argument("--t-max", type=float, default=2000.0)
     a = a.parse_args()
-    case, free = Case(a.run), a.chemistry == "free"
+    case = Case(a.run, a.chemistry)
     prior = case.prior(with_so2=True)
     box = {
         k: d.ppf([1e-4, 1 - 1e-4]) if k == "mass" else d.support() for k, d in zip(prior.keys, prior.dists, strict=True)
     }
-    if free:
-        box = {k: v for k, v in box.items() if k not in EQUILIBRIUM_ONLY} | {"T": (200.0, a.t_max)}
-        box |= dict.fromkeys(GASES, (-12.0, -0.5))
+    if a.chemistry == "free":
+        box["t"] = (box["t"][0], a.t_max)
     without = {k: v for k, v in box.items() if k != "log_so2"}
     found = {"with": [], "without": []}
     for seed in range(N_STARTS):
         s = start_point(case, a.start / "nautilus_posterior.npz", seed)
-        first = fit(case, without, s, free)
+        first = fit(case, without, s)
         pair = [
-            fit(case, box, p, free)
+            fit(case, box, p)
             for p in (first[1] | {"log_so2": -4.8}, s | {"log_so2": -4.3}, first[1] | {"log_so2": -11.0})
         ]
         best = min(pair, key=lambda f: f[0])
         found["with"].append(best)
-        found["without"].append(min(first, fit(case, without, best[1], free), key=lambda f: f[0]))
+        found["without"].append(min(first, fit(case, without, best[1]), key=lambda f: f[0]))
     best, none = (min(v, key=lambda f: f[0]) for v in found.values())
     change, j, span = none[0] - best[0], list(box).index("log_so2"), np.ptp(box["log_so2"])
     width = min(best[2][j, j] ** 0.5, 12**-0.5) * span

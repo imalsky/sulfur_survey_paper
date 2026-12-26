@@ -1,8 +1,9 @@
-"""Transit depth of an equilibrium atmosphere with an SO2 amount of its own, computed with petitRADTRANS.
+"""Transit depth of an atmosphere with an SO2 amount of its own, computed with petitRADTRANS.
 
-The gases come from the table of ``chemistry_table.py``. SO2 is added at one mixing ratio for the whole column, as
-Rustamkulov et al. 2023 and Alderson et al. 2023 add it to their equilibrium models of WASP-39b. The temperature
-profile, the cloud, the opacity tables and the radius reference are those of the survey's retrievals.
+The other gases come from the table of ``chemistry_table.py``, or each has one free amount. SO2 is added
+at one mixing ratio for the whole column, as Rustamkulov et al. 2023 and Alderson et al. 2023 add it to their
+equilibrium models of WASP-39b. The cloud, the opacity tables and the radius reference are those of the survey's
+retrievals, and so is the temperature profile beside the table's gases.
 """
 
 from pathlib import Path
@@ -22,6 +23,7 @@ WL_PRT_CLOUD_UM = 0.35  # where petitRADTRANS wants it
 REDISTRIBUTION = 0.25  # Guillot's f, irradiation spread over the whole planet
 T_RANGE_K = (220.0, 2980.0)  # the survey's limits for the opacity tables
 SO2_MOLAR_MASS = 64.06  # g/mol
+H2_OF_H2_HE = 0.8547  # solar, by number
 
 
 def guillot_temperature(
@@ -169,6 +171,21 @@ class TransitModel:
         vmr, mmw = self.chemistry(log_z, c_to_o, temperature)
         vmr = {g: x * (1 - so2) for g, x in vmr.items()} | {"SO2": np.full(mmw.size, so2)}
         return temperature, vmr, mmw * (1 - so2) + SO2_MOLAR_MASS * so2
+
+    def free_atmosphere(
+        self, vmr: dict[str, float], temperature: float
+    ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray] | None:
+        """Return the ``atmosphere`` argument of ``depth`` for one mixing ratio a gas and one temperature, K.
+
+        H2 and He fill the rest. None if the gases add up to more than the whole.
+        """
+        rest = 1 - sum(vmr.values())
+        if rest <= 0:
+            return None
+        filled = dict.fromkeys(self.gases, 0.0) | vmr | {"H2": H2_OF_H2_HE * rest, "He": (1 - H2_OF_H2_HE) * rest}
+        mmw = sum(x * self.molar_mass[g] for g, x in filled.items())
+        layers = np.ones(self.p_bar.size)
+        return temperature * layers, {g: x * layers for g, x in filled.items()}, mmw * layers
 
     def _mie_opacity(self, log_r: float) -> np.ndarray:
         """Return the condensate's opacity on the model's wavelengths, cm^2 per gram of condensate."""

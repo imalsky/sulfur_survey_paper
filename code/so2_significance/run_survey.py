@@ -3,9 +3,9 @@
     python run_survey.py
 
 The user timer ``so2-significance`` runs it every 15 minutes. Nothing is fitted until every planet's retrieval has
-finished on the survey's present errors and passed its end check. A planet is fitted again only if its spectrum or the
-method changes. Results:
-``data/so2_significance/<run>/result.json`` and ``data/so2_significance/so2_significance.csv``.
+finished on the survey's present errors and passed its end check. Each planet is fitted with equilibrium gases and with
+free ones, and again only if its spectrum or the method changes. Results:
+``data/so2_significance/<run>/<chemistry>/result.json`` and ``data/so2_significance/so2_significance.csv``.
 """
 
 import csv
@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from gas_removal import fingerprint
+from gas_removal import CHEMISTRIES, fingerprint
 
 ROOT = Path("/home/imalsky/VULCAN_Project")
 RETRIEVAL = ROOT / "vulcan-retrieval"
@@ -63,12 +63,12 @@ def has_present_errors(run: Path) -> bool:
         )
 
 
-def is_current(run: Path) -> bool:
-    """Say whether the run already has a result for the spectrum and settings it holds now."""
-    result = OUT / run.name / "result.json"
+def is_current(run: Path, chemistry: str) -> bool:
+    """Say whether the run already has a result of this chemistry for the spectrum and settings it holds now."""
+    result = OUT / run.name / chemistry / "result.json"
     if not result.exists():
         return False
-    return bool(json.loads(result.read_text())["fingerprint"] == fingerprint(run))
+    return bool(json.loads(result.read_text())["fingerprint"] == fingerprint(run, chemistry))
 
 
 def free_threads() -> float:
@@ -77,24 +77,29 @@ def free_threads() -> float:
     return MAX_THREADS - sum(float(v) for v in listing.stdout.split()) / 100
 
 
-def fit(run: Path) -> int:
-    """Fit one planet and return its exit code."""
-    folder = OUT / run.name
+def fit(case: tuple[Path, str]) -> int:
+    """Fit one planet with one chemistry and return the exit code."""
+    run, chemistry = case
+    folder = OUT / run.name / chemistry
     folder.mkdir(parents=True, exist_ok=True)
     script = Path(__file__).resolve().parent / "gas_removal.py"
-    command = ["taskset", "-c", CPUS, sys.executable, "-W", "ignore", *map(str, (script, run, folder, NPROC))]
+    arguments = map(str, (script, run, chemistry, folder, NPROC))
+    command = ["taskset", "-c", CPUS, sys.executable, "-W", "ignore", *arguments]
     with (folder / "fit.log").open("a") as log:
         return subprocess.run(command, stdout=log, stderr=log, env=os.environ | ENVIRONMENT, check=False).returncode
 
 
-def write_table() -> None:
-    """Rewrite the table from every result."""
+def write_table(cases: list[tuple[Path, str]]) -> None:
+    """Rewrite the table from the results of ``cases`` that are current; one whose new fit failed has no row."""
     rows = []
-    for path in sorted(OUT.glob("*/result.json")):
-        r = json.loads(path.read_text())
+    for run, chemistry in cases:
+        if not is_current(run, chemistry):
+            continue
+        r = json.loads((OUT / run.name / chemistry / "result.json").read_text())
         chi2 = {name: f["best_chi2"] for name, f in r["fits"].items()}
         rows.append({
             "run": r["run"],
+            "chemistry": r["chemistry"],
             "ln_b": f"{r['ln_b']:.2f}",
             "sigma": "" if r["sigma"] is None else f"{r['sigma']:.1f}",
             "bins": r["n_bins"],
@@ -103,10 +108,13 @@ def write_table() -> None:
             "log10_so2_16_50_84": " ".join(f"{v:.2f}" for v in r["fits"]["with_SO2"]["posterior_16_50_84"]["log_so2"]),
         })  # fmt: skip
     if rows:
-        with (OUT / "so2_significance.csv").open("w", newline="") as f:
+        table = OUT / "so2_significance.csv"
+        part = table.with_suffix(".part")
+        with part.open("w", newline="") as f:
             writer = csv.DictWriter(f, rows[0])
             writer.writeheader()
             writer.writerows(rows)
+        part.replace(table)
 
 
 def main() -> int:
@@ -122,13 +130,15 @@ def main() -> int:
         ]
         if len(passed) < N_PLANETS:
             return 0
-        due = [run for run in passed if not is_current(run)]
+        cases = [(run, chemistry) for run in passed for chemistry in CHEMISTRIES]
+        write_table(cases)
+        due = [case for case in cases if not is_current(*case)]
         lanes = int(free_threads() // NPROC)
         if not due or lanes < 1:
             return 0
         with ThreadPoolExecutor(lanes) as pool:
-            codes = dict(zip([run.name for run in due], pool.map(fit, due), strict=True))
-        write_table()
+            codes = dict(zip([f"{run.name} {chemistry}" for run, chemistry in due], pool.map(fit, due), strict=True))
+        write_table(cases)
     failed = [name for name, code in codes.items() if code]
     print(f"fitted {len(codes) - len(failed)}; failed: {failed or 'none'}")
     return 1 if failed else 0

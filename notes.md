@@ -5110,6 +5110,12 @@ Verdict of the review: the general Bayesian gas-removal method is right, and is 
 - The sigma from ln B was called an upper bound. REAL, fixed: under this conversion it is a minimum equivalent, and it is a convention, not a false-alarm rate.
 - The WASP-39b check differs from the papers: PRISM starts at 1.02 um (157 of 207 bins), and the G395H bins are near the opacity tables' resolution. SETTLED: it is a transfer test, with G395H also run in pairs of bins.
 - Limits set before the check: ln B 1.2-3.2 on PRISM and 7.7-11.7 on G395H, at most 0.2 between seeds, an abundance at the ppm level, and the improvement at 4.05 um. Judged: both ln B fail, the seeds and the place of the improvement pass, the abundances are 10-25 ppm ("Retrieval: SO2 significance").
+- Second review, of the added free-gas fit. The model's physics, the fairness of the pair of fits and the unchanged equilibrium fit pass. Its findings:
+  - The table could keep the result of an older spectrum when the new fit failed. REAL, fixed: only results with the present fingerprint get a row.
+  - `refit.py` stopped on a planet with a Mie cloud. REAL, fixed. It now starts its temperature at 220 K, not 200 K, and allows heavy gases up to all of the gas, not 0.9: rows of
+    `literature.csv` made before may move slightly if a fit sat on those limits.
+  - The thread limit is checked once, before the fits start. REAL, kept: at most three fits of 24 threads run at once.
+  - Whether the temperature and gas priors matter is not measured. OPEN: look for posteriors against the upper limits of H2O and CO2 when the fits are in.
 
 ### Outside reviews: survey design
 
