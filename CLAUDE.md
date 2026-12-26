@@ -120,6 +120,9 @@ Logs, saved control files and JSON results written before this layout name the o
 - A download starts once home has room for the visit's peak and `FLOOR_GIB` beside it; below
   `PAUSE_GIB` nothing starts. The queue then waits and says so in `queue.log`.
 - The queue deletes no raw file; the maintainer decides when any go. It deletes only the Stage 1 and 2 files it wrote itself. Earlier products are moved to `superseded_<time>/`.
+- Raw files of finished visits are zipped in place (`uncal/*_uncal.fits.zst`), as are the SOSS `*pixelflags.fits`. Before a visit is
+  extracted again or a check reads them, unzip them with `zstd -d --rm <files>`: the drivers look for `.fits`, and the queue
+  would download the raw files again.
 - MAST downloads fail now and then; the queue tries again for about six hours. Zenodo refuses this machine: the maintainer
   downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Investigate before bringing it to the maintainer:
