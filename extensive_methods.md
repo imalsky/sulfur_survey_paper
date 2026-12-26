@@ -1988,8 +1988,9 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`. Tests and num
   (`chemistry_table.py`): 0.1-316 x solar, C/O 0.025-1.2, 200-3000 K. S/O and Kzz are not in the model.
 - **What differs from the main fit.** No photochemistry and no mixing. On a planet whose CH4 or NH3 is set by mixing (the warm Neptunes), the equilibrium gases may fit badly, and
   a bad fit makes the sigma less trustworthy. So each sigma is given beside the best chi-square of both fits and the number of bins.
-- **When it runs.** The user timer `so2-significance` starts `run_survey.py` every 15 minutes. It starts once the retrievals of all 15 planets are finished and their end checks gave no warning,
-  and takes a planet again only if the spectrum, the run's settings, the table or the method changes. It uses the threads that are free under this account's cap.
+- **When it runs.** The user timer `so2-significance` starts `run_survey.py` every 15 minutes. It starts once the retrievals of all 15 planets are finished and their end checks gave no warning.
+  A retrieval counts only if its bins, errors and correlations are the ones its run files hold now, so changed errors hold everything until the new fit is in. It
+  takes a planet again only if the spectrum, the run's settings, the table or the method changes. It uses the threads that are free under this account's cap.
 
 ## Limitations to state in the paper
 

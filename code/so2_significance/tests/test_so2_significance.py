@@ -1,7 +1,10 @@
 """Known answers for the SO2 significance: the papers' own conversions, and integrals done by brute force."""
 
+from pathlib import Path
+
 import numpy as np
 import pytest
+import run_survey
 from atmosphere import _bin_weights, guillot_temperature
 from gas_removal import Likelihood, sigma_from_ln_b
 from scipy.special import logsumexp
@@ -49,3 +52,17 @@ def test_bins_average_by_overlap():
     wl = np.array([4.0, 3.0, 2.0, 1.0])  # descending, as petitRADTRANS gives them
     weights = _bin_weights(wl, np.array([1.5, 1.5]), np.array([3.5, 2.0]))
     assert weights @ wl == pytest.approx([2.5, 2.0])
+
+
+def test_a_run_fitted_on_older_errors_waits(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(run_survey, "RETRIEVAL", tmp_path)
+    run, data = tmp_path / "run", tmp_path / "data/survey/planet"
+    run.mkdir()
+    data.mkdir(parents=True)
+    (run / "config.json").write_text('{"obs_dir": "/elsewhere/data/survey/planet", "obs_correlation": "c.npz"}')
+    bins = {"wl_lo": np.array([1.0, 2.0]), "wl_hi": np.array([2.0, 3.0]), "correlation": np.eye(2)}
+    np.savez(run / "observations.npz", **bins, sigma=np.array([1e-4, 2e-4]))
+    np.savez(data / "c.npz", **bins, sigma=np.array([1e-4, 2e-4]) * (1 + 1e-9))
+    assert run_survey.has_present_errors(run)
+    np.savez(data / "c.npz", **bins, sigma=np.array([1e-4, 2.1e-4]))
+    assert not run_survey.has_present_errors(run)

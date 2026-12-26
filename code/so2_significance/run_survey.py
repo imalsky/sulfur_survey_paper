@@ -3,7 +3,8 @@
     python run_survey.py
 
 The user timer ``so2-significance`` runs it every 15 minutes. Nothing is fitted until every planet's retrieval has
-finished and passed its end check. A planet is fitted again only if its spectrum or the method changes. Results:
+finished on the survey's present errors and passed its end check. A planet is fitted again only if its spectrum or the
+method changes. Results:
 ``data/so2_significance/<run>/result.json`` and ``data/so2_significance/so2_significance.csv``.
 """
 
@@ -16,14 +17,17 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 from gas_removal import fingerprint
 
 ROOT = Path("/home/imalsky/VULCAN_Project")
-RUNS = ROOT / "vulcan-retrieval/output/survey"
+RETRIEVAL = ROOT / "vulcan-retrieval"
+RUNS = RETRIEVAL / "output/survey"
 OUT = ROOT / "sulfur_survey_paper/data/so2_significance"
 N_PLANETS = 15  # in the survey
 CPUS = "8-63,72-95"  # the CPUs this account may use on the workstation
 MAX_THREADS = 80  # by all of this account's jobs together
+ERROR_RTOL = 1e-6  # the errors a run holds went through a table of 10 digits
 NPROC = 24  # processes for one planet; a batch of 96 spectra is then four rounds
 ENVIRONMENT = {
     "OMP_NUM_THREADS": "1",
@@ -44,6 +48,19 @@ def passed_end_check(run: Path) -> bool:
     spot, guards = summary.get("spot_check") or {}, summary.get("warm_start_guards") or {}
     clean = spot.get("status") == "done" and not spot.get("warnings") and not guards.get("warnings")
     return bool(summary.get("finished") and clean)
+
+
+def has_present_errors(run: Path) -> bool:
+    """Say whether the retrieval was fitted with the bins, errors and correlations its planet's run files hold now."""
+    config = json.loads((run / "config.json").read_text())
+    with (
+        np.load(run / "observations.npz") as fitted,
+        np.load(RETRIEVAL / "data/survey" / Path(config["obs_dir"]).name / config["obs_correlation"]) as present,
+    ):
+        return all(
+            fitted[key].shape == present[key].shape and np.allclose(fitted[key], present[key], rtol=ERROR_RTOL, atol=0)
+            for key in ("wl_lo", "wl_hi", "sigma", "correlation")
+        )
 
 
 def is_current(run: Path) -> bool:
@@ -100,7 +117,9 @@ def main() -> int:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return 0  # the last call is still fitting
-        passed = [run for run in sorted(RUNS.glob("*_all_nautilus")) if passed_end_check(run)]
+        passed = [
+            run for run in sorted(RUNS.glob("*_all_nautilus")) if passed_end_check(run) and has_present_errors(run)
+        ]
         if len(passed) < N_PLANETS:
             return 0
         due = [run for run in passed if not is_current(run)]
