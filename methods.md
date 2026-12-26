@@ -183,6 +183,7 @@ The size of the errors is fitted for each light curve, and the atmospheric fit i
 - **[Three added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, the uncertainty of the
   sky correction on MIRI, and MIRI counts that do not follow a star's light exactly. The last makes transits look slightly too shallow at the blue end of MIRI, most on the
   brightest star. We measured it on stars alone, by one rule for all five planets. We do not correct the depths: the fit may shift the MIRI spectrum by this known shape.
+  This error was added last, so of the runs launched on 2026-12-24 none has it. HD 209458b and WASP-80b are being fitted again with it.
 
 ### Accepting a spectrum
 
@@ -239,7 +240,7 @@ Data: NIRCam F322W2 and F444W, MIRI.
 6. **Accepted difference, F322W2.** Our errors are smaller than the published ones. Removing the row noise explains part of it.
 7. **Accepted difference, F444W, cause unknown.** Our errors are much smaller than the published ones, and part of the gap is not explained.
 
-Left alone: with so little of the MIRI transit observed, the settling curve could trade off against the transit depth. In simulations it biased the depth by only 7 ppm. The F444W light curve has a 15-minute dip of about 250 ppm inside the transit, with no known cause. Another team's light curves show it too. Leaving it out would lower all depths by about 27 ppm and barely change their shape, and it does not explain item 7.
+Left alone: with so little of the MIRI transit observed, the settling curve could trade off against the transit depth. In simulations it biased the depth by only 7 ppm. The F444W light curve has a 15-minute dip of about 250 ppm inside the transit. Another team's light curves show it too. The detector most likely made it, because NIRCam's short-wavelength channel, which watches the same star at the same time, shows a much weaker one at most. Leaving it out would lower all depths by about 27 ppm and barely change their shape, and it does not explain item 7.
 
 ### HAT-P-26b
 
@@ -348,7 +349,7 @@ Data: NIRCam F322W2 and F444W, MIRI.
 7. **Accepted difference, F322W2.** Our spectrum slopes against the published one because the paper shifted its limb darkening.
 8. **CS2.** This planet is the reason CS2 is included in every fit.
 
-Left alone: a jump in the NIRCam spectrum at 2.89 um with no known cause. Here it is inside the fitted data. We have also not measured how much masking this much of the transit weakens the orbit, or how our mask compares with the paper's spot model.
+Left alone: the bluest NIRCam points (2.45 to 2.58 um) are about 140 ppm low, which looks like a jump at 2.89 um. The fixed limb darkening explains about a quarter of it, and the rest has no known cause. These points stay in the fit. We have also not measured how much masking this much of the transit weakens the orbit, or how our mask compares with the paper's spot model.
 
 ### WASP-107b
 

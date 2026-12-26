@@ -2990,8 +2990,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     reading that holds a reset signal needs about ten, and HD 209458b has seven.
   - Verdict: not corrected; two errors shared by all bins of a visit (`extensive_methods.md` "Errors added to the fit's"). An outside review checked the code and the size, found the ramp weights and the gain by row missing, now in, and
     would rather correct the depths.
-    HD 209458b's finished fit reweighted to the two errors [M, 3,081 rows computed again]: O/H -0.4, S/O -0.55 and the mineral -1.2 of the old widths, C/O unchanged, with 6 % of the effective rows left, so it fails the reweighting rule and
-    needs a new fit. With the depths corrected instead: O/H -0.8, S/O -0.75, mineral -2.0, from too few rows to trust [E].
+    HD 209458b's finished fit reweighted to the two errors [M, 3,081 rows computed again]: O/H -0.4, S/O -0.55 and the mineral -1.2 of the old widths, C/O unchanged, with 6 % of the effective rows left, so it fails the reweighting rule.
+    WASP-80b's keeps 29 of 1,222 and fails too. Both are being fitted again (vulcan-retrieval notes "Survey: the fits on the full-rerun spectra"). For HD 209458b with the depths corrected instead: O/H -0.8, S/O -0.75, mineral -2.0, from too few rows to trust [E].
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
   `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4
@@ -3968,7 +3968,7 @@ shown to be ours.
   - Not the cause: the NRS1 aperture (next entry); refits with one orbit for both, the time stamps, the spot window kept or widened, a quadratic baseline or parts of the transit left out keep
     the shape (scripts not kept). Cool spots covering 4-5 % more of the star in the NIRCam visit would fit as well as the ramp does, but need an offset between the modes of about 600 ppm [E], so they are unlikely.
 - **NIRCam F322W2: jumps where the amplifiers meet, checked on six planets** [M, `records/reduction_checks/mode_and_detector_agreement/` (`amplifier_steps_published.log`, `amplifier_steps_in_fits.log`, `raw_reading_noise_steps.log`)].
-  Seen on WASP-39b, WASP-80b and WASP-107b, not on HD 189733b and HD 209458b, unclear on GJ 3470b. GJ 3470b, HD 189733b, HD 209458b and WASP-80b are fitted across both edges. WASP-39b and WASP-107b use NRS1 there and keep F322W2 only on either side.
+  Seen on WASP-39b and WASP-107b, and on WASP-80b only through its low blue bins (below); not on HD 189733b and HD 209458b, unclear on GJ 3470b. GJ 3470b, HD 189733b, HD 209458b and WASP-80b are fitted across both edges. WASP-39b and WASP-107b use NRS1 there and keep F322W2 only on either side.
   - At 2.893 um, red minus blue. Free jumps inside the finished fits: GJ 3470b +32 +- 26 ppm, HD 189733b -25 +- 18, WASP-80b +72 +- 26 (few effective rows), HD 209458b +9 +- 12 (unfinished run), with bin errors
     of 52, 37, 54 and 21 ppm. Against another instrument: WASP-107b +150 +- 35 (our NRS1), WASP-39b +112 +- 50 (PRISM of Carter et al. 2024, whose NRS1 shows none, -64 +- 63).
   - At 3.391 um only WASP-107b has a clear one (-145 +- 25, in all four reductions of the visit); the other five are between -34 and +2 ppm, at most 2.4 sigma. Not explained.

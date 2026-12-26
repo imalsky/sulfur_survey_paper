@@ -761,8 +761,8 @@
     starts at row 242 (10.0 um) and is in all three published reductions and ours; 10.0-10.5 um sits within 1.5 % of
     the depth in five other planets' published spectra. The cause of the WASP-39b step is not known. Ruled out so far:
     Eureka! Stage 3 and the fit (an injected step is recovered), one half of the visit; no sign of a count-level cause
-    or of a feature in the Stage 1 reference files; WASP-80b shows a smaller step at the same row. Group trimming is
-    not tested.
+    or of a feature in the Stage 1 reference files; WASP-80b shows a smaller step at the same row. The four quarters
+    of the ramp show no sign that it depends on the readings used, but at +- 1600 ppm each they cannot exclude it.
   - Passing means, by the audit: injected smooth and stepped spectra come back with no step made by the
     reduction; the spectrum agrees with the published ones after one overall offset; the bins past 10 um stay
     stable under the changes the tests make; their residual noise matches the quoted errors. A poor fit of an
@@ -1410,7 +1410,7 @@ The entries below are changes that were tested or proposed. Each says whether it
   - A constant shift goes into the detector's free offset. If the effect held as measured and half of it were corrected, S/O on HAT-P-1b would move by -0.63 sigma and O/H by +0.39. The six other planets checked move
     by at most 0.46 sigma [M]. Stated as a caveat for HAT-P-1b.
   - Record: `notes.md` "NIRSpec G395H: the depth depends on the part of the ramp used".
-- **NIRCam F322W2: jumps where the amplifiers meet.** At 2.893 um a jump is seen on WASP-39b, WASP-80b and WASP-107b, not on HD 189733b and HD 209458b, and unclear on GJ 3470b. At 3.391 um only WASP-107b has a clear one [M]. The
+- **NIRCam F322W2: jumps where the amplifiers meet.** At 2.893 um a jump is seen on WASP-39b and WASP-107b, not on HD 189733b and HD 209458b, and unclear on GJ 3470b. WASP-80b's comes from its low bins at 2.45-2.58 um: without them it is +2 +- 28 ppm (`notes.md` "NIRCam F322W2: low bins at 2.45-2.58 um on WASP-80b"). At 3.391 um only WASP-107b has a clear one [M]. The
   cause is not known. Proposed: a caveat for these planets, with no mask and no jump term. Taking the jump out moves GJ 3470b by at most 0.51 sigma (S/O) [M]. A noise step
   per amplifier on every raw reading, tried on WASP-107b, moves the 2.893 um jump by -2 +- 6 ppm, so the noise steps stay as they are [M]. Record: `notes.md` "NIRCam F322W2: jumps where the amplifiers meet".
 - **Free or drifting limb darkening.** Uniform rules were tested on WASP-80b and WASP-107b against limits set beforehand,
@@ -1423,8 +1423,9 @@ The entries below are changes that were tested or proposed. Each says whether it
 
 Errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
 `<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
-a planet that lacks it. The NIRCam and the MIRI sky error came first; the MIRI count error is not yet in a run file. Decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
-both where they apply, with the spectra of the full rerun. Of the earlier runs, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
+a planet that lacks it. The NIRCam and the MIRI sky error came first, decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
+both where they apply, with the spectra of the full rerun. The MIRI count error was adopted later, for all five MIRI planets. The run files of HD 209458b and WASP-80b hold it, and both
+are being fitted again; the runs of WASP-39b, HAT-P-12b and WASP-107b do not, and are checked by reweighting when they finish. Of the earlier runs, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
   out"). Measured again on the spectra with the row-by-row noise step it is the same (0.400 +- 0.011 % on the four HD spectra, 0.389 +- 0.010 % on all 11 visits). A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
