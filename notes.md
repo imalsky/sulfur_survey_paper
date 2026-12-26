@@ -2978,13 +2978,14 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     A first estimate from two pairs of stars was twice as large, because each pair was observed on different dates and MIRI's sensitivity drifts by about 1 % a year between 5 and 10 um.
   - In the pixels of a bright star the centre loses 4-5 % at 5-5.5 um and its neighbours gain, as when charge pushes light outward. An aperture of 10 rows either side does not bring the lost 1-2 % back, so a wider
     aperture is no remedy. What removes it is not known [I].
-  - *Test on HD 209458b*, whose size was not used above: its finished model with gas amounts, haze and mineral cloud free gives chi-square 93-103 for 91 bins as fitted, and 84-87 with the two measured corrections in and nothing
-    tuned. Left free, their size comes out at 1.0 +- 0.2 of the measured one. So the change of its MIRI depths with wavelength is explained.
+  - *Test on HD 209458b*, whose size was not used above: its finished model with gas amounts, haze and mineral cloud free gives chi-square 93-103 for 91 bins as fitted, and 83-95 with the two measured corrections in and nothing
+    tuned: 8 to 14 lower on each of seven posterior samples (`refit209b_*.csv`). Left free, their size comes out at 0.8 to 1.4 of the measured one, 1.06 in the middle (each +- 0.2). So the change of its MIRI depths with wavelength is explained.
+    Without the mineral cloud chi-square is 21 to 28 higher, against 58 to 76 before the corrections.
   - *What stays is an even shift*: MIRI 165 +- 20 ppm (1.1 %) below NIRCam F322W2 on HD 209458b, which the free offset takes up. Not an even loss with brightness (the stars give -0.3 +- 0.3 % per factor e in rate, and
     +1.1 is needed). The visit ends 0.86 h after first contact, so its depth leans on what the fit holds fixed: baseline +-40 ppm, orbit +-25, all of the limb darkening 130. With the 40 % error of the corrections the shift is about two of its
     errors [E]. HD 209458b's full transits on NIRCam cut the same way do not show it. Verdict: no further cause needed, none shown.
   - *HD 209458b's three high bins at 8.0-8.75 um* [M, same folder, `silicate_band.py`]: +148 +- 48 ppm above the finished fit, which three neighbouring bins reach by chance in 0.6 % of cases. With the two corrections in and gas amounts, haze and
-    mineral cloud refitted they are +105 +- 49 ppm above, which happens in 36 % of cases, so no cause is needed. In an outside analysis of the finished fit no gas gives it and quartz grains gain 4.8 in chi-square. No other MIRI planet shows it.
+    mineral cloud refitted they are +104 +- 49 ppm above, which happens in 38 % of cases, so no cause is needed. In an outside analysis of the finished fit no gas gives it and quartz grains gain 4.8 in chi-square. No other MIRI planet shows it.
   - Published practice (`records/reduction_checks/miri_settling/recipe_check/papers_miri_steps.csv`): most papers drop the first reading, a few the first four, five or twelve; none corrects either effect. Skipping every
     reading that holds a reset signal needs about ten, and HD 209458b has seven.
   - Verdict: not corrected; two errors shared by all bins of a visit (`extensive_methods.md` "Errors added to the fit's"). An outside review checked the code and the size, found the ramp weights and the gain by row missing, now in, and
