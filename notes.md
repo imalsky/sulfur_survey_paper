@@ -1086,7 +1086,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Retrieval: SO2 significance
 
-The method: `extensive_methods.md` "Detection significance of SO2". The planets' numbers here are quick best-fit estimates, not results: their evidences come from `code/so2_significance/` once all 15 retrievals have passed.
+The method: `extensive_methods.md` "Detection significance of SO2". The planets' numbers here are quick best-fit estimates, not results: their evidences come from `code/so2_significance/` once all 15 retrievals have passed. No free-gas pair of fits has finished yet, and the timer that starts the planets is off.
 
 - **The check on the published WASP-39b spectra failed** [M, `gas_removal.py` on the folders of `published_wasp39b.py`, 1000 live points]. The limits were set before the runs.
   | Spectrum | Published ln B, sigma | Limit on ln B | Ours |
@@ -3052,7 +3052,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       rows are deeper at 5-5.5 um by 46 +- 2 (HD 209458b), 47 +- 4 (WASP-80b), 54 +- 4 (WASP-107b), 42 +- 19 (WASP-39b) and 64 +- 16 ppm (HAT-P-12b), by 25-80 up to 7 um and by nothing clear past 8.5 um except on HD 209458b (+24 +- 6). NIRSpec and NIRCam show at most 10 ppm, mostly 0 to 3.
       SOSS is summed plainly already. Likely cause: charge that spills into the neighbouring pixels when the centre fills [I]; the brightest blue pixels end every integration at 23,000-45,000 DN on all five although the stars differ by a factor of 27 in count rate, and the effect is alike.
       Against the fits: with the offset free and the two shared count errors in, the change can move no parameter by more than 0.09 (HD 209458b), 0.32 (WASP-80b), 0.60 (WASP-107b), 0.76 (WASP-39b) and 0.64 (HAT-P-12b) of its width [M, linear]. Below the 1 sigma of the rerun rule, so nothing is refitted for it.
-      It is neither corrected nor in the errors. Plain sums on MIRI are the simple remedy at a next full rerun.
+      It is neither corrected nor in the errors. Proposed, not decided: plain sums on MIRI at a next full rerun.
     - *What is then left.* MIRI at 5-5.5 um sits 321 +- 30 ppm below the near infrared at 4.7-5 um on the five planets (chi-square 2.9 for 4). The two count effects make 147 of it and the extraction 50. That leaves 123 +- 30 (0.7 % of the depth, chi-square 3.3 for 4), or nothing (-201 +- 50
       before, about 0 after) if each spectrum may slope through the gap. NIRSpec and NIRCam differ from each other by as much.
     - *HD 209458b's own 165 +- 20 ppm* (after the count effects, all of MIRI): plain sums give back about 30 on average over MIRI, and curved instead of straight baselines 75 (NIRCam 41-43 lower, MIRI 33 +- 11 higher; "Fresh search for problems in the 33 reductions"). About 60 is left [E],
@@ -3070,7 +3070,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       | NIRISS with the limb-darkening strength its light curves ask for (depths 26 to 44 ppm smaller) | -93 +- 44 | 158.2, 160.6 |
       | unocculted spots, 3 +- 3 % at 3800 +- 220 K, one cover for all visits | -37 +- 44 | 156.4, 156.7 |
 
-      - After the first three effects a zero offset costs 2.4 in chi-square (1.6 sigma), so nothing more is needed. The spots take the rest but are not asked for (1.8 lower for two parameters); such a cover is usual for a K4 star (mean 1.4 %, upper 4 %, Rackham et al. 2019), and the planet crosses a spot in the NIRISS visit. With a cover of its own for each visit the fit is no better (154.3 and 157.4 for two more parameters).
+      - After the first three effects a zero offset costs 2.4 in chi-square (1.6 sigma; 93 over 44 gives 2.1, but the 44 holds the atmosphere fixed), so nothing more is needed. The spots take the rest but are not asked for (1.8 lower for two parameters); such a cover is usual for a K4 star (mean 1.4 %, upper 4 %, Rackham et al. 2019), and the planet crosses a spot in the NIRISS visit. With a cover of its own for each visit the fit is no better (154.3 and 157.4 for two more parameters).
       - The NIRISS part: its white light wants limb darkening 1.029 +- 0.007 times the model's (chi-square 17.6 lower), most at 1.54-1.79 um (1.060 +- 0.014, 17.4 lower, depth -66 ppm), where the fits also miss the spectrum by +46 +- 11 ppm. NIRSpec wants none (0.982 +- 0.014).
         It goes into the limb-darkening reweighting planned for every planet, not into a rule for this one.
       - Only 6 of the 10 in chi-square that a zero offset costs at first sit in MIRI's bins; NIRISS and NIRSpec hold the rest. Without NIRISS the offset is -155 +- 44 and a zero one costs 2.9, without NIRSpec -134 +- 44 and 3.1.

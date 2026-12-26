@@ -169,7 +169,7 @@ Logs, saved control files and JSON results written before this layout name the o
   wavenumber floor with and without MIRI, Tirr prior), `nominal.py` (starting profile), `uv.py` (blackbody tail);
   system numbers from `records/planet_parameters/`. Nothing in `code/` imports `records/` or `scratch/`.
 - SO2 significance, from `code/so2_significance/`: `<workspace>/.prt-env/bin/python run_survey.py` fits every planet with both chemistries once all 15 retrievals have passed their end checks; the user timer `so2-significance` runs it every 15
-  minutes (`systemctl --user list-timers`), with its log in `data/so2_significance/run.log`. Edits reach the next planet it starts, so stop the timer and the service before changing the
+  minutes when enabled (`systemctl --user is-enabled so2-significance.timer`), with its log in `data/so2_significance/run.log`. Edits reach the next planet it starts, so stop the timer and the service before changing the
   code. A change of the model or likelihood raises `REVISION` in `gas_removal.py`. The gas table is in `<workspace>/.prt-data/so2_significance/`; rebuild it with
   `JAX_PLATFORMS=cpu <workspace python> chemistry_table.py OUT.npz`. Tests: `<workspace python> -m pytest -q -p no:cacheprovider`.
 - `records/reduction_recipe_notes/register/build_register.py`: run with the Eureka! Python and the CRDS variables;

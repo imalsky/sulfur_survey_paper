@@ -1423,7 +1423,7 @@ The entries below are changes that were tested or proposed. Each says whether it
 
 Errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
 `<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
-a planet that lacks it. The NIRCam and the MIRI sky error came first, decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
+a planet that lacks it. Each bin has a lower and an upper error there; the fit uses their mean. The NIRCam and the MIRI sky error came first, decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
 both where they apply, with the spectra of the full rerun. The MIRI count error was adopted later, for all five MIRI planets. The run files of HD 209458b and WASP-80b hold it, and both
 are being fitted again; the runs of WASP-39b, HAT-P-12b and WASP-107b do not, and are checked by reweighting when they finish. Of the earlier runs, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
@@ -1993,7 +1993,9 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`. Tests and num
   opacity tables), and H2 and He in solar proportion for the rest. SO2, cloud, radius, mass, offsets, bins and errors as in the equilibrium fit.
 - **What differs from the main fit.** No photochemistry and no mixing. With equilibrium gases, on a planet whose CH4 or NH3 is set by mixing (the warm Neptunes), the equilibrium gases may fit badly, and
   a bad fit makes the sigma less trustworthy. So each sigma is given beside the best chi-square of both fits and the number of bins.
-- **When it runs.** The user timer `so2-significance` starts `run_survey.py` every 15 minutes. It starts once the retrievals of all 15 planets are finished and their end checks gave no warning.
+- **Check on the published WASP-39b spectra: not passed.** With equilibrium gases we get 6.1 sigma on G395H (published 4.8) and 5.2 on PRISM (2.7), outside the limits set before. Likely causes, inferred: the G395H paper's stiffer model,
+  and too strong H2S in the PRISM paper's. No free-gas fit has finished yet.
+- **When it runs.** The user timer `so2-significance`, switched off for now, starts `run_survey.py` every 15 minutes. The fits begin once the retrievals of all 15 planets are finished and their end checks gave no warning.
   A retrieval counts only if its bins, errors and correlations are the ones its run files hold now, so changed errors hold everything until the new fit is in. It
   takes a planet again only if the spectrum, the run's settings, the table or the method changes. It uses the threads that are free under this account's cap.
 
