@@ -261,13 +261,20 @@ S/C (4.6 [3.1, 6.6] x solar for the ten above 0.2 MJ, 0.62 [0.32, 1.14] for the 
 and metallicity values of the added planets were known when the list was made, so it is not blind to them. It is inclusive instead: every
 planet that meets the rules is added, and none is dropped after its fit. A paper that appears later starts a new list.
 
-- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2).
+- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2) and LTT 9779b (G395H 3231/1 and SOSS 1201/2).
 - WASP-127b is left out for now: Fu et al. 2025 (arXiv:2501.02081, with the program's PI) show its spectrum but leave the analysis to a paper of the
   observing team, Allart et al., in preparation.
-- LTT 9779b (0.092 MJ, 1955 K, host 5443 K; G395H 3231/1) also meets the cuts, and waits for a decision. The first search missed it: it marked this
+- LTT 9779b (0.092 MJ, 1955 K, host 5443 K; G395H 3231/1) was added in the same way on the same day. The first search missed it: it marked this
   21 h phase curve "eclipse/phase only", but the curve holds a full transit, and the team published its spectrum in September 2026 (Stamer et al.,
   arXiv:2609.36206). A second search of every phase curve for a transit found one other planet inside the cuts, WASP-43b (G395H 1224/2), with no paper
   on its transmission spectrum.
+- A phase curve is reduced around its transit only, from the exposure segments its paper fits: segment 4 of 7 for LTT 9779b G395H (Stamer et al.: "the middle
+  segment (out of 7)"; integrations 4411-5880) and segments 12-16 of 26 for its SOSS curve, the whole segments inside the integrations 2000-3000
+  that Radica et al. 2024 (arXiv:2401.15548, sec. 3.1) fit. The planet's own brightness changes over those hours; as in both papers, the straight line in
+  time takes it up. Code: `segments` in `targets.toml`.
+- LTT 9779b crosses near the star's edge (impact parameter 0.92 +- 0.01, Radica et al. 2024), so its depth leans on the limb darkening. The two published SOSS
+  spectra differ by 170 ppm in the mean and by about 100 ppm more past 2.4 um [M, the two reference files in `pass_bar_references/LTT9779b/`]. The pass bar compares with
+  Radica et al., whose code became exoTEDRF; Stamer et al. themselves warn about the shape of theirs near 2.4 um.
 - Added with one cut relaxed, reported apart: TrES-4b (disputed mass; every published value is above 0.2 MJ, and the fit takes the most precise one, as
   for every planet), WASP-94Ab and Kepler-12b (limb temperature difference above 300 K).
 - Condition for the last two: noise-free fakes with solar S/C, made with two edges at the published contrast on the planet's own bins and errors and fitted

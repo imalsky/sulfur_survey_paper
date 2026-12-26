@@ -137,7 +137,7 @@ Logs, saved control files and JSON results written before this layout name the o
 - Driver steps, run by hand from `code/reduction_pipeline/` with the Eureka! Python `-E -s`: `reduce.py T DET stage
   {1,2,3}`, `reduce.py T DET s4 {sci,pub}`, `reduce.py T s5 {sci,pub}`, `white_fit.py T`, `planet_orbit.py PLANET` (after `white_fit.py` on all its visits), `compare.py T`,
   `extra_errors.py T`, `shared_noise.py T`;
-  `query_mast.py PROG OBS OUTDIR {list,download} DET[+DET]` (exit 3: stalled); `manifest.py MAST_TIMESERIES_CSV`;
+  `query_mast.py PROG OBS OUTDIR {list,download} DET[+DET] [SEG[+SEG]]` (exit 3: stalled); `manifest.py MAST_TIMESERIES_CSV`;
   `prefetch_ld.py DIR GRID M_H TEFF LOGG MODE OUT` (writes the host's interpolated limb-darkening model, the file
   Stage 4 gives Eureka!; `reduce.py` runs it); pass-bar references of a BOWIE-ALIGN
   spectrum: `records/reduction_checks/bowie_align_references/make_reference.py OUT_DIR WIDTH DEPTH_UNIT TABLE...`.
