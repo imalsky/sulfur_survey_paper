@@ -2983,6 +2983,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - *What stays is an even shift*: MIRI 165 +- 20 ppm (1.1 %) below NIRCam F322W2 on HD 209458b, which the free offset takes up. Not an even loss with brightness (the stars give -0.3 +- 0.3 % per factor e in rate, and
     +1.1 is needed). The visit ends 0.86 h after first contact, so its depth leans on what the fit holds fixed: baseline +-40 ppm, orbit +-25, all of the limb darkening 130. With the 40 % error of the corrections the shift is about two of its
     errors [E]. HD 209458b's full transits on NIRCam cut the same way do not show it. Verdict: no further cause needed, none shown.
+  - *HD 209458b's three high bins at 8.0-8.75 um* [M, same folder, `silicate_band.py`]: +148 +- 48 ppm above the finished fit, which three neighbouring bins reach by chance in 0.6 % of cases. With the two corrections in and gas amounts, haze and
+    mineral cloud refitted they are +105 +- 49 ppm above, which happens in 36 % of cases, so no cause is needed. In an outside analysis of the finished fit no gas gives it and quartz grains gain 4.8 in chi-square. No other MIRI planet shows it.
   - Published practice (`records/reduction_checks/miri_settling/recipe_check/papers_miri_steps.csv`): most papers drop the first reading, a few the first four, five or twelve; none corrects either effect. Skipping every
     reading that holds a reset signal needs about ten, and HD 209458b has seven.
   - Verdict: not corrected; two errors shared by all bins of a visit (`extensive_methods.md` "Errors added to the fit's"). An outside review checked the code and the size, found the ramp weights and the gain by row missing, now in, and
@@ -4392,6 +4394,13 @@ The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.m
 
 ### Outside reviews: reductions
 
+- **The five accepted differences whose cause is open, looked at afresh from the data and papers** [its own numbers; read against ours, no result changes]. No single cause fits all five (time stamps, bin edges, sky under the star and units tested).
+  - HAT-P-1b NRS2: agrees that the published Eureka! spectrum is the outlier (+53 against it, -11 +- 21 ppm/um against Tswift, the only independent check). New: the limb-darkening coefficients read off their Figure A2 do not
+    follow the difference from channel to channel (0.14 +- 0.11, where 1 would explain it). Still missing: their NRS2 light curves.
+  - GJ 3470b F322W2: their limb darkening takes +74 to +38 +- 8 ppm/um on the light curves in use. New: the row-by-row noise step we added makes +14 +- 15 of what is left, so +24 stands as before. Missing: their Pegasus light curves.
+  - WASP-96b G395H: agrees that a shift made before plotting is the best lead for the flat offsets: the same figure's other spectrum sits 70.02 ppm off its own table on NRS1. Missing: their Eureka! Stage 6 table or the plot script.
+  - WASP-166b NRS1: the free limb-darkening fit's posterior median and the extraction choices make all but 1 to 3 of the 23 ppm/um. REAL and already recorded ("WASP-166b red excess").
+  - HD 209458b F444W: the same factor on their errors, 1.17 (F322W2 1.19), a plain scale and not a noise floor; the error bars drawn in their Figure 6 equal their table's. Missing: their light curves and samples.
 #### Causes recorded for six visits, checked from the raw evidence
 
 - Answers as received: `records/reduction_checks/cause_reviews/review_*.txt`. Each reviewer recomputed the key numbers.
