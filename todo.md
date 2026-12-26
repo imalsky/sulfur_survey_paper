@@ -9,7 +9,7 @@ Item numbers are kept because other files cite them.
 
 - **30. HAT-P-12b MIRI's published CASCADe bins sit on the wrong wavelength map** (`bugs_found.md`). Yours to decide: putting them on the right one. The spectrum itself is accepted: its gap to CASCADe is mostly the model of the start of the visit, and it passes against TEATRO.
 - **34. MIRI counts that depend on brightness make transits too shallow at the blue end** (`notes.md`, entry of that name). Two effects, measured on stars alone, now enter every MIRI planet's fit as shared errors; no new reduction is needed.
-  New fits of HD 209458b and WASP-80b are running, and WASP-107b's is submitted. Left: checking the three, and reweighting WASP-39b and HAT-P-12b when their fits finish (both pass on their unfinished samples).
+  New fits of HD 209458b, WASP-80b and WASP-107b are running. Left: checking the three. WASP-39b's and HAT-P-12b's finished fits need none.
 
 ## Work
 
