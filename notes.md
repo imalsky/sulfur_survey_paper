@@ -1138,7 +1138,10 @@ The method: `extensive_methods.md` "Detection significance of SO2". The planets'
   | WASP-39b PRISM | ln B 2.2, 2.7 sigma (Rustamkulov et al. 2023) | 42.5 / 27.8 | not run |
 - **GJ 3470b: the reduction.** The paper's three reductions differ where SO2 absorbs (its Fig. 7). Its Table 4, moved by the figure's smoothed differences, gives 9.3 / 5.0 (tshirt) and 6.2 / 4.0 (Eureka!)
   against 11.7 / 6.6 (Pegasus, the one it fits). Our F444W in its bins gives 0.8 / 3.2. None of the 14 light-curve refits of "GJ 3470b F444W slope trace" brings the bump back (40-50 ppm
-  against 77 +- 25), their limb darkening included, so the difference is made before the light-curve fit; which step is OPEN. Leaving H2S out, as the paper does, changes nothing (6.6).
+  against 77 +- 25), their limb darkening included, so the difference is made before the light-curve fit.
+  Nor does any extraction of our raw data [M, `records/reduction_checks/paper_differences/gj3470b/scripts/bump_fit.py`]: our own gives 32-34 +- 26 ppm (one fresh Stage 1, their limb darkening or ours), and the change against it is
+  +9 +- 3 with the aperture and background of the paper's Eureka!, -1 +- 9, -5 +- 5 and -2 +- 5 with three readings of Pegasus' mesh background, -15 +- 14 with its spline background and 0 +- 2 with its row step.
+  What makes Pegasus' bump larger by about 45 ppm (1.8 of its errors) is OPEN and blocked: its code is not public, and its text does not reproduce it. Leaving H2S out, as the paper does, changes nothing (6.6).
   The paper's fit also holds Hubble and Spitzer data; what they add is not tested [I].
 - **TOI-1130b: the detector offset.** The paper describes one offset, between NIRISS and NIRSpec. With NRS1 and NRS2 tied, temperature under 600 K and SO2 removed with nothing refitted (its method), the
   chi-square rises by 18.3 on its table (9.6 with the errors 1.38 times larger), against the 15 (14 with jitter) it prints; refitted, 6.6. With one offset a detector it is 3.1 refitted. The table prefers separate offsets by
