@@ -253,6 +253,27 @@
   - TOI-849b (0.132 MJ, 1932 K, host 5257 K): G395M 5967/2, 5967/3 and 5967/11 at phase +0.35.
   - WASP-47b (1.177 MJ, 1264 K, host 5565 K): G395H 3615/1 and 3615/2 at phases -0.24 and -0.19.
 
+### Extension of the sample, fixed before its fits
+
+Set on 26 Dec 2026, after the first fits of the 15 planets were seen and before any fit of an added planet. The aim is to test their mean
+S/C (4.6 [3.1, 6.6] x solar for the ten above 0.2 MJ, 0.62 [0.32, 1.14] for the five below) on planets that did not suggest it. The published H2S
+and metallicity values of the added planets were known when the list was made, so it is not blind to them. It is inclusive instead: every
+planet that meets the rules is added, and none is dropped after its fit. The list is closed; a later paper starts a new one.
+
+- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2). WASP-127b passes the same cuts but waits for a decision: its spectrum is
+  in Fu et al. 2025 (arXiv:2501.02081, with the program's PI), which leaves the details to a paper in preparation.
+- Added with one cut relaxed, reported apart: TrES-4b (disputed mass; every published value is above 0.2 MJ, and the fit takes the most precise one, as
+  for every planet), WASP-94Ab and Kepler-12b (limb temperature difference above 300 K).
+- Condition for the last two: noise-free fakes with solar S/C, made with two edges at the published contrast on the planet's own bins and errors and fitted
+  with one edge, read back a median S/C within a factor 1.5 of solar. If not, they are not added.
+- Averages to report, all with the method used for the first 15: (1) the 15; (2) the 15 and the planets added under the cuts as they stand; (3) all; (4) the added
+  planets alone, which is the independent test; (5) each of them without WASP-107b and GJ 3470b, which came in by the sulfur rule.
+- The mass split stays at 0.2 MJ. It was chosen after the first 15 were seen, so the slope with log mass is given beside it, and the split is repeated with
+  HAT-P-12b (0.208 MJ) in the lower group. The difference between the groups is given with one scatter for both and with one each.
+- The high mean of the planets above 0.2 MJ holds if average (3) is above solar at 0.977 or more, fails below 0.84, and is weaker between.
+- Expected gain [E, simulation with the present posteriors as stand-ins]: with three added giants the error of their mean falls from 0.167 to about 0.145 dex; if
+  the mean is real, the three alone show it at 95 % in about 1 trial of 5; ten would in about 3 of 4.
+
 ### Planets left out
 
 - Five planets pass the cuts on mass, temperature, star and data but fail another, so adding one of them would change a sample rule. One of them, WASP-107b, is back in.
