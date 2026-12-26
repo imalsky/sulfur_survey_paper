@@ -56,7 +56,7 @@ ORDER = (
     "WASP-166b_SOSS", "TOI-1130b_SOSS", "WASP-107b_SOSS", "WASP-96b_SOSS", "HAT-P-12b_SOSS",
     "WASP-80b_F322W2", "GJ3470b_F444W", "WASP-107b_MIRI_LRS", "WASP-80b_MIRI_LRS", "HAT-P-12b_MIRI_LRS",
     "TOI-1130b", "WASP-166b", "WASP-107b_G395H", "WASP-15b", "HAT-P-30b", "HAT-P-26b", "NGTS-2b", "HAT-P-1b",
-    "WASP-96b", "HAT-P-12b",
+    "WASP-96b", "HAT-P-12b", "TrES-4b",
 )  # fmt: skip
 # CPUs of each lane; 72-95 are the second threads of cores 8-31
 LANES = (range(8, 24), range(24, 40), range(40, 56), [*range(56, 64), *range(72, 80)], range(80, 96))
@@ -77,6 +77,8 @@ SOSS_RAW_GIB = {
     "HAT-P-12b_SOSS": 3.7,
 }  # fmt: skip
 SOSS_PEAK_OVER_RAW, SOSS_FIRST_PASS_GIB = 5.5, 4.0
+# Peaks of visits with no earlier run, GiB: the raw files and what a visit with as many integrations wrote
+FIRST_RUN_PEAK_GIB = {"TrES-4b": 14.0}
 SOSS_LARGE_FILES = ("*jump.fits", "*gainscalestep.fits", "*badpixstep.fits")  # soss_stage123.py deletes them at its end
 TRANSIENT = ("Stage1", "Stage2", "exotedrf")  # what an extraction writes before its Stage 3
 KIND_ORDER = ("orbit", "extract", "white", "fit")  # what frees disk or unblocks other jobs goes first
@@ -258,6 +260,8 @@ def peak_gib(visit: str) -> float:
     """Return the disk a visit needs in Stages 1-3, GiB: its folder's largest size in an earlier run."""
     if visit in SOSS_RAW_GIB:
         return SOSS_PEAK_OVER_RAW * SOSS_RAW_GIB[visit] + SOSS_FIRST_PASS_GIB
+    if visit in FIRST_RUN_PEAK_GIB:
+        return FIRST_RUN_PEAK_GIB[visit]
     lines = (REDUCTIONS / visit / "stage_log.jsonl").read_text().splitlines()
     return max(json.loads(line)["peak_topdir_bytes"] for line in lines) / 2**30
 
