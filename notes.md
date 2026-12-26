@@ -1098,9 +1098,31 @@ The method: `extensive_methods.md` "Detection significance of SO2". The planets'
     2.5 ppm of Alderson et al.
   - PRISM: the saturated edge matters. Bins at 1.9-2.3 um hold 133 of the 407. Past 2.3 um the quick test gives 4.0 sigma (equilibrium) and 3.4 (free gases). Past 2 um with free gases it gains 20.3 in chi-square, against 20.1 in the independent
     refit of arXiv:2510.00169, so the SO2 signal is reproduced. Rustamkulov et al.'s own fits have chi-square 3.2-3.3 a bin.
-  - G395H: OPEN. Not the sampling, the bin width, or the paper's metallicity and C/O range (that cut raises ln B by 0.7). The chi-square gain is 36 against about 31 in the paper, which is about 2.5 of the 7 in ln B. The rest is the cost of
-    the extra parameter; the paper does not state its SO2 prior.
-  - Verdict: the evidences are sound for this model, and its sigma reads higher than the two papers'. It is not on their scale.
+  - **G395H: the paper's model is stiffer** [M, `records/retrieval_method_checks/so2_literature/`, `wasp39b_gap.py`, `wasp39b_gap_grid.csv`]. The paper's data release (Zenodo 7185300) holds its best models. SO2 lowers their
+    chi-square by 21.0 (373.3 to 352.3) and ours by 35.9 (340.8 to 304.9). Half the difference is 7.5, the whole gap in ln B (7.2). The difference is at 3.9-4.2 um, where the models with SO2 leave
+    49 and 35 and those without leave 69 and 66. The shape of the SO2 band is the same in both. Changing our model on the same spectrum:
+    | Model | Chi-square with, without SO2 | ln B, sigma |
+    | --- | --- | --- |
+    | Ours | 304.9, 340.8 | 16.9, 6.1 |
+    | Ours, grey cloud | 311.4, 346.4 | 16.1, 6.0 |
+    | The paper's grid nodes, one hot profile shape, grey deck | 374.1, 390.7 | 5.4, 3.7 |
+    | The same nodes and quick fits, hot profile, grey cloud | 364-400, 388-421 | gain in chi-square 17-24 |
+    | ... hot profile, sloped cloud | 319-356, 364-399 | gain 43-45 |
+    | ... the cooler profile of our own fit, grey cloud | 345.5, 377.4 | gain 32 |
+    - So the signal is small only when the profile is hot and fixed and the cloud is grey, as in the paper. Freeing either brings it back, and fits the data better.
+    - The profiles are Guillot stand-ins: the paper's own are in Zenodo 7236759, which could not be downloaded here. A fit on them would replace this inference about the paper by a direct test.
+    - Not the cause: the sampling, the bin width, the metallicity and C/O range, or the SO2 prior. The paper and its release do not state that prior (a later public template of PICASO has log10 -12 to -4).
+      Ranges in log10 SO2 from -15 to -2 up to -7 to -4 give ln B 16.7 to 18.1.
+  - **PRISM: too strong H2S in the paper's model would explain it** [M for our model, I for the paper]. The setup that lowers G395H does not lower PRISM (gain in chi-square 22-28 on the nodes, 28 in our own fit). The paper's
+    Table 4 has ln B -44.9 for H2S, so its model is much better without H2S, which absorbs beside SO2 near 4 um. In ours at 10 x solar and C/O 0.687, for two profiles, against the H2S of equilibrium:
+    | H2S | Half the chi-square gained with SO2 | Half gained with H2S |
+    | --- | --- | --- |
+    | x 0 | 18.9, 19.4 | - |
+    | x 1 | 14.5, 13.5 | 7.7, 9.8 |
+    | x 3 | 9.4, 8.0 | -0.6, -3.2 |
+    | x 10 | 3.1, 2.2 | -50.5, -62.4 |
+    About 10 times more H2S gives both of the paper's numbers at once (H2S -44.9, SO2 2.2). Why its H2S would be that strong is not known: the gas-removal models are not in its data release (Zenodo 7388032).
+  - Verdict: the evidences are sound for this model, and its sigma reads higher than the two papers'. It is not on their scale. The survey's cloud and free profile stay, because the data prefer them.
 
 - **Quick least-squares numbers against the published ones** [M, `records/retrieval_method_checks/so2_literature/`, `refit.py` and `literature.csv`; ln B is a Laplace estimate].
   The same fit on the published spectrum and on ours separates a data difference from a model difference. Chi-square gained with SO2, equilibrium gases / free gases at one temperature:
@@ -1125,7 +1147,7 @@ The method: `extensive_methods.md` "Detection significance of SO2". The planets'
   its exoTEDRF ones ("WASP-96b against the exoTEDRF table"). Its Eureka! points give 5.3 / 5.4, against 22.3 / 19.5. Why the exoTEDRF errors are smaller is OPEN.
 - **WASP-166b: the chemistry.** The spectra agree (bump 11 +- 23 and 21 +- 22 ppm). Free gases take the estimate from 3.0 to 1.2 sigma, the paper's 1.5. So an SO2 significance on equilibrium gases can read high.
 - **WASP-39b PRISM: the published number is at the low end.** A refit of the same spectrum past 2 um (arXiv:2510.00169) gains 20 in chi-square, a Bayes factor of 221 and 3.7 sigma. Taking out other gases in our model
-  agrees with Rustamkulov et al. Table 4 on H2O, CO2 and CO (half the chi-square change 438, 355, 17 against ln B 537.7, 374.3, 24.6) and not on H2S (+30 against -44.9). A model with too much H2S near 4 um would hide SO2 [I].
+  agrees with Rustamkulov et al. Table 4 on H2O, CO2 and CO (half the chi-square change 438, 355, 17 against ln B 537.7, 374.3, 24.6) and not on H2S (+30 against -44.9). More H2S near 4 um hides SO2 (the check above).
 - **Equilibrium table** (`chemistry_table.py`). Off-grid errors stay under 0.5 dex, except up to 3.3 dex for CO2, NH3 and CO at 293 x solar, C/O 0.84 and T under 550 K, where hydrogen runs out. Kept: check that no
   posterior sits above about 200 x solar and below about 600 K.
 - **Later option: the same test with photochemistry.** Not run (decided by the maintainer: equilibrium gases first, no new large jobs). Refitting the 15 planets without SO2's opacity: about 340-400 GPU-hours, 6,000-7,500 SBU [E].
