@@ -454,7 +454,8 @@ Detail: [Starspots](extensive_methods.md#starspots).
   low-Kzz results is not read as a measurement.
 - A fit with MIRI also gives S/O from the samples where the mineral cloud is negligible, if there are any.
 - Planned, not done: an error on S/O and C/O for each planet from the uncertainty of the laboratory reaction rates, quoted next to the fit's own error and the limb-darkening shift.
-- There are no injection runs, no S/O classes and no separate pilots (decided).
+- There are no S/O classes, no separate pilots and no injection runs with the full chemistry (decided). One small injection test with equilibrium
+  gases checks what fitting one edge to a planet with two does to carbon and sulfur.
 - **How sure is the SO2?** Each planet gets the number that the WASP-39b papers give (Rustamkulov et al. 2023, 2.7 sigma; Alderson et al. 2023, 4.8 sigma; both quoted by
   Tsai et al. 2023). The spectrum is fitted twice, once with a free amount of SO2 and once with none, and the ratio of the two evidences is turned into sigma. SO2 has one amount
   at every height. We quote two numbers for each planet (decided): one with the other gases in chemical equilibrium, as in those papers, and one with a free amount of each gas at one

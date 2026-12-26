@@ -1167,12 +1167,13 @@ Approved by the maintainer, not run on the survey. The method, the planets and t
 
 For the retrieval method. The settled choices are in `extensive_methods.md` "Decided, not reopened".
 
-- Five proposals were not adopted:
+- Four proposals were not adopted:
   - an S/O contrast requirement per planet before the runs;
   - reweighting to a narrower Tirr prior;
   - the papers' composite UV spectra;
-  - Mie in place of the power law;
-  - a two-limb injection test.
+  - Mie in place of the power law.
+- A two-limb injection test was first turned down and later approved by the maintainer, in a small form: noiseless fake spectra of HD 209458b and
+  HD 189733b with two different edges and solar S/O and C/O, fitted with one edge and equilibrium gases.
 - Eight runs were decided against:
   - new RT ladders per planet;
   - repeat seeds;
