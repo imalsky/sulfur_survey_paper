@@ -111,7 +111,7 @@ Logs, saved control files and JSON results written before this layout name the o
   use a frozen copy of the code: `git archive <commit> code | tar -x -C scratch/frozen/<commit>`, with `data`
   and `records` links to this folder, so the code can be edited, tested and committed while they run. Run work in
   parallel up to the CPU cap and the disk floor; do not hold a run back for an unrelated edit or review.
-- The queue uses five lanes of 16 CPUs, all 80 this machine allows. Before a start, check what else runs and set `LANES` in
+- The queue uses lanes of 16 CPUs: two now, at most five (all 80 this machine allows). Before a start, check what else runs and set `LANES` in
   `run_queue.py` inside the free CPUs, and `ncpu` in `targets.toml` (the CPUs of one lane).
 - The queue makes room for the machine's other users (`make_room.py`). It runs at idle priority, and once a minute leaves the CPUs
   others use and 32 more free: it moves onto fewer CPUs and starts no job that does not fit, and after 10 minutes cancels

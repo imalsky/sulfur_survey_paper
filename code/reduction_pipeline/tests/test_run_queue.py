@@ -70,7 +70,7 @@ def test_a_lane_is_whole_for_a_wide_job_and_no_cpu_is_given_twice():
     more = [cpus.take(q.NARROW) for _ in range(3)]
     given = [c for part in (small, *wide, *more) for c in part]
     assert sorted(given) == sorted(c for lane in q.LANES for c in lane)
-    assert len(given) == 80
+    assert len(given) <= 80  # the most this account may use
     assert not set(given) & {*range(8), *range(64, 72)}  # another job's cores
     for part in (more[1], small, more[0], more[2]):
         cpus.give_back(part)

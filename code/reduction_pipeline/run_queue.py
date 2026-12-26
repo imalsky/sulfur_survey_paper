@@ -59,8 +59,9 @@ ORDER = (
     "WASP-96b", "HAT-P-12b", "TrES-4b",
     "HAT-P-11b_visit1", "HAT-P-11b_visit2", "LTT9779b", "LTT9779b_SOSS",
 )  # fmt: skip
-# CPUs of each lane; 72-95 are the second threads of cores 8-31
-LANES = (range(8, 24), range(24, 40), range(40, 56), [*range(56, 64), *range(72, 80)], range(80, 96))
+# CPUs of each lane. Two while other work runs beside the queue; with the machine free, add range(40, 56),
+# [*range(56, 64), *range(72, 80)] and range(80, 96), where 72-95 are the second threads of cores 8-31.
+LANES = (range(8, 24), range(24, 40))
 WIDE = 16  # CPUs of a job: a whole lane
 NARROW = 4  # of a white job (one process a detector) and of SOSS Stages 1-3 (exoTEDRF runs one process a segment)
 MAX_DOWNLOADS = 2
