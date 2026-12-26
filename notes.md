@@ -1087,7 +1087,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Retrieval: SO2 significance
 
-The method: `extensive_methods.md` "Detection significance of SO2". The planets' numbers here are quick best-fit estimates, not results: their evidences come from `code/so2_significance/` once all 15 retrievals have passed. No free-gas pair of fits has finished yet, and the timer that starts the planets is off.
+The method: `extensive_methods.md` "Detection significance of SO2". The planets' numbers here are quick best-fit estimates, not results: their evidences come from `code/so2_significance/` once all 15 retrievals have passed. The timer that starts the planets is on.
 
 - **The check on the published WASP-39b spectra failed** [M, `gas_removal.py` on the folders of `published_wasp39b.py`, 1000 live points]. The limits were set before the runs.
   | Spectrum | Published ln B, sigma | Limit on ln B | Ours |
@@ -1124,6 +1124,11 @@ The method: `extensive_methods.md` "Detection significance of SO2". The planets'
     | x 10 | 3.1, 2.2 | -50.5, -62.4 |
     About 10 times more H2S gives both of the paper's numbers at once (H2S -44.9, SO2 2.2). Why its H2S would be that strong is not known: the gas-removal models are not in its data release (Zenodo 7388032).
   - Verdict: the evidences are sound for this model, and its sigma reads higher than the two papers'. It is not on their scale. The survey's cloud and free profile stay, because the data prefer them.
+
+- **Free gases on the published WASP-39b G395H spectrum: it works** [M, `gas_removal.py`, 1000 live points, one seed, 344 bins]. ln B 12.6, 5.4 sigma, against 16.9 and 6.1 with equilibrium gases and the
+  paper's 9.7 and 4.8. Chi-square 308.2 with SO2 and 341.5 without: a gain of 33.3, where the quick least squares gave 35.1. Log10 SO2 is -5.31 (-5.68 to -4.99), 5 ppm. No limit was set for this fit beforehand.
+  - Without SO2 the fit moves H2O from -2.66 to -1.86 and the temperature from 792 to 743 K. No posterior sits against the upper limit of a gas: at most 0.0001 of the weight has H2O above -1, none has CO2 there.
+  - It took 3.2 hours on 14 processes, about 45 CPU-hours.
 
 - **Quick least-squares numbers against the published ones** [M, `records/retrieval_method_checks/so2_literature/`, `refit.py` and `literature.csv`; ln B is a Laplace estimate].
   The same fit on the published spectrum and on ours separates a data difference from a model difference. Chi-square gained with SO2, equilibrium gases / free gases at one temperature:
@@ -5215,7 +5220,7 @@ Verdict of the review: the general Bayesian gas-removal method is right, and is 
   - `refit.py` stopped on a planet with a Mie cloud. REAL, fixed. It now starts its temperature at 220 K, not 200 K, and allows heavy gases up to all of the gas, not 0.9: rows of
     `literature.csv` made before may move slightly if a fit sat on those limits.
   - The thread limit is checked once, before the fits start. REAL, kept: at most three fits of 24 threads run at once.
-  - Whether the temperature and gas priors matter is not measured. OPEN: look for posteriors against the upper limits of H2O and CO2 when the fits are in.
+  - Whether the temperature and gas priors matter is not measured. OPEN for the planets: look for posteriors against the upper limits of H2O and CO2 when the fits are in. None on WASP-39b G395H.
 
 #### Fresh search for problems in the 12 finished fits (one independent reviewer; its scripts not kept)
 
