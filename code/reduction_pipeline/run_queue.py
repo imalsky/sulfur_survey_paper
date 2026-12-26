@@ -57,6 +57,7 @@ ORDER = (
     "WASP-80b_F322W2", "GJ3470b_F444W", "WASP-107b_MIRI_LRS", "WASP-80b_MIRI_LRS", "HAT-P-12b_MIRI_LRS",
     "TOI-1130b", "WASP-166b", "WASP-107b_G395H", "WASP-15b", "HAT-P-30b", "HAT-P-26b", "NGTS-2b", "HAT-P-1b",
     "WASP-96b", "HAT-P-12b", "TrES-4b",
+    "HAT-P-11b_visit1", "HAT-P-11b_visit2",
 )  # fmt: skip
 # CPUs of each lane; 72-95 are the second threads of cores 8-31
 LANES = (range(8, 24), range(24, 40), range(40, 56), [*range(56, 64), *range(72, 80)], range(80, 96))
@@ -78,7 +79,7 @@ SOSS_RAW_GIB = {
 }  # fmt: skip
 SOSS_PEAK_OVER_RAW, SOSS_FIRST_PASS_GIB = 5.5, 4.0
 # Peaks of visits with no earlier run, GiB: the raw files and what a visit with as many integrations wrote
-FIRST_RUN_PEAK_GIB = {"TrES-4b": 14.0}
+FIRST_RUN_PEAK_GIB = {"TrES-4b": 14.0, "HAT-P-11b_visit1": 25.0, "HAT-P-11b_visit2": 25.0}
 SOSS_LARGE_FILES = ("*jump.fits", "*gainscalestep.fits", "*badpixstep.fits")  # soss_stage123.py deletes them at its end
 TRANSIENT = ("Stage1", "Stage2", "exotedrf")  # what an extraction writes before its Stage 3
 KIND_ORDER = ("orbit", "extract", "white", "fit")  # what frees disk or unblocks other jobs goes first
