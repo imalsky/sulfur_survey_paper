@@ -997,6 +997,28 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     Simulations left with under 50 effective rows are not counted, so this is a little too mild where Hubble pulls hard.
   - No conflict: the WFC3 chi-square under the JWST posterior is as expected on all six (20-82 % of simulations are above it).
   - Verdict: little gain, not added.
+- **WASP-107b's three missed MIRI bins** [M, `records/retrieval_method_checks/extra_gases/`; a log beside each script]. The survey fit's certificate warns of its MIRI chi-square, 50.8 for
+  20 bins (p 1.7e-4). The bins at 6.62, 7.62 and 7.88 um lie 390, 181 and 241 ppm above the best row, 2.6 to 3.6 errors.
+  - *Not the reduction.* The three reductions of Dyrek et al. 2024 and that of Welbanks et al. 2024 have the same bins high, by 357 to 437, 217 to 372 and 190 to 253 ppm (`published_miri.log`). The errors that
+    MIRI's bins share hardly change it (48.8 to 47.1 on the best row). Moving MIRI's wavelengths by -0.12 to +0.20 um gains at most 4.4 in chi-square, at -0.04 um. On the other four MIRI planets the two bins at 7.6-7.9 um lie within 1.5 errors of the model below.
+  - *How the gases were tried.* A simpler model (petitRADTRANS, one free amount a gas, one temperature, the enstatite cloud) starts from its best fit of the whole spectrum, chi-square 125.0, and gets one more
+    gas at a time, 12 in all. The gain in chi-square by gas, with the gas's log10 mixing ratio:
+
+    | Gas | WASP-107b | WASP-80b | HD 209458b | WASP-39b | HAT-P-12b |
+    |---|---|---|---|---|---|
+    | CS2 | 16.9 (-5.5) | 42.4 (-2.3) | 0 | 0 | 0 |
+    | CS | 17.3 (-2.5) | 0 | 0 | 0 | 0.8 |
+    | H2O2 | 22.2 (-6.3) | 0 | 0 | 0 | 1.5 (-6.3) |
+    | CS2 and CS | 32.9 (-5.8, -2.2) | 42.4 (-2.3, none) | 0 | 0 | 0.8 |
+    | CS2 and H2O2 | 38.1 (-6.1, -6.0) | 43.2 (-2.2, -3.3) | 0 | 0 | 1.5 |
+
+    On WASP-107b the other nine (H2CO, SO, SH, OCS, C2H2, N2O, NO, C2H4, CH3) gain at most 1.0 each. On WASP-80b CH3 gains 17.6 (at 10^-3.0), H2CO 8.6, C2H2 5.6 and C2H4 2.8. Every fit already has H2O, CO, CO2, CH4, NH3, HCN, H2S and SO2.
+  - *6.62 um: CS2 fills it.* Two separate bands ask for a like amount: 10^-5.4 without the 6.5-6.75 um bin, 10^-5.5 without 4.4-4.8 um. With CS or H2O2 beside it the amount is 10^-6.6 to 10^-5.4. The survey fit has CS2 in it, but its chemistry makes 10^-9.9,
+    10^-9.3 and 10^-8.4 at 10, 1 and 0.1 mbar, 60 times below the least of these at best and mostly 1,000 times or more (`gases_in_fits.log`). 10^-5.5 would hold about 1 % of the planet's sulfur. On WASP-80b CS2 is published (arXiv:2604.13168), and that planet's survey fit makes 10^-5.7 to 10^-4.9 of it.
+  - *7.62 and 7.88 um: no gas identified.* CS and H2O2 both fill the pair and neither is believable. CS needs 7 times all the sulfur in the survey fit, and without the pair it gains 0.9. H2O2 needs 10^-6.3 where the chemistry makes 10^-20, and without the pair it gains
+    2.6. Two bins cannot tell one broad band from another [I]; a second MIRI transit or a finer spectrum would be needed.
+  - Limits: one amount for the whole column, best fits and not evidences, and 12 gases tried on one spectrum, so the gains overstate the case for any one of them. The CS2 table has no hot bands.
+  - Verdict: no change to the reduction or the fit follows. The new fit of WASP-107b will probably carry the same warning [I].
 
 ## What the corrected code and spectra do to the runs
 
