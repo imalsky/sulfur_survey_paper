@@ -279,6 +279,9 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
 - The high mean of the planets above 0.2 MJ holds if average (3) is above solar at 0.977 or more, fails below 0.84, and is weaker between.
 - Expected gain [E, simulation with the present posteriors as stand-ins]: with three added giants the error of their mean falls from 0.167 to about 0.145 dex; if
   the mean is real, the three alone show it at 95 % in about 1 trial of 5; ten would in about 3 of 4.
+  An independent calculation gives the same means, errors and probabilities for the first 15. The chance for the three alone depends on the largest
+  scatter between planets the fit allows, because three planets cannot measure it: 0.12 with a limit of 2.5 dex, 0.23 with the 1.5 dex used here, 0.38
+  with 1.0 dex. With the scatter taken from the first ten planets it is 0.49, but a truly solar mean then passes in 0.09 of the trials and not 0.04 [E].
 
 ### Planets left out
 
