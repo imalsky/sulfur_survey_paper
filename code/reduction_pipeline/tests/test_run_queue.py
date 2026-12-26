@@ -88,7 +88,8 @@ def test_a_visit_is_admitted_at_its_peak_beside_what_the_others_still_need():
 
 def test_every_niriss_visit_has_a_peak_from_its_raw_files():
     targets = q.load_targets()
-    assert set(q.SOSS_RAW_GIB) == {v for v in q.ORDER if targets[v]["mode"] == "SOSS"}
+    soss = {v for v in q.ORDER if targets[v]["mode"] == "SOSS"}
+    assert set(q.SOSS_RAW_GIB) == soss - set(q.FIRST_RUN_PEAK_GIB)
     assert q.peak_gib("WASP-39b_SOSS") == pytest.approx(30.4)
 
 
@@ -311,6 +312,17 @@ def test_a_download_is_tried_again_for_hours_and_then_fails(monkeypatch):
     with pytest.raises(q.StepError):
         q.download("B")
     assert sum(waits) > 5 * q.HOURS
+
+
+def test_only_the_listed_segments_of_a_phase_curve_are_downloaded(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        q, "load_targets", lambda: {"B": {"mode": "SOSS", "program": 1, "obs": 2, "segments": [12, 13]}}
+    )
+    monkeypatch.setattr(q, "in_manifest", lambda _v: True)
+    monkeypatch.setattr(q, "step", lambda *a: calls.append(a))
+    q.download("B")
+    assert calls[0][-3:] == ("download", "nis", "12+13")
 
 
 def test_a_niriss_extraction_cut_short_leaves_no_large_file(folders):

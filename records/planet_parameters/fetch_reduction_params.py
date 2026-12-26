@@ -36,6 +36,7 @@ PLANETS = [
     "GJ 3470 b",
     "TrES-4 b",
     "HAT-P-11 b",
+    "LTT 9779 b",
 ]
 COLUMNS = [
     "pl_name",

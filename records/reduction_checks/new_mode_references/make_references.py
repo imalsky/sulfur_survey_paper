@@ -356,6 +356,13 @@ def main() -> None:
         ("WASP-107b", "WASP_107_b_3.12045_6189_2.tbl", "none", "order1_Krishnamurthy"),
         ("WASP-107b", "WASP_107_b_3.12045_6189_1.tbl", "none", "order2_Krishnamurthy"),
     ]
+    # LTT 9779b: both orders in one table, which meet at the order-2 fit band's upper edge.
+    ltt = tbl("LTT9779b", "LTT_9779_b_3.12596_5328_1.tbl")
+    for tag, keep in (
+        ("order1_Radica", lambda c, _: c > SOSS_ORDER_SPLIT_UM),
+        ("order2_Radica", lambda c, _: c < SOSS_ORDER_SPLIT_UM),
+    ):
+        write_reference(archive_rows(ltt, keep), "full", out / f"LTT9779b/SOSS_{tag}.csv", f"LTT9779b SOSS {tag}")
     # TOI-1130b: columns to 4 decimals. Order 2 has two bins; the second (0.83-1.02 um) is outside the order-2 fit
     # band (0.63-0.85 um), so only the first is kept.
     toi = tbl("TOI-1130b", "TOI_1130_b_3.12513_6013_1.tbl")

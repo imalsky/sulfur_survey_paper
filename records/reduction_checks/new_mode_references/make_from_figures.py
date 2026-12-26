@@ -86,9 +86,13 @@ def read_points(
     inside = [s for s in segments if min(s.y) >= panel[0] - TICK_LENGTH and max(s.y) <= panel[1] + TICK_LENGTH]
     vertical = [s for s in inside if abs(s.x[0] - s.x[1]) < 1e-3]
     horizontal = [s for s in inside if abs(s.y[0] - s.y[1]) < 1e-3]
-    black = [s for s in vertical if s.colour == "0%,0%,0%" and s.width == TICK_WIDTH and abs(s.y[0] - s.y[1]) < TICK_LENGTH]
+    black = [
+        s for s in vertical if s.colour == "0%,0%,0%" and s.width == TICK_WIDTH and abs(s.y[0] - s.y[1]) < TICK_LENGTH
+    ]
     fx = scale([s.x[0] for s in black], x_ticks, f"{what} x")
-    side = [s for s in horizontal if s.colour == "0%,0%,0%" and s.width == TICK_WIDTH and abs(s.x[0] - s.x[1]) < TICK_LENGTH]
+    side = [
+        s for s in horizontal if s.colour == "0%,0%,0%" and s.width == TICK_WIDTH and abs(s.x[0] - s.x[1]) < TICK_LENGTH
+    ]
     fy = scale([s.y[0] for s in side], y_ticks, f"{what} y")
 
     bars = [s for s in horizontal if (s.colour, s.width) == marker and abs(s.x[0] - s.x[1]) * fx[0] < MAX_BIN_UM]
@@ -97,9 +101,7 @@ def read_points(
     rows = []
     for bar in bars:
         near = [
-            e
-            for e in errors
-            if abs(e.x[0] - 0.5 * sum(bar.x)) < CENTRE_TOLERANCE and min(e.y) < bar.y[0] < max(e.y)
+            e for e in errors if abs(e.x[0] - 0.5 * sum(bar.x)) < CENTRE_TOLERANCE and min(e.y) < bar.y[0] < max(e.y)
         ]
         if len(near) != 1:
             raise ValueError(f"{what}: {len(near)} error bars for the bin at {np.polyval(fx, 0.5 * sum(bar.x)):.4f} um")
@@ -108,7 +110,10 @@ def read_points(
         depth = float(np.polyval(fy, bar.y[0]))
         rows.append((lo, hi, depth, 0.5 * (high - low), abs(0.5 * (high + low) - depth)))
     lo, hi, depth, err, skew = np.array(rows).T
-    print(f"{what}: median depth {np.median(depth):.1f} ppm, error {np.median(err):.1f} ppm, skew {np.max(skew):.2f} ppm")
+    mean = np.average(depth, weights=err**-2.0)
+    print(
+        f"{what}: weighted mean {mean:.1f} ppm, median error {np.median(err):.1f} ppm, largest skew {np.max(skew):.2f}"
+    )
     return {
         "centre": 0.5 * (lo + hi),
         "bandwidth": hi - lo,

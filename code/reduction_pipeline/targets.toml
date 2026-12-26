@@ -13,6 +13,7 @@
 
 [defaults]
 uncal_dir = "uncal"
+segments = []                # exposure segments to download, by number, for a phase curve; [] takes the whole visit
 ncpu = 16                    # CPUs of one lane (LANES in run_queue.py)
 exotic_ld_direc = "data/reduction_reference_files/exotic_ld_data"
 nwalkers = 50
@@ -454,6 +455,32 @@ pub_label = "Meech et al. 2025 (BOWIE-ALIGN), Eureka! R100"
 pub_file = "data/published_spectra/pass_bar_references/TrES-4b/G395H_NRS1_R100.csv"
 [TrES-4b.nrs2]
 pub_file = "data/published_spectra/pass_bar_references/TrES-4b/G395H_NRS2_R100.csv"
+
+# A 21 h phase curve: the segment with the transit alone, the one Stamer et al. 2026 (arXiv:2609.36206, sec. 2) fit, with
+# a straight line for the slope around it. Period and t0_bjd: Edwards et al. 2023 (AJ 166, 158); the Archive's composite
+# row puts the transit 50 min early. t14_h: "~47 minutes" in Radica et al. 2024 (arXiv:2401.15548, sec. 3.1); that row's
+# 0.37 h does not fit its own orbit. inc_lo: the planet crosses near the star's edge, and Stamer et al. fit 70-80 deg.
+[LTT9779b]
+program = "3231"
+obs = 1
+mode = "G395H"
+segments = [4]
+period = 0.7920641
+t0_bjd = 2459043.310602
+t14_h = 0.78
+a_rs = 3.877
+inc = 76.39
+inc_lo = 70.0
+rp_rs = 0.0455
+teff = 5443
+logg = 4.35
+feh = 0.27
+transit_evidence = "phase curve with one transit: Edwards et al. 2023's ephemeris puts it at 60600.801 BMJD; Stamer et al. 2026 (arXiv:2609.36206) fit it at 60600.8"
+pub_label = "Stamer et al. 2026 (arXiv:2609.36206), Eureka!"
+[LTT9779b.nrs1]
+pub_file = "data/published_spectra/pass_bar_references/LTT9779b/G395H_NRS1_Stamer.csv"
+[LTT9779b.nrs2]
+pub_file = "data/published_spectra/pass_bar_references/LTT9779b/G395H_NRS2_Stamer.csv"
 
 # Period and t0_bjd of both visits: the TESS fit of Alderson et al. 2026 (arXiv:2612.27513, Table 2). The Archive's composite row
 # rounds the period to 4.888 d, which puts the transit 5 h late. The visits are numbered in time, as in that paper.
@@ -1015,6 +1042,31 @@ pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order1_Bar
 nsteps = 14000  # the white-light inclination chain reached 17 autocorrelation times at 6000 and 18 at 9000
 pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order2_Barat.csv"
 not_compared = "Barat et al. 2026 bin order 2 into two channels, one inside the order-2 fit band; the pass bar needs 4 bins"
+
+# The five whole segments inside the integrations Radica et al. 2024 (arXiv:2401.15548, sec. 3.1) fit around the transit,
+# 2000-3000 of 4790 (185 a segment). Two groups an integration.
+["LTT9779b_SOSS"]
+planet = "LTT9779b"
+mode = "SOSS"
+program = "1201"
+obs = 2
+segments = [12, 13, 14, 15, 16]
+period = 0.7920641
+t0_bjd = 2459043.310602
+t14_h = 0.78
+a_rs = 3.877
+inc = 76.39
+inc_lo = 70.0
+rp_rs = 0.0455
+teff = 5443
+logg = 4.35
+feh = 0.27
+transit_evidence = "phase curve with one transit: mid-transit 59767.54935 BMJD in Radica et al. 2024 (arXiv:2401.15548, Table 1)"
+pub_label = "Radica et al. 2024 (ApJL 962, L20; arXiv:2401.15548), supreme-SPOON"
+["LTT9779b_SOSS".order1]
+pub_file = "data/published_spectra/pass_bar_references/LTT9779b/SOSS_order1_Radica.csv"
+["LTT9779b_SOSS".order2]
+pub_file = "data/published_spectra/pass_bar_references/LTT9779b/SOSS_order2_Radica.csv"
 
 ["WASP-107b_SOSS"]
 planet = "WASP-107b"

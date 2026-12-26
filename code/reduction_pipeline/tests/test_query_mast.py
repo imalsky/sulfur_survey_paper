@@ -29,3 +29,9 @@ def test_a_whole_uncal_file_is_accepted_and_a_cut_or_padded_one_refused(tmp_path
     for bad in (short, padded, noasdf):
         with contextlib.suppress(OSError):  # a file cut inside an HDU fails to open, which also refuses it
             assert not query_mast.fits_complete(str(bad))
+
+
+def test_the_segments_asked_for_are_kept_by_their_number():
+    names = [f"jw03231001001_04102_00001-seg{k:03d}_nrs1_uncal.fits" for k in (1, 4, 14)]
+    assert [n for n in names if query_mast.in_segments(n, [4])] == names[1:2]
+    assert all(query_mast.in_segments(n, []) for n in names)

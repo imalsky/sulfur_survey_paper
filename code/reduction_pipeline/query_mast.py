@@ -1,6 +1,7 @@
 """List or download the science uncal files of one JWST observation from MAST, then verify sizes.
 
-usage: query_mast.py PROGRAM OBS OUTDIR {list,download} DETECTORS   (DETECTORS e.g. nrs1+nrs2, mirimage)
+usage: query_mast.py PROGRAM OBS OUTDIR {list,download} DETECTORS [SEGMENTS]
+  DETECTORS e.g. nrs1+nrs2, mirimage; SEGMENTS e.g. 4 or 12+13, all of them when not given
 The observation and the detector names in the file names select the files, whatever the instrument.
 A file whose size differs from the MAST product size is accepted only when it is at most one FITS block off and is
 structurally whole: its last HDU is the ASDF extension and ends exactly at the end of the file (MAST's listed size can
@@ -11,6 +12,7 @@ A download that writes nothing for STALL_LIMIT_S ends with exit code 3, so the c
 """
 
 import os
+import re
 import shutil
 import sys
 import threading
@@ -68,9 +70,15 @@ def acceptable(path: Path, listed: int) -> bool:
     return whole
 
 
+def in_segments(name: str, segments: list[int]) -> bool:
+    """Return whether a file name is of one of the exposure segments; an empty list takes every segment."""
+    return not segments or int(re.search(r"-seg(\d+)_", name).group(1)) in segments
+
+
 def main() -> None:
     """List or download the observation's files and verify them (see the module docstring)."""
     prog, obs, outdir, action, dets = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5].split("+")
+    segments = [int(k) for k in sys.argv[6].split("+")] if len(sys.argv) > 6 else []
     tag = f"jw0{prog}{obs:03d}"
     t = Observations.query_criteria(obs_collection="JWST", proposal_id=prog, dataRights="PUBLIC")
     t = t[[str(i).startswith(f"jw0{prog}-o{obs:03d}") for i in t["obs_id"]]]
@@ -85,6 +93,9 @@ def main() -> None:
     sel = sel[sorted(first)]
     if len(sel) == 0:
         raise SystemExit(f"no science uncal files for program {prog} obs {obs} detectors {dets}")
+    sel = sel[[in_segments(str(f), segments) for f in sel["productFilename"]]]
+    if segments and len(sel) != len(segments) * len(dets):
+        raise SystemExit(f"segments {segments} of {dets}: expected one file each, found {list(sel['productFilename'])}")
     for r in sel:
         print(r["productFilename"], r["size"])
     print("total bytes", sum(int(s) for s in sel["size"]), flush=True)

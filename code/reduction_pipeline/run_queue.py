@@ -57,7 +57,7 @@ ORDER = (
     "WASP-80b_F322W2", "GJ3470b_F444W", "WASP-107b_MIRI_LRS", "WASP-80b_MIRI_LRS", "HAT-P-12b_MIRI_LRS",
     "TOI-1130b", "WASP-166b", "WASP-107b_G395H", "WASP-15b", "HAT-P-30b", "HAT-P-26b", "NGTS-2b", "HAT-P-1b",
     "WASP-96b", "HAT-P-12b", "TrES-4b",
-    "HAT-P-11b_visit1", "HAT-P-11b_visit2",
+    "HAT-P-11b_visit1", "HAT-P-11b_visit2", "LTT9779b", "LTT9779b_SOSS",
 )  # fmt: skip
 # CPUs of each lane; 72-95 are the second threads of cores 8-31
 LANES = (range(8, 24), range(24, 40), range(40, 56), [*range(56, 64), *range(72, 80)], range(80, 96))
@@ -79,7 +79,10 @@ SOSS_RAW_GIB = {
 }  # fmt: skip
 SOSS_PEAK_OVER_RAW, SOSS_FIRST_PASS_GIB = 5.5, 4.0
 # Peaks of visits with no earlier run, GiB: the raw files and what a visit with as many integrations wrote
-FIRST_RUN_PEAK_GIB = {"TrES-4b": 14.0, "HAT-P-11b_visit1": 25.0, "HAT-P-11b_visit2": 25.0}
+FIRST_RUN_PEAK_GIB = {
+    "TrES-4b": 14.0, "HAT-P-11b_visit1": 25.0, "HAT-P-11b_visit2": 25.0, "LTT9779b": 14.0,
+    "LTT9779b_SOSS": 25.0,  # two groups an integration: its rate images, not its raw files, set the size
+}  # fmt: skip
 SOSS_LARGE_FILES = ("*jump.fits", "*gainscalestep.fits", "*badpixstep.fits")  # soss_stage123.py deletes them at its end
 TRANSIENT = ("Stage1", "Stage2", "exotedrf")  # what an extraction writes before its Stage 3
 KIND_ORDER = ("orbit", "extract", "white", "fit")  # what frees disk or unblocks other jobs goes first
@@ -259,10 +262,10 @@ def used_gib(visit: str, extracting: bool) -> float:
 
 def peak_gib(visit: str) -> float:
     """Return the disk a visit needs in Stages 1-3, GiB: its folder's largest size in an earlier run."""
-    if visit in SOSS_RAW_GIB:
-        return SOSS_PEAK_OVER_RAW * SOSS_RAW_GIB[visit] + SOSS_FIRST_PASS_GIB
     if visit in FIRST_RUN_PEAK_GIB:
         return FIRST_RUN_PEAK_GIB[visit]
+    if visit in SOSS_RAW_GIB:
+        return SOSS_PEAK_OVER_RAW * SOSS_RAW_GIB[visit] + SOSS_FIRST_PASS_GIB
     lines = (REDUCTIONS / visit / "stage_log.jsonl").read_text().splitlines()
     return max(json.loads(line)["peak_topdir_bytes"] for line in lines) / 2**30
 
@@ -354,11 +357,12 @@ def download(visit: str) -> None:
     if not in_manifest(visit):
         raise RuntimeError(f"manifest.csv has no single accepted transit row for {t['program']} obs {t['obs']}")
     files = "nis" if t["mode"] == "SOSS" else "+".join(detectors(visit))  # both SOSS orders are on one detector
+    segments = ["+".join(map(str, t["segments"]))] if t.get("segments") else []
     for pause in (*DOWNLOAD_WAITS_S, None):
         try:
             step(
                 visit, "download", 3, None, "-I", str(DRIVER / "query_mast.py"), str(t["program"]), str(t["obs"]),
-                str(REDUCTIONS / visit / "uncal"), "download", files,
+                str(REDUCTIONS / visit / "uncal"), "download", files, *segments,
             )  # fmt: skip
         except RuntimeError as problem:
             if pause is None:
