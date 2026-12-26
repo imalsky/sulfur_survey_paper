@@ -1086,7 +1086,21 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 
 ## Retrieval: SO2 significance
 
-The method: `extensive_methods.md` "Detection significance of SO2". Every number here is a quick best-fit estimate, not a result: the evidences come from `code/so2_significance/` once all 15 retrievals have passed.
+The method: `extensive_methods.md` "Detection significance of SO2". The planets' numbers here are quick best-fit estimates, not results: their evidences come from `code/so2_significance/` once all 15 retrievals have passed.
+
+- **The check on the published WASP-39b spectra failed** [M, `gas_removal.py` on the folders of `published_wasp39b.py`, 1000 live points]. The limits were set before the runs.
+  | Spectrum | Published ln B, sigma | Limit on ln B | Ours |
+  | --- | --- | --- | --- |
+  | PRISM | 2.2, 2.7 | 1.2-3.2 | 11.6, 5.2 sigma; chi-square 407 with SO2 and 435 without, 157 bins |
+  | G395H | 9.7, 4.8 | 7.7-11.7 | 16.9 and 16.8 (two seeds), 6.1 sigma; 305 and 341, 344 bins |
+  | G395H, bins joined in pairs | - | - | 17.3, 6.2 sigma; 177 and 215, 172 bins |
+  - What does pass: 0.11 between the G395H seeds, and most of the gain at 3.9-4.2 um (31 of 36 on G395H, 23 of 28 on PRISM). Log10 SO2 is -4.98 (-5.13 to -4.81) on G395H and -4.61 (-4.90 to -4.35) on PRISM, 4 and 10 times the
+    2.5 ppm of Alderson et al.
+  - PRISM: the saturated edge matters. Bins at 1.9-2.3 um hold 133 of the 407. Past 2.3 um the quick test gives 4.0 sigma (equilibrium) and 3.4 (free gases). Past 2 um with free gases it gains 20.3 in chi-square, against 20.1 in the independent
+    refit of arXiv:2510.00169, so the SO2 signal is reproduced. Rustamkulov et al.'s own fits have chi-square 3.2-3.3 a bin.
+  - G395H: OPEN. Not the sampling, the bin width, or the paper's metallicity and C/O range (that cut raises ln B by 0.7). The chi-square gain is 36 against about 31 in the paper, which is about 2.5 of the 7 in ln B. The rest is the cost of
+    the extra parameter; the paper does not state its SO2 prior.
+  - Verdict: the evidences are sound for this model, and its sigma reads higher than the two papers'. It is not on their scale.
 
 - **Quick least-squares numbers against the published ones** [M, `records/retrieval_method_checks/so2_literature/`, `refit.py` and `literature.csv`; ln B is a Laplace estimate].
   The same fit on the published spectrum and on ours separates a data difference from a model difference. Chi-square gained with SO2, equilibrium gases / free gases at one temperature:
@@ -5095,7 +5109,7 @@ Verdict of the review: the general Bayesian gas-removal method is right, and is 
 - The reported chi-square used offsets outside their prior, and the correlation and offset assumptions were not checked. REAL, fixed.
 - The sigma from ln B was called an upper bound. REAL, fixed: under this conversion it is a minimum equivalent, and it is a convention, not a false-alarm rate.
 - The WASP-39b check differs from the papers: PRISM starts at 1.02 um (157 of 207 bins), and the G395H bins are near the opacity tables' resolution. SETTLED: it is a transfer test, with G395H also run in pairs of bins.
-- Limits set before the check: ln B 1.2-3.2 on PRISM and 7.7-11.7 on G395H, at most 0.2 between seeds, an abundance at the ppm level, and the improvement at 4.05 um. OPEN until the check is judged here.
+- Limits set before the check: ln B 1.2-3.2 on PRISM and 7.7-11.7 on G395H, at most 0.2 between seeds, an abundance at the ppm level, and the improvement at 4.05 um. Judged: both ln B fail, the seeds and the place of the improvement pass, the abundances are 10-25 ppm ("Retrieval: SO2 significance").
 
 ### Outside reviews: survey design
 
