@@ -3003,7 +3003,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     Shift of the saved retrieval samples by reweighting, in old errors (O/H, C/O, S/O): WASP-80b -0.31, -0.66, -0.81; HAT-P-12b -0.08, +0.14, -0.48; HD 209458b -0.32, -0.14, -0.38; WASP-39b -0.59, +0.29, +0.55. The last two are
     rough (Pareto shape above 0.7), and WASP-107b has 4 effective samples, so no estimate. Best row's MIRI chi-square: 43.9 to 26.5, 27.8 to 14.1, 81.8 to 35.7 and 27.4 to 13.2, in part from the larger errors [E].
   - Not established: width on HD 209458b and WASP-80b; cleaning on the other four visits. MIRI at 5.0-5.5 um sits 260-450 ppm below NIRCam at 4.7-5.0 um on the three visits compared: partly the counts of the next entry.
-- **MIRI counts that depend on brightness** [M, `records/reduction_checks/miri_count_rate/` (`measure.py`, `measure.log`, `mean_ramps.npz`) and `records/reduction_checks/unexplained_features/hd209458b_miri/`]. Two effects make a
+- **MIRI counts that depend on brightness, and the level of MIRI** [M, `records/reduction_checks/miri_count_rate/` (`measure.py`, `measure.log`, `mean_ramps.npz`; `even_shift/`) and `records/reduction_checks/unexplained_features/hd209458b_miri/`]. Two effects make a
   transit read too shallow, most at the blue end. Both are measured on stars alone.
   - *After a reset.* Each reading step holds counts beyond the star's own, falling over about 10 readings (1.6 s). They are added counts, not a gain change, and depend only on the charge the row held at the end of the
     last integration: one curve per step fits four stars. HD 209458's counts fall 1.8 times as fast as the curves. In transit the added counts drop by less than the light. Early readings against late ones on the raw
@@ -3018,9 +3018,44 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - *Test on HD 209458b*, whose size was not used above: its finished model with gas amounts, haze and mineral cloud free gives chi-square 93-103 for 91 bins as fitted, and 83-95 with the two measured corrections in and nothing
     tuned: 8 to 14 lower on each of seven posterior samples (`refit209b_*.csv`). Left free, their size comes out at 0.8 to 1.4 of the measured one, 1.06 in the middle (each +- 0.2). So the change of its MIRI depths with wavelength is explained.
     Without the mineral cloud chi-square is 21 to 28 higher, against 58 to 76 before the corrections.
-  - *What stays is an even shift*: MIRI 165 +- 20 ppm (1.1 %) below NIRCam F322W2 on HD 209458b, which the free offset takes up. Not an even loss with brightness (the stars give -0.3 +- 0.3 % per factor e in rate, and
-    +1.1 is needed). The visit ends 0.86 h after first contact, so its depth leans on what the fit holds fixed: baseline +-40 ppm, orbit +-25, all of the limb darkening 130. With the 40 % error of the corrections the shift is about two of its
-    errors [E]. HD 209458b's full transits on NIRCam cut the same way do not show it. Verdict: no further cause needed, none shown.
+  - *What stays is an even shift, which the free offset takes up* [M, `even_shift/shift_in_fits.log`]. With both effects off, MIRI sits below the fits' own models by 295 +- 50 ppm on HD 209458b (165 +- 20 once gases, haze and mineral are
+    refitted), 115 +- 55 on WASP-80b, 95 +- 58 on WASP-39b, 217 +- 61 on HAT-P-12b and 324 +- 90 on WASP-107b (the last two from unfinished fits). No common percentage fits the five (-0.82 +- 0.12 %, chi-square 23.9 for 4), so it is not one fixed loss of MIRI.
+    - *Part of it belongs to the atmosphere model* [M, `even_shift/simpler_models.log`]. Simpler models (petitRADTRANS, best of three starts), chi-square with the MIRI offset free and at zero, both effects off:
+
+      | Planet (bins) | Equilibrium, mineral | Free gases, mineral | Free gases | Offset, ppm |
+      | --- | --- | --- | --- | --- |
+      | HD 209458b (91) | 101.4, 101.8 | 79.4, 82.9 | 91.8, 91.8 | +43, -121, +4 (+- 29) |
+      | WASP-80b (91) | 171.8, 171.9 | 158.8, 160.1 | 158.8, 160.1 | -11, +30, +30 (+- 31) |
+      | WASP-39b (179) | 178.1, 179.8 | 185.6, 189.2 | 187.8, 188.3 | -75, -87, -64 (+- 44) |
+      | HAT-P-12b (177) | 182.2, 196.4 | 163.3, 173.2 | 163.3, 173.2 | -298, -195, -192 (+- 44) |
+      | WASP-107b (91) | 201.2, 217.3 | 125.0, 130.4 | 160.1, 160.1 | -183, -154, +7 (+- 23) |
+
+      With free gases a zero offset costs 0 to 3.6 in chi-square on three planets, 5.4 on WASP-107b and 10 on HAT-P-12b. On HD 209458b and WASP-107b the shift comes with the mineral cloud: without one the offset is zero. In the survey's own model of HD 209458b, with its temperatures and most gases held, a zero offset costs 18 to 21 in chi-square (`refit209b_*.csv`), and a sample with much mineral has a more negative offset
+      (correlation -0.5): the mineral lifts the model's MIRI level and the offset takes it back.
+    - *Steps as large lie between all the instruments* [M, `even_shift/level_between_instruments.log`, noise shared by bins included]. NIRSpec reads deeper than NIRCam at the same wavelengths by 0.61 +- 0.17 % of the depth on WASP-39b and
+      0.44 +- 0.12 (NRS1) and 0.69 +- 0.11 % (NRS2) on WASP-107b. On WASP-43b, whose atmosphere can make only +-50 ppm between the two NIRSpec detectors and -40 to +100 between MIRI and NRS2, NRS1 is 144 +- 41 ppm (0.6 %) above NRS2 and MIRI 311 +- 58
+      (1.2 %) below it with one published orbit, and 212 +- 71 below with all shape parameters free (`wasp43b.log`, `wasp43b_model.log`; public archive products, own white-light fits, no correction for the planet's night side).
+    - *What the detectors do, reading by reading on the raw ramps* [M, `nir_by_reading.log`, `miri_by_reading.log`]. MIRI's extra early counts dim by 0.73 to 1.08 (+- 0.07 to 0.12) of the star's own fall, and the pipeline's depth is 0.24 % too shallow on WASP-107b
+      and WASP-80b and within 0.05 % on the other three. The first pairs of NIRSpec's 20 readings run 0.9-1.3 % (NRS1) and 0.6-0.7 % (NRS2) slow, those of NIRCam 0.4-1.1 % fast. If those counts do not follow the star, NIRSpec depths are 0.24-0.37 % too deep and
+      NIRCam's 0.14-0.32 % too shallow, together close to the 0.4-0.7 % seen between them [I]. NRS1 shows it in the depths themselves (strength 0.87 +- 0.16 on WASP-107b and 0.84 +- 0.40 on HAT-P-1b, 1 expected); on NRS2 (0.12 +- 0.40, -1.11 +- 0.90) and NIRCam the test cannot tell.
+      Between faint and bright columns the error differs by at most 0.17 % of the depth, under one bin error, so it moves the level and hardly the shape.
+    - *Measured and too small*: limb darkening and orbit left free on all 47 light curves (HD 209458b's MIRI depth moves by 4 to 19 ppm, no MIRI depth by more than 1.7 errors of the freed fit; `free_limb_darkening.log`), settling of the detector at the start of the visit
+      (at most 0.4 %, of both signs), the band strengths of the opacity tables (within 10-15 % of laboratory values quoted from memory [E]), spots on HD 209458 and WASP-39 (too few). A drift left late in MIRI's ramps, -0.4 % in the mean and -1.0 % at 7.5 um, does not show in the
+      spectra: its pattern has amplitude 0.0 +- 0.14 on WASP-80b, -0.6 +- 0.25 on HD 209458b and -0.1 to -0.65 +- 0.16 on WASP-107b, where 1 is expected; WASP-39b (+0.6 +- 0.4) and HAT-P-12b cannot tell (`late_drift.log`).
+    - Papers find the same sign and size and give no cause: WASP-107b 282 ppm (Welbanks et al. 2024), WASP-80b 120 +- 24 ppm (Triantafillides et al. 2026).
+    - *Optimal extraction reads MIRI's blue end too shallow* [M, `even_shift/plain_or_optimal.log`, `aperture_width.log`]. The star's image is narrower in transit than outside it: on HD 209458b at 5-5.5 um the central column alone reads
+      1,918 +- 131 ppm shallower than 11 columns together and three columns 515 +- 64 shallower, while more than 11 columns gain nothing. Optimal extraction weights the centre with one fixed profile, so it reads shallow too. Plain sums over the same
+      rows are deeper at 5-5.5 um by 46 +- 2 (HD 209458b), 47 +- 4 (WASP-80b), 54 +- 4 (WASP-107b), 42 +- 19 (WASP-39b) and 64 +- 16 ppm (HAT-P-12b), by 25-80 up to 7 um and by nothing clear past 8.5 um except on HD 209458b (+24 +- 6). NIRSpec and NIRCam show at most 10 ppm, mostly 0 to 3.
+      SOSS is summed plainly already. Likely cause: charge that spills into the neighbouring pixels when the centre fills [I]; the brightest blue pixels end every integration at 23,000-45,000 DN on all five although the stars differ by a factor of 27 in count rate, and the effect is alike.
+      Against the fits: with the offset free and the two shared count errors in, the change can move no parameter by more than 0.09 (HD 209458b), 0.32 (WASP-80b), 0.60 (WASP-107b), 0.76 (WASP-39b) and 0.64 (HAT-P-12b) of its width [M, linear]. Below the 1 sigma of the rerun rule, so nothing is refitted for it.
+      It is neither corrected nor in the errors. Plain sums on MIRI are the simple remedy at a next full rerun.
+    - *What is then left.* MIRI at 5-5.5 um sits 321 +- 30 ppm below the near infrared at 4.7-5 um on the five planets (chi-square 2.9 for 4). The two count effects make 147 of it and the extraction 50. That leaves 123 +- 30 (0.7 % of the depth, chi-square 3.3 for 4), or nothing (-201 +- 50
+      before, about 0 after) if each spectrum may slope through the gap. NIRSpec and NIRCam differ from each other by as much.
+    - *An independent analysis of the same files* agrees on a common tendency of MIRI to read shallow and on detector and extraction as the leading cause, with moderate confidence. It found the extraction effect. At the same wavelengths (4.74-4.92 um, three MIRI rows below our cutoff) it gets MIRI
+      336 +- 102, 320 +- 86, 175 +- 67, 396 +- 133 and 707 +- 96 ppm shallower than the near infrared (order as above), so the atmosphere cannot make the step at those wavelengths. Baseline, orbit and limb darkening come out small there too; spots could matter on WASP-107b only.
+      It holds that the brightness effects need correcting and not only an offset; here they are errors that the bins share. The inputs it read without those errors are the first fits; two are being refitted.
+    - Verdict: the step is several effects of 0.1-1.8 % of the depth, not one error. No rerun follows beyond the two refits with the shared count errors. The free offset (+-600 ppm) takes up a constant step, whatever makes it. HAT-P-12b keeps 192 to 298 +- 44 ppm in every simpler model, with the count effects off; the
+      extraction explains about 60 of it and the rest is not explained. A level step and a mineral cloud look alike, so the mineral amount depends on leaving the offset free: at zero it is 0.7 to 0.9 dex lower on HD 209458b (`refit209b_*.csv`, seven samples).
   - *HD 209458b's three high bins at 8.0-8.75 um* [M, same folder, `silicate_band.py`]: +148 +- 48 ppm above the finished fit, which three neighbouring bins reach by chance in 0.6 % of cases. With the two corrections in and gas amounts, haze and
     mineral cloud refitted they are +104 +- 49 ppm above, which happens in 38 % of cases, so no cause is needed. In an outside analysis of the finished fit no gas gives it and quartz grains gain 4.8 in chi-square. No other MIRI planet shows it.
   - Published practice (`records/reduction_checks/miri_settling/recipe_check/papers_miri_steps.csv`): most papers drop the first reading, a few the first four, five or twelve; none corrects either effect. Skipping every
@@ -4041,6 +4076,8 @@ shown to be ours.
     see it, because they undo and redo the same linearity polynomial. The brightest pixels reach about 42,000 DN on NRS1 and 21,000 on NRS2. Rerun on HAT-P-1b NRS2 in seven parts: "HAT-P-1b NRS2 slope: extraction window, background, ramp readings and flat field".
   - The same on HAT-P-1b: NRS1 +101 +- 18 ppm (0.7 %). NRS2 has no mean difference on either planet (-13 +- 21 and -18 +- 25 ppm) but a tilt: early is deeper at 3.9-4.1 um and shallower beyond 4.4 um.
     One line fits all four sets: early minus late = 1.2 % of the depth x (column flux / 1e5 electrons per integration) - 0.8 %, chi-square 42.9 for 40 (a constant 150.9 for 41, in step with the flux 80.0 for 41).
+  - All 19 reading pairs on their own, from the raw ramps: "MIRI counts that depend on brightness, and the level of MIRI". On NRS1 the depth falls along the ramp as either missing counts that do not follow the star (strength 0.87 +- 0.16 on WASP-107b, 0.84 +- 0.40 on HAT-P-1b)
+    or a rate that depends on the charge (1.26 +- 0.22, 1.04 +- 0.36) would make it; both put the true depth 0.27-0.30 % (40-60 ppm) under the full ramp's, nearly the same for faint and bright columns, so the free offset takes it [M].
   - Which part of the ramp is right is not known. Adding the line (the depth at low signal) is ruled out on NRS2 by F444W of WASP-107b: the data want -0.03 +- 0.27 of it. On NRS1 F322W2 cannot tell:
     0.87 +- 0.27 alone, 0.05 +- 0.43 with NIRCam's amplifier steps in the fit.
   - Optimal or plain extraction gives the same (156-159 and 102-104 ppm). On NRS1 the fall of the depth follows the fall of the count rate along the ramp (slope 1.04 +- 0.13); with NRS2 in, one line fails (chi-square 87 for 23), so a
@@ -4945,6 +4982,18 @@ The review refitted all 5,742 columns and 176 direct light curves and reproduced
   fixed), read MUSCLES files from another repository's scratch (REAL, fixed), and the committed specs are older
   than the products (REAL: all 15 rebuilt, vulcan-retrieval `07591fb` and `649e0d2`).
 
+#### Fresh search for problems in the 33 reductions (one independent reviewer; its scripts not kept)
+
+- No large unnoticed error found. Its four findings, with our own check:
+- WASP-107b NRS1: detector column 850 (2.912 um) reads 22,958 +- 242 ppm against about 20,800 around it and lifts the 2.918 um bin by 46 ppm (1.3 errors). REAL, small: on the raw ramps we get 22,414 +- 329 against 20,950, in both halves of the
+  ramp, with normal light and noise. No other visit shows it there. Left in: masking one column by its depth would be a new rule.
+- Columns inside a bin scatter by more than their errors, so the bin errors are too small by about 10 % on WASP-166b G395M and 7 % on WASP-107b NRS1. REAL, small: we get 8 and 3 %, and nothing above 3 % on the other near-infrared detectors, where the
+  added column error covers it. MIRI's rows scatter 2 to 3 times their errors, but neighbours cancel (correlation -0.4 to -0.55), and means of six rows have 0.5 to 1.4 times the white-noise variance, so its bins are not affected.
+- MIRI bin errors from the Gaussian process are uneven (WASP-107b 182 ppm at 5.88 um beside 57 and 50). REAL, on the safe side. SETTLED: one process a channel is the rule.
+- Baselines. REAL, reproduced by running its script again: HD 209458b F322W2 prefers a curved baseline (chi-square 446 lower over 47 bins, 18 of them by BIC), which lowers its level by 41 +- 2 ppm and F444W's by 43 +- 4 and raises MIRI's by 33 +- 11, so about 75 ppm of the
+  step between its MIRI and NIRCam hangs on the straight one. Shape changes by 1.6 bin errors rms, 3.5 at most (3.10 um). F322W2 levels also fall on WASP-80b (54 +- 8) and WASP-39b (140 +- 13), and WASP-107b F444W tilts by +132 +- 39 ppm/um. SETTLED: the straight baseline is the
+  decided rule, the free offsets take the levels; the shape on HD 209458b F322W2 is a caveat.
+
 ### Outside reviews: retrieval
 
 #### Referee report on the survey priors, with its evidence ledger (on the specs of that time)
@@ -5139,6 +5188,14 @@ Verdict of the review: the general Bayesian gas-removal method is right, and is 
     `literature.csv` made before may move slightly if a fit sat on those limits.
   - The thread limit is checked once, before the fits start. REAL, kept: at most three fits of 24 threads run at once.
   - Whether the temperature and gas priors matter is not measured. OPEN: look for posteriors against the upper limits of H2O and CO2 when the fits are in.
+
+#### Fresh search for problems in the 12 finished fits (one independent reviewer; its scripts not kept)
+
+- No input, unit, code or sampler error that moves an abundance by more than 0.3 of its width. REAL as a null.
+- Single bins carry part of a result. REAL, reproduced by reweighting: without HD 209458b's 3.949 um bin (F444W) ln O/H moves from -0.65 to -0.10 (1.0 width) and C/O by 0.6, from 108 effective rows; without WASP-80b's 4.728 um bin ln S/O moves from
+  0.57 to 1.39 (0.8 width, 732 rows). Both bins are ordinary noise: their 40 and 45 columns scatter as their errors say (chi-square 40 for 39, 54 for 44), no bad column, halves and odd and even columns agree. They stay in; a caveat for both planets.
+- F322W2's 3.900 um bin sits low against F444W (-52 +- 30 ppm on HD 209458b, -105 +- 78 on WASP-80b). Not significant.
+- Stellar radius and mass come from different solutions for some hosts: at most 0.17 width in any abundance. Not fixed.
 
 ### Outside reviews: survey design
 

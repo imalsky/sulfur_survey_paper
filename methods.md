@@ -477,6 +477,9 @@ The numbers and sources behind each point are in [the same section of the long f
 
 - **One column stands for both limbs.** On WASP-39b, dayside geometry moves the SO2 band by -122 ppm [M]. Only four planets have a measured limb
   difference, and the bias does not simply follow it: HD 209458b has a small one, yet its C/O is 0.12 from one column and 0.39 from two limbs (Maguire et al. 2026).
+- **Levels between instruments.** Two JWST instruments, or two detectors of one, can differ by up to about 1 % of the depth, and MIRI mostly sits low. On MIRI most of it is known: two effects of the counts,
+  which are in the errors, and our way of adding up the light, which reads MIRI's shortest wavelengths about 0.3 % too shallow. The last is not corrected, because it moves no result by more than its error.
+  A free offset for each instrument takes a constant step up. On HD 209458b and WASP-107b the MIRI offset trades against the mineral cloud: with it held at zero, HD 209458b's cloud is about 5 to 8 times thinner.
 - **Kzz is one number** for every height and gas. Circulation models give a Kzz that changes with height, temperature and gas.
 - **UV cross sections ignore temperature.** Hot tables would move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets. The shifts on WASP-39b,
   WASP-107b and HAT-P-1b are not known without a new fit.

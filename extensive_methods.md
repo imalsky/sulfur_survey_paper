@@ -2008,6 +2008,9 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`. Tests and num
 - The chemistry is gas-phase and holds no graphite. At a bulk C/O of 1.2, equilibrium with graphite keeps the gas at C/O 1.00-1.08 at 1 mbar
   and 1000-1400 K (Tsai et al. 2017; Moses et al. 2013). So the C/O above 1 is a gas-phase ratio, and a posterior above 1 is reported only as
   carbon-rich, never as a value (decided by the maintainer).
+- The level of a spectrum can differ between instruments: NIRSpec reads 0.4-0.7 % of the depth above NIRCam on both planets that have both, and MIRI 0 to 1 % below the near infrared (up to 2 % against the survey's own models). Known parts at
+  MIRI's blue end (5-5.5 um): the two count effects, 0.2-1.8 % and in the errors, and optimal extraction with a fixed profile, which reads 0.2-0.35 % too shallow because the star's image narrows in transit. The last is neither corrected nor in the errors:
+  it can move no parameter of the five MIRI fits by more than 0.8 of its width. The free offset of each visit and detector (+-600 ppm) takes a constant step. A MIRI step and a mineral cloud look alike [M, `notes.md` "MIRI counts that depend on brightness, and the level of MIRI"].
 - Near C/O 1.2 about a quarter of the prior draws that solve at solar C/O do not converge within the step cap and are rejected, mostly at low
   Kzz, so the prior is thinner there than its stated uniform shape [M, 52 of 70 draws on four planets].
 - C6H6 and C2H6 reach mixing ratios of 1e-3 and 3e-4 at C/O above 0.9 in some draws and have no opacity table. C2H4, CN and C2 were added for
