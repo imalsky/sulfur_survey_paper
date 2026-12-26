@@ -1339,7 +1339,7 @@ Left out of every fit:
 - WASP-107b NIRISS SOSS, from the new fits on (below; decided).
 - The NIRISS bin near 1.083 um, which holds a line of helium escaping from the planet ("Building the fit input").
 
-The entries below are changes that were tested or proposed. Each says whether it is in the spectra. "Earlier spectra" are those before the full rerun, which every finished fit used. Open means the test is not finished.
+The entries below are changes that were tested or proposed. Each says whether it is in the spectra. "Earlier spectra" are those before the full rerun, which every fit before those of 2026-12-24 used. Open means the test is not finished.
 
 - **WASP-107b G395H NRS2.** Its slope against Sing et al. 2024 is +82 ppm/um (4.5 scaled errors). No choice their paper
   states explains it; free limb darkening in every bin removes it. It returns to the fit only with a shown cause. NRS1 of the same visit is
@@ -1945,7 +1945,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - Each planet's Kzz and S/O are reported beside the share of the prior its chemistry rejected, by fifth of the Kzz, S/O, metallicity and C/O priors
   (the certificate's `prior_batch` block, from the run's first batch). A deficit of posterior weight at low Kzz, where that share is largest, is not
   read as a measurement.
-- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; launched 2026-12-24, results provisional until all are in; current status: vulcan-retrieval `notes.md` "Current state"). A run that reaches its time limit before
+- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; launched 2026-12-24, all finished; results provisional until the three new fits with the shared MIRI errors are in; current status: vulcan-retrieval `notes.md` "Current state"). A run that reaches its time limit before
   3000 effective samples is resumed from its checkpoint automatically, at most twice (decided); HAT-P-12b and WASP-107b are not covered, and a run that crashes or fails its end check
   is looked into first (vulcan-retrieval `notes.md` "HPC (NAS GH200) and daw"). There are no injection
   runs, no S/O classes and no separate pilots (decided by the maintainer).

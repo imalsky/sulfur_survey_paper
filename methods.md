@@ -6,7 +6,7 @@ main result is the sulfur-to-oxygen ratio (S/O).
 
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **The spectra are new, not all the fits are.** Every visit was reduced again in December 2026 with the choices on this page. The earlier atmospheric fits used the spectra before that. All 15 fits of the new ones were launched on 2026-12-24, and their results are provisional until all are in. The current status is in the vulcan-retrieval `notes.md` ("Current state"). The results quoted on this page are still from the earlier fits.
+- **The spectra are new, not all the fits are.** Every visit was reduced again in December 2026 with the choices on this page. The earlier atmospheric fits used the spectra before that. All 15 fits of the new ones were launched on 2026-12-24, and all have finished and passed their end checks. Three (HD 209458b, WASP-80b, WASP-107b) are being fitted again with a later MIRI error, and all results are provisional until those are in. The current status is in the vulcan-retrieval `notes.md` ("Current state"). The results quoted on this page are still from the earlier fits.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -175,15 +175,15 @@ tests, so C/O and O/H may be slightly off on cool hosts.
 
 ### Error bars and noise shared between bins
 
-The size of the errors is fitted for each light curve, and the atmospheric fit inflates them no further. Two things are new in the fits now running (decided):
+The size of the errors is fitted for each light curve, and the atmospheric fit inflates them no further. Two things are new in the fits launched on 2026-12-24 (decided):
 
-- **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as the finished fits do, makes slopes look too certain. Every new retrieval will
-  use a published error matrix that describes the sharing (Holmberg & Madhusudhan 2023), measured from what is left of each light curve after its fit.
+- **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as the earlier fits did, makes slopes look too certain. Every new retrieval
+  uses a published error matrix that describes the sharing (Holmberg & Madhusudhan 2023), measured from what is left of each light curve after its fit.
   On NIRCam, 3 to 16 % of the noise is common to all bins of a detector, and neighbouring bins share up to 30 % more. Elsewhere at most 3 % is common to all bins [M].
 - **[Three added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, the uncertainty of the
   sky correction on MIRI, and MIRI counts that do not follow a star's light exactly. The last makes transits look slightly too shallow at the blue end of MIRI, most on the
   brightest star. We measured it on stars alone, by one rule for all five planets. We do not correct the depths: the fit may shift the MIRI spectrum by this known shape.
-  This error was added last, so of the runs launched on 2026-12-24 none has it. HD 209458b, WASP-80b and WASP-107b are being fitted again with it. On HAT-P-12b and WASP-39b it changes almost nothing, so their fits are corrected afterwards.
+  This error was added last, so of the runs launched on 2026-12-24 none has it. HD 209458b, WASP-80b and WASP-107b are being fitted again with it. On HAT-P-12b and WASP-39b it changes almost nothing, so they need no new fit.
 
 ### Accepting a spectrum
 

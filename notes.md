@@ -38,7 +38,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   errors".
 - Retrieval: all 15 run files are on the spectra of the full rerun (vulcan-retrieval `adfe894`, `0a8a4ff`, `9da86e1`, `79bfa4f`). The 15 new fits started on the NAS on 2026-12-24, 13:17 PT, one job per planet: HAT-P-12b
   and WASP-107b on `gpu_long` (72 h, so to about 13:20 on Dec 27), the other 13 on `gpu_normal` (24 h, to about 13:20 on Dec 25). The GPU solver test passed first, and so did one-batch tests of the five largest models
-  (the MIRI planets); the other ten planets had no test of their own. Their results are provisional until all 15 are in. The current status is in the vulcan-retrieval notes "Current state", the values in
+  (the MIRI planets); the other ten planets had no test of their own. All 15 have finished and passed the end check; HD 209458b, WASP-80b and WASP-107b are being fitted again with the shared MIRI errors, and the results are provisional until those are in. The current status is in the vulcan-retrieval notes "Current state", the values in
   "Survey: the fits on the full-rerun spectra" there. Every other finished or corrected posterior
   is from our spectra before it (`649e0d2`). Earlier, on interim
   specs of published spectra, the HD 189733b fit finished; the WASP-39b fit stopped unfinished and
@@ -1068,7 +1068,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - Gas mixing alone is most of it. The labels move WASP-96b, WASP-166b and TOI-1130b by at most 0.05 sigma. On the older
     WASP-39b run the mixing (C/O -0.44, S/O -0.26) and the spectra (C/O +0.49, S/O +0.23) nearly cancel.
   - "Stand-in": a wide weighting of a run still exploring (`temper.py`), so its sigma is only a guide.
-  - The old WASP-107b run was stopped; the new one is running ("Current state"). It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
+  - The old WASP-107b run was stopped; the new one has finished and is being repeated with the shared MIRI errors ("Current state"). It has no star term ("Starspots and stellar UV"). Its final spectra fit its rows as the estimated ones did (best chi-square 699 against 704). The 6.75-7.00 um bin is not among the
     eight worst of the MIRI channel with or without a star term, so it does not cause the misfit [M, `resid.py`].
   - Leaving that bin out changes the shifts of HD 209458b, WASP-39b and WASP-80b by at most 0.06 sigma and their best chi-square by at
     most 0.8 [M, `verdict.py`]. It stays in.
@@ -3068,8 +3068,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
       no more than the steps between NIRSpec and NIRCam. Its visit ends 0.86 h after first contact, so the baseline part cannot be settled without a full transit.
     - *An independent analysis of the same files* agrees on a common tendency of MIRI to read shallow and on detector and extraction as the leading cause, with moderate confidence. It found the extraction effect. At the same wavelengths (4.74-4.92 um, three MIRI rows below our cutoff) it gets MIRI
       336 +- 102, 320 +- 86, 175 +- 67, 396 +- 133 and 707 +- 96 ppm shallower than the near infrared (order as above), so the atmosphere cannot make the step at those wavelengths. Baseline, orbit and limb darkening come out small there too; spots could matter on WASP-107b only.
-      It holds that the brightness effects need correcting and not only an offset; here they are errors that the bins share. The inputs it read without those errors are the first fits; two are being refitted.
-    - Verdict: the step is several effects of 0.1-1.8 % of the depth, not one error. No rerun follows beyond the two refits with the shared count errors. The free offset (+-600 ppm) takes up a constant step, whatever makes it. HAT-P-12b's larger shift is the next entry. A level step and a mineral cloud look alike, so the mineral amount depends on leaving the offset free: at zero it is 0.7 to 0.9 dex lower on HD 209458b (`refit209b_*.csv`, seven samples).
+      It holds that the brightness effects need correcting and not only an offset; here they are errors that the bins share. The inputs it read without those errors are the first fits; three are being refitted.
+    - Verdict: the step is several effects of 0.1-1.8 % of the depth, not one error. No rerun follows beyond the three refits with the shared count errors. The free offset (+-600 ppm) takes up a constant step, whatever makes it. HAT-P-12b's larger shift is the next entry. A level step and a mineral cloud look alike, so the mineral amount depends on leaving the offset free: at zero it is 0.7 to 0.9 dex lower on HD 209458b (`refit209b_*.csv`, seven samples).
     - *HAT-P-12b's 192 +- 44 ppm* (free gases, both count effects off) [M, `even_shift/hatp12b_causes.log`, `hatp12b_start_term.log`, `hatp12b_slit.log`]. It is a sum of small known effects, two of them on MIRI and one on NIRISS, which sets the reference level:
 
       | Put in, one after the other | MIRI offset, ppm | Chi-square (177 bins), offset free and zero |
