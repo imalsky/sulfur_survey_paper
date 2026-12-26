@@ -4401,6 +4401,7 @@ The pages are `git show 580ea58^:docs/records/literature.md` and `recipe_notes.m
   - WASP-96b G395H: agrees that a shift made before plotting is the best lead for the flat offsets: the same figure's other spectrum sits 70.02 ppm off its own table on NRS1. Missing: their Eureka! Stage 6 table or the plot script.
   - WASP-166b NRS1: the free limb-darkening fit's posterior median and the extraction choices make all but 1 to 3 of the 23 ppm/um. REAL and already recorded ("WASP-166b red excess").
   - HD 209458b F444W: the same factor on their errors, 1.17 (F322W2 1.19), a plain scale and not a noise floor; the error bars drawn in their Figure 6 equal their table's. Missing: their light curves and samples.
+
 #### Causes recorded for six visits, checked from the raw evidence
 
 - Answers as received: `records/reduction_checks/cause_reviews/review_*.txt`. Each reviewer recomputed the key numbers.
