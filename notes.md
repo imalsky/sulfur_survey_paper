@@ -997,12 +997,35 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     Simulations left with under 50 effective rows are not counted, so this is a little too mild where Hubble pulls hard.
   - No conflict: the WFC3 chi-square under the JWST posterior is as expected on all six (20-82 % of simulations are above it).
   - Verdict: little gain, not added.
-- **WASP-107b's three missed MIRI bins** [M, `records/retrieval_method_checks/extra_gases/`; a log beside each script]. The survey fit's certificate warns of its MIRI chi-square, 50.8 for
+- **WASP-107b's three high MIRI bins** [M, `records/retrieval_method_checks/extra_gases/`; a log beside each script]. The survey fit's certificate warns of its MIRI chi-square, 50.8 for
   20 bins (p 1.7e-4). The bins at 6.62, 7.62 and 7.88 um lie 390, 181 and 241 ppm above the best row, 2.6 to 3.6 errors.
-  - *Not the reduction.* The three reductions of Dyrek et al. 2024 and that of Welbanks et al. 2024 have the same bins high, by 357 to 437, 217 to 372 and 190 to 253 ppm (`published_miri.log`). The errors that
-    MIRI's bins share hardly change it (48.8 to 47.1 on the best row). Moving MIRI's wavelengths by -0.12 to +0.20 um gains at most 4.4 in chi-square, at -0.04 um. On the other four MIRI planets the two bins at 7.6-7.9 um lie within 1.5 errors of the model below.
-  - *How the gases were tried.* A simpler model (petitRADTRANS, one free amount a gas, one temperature, the enstatite cloud) starts from its best fit of the whole spectrum, chi-square 125.0, and gets one more
-    gas at a time, 12 in all. The gain in chi-square by gas, with the gas's log10 mixing ratio:
+  - Verdict: the 6.62 um bin has the shape and strength of CS2, though the chemistry makes far too little of it. The 7.62 and 7.88 um bins are not settled. A top to the silicate cloud near 0.1 mbar, one more parameter, is the only possible change found that helps, and it leaves about 200 ppm in each,
+    which noise makes in 1 to 3 % of cases. A second MIRI LRS transit is what is missing: there is one. The common model stays as it is for all five MIRI planets, and the shift below is stated as this planet's systematic. The new fit will carry the same warning [I].
+  - *Not the reduction.* The three reductions of Dyrek et al. 2024 and that of Welbanks et al. 2024 have the same bins high, by 357 to 437, 217 to 372 and 190 to 253 ppm (`published_miri.log`). 22 other choices of
+    columns, rows, baseline, ramp and halves of our visit keep the mean excess of the three at 255 to 325 ppm (scripts not kept). On the other four MIRI planets the 7.6-7.9 um bins lie within 1.5 errors of the free-gas model.
+  - *How it was tested.* A free-gas model (petitRADTRANS, one amount a gas, one temperature) is fitted to all five detectors, 121 bins, with MIRI's errors and their correlation from 400 simulated light curves (`band_shapes.py`). "Added" counts parameters. "Noise share" is
+    the share of the simulated noise spectra with at least MIRI's chi-square, and the share with any two neighbouring high bins as strong as what is left at 7.62 and 7.88 um (`leftover.py`):
+
+    | Fit | Added | Chi-square | F322W2 (17) | NRS1 (30) | F444W (24) | NRS2 (30) | MIRI (20) | Noise share |
+    |---|---|---|---|---|---|---|---|---|
+    | survey's kind of model, mixed enstatite | 0 | 162.0 | 20.2 | 35.1 | 24.8 | 44.4 | 37.6 | 0.5 %, 0.8 % |
+    | + CS2, 10^-5.63 | 1 | 134.5 | 18.9 | 35.4 | 18.4 | 33.6 | 28.2 | 5 %, none |
+    | + CS2, enstatite with a cloud top | 2 | 123.9 | 18.8 | 34.5 | 19.6 | 32.8 | 18.2 | 45 %, 0.8 % |
+    | + CS2, enstatite in a layer | 3 | 121.9 | 19.4 | 34.6 | 18.7 | 32.8 | 16.4 | 57 %, 2 % |
+    | + CS2, a free Gaussian band for enstatite | 2 | 119.8 | 19.0 | 34.5 | 17.7 | 33.9 | 14.7 | 70 %, 12 % |
+    | enstatite with a cloud top, no CS2 | 1 | 153.1 | 19.9 | 34.2 | 26.1 | 43.6 | 29.4 | 3 %, 5 % |
+
+  - *The cloud top.* It lies at 0.11 mbar (10^-3.95 bar), from three starts, and gains 10.6. A second script, written without sight of the first and with a softer edge, puts it at 0.17 mbar and gains 8.9; without the two bins the gain is 3.4. A base besides, so that the cloud is a layer at 0.12 to 0.26 mbar,
+    gains 2.0 more. A base alone gains nothing. The cloud would hold a few per cent of the silicon of a gas of 10 times solar metals. Why it helps [I]: below its top the cloud is opaque over most of its band, so the band is flat and its wings at 7.6-7.9 um count for more. HD 209458b and WASP-39b gain nothing from a top (0.0 and 0.2, `cloud_top_others.log`).
+    The free Gaussian that fits best has its centre at 8.68 um and a sigma of 1.21 um. Welbanks et al. 2024 (arXiv:2405.11018) needed the same one in their free fits of this visit, centre 8.2 (+0.7, -0.6) um and width 1.17 um, and found no silicate that makes it. Different clouds on the two halves of the limb
+    gain 8.7 for four parameters.
+  - *CS2.* It absorbs at 4.6 and 6.6 um, and each side asks for the same amount alone: 10^-5.51 without MIRI (gain 18.7), 10^-5.43 without F444W and NRS2 (gain 13.2, nearly all from the 6.62 um bin). With 18 gases tried, the first is about 3.6 sigma [E]. That is about 1 % of the planet's sulfur.
+    Against it: the survey fit has the gas in it, and its chemistry makes 10^-9.9, 10^-9.3 and 10^-8.4 at 10, 1 and 0.1 mbar (`gases_in_fits.log`); arXiv:2604.13168 reports CS2 on WASP-80b and none on WASP-107b, and puts that down to the planet's low CH4 (10^-6.5 here too).
+    For it: a newer network makes over 10^7 times more CS2 on a WASP-107b rich in CH4 than the 2022 one (arXiv:2505.12152). None of the four papers on this planet's spectrum names it. So the shape is measured and CS2 the only gas tried that has it; that the gas is there is not proven [I].
+  - *Not the answer.* Without CS2, 26 gases: only CS (17.3) and H2O2 (22.2) fill the 7.6-7.9 um pair, CS with 7 times all the sulfur and H2O2 with 10^-6.3 where the chemistry makes 10^-20 (`extra_gas.py`; 14 of the gases by a script not kept). Beside CS2, the gain over 134.5: a hot layer on top 3.1, a cool one 3.1, spots of 3500 K on
+    each visit 2.9 (four parameters). Three changes fit as well as the cloud top and cannot be true: gas or SO2 bands of 980 to 1080 K on MIRI alone over gas at 420 to 460 K (15.1 and 14.3), and solid sulfur, S8 (14.1), which needs 10 times the planet's sulfur or more. Of 74 published condensates mixed through the atmosphere and their
+    2,701 pairs, no possible one comes near the free band (`cloud_materials.log`: MIRI's chi-square is 16.7 for the band, 34.5 for enstatite, 23.4 for ZnS, which would need 20 to 35 times the planet's zinc [E]).
+  - *Gases one at a time*, an earlier round with the survey's own MIRI errors and without NRS2, chi-square 125.0 at the start (`extra_gas.py`). Gain, with the log10 mixing ratio:
 
     | Gas | WASP-107b | WASP-80b | HD 209458b | WASP-39b | HAT-P-12b |
     |---|---|---|---|---|---|
@@ -1012,13 +1035,11 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     | CS2 and CS | 32.9 (-5.8, -2.2) | 42.4 (-2.3, none) | 0 | 0 | 0.8 |
     | CS2 and H2O2 | 38.1 (-6.1, -6.0) | 43.2 (-2.2, -3.3) | 0 | 0 | 1.5 |
 
-    On WASP-107b the other nine (H2CO, SO, SH, OCS, C2H2, N2O, NO, C2H4, CH3) gain at most 1.0 each. On WASP-80b CH3 gains 17.6 (at 10^-3.0), H2CO 8.6, C2H2 5.6 and C2H4 2.8. Every fit already has H2O, CO, CO2, CH4, NH3, HCN, H2S and SO2.
-  - *6.62 um: CS2 fills it.* Two separate bands ask for a like amount: 10^-5.4 without the 6.5-6.75 um bin, 10^-5.5 without 4.4-4.8 um. With CS or H2O2 beside it the amount is 10^-6.6 to 10^-5.4. The survey fit has CS2 in it, but its chemistry makes 10^-9.9,
-    10^-9.3 and 10^-8.4 at 10, 1 and 0.1 mbar, 60 times below the least of these at best and mostly 1,000 times or more (`gases_in_fits.log`). 10^-5.5 would hold about 1 % of the planet's sulfur. On WASP-80b CS2 is published (arXiv:2604.13168), and that planet's survey fit makes 10^-5.7 to 10^-4.9 of it.
-  - *7.62 and 7.88 um: no gas identified.* CS and H2O2 both fill the pair and neither is believable. CS needs 7 times all the sulfur in the survey fit, and without the pair it gains 0.9. H2O2 needs 10^-6.3 where the chemistry makes 10^-20, and without the pair it gains
-    2.6. Two bins cannot tell one broad band from another [I]; a second MIRI transit or a finer spectrum would be needed.
-  - Limits: one amount for the whole column, best fits and not evidences, and 12 gases tried on one spectrum, so the gains overstate the case for any one of them. The CS2 table has no hot bands.
-  - Verdict: no change to the reduction or the fit follows. The new fit of WASP-107b will probably carry the same warning [I].
+    On WASP-107b the other nine (H2CO, SO, SH, OCS, C2H2, N2O, NO, C2H4, CH3) gain at most 1.0 each. On WASP-80b CH3 gains 17.6 (at 10^-3.0), H2CO 8.6, C2H2 5.6 and C2H4 2.8, and that planet's survey fit makes 10^-5.7 to 10^-4.9 of CS2. A free band for enstatite gains at most 3.6 on the other four planets.
+  - *What it does to the survey fit*, a rough linear estimate from its rows (`shift_survey_fit.log`). With neither feature in the data O/H would be 0 to 50 % higher (0 to 2.3 of its errors) and S/O 10 to 35 % lower (0.2 to 1.1). The range covers a top or a layer and
+    three sets of MIRI errors: the finished fit's, the new fit's (only 39 effective rows) and the simulated ones. CS2 alone gives +0.2 to +1.1 and -0.7 to -0.9. C/O moves by at most 0.5 and Kzz by at most 1.1. A real number needs a survey fit with both terms.
+  - *The warning itself is overstated.* Pure noise put through the survey's own MIRI errors for this visit gives a chi-square of 33 on average for 19 degrees of freedom, and 31.5 with the new fit's: the errors of the bins below 6.25 um (49 to 68 ppm) are about half the scatter of the simulated ones.
+  - Limits: one amount and one temperature for the whole column, best fits and not evidences; the two count effects' own errors are left out (at most 1.9 in MIRI's chi-square); NRS2 has a free slope (5.8 in the first row, nothing in CS2's gain); the CS2 table has no hot bands. The 7.62 and 7.88 um excess leans on three detector columns.
 
 ## What the corrected code and spectra do to the runs
 
