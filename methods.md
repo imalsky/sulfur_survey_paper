@@ -371,7 +371,7 @@ Left alone:
 - NIRCam and NIRSpec disagree in shape between 2.8 and 3.7 um. The likely cause is two jumps in the NIRCam spectrum, at 2.89 and 3.39 um. The fit uses only NIRSpec there, so it does not see the conflict.
 - Four outlier bins are kept.
 - Three MIRI bins, near 6.6, 7.6 and 7.9 um, show deeper transits than the fit. The gas CS2 would explain the first, but our chemistry makes far too little of it. A silicate cloud that ends near 0.1 mbar explains part of the other
-  two; ours reaches the top of the atmosphere. Noise is not ruled out, and a second MIRI transit would tell. We keep the common model. Without these features O/H would be up to 50 % higher and S/O 10 to 35 % lower, at most 2.3 and 1.1 of their errors [E].
+  two; ours reaches the top of the atmosphere. Noise is not ruled out, and a second MIRI transit would tell. Keeping the common model, with this as a caveat, is proposed. Without these features O/H would be up to 50 % higher and S/O 10 to 35 % lower, at most 2.3 and 1.1 of their errors [E].
 - There is a dip in the NIRISS light curve as the planet finishes entering the star.
 - On the bluer NIRSpec detector, the first half of the readings within each integration gives transits about 170 ppm deeper than the second half.
 - The star is active, but its borrowed ultraviolet spectrum does not account for that. Without a starspot term, the metallicity may also come out too high.

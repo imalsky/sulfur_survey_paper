@@ -1000,7 +1000,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
 - **WASP-107b's three high MIRI bins** [M, `records/retrieval_method_checks/extra_gases/`; a log beside each script]. The survey fit's certificate warns of its MIRI chi-square, 50.8 for
   20 bins (p 1.7e-4). The bins at 6.62, 7.62 and 7.88 um lie 390, 181 and 241 ppm above the best row, 2.6 to 3.6 errors.
   - Verdict: the 6.62 um bin has the shape and strength of CS2, though the chemistry makes far too little of it. The 7.62 and 7.88 um bins are not settled. A top to the silicate cloud near 0.1 mbar, one more parameter, is the only possible change found that helps, and it leaves about 200 ppm in each,
-    which noise makes in 1 to 3 % of cases. A second MIRI LRS transit is what is missing: there is one. The common model stays as it is for all five MIRI planets, and the shift below is stated as this planet's systematic. The new fit will carry the same warning [I].
+    which noise makes in 1 to 3 % of cases. A second MIRI LRS transit is what is missing: there is one. Proposed, not decided: the common model stays as it is for all five MIRI planets, and the shift below is stated as this planet's systematic. The new fit will carry the same warning [I].
   - *Not the reduction.* The three reductions of Dyrek et al. 2024 and that of Welbanks et al. 2024 have the same bins high, by 357 to 437, 217 to 372 and 190 to 253 ppm (`published_miri.log`). 22 other choices of
     columns, rows, baseline, ramp and halves of our visit keep the mean excess of the three at 255 to 325 ppm (scripts not kept). On the other four MIRI planets the 7.6-7.9 um bins lie within 1.5 errors of the free-gas model.
   - *How it was tested.* A free-gas model (petitRADTRANS, one amount a gas, one temperature) is fitted to all five detectors, 121 bins, with MIRI's errors and their correlation from 400 simulated light curves (`band_shapes.py`). "Added" counts parameters. "Noise share" is
@@ -4815,7 +4815,7 @@ to 0.1 ppm). Its scripts and logs are in `records/reduction_checks/ld_grids/revi
   group is dropped since the full rerun ("MIRI: one settling rule, trace terms and extraction width"); the change is under a third of an error bar in every bin.
 - Core count of the jump step with clipping across integrations: on WASP-39b MIRI LRS seg001 and seg005 (198
   integrations x 100 groups), 1 against 12 cores gives bit-identical group flags (93,323 and 26,158 flagged samples)
-  [M, `scratch/miri_tests/core_test/`, numbers kept here]. stcal 1.22.0 warns that clipping "may be inaccurate for
+  [M, `core_test/` in `scratch/miri_tests.tar.zst`, numbers kept here]. stcal 1.22.0 warns that clipping "may be inaccurate for
   unevenly sampled ramps" on this visit; its condition seems to fire whenever clipping is on [I, not checked].
 - The blue bins. The review finds the elimination incomplete and accepts the pilot provisionally (medium).
   - The record does not mask the first integration of a segment in its spectral light curves; removing

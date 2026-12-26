@@ -72,7 +72,7 @@ was made (a script beside the table or log it wrote), `paper_figures/` is the fi
 | `code/retrieval_spec_builder/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval), with `tests/` (pytest, run from this folder with the workspace `.venv`) |
 | `code/so2_significance/` | The SO2 significance of each planet: `chemistry_table.py` (equilibrium gas table), `atmosphere.py` (the model), `gas_removal.py` (the two fits of one planet, with equilibrium or free gases), `run_survey.py` (every planet that is due), `published_wasp39b.py` (the check cases), `tests/` |
 | `data/so2_significance/` | Its results: `<run>/<equilibrium or free>/result.json` and `so2_significance.csv`. Samples and logs are not in git |
-| `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git |
+| `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git. Identical large files are hard links to one copy, so never edit a finished product in place: write a new file and rename it over the old one |
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
 | `data/published_spectra/` | Published spectra and their manifest; `raw/` holds downloads and is not in git |
 | `data/miri_blank_skies/` | The blank-sky exposures `miri_sky.py` reads |
@@ -122,7 +122,8 @@ Logs, saved control files and JSON results written before this layout name the o
 - The queue deletes no raw file; the maintainer decides when any go. It deletes only the Stage 1 and 2 files it wrote itself. Earlier products are moved to `superseded_<time>/`.
 - Raw files of finished visits are zipped in place (`uncal/*_uncal.fits.zst`), as are the SOSS `*pixelflags.fits`. Before a visit is
   extracted again or a check reads them, unzip them with `zstd -d --rm <files>`: the drivers look for `.fits`, and the queue
-  would download the raw files again.
+  would download the raw files again. Some idle `scratch/` folders that scripts in `records/` read are zipped where they stood:
+  unpack one beside its archive with `tar --zstd -xf <folder>.tar.zst`.
 - MAST downloads fail now and then; the queue tries again for about six hours. Zenodo refuses this machine: the maintainer
   downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Investigate before bringing it to the maintainer:
