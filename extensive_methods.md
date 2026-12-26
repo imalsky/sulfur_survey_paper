@@ -942,6 +942,8 @@ measured; the HAT-P-30b file has 10).
     TOI-1130b; +10.8 % and +0.27 deg for HAT-P-26b at e = 0.124). So for these two planets the fitted a/R* is
     not the physical one [I]. Each stays inside the white-light prior of 0.6 to 1.4 times the catalogue
     value.
+  - HAT-P-11b, an added planet, has the largest eccentricity, e = 0.218 (Yee et al. 2018): 0.12 ppm in white light for any direction of the
+    orbit, and under 0.06 ppm in a bin against white light [M, the same log].
   - So no planet gets an eccentric orbit, and the rule stays one for every planet.
   - Xue et al. 2024 fix e = 0 on HD 209458b [M, the same saved text].
 - The white-light priors are ours [M, `code/reduction_pipeline/targets.toml`]: a/R* uniform over 0.6-1.4 times

@@ -73,12 +73,15 @@ CASES = [
         90.0,
         "Raynard et al. 2018 (raynard18_ngts2.txt 1013-1032), free fit, not adopted; no omega",
     ),
+    ("HAT-P-11 b", "Yee18", 0.218, 19.0, "Yee et al. 2018, omega of the star; the planet's is 199 (arXiv:2612.27513 Table 1)"),
 ]
 
 # Planets with no in-house reduction yet borrow the limb darkening of the reduced host nearest in Teff
 # (HD 189733 5052 K -> HAT-P-26 5079 K; HD 209458 6091 K -> HAT-P-30 6304 K; WASP-80 4143 K -> TOI-1130
-# 4360 K; NGTS-2 6478 K -> HAT-P-30 6304 K), with a 60 s cadence and a window of three transit durations.
-PROXY = {"HD 189733 b": "HAT-P-26 b", "HD 209458 b": "HAT-P-30 b", "WASP-80 b": "TOI-1130 b", "NGTS-2 b": "HAT-P-30 b"}
+# 4360 K; NGTS-2 6478 K -> HAT-P-30 6304 K; HAT-P-11 4653 K -> TOI-1130
+# 4360 K), with a 60 s cadence and a window of three transit durations.
+PROXY = {"HD 189733 b": "HAT-P-26 b", "HD 209458 b": "HAT-P-30 b", "WASP-80 b": "TOI-1130 b", "NGTS-2 b": "HAT-P-30 b",
+         "HAT-P-11 b": "TOI-1130 b"}  # fmt: skip
 PROXY_CADENCE_S = 60.0
 
 
