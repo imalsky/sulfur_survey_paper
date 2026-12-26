@@ -1424,8 +1424,8 @@ The entries below are changes that were tested or proposed. Each says whether it
 Errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
 `<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
 a planet that lacks it. Each bin has a lower and an upper error there; the fit uses their mean. The NIRCam and the MIRI sky error came first, decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
-both where they apply, with the spectra of the full rerun. The MIRI count error was adopted later, for all five MIRI planets. The run files of HD 209458b and WASP-80b hold it, and both
-are being fitted again; the runs of WASP-39b, HAT-P-12b and WASP-107b do not, and are checked by reweighting when they finish. Of the earlier runs, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
+both where they apply, with the spectra of the full rerun. The MIRI count error was adopted later, for all five MIRI planets. The run files of HD 209458b, WASP-80b and WASP-107b hold it, and the first two
+are being fitted again; those of WASP-39b and HAT-P-12b do not. The runs of WASP-39b, HAT-P-12b and WASP-107b started without it and are checked by reweighting. Of the earlier runs, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
   out"). Measured again on the spectra with the row-by-row noise step it is the same (0.400 +- 0.011 % on the four HD spectra, 0.389 +- 0.010 % on all 11 visits). A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
