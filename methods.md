@@ -183,7 +183,7 @@ The size of the errors is fitted for each light curve, and the atmospheric fit i
 - **[Three added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, the uncertainty of the
   sky correction on MIRI, and MIRI counts that do not follow a star's light exactly. The last makes transits look slightly too shallow at the blue end of MIRI, most on the
   brightest star. We measured it on stars alone, by one rule for all five planets. We do not correct the depths: the fit may shift the MIRI spectrum by this known shape.
-  This error was added last, so of the runs launched on 2026-12-24 none has it. HD 209458b and WASP-80b are being fitted again with it.
+  This error was added last, so of the runs launched on 2026-12-24 none has it. HD 209458b, WASP-80b and WASP-107b are being fitted again with it. On HAT-P-12b and WASP-39b it changes almost nothing, so their fits are corrected afterwards.
 
 ### Accepting a spectrum
 

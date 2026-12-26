@@ -604,7 +604,8 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - What is lost: 1.02-2.43 um, so the water bands there and most of the leverage on the cloud slope [I]. No SO2 band is lost: eight F444W bins cover 3.89-4.21 um (errors 44-52 ppm) and MIRI
     covers 7-9.25 um. 91 bins stay, 2.45-10 um. The offset reference becomes F322W2, by the rule of the bluest group; the best row's offsets against it are +86 (NRS1), -171 (F444W) and
     -420 ppm (MIRI), inside the +-600 prior. On the spectra of the full rerun the 1,304 saved rows give MIRI -387 to +220 ppm against F322W2, median -151
-    [M, `records/retrieval_method_checks/reweighting/scripts/w107_miri_offset.py`]; those rows are not a settled posterior, so check the new fit's own. The reference radius moves by -0.07 %. No prior changes.
+    [M, `records/retrieval_method_checks/reweighting/scripts/w107_miri_offset.py`]; those rows are not a settled posterior. The unfinished fit on those spectra gives -413 +- 45 ppm, and -514 +- 54 with MIRI's two shared errors; limits of +-1200 would move no parameter by more than 0.03 widths, so +-600 stays
+    [M, `results/miri_shared_early_wasp107b.log` there]. The reference radius moves by -0.07 %. No prior changes.
   - What is left [M]: the best row then has 175 for 91, with no single culprit: each instrument alone is fitted (7/16, 36/30, 26/25, 29/20) and leaving out any one more does not mend the rest.
     The largest misses are at 6.5-7.0 um (+344 ppm), 4.3-4.5 (-100) and 4.5-4.7 (+91); the 4.0-4.12 um SO2 bins fit (3.6 for 3). The run searched where NIRISS led it, so a new fit should do better [I].
   - The composition depends on the choice [M, 30 best rows, 16-84 %, not a posterior]: O/H 13 [6, 19] x solar with NIRISS and 86 [21, 154] without; S/O 0.60 [0.25, 1.65] and 0.19 [0.08, 0.46].
@@ -886,7 +887,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   vulcan-retrieval `output/survey/*_corrected/run/nautilus_posterior.npz`]:
   - O/H above 150 x solar holds 6.7 times the prior's weight on GJ 3470b and 3.6 on TOI-1130b, and less than the prior's on the other eight. Both are lower limits at most (entries on each planet in this section).
   - C/O below 0.1 holds 5.2 times the prior's weight on HAT-P-30b and 2.9 on TOI-1130b, so upper limits; at most 1.9 on the others. A check reports the same for HD 209458b, from its unfinished run [I].
-  - To look at in the new fits: HD 209458b's Kzz at the 1e7 floor, and WASP-107b's MIRI offset against its 600 ppm limit. An upper limit on S/O is quoted with the prior's lower edge (0.01 x solar), since it depends on it.
+  - To look at in the new fits: HD 209458b's Kzz at the 1e7 floor. WASP-107b's MIRI offset is looked at: its 600 ppm limit does not matter ("WASP-107b without its NIRISS spectrum"). An upper limit on S/O is quoted with the prior's lower edge (0.01 x solar), since it depends on it.
 - **A slope limit of 12, with the cloud integrated over.** S/O moves by at most 0.1 sigma on HD 189733b, WASP-15b,
   HAT-P-26b, TOI-1130b, WASP-166b, WASP-39b (older run), and the unfinished HD 209458b and GJ 3470b [M,
   `records/retrieval_method_checks/reweighting/`]. WASP-96b: O/H +0.29, S/O -0.25. Unfinished HAT-P-1b: S/O +0.26, C/O +0.17;
@@ -3089,7 +3090,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: not corrected; two errors shared by all bins of a visit (`extensive_methods.md` "Errors added to the fit's"). An outside review checked the code and the size, found the ramp weights and the gain by row missing, now in, and
     would rather correct the depths.
     HD 209458b's finished fit reweighted to the two errors [M, 3,081 rows computed again; `records/retrieval_method_checks/reweighting/` (`scripts/miri_shared.py`, `results/miri_shared_<case>.log`)]: O/H -0.4, S/O -0.55 and the mineral -1.2 of the old widths, C/O unchanged, with 91 of 1,492 effective rows left (6 %), so it fails the reweighting rule.
-    WASP-80b's keeps 29 of 1,222 and fails too. Both are being fitted again (vulcan-retrieval notes "Survey: the fits on the full-rerun spectra"). For HD 209458b with the depths corrected instead: O/H -0.8, S/O -0.75, mineral -2.0, from too few rows to trust [E].
+    WASP-80b's keeps 29 of 1,222 and fails too. Both are being fitted again (vulcan-retrieval notes "Survey: the fits on the full-rerun spectra").
+    The other three were checked before their fits ended [M, about 1,440 rows each from the checkpoints; `scripts/miri_shared_early.py`, `results/miri_shared_early_<case>.log`]. WASP-107b keeps 29 of 777 (4 %, 95 % range 2 to 22 %; Pareto k 3.3) and fails, so it is
+    fitted again too; with the errors half as large it keeps 30 % but still has k 0.9. HAT-P-12b (101 % kept) and WASP-39b (102 %) pass: no parameter moves by more than 0.07 widths, so neither needs a new fit. Their finished rows get the same check. For HD 209458b with the depths corrected instead: O/H -0.8, S/O -0.75, mineral -2.0, from too few rows to trust [E].
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
   `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4
