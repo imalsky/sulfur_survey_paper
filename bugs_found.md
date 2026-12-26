@@ -38,13 +38,6 @@ None of these is known to change a result.
   - A raw segment under the 100 MB floor of `query_mast.py` would be dropped with no count check (the smallest
     on disk is 343 MB).
   Open, not planned.
-- **Stage 5 does not repeat with the same seed:** the cause is not known. An earlier diagnosis (the seed sets only
-  the walkers' start, not emcee's moves) is wrong: emcee 3 draws its moves from numpy's global state, which the
-  seed sets [M, code read by a review]. One Stage 5 channel of WASP-96b NRS1 fitted twice from the same Stage 4
-  files with the same seed gives bit-identical samples [M, a review's run], so the difference enters upstream (the
-  white-light fit, Stage 4, or the multiprocessing of Stages 1-3). A repeat of WASP-15b differs by up to 4.2 ppm
-  (NRS1) and 5.6 ppm (NRS2), 0.08 of a bin error [M, `notes.md` "WASP-15b through the driver again, at Stage 1-3
-  revision 4"]. Open, not planned.
 - **A failed detector lookup reaches the raw-file delete; a `.done` marker skips the revision check.**
   Open, not planned.
 - **The phase guard adds 2400000.5 to an MJD in UTC and compares it with a BJD in TDB**

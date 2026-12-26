@@ -1604,14 +1604,18 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     the 11 joined upper edges of the science bins moved, by 1e-6 um. So the edge join changed no column, and the
     core count changed no flag on this visit ("Mismatches not shown to be errors").
   - MIRI LRS repeats bit for bit through Stage 5 when the whole run is redone (WASP-39b, the first-group control
-    above), so the NIRSpec Stage 5 non-repeat below is not in the shared fitting code alone [I].
+    above).
   - The bin files equal the edges inside the light-curve files.
-  - **Stage 5 does not repeat exactly, with the same seed.** The white-light orbits differ in the fifth digit
+  - **The fits differ from those of the revision 3 run, with the same seed.** The white-light orbits differ in the fifth digit
     (a/R* 7.54851 against 7.54825 on NRS1), and the science depths by at most 4.2 ppm (NRS1) and 5.6 ppm (NRS2),
-    0.08 of a bin error at most; the mean moves by 0.1 and 0.6 ppm. The control files are the same. The seed
-    reaches emcee's moves (emcee 3 copies numpy's global state, which the seed sets), and one channel fitted
-    twice from the same Stage 4 files is bit-identical [M, a review's run], so the difference enters upstream of
-    Stage 5. This is the run-to-run repeat of this visit; its source is open, not planned.
+    0.08 of a bin error at most; the mean moves by 0.1 and 0.6 ppm. The control files are the same.
+  - **Cause: the inputs of the two runs were not equal to the last digit; the fits themselves repeat exactly** [M,
+    `records/reduction_checks/seed_repeat/same_seed.py`, `same_seed.log`]. The NRS1 white-light fit made twice more from its Stage 4 files gives
+    the production samples bit for bit. So do the whole Stages 4 and 5 (white light) made five days apart, on both detectors. With one
+    limb-darkening coefficient changed by one part in 1e9, the chain takes another path and every sample differs; the medians move by at
+    most 0.04 of an error. A Markov chain turns any change of its input, however small, into its own sampling scatter, which is what "Seed repeat of the
+    fits" measures (1.1 to 2.7 ppm rms, 5.6 ppm at most). The two old runs did differ in input: 11 bin edges moved by 1e-6 um.
+    That the white-light input differed too is inferred: the older files are not kept [I]. Nothing to repair.
 - **Limb darkening, second coefficient free or fixed (WASP-15b)**
   [M, `records/reduction_checks/baseline_w15/limb_step.py`, `limb_step.log`; least squares on the R = 100 light
   curves of the setting-steps base, fixed minus free, in the published bin errors].
@@ -1911,7 +1915,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - `bg_thresh` [5,5] / `window_len` 13 (the WASP-80b files; ERS [7,7] / 7): not measured, stopped at the disk
     floor; it needs about 15-30 GB on an HD visit whose raw files are on disk.
   - Same seeds gave identical emcee output on 3 bins, which disagrees with "Seed repeat" (moves not seeded):
-    checked: the moves are seeded, and the repeat's difference enters upstream of Stage 5 (`bugs_found.md`).
+    checked: the moves are seeded, and equal inputs repeat bit for bit ("WASP-15b through the driver again").
 - **NIRCam wavelength solutions of the comparison references** [M unless tagged,
   `records/reduction_checks/nircam_wavelength/`: `nircam_wavelength.log`, `pin_references.log`,
   `crds_specwcs_history.log`, `cross_reduction_test.log`].
@@ -3056,8 +3060,25 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     - *An independent analysis of the same files* agrees on a common tendency of MIRI to read shallow and on detector and extraction as the leading cause, with moderate confidence. It found the extraction effect. At the same wavelengths (4.74-4.92 um, three MIRI rows below our cutoff) it gets MIRI
       336 +- 102, 320 +- 86, 175 +- 67, 396 +- 133 and 707 +- 96 ppm shallower than the near infrared (order as above), so the atmosphere cannot make the step at those wavelengths. Baseline, orbit and limb darkening come out small there too; spots could matter on WASP-107b only.
       It holds that the brightness effects need correcting and not only an offset; here they are errors that the bins share. The inputs it read without those errors are the first fits; two are being refitted.
-    - Verdict: the step is several effects of 0.1-1.8 % of the depth, not one error. No rerun follows beyond the two refits with the shared count errors. The free offset (+-600 ppm) takes up a constant step, whatever makes it. HAT-P-12b keeps 192 to 298 +- 44 ppm in every simpler model, with the count effects off; the
-      extraction explains about 60 of it and the rest is not explained. A level step and a mineral cloud look alike, so the mineral amount depends on leaving the offset free: at zero it is 0.7 to 0.9 dex lower on HD 209458b (`refit209b_*.csv`, seven samples).
+    - Verdict: the step is several effects of 0.1-1.8 % of the depth, not one error. No rerun follows beyond the two refits with the shared count errors. The free offset (+-600 ppm) takes up a constant step, whatever makes it. HAT-P-12b's larger shift is the next entry. A level step and a mineral cloud look alike, so the mineral amount depends on leaving the offset free: at zero it is 0.7 to 0.9 dex lower on HD 209458b (`refit209b_*.csv`, seven samples).
+    - *HAT-P-12b's 192 +- 44 ppm* (free gases, both count effects off) [M, `even_shift/hatp12b_causes.log`, `hatp12b_start_term.log`, `hatp12b_slit.log`]. It is a sum of small known effects, two of them on MIRI and one on NIRISS, which sets the reference level:
+
+      | Put in, one after the other | MIRI offset, ppm | Chi-square (177 bins), offset free and zero |
+      | --- | --- | --- |
+      | nothing | -192 +- 44 | 163.3, 173.2 |
+      | plain sums for optimal extraction (+64 to -33 ppm from 5 to 10 um), and the light of the planet's own night side at 900 K (14 to 33 ppm) | -137 +- 44 | 163.1, 168.4 |
+      | NIRISS with the limb-darkening strength its light curves ask for (depths 26 to 44 ppm smaller) | -93 +- 44 | 158.2, 160.6 |
+      | unocculted spots, 3 +- 3 % at 3800 +- 220 K, one cover for all visits | -37 +- 44 | 156.4, 156.7 |
+
+      - After the first three effects a zero offset costs 2.4 in chi-square (1.6 sigma), so nothing more is needed. The spots take the rest but are not asked for (1.8 lower for two parameters); such a cover is usual for a K4 star (mean 1.4 %, upper 4 %, Rackham et al. 2019), and the planet crosses a spot in the NIRISS visit. With a cover of its own for each visit the fit is no better (154.3 and 157.4 for two more parameters).
+      - The NIRISS part: its white light wants limb darkening 1.029 +- 0.007 times the model's (chi-square 17.6 lower), most at 1.54-1.79 um (1.060 +- 0.014, 17.4 lower, depth -66 ppm), where the fits also miss the spectrum by +46 +- 11 ppm. NIRSpec wants none (0.982 +- 0.014).
+        It goes into the limb-darkening reweighting planned for every planet, not into a rule for this one.
+      - Only 6 of the 10 in chi-square that a zero offset costs at first sit in MIRI's bins; NIRISS and NIRSpec hold the rest. Without NIRISS the offset is -155 +- 44 and a zero one costs 2.9, without NIRSpec -134 +- 44 and 3.1.
+      - *Not the cause.* The start of the visit: five forms of the term that fit about as well give 18,702 to 18,766 ppm for 5-9.9 um from five cuts (18,713 +- 30 in use); a line alone is rejected by 500 in BIC.
+        Sky left under the trace: 1 % of the sky would take 33 ppm at 5 um and 364 at 9.9, so it bends the spectrum; left free it comes out at 0.2 +- 0.6 % and the offset stays at -153 +- 73.
+      - *A second MIRI transit cannot decide.* In the slit (program 6219, 2025), refitted with our orbit, 5-9.9 um reads 18,567 +- 80 or 18,876 +- 81 ppm, by where the sky is taken, against 18,653 +- 38 here. It blocks the light below 4.5 um that folds back to about 5 um in the slitless mode, and still reads no deeper at 5-5.6 um
+        (18,075 +- 190; its first channel is suspect by its own paper, Dyrek et al. 2026). That folded light also makes the comparison at 4.74-4.92 um above unsafe on the slitless side.
+      - No refit follows: the shift is even to within the bin errors and the free offset holds it.
   - *HD 209458b's three high bins at 8.0-8.75 um* [M, same folder, `silicate_band.py`]: +148 +- 48 ppm above the finished fit, which three neighbouring bins reach by chance in 0.6 % of cases. With the two corrections in and gas amounts, haze and
     mineral cloud refitted they are +104 +- 49 ppm above, which happens in 38 % of cases, so no cause is needed. In an outside analysis of the finished fit no gas gives it and quartz grains gain 4.8 in chi-square. No other MIRI planet shows it.
   - Published practice (`records/reduction_checks/miri_settling/recipe_check/papers_miri_steps.csv`): most papers drop the first reading, a few the first four, five or twelve; none corrects either effect. Skipping every
@@ -3665,9 +3686,8 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Orbits: the inclination moves by at most 0.009 deg, against errors of 0.07 deg (WASP-15b) and 0.13 deg
     (WASP-166b); a/R* by at most 0.004 (WASP-15b) and 0.008 (WASP-166b); Rp/R* by at most 3e-6.
   - A repeat with the same seeds moves the depths by the same amount (at most 0.08 of a bin error, "WASP-15b
-    through the driver again"). The sampler's moves are seeded; the difference enters upstream of Stage 5
-    (`bugs_found.md`). So the test measures the fits' own
-    scatter, and a new seed adds nothing that can be seen above it.
+    through the driver again"), once any input differs in its last digits. Equal inputs with equal seeds repeat bit for bit.
+    So the test measures the fits' own scatter.
   - Verdict: WORKED for both gratings. The scatter of the fits is 0.03 to 0.04 of a bin error per bin and under
     1 ppm in the mean. No such test is recorded for the other modes.
 - **Limb-darkening grid: Stagger at the nearest node against MPS-ATLAS, 15 hosts and 36 visit-modes** [M,
@@ -4628,8 +4648,8 @@ code]).
 - Zero point-to-point MAD gives NaN or inf. REAL and fixed: `step_sigma` refuses a series with no
   point-to-point scatter, with a test.
 - The seed sets only emcee's start positions, not its moves [I]. WRONG: the moves are seeded, and one channel
-  repeats bit for bit [M]; the repeat's difference enters upstream (open, not planned). A repeat of
-  WASP-15b Stage 5 differs by up to 4.2/5.6 ppm, 0.08 bin errors [M, commit `89779f5`].
+  repeats bit for bit [M]. A repeat of WASP-15b Stage 5 differed by up to 4.2/5.6 ppm, 0.08 bin errors [M, commit `89779f5`], because its
+  inputs were not equal to the last digit ("WASP-15b through the driver again").
 
 #### G395H and G395M recipe (commits `52e4f29`, `bbabd0e`, `966e480`; review saved `a4b6f01`)
 
@@ -5282,7 +5302,7 @@ readings [I].
 - A planet search with the temperature floor near 400 K, and another look at the limb-asymmetry cut: not planned.
 - Durable Stage 3 and fit provenance: not planned.
 - Core count in the jump step; delete after a failed lookup; `.done` against revision; one queue: not planned.
-- emcee moves unseeded: WRONG (they are seeded; the repeat's difference enters upstream, not planned). (A chain
+- emcee moves unseeded: WRONG (they are seeded, and equal inputs repeat bit for bit). (A chain
   statistic that is not finite is an error now, and all 1,609 kept chains of the ten visits are finite; the
   edge-join test fails with the join removed.)
 - WASP-166b columns 1095-1096 under the new static-flag code: done; ramp rule
