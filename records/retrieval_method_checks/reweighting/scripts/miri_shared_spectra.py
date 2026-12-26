@@ -5,7 +5,7 @@ import numpy as np
 from retrieval_framework import config_schema as C
 from retrieval_framework.nautilus_report import config_from_json
 case, part, parts = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); run = Path(f"output/survey/{case}_all_nautilus")
-cfg = config_from_json(run / "config.json"); cfg = dataclasses.replace(cfg, out_dir=Path("/scratch/imalsky/unknowns/rew"), obs_dir=Path(f"data/survey/{dict(hd209458b='hd209b').get(case, case)}").resolve(), cold_lanes=1); C.export_network(cfg)
+cfg = config_from_json(run / "config.json"); cfg = dataclasses.replace(cfg, out_dir=Path("/scratch/imalsky/unknowns/rew"), obs_dir=Path(f"data/survey/{dict(hd209458b='hd209b', wasp39b='w39b').get(case, case)}").resolve(), cold_lanes=1); C.export_network(cfg)
 from retrieval_framework import hardware
 hardware.choose_solver()
 import jax.numpy as jnp
