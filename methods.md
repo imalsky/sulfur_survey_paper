@@ -73,8 +73,8 @@ TOI-1130b (3.6 sigma, not tested with other bins, but it passes every cut). Deta
 ### Planets that could still be added
 
 WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b pass every cut, but nobody has published their 4 um visit. They join only if it is
-published. Five more planets are held in reserve. WASP-127b and HAT-P-11b pass every cut. HAT-P-65b, TOI-4010c and TOI-2031 Ab pass
-all but one: we found no paper by their own teams on their 4 um visits. Detail: [Planets that could still be added](extensive_methods.md#planets-that-could-still-be-added).
+published. HAT-P-11b passes every cut and is being added. LTT 9779b also passes and waits for a decision. WASP-127b waits for its own team's paper.
+HAT-P-65b, TOI-4010c and TOI-2031 Ab pass all but one: we found no paper by their own teams on their 4 um visits. Detail: [Planets that could still be added](extensive_methods.md#planets-that-could-still-be-added).
 
 ### Unpublished data, not used
 
