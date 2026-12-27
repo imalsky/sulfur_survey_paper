@@ -85,7 +85,7 @@ The survey uses only JWST visits that their own team has published. It does not 
 
 - WASP-52b and HAT-P-18b: strong starspots (3.8 and 5.8 sigma).
 - WASP-94Ab and Kepler-12b: strong limb differences (449 +- 83 K and 650 K). They were in the earlier sample.
-- TrES-4b: its published masses differ by a factor of 1.85.
+- TrES-4b: its published masses differ by a factor of 1.85. Fitted and reported apart.
 - WASP-17b: its paper detects H-.
 - DS Tuc Ab: only an upper limit on its mass.
 - V1298 Tau b: below the mass and temperature floors (0.041 MJ, 688 K). Its paper reports SO2 at 4 sigma, but not when the spectrum is put in wider

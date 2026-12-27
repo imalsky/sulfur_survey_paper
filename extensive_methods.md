@@ -28,7 +28,7 @@
     brackets the SO2 shoreline). Crossfield et al. 2025 put the steep temperature edge of SO2 near 600 K, so
     all 13 planets (824-1650 K), and every planet that could pass the cut, are on its warm side. The limit is
     stated in the paper. Among the candidates with a public 4 um transit, the ones cooler than the sample are
-    HAT-P-11b (805 K, a reserve), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, in by the sulfur rule) [M,
+    HAT-P-11b (805 K, being added), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, in by the sulfur rule) [M,
     `records/planet_selection/candidates.csv`]. Which planets a lower floor would add was not searched: that
     table starts at 700 K.
   - It is Teq = Teff / sqrt(2 a/R*), which assumes zero albedo and full redistribution.
@@ -231,7 +231,7 @@
   3. **WASP-63b** (0.370 MJ, 1529 K, host 5550 K; G395H 5924/9). SOSS 2113/5 is also unpublished.
   4. **HATS-72b** (0.125 MJ, 740 K, host 4656 K; PRISM 5924/10). MIRI 7849/1 is proprietary until 2027.
   5. **WASP-6b** (0.467 MJ, 1148 K, host 5438 K; PRISM 5924/16). Fu et al. have a paper in preparation.
-- Five reserves rank below the sample. None is added for now. Each would add one or two visits to reduce, and the two PRISM ones would need
+- Five reserves rank below the sample. HAT-P-11b is being added ("Extension of the sample, fixed before its fits"), none of the others for now. Each would add one or two visits to reduce, and the two PRISM ones would need
   that mode back.
 - HAT-P-11b (arXiv:2612.27513, which finds no SO2) passes every cut; WASP-127b's own team has its analysis in preparation ("Extension of the sample, fixed
   before its fits"). TOI-4010c, HAT-P-65b and
@@ -298,6 +298,7 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
   - WASP-52b (0.460 MJ, 1301 K, host 5000 K; G395H 3969/3): its paper prefers spots at 3.8 sigma on G395H.
   - HAT-P-18b (0.175 MJ, 847 K, host 4870 K; G395M 5844/1): its paper prefers spots at 5.8 sigma on NIRISS.
   - TrES-4b (0.780 MJ, 1784 K, host 6200 K; G395H 3838/1): its published masses differ by a factor of 1.85.
+    It is fitted as an added planet and reported apart ("Extension of the sample, fixed before its fits").
   - WASP-17b (0.780 MJ, 1546 K, host 6550 K; G395H 1353/3): it needs H-, which the model does not have.
 - Two planets of the earlier 15-planet selection were removed for limb asymmetry ("Cuts").
   - WASP-94Ab (0.500 MJ, 1502 K, host 6170 K; G395H 3154/1, Ahrer et al. 2025; SOSS 5924/4, Mukherjee et al.
