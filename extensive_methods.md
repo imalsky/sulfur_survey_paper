@@ -1463,8 +1463,8 @@ The entries below are changes that were tested or proposed. Each says whether it
 Errors that a light-curve fit cannot see are added in quadrature to each bin by `extra_errors.py`, which writes
 `<mode>_<DET>_R100_total_err.csv` beside the science spectrum. The spec builder reads that file for NIRCam and MIRI, and refuses
 a planet that lacks it. Each bin has a lower and an upper error there; the fit uses their mean. The NIRCam and the MIRI sky error came first, decided for all 11 NIRCam and all five MIRI visits. All 15 run files read
-both where they apply, with the spectra of the full rerun. The MIRI count error was adopted later, for all five MIRI planets. The run files of HD 209458b, WASP-80b and WASP-107b hold it: WASP-80b
-has been fitted again with it, the other two are running. Those of WASP-39b and HAT-P-12b do not. The fits of WASP-39b and HAT-P-12b pass the reweighting check (no parameter moves by more than 0.08 sigma). Of the earlier runs, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
+both where they apply, with the spectra of the full rerun. The MIRI count error was adopted later, for all five MIRI planets. The run files of HD 209458b, WASP-80b and WASP-107b hold it: the first
+two have been fitted again with it, WASP-107b is running. Those of WASP-39b and HAT-P-12b do not. The fits of WASP-39b and HAT-P-12b pass the reweighting check (no parameter moves by more than 0.08 sigma). Of the earlier runs, only those of HD 189733b and GJ 3470b had the NIRCam error and none had the MIRI one.
 
 - **NIRCam:** 0.39 % of the depth over the square root of the bin's detector columns, from the scatter between columns ("Changes and data left
   out"). Measured again on the spectra with the row-by-row noise step it is the same (0.400 +- 0.011 % on the four HD spectra, 0.389 +- 0.010 % on all 11 visits). A direct estimate on WASP-80b F322W2 gives 14.5 ppm against the 21 applied [M, an outside review].
@@ -1984,7 +1984,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - Each planet's Kzz and S/O are reported beside the share of the prior its chemistry rejected, by fifth of the Kzz, S/O, metallicity and C/O priors
   (the certificate's `prior_batch` block, from the run's first batch). A deficit of posterior weight at low Kzz, where that share is largest, is not
   read as a measurement.
-- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; launched 2026-12-24, all finished; results provisional until the last two new fits with the shared MIRI errors, HD 209458b and WASP-107b, are in; current status: vulcan-retrieval `notes.md` "Current state"). A run that reaches its time limit before
+- Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; launched 2026-12-24, all finished; results provisional until the last new fit with the shared MIRI errors, WASP-107b's, is in; current status: vulcan-retrieval `notes.md` "Current state"). A run that reaches its time limit before
   3000 effective samples is resumed from its checkpoint automatically, at most twice (decided); HAT-P-12b and WASP-107b are not covered, and a run that crashes or fails its end check
   is looked into first (vulcan-retrieval `notes.md` "HPC (NAS GH200) and daw"). There are no injection
   runs, no S/O classes and no separate pilots (decided by the maintainer).
