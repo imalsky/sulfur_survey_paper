@@ -1538,13 +1538,19 @@ two have been fitted again with it, WASP-107b is running. Those of WASP-39b and 
     2023), WASP-96b (Radica et al. 2023; Taylor et al. 2023), WASP-52b (Fournier-Tondreau et al. 2024) or LTT 9779b (Radica et
     al. 2024) [M, the papers' texts].
 - Host parameters are from the Archive composite table.
-  - One exception: TrES-4b takes a star radius of 1.81 R_Sun and not the composite's 1.66 (`STAR_RADII` in `planets.py`). 1.81 is the radius of Sozzetti
+  - Two exceptions: TrES-4b and HAT-P-11b. TrES-4b takes a star radius of 1.81 R_Sun and not the composite's 1.66 (`STAR_RADII` in `planets.py`). 1.81 is the radius of Sozzetti
     et al. 2015 that Bonomo et al. 2017 use with the mass we take (0.498 MJ, star 1.45 M_Sun), and the one of the JWST paper (Meech et al. 2025).
     1.66 +- 0.19 is from Stassun et al. (2017 and 2019), and Stassun et al. 2017 put the star at 1.08 M_Sun and the planet at 0.780 MJ.
   - Its size: the gravity that the transit and the star's velocity give with no star radius (Southworth et al. 2007) is 376 cm/s2. The run gets 475 with
     1.66, 3.6 sigma of its mass prior too high, and 399 with 1.81 [M]. For the 15 planets the same ratio is 0.89 to 1.06, at most 3.0 sigma of the
     mass prior (HD 209458b, 6 % low, whose prior is 2.1 % wide), so they keep the composite radius [M]. It moves no abundance of theirs by more than 0.35 of its width, and
     HD 209458b's by at most 0.17 [M, `notes.md` "Fresh search for problems in the 12 finished fits"].
+  - HAT-P-11b takes 0.76 R_Sun and not the composite's 0.683 (Yee et al. 2018). 0.76 +- 0.01 is the radius of Basilicata et al. 2024, the paper of the mass
+    we take (0.0787 MJ, star 0.86 M_Sun), and the one in the retrieval of the JWST paper (Alderson et al. 2026).
+  - Its size: the run gets 1300 cm/s2 with 0.683 and 1050 with 0.76. The transit and the star's velocity give 1063 with the orbit of Basilicata et al.
+    (e = 0.258), and 1024, 927 and 1077 with those of Yee et al. 2018, An et al. 2025 and Knutson et al. 2014. The orbits of Bakos et al. 2010 and Bourrier
+    et al. 2023, whose closest approach points elsewhere, give 1370 and 1546 [M]. Our a/R* of 16.64 comes from a circular fit, so it is first multiplied by
+    sqrt(1 - e^2) / (1 + e sin w), w being the argument of periastron of the star's orbit. The choice was made before any fit of this planet.
 - The planet mass and a/R* are the single most precise Archive measurement.
   - That a/R* sets Teq, the irradiation and the stellar flux in the fit.
   - The white-light a/R* is used only inside the reduction.

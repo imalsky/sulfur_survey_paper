@@ -334,6 +334,13 @@ Data: NIRSpec G395H. Added after the first 15 and reported apart, because its pu
 
 1. **Star radius.** We use 1.81 solar radii, from the paper that gives the mass, and not the archive's 1.66. With 1.66 the planet's gravity came out 26% above the value that the transit and the star's velocity give. With 1.81 it is 6% above.
 
+### HAT-P-11b
+
+Data: NIRSpec G395H, two transits. Added after the first 15.
+
+1. **Star radius.** We use 0.76 solar radii, from the paper that gives the mass, and not the archive's 0.683. With 0.683 the planet's gravity came out 22% above the value that the transit and the star's velocity give for that paper's orbit. With 0.76 it agrees within about 1%. The published orbits differ, and two of the six would favour 0.683.
+2. **Longer chains.** The white-light fits take 12,000 steps and not 6,000, because one of them had not settled.
+
 ### HAT-P-1b
 
 Data: NIRSpec G395H.

@@ -21,8 +21,11 @@ TOTAL_ERROR = "_total_err"  # file ending of the driver's extra_errors.py
 SHARED_ERROR = "_shared_err"  # its file of the errors that all bins of a MIRI visit share
 LONG_RUNS = ("hatp12b", "w107b")  # the two cases for gpu_long (72 h), which runs two jobs a user
 # Star radii (solar radii, source) used in place of the Archive composite, whose value does not go with the planet mass
-# the fit takes (reason and size: extensive_methods.md, "One exception: TrES-4b")
-STAR_RADII = {"tres4b": (1.81, "Bonomo et al. 2017, the paper of the mass")}
+# the fit takes (reason and size: extensive_methods.md, "Two exceptions: TrES-4b" and "HAT-P-11b")
+STAR_RADII = {
+    "tres4b": (1.81, "Bonomo et al. 2017, the paper of the mass"),
+    "hatp11b": (0.76, "Basilicata et al. 2024, the paper of the mass"),
+}
 
 Source = tuple[Any, ...]  # ("inhouse", ...), ("csv", ...) or (reader, path, lo, hi, keep): see the module docstring
 Product = tuple[str, str, str, Source]  # (group, visit, file written, source)
