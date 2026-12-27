@@ -453,6 +453,11 @@ def resume(plan: Plan) -> None:
             before = [MARKERS / f"{v}.white", MARKERS / f"{plan.planet[v]}.orbit"]
             if not all(m.exists() for m in before):
                 raise ValueError(f"{MARKERS} holds {v}.done without {[m.name for m in before]}: move the folder aside")
+            if not stage3_kept(v):
+                raise ValueError(
+                    f"{v} is marked done, but its Stage 3 output is not finished at its mode's present stage3_revision: "
+                    f"to redo it, delete {v}.white, {v}.done and {plan.planet[v]}.orbit in {MARKERS}"
+                )
             plan.reached[v] = "done"
         elif (MARKERS / f"{v}.white").exists():
             plan.reached[v] = "white"

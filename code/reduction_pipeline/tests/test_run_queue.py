@@ -196,7 +196,7 @@ def loop(tmp_path, monkeypatch):
     monkeypatch.setattr(q, "TRIAL", TRIAL)
     monkeypatch.setattr(q, "visits_of", lambda p: sorted(v for v in ORDER if v.split("_")[0] == p))
     monkeypatch.setattr(q, "load_targets", lambda: {v: {"mode": m} for v, m in MODE.items()})
-    monkeypatch.setattr(q, "stage3_kept", lambda _v: False)
+    monkeypatch.setattr(q, "stage3_kept", lambda v: (q.MARKERS / f"{v}.white").exists())
     monkeypatch.setattr(q, "missing_references", list)
     monkeypatch.setattr(q, "used_gib", lambda _v, _on: 0.0)
     monkeypatch.setattr(q, "peak_gib", lambda _v: 1.0)
@@ -266,6 +266,16 @@ def test_markers_of_another_queue_are_refused(loop):
     q.MARKERS.mkdir()
     (q.MARKERS / "B.done").touch()
     with pytest.raises(ValueError, match="move the folder aside"):
+        q.main()
+    assert loop[0] == []
+
+
+def test_a_visit_marked_done_on_an_older_recipe_is_refused(loop, monkeypatch):
+    q.MARKERS.mkdir()
+    for name in ("B.white", "B.orbit", "B.done"):
+        (q.MARKERS / name).touch()
+    monkeypatch.setattr(q, "stage3_kept", lambda _v: False)
+    with pytest.raises(ValueError, match="B is marked done"):
         q.main()
     assert loop[0] == []
 
