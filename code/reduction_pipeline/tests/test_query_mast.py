@@ -44,13 +44,14 @@ def test_an_action_other_than_list_or_download_is_refused(monkeypatch):
         query_mast.main()
 
 
-def test_files_that_are_not_every_segment_of_one_exposure_are_refused(tmp_path):
-    def uncal(exposure, segment):
+def test_files_that_lack_a_segment_of_an_exposure_are_refused(tmp_path):
+    def uncal(exposure, segment, total=2):
         path = tmp_path / f"jw01366003001_{exposure}_00001-seg{segment:03d}_nrs1_uncal.fits"
-        fits.PrimaryHDU(header=fits.Header({"EXSEGTOT": 2})).writeto(path, overwrite=True)
+        fits.PrimaryHDU(header=fits.Header({"EXSEGTOT": total})).writeto(path, overwrite=True)
         return path
 
-    query_mast.check_whole_exposure([uncal("04102", 1), uncal("04102", 2)])
-    for wrong in ([uncal("04102", 1)], [uncal("04102", 1), uncal("04103", 1)]):
+    query_mast.check_whole_exposures([uncal("04102", 1), uncal("04102", 2)])
+    query_mast.check_whole_exposures([uncal(e, 1, 1) for e in ("04102", "05102", "06102")])  # one segment each
+    for wrong in ([uncal("04102", 1)], [uncal("04102", 1), uncal("04102", 2), uncal("04103", 1)]):
         with pytest.raises(SystemExit, match="nrs1"):
-            query_mast.check_whole_exposure(wrong)
+            query_mast.check_whole_exposures(wrong)

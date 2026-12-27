@@ -8,7 +8,7 @@ structurally whole: its last HDU is the ASDF extension and ends exactly at the e
 be one block short of the served file; uncal files carry no FITS checksums to verify instead).
 Files are fetched into OUTDIR/partial and moved to OUTDIR once accepted; one that is not is deleted there. A file
 already in OUTDIR is never fetched again, changed or deleted: if it is not acceptable, that is an error.
-Without SEGMENTS the files must be every segment of one exposure on each detector, by their headers.
+Without SEGMENTS the files must hold every segment of each exposure on each detector, by their headers.
 A download that writes nothing for STALL_LIMIT_S ends with exit code 3, so the caller's retry can run.
 """
 
@@ -76,18 +76,17 @@ def in_segments(name: str, segments: list[int]) -> bool:
     return not segments or int(re.search(r"-seg(\d+)_", name).group(1)) in segments
 
 
-def check_whole_exposure(paths: list[Path]) -> None:
-    """Refuse files that are not, on each detector, every segment of one exposure (EXSEGTOT in their headers)."""
-    exposures: dict[str, list[tuple[str, int]]] = {}
+def check_whole_exposures(paths: list[Path]) -> None:
+    """Refuse files that lack a segment of an exposure (EXSEGTOT in their headers) on a detector."""
+    segments: dict[tuple[str, str], list[int]] = {}
     for path in paths:
         exposure, rest = path.name.split("-seg")
-        exposures.setdefault(rest.split("_")[1], []).append((exposure, fits.getval(path, "EXSEGTOT")))
-    for det, found in exposures.items():
-        if set(found) != {(found[0][0], len(found))}:
+        segments.setdefault((exposure, rest.split("_")[1]), []).append(fits.getval(path, "EXSEGTOT"))
+    for (exposure, det), totals in segments.items():
+        if set(totals) != {len(totals)}:
             raise SystemExit(
-                f"{det}: the {len(found)} files (exposure, segments in it) {sorted(set(found))} are not every segment "
-                f"of one exposure; look at what MAST lists for the observation (files under {MIN_SCIENCE_BYTES} bytes "
-                "are left out)"
+                f"{exposure} {det}: {len(totals)} files of an exposure of {sorted(set(totals))} segments; look at what "
+                f"MAST lists for the observation (files under {MIN_SCIENCE_BYTES} bytes are left out)"
             )
 
 
@@ -150,7 +149,7 @@ def main() -> None:
             raise SystemExit("incomplete download: " + "; ".join(wrong))
         shutil.rmtree(partial)
         if not segments:
-            check_whole_exposure([Path(outdir) / name for name in listed])
+            check_whole_exposures([Path(outdir) / name for name in listed])
         print("DOWNLOAD_VERIFIED", len(sel), "files", flush=True)
 
 
