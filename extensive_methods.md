@@ -2331,7 +2331,7 @@ column list (`stellar_step.log` beside it measures the first: a constant 7 ppm o
 | Prior on Rp/R*, white and spectroscopic fits | Normal, N(catalogue Rp/R*, 0.01) | F for the form and width; C for the centre (the files hold a rounded catalogue value) |
 | Priors on the orbit in the white-light fit | uniform; bounds in "Survey reductions" | C |
 | Starting values | pscomppars: P, T0, a/R*, inc, Rp/Rs | P |
-| Walkers, steps, burn-in | 50, 6000, 2000, for white and spectroscopic fits: the paper's walkers, twice its steps so every kept Rp/R* and orbit chain is over 20 autocorrelation times (WASP-94Ab NRS2 was 15 at 2000 kept); products made before this change used 3000 and 1000 | R (walkers), ours (steps) |
+| Walkers, steps, burn-in | 50, 6000, 2000, for white and spectroscopic fits: the paper's walkers, twice its steps so every kept Rp/R* and orbit chain is over 20 autocorrelation times (WASP-94Ab NRS2 was 15 at 2000 kept); products made before this change used 3000 and 1000. HAT-P-11b's two visits take 12000 steps in white light (`white_nsteps`): the NRS2 inclination chain of visit 1 was 19 at 6000 [M] | R (walkers), ours (steps) |
 | ncpu (emcee) | 1 | C (a 32-process pool ran at the same speed, about 30 steps/s) |
 
 ### Wall time and disk
