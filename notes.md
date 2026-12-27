@@ -2059,17 +2059,21 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     our limb darkening 3.41. In our recipe the two choices cancel on F444W and not on F322W2.
   - Their record: text quadratic, files linear (`errors_found.md` item 11).
   - Verdict: traced to two stated choices of theirs; accepted by the maintainer (`accepted_comparisons.csv`).
-- **LTT 9779b NRS2 slope trace** [M, `records/reduction_checks/paper_differences/ltt9779b/` (`arms.csv`, `trace.py`, `trace.log`,
-  `arm_*.log`)]. Ours minus Stamer et al. 2026 (Eureka! 1.1) is tilted by -62.2 +- 19.1 ppm/um (3.26 scaled errors, limit 3); the
-  other three checks pass, and so do NRS1 (-41.6 +- 24.4, 1.71) and both NIRISS orders.
-  - Main cause: the superbias scaling of Stage 1. The paper states that it applies no bias correction; the survey uses `smooth` for
-    every G395H visit. NRS2 rerun from the raw file with only that step off: -46.8 +- 18.3 (2.57), and all four checks pass.
-  - All their stated Stage 1 to 4 settings together: -32.8 +- 20.6 (1.59). Their dark-current and jump settings add nothing to the
-    bias step (-47.9, 2.71); their Stage 3 and 4 settings take out the other 15 ppm/um.
-  - Not the cause: their Stagger limb darkening and their orbit (-58.8, 3.15, both together on our light curves), the transit time
-    (within 60 s: 3.05 to 3.42), our masked columns and their clipping (-68.1, 3.48, the wrong way).
-  - Not tested: Eureka! 1.1 and their CRDS context (1303). With their settings, limb darkening and orbit -29.6 +- 20.3 (1.46) is left.
-  - Verdict: a stated difference of choice. Our setting stays.
+- **LTT 9779b NRS2 slope trace** [M, `records/reduction_checks/paper_differences/ltt9779b/` (`arms.csv`, `trace.log`, `arm_*.log`,
+  `glitch.log`, `lever.log`, `scan.log`, and their scripts)]. Ours minus Stamer et al. 2026 (Eureka! 1.1) is tilted by -62.2 +- 19.1 ppm/um
+  (3.26 scaled errors, limit 3); the other three checks pass, and so do NRS1 (-41.6 +- 24.4, 1.71) and both NIRISS orders. The tilt is
+  about 1.1 times the photon noise of the two spectra added in quadrature.
+  - A pointing glitch at mid-transit (integrations 856 and 857, up to -6500 and +1900 ppm in white light) is clipped in some bins only,
+    so every slope moves with the clip. With it out in every bin the survey's slope is -71.5 +- 19.9 (3.59). It moves our own
+    spectrum by at most 0.13 of a bin's error. The published spectrum does not hold it (share -0.07 +- 0.18).
+  - Superbias scaling off (the paper applies none), glitch out: -56.9 +- 18.6 (3.06). All their stated Stage 1 to 4 settings,
+    glitch out: -56.4 +- 17.9 (3.15). So the bias step is about 15 ppm/um and their other settings add nothing. Without the glitch
+    taken out these two read -46.8 (2.57) and -32.8 (1.59) and seem to pass: that is the uneven clip, not a cause found.
+  - NRS1 with the bias step off: -32.5 +- 22.3 (1.46).
+  - Not the cause: their Stagger limb darkening and orbit (3 ppm/um), the transit time, our masked columns, the stretch of baseline used
+    (-52 to -60 for any start before -1.0 h or end after +1.0 h with the bias step off).
+  - Not tested: Eureka! 1.1 and their CRDS context (1303).
+  - Verdict: cause open. About 55 of 72 ppm/um is unexplained.
 - **HAT-P-1b NRS2 slope trace** [M, `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/` (`fitlib.py`, `s0`-`s6`,
   `logs/`); least-squares refits of our 65 Stage 4 pub light curves that reproduce production to 1.6 ppm rms;
   products of the refit on `66d4a26`]. Against Ashtari et al. 2026's Eureka! spectrum NRS1 passes (slope 0.68)
