@@ -34,7 +34,7 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   removes a constant offset. The cause is the jwst cosmic-ray step at threshold 15: what it flags depends on the
   length of each file (`errors_found.md` item 8). The survey takes threshold 6 ("Cosmic rays").
 - Errors found in published reductions, public software and the archives are listed in `errors_found.md`;
-  what each does to our spectra is under "What the published errors do to our spectra"; defects of our own work are in `bugs_found.md`; mismatches with no shown cause are under "Mismatches not shown to be
+  what each does to our spectra is under "What the published errors do to our spectra"; mismatches with no shown cause are under "Mismatches not shown to be
   errors".
 - Retrieval: all 15 run files are on the spectra of the full rerun (vulcan-retrieval `adfe894`, `0a8a4ff`, `9da86e1`, `79bfa4f`). The 15 new fits started on the NAS on 2026-12-24, 13:17 PT, one job per planet: HAT-P-12b
   and WASP-107b on `gpu_long` (72 h, so to about 13:20 on Dec 27), the other 13 on `gpu_normal` (24 h, to about 13:20 on Dec 25). The GPU solver test passed first, and so did one-batch tests of the five largest models
@@ -1948,7 +1948,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
   - Verdict: worked, and the four open choices are decided (`extensive_methods.md` "Where a setting comes from").
     Limits: one visit; the record holds no Stage 1-2 products; no F444W pilot was run; F444W was
     checked by the visits themselves (WASP-107b F444W passes). `nfiles` is now 1000 (every file) on NIRCam; NIRSpec was
-    to follow at its next Stage 1-3 change (decided) and still has 1 (`bugs_found.md`).
+    to follow at its next Stage 1-3 change (decided) and still has 1.
 - **NIRCam replicas, Stage 4 only** [M, `records/reduction_checks/baseline_nircam/`]: the record's own Stage 4
   control file under Eureka! 1.4, on the record's Stage 3 spectra, one core.
   - F322W2, WASP-39b (Zenodo 10161743, 49 channels at R = 100, 366 integrations): flux identical on all 17,912
@@ -2788,7 +2788,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     | Left over | 35 +- 44 | 18 +- 38 |
 
     - The checks against CASCADe with a line on our light curves (`takeout.log`): slope 0.1, 0.7 and 2.0 scaled errors for a cut of 1.0, 1.3 and 1.6 h, error ratio 0.98-1.03. The bin at 5.26 um stays 2.5 to 3.2 sigma low in every
-      fit, because the comparison bins sit on the wrong wavelength map (`bugs_found.md`). With the published bins as printed (`edges.log`, least squares) no bin misses by 2 sigma in any fit, and with a line after 1.0 h and
+      fit, because the comparison bins sit on the wrong wavelength map. With the published bins as printed (`edges.log`, least squares) no bin misses by 2 sigma in any fit, and with a line after 1.0 h and
       the sky left in all four checks pass: median 0.45, slope 0.8 scaled errors, ratio 0.93.
     - The light outside the transit decides for the exponential: after a 1.3 h cut it still rises by +757 +- 96 ppm/h before the transit and is flat after it (-56 +- 61), which no line follows (chi-square 50 for 12 time
       bins, 8 with the exponential). The line puts the star +284 +- 39 ppm too faint under the transit, so the planet comes out too small.
@@ -3420,7 +3420,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     still the less stable choice (32 ppm in the SO2 and CO2 band on the archive's Stage 1, cause not
     known), and the paper on WASP-166b and 66 of 73 public control files use all files. Decided: the driver
     switches to all files at the next change to Stages 1-3. The full rerun missed it on NIRSpec, which still uses the
-    first file (`bugs_found.md`); NIRCam and MIRI use all files.
+    first file; NIRCam and MIRI use all files.
 - **Slopes of ours minus published with the scaled error, six visits, earlier limb darkening** [M, from each visit's
   `compare.json` at `fb124ad` inputs; the pass bar's own slope error takes the two reductions as independent and is 2
   to 7 times larger]: WASP-15b +3 +- 19 and -53 +- 16 ppm/um (NRS2: 3.4 sigma; the published NRS2 spectrum has a false
@@ -4015,7 +4015,7 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
 - **Item 2, WASP-15b hot pixels:** No effect: the repair of item 6 removes both.
 - **Item 4, TOI-1130b errors:** Our own errors carry the multiplier (1.38 and 1.44) [M].
 - **Item 5, Eureka! gain map:** It changed our first reductions. The driver now hands Eureka! the map cut correctly on NIRSpec. NIRCam and MIRI keep the shipped
-  cut (`bugs_found.md`).
+  cut.
 - **Item 6, Eureka! median-frame test:** It changed our first reductions. The driver repairs it. The repair is only safe with item 5 repaired too: alone, it made three
   columns 23 to 39 % noisier [M]. Whether a later release still needs the driver's repair is not known.
 - **Item 7, Eureka! whole-frame background:** No effect: it needs `bg_deg` below 0, and the survey uses 0 (NIRSpec, MIRI) or 1 (NIRCam).
@@ -4070,8 +4070,8 @@ By item number of `errors_found.md`, which holds only the errors themselves. An 
   - 96-row background model: the survey cuts the 256-row model itself and does not use the file.
   - Box edge: 1.6 ppm with the survey's 35 rows.
   - The SOSS replica works around two of these defects and matches its record.
-  - Wavelength sign: repaired in `soss_to_specdata.py`; every spectrum made before revision 2 has it (`bugs_found.md` "SOSS wavelength
-    labels"). Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
+  - Wavelength sign: repaired in `soss_to_specdata.py`; every spectrum made before revision 2 has it.
+    Record: `records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign/`.
     WASP-39b refitted: passes on both orders (median 0.32 and 0.37). The 2.00 um bin rises by 530 ppm, 147 from the labels and 386 from the
     wider mask, and keeps 8 columns, all in its blue half. Its errors are as before [M, an outside review checked labels, mask and depths].
     WASP-107b refitted: order 2 now passes and order 1 passes the median (0.496) but not the slope (+51.8 +- 6.8 ppm/um, 7.7 scaled errors; 0.538 and +59.7, 8.7, since the full rerun), still from
@@ -4140,8 +4140,7 @@ Fixed in the code and in every spectrum since `d5ed2f0b`. The retrievals finishe
 ## Mismatches not shown to be errors
 
 Differences and suspicions met in published work, public code or our replicas whose cause is not demonstrated. One moves
-to `errors_found.md` only when it is shown to be an error of the published work, and to `bugs_found.md` when it is
-shown to be ours.
+to `errors_found.md` only when it is shown to be an error of the published work.
 
 - **TOI-1130b, archive tables 6013_3 and 6013_4:** neighbouring bins overlap or leave gaps of up to 2.9e-3 um (8 % of a bin) when `BANDWIDTH` is read as the bin's width. Each value is half the distance between the centres on either
   side, so it stands in for a width and is not the authors' bin edge. No depth is affected; the pass bar's bins take the same widths [M, read from the tables].
@@ -5505,7 +5504,7 @@ readings [I].
 - WASP-127b (white multipliers 3.13 and 5.08 [I]): SETTLED, a reserve (`methods.md` "Planets that could still be
   added").
 - The phase guard compared MJD UTC with BJD TDB. Not fixed, left as it is: no visit's
-  transit is near enough to an edge to matter (`bugs_found.md`). A
+  transit is near enough to an edge to matter. A
   second pipeline per known answer: SETTLED, one framework (`extensive_methods.md` "Decided, not reopened").
 
 #### PRISM and NIRCam audit
@@ -5781,7 +5780,7 @@ reviews are not kept.
 - Saturation and the jump step are untested on the 3- to 6-group visits (HD 189733b, HD 209458b); Fu et al.
   2024 turned the jump step off.
 - `nfiles 1` makes the median frame from the first file only (the settling part of a visit); the baseline
-  used 4 and 100. Fixed on NIRCam and MIRI, where the driver uses every file; NIRSpec still has 1 (`bugs_found.md`).
+  used 4 and 100. Fixed on NIRCam and MIRI, where the driver uses every file; NIRSpec still has 1.
 - 1/f: none, as the baseline; Bell et al. 2023 report a 157-161 ppm constant shift of unknown cause with it
   on. One measured run with it on.
 - No science bin may start below 2.40 um or end above 5.045 um: the limb-darkening passbands end there.

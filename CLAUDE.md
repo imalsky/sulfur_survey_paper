@@ -6,7 +6,7 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 
 ## Docs
 
-This is a paper project. It keeps eight Markdown files, all at the top of the folder, and no others (the
+This is a paper project. It keeps seven Markdown files, all at the top of the folder, and no others (the
 maintainer's rule):
 
 - `oracle.md`: the goal and what success and failure are. Only the maintainer changes it.
@@ -20,18 +20,14 @@ maintainer's rule):
   the literature facts a choice rests on. A new measurement or note goes here, never into `methods.md`.
 - `errors_found.md`: errors the survey has caught in published work, and nothing else: papers, their data products,
   and public software and archives (the maintainer's rule). None of our own errors, bugs, repairs or corrections go
-  here, not even as a sentence inside an entry and with no "Ours:" line: a defect of our own work goes to
-  `bugs_found.md`, and what a published error does to our spectra or how the driver avoids it goes to `notes.md` "What
+  here, not even as a sentence inside an entry and with no "Ours:" line: an open defect of our own work goes to
+  `notes.md`, and what a published error does to our spectra or how the driver avoids it goes to `notes.md` "What
   the published errors do to our spectra". An entry names the paper, record or code, says what is wrong, gives the
   evidence and its size, and says whether it changes a published result. It is added only when the error is demonstrated: a mismatch
   with no shown cause goes to `notes.md` "Mismatches not shown to be errors". An error in public software or a record
   whose only effect was on our own reductions, and which the driver repairs or avoids, goes to `notes.md` under its
   repair.
-- `bugs_found.md`: the open bugs of our own work (reductions, driver, spec builder, retrieval checks, records):
-  what it is, whether it changes a result, and what is left. A bug found by a review or a run is added when it is
-  confirmed in the code. An entry is removed once its fix is committed and tested (the maintainer's rule), after anything still needed
-  (a setting, a workaround, an effect on a quoted result) is in `notes.md` or the methods. It stays, shortened, while
-  a spectrum or a run in use still carries the bug.
+- Our own bugs, once fixed, get no record; open ones go under "Open questions" in `notes.md` (the maintainer's rule).
 - `notes.md`: the methods tried, one entry each by topic: what was tried, the result, the verdict and where the
   record is. Search it before trying a method; correct an entry in place. It also holds "Reduction checks:
   results" (each measured check, the first place to look for a number), "Published records on disk" and

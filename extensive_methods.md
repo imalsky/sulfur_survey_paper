@@ -397,7 +397,7 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
 - **WASP-80b F444W 1185/103 and MIRI 1177/1** rest on Triantafillides et al. 2026 (arXiv:2604.13168, revised after
   the referee, no journal reference yet), by the programs' own team; it counts as published.
   - The MIRI reduction of 1281/1 in Heinke et al. 2026 is credited to Bouwman et al. in prep. It states no wavelength map; our pass-bar
-    reference assumes specwcs_0006, which is wrong: the bins are on 0009 (`bugs_found.md`).
+    reference assumes specwcs_0006, which is wrong: the bins are on 0009.
 - **Three MIRI LRS visits are not public yet**, none of a planet of the sample: Kepler-12b 7849/4 (until
   2027-06-13) and 7849/7 (until 2027-07-29), and HATS-72b 7849/1 (until 2027-06-03).
 - **Other archive rows** are not used: 16 eclipse visits, the short-wave images taken beside a NIRCam grism
@@ -1709,7 +1709,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     - The same weighting at the four lower values gives -0.21, -0.14, -0.02 and -0.02. This mixes the Tint change
       with the warm-cold difference, so it is a hint and not a prediction for a run with a 100 K floor.
     - The 100 K floor does not change this. The check now solves a full batch ("Sampler and warm starts"). Whether
-      that is quiet enough on WASP-39b is open (`bugs_found.md`, Retrieval).
+      that is quiet enough on WASP-39b is open.
   - An earlier WASP-39b fit with a 100 K floor had Tint 180 [127, 243] K.
 - The network has the H2CS (CH2S) path that makes CS2 [M, network file]. This covers sulfur chemistry on cool
   planets with methane.
@@ -2462,7 +2462,7 @@ WASP-39b F322W2 known-answer visit (1366/2) passed all four checks with these St
 | 3 | dqmask | True | the 1.4 default (W leaves it out); E False. Pilot: 0.0 (jwst 2.0.1 already sets DO_NOT_USE pixels to NaN) |
 | 3 | record_ypos | True | W, the 1.4 default; E False. It records the trace position and width (`centroid_sy`), which the tilt screen of `white_fit.py` reads; no fit uses them |
 | 3 | ncpu, ff_outlier, expand, max_memory, indep_batches, calibrated_spectra, save_output, save_fluxdata; use_estsig (left out) | `ncpu`, False, 1, 0.5, False, False, True, False; False | W F322W2, or the 1.4 defaults (W F444W saves the flux data); E sets `use_estsig` False |
-| 3 | Gain map | Eureka! 1.4's own CRDS lookup and cut, one row and one column off (no repair) | decided ("Where a setting comes from"): the gain-map repair changes nothing on the pilot (0.0; the gain file is uniform on this detector). G395H repairs it (U). `bugs_found.md`: its size elsewhere is not measured |
+| 3 | Gain map | Eureka! 1.4's own CRDS lookup and cut, one row and one column off (no repair) | decided ("Where a setting comes from"): the gain-map repair changes nothing on the pilot (0.0; the gain file is uniform on this detector). G395H repairs it (U). Its size elsewhere is not measured |
 | 3 | Median-frame outlier test | as Eureka! 1.4 ships it (no pixel changed in a row that holds a masked pixel) | decided ("Where a setting comes from"): both repairs together give -1.9, 11.6, -81.1 (-1.03 sigma at 3.206 um, one unflagged pixel). G395H repairs it (C) |
 | 4 | Bins | constant R = 100 (`sci_bins`): 2.45-3.920 um, 47 bins; 3.89-4.995 um, 25 bins. Fit band (`fit_band_um`): none on F322W2; F444W [3.89, 4.998], so a published bin past the last throughput row is neither fitted nor compared (WASP-80b and WASP-107b references run to 5.045 um, 4 bins cut; HD 189733b (Zhang et al. 2025) to 5.000 um, 1 bin cut, 21 of 22 kept; HD 209458b's re-placed Xue grid ends at 4.971 um, all 25 kept) | L (R = 100); ranges of the W paper (section 3.2.1, its Pegasus reduction: 2.45-3.95 and 3.89-5.06 um), F444W cut at 4.998 um, the last row of the ExoTiC-LD F444 throughput file. W's own files: 100 bins over 2.45-3.95 um and 77 over 3.89-5.045 um |
 | 4 | White-light band | the outer edges of each grid's kept bins (science grid 2.45-3.920 um; 3.89-4.995 um) | C, as G395H. W 2.45-3.95 and 3.89-5.045 um |

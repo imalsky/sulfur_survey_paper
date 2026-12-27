@@ -1,13 +1,13 @@
 # todo
 
 Open work for the sulfur survey, in order. Rules are in `methods.md`, errors in published work in `errors_found.md`,
-our own bugs in `bugs_found.md`, methods tried, results and review findings in `notes.md`.
+methods tried, results and review findings in `notes.md`.
 
 Item numbers are kept because other files cite them.
 
 ## Decisions for you
 
-- **30. HAT-P-12b MIRI's published CASCADe bins sit on the wrong wavelength map** (`bugs_found.md`). Yours to decide: putting them on the right one. The spectrum itself is accepted: its gap to CASCADe is mostly the model of the start of the visit, and it passes against TEATRO.
+- **30. HAT-P-12b MIRI's published CASCADe bins sit on the wrong wavelength map**. Yours to decide: putting them on the right one. The spectrum itself is accepted: its gap to CASCADe is mostly the model of the start of the visit, and it passes against TEATRO.
 - **34. MIRI counts that depend on brightness make transits too shallow at the blue end** (`notes.md`, entry of that name). Two effects, measured on stars alone, now enter every MIRI planet's fit as shared errors; no new reduction is needed.
   WASP-80b's and HD 209458b's new fits have finished and passed their checks. WASP-107b's is running. Left: checking it. WASP-39b's and HAT-P-12b's finished fits need none.
 
