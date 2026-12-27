@@ -60,8 +60,12 @@ def test_a_bin_with_every_column_masked_is_refused(tmp_path):
             (np.linspace(3.0, 3.99, 100) >= 3.2) & (np.linspace(3.0, 3.99, 100) < 3.2 * reduce.CONSTANT_R_RATIO)
         )
     ]
-    with pytest.raises(ValueError, match="masks every column"):
+    with pytest.raises(ValueError, match="is masked"):
         reduce.write_bins(s, tmp_path, "sci", inside_first_bin)
+    narrow = tmp_path / "narrow.txt"
+    np.savetxt(narrow, [[3.015, 0.01], [3.025, 0.004]])  # the second bin lies between two columns
+    with pytest.raises(ValueError, match="hold no detector column"):
+        reduce.write_bins(dict(s, sci_bins=str(narrow)), tmp_path, "sci", [])
 
     # a published mask drops a bin it covers whole and keeps one it covers in part, on either grid
     in_first = np.linspace(3.0, 3.99, 100)[np.array(inside_first_bin) - 600]

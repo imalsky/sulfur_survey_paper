@@ -55,6 +55,18 @@ STAGE3_COMPLETE = "STAGE3_COMPLETE"  # written into a Stage 3 run folder once th
 # that alters that mode's Stage 3 products (a setting or a repair). Kept Stage 3 output of another revision is
 # refused, so no spectrum is built on it. Settings given as paths are relative to the paper folder (PATH_KEYS).
 PATH_KEYS = ("exotic_ld_direc", "sci_bins", "pub_file")
+# The settings read outside the templates. A mode's or a visit's table may hold these and the $names of its mode's
+# templates; any other key would be ignored, so load_settings refuses it.
+DRIVER_KEYS = {
+    "a_hi_frac", "a_lo_frac", "a_rs", "crds_context", "eureka_repairs", "feh", "field_stars", "fit_band_um",
+    "fixed_orbit", "held_stage3_revisions", "inc", "ld_mode", "logg", "masked_wavelengths_source",
+    "masked_wavelengths_um", "min_file_integrations", "mode", "noise_gp", "not_compared", "obs",
+    "pass_bar_excluded_source", "pass_bar_excluded_um", "planet", "program", "pub_file", "pub_label", "ramp",
+    "ramp_source", "removed_integrations", "rp_check_frac", "sci_bins", "screen_cleared", "segments",
+    "soss_background_file", "soss_spectrace_file", "spot_windows", "stage3_revision", "start_trim_s",
+    "static_flag_neighbours", "t0_bjd", "t0_start_bjd", "t14_h", "teff", "template_set", "tilt_events", "trace_terms",
+    "transit_evidence", "uncal_dir", "unlit_columns", "white_nsteps",
+}  # fmt: skip
 # A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column (notes.md
 # "Bad pixels in the extraction"). The columns beside it follow static_flag_neighbours in targets.toml.
 STATIC_FLAG_HALF_ROWS = 1
@@ -110,6 +122,18 @@ def detectors(target: str) -> list[str]:
     return sorted(k for k, v in t.items() if isinstance(v, dict))
 
 
+def check_settings_read(name: str, template_set: str, keys: set[str]) -> None:
+    """Refuse the keys of a mode's or a visit's table that neither the driver nor the mode's templates read."""
+    files = [p for p in (TEMPLATES / template_set).iterdir() if p.suffix in (".ecf", ".epf")]
+    read = {k for p in files for k in string.Template(p.read_text()).get_identifiers()}
+    unread = sorted(keys - read - DRIVER_KEYS - ({"gain_from_stage1"} if "gainfile" in read else set()))
+    if unread:
+        raise KeyError(
+            f"{name}: nothing reads {unread} in this mode (templates/{template_set}, DRIVER_KEYS): "
+            "correct the name or remove the line from targets.toml"
+        )
+
+
 def load_settings(target: str, detector: str) -> dict:
     """Merge defaults, the mode's defaults and detector defaults, the target table and its detector sub-table."""
     table = load_targets()
@@ -128,8 +152,18 @@ def load_settings(target: str, detector: str) -> dict:
     s.update(mode[detector])
     s.update(t)
     s.update(dets[detector])
+    check_settings_read(
+        f"{target} {detector}",
+        s["template_set"],
+        {k for k in (*mode, *t) if not isinstance(mode.get(k), dict)} | {*mode[detector], *dets[detector]},
+    )
     s["target"], s["detector"] = target, detector
-    for key in PATH_KEYS:  # an empty pub_file means the visit has no published table to compare with
+    if not s["pub_file"] and not s["not_compared"]:
+        raise ValueError(
+            f"{target} {detector}: pub_file is empty, so there is no published table to compare with: name one, or "
+            "give the reason in not_compared"
+        )
+    for key in PATH_KEYS:
         if s[key] and not s[key].startswith("R100:"):
             s[key] = str(PAPER / s[key])
     s["label"] = f"{target.lower().replace('-', '')}_{detector}"
@@ -364,12 +398,15 @@ def write_bins(s: dict, topdir: Path, variant: str, masked: list[int]) -> tuple[
             f"{s['detector']} {variant}: dropped bin {a:.4f}-{b:.4f} um, every column in the published mask "
             f"{s['masked_wavelengths_um']}"
         )
+    gap = [(a, b) for a, b, n in zip(lo, hi, in_bin.sum(axis=1), strict=True) if n == 0]
+    if gap:
+        raise ValueError(f"{s['detector']} {variant}: the bins {gap} (um) hold no detector column; widen those bins")
     lo, hi = lo[np.logical_not(published)], hi[np.logical_not(published)]
     empty = [(a, b) for a, b in zip(lo, hi) if not np.any(used & (w32 >= np.float32(a)) & (w32 < np.float32(b)))]
     if empty:
         raise ValueError(
-            f"{s['detector']} {variant}: the static-flag rule masks every column of the bins {empty} "
-            f"(um); widen those bins or review the rule"
+            f"{s['detector']} {variant}: every column of the bins {empty} (um) is masked, by the static-flag rule or "
+            f"by masked_wavelengths_um {s['masked_wavelengths_um']}; widen those bins or review the rule"
         )
     if lo.size < 2:  # Eureka! 1.4 reads a one-row wave_input as scalars, then fails (s4_genLC.py lines 212-214)
         raise ValueError(
@@ -429,8 +466,9 @@ def render(s: dict, stage: int, topdir: Path, ecf_dir: Path, variant: str = "") 
         values.update(
             xwindow=str(s["xwindow"]),
             ywindow=str(s["ywindow"]),
-            ignore_low="None" if s["ignore_low"] < 0 else str(s["ignore_low"]),
         )
+        if "ignore_low" in s:  # a mode whose Stage 1 masks no trace has none
+            values["ignore_low"] = "None" if s["ignore_low"] < 0 else str(s["ignore_low"])
     if stage == 1:
         values.update(inputdir=s["uncal_dir"] + "/", outputdir=f"{det}/Stage1/")
     elif stage in (2, 3):

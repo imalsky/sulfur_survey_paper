@@ -47,3 +47,20 @@ def test_every_target_lists_its_modes_detectors():
             continue  # a SUBSTRIP96 visit holds order 1 only
         if want:
             assert got == want, target
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"pub_file": ""}, "pub_file is empty"),
+        ({"spec_hw": 5}, "spec_hw"),  # set in the NIRSpec template, so a value here would be ignored
+        ({"gain_from_stage1": True}, "gain_from_stage1"),
+        ({"start_trimm_s": 60}, "start_trimm_s"),
+    ],
+)
+def test_a_visit_with_no_published_table_or_a_setting_nothing_reads_is_refused(monkeypatch, changes, message):
+    table = reduce.load_targets()
+    table["WASP-39b"]["nrs1"].update(changes)
+    monkeypatch.setattr(reduce, "load_targets", lambda: table)
+    with pytest.raises((KeyError, ValueError), match=message):
+        reduce.load_settings("WASP-39b", "nrs1")
