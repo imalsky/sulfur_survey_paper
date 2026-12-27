@@ -1,0 +1,14 @@
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/ltt_trace/match.py:14: RuntimeWarning: Mean of empty slice.
+  print(f"{R.split('/')[-1]:10s} band {lo.min():.3f}-{hi.max():.3f} n {g.sum()} scatter ours {x.std():.0f} theirs {y.std():.0f} corr {np.corrcoef(x,y)[0,1]:.3f} rms of difference {(x-y).std():.0f} | depth ours-theirs {-(d[inn].mean()-d[out].mean()):+.1f} +- {d[g].std()*(1/inn.sum()+1/out.sum())**.5:.1f} ppm")
+/home/imalsky/VULCAN_Project/.eureka-env/lib/python3.12/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/ltt_trace/match.py:14: RuntimeWarning: divide by zero encountered in scalar divide
+  print(f"{R.split('/')[-1]:10s} band {lo.min():.3f}-{hi.max():.3f} n {g.sum()} scatter ours {x.std():.0f} theirs {y.std():.0f} corr {np.corrcoef(x,y)[0,1]:.3f} rms of difference {(x-y).std():.0f} | depth ours-theirs {-(d[inn].mean()-d[out].mean()):+.1f} +- {d[g].std()*(1/inn.sum()+1/out.sum())**.5:.1f} ppm")
+T5         band 3.823-5.165 n 1512 scatter ours 213 theirs 197 corr 0.765 rms of difference 141 | depth ours-theirs +8.8 +- 9.8 ppm
+C5         band 3.823-5.165 n 1517 scatter ours 193 theirs 199 corr 0.904 rms of difference 86 | depth ours-theirs +3.5 +- 5.8 ppm
+N          band 3.823-5.165 n 1517 scatter ours 192 theirs 199 corr 0.909 rms of difference 84 | depth ours-theirs +3.6 +- 5.6 ppm
+N2         band 3.823-5.165 n 1515 scatter ours 197 theirs 198 corr 0.868 rms of difference 101 | depth ours-theirs +10.1 +- 7.2 ppm
+N3         band 3.823-5.165 n 1517 scatter ours 192 theirs 199 corr 0.908 rms of difference 84 | depth ours-theirs +3.4 +- 5.6 ppm
+N5         band 3.823-5.165 n 1517 scatter ours 192 theirs 199 corr 0.908 rms of difference 84 | depth ours-theirs +2.2 +- 5.6 ppm
+Q1         band 3.823-5.165 n 196 scatter ours 194 theirs 193 corr 0.907 rms of difference 84 | depth ours-theirs +nan +- inf ppm
+XL         band 3.823-5.165 n 1517 scatter ours 187 theirs 199 corr 0.882 rms of difference 95 | depth ours-theirs -30.5 +- 6.5 ppm
