@@ -2071,7 +2071,7 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     taken out these two read -46.8 (2.57) and -32.8 (1.59) and seem to pass: that is the uneven clip, not a cause found.
   - NRS1 with the bias step off: -32.5 +- 22.3 (1.46).
   - Not the cause: their Stagger limb darkening and orbit (3 ppm/um), the transit time, our masked columns, the stretch of baseline used
-    (-52 to -60 for any start before -1.0 h or end after +1.0 h with the bias step off).
+    (-54 to -60 for a start up to -1.0 h or an end from +1.0 h, with all their settings).
   - Not tested: Eureka! 1.1 and their CRDS context (1303).
   - Verdict: cause open. About 55 of 72 ppm/um is unexplained.
 - **HAT-P-1b NRS2 slope trace** [M, `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/` (`fitlib.py`, `s0`-`s6`,
