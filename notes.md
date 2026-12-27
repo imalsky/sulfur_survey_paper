@@ -5273,7 +5273,14 @@ Verdict of the review: the general Bayesian gas-removal method is right, and is 
 - Single bins carry part of a result. REAL, reproduced by reweighting: without HD 209458b's 3.949 um bin (F444W) ln O/H moves from -0.65 to -0.10 (1.0 width) and C/O by 0.6, from 108 effective rows; without WASP-80b's 4.728 um bin ln S/O moves from
   0.57 to 1.39 (0.8 width, 732 rows). Both bins are ordinary noise: their 40 and 45 columns scatter as their errors say (chi-square 40 for 39, 54 for 44), no bad column, halves and odd and even columns agree. They stay in; a caveat for both planets.
 - F322W2's 3.900 um bin sits low against F444W (-52 +- 30 ppm on HD 209458b, -105 +- 78 on WASP-80b). Not significant.
-- Stellar radius and mass come from different solutions for some hosts: at most 0.17 width in any abundance. Not fixed.
+- Stellar radius and mass come from different solutions for some hosts, so the run's gravity is off the one that the transit and the star's velocity give (Southworth et al. 2007), by a factor of 0.89 to 1.06. REAL, not fixed: it moves
+  no abundance by more than 0.35 of its width [M, `records/retrieval_method_checks/reweighting/` (`scripts/gravity_shift.py`, `results/gravity_shift.log`), linear, from each fit's own samples; the review's own estimate was 0.17]. The largest are
+  O/H -0.34 on WASP-107b (first fit) and -0.32 on HAT-P-26b.
+  - HD 209458b is 6 % low, 3 sigma of its 2.1 % mass prior: 870 cm/s2 against 928. Cause: the mass is Torres et al. 2008's 0.685 MJ, for a star of 1.119 M_Sun and 1.155 R_Sun, and the radius is the composite's 1.19 R_Sun (Stassun et al. 2017, whose star is 1.23 M_Sun
+    and planet 0.73 MJ). Gravity goes as the mass over the radius squared, and (1.155 / 1.19)^2 is 0.942. With its own radius Torres' mass gives 919.
+  - Its size on the fit with the shared MIRI errors, tested directly: the spectra of 3,667 rows computed again with the mass prior centred on 928 give O/H -0.13, C/O +0.03, S/O +0.13 and log Kzz +0.14 of their widths, +- 0.06 (326 effective rows, chemistry not
+    solved again); the linear estimate, which includes the chemistry, gives -0.12, +0.01, +0.17 and +0.19. Too small for a new fit.
+  - The radius of the mass's paper is no general cure: it makes the gravity worse on HAT-P-1b and HAT-P-30b. Centring the mass prior on the transit's gravity would be, at the next full rerun. Proposed, not decided.
 
 ### Outside reviews: survey design
 

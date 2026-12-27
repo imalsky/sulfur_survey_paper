@@ -1543,7 +1543,8 @@ two have been fitted again with it, WASP-107b is running. Those of WASP-39b and 
     1.66 +- 0.19 is from Stassun et al. (2017 and 2019), and Stassun et al. 2017 put the star at 1.08 M_Sun and the planet at 0.780 MJ.
   - Its size: the gravity that the transit and the star's velocity give with no star radius (Southworth et al. 2007) is 376 cm/s2. The run gets 475 with
     1.66, 3.6 sigma of its mass prior too high, and 399 with 1.81 [M]. For the 15 planets the same ratio is 0.89 to 1.06, at most 3.0 sigma of the
-    mass prior (HD 209458b, 6 % low, whose prior is 2.1 % wide), so they keep the composite radius [M].
+    mass prior (HD 209458b, 6 % low, whose prior is 2.1 % wide), so they keep the composite radius [M]. It moves no abundance of theirs by more than 0.35 of its width, and
+    HD 209458b's by at most 0.17 [M, `notes.md` "Fresh search for problems in the 12 finished fits"].
 - The planet mass and a/R* are the single most precise Archive measurement.
   - That a/R* sets Teq, the irradiation and the stellar flux in the fit.
   - The white-light a/R* is used only inside the reduction.

@@ -1,6 +1,6 @@
 """Weight a new fit (with the shared MIRI errors) back to the old errors and compare it with the old fit.
 
-Use: miri_shared_back.py CASE DIR.
+Use, from vulcan-retrieval: miri_shared_back.py CASE DIR.
 DIR holds rows.npz (picked rows of the new fit with their chemistry) and mu_*.npz (their binned depths from
 miri_shared_spectra.py). If the errors alone moved the fit, the weighted rows give the old fit's means and evidence.
 """
