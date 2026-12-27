@@ -6,7 +6,7 @@ The survey's planet selection, in-house JWST reductions, checks and retrieval sp
 
 ## Docs
 
-This is a paper project. It keeps seven Markdown files, all at the top of the folder, and no others (the
+This is a paper project. It keeps six Markdown files, all at the top of the folder, and no others (the
 maintainer's rule):
 
 - `oracle.md`: the goal and what success and failure are. Only the maintainer changes it.
@@ -20,33 +20,31 @@ maintainer's rule):
   the literature facts a choice rests on. A new measurement or note goes here, never into `methods.md`.
 - `errors_found.md`: errors the survey has caught in published work, and nothing else: papers, their data products,
   and public software and archives (the maintainer's rule). None of our own errors, bugs, repairs or corrections go
-  here, not even as a sentence inside an entry and with no "Ours:" line: an open defect of our own work goes to
-  `notes.md`, and what a published error does to our spectra or how the driver avoids it goes to `notes.md` "What
-  the published errors do to our spectra". An entry names the paper, record or code, says what is wrong, gives the
+  here, not even as a sentence inside an entry and with no "Ours:" line, and
+  neither does what a published error does to our spectra or how the driver avoids it. An entry names the paper, record or code, says what is wrong, gives the
   evidence and its size, and says whether it changes a published result. It is added only when the error is demonstrated: a mismatch
-  with no shown cause goes to `notes.md` "Mismatches not shown to be errors". An error in public software or a record
-  whose only effect was on our own reductions, and which the driver repairs or avoids, goes to `notes.md` under its
-  repair.
-- Our own bugs, once fixed, get no record; open ones go under "Open questions" in `notes.md` (the maintainer's rule).
-- `notes.md`: the methods tried, one entry each by topic: what was tried, the result, the verdict and where the
-  record is. Search it before trying a method; correct an entry in place. It also holds "Reduction checks:
-  results" (each measured check, the first place to look for a number), "Published records on disk" and
-  "Outside reviews".
+  with no shown cause is left out, and so is an error in public software or a record whose only effect was on our own
+  reductions and which the driver repairs or avoids.
+- Our own bugs, once fixed, get no record (the maintainer's rule).
 - `todo.md`: open work and the decisions waiting for the maintainer, as a short numbered list (one to three lines
   an item).
 - `CLAUDE.md`: this file.
 
+This folder has no `notes.md`. The private notes are the one `notes.md` in the workspace root, outside every repository
+(the maintainer's rule). Search them before trying a method, and write there
+what has no place in the pages above. Never commit, copy, quote or describe them here: a public page points at a file under `records/`, or states the fact.
+
 Rules:
 
 - Nothing is added to `todo.md` unless the maintainer asks for that specific item: no new item, and no new work
-  added to an existing one. An open finding goes to `notes.md` and is reported to the maintainer. Closing or
+  added to an existing one. An open finding is reported to the maintainer. Closing or
   correcting an item is fine.
 - Create no other Markdown file: no `README.md`, no `docs/` folder, no page in `code/`, `data/` or `records/`.
-  New content goes into one of the eight. This replaces the workspace and global rules on README and `docs/`
+  New content goes into one of the six. This replaces the workspace and global rules on README and `docs/`
   for this folder. The session-start check flags the layout; the maintainer decided to leave the check as it is.
 - A script writes a table (CSV) or a log, never Markdown.
-- An outside review is not saved as a page. Its findings go into `notes.md` "Outside reviews", each with a verdict
-  (real, settled, wrong or open) and what was done.
+- An outside review is not saved as a page. Each finding gets a verdict (real, settled,
+  wrong or open) and what was done.
 - The pages removed under this rule are in git history: `git show 580ea58^:<old path>` (`docs/records/`,
   `docs/reviews/`, `code/docs/`, `README.md`).
 - Every Markdown file is in git and pushed, `todo.md` included: here this replaces the workspace rule that
@@ -72,7 +70,7 @@ was made (a script beside the table or log it wrote), `paper_figures/` is the fi
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
 | `data/published_spectra/` | Published spectra and their manifest; `raw/` holds downloads and is not in git |
 | `data/miri_blank_skies/` | The blank-sky exposures `miri_sky.py` reads |
-| `data/retrieval_results/<planet>/` | Certificate, posterior and figures of a finished retrieval run. Made when the first run is copied here, after its numbers are in vulcan-retrieval notes "Runs" |
+| `data/retrieval_results/<planet>/` | Certificate, posterior and figures of a finished retrieval run. Made when the first run is copied here |
 | `data/reduction_reference_files/` | Limb-darkening grids, a wavelength map and an old CRDS cache. Not in git |
 | `records/planet_selection/`, `records/planet_parameters/`, `records/planet_papers/` | The sample search, the system and stellar numbers, the saved papers |
 | `records/reduction_recipe_notes/` | Sources behind the recipe: the choice register, public control files, the driver check |

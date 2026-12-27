@@ -6,7 +6,7 @@ main result is the sulfur-to-oxygen ratio (S/O).
 
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **The spectra are new, not all the fits are.** Every visit was reduced again in December 2026 with the choices on this page. The earlier atmospheric fits used the spectra before that. All 15 fits of the new ones were launched on 2026-12-24, and all have finished and passed their end checks. Three needed a new fit with a later MIRI error: WASP-80b's and HD 209458b's have finished, WASP-107b's is running, and all results are provisional until it is in. The current status is in the vulcan-retrieval `notes.md` ("Current state"). The results quoted on this page are still from the earlier fits.
+- **The spectra are new, not all the fits are.** Every visit was reduced again in December 2026 with the choices on this page. The earlier atmospheric fits used the spectra before that. All 15 fits of the new ones were launched on 2026-12-24, and all have finished and passed their end checks. Three needed a new fit with a later MIRI error: WASP-80b's and HD 209458b's have finished, WASP-107b's is running, and all results are provisional until it is in. The results quoted on this page are still from the earlier fits.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
