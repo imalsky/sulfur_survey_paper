@@ -22,7 +22,7 @@ import nominal
 import numpy as np
 import uv
 from numpy.typing import NDArray
-from planets import LONG_RUNS, PLANETS, RAW, fit_suffix
+from planets import LONG_RUNS, PLANETS, RAW, STAR_RADII, fit_suffix
 
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1]
@@ -422,8 +422,8 @@ def _config_text(
         f"# VULCAN3 configuration ({p['label']}), the sulfur survey's chemistry baseline: the WASP-107b case's\n"
         "# chemistry settings with this planet's numbers, at the 10000-step cap, on the 100 bar to 1e-8 bar grid.\n"
         "# Paths resolve against the working directory: run from the vulcan-retrieval root.\n"
-        f"# System: NASA Exoplanet Archive composite host (R* {s['rstar']:.4g} R_Sun, Teff {s['teff']:.0f} K); "
-        "the most precise archive\n"
+        f"# System: NASA Exoplanet Archive composite host (R* {s['rstar']:.4g} R_Sun{s['rstar_ref']}, "
+        f"Teff {s['teff']:.0f} K); the most precise archive\n"
         f"# a/R* ({s['ars']:.4g}, {s['ars_ref']}) and mass ({s['mp_mj']:.4g} M_J, {s['mass_ref']}); "
         f"a = {a_au:.5f} AU, Teq = Teff / sqrt(2 a/R*) = {teq:.0f} K. gs = G Mp / Rp^2.\n"
     )
@@ -567,10 +567,12 @@ def _spec_text(p: Planet, f: dict[str, Any]) -> str:
 
 
 def _system(p: Planet, comp: Table, mass: Table, ars: Table) -> System:
-    """Return the host star from the composite table; the mass and a/R* each from the most precise archive row."""
+    """Return the host star (composite table, `STAR_RADII` first), and the mass and a/R* of the most precise rows."""
     c, m, a = comp[p["pl_name"]], mass[p["pl_name"]], ars[p["pl_name"]]
+    rstar, rstar_ref = STAR_RADII.get(p["case"], (float(c["st_rad"]), ""))
     return {
-        "rstar": float(c["st_rad"]),
+        "rstar": rstar,
+        "rstar_ref": f" from {rstar_ref}" if rstar_ref else "",
         "teff": float(c["st_teff"]),
         "ars": float(a["ratdor"]),
         "ars_ref": a["reference"],

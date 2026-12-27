@@ -328,6 +328,12 @@ Data: NIRSpec G395H.
 
 1. **No special corrections.** The spectrum passes. It was compared with the paper's Tiberius reduction, because the paper gives no Eureka! one.
 
+### TrES-4b
+
+Data: NIRSpec G395H. Added after the first 15 and reported apart, because its published masses differ by a factor of 1.85.
+
+1. **Star radius.** We use 1.81 solar radii, from the paper that gives the mass, and not the archive's 1.66. With 1.66 the planet's gravity came out 26% above the value that the transit and the star's velocity give. With 1.81 it is 6% above.
+
 ### HAT-P-1b
 
 Data: NIRSpec G395H.

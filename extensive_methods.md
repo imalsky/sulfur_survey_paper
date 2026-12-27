@@ -1538,6 +1538,12 @@ two have been fitted again with it, WASP-107b is running. Those of WASP-39b and 
     2023), WASP-96b (Radica et al. 2023; Taylor et al. 2023), WASP-52b (Fournier-Tondreau et al. 2024) or LTT 9779b (Radica et
     al. 2024) [M, the papers' texts].
 - Host parameters are from the Archive composite table.
+  - One exception: TrES-4b takes a star radius of 1.81 R_Sun and not the composite's 1.66 (`STAR_RADII` in `planets.py`). 1.81 is the radius of Sozzetti
+    et al. 2015 that Bonomo et al. 2017 use with the mass we take (0.498 MJ, star 1.45 M_Sun), and the one of the JWST paper (Meech et al. 2025).
+    1.66 +- 0.19 is from Stassun et al. (2017 and 2019), and Stassun et al. 2017 put the star at 1.08 M_Sun and the planet at 0.780 MJ.
+  - Its size: the gravity that the transit and the star's velocity give with no star radius (Southworth et al. 2007) is 376 cm/s2. The run gets 475 with
+    1.66, 3.6 sigma of its mass prior too high, and 399 with 1.81 [M]. For the 15 planets the same ratio is 0.89 to 1.06, at most 3.0 sigma of the
+    mass prior (HD 209458b, 6 % low, whose prior is 2.1 % wide), so they keep the composite radius [M].
 - The planet mass and a/R* are the single most precise Archive measurement.
   - That a/R* sets Teq, the irradiation and the stellar flux in the fit.
   - The white-light a/R* is used only inside the reduction.
