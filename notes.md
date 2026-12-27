@@ -1022,6 +1022,19 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
   - *CS2.* It absorbs at 4.6 and 6.6 um, and each side asks for the same amount alone: 10^-5.51 without MIRI (gain 18.7), 10^-5.43 without F444W and NRS2 (gain 13.2, nearly all from the 6.62 um bin). With 18 gases tried, the first is about 3.6 sigma [E]. That is about 1 % of the planet's sulfur.
     Against it: the survey fit has the gas in it, and its chemistry makes 10^-9.9, 10^-9.3 and 10^-8.4 at 10, 1 and 0.1 mbar (`gases_in_fits.log`); arXiv:2604.13168 reports CS2 on WASP-80b and none on WASP-107b, and puts that down to the planet's low CH4 (10^-6.5 here too).
     For it: a newer network makes over 10^7 times more CS2 on a WASP-107b rich in CH4 than the 2022 one (arXiv:2505.12152). None of the four papers on this planet's spectrum names it. So the shape is measured and CS2 the only gas tried that has it; that the gas is there is not proven [I].
+  - *Each CS2 band hidden from the fit in turn* [M, `records/retrieval_method_checks/hidden_bands/two_bands/`; the marks were written first, `criteria.txt`]. The free-gas model above is sampled (emulator, then weighted with the true model) without the bins of one band, with and without CS2.
+    The score is ln p(hidden bins | the rest) with CS2 minus without; 3 was the mark.
+
+    | Model | 6.25-7.00 um hidden | 4.47-4.86 um hidden (F444W, NRS2 alone) | log10 CS2 from the rest, each way |
+    |---|---|---|---|
+    | WASP-107b, enstatite | 4.1 | 7.6 (2.5, 4.9) | -5.45, -6.04 |
+    | WASP-107b, enstatite with a cloud top | 4.6 | 8.5 (3.1, 6.4) | -5.39, -5.70 |
+    | WASP-107b, free Gaussian band | 4.1 | 8.1 (2.8, 5.7) | -5.45, -5.95 |
+    | WASP-80b, enstatite | 6.4 | 12.0 (5 effective samples) | -2.05, -1.36 |
+
+    Verdict by the marks: not settled. The two amounts had to agree within 0.5 dex and miss it with two clouds (0.59, 0.50; each amount is uncertain by about 0.3), and of the published NIRCam and NIRSpec spectra one of three scores under 3 (2.3, 2.7). That mark also refuses 23 to 28 % of fake planets that hold CS2.
+    None of 1,000 fakes without CS2 passes both bands (under 0.30 % at 95 %), and 65 to 80 of 100 with it do. Without the 6.62 um bin the MIRI score is 0.0 to 0.7. On the published spectra's own 0.15 um bins it does not rest on one bin: 12.9, 8.5, 5.6 and 19.6, and 4.2, 3.1, 1.3 and 6.4
+    without the strongest bin (published errors, emulator only; with errors 1.4 times larger the last four are 2.3, 1.5, 0.4 and 3.6). An independent script gives the same scores. WASP-80b's CS2 is published (arXiv:2604.13168), so that row tests the method.
   - *Not the answer.* Without CS2, 26 gases: only CS (17.3) and H2O2 (22.2) fill the 7.6-7.9 um pair, CS with 7 times all the sulfur and H2O2 with 10^-6.3 where the chemistry makes 10^-20 (`extra_gas.py`; 14 of the gases by a script not kept). Beside CS2, the gain over 134.5: a hot layer on top 3.1, a cool one 3.1, spots of 3500 K on
     each visit 2.9 (four parameters). Three changes fit as well as the cloud top and cannot be true: gas or SO2 bands of 980 to 1080 K on MIRI alone over gas at 420 to 460 K (15.1 and 14.3), and solid sulfur, S8 (14.1), which needs 10 times the planet's sulfur or more. Of 74 published condensates mixed through the atmosphere and their
     2,701 pairs, no possible one comes near the free band (`cloud_materials.log`: MIRI's chi-square is 16.7 for the band, 34.5 for enstatite, 23.4 for ZnS, which would need 20 to 35 times the planet's zinc [E]).
@@ -1040,6 +1053,15 @@ inferred. Retrieval entries that rest on vulcan-retrieval name its `notes.md` he
     three sets of MIRI errors: the finished fit's, the new fit's (only 39 effective rows) and the simulated ones. CS2 alone gives +0.2 to +1.1 and -0.7 to -0.9. C/O moves by at most 0.5 and Kzz by at most 1.1. A real number needs a survey fit with both terms.
   - *The warning itself is overstated.* Pure noise put through the survey's own MIRI errors for this visit gives a chi-square of 33 on average for 19 degrees of freedom, and 31.5 with the new fit's: the errors of the bins below 6.25 um (49 to 68 ppm) are about half the scatter of the simulated ones.
   - Limits: one amount and one temperature for the whole column, best fits and not evidences; the two count effects' own errors are left out (at most 1.9 in MIRI's chi-square); NRS2 has a free slope (5.8 in the first row, nothing in CS2's gain); the CS2 table has no hot bands. The 7.62 and 7.88 um excess leans on three detector columns.
+- **Sulfur gases hidden from the full chemistry, on every planet** [M, `records/retrieval_method_checks/hidden_bands/survey/`]. Each planet's saved survey-fit rows are weighted by the bins outside a gas's band alone, with the gas and with it taken out of the spectra; the score is as in the CS2 test above.
+  Bands fixed beforehand: SO2 3.93-4.16 and 7.0-8.0 um, H2S 3.50-3.93 um, CS2 4.45-4.90 and 6.25-7.0 um. Provisional until all 15 fits are final.
+  - *SO2*: positive on 14 of 15 planets. On the 11 where it is weak (all but WASP-107b, WASP-39b, HAT-P-26b and HD 209458b) the sum is 5.1 where the chemistry expects 8 (3 to 15); 7 in 10,000 sums of SO2-free fakes are as high. The same feature moved to 40 other wavelengths of the real spectra
+    sums to 2.0 at best, and mostly below 0. Verdict: a hint. Without WASP-166b and HAT-P-1b as well it is 3.7 (3 in 1,000).
+  - *Limit of that*: a common bump fitted at 4.05 um is 63 ± 15 ppm on six NIRSpec G395H planets and 28 ± 16 ppm on three NIRCam ones (`bump.log`), so a flaw shared by G395H spectra is not ruled out.
+  - *H2S*: only HD 189733b (2.4). Without it the sum is 0.7. Bands chosen from the model's own largest changes gave 7.8, which is why they are now fixed beforehand.
+  - *CS2*: the chemistry makes a visible amount only on WASP-80b, where the hidden bins agree (19, few effective rows). It makes none on WASP-107b.
+  - *A gas missing from the chemistry*: 26 gases added one at a time to the rows (`stack.py`). Only CS2 on WASP-107b stands out (ln B 24, one effective row, so the size means little). An extra SO2 on WASP-39b (4.4) came from rows of a fit to older spectra; 40 draws of the current fit solved again give -0.9
+    (`fresh_wasp39b.log`). HD 209458b (2 effective rows), GJ 3470b (4) and HD 189733b (13) are not settled by this.
 
 ## What the corrected code and spectra do to the runs
 

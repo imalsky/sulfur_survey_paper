@@ -1,0 +1,18 @@
+# Does each CS2 band of WASP-107b predict the other?
+
+Written before any fit with hidden bins (time: the file's first modification time).
+
+Not blind: the leave-one-side-out fits in records/retrieval_method_checks/extra_gases/ were already known (gain in chi-square 18.7 without MIRI,
+13.2 without F444W and NRS2; amounts 10^-5.51 and 10^-5.43). New here: only the band's bins are hidden, they are scored against a prediction, and
+published spectra are used.
+
+Hidden bins: A = MIRI 6.25-7.00 um (3 bins); B = 4.47-4.86 um in F444W and NRS2. Score: ln of the predictive density of the hidden bins given
+the rest, with CS2 free minus without CS2 (parameter ranges included to first order).
+
+- Pass: score >= 3 for A and for B with each of three clouds (enstatite; enstatite with a top; a free Gaussian band); F444W and NRS2 each >= 1 in B;
+  the CS2 amounts found from the two sides within 0.5 dex; and A >= 3 with at least three of the four published MIRI spectra, B >= 3 with the published
+  NIRCam and NIRSpec spectra.
+- Fail: score < 1 for A or B in the main set-up, or under any of the three clouds.
+- Anything else: not settled.
+- Then, for the full version: the same with every parameter sampled; the same test for each other gas (a gas with no band there must score about 0); and
+  fakes without CS2 (the share that passes must be below 1 %).
