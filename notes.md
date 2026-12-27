@@ -2059,21 +2059,31 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     our limb darkening 3.41. In our recipe the two choices cancel on F444W and not on F322W2.
   - Their record: text quadratic, files linear (`errors_found.md` item 11).
   - Verdict: traced to two stated choices of theirs; accepted by the maintainer (`accepted_comparisons.csv`).
-- **LTT 9779b NRS2 slope trace** [M, `records/reduction_checks/paper_differences/ltt9779b/` (`arms.csv`, `trace.log`, `arm_*.log`,
-  `glitch.log`, `lever.log`, `scan.log`, and their scripts)]. Ours minus Stamer et al. 2026 (Eureka! 1.1) is tilted by -62.2 +- 19.1 ppm/um
-  (3.26 scaled errors, limit 3); the other three checks pass, and so do NRS1 (-41.6 +- 24.4, 1.71) and both NIRISS orders. The tilt is
-  about 1.1 times the photon noise of the two spectra added in quadrature.
-  - A pointing glitch at mid-transit (integrations 856 and 857, up to -6500 and +1900 ppm in white light) is clipped in some bins only,
-    so every slope moves with the clip. With it out in every bin the survey's slope is -71.5 +- 19.9 (3.59). It moves our own
-    spectrum by at most 0.13 of a bin's error. The published spectrum does not hold it (share -0.07 +- 0.18).
-  - Superbias scaling off (the paper applies none), glitch out: -56.9 +- 18.6 (3.06). All their stated Stage 1 to 4 settings,
-    glitch out: -56.4 +- 17.9 (3.15). So the bias step is about 15 ppm/um and their other settings add nothing. Without the glitch
-    taken out these two read -46.8 (2.57) and -32.8 (1.59) and seem to pass: that is the uneven clip, not a cause found.
-  - NRS1 with the bias step off: -32.5 +- 22.3 (1.46).
-  - Not the cause: their Stagger limb darkening and orbit (3 ppm/um), the transit time, our masked columns, the stretch of baseline used
-    (-54 to -60 for a start up to -1.0 h or an end from +1.0 h, with all their settings).
-  - Not tested: Eureka! 1.1 and their CRDS context (1303).
-  - Verdict: cause open. About 55 of 72 ppm/um is unexplained.
+- **LTT 9779b NRS2 slope trace** [M, `records/reduction_checks/paper_differences/ltt9779b/` (first round: `arms.csv` and the logs beside it) and its
+  `round2/` (`full_arms.csv`, `direction.log`, `fitprint.log` and their scripts)]. Ours minus Stamer et al. 2026 (their Eureka! spectrum) is tilted by
+  -62.2 +- 19.1 ppm/um (3.26 scaled errors, limit 3); the other three checks pass, and so do NRS1 (-41.6 +- 24.4, 1.71) and both NIRISS orders. The
+  tilt is about 1.1 times the photon noise of the two spectra added in quadrature. **Cause open: about 55 of 72 ppm/um is unexplained.**
+  - The glitch at mid-transit (integrations 856 and 857, up to -6500 and +1900 ppm in white light) is clipped in some bins only, so a slope is read
+    here with it out of every bin: -71.5 +- 19.9 (3.59) for the survey's spectrum. It moves our spectrum by at most 0.13 of a bin's error. The
+    published spectrum does not hold it (share -0.07 +- 0.18). With it kept, several arms below pass (`full_arms.csv`): that is the uneven clip.
+  - Closest replica: their integrations 147-1665, every stated setting, the reference files of their time (mask 0073, superbias 0429): -56.4 +- 14.2
+    (3.97), 50 ppm rms about the line. So their stated choices take about 15 of the 72, mostly our superbias scaling, which they do not apply.
+  - Not the software: Eureka! 1.1 for Stages 3-4 -54.0 +- 13.6; Eureka! 1.0 with jwst 1.12.2 and CRDS 1303 -61.7 +- 14.6; Stage 1 of Eureka! 1.0 and
+    1.1 is the same code.
+  - Not the unstated settings: 54 variants of one or a few Stage 1 and 3 settings on 196 integrations, each judged by whether it brings our white light
+    curve nearer to theirs (read from their figure). Theirs differs from ours by 77 ppm rms an integration there, and the nearest variant, a mean
+    background in Stage 3 (the template default of Eureka! 1.1), leaves 71. In full it gives -54.9 +- 13.9, and all of that template's defaults together
+    -61.8 +- 16.6.
+  - Not chance: raw counts changed at random by 1, six times, move the slope by 4 ppm/um rms and a bin by 11 to 15 ppm.
+  - Not the fit: 17 choices of limb darkening, orbit, transit time, trend, clip and stretch refitted on the replica; none follows the published
+    difference from bin to bin and closes the slope. Freeing orbit and limb-darkening shifts together leaves +30 to +50 of the 56 with chi-square down by
+    1. Not the bins: a shift by one column makes the match worse (47 to 60 ppm rms).
+  - Linearity correction off: -13.8 +- 15.6. Their white light shows that they applied it, so it is not the cause.
+  - What points at the published spectrum [I]: it is the outlier of its own paper's three reductions (replica minus each: Eureka! -64.5 +- 15.7,
+    second Eureka! -41.6 +- 13.3, Tiberius -9.1 +- 20.4). Its white light curve holds 84 ppm rms an integration that no setting reproduces, against 22
+    for chance. Its errors jump by 10-35 % in nine NRS2 bins, where no variant moves ours by more than 2 %; without those bins the slope is -54.3 +- 14.7.
+  - Verdict: CAUSE OPEN. Every stated setting, the software, the reference files, the bins, the fit and the likely unstated settings are tested. What
+    would settle it is their Stage 1 and 3 control files, or their NRS2 light curves and fit chains; none is public.
 - **HAT-P-1b NRS2 slope trace** [M, `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/` (`fitlib.py`, `s0`-`s6`,
   `logs/`); least-squares refits of our 65 Stage 4 pub light curves that reproduce production to 1.6 ppm rms;
   products of the refit on `66d4a26`]. Against Ashtari et al. 2026's Eureka! spectrum NRS1 passes (slope 0.68)
@@ -3181,7 +3191,9 @@ by its bold heading. Paths are from the folder's top. A short path in brackets, 
     Weighted back to the old errors, 3,667 rows of HD 209458b's new fit give its old fit again (every parameter within 0.2 widths, log evidence change -2.61 against -2.55), so the errors alone moved it [M; `scripts/miri_shared_back.py`, `results/miri_shared_back_hd209458b.log`]. The first test,
     from the old rows, gave S/O only -0.55: 91 effective rows did not reach the MIRI offsets above -200 ppm that the new errors allow.
     The other three were checked before their fits ended [M, about 1,440 rows each from the checkpoints; `scripts/miri_shared_early.py`, `results/miri_shared_early_<case>.log`]. WASP-107b keeps 29 of 777 (4 %, 95 % range 2 to 22 %; Pareto k 3.3) and fails, so it is
-    fitted again too; with the errors half as large it keeps 30 % but still has k 0.9. HAT-P-12b (101 % kept) and WASP-39b (102 %) pass: no parameter moves by more than 0.07 widths, so neither needs a new fit. Both also pass on their finished rows (`results/miri_shared_<case>.log`): at most 0.01 widths on HAT-P-12b and 0.08 (the mineral) on WASP-39b. For HD 209458b with the depths corrected instead: O/H -0.8, S/O -0.75, mineral -2.0, from too few rows to trust [E].
+    fitted again too; with the errors half as large it keeps 30 % but still has k 0.9. HAT-P-12b (101 % kept) and WASP-39b (102 %) pass: no parameter moves by more than 0.07 widths, so neither needs a new fit. Both also pass on their finished rows (`results/miri_shared_<case>.log`): at most 0.01 widths on HAT-P-12b and 0.08 (the mineral) on WASP-39b.
+    The MIRI files of these two in vulcan-retrieval `data/survey/` are therefore still the ones their fits used, on purpose, and differ from what the builder writes now: same depths, bin errors at most 4 % (HAT-P-12b) and 7 % (WASP-39b) smaller, and the error of the mean MIRI level 44 against 49 ppm and 44 against 47 ppm [M]. The new files go in at their next full fit.
+    For HD 209458b with the depths corrected instead: O/H -0.8, S/O -0.75, mineral -2.0, from too few rows to trust [E].
 - **MIRI start-of-visit treatment, all five visits** [M, `records/reduction_checks/miri_settling/` (`lib.py`,
   `run_grid.py`, `analyse.py`, `analyse.log`, `treatments_summary.csv`, `depth_changes_per_bin.csv`,
   `envelope_admissible.csv`, `quad_check.log`); a least-squares copy of the production Stage 5 model on the Stage 4
