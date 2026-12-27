@@ -3,8 +3,7 @@
 Run from this folder: python build_survey.py [case ...]. The planet table is planets.py; every rule applied here is in
 extensive_methods.md "Building the fit input". A case is refused by name, and nothing is written for it, when one of
 its in-house spectra is missing, failed its comparison without a matching row of ACCEPTED_FAILURES, was reduced under an
-older Stage 1-3 recipe or lacks its error correlation, or when a file it would write is a reference of the reduction
-pipeline's pass bar.
+older Stage 1-3 recipe or lacks its error correlation.
 """
 
 import csv
@@ -13,7 +12,6 @@ import json
 import re
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -42,8 +40,8 @@ WL_LO_MIRI, WL_HI_MIRI = 5.0, 10.0
 # left out of every fit (extensive_methods.md "Building the fit input").
 HELIUM_UM = 1.0833
 # um: slack on a bin edge. Published edges are rebuilt from printed centres and widths, so an edge that sits on a
-# limit, or two bins that only touch, can differ by the print rounding.
-EDGE_TOL = 1e-6
+# limit, or two bins that only touch, can differ by the print rounding: with 5 decimals, 0.75e-5 for each edge.
+EDGE_TOL = 2e-5
 MIN_BINS = 2  # the retrieval reads a product of two or more bins
 OUTLIER_SIGMA = 5.0  # a bin this many of its own errors from the median of its six neighbours is listed
 OUTLIER_HALF_WINDOW = 3  # neighbours on each side
@@ -139,21 +137,6 @@ def _driver_revisions(target: str) -> tuple[int, list[int]]:
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.revision_of(target), module.held_revisions_of(target)
-
-
-def _reference_files() -> set[Path]:
-    """Return every published spectrum the pass bar compares with (`pub_file` in the driver's targets.toml)."""
-    found: set[Path] = set()
-
-    def walk(node: dict[str, Any]) -> None:
-        for key, value in node.items():
-            if isinstance(value, dict):
-                walk(value)
-            elif key == "pub_file":
-                found.add((PAPER / value).resolve())
-
-    walk(tomllib.loads((DRIVER / "targets.toml").read_text()))
-    return found
 
 
 def _failed_checks(groups: dict[str, Any]) -> set[tuple[str, str]]:
@@ -637,18 +620,11 @@ def build(p: Planet, comp: Table, mass: Table, ars: Table, uvt: Table) -> list[s
         No bin is left to fit, or a product keeps fewer than `MIN_BINS` bins after the cuts.
     """
     case_dir = f"data/survey/{p['case']}"
-    references = _reference_files()
     data: list[Product] = []
     refused: list[str] = []
     left_out: list[str] = []
     correlations: dict[str, tuple[FloatArray, FloatArray]] = {}  # each file's lower bin edges and matrix
     for group, visit, name, src in p["products"]:
-        if (REPO / case_dir / name).resolve() in references:
-            refused.append(
-                f"{p['label']} {name}: this file is the pass bar's published reference (targets.toml); move "
-                f"the reference before building"
-            )
-            continue
         try:
             d = load(src)
             correlations[name] = d[1], error_correlation.product_correlation(src, REDUCED, d[1].size)

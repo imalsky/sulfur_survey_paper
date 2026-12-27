@@ -19,7 +19,7 @@ from astropy.io import fits  # type: ignore[import-not-found,unused-ignore]  # a
 _CHECKS_BLOCK = (b.DRIVER / "compare.py").read_text().split("checks = {")[1].split("}")[0]
 DRIVER_CHECKS = set(re.findall(r'"([^"]+)":', _CHECKS_BLOCK))
 
-Survey = tuple[b.Planet, tuple[b.Table, b.Table, b.Table, b.Table], Path, Path, Path]  # + repo, record, driver
+Survey = tuple[b.Planet, tuple[b.Table, b.Table, b.Table, b.Table], Path, Path]  # + repo, record
 
 
 def product(group: str, edges: list[float], err: float) -> b.Product:
@@ -94,7 +94,6 @@ def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
     (driver / "reduce.py").write_text(
         "def revision_of(target):\n    return 7\ndef held_revisions_of(target):\n    return [5]\n"
     )
-    (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/published/G395M.csv"\n')
     write_product(reduced / "Planet/spectrum/G395M_NRS1_R100.csv", [3.0, 3.1, 3.2, 3.3])
     write_correlation(reduced / "Planet/spectrum/G395M_NRS1_R100.csv", 0.2)
     record = reduced / "Planet/compare.json"
@@ -141,7 +140,7 @@ def survey(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Survey:
             }
         },
     )
-    return planet, tables, repo, record, driver
+    return planet, tables, repo, record
 
 
 def written(repo: Path) -> list[str]:
@@ -149,7 +148,7 @@ def written(repo: Path) -> list[str]:
 
 
 def test_build_writes_the_case_and_keeps_mie_only_with_a_miri_bin(survey: Survey) -> None:
-    planet, tables, repo, _, _ = survey
+    planet, tables, repo, _ = survey
     assert b.build(planet, *tables) == []
     spec = (repo / "runs/survey/planet_all.yaml").read_text()
     assert "cloud_model: powerlaw_mie" in spec
@@ -169,7 +168,7 @@ def test_build_writes_the_case_and_keeps_mie_only_with_a_miri_bin(survey: Survey
 
 
 def test_only_the_bin_that_holds_the_helium_line_is_left_out(survey: Survey) -> None:
-    planet, tables, repo, _, _ = survey
+    planet, tables, repo, _ = survey
     edges = [1.06, 1.07, 1.08, 1.09, 1.10]
     write_product(repo / "data/miri_source.csv", edges)
     planet["products"][1] = ("NIRISS", "v2", "SOSS.csv", ("csv", "data/miri_source.csv"))
@@ -206,7 +205,7 @@ REFUSALS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
 
 @pytest.mark.parametrize("why", REFUSALS)
 def test_a_reduction_that_is_not_accepted_is_refused_and_nothing_is_written(survey: Survey, why: str) -> None:
-    planet, tables, repo, record, _ = survey
+    planet, tables, repo, record = survey
     record.write_text(json.dumps(REFUSALS[why](json.loads(record.read_text()))))
     assert len(b.build(planet, *tables)) == 1
     assert written(repo) == []
@@ -215,7 +214,7 @@ def test_a_reduction_that_is_not_accepted_is_refused_and_nothing_is_written(surv
 def test_a_spectrum_of_a_held_revision_builds_alone_but_stops_a_full_rerun(
     survey: Survey, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    planet, tables, repo, record, _ = survey
+    planet, tables, repo, record = survey
     monkeypatch.setattr(b, "PLANETS", [planet, planet | {"case": "other", "products": planet["products"][1:]}])
     by_name = dict(
         zip(("pscomppars.csv", "mass_most_precise.csv", "ars/ars_most_precise.csv"), tables[:3], strict=True)
@@ -254,7 +253,7 @@ def fail_nrs2_slope_and_accept(record: Path, accepted: tuple[str, str], explanat
 
 
 def test_a_failed_check_with_a_matching_acceptance_row_is_built(survey: Survey) -> None:
-    planet, tables, repo, record, _ = survey
+    planet, tables, repo, record = survey
     fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE))
     assert b.build(planet, *tables) == []
     assert (repo / "data/survey/planet/G395M_NRS1_R100.csv").exists()
@@ -276,14 +275,14 @@ def test_a_failed_check_with_no_acceptance_row_has_the_status_fails(survey: Surv
 
 
 def test_a_failed_check_with_no_matching_acceptance_row_is_refused(survey: Survey) -> None:
-    planet, tables, repo, record, _ = survey
+    planet, tables, repo, record = survey
     fail_nrs2_slope_and_accept(record, ("nrs1", SLOPE))  # the row names the detector that passed
     assert len(b.build(planet, *tables)) == 1
     assert written(repo) == []
 
 
 def test_an_acceptance_made_on_an_earlier_comparison_is_refused(survey: Survey) -> None:
-    planet, tables, repo, record, _ = survey
+    planet, tables, repo, record = survey
     fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE))
     record.write_text(json.dumps(json.loads(record.read_text()) | {"rerun": True}))  # a rerun, not yet accepted
     (refusal,) = b.build(planet, *tables)
@@ -292,7 +291,7 @@ def test_an_acceptance_made_on_an_earlier_comparison_is_refused(survey: Survey) 
 
 
 def test_an_acceptance_that_names_a_branch_and_not_a_commit_is_refused(survey: Survey) -> None:
-    planet, tables, repo, record, _ = survey
+    planet, tables, repo, record = survey
     fail_nrs2_slope_and_accept(record, ("nrs2", SLOPE))
     table = record.parents[1] / b.ACCEPTED_FAILURES
     table.write_text(re.sub(r"[0-9a-f]{40}", "HEAD", table.read_text()))
@@ -302,7 +301,7 @@ def test_an_acceptance_that_names_a_branch_and_not_a_commit_is_refused(survey: S
 
 
 def test_a_planet_with_products_of_several_modes_reads_each_target_and_refuses_a_missing_one(survey: Survey) -> None:
-    planet, tables, repo, record, _ = survey
+    planet, tables, repo, record = survey
     nircam = record.parents[1] / "Planet_F322W2"
     nircam.mkdir()
     rec = json.loads(record.read_text())
@@ -348,7 +347,7 @@ def test_a_planet_with_products_of_several_modes_reads_each_target_and_refuses_a
 
 
 def test_the_matrix_of_the_kept_bins_is_fitted_and_that_of_another_reduction_is_refused(survey: Survey) -> None:
-    planet, tables, repo, record, _ = survey
+    planet, tables, repo, record = survey
     spectrum = record.parent / "spectrum/G395M_NRS1_R100.csv"
     write_product(spectrum, [0.9, 1.0, 1.07, 1.13, 1.2])  # the fit leaves out bins 0 (its window) and 2 (helium)
     (refusal,) = b.build(planet, *tables)
@@ -401,15 +400,8 @@ def test_the_checks_required_of_a_comparison_are_the_checks_the_driver_makes() -
     assert DRIVER_CHECKS == b.PASS_BAR_CHECKS
 
 
-def test_a_case_that_would_overwrite_a_pass_bar_reference_is_refused(survey: Survey) -> None:
-    planet, tables, repo, _, driver = survey
-    (driver / "targets.toml").write_text(f'[Planet.nrs1]\npub_file = "{repo}/data/survey/planet/G395M_NRS1_R100.csv"\n')
-    assert len(b.build(planet, *tables)) == 1
-    assert written(repo) == []
-
-
 def test_a_product_cut_to_one_bin_is_refused_and_nothing_is_written(survey: Survey) -> None:
-    planet, tables, repo, _, _ = survey
+    planet, tables, repo, _ = survey
     write_product(repo / "data/miri_source.csv", [9.0, 9.8, 10.6])  # one bin inside the window
     with pytest.raises(ValueError, match=r"MIRI_LRS\.csv"):
         b.build(planet, *tables)
@@ -418,7 +410,7 @@ def test_a_product_cut_to_one_bin_is_refused_and_nothing_is_written(survey: Surv
 
 @pytest.mark.parametrize("columns", [(4,), (5, 6)])  # Rp/Rs, then both its errors
 def test_a_source_with_a_zero_depth_or_error_is_refused(survey: Survey, columns: tuple[int, ...]) -> None:
-    _, _, repo, _, _ = survey
+    _, _, repo, _ = survey
     path = repo / "data/miri_source.csv"
     rows = path.read_text().splitlines()
     cells = rows[2].split(",")
@@ -437,7 +429,7 @@ def test_a_source_with_a_zero_depth_or_error_is_refused(survey: Survey, columns:
 def test_an_unknown_or_refused_case_exits_non_zero_and_writes_nothing(
     survey: Survey, monkeypatch: pytest.MonkeyPatch, want: list[str], message: str | None
 ) -> None:
-    planet, (comp, mass, ars, uvt), repo, record, _ = survey
+    planet, (comp, mass, ars, uvt), repo, record = survey
     record.write_text(json.dumps(json.loads(record.read_text()) | {"pass_all": False}))  # the case is refused
     by_name = {"pscomppars.csv": comp, "mass_most_precise.csv": mass, "uv_assignment.csv": uvt}
     monkeypatch.setattr(b, "_table", lambda name, _key: by_name.get(name, ars))

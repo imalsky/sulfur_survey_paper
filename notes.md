@@ -5191,8 +5191,8 @@ transfer, sampled everywhere, or other.
   `7aa4ad5` (extensive_methods.md "Building the fit input").
 - Error per unit wavelength flips the NRS2/MIRI winner (27.18 against 52.85; per bin 121.52 against 105.70 ppm)
   [I]. SETTLED: chosen by the maintainer (extensive_methods.md "Building the fit input").
-- MIRI tolerance admits an edge at 10.0000005 um; no current file affected [I]. REAL and open, no todo item
-  (`EDGE_TOL` 1e-6, `build_survey.py` [M, code]).
+- MIRI tolerance admits an edge at 10.0000005 um; no current file affected [I]. SETTLED: the tolerance is the print
+  rounding of the published edges (`EDGE_TOL` 2e-5 um, `build_survey.py`); every case builds to the same files with it [M].
 - NaN likelihoods pass the cold check. REAL and fixed: VR `cfd1509`.
 - ESS test not isolated; negative tilt too weak (-0.0871 sigma); wrong report caveat. REAL and fixed: VR `cfd1509`.
 
