@@ -8,6 +8,7 @@ structurally whole: its last HDU is the ASDF extension and ends exactly at the e
 be one block short of the served file; uncal files carry no FITS checksums to verify instead).
 Files are fetched into OUTDIR/partial and moved to OUTDIR once accepted; one that is not is deleted there. A file
 already in OUTDIR is never fetched again, changed or deleted: if it is not acceptable, that is an error.
+Without SEGMENTS the files must be every segment of one exposure on each detector, by their headers.
 A download that writes nothing for STALL_LIMIT_S ends with exit code 3, so the caller's retry can run.
 """
 
@@ -75,10 +76,27 @@ def in_segments(name: str, segments: list[int]) -> bool:
     return not segments or int(re.search(r"-seg(\d+)_", name).group(1)) in segments
 
 
+def check_whole_exposure(paths: list[Path]) -> None:
+    """Refuse files that are not, on each detector, every segment of one exposure (EXSEGTOT in their headers)."""
+    exposures: dict[str, list[tuple[str, int]]] = {}
+    for path in paths:
+        exposure, rest = path.name.split("-seg")
+        exposures.setdefault(rest.split("_")[1], []).append((exposure, fits.getval(path, "EXSEGTOT")))
+    for det, found in exposures.items():
+        if set(found) != {(found[0][0], len(found))}:
+            raise SystemExit(
+                f"{det}: the {len(found)} files (exposure, segments in it) {sorted(set(found))} are not every segment "
+                f"of one exposure; look at what MAST lists for the observation (files under {MIN_SCIENCE_BYTES} bytes "
+                "are left out)"
+            )
+
+
 def main() -> None:
     """List or download the observation's files and verify them (see the module docstring)."""
     prog, obs, outdir, action, dets = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5].split("+")
     segments = [int(k) for k in sys.argv[6].split("+")] if len(sys.argv) > 6 else []
+    if action not in ("list", "download"):
+        raise SystemExit(f"unknown action {action!r}: use list or download")
     tag = f"jw0{prog}{obs:03d}"
     t = Observations.query_criteria(obs_collection="JWST", proposal_id=prog, dataRights="PUBLIC")
     t = t[[str(i).startswith(f"jw0{prog}-o{obs:03d}") for i in t["obs_id"]]]
@@ -131,6 +149,8 @@ def main() -> None:
         if wrong:
             raise SystemExit("incomplete download: " + "; ".join(wrong))
         shutil.rmtree(partial)
+        if not segments:
+            check_whole_exposure([Path(outdir) / name for name in listed])
         print("DOWNLOAD_VERIFIED", len(sel), "files", flush=True)
 
 

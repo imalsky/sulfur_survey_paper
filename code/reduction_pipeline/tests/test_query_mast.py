@@ -3,6 +3,7 @@
 import contextlib
 
 import numpy as np
+import pytest
 import query_mast
 from astropy.io import fits
 
@@ -35,3 +36,21 @@ def test_the_segments_asked_for_are_kept_by_their_number():
     names = [f"jw03231001001_04102_00001-seg{k:03d}_nrs1_uncal.fits" for k in (1, 4, 14)]
     assert [n for n in names if query_mast.in_segments(n, [4])] == names[1:2]
     assert all(query_mast.in_segments(n, []) for n in names)
+
+
+def test_an_action_other_than_list_or_download_is_refused(monkeypatch):
+    monkeypatch.setattr(query_mast.sys, "argv", ["query_mast.py", "1366", "3", "out", "donwload", "nrs1"])
+    with pytest.raises(SystemExit, match="donwload"):
+        query_mast.main()
+
+
+def test_files_that_are_not_every_segment_of_one_exposure_are_refused(tmp_path):
+    def uncal(exposure, segment):
+        path = tmp_path / f"jw01366003001_{exposure}_00001-seg{segment:03d}_nrs1_uncal.fits"
+        fits.PrimaryHDU(header=fits.Header({"EXSEGTOT": 2})).writeto(path, overwrite=True)
+        return path
+
+    query_mast.check_whole_exposure([uncal("04102", 1), uncal("04102", 2)])
+    for wrong in ([uncal("04102", 1)], [uncal("04102", 1), uncal("04103", 1)]):
+        with pytest.raises(SystemExit, match="nrs1"):
+            query_mast.check_whole_exposure(wrong)
