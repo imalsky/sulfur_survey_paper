@@ -96,7 +96,7 @@ def file_bytes(blocks: list[Block]) -> bytes:
     correlation = np.zeros((ends[-1], ends[-1]))
     for end, matrix in zip(ends, matrices, strict=True):
         correlation[end - len(matrix) : end, end - len(matrix) : end] = matrix
-    order = np.argsort(np.concatenate(centres))
+    order = np.argsort(np.concatenate(centres), kind="stable")  # as the retrieval sorts bins two visits share
     buffer = io.BytesIO()
     np.savez_compressed(
         buffer,
