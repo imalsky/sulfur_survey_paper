@@ -1,7 +1,7 @@
 # Errors found
 
 **Only errors in other people's published papers, data products and public code go here. Our own errors, bugs, repairs and
-corrections never do, not even as a sentence inside an entry: they go in `bugs_found.md` or `notes.md`.**
+corrections never do, not even as a sentence inside an entry.**
 
 What each published error does to the survey's spectra, and how the driver avoids it, is in `notes.md` "What the published
 errors do to our spectra", by the same item number. A mismatch whose cause is not shown is not an error yet: it is in
