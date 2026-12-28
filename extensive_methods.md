@@ -260,7 +260,7 @@ S/C (in those first fits 4.6 [3.1, 6.6] x solar for the ten above 0.2 MJ, 0.62 [
 and metallicity values of the added planets were known when the list was made, so it is not blind to them. It is inclusive instead: every
 planet that meets the rules is added, and none is dropped after its fit. A paper that appears later starts a new list.
 
-- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2) and LTT 9779b (G395H 3231/1 and SOSS 1201/2). Both are reported apart from the first 15. HAT-P-11b's fit has finished and passed its end check; LTT 9779b is being fitted.
+- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2) and LTT 9779b (G395H 3231/1 and SOSS 1201/2). Both are reported apart from the first 15. Both fits have finished and passed their end checks.
 - WASP-127b is left out for now: Fu et al. 2025 (arXiv:2501.02081, with the program's PI) show its spectrum but leave the analysis to a paper of the
   observing team, Allart et al., in preparation.
 - LTT 9779b (0.092 MJ, 1955 K, host 5443 K; G395H 3231/1) was added in the same way on the same day. The first search missed it: it marked this
