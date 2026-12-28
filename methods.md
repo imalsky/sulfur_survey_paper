@@ -73,7 +73,7 @@ TOI-1130b (3.6 sigma, not tested with other bins, but it passes every cut). Deta
 ### Planets that could still be added
 
 WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b pass every cut, but nobody has published their 4 um visit. They join only if it is
-published. HAT-P-11b and LTT 9779b pass every cut and are reported apart from the first 15. HAT-P-11b is fitted, LTT 9779b is being fitted. WASP-127b waits for its own team's paper.
+published. HAT-P-11b and LTT 9779b pass every cut and are reported apart from the first 15. Both are fitted. WASP-127b waits for its own team's paper.
 HAT-P-65b, TOI-4010c and TOI-2031 Ab pass all but one: we found no paper by their own teams on their 4 um visits. Detail: [Planets that could still be added](extensive_methods.md#planets-that-could-still-be-added).
 
 ### Unpublished data, not used
@@ -343,9 +343,9 @@ Data: NIRSpec G395H, two transits. Added after the first 15 and reported apart. 
 
 ### LTT 9779b
 
-Data: NIRSpec G395H and NIRISS, each cut from a phase curve around its transit. Added after the first 15 and reported apart. Its fit is running.
+Data: NIRSpec G395H and NIRISS, each cut from a phase curve around its transit. Added after the first 15 and reported apart. Its fit has finished and passed its end check.
 
-1. **Accepted difference.** The redder NIRSpec detector slopes against the published spectrum, by 3.3 times the slope's error where we allow 3. We accept it with the cause not known. Its other checks pass, and so do all checks on the bluer detector and on NIRISS.
+1. **Accepted difference.** The redder NIRSpec detector slopes against the published spectrum, by 3.3 times the slope's error where we allow 3. We accept it with the cause not known. Its other checks pass, and so do all checks on the bluer detector and on NIRISS. With the slope taken out of our spectrum, the fitted O/H and S/O move by at most 0.2 of their errors.
 
 ### HAT-P-1b
 
