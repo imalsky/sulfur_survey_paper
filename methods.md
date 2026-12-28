@@ -4,9 +4,9 @@ We measure how much sulfur, carbon and oxygen the atmospheres of 15 transiting g
 JWST transit data ourselves, in one way for every planet, and fit every planet with the same photochemical model. The
 main result is the sulfur-to-oxygen ratio (S/O).
 
-- This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
+- This page gives the main choices and their reasons. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **The spectra and the fits are new, the results quoted here are not.** Every visit was reduced again in December 2026 with the choices on this page. The earlier atmospheric fits used the spectra before that. All 15 fits of the new ones were launched on 2026-12-24, and all have finished and passed their end checks. Three were fitted again with a later MIRI error, WASP-80b, HD 209458b and WASP-107b, and passed too. The results quoted on this page are still from the earlier fits.
+- **The spectra and the fits are new, most results quoted here are not.** Every visit was reduced again in December 2026. All 15 fits of the new spectra were launched on 2026-12-24, and all have finished and passed their end checks. WASP-80b, HD 209458b and WASP-107b were fitted again with a later MIRI error and passed too. Most results on this page are still from the earlier fits, on the spectra before that.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -73,13 +73,13 @@ TOI-1130b (3.6 sigma, not tested with other bins, but it passes every cut). Deta
 ### Planets that could still be added
 
 WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b pass every cut, but nobody has published their 4 um visit. They join only if it is
-published. HAT-P-11b and LTT 9779b pass every cut. Both are being fitted, to be reported apart from the first 15. WASP-127b waits for its own team's paper.
+published. HAT-P-11b and LTT 9779b pass every cut and are reported apart from the first 15. HAT-P-11b is fitted, LTT 9779b is being fitted. WASP-127b waits for its own team's paper.
 HAT-P-65b, TOI-4010c and TOI-2031 Ab pass all but one: we found no paper by their own teams on their 4 um visits. Detail: [Planets that could still be added](extensive_methods.md#planets-that-could-still-be-added).
 
 ### Unpublished data, not used
 
-The survey uses only JWST visits that their own team has published. It does not wait for the others or ask for them. They are
-[listed](extensive_methods.md#unpublished-data-not-used) as a record of what is left out.
+The survey uses only JWST visits that their own team has published. It does not wait or ask for the others, which are
+[listed](extensive_methods.md#unpublished-data-not-used).
 
 ### Planets left out
 
@@ -94,8 +94,8 @@ The survey uses only JWST visits that their own team has published. It does not 
 ## Data
 
 We reduce every published JWST transit of the sample planets ourselves, in five modes, at a resolution of R = 100. Published spectra only check ours
-and never enter a fit. Hubble spectra are left out (decided): a test on six planets showed little gain. This section gives the methods used for every
-planet. What single planets needed on top is in [Corrections for each planet](#corrections-for-each-planet).
+and never enter a fit. Hubble spectra are left out (decided): a test on six planets showed little gain. What single planets needed on top of
+these methods is in [Corrections for each planet](#corrections-for-each-planet).
 
 ### One published recipe per mode
 
@@ -183,7 +183,7 @@ The size of the errors is fitted for each light curve, and the atmospheric fit i
 - **[Three added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, the uncertainty of the
   sky correction on MIRI, and MIRI counts that do not follow a star's light exactly. The last makes transits look slightly too shallow at the blue end of MIRI, most on the
   brightest star. We measured it on stars alone, by one rule for all five planets. We do not correct the depths: the fit may shift the MIRI spectrum by this known shape.
-  This error was added last, so of the runs launched on 2026-12-24 none has it. WASP-80b, HD 209458b and WASP-107b have been fitted again with it. On HAT-P-12b and WASP-39b it changes almost nothing, so they need no new fit.
+  This error was added after the launch, so WASP-80b, HD 209458b and WASP-107b were fitted again with it. On HAT-P-12b and WASP-39b it changes almost nothing, so they need no new fit.
 
 ### Accepting a spectrum
 
@@ -200,7 +200,7 @@ HD 209458b NIRCam F444W, GJ 3470b NIRCam F322W2 and WASP-166b NIRSpec.
 - The NIRISS point at the 1.083 um helium line is dropped, because it traces escaping gas that our model does not have.
 - Outlier points in the final spectra are listed but never dropped.
 
-[Detail](extensive_methods.md#building-the-fit-input). The long file also says [what is left out](extensive_methods.md#changes-and-data-left-out).
+[Detail](extensive_methods.md#building-the-fit-input). See also [what is left out](extensive_methods.md#changes-and-data-left-out).
 
 ### Still open
 
@@ -336,7 +336,7 @@ Data: NIRSpec G395H. Added after the first 15 and reported apart, because its pu
 
 ### HAT-P-11b
 
-Data: NIRSpec G395H, two transits. Added after the first 15 and reported apart. Its fit is running.
+Data: NIRSpec G395H, two transits. Added after the first 15 and reported apart. Its fit has finished and passed its end check.
 
 1. **Star radius.** We use 0.76 solar radii, from the paper that gives the mass, and not the archive's 0.683. With 0.683 the planet's gravity came out 22% above the value that the transit and the star's velocity give for that paper's orbit. With 0.76 it agrees within about 1%. The published orbits differ, and two of the six would favour 0.683.
 2. **Longer chains.** The white-light fits take 12,000 steps and not 6,000, because one of them had not settled.
@@ -434,7 +434,7 @@ allowed before seeing the data). "x solar" means relative to the Sun.
 | Visible-to-infrared opacity ratio, log10 gamma | -3 to log10 2, uniform | Allows mild temperature inversions |
 | Internal temperature (Tint) | 100-700 K, uniform | The WASP-39b fit is flat below 250 K; top from Thorngren et al. 2019 |
 | Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
-| Power-law cloud, every planet | log10 kappa -7 to 1 at 3.5 um; slope 0-12 | Every planet has the same. The slope limit of 12 is for the new fits; the finished ones had 6, which WASP-96b presses against |
+| Power-law cloud, every planet | log10 kappa -7 to 1 at 3.5 um; slope 0-12 | Every planet has the same. The slope limit of 12 is for the new fits; the earlier ones had 6, which WASP-96b pressed against |
 | Mineral (Mie) cloud, fits with MIRI only | log10 mass fraction -11 to 0; log10 radius -3 to 1 (um); width 0.5 fixed | Added where a MIRI spectrum is fitted. The mineral is enstatite (MgSiO3) on all five planets |
 | Offset of each visit and detector | +-600 ppm | Measured JWST offsets reach 282-482 ppm |
 | Planet mass | Normal, at the most precise published value and its error | It sets the gravity |
@@ -493,7 +493,7 @@ Detail: [Reporting](extensive_methods.md#reporting).
 
 ## Limitations to state in the paper
 
-The numbers and sources behind each point are in [the same section of the long file](extensive_methods.md#limitations-to-state-in-the-paper).
+Numbers and sources: [the same section of the long file](extensive_methods.md#limitations-to-state-in-the-paper).
 
 **The model**
 

@@ -28,7 +28,7 @@
     brackets the SO2 shoreline). Crossfield et al. 2025 put the steep temperature edge of SO2 near 600 K, so
     all 13 planets (824-1650 K), and every planet that could pass the cut, are on its warm side. The limit is
     stated in the paper. Among the candidates with a public 4 um transit, the ones cooler than the sample are
-    HAT-P-11b (805 K, being fitted, reported apart), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, in by the sulfur rule) [M,
+    HAT-P-11b (805 K, fitted, reported apart), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, in by the sulfur rule) [M,
     `records/planet_selection/candidates.csv`]. Which planets a lower floor would add was not searched: that
     table starts at 700 K.
   - It is Teq = Teff / sqrt(2 a/R*), which assumes zero albedo and full redistribution.
@@ -230,7 +230,7 @@
   3. **WASP-63b** (0.370 MJ, 1529 K, host 5550 K; G395H 5924/9). SOSS 2113/5 is also unpublished.
   4. **HATS-72b** (0.125 MJ, 740 K, host 4656 K; PRISM 5924/10). MIRI 7849/1 is proprietary until 2027.
   5. **WASP-6b** (0.467 MJ, 1148 K, host 5438 K; PRISM 5924/16). Fu et al. have a paper in preparation.
-- Five reserves rank below the sample. HAT-P-11b is being fitted and will be reported apart ("Extension of the sample, fixed before its fits"), none of the others for now. Each would add one or two visits to reduce, and the two PRISM ones would need
+- Five reserves rank below the sample. HAT-P-11b is fitted and reported apart ("Extension of the sample, fixed before its fits"), none of the others for now. Each would add one or two visits to reduce, and the two PRISM ones would need
   that mode back.
 - HAT-P-11b (arXiv:2612.27513, which finds no SO2) passes every cut; WASP-127b's own team has its analysis in preparation ("Extension of the sample, fixed
   before its fits"). TOI-4010c, HAT-P-65b and
@@ -260,7 +260,7 @@ S/C (in those first fits 4.6 [3.1, 6.6] x solar for the ten above 0.2 MJ, 0.62 [
 and metallicity values of the added planets were known when the list was made, so it is not blind to them. It is inclusive instead: every
 planet that meets the rules is added, and none is dropped after its fit. A paper that appears later starts a new list.
 
-- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2) and LTT 9779b (G395H 3231/1 and SOSS 1201/2). Both are being fitted and will be reported apart from the first 15.
+- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2) and LTT 9779b (G395H 3231/1 and SOSS 1201/2). Both are reported apart from the first 15. HAT-P-11b's fit has finished and passed its end check; LTT 9779b is being fitted.
 - WASP-127b is left out for now: Fu et al. 2025 (arXiv:2501.02081, with the program's PI) show its spectrum but leave the analysis to a paper of the
   observing team, Allart et al., in preparation.
 - LTT 9779b (0.092 MJ, 1955 K, host 5443 K; G395H 3231/1) was added in the same way on the same day. The first search missed it: it marked this
@@ -2198,7 +2198,7 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
 - WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots"). Its composition also depends on leaving its NIRISS spectrum out ("Changes and data left out"). GJ 3470b breaks the host, mass and temperature cuts.
   Every result is given with and without both.
 - HD 209458b's MIRI visit holds a partial transit, fitted with the planet's orbit held fixed; its mid-transit comes from our own full NIRCam transits of the planet.
-- WASP-96b's cloud slope pressed its prior limit of 6 in the finished fit: up to 12, the limit of the new fits, O/H moves by +0.29 and S/O by -0.25 sigma.
+- WASP-96b's cloud slope pressed its prior limit of 6 in the earlier fit: up to 12, the limit of the new fits, O/H moves by +0.29 and S/O by -0.25 sigma.
 - The HD 189733b H2S band can shift by -20 ppm at typical spot coverage [E]. The paper names the planets whose
   papers never tested for unocculted spots ("Starspots").
 - A free offset per group absorbs a constant difference between modes only.
