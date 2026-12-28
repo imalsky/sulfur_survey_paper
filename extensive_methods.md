@@ -2094,12 +2094,16 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
     | HD 209458b (about 1540 K at 1 mbar) | not given | no effect |
 
   - **Effect on the fitted sulfur, all 15 planets** [M, `records/retrieval_method_checks/hso_reactions/`; an independent reading of the same solves agrees]. 24 random posterior
-    draws a planet were solved again from a cold start with eight HSO reactions added (photochem's seven and O + HSO -> OH + SO), and reweighted by the change in likelihood.
-    - Largest shifts: WASP-166b S/O -0.11 +- 0.06 dex (0.25 sigma), S/C -0.09 +- 0.04 and S/H -0.06 +- 0.02; WASP-96b about -0.07 +- 0.03 in all three (0.11 sigma). NGTS-2b and HAT-P-30b
+    draws a planet (48 on WASP-166b) were solved again from a cold start with eight HSO reactions added (photochem's seven and O + HSO -> OH + SO), and reweighted by the change in likelihood.
+    - Largest shifts: WASP-166b S/O -0.13 +- 0.05 dex (0.29 sigma), S/C -0.09 +- 0.03 and S/H -0.11 +- 0.05 (0.34 sigma); WASP-96b about -0.07 +- 0.03 in all three (0.11 sigma). NGTS-2b and HAT-P-30b
       move by up to 0.14 dex, within their errors and 0.13 sigma. WASP-15b's S/O goes up, by 0.08 +- 0.05 (0.11 sigma). WASP-39b: S/O +0.01 +- 0.03, S/H +0.02 +- 0.02 (0.16 sigma).
     - Single draws do change: ln L falls by up to 9 on HAT-P-1b and 7 on WASP-39b, and the same draws solved cold on the fit's own network do not. The fits hold enough other draws
       that keep their likelihood at the same S/O.
-    - 14 of the 360 solves were not certified; 11 of those fail from a cold start on the fit's own network too.
+    - A first-order reading of the same draws (the covariance with the change in ln L) gives up to 0.6 sigma: WASP-39b S/H +0.08 dex, WASP-166b S/O -0.20. It holds only while ln L changes by less than about 1;
+      where a draw falls by 4 to 7 it counts more weight than the draw had, so the reweighted values are the ones to use. On 24 draws WASP-166b's S/O read -0.30 this way, two thirds of it from one draw.
+    - That draw (S/O 0.6 x solar, almost no mixing) falls by 4.6 because the added reactions raise its CH4 at 1-10 mbar by 57 %, not because of a sulfur gas: the new CH4 alone costs 5.5. In the next two it is SO2.
+      With the added reactions this draw has two steady states, each unchanged over ten restarts, and falls by 2.1 or 4.6 depending on the start; on the fit's own network it has one. The other state moves WASP-166b's reweighted shifts by under 0.01 dex.
+    - 14 of the first 360 solves were not certified; 11 of those fail from a cold start on the fit's own network too.
     - Limits: a reweighting sees only compositions the finished fit already holds, on 24 draws, and HSO's own absorption stays out. No fit was run with the added reactions.
 - The UV cross sections are for room temperature in every layer (decided; reason under "Chemistry, radiative transfer, temperature").
   - The hot tables are worse for SO2 and doubtful for NH3 (the ExoMol 2020 paper lists its "562 K" data at 289 and 296 K). For CO2, H2O, SH, H2S, COS and

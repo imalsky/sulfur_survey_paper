@@ -2,6 +2,7 @@
 
 The draws are reweighted by the change in likelihood. The baseline is the cold solve on the fit's own network where one was made
 (every draw of WASP-107b and WASP-80b; elsewhere the draws that failed or moved by more than 0.3), else the fit's own value.
+"first order" is the covariance of the quantity with the change in ln L. It holds only while ln L changes by less than about 1.
 
     python read.py > result.txt
 """
@@ -27,5 +28,5 @@ for planet in sorted({r["planet"] for r in table}):
         v = np.array([float(r[f"log_{name}"]) for r in good])
         shift = weight @ v / weight.sum() - v.mean()
         error = ((weight[pick] * v[pick]).sum(1) / weight[pick].sum(1) - v[pick].mean(1)).std()
-        text += f"  S/{name[1].upper()} {shift:+.3f} +- {error:.3f} ({shift / float(rows[0]['sd_' + name]):+.2f})"
+        text += f"  S/{name[1].upper()} {shift:+.3f} +- {error:.3f} ({shift / float(rows[0]['sd_' + name]):+.2f}), first order {np.cov(v, change)[0, 1]:+.3f}"
     print(text)

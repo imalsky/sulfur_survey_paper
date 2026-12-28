@@ -1,4 +1,4 @@
-"""log L of 24 random posterior draws of one planet, each solved again from a cold start.
+"""log L of 24 random posterior draws of one planet, each solved again from a cold start (WASP-166b: all 48).
 
 Run in the vulcan-retrieval checkout, on CPU. Saves the draw's row, the fit's own log L and the new one (NaN: not certified).
 
