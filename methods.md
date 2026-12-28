@@ -7,8 +7,8 @@ main result is the sulfur-to-carbon ratio (S/C). The sulfur-to-oxygen ratio (S/O
 - **Why S/C leads.** Formation models predict it (Crossfield 2023), and in our tests strongly different morning and evening sides distort it less than S/O.
   Its limits: it is an average over the ten planets above 0.2 Jupiter masses, not a claim about each; that group was chosen after seeing the results; and it
   depends on the photochemistry. Detail: [Reporting](extensive_methods.md#reporting).
-- This page gives the main choices and their reasons. Everything smaller is in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **The spectra and the fits are new, most results quoted here are not.** Every visit was reduced again in December 2026. All 15 new fits have finished and passed their end checks, three of them with a later MIRI error. Most results on this page are still from the earlier fits.
+- This page gives the main choices and their reasons. Everything smaller is in [`extensive_methods.md`](extensive_methods.md).
+- **The spectra and the fits are new; most results quoted here are from the earlier fits.** Every visit was reduced again in December 2026. All 15 new fits have finished and passed their end checks, three of them with a later MIRI error.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -458,7 +458,7 @@ Detail: [Atmospheric model and retrieval](extensive_methods.md#atmospheric-model
 
 Ultraviolet light drives the sulfur chemistry, but only three of our hosts have a spectrum in the MUSCLES survey: HAT-P-26, HAT-P-12 and LTT 9779, which use their own. Every other host uses the
 MUSCLES star nearest in temperature, scaled to the host. Using another star's UV moves S/O by at most 0.2 sigma on eleven planets and 0.3 on WASP-39b.
-Lowering the UV by a factor of 1.5 to 10 moves WASP-39b's S/O by -0.85 sigma and fits its spectrum less well (ln B -1.9). Both WASP-39b numbers are from an older run.
+Lowering the UV by a factor of 1.5 to 10 moves WASP-39b's S/O by -0.85 sigma and fits worse (ln B -1.9). Both WASP-39b numbers are from an older run.
 Detail: [Stellar UV](extensive_methods.md#stellar-uv).
 
 ## Starspots
@@ -486,7 +486,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
   at every height. We quote two numbers for each planet (decided): one with the other gases in chemical equilibrium, as in those papers, and one with a free amount of each gas at one
   temperature. Where they differ, the answer depends on the chemistry assumed. On the published WASP-39b spectra our first number is higher than the papers' (6.1 against 4.8 sigma, 5.2
   against 2.7), so it is not to be compared with theirs directly. The [likely reasons](extensive_methods.md#reporting) are unproven. Both models are simpler than the main fit's, so the numbers say how clearly the
-  spectrum shows SO2. They are not a second measurement of S/O. These fits are running on all 15 planets, and on TrES-4b, which is listed separately.
+  spectrum shows SO2, not how much sulfur there is. These fits are running on all 15 planets, and on TrES-4b, which is listed separately.
 - Two checks follow the main runs (approved, not run yet):
   - **Is H2S needed?** For every planet, the finished run's spectra are computed again without H2S, and we report how much worse the fit gets.
   - **Does a simpler model agree?** WASP-39b, HAT-P-26b and HD 189733b are fitted again with another code (petitRADTRANS) and a model with one
@@ -509,8 +509,8 @@ Numbers and sources: [the same section of the long file](extensive_methods.md#li
 - **UV cross sections ignore temperature.** Hot tables would move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets. The shifts on WASP-39b,
   WASP-107b and HAT-P-1b are not known without a fit that uses them.
 - **The network has few reactions that destroy HSO**, a minor sulfur gas: adding the missing ones raises SO2 by about 12 % in a model of WASP-39b. On 24 to 48 draws of each
-  finished fit, reweighted, it moves S/O, S/C and S/H by at most about a third of a sigma (WASP-166b: S/O by -0.13 +- 0.05 dex), and WASP-39b's S/O by 0.01 +- 0.03 dex. No fit was run with them.
-- **UV from similar stars** ignores stellar activity. WASP-107 is active, and GJ 3470b's stand-in star has a likely artefact (0.2 sigma in S/O).
+  finished fit, reweighted, it moves S/O, S/C and S/H by at most about a third of a sigma (WASP-166b: S/O by -0.13 +- 0.05 dex), and WASP-39b's S/O by 0.01 +- 0.03 dex.
+- **UV from similar stars** ignores stellar activity. WASP-107 is active.
 - **C/O above 1 is for the gas only**, since the model has no graphite. We report such a result as carbon-rich, never as a value (decided). Near C/O 1.2 about a quarter of
   the prior samples do not solve, so the prior is thinner there [M].
 - **Missing or poor opacities:** HSO, C6H6 and C2H6 have none, and the CS2 table lacks hot bands, so a CS2 abundance is less certain than the others.
