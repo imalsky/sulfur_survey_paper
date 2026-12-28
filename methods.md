@@ -6,7 +6,7 @@ main result is the sulfur-to-oxygen ratio (S/O).
 
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **The spectra are new, not all the fits are.** Every visit was reduced again in December 2026 with the choices on this page. The earlier atmospheric fits used the spectra before that. All 15 fits of the new ones were launched on 2026-12-24, and all have finished and passed their end checks. Three were fitted again with a later MIRI error, WASP-80b, HD 209458b and WASP-107b, and passed too. The results quoted on this page are still from the earlier fits.
+- **The spectra and the fits are new, the results quoted here are not.** Every visit was reduced again in December 2026 with the choices on this page. The earlier atmospheric fits used the spectra before that. All 15 fits of the new ones were launched on 2026-12-24, and all have finished and passed their end checks. Three were fitted again with a later MIRI error, WASP-80b, HD 209458b and WASP-107b, and passed too. The results quoted on this page are still from the earlier fits.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -73,7 +73,7 @@ TOI-1130b (3.6 sigma, not tested with other bins, but it passes every cut). Deta
 ### Planets that could still be added
 
 WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b pass every cut, but nobody has published their 4 um visit. They join only if it is
-published. HAT-P-11b and LTT 9779b pass every cut and are being added. WASP-127b waits for its own team's paper.
+published. HAT-P-11b and LTT 9779b pass every cut. Both are being fitted, to be reported apart from the first 15. WASP-127b waits for its own team's paper.
 HAT-P-65b, TOI-4010c and TOI-2031 Ab pass all but one: we found no paper by their own teams on their 4 um visits. Detail: [Planets that could still be added](extensive_methods.md#planets-that-could-still-be-added).
 
 ### Unpublished data, not used
@@ -336,10 +336,16 @@ Data: NIRSpec G395H. Added after the first 15 and reported apart, because its pu
 
 ### HAT-P-11b
 
-Data: NIRSpec G395H, two transits. Added after the first 15.
+Data: NIRSpec G395H, two transits. Added after the first 15 and reported apart. Its fit is running.
 
 1. **Star radius.** We use 0.76 solar radii, from the paper that gives the mass, and not the archive's 0.683. With 0.683 the planet's gravity came out 22% above the value that the transit and the star's velocity give for that paper's orbit. With 0.76 it agrees within about 1%. The published orbits differ, and two of the six would favour 0.683.
 2. **Longer chains.** The white-light fits take 12,000 steps and not 6,000, because one of them had not settled.
+
+### LTT 9779b
+
+Data: NIRSpec G395H and NIRISS, each cut from a phase curve around its transit. Added after the first 15 and reported apart. Its fit is running.
+
+1. **Accepted difference.** The redder NIRSpec detector slopes against the published spectrum, by 3.3 times the slope's error where we allow 3. We accept it with the cause not known. Its other checks pass, and so do all checks on the bluer detector and on NIRISS.
 
 ### HAT-P-1b
 
@@ -476,7 +482,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
   at every height. We quote two numbers for each planet (decided): one with the other gases in chemical equilibrium, as in those papers, and one with a free amount of each gas at one
   temperature. Where they differ, the answer depends on the chemistry assumed. On the published WASP-39b spectra our first number is higher than the papers' (6.1 against 4.8 sigma, 5.2
   against 2.7), so it is not to be compared with theirs directly. With free gases the first of the two gives 5.4. The likely reasons, not proven, are a stiffer model in one paper and too much H2S in the other's. Both models are simpler than the main fit's, so the numbers say how clearly the
-  spectrum shows SO2. They are not a second measurement of S/O. It starts once the retrievals of all 15 planets have passed their end checks.
+  spectrum shows SO2. They are not a second measurement of S/O. These fits are running on all 15 planets, and on TrES-4b, which is listed separately.
 - Two checks follow the main runs (approved, not run yet):
   - **Is H2S needed?** For every planet, the finished run's spectra are computed again without H2S, and we report how much worse the fit gets.
   - **Does a simpler model agree?** WASP-39b, HAT-P-26b and HD 189733b are fitted again with another code (petitRADTRANS) and a model with one
@@ -497,7 +503,7 @@ The numbers and sources behind each point are in [the same section of the long f
   A free offset for each instrument takes a constant step up. On HD 209458b and WASP-107b the MIRI offset trades against the mineral cloud: with it held at zero, HD 209458b's cloud is about 5 to 8 times thinner.
 - **Kzz is one number** for every height and gas. Circulation models give a Kzz that changes with height, temperature and gas.
 - **UV cross sections ignore temperature.** Hot tables would move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets. The shifts on WASP-39b,
-  WASP-107b and HAT-P-1b are not known without a new fit.
+  WASP-107b and HAT-P-1b are not known without a fit that uses them.
 - **The network has few reactions that destroy HSO**, a minor sulfur gas: adding the missing ones raises SO2 by about 12 % in a model of WASP-39b, so S/O may come out
   slightly high, which no fit has tested.
 - **UV from similar stars** ignores stellar activity. WASP-107 is active, and GJ 3470b's stand-in star has a likely artefact (0.2 sigma in S/O).

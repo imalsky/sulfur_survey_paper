@@ -28,7 +28,7 @@
     brackets the SO2 shoreline). Crossfield et al. 2025 put the steep temperature edge of SO2 near 600 K, so
     all 13 planets (824-1650 K), and every planet that could pass the cut, are on its warm side. The limit is
     stated in the paper. Among the candidates with a public 4 um transit, the ones cooler than the sample are
-    HAT-P-11b (805 K, being added), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, in by the sulfur rule) [M,
+    HAT-P-11b (805 K, being fitted, reported apart), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, in by the sulfur rule) [M,
     `records/planet_selection/candidates.csv`]. Which planets a lower floor would add was not searched: that
     table starts at 700 K.
   - It is Teq = Teff / sqrt(2 a/R*), which assumes zero albedo and full redistribution.
@@ -230,7 +230,7 @@
   3. **WASP-63b** (0.370 MJ, 1529 K, host 5550 K; G395H 5924/9). SOSS 2113/5 is also unpublished.
   4. **HATS-72b** (0.125 MJ, 740 K, host 4656 K; PRISM 5924/10). MIRI 7849/1 is proprietary until 2027.
   5. **WASP-6b** (0.467 MJ, 1148 K, host 5438 K; PRISM 5924/16). Fu et al. have a paper in preparation.
-- Five reserves rank below the sample. HAT-P-11b is being added ("Extension of the sample, fixed before its fits"), none of the others for now. Each would add one or two visits to reduce, and the two PRISM ones would need
+- Five reserves rank below the sample. HAT-P-11b is being fitted and will be reported apart ("Extension of the sample, fixed before its fits"), none of the others for now. Each would add one or two visits to reduce, and the two PRISM ones would need
   that mode back.
 - HAT-P-11b (arXiv:2612.27513, which finds no SO2) passes every cut; WASP-127b's own team has its analysis in preparation ("Extension of the sample, fixed
   before its fits"). TOI-4010c, HAT-P-65b and
@@ -256,11 +256,11 @@
 ### Extension of the sample, fixed before its fits
 
 Set on 26 Dec 2026, after the first fits of the 15 planets were seen and before any fit of an added planet. The aim is to test their mean
-S/C (4.6 [3.1, 6.6] x solar for the ten above 0.2 MJ, 0.62 [0.32, 1.14] for the five below) on planets that did not suggest it. The published H2S
+S/C (in those first fits 4.6 [3.1, 6.6] x solar for the ten above 0.2 MJ, 0.62 [0.32, 1.14] for the five below) on planets that did not suggest it. The published H2S
 and metallicity values of the added planets were known when the list was made, so it is not blind to them. It is inclusive instead: every
 planet that meets the rules is added, and none is dropped after its fit. A paper that appears later starts a new list.
 
-- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2) and LTT 9779b (G395H 3231/1 and SOSS 1201/2).
+- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2) and LTT 9779b (G395H 3231/1 and SOSS 1201/2). Both are being fitted and will be reported apart from the first 15.
 - WASP-127b is left out for now: Fu et al. 2025 (arXiv:2501.02081, with the program's PI) show its spectrum but leave the analysis to a paper of the
   observing team, Allart et al., in preparation.
 - LTT 9779b (0.092 MJ, 1955 K, host 5443 K; G395H 3231/1) was added in the same way on the same day. The first search missed it: it marked this
@@ -1791,8 +1791,8 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - In the new fits that second solve also takes the solver's absolute error floor (`atol`) at 1e4 cm-3 in place of 0.1 (the
     maintainer decided). At Kzz near 1e7 cm2/s trace gases hold a cold start at tiny steps, so it met the step cap before it was steady.
     At the looser floor 156 of 158 rows of HD 209458b, HAT-P-1b and WASP-15b that the first solve had lost certify, within 0.9 in ln L of
-    the run's own columns and 0.09 or less on average [M, `records/retrieval_method_checks/starts/hd209458b_end_check/`]. WASP-39b, HAT-P-12b
-    and WASP-107b have not run with it. The run and the check's first solve keep 0.1.
+    the run's own columns and 0.09 or less on average [M, `records/retrieval_method_checks/starts/hd209458b_end_check/`]. The final
+    fits of all 15 planets ran with it. The run and the check's first solve keep 0.1.
   - A guard counts warm rows with no physical start. A guard past its limit, or a check that crashes or is
     skipped, also ends the run with an error once its files are written [same entry].
   - This is the only per-planet evidence against bias from the starting state.
@@ -1816,7 +1816,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - On the exposed planets S/O moves by at most 0.3 sigma (HD 189733b with its paper's covers), 0.22 (WASP-39b) and 0.1
     (HAT-P-12b), but C/O by up to 0.9 on HAT-P-12b and 0.7 on HD 189733b. On
     WASP-80b S/O does not move and C/O moves by 0.36.
-  - It cannot be made for WASP-107b: too few rows of its stopped run fit the corrected spectra. HD 189733b's was made with new
+  - It was not made for WASP-107b: too few rows of its stopped run fit the corrected spectra, and it was not repeated on the final fit. HD 189733b's was made with new
     samples, since its saved rows do not reach the spotted solution.
   - An outside review had advised such a test beside a spot-free main fit, and against one spot parameter in every main fit:
     the G395-only planets cannot constrain it, the 1.02 um blue cut removes most of the leverage, and the prior would set
@@ -1923,7 +1923,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - The binned depth changed by at most 0.36 sigma.
   - Repeated on the survey runs with other MUSCLES stars, the published composites and a raised or lowered UV (10 x
     below 122 nm, 3 x to 170 nm, 2.5 x to 230 nm, 1.5 x to 320 nm) [M, `records/retrieval_method_checks/reweighting/`]. S/O moves by at most 0.16 sigma on ten planets, 0.2 on
-    GJ 3470b and about 0.3 on WASP-39b (older run). HAT-P-12b, WASP-80b and WASP-107b wait for their runs.
+    GJ 3470b and about 0.3 on WASP-39b (older run). HAT-P-12b was tested on an unfinished run only (S/O about +0.25); WASP-80b and WASP-107b are not tested.
 - **S/O contrast** [M, `model/so_recovery/`].
   - One state per planet was solved cold three times, at S/O of 0.1, 1 and 10 x.
   - The chi-square difference depends strongly on the state: for WASP-39b, 0.1 against 1 x gave 16.4 at one
@@ -2083,7 +2083,7 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
     | GJ 3470b | +0.04 | 0.00 | -0.01 | 0.00 |
     | TOI-1130b | +0.02 | -0.02 | -0.04 | 0.00 |
 
-    WASP-39b, WASP-107b and HAT-P-1b change too much to reweight, so their shifts are not known without a new fit. WASP-39b's mean spectrum moves by -104 to
+    WASP-39b, WASP-107b and HAT-P-1b change too much to reweight, so their shifts are not known without a fit that uses the hot tables. WASP-39b's mean spectrum moves by -104 to
     +56 ppm. At the most affected wavelength its spectrum moves by about 125 ppm, nearly all of it from the six better tables (SO2 alone: 16 ppm) [M]. The 5 ppm of Venot et al. 2018 (CO2 on warm Neptunes, no sulfur) is not a guide to it.
   - SO2 alone against the six better tables: largest change of a row's spectrum in ppm, median of 15 or 16 posterior rows [M]:
 
@@ -2125,7 +2125,7 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
   its tilts are at most 13 ppm across 0.1 um [M].
 - The mass is sampled, with a normal prior at the most precise published value and its error (decided). A mass 1 sigma
   higher in the radiative transfer, with the chemistry held, moves the model's CO2 band by 131 ppm (3.9 sigma) and SO2 by
-  15 ppm (0.5 sigma) on WASP-39b [M]. On five finished runs, cutting the posterior to the published mass moves S/O by at most 0.14 sigma (`records/retrieval_method_checks/reweighting/results/mass_corner.txt`); WASP-39b waits for its final run.
+  15 ppm (0.5 sigma) on WASP-39b [M]. On five finished runs, cutting the posterior to the published mass moves S/O by at most 0.14 sigma (`records/retrieval_method_checks/reweighting/results/mass_corner.txt`); it was not done on WASP-39b's final run.
   - What published retrievals do: of 43 JWST papers with a free retrieval, 22 fix the mass in every code (10
     say so; for 12 it is implied by a prior table with no mass or gravity), 14 sample the mass or gravity in
     at least one code, and 7 do not say [M, `records/retrieval_method_checks/mass_treatment/`:
