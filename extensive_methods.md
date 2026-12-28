@@ -1331,7 +1331,7 @@ measured; the HAT-P-30b file has 10).
   - "passes";
   - "differs, known explanation": the maintainer accepted it, and a test shows that every failed check passes once the stated cause is
     taken out. Its rows say `known`, with the numbers and the record, and say so where the test was run on the light curves before the full rerun;
-  - "differs, accepted, cause open": accepted though the cause is unknown or only partly explained (row `open`). HAT-P-1b NRS2 (slope, unknown), HD 209458b F444W (error ratio, a factor of about 1.17
+  - "differs, accepted, cause open": accepted though the cause is unknown or only partly explained (row `open`). HAT-P-1b NRS2 (slope, unknown), LTT 9779b NRS2 (slope, unknown), HD 209458b F444W (error ratio, a factor of about 1.17
     unknown), GJ 3470b F322W2 (slope, about half explained) and WASP-166b (slope, on the limit once the causes are out);
   - "FAILS": all else. A row names the commit of the `compare.json` it accepts, so a rerun fails until it is accepted again.
 - A visit with no published spectrum is accepted when all three of these hold, after a literature search. Its

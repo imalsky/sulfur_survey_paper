@@ -447,7 +447,7 @@ Detail: [Atmospheric model and retrieval](extensive_methods.md#atmospheric-model
 
 ### Stellar UV
 
-Ultraviolet light drives the sulfur chemistry, but only two of our hosts have a spectrum in the MUSCLES survey: HAT-P-26 and HAT-P-12, which use their own. Every other host uses the
+Ultraviolet light drives the sulfur chemistry, but only three of our hosts have a spectrum in the MUSCLES survey: HAT-P-26, HAT-P-12 and LTT 9779, which use their own. Every other host uses the
 MUSCLES star nearest in temperature, scaled to the host. Using another star's UV moves S/O by at most 0.2 sigma on eleven planets and 0.3 on WASP-39b.
 Detail: [Stellar UV](extensive_methods.md#stellar-uv).
 
