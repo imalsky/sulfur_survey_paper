@@ -1086,7 +1086,8 @@ measured; the HAT-P-30b file has 10).
     A fraction in brackets means that the full change leaves too few samples (under 500 effective rows or 20 % of them, or a Pareto k over 0.7). The
     shift is then that of this part of the change, scaled up. Where both can be done, full and quarter changes agree to 0.06.
     - On WASP-80b only an eighth of the change can be made (for Kurucz not even that: 356 rows), and the scaled C/O (0.06 and 0.04) would lie near the lower edge of the prior (0.025).
-      So its direction is known and its size is not: C/O and S/O lower, Kzz higher (+0.9 and +1.4). Only a new fit would give the size.
+      So its direction is known and its size is not: C/O and S/O lower, Kzz higher (+0.9 and +1.4). Only a new fit would give the size:
+      one with Stagger is running as a side test, and the fit with our grid stays the quoted one.
     - Kzz moves by at most 0.4 on every other planet. The spectra of three planets are fitted worse with either grid: ln Z falls by 6 to 8 on WASP-107b, by 5 on GJ 3470b (Kurucz only) and by 15 on WASP-80b with
       Kurucz (0.7 with Stagger). It rises by 4.6 on HAT-P-12b with Stagger.
     - The white light does not choose our grid. Summed over the planets, chi-square is 102 lower with Stagger (14 planets) and 87 higher with Kurucz
