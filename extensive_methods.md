@@ -1956,8 +1956,9 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     Tirr by +0.03 and the cloud parameters by -0.07.
   - The binned depth changed by at most 0.36 sigma.
   - Repeated on the survey runs with other MUSCLES stars, the published composites and a raised or lowered UV (10 x
-    below 122 nm, 3 x to 170 nm, 2.5 x to 230 nm, 1.5 x to 320 nm) [M, `records/retrieval_method_checks/reweighting/`]. S/O moves by at most 0.16 sigma on ten planets, 0.2 on
-    GJ 3470b and about 0.3 on WASP-39b (older run). HAT-P-12b was tested on an unfinished run only (S/O about +0.25); WASP-80b and WASP-107b are not tested.
+    below 122 nm, 3 x to 170 nm, 2.5 x to 230 nm, 1.5 x to 320 nm) [M, `records/retrieval_method_checks/reweighting/`]. S/O moves by at most 0.16 sigma on ten planets and 0.2 on
+    GJ 3470b. On WASP-39b (older run, 28 to 61 effective rows) it moves by +0.29 +- 0.10 with another star, +0.28 +- 0.13 with the
+    composite, -0.01 +- 0.09 with the UV raised and -0.85 +- 0.08 with it lowered (ln B -1.9). HAT-P-12b was tested on an unfinished run only (S/O about +0.25); WASP-80b and WASP-107b are not tested.
 - **S/O contrast** [M, `model/so_recovery/`].
   - One state per planet was solved cold three times, at S/O of 0.1, 1 and 10 x.
   - The chi-square difference depends strongly on the state: for WASP-39b, 0.1 against 1 x gave 16.4 at one

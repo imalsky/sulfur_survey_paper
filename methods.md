@@ -458,6 +458,7 @@ Detail: [Atmospheric model and retrieval](extensive_methods.md#atmospheric-model
 
 Ultraviolet light drives the sulfur chemistry, but only three of our hosts have a spectrum in the MUSCLES survey: HAT-P-26, HAT-P-12 and LTT 9779, which use their own. Every other host uses the
 MUSCLES star nearest in temperature, scaled to the host. Using another star's UV moves S/O by at most 0.2 sigma on eleven planets and 0.3 on WASP-39b.
+Lowering the UV by a factor of 1.5 to 10 moves WASP-39b's S/O by -0.85 sigma and fits its spectrum less well (ln B -1.9). Both WASP-39b numbers are from an older run.
 Detail: [Stellar UV](extensive_methods.md#stellar-uv).
 
 ## Starspots
