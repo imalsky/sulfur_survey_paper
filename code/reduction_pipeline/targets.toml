@@ -105,8 +105,7 @@ template_set = "miri"
 # dropped and jwst's emicorr step removes the 390 Hz noise.
 stage3_revision = 4
 held_stage3_revisions = [3]
-# A bin holds 4 to 11 rows, so masking the good rows beside a flagged one costs up to half of a bin (notes.md "MIRI
-# neighbour rows of the static-flag rule").
+# A bin holds 4 to 11 rows, so masking the good rows beside a flagged one costs up to half of a bin.
 static_flag_neighbours = 0
 eureka_repairs = false
 # One rule for every visit (extensive_methods.md "Light curves"): cut 30 minutes, then a line and one exponential, with
@@ -893,8 +892,7 @@ mode = "MIRI_LRS"
 period = 3.52474859
 # A partial transit holds the mid-transit of our own full transits of the planet (methods.md "Data"): the
 # weighted mean of HD209458b_F322W2 and HD209458b_F444W (orbit.json; +94.3 +- 1.9 and +93.8 +- 2.4 s after the
-# catalogue ephemeris T0 2451659.93742), at the F322W2 epoch, with the catalogue period (notes.md "MIRI pass-bar
-# traces: HD 209458b").
+# catalogue ephemeris T0 2451659.93742), at the F322W2 epoch, with the catalogue period.
 t0_bjd = 2459893.751216
 t14_h = 3.072
 a_rs = 8.81

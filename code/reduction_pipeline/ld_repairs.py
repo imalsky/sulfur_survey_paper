@@ -2,21 +2,19 @@
 
 `reduce.py` installs both before every Stage 4 run, after it has checked the Eureka! release. `repair_ld_bands`
 gives each bin its own band; `repair_ld_integration` integrates that band whole on the model's coarse rows. The
-tests, sizes and choices behind them are in notes.md "Limb darkening: model rows per band" and "Eureka! 1.4's
-limb-darkening bands, repaired".
+tests, sizes and choices behind them are in extensive_methods.md "Light curves" and "Two repairs of Eureka! 1.4".
 """
 
 import numpy as np
 
 # A limb-darkening band must have a model row this close to its centre, in um. ExoTiC-LD takes the row nearest the
 # centre of a band that holds fewer than two rows, however far away it is; the grid's intervals are 0.002 um below
-# 1 um, 0.005 um to 1.6 um and 0.01 to 0.04 um beyond, up to 10.02 um, and it has no row from there to 20 um
-# (notes.md "Limb darkening: model rows per band").
+# 1 um, 0.005 um to 1.6 um and 0.01 to 0.04 um beyond, up to 10.02 um, and it has no row from there to 20 um.
 LD_MAX_ROW_DISTANCE_UM = 0.025
 # One edge of the Kurucz intervals the grid's rows are means of, in angstroms (repair_ld_integration). Rows are
 # 20 A apart from 0.365 to 1 um, so there each edge is the midpoint of two rows; the others follow, each row being its
 # interval's centre. They hold from 0.364 to 10.04 um (the next row is at 20 um) and fall on 1.0, 1.455, 1.459,
-# 1.465, 1.6, 3.2 and 6.4 um where the spacing changes (notes.md "Limb darkening: model rows per band").
+# 1.465, 1.6, 3.2 and 6.4 um where the spacing changes.
 LD_ROW_EDGE_AA = 9000.0
 AA_PER_UM = 1e4  # ExoTiC-LD works in angstroms
 EXOTIC_LD_VERSION_REPAIRED = "3.2.1"  # the release whose band integration was read
@@ -64,7 +62,7 @@ def repair_ld_integration() -> None:
     its polynomial extension of the file, errors_found.md item 19) is interpolated linearly over its samples and is
     zero outside them, as in ExoTiC-LD (the last G395H NRS2 bin runs past the file's 5.177 um). The
     integrand is then linear between consecutive points of the union of band ends, throughput samples and interval
-    edges, and the trapezoid rule on that union is exact (notes.md "Limb darkening: model rows per band").
+    edges, and the trapezoid rule on that union is exact.
     """
     from importlib.metadata import version  # noqa: PLC0415
 

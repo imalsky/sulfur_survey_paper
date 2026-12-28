@@ -1,4 +1,4 @@
-"""Nominal atmosphere file and 1 bar radius of a survey case (recipe: notes "Design records", sulfur survey case)."""
+"""Nominal atmosphere file and 1 bar radius of a survey case."""
 
 import numpy as np
 from numpy.typing import NDArray

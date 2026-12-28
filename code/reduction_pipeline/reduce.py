@@ -34,7 +34,7 @@ PAPER = DRIVER.parents[1]
 PRODUCTS = PAPER / "data" / "inhouse_reductions"  # one folder per planet
 LD_PREFETCH_TIMEOUT_S = 900
 # Limb darkening of every target: this ExoTiC-LD grid, interpolated to the host star by prefetch_ld.py and read by
-# Eureka! as its custom model (templates/<template_set>/S4.ecf). MPS-ATLAS set 1 (notes.md "Limb-darkening grid").
+# Eureka! as its custom model (templates/<template_set>/S4.ecf). MPS-ATLAS set 1 (extensive_methods.md "Light curves").
 LD_GRID = "mps1"
 LD_MODEL_FILE = f"S4_{LD_GRID}_interpolated_intensity.txt"  # written beside the Stage 4 control file
 DISK_POLL_S = 20
@@ -67,8 +67,8 @@ DRIVER_KEYS = {
     "static_flag_neighbours", "t0_bjd", "t0_start_bjd", "t14_h", "teff", "template_set", "tilt_events", "trace_terms",
     "transit_evidence", "uncal_dir", "unlit_columns", "white_nsteps",
 }  # fmt: skip
-# A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column (notes.md
-# "Bad pixels in the extraction"). The columns beside it follow static_flag_neighbours in targets.toml.
+# A pixel flagged DO_NOT_USE in every integration this close to the trace spoils the depth of its column. The
+# columns beside it follow static_flag_neighbours in targets.toml.
 STATIC_FLAG_HALF_ROWS = 1
 TRACE_SMOOTH_COLUMNS = 21  # running median over the brightest row per column, so one hot pixel cannot move it
 DO_NOT_USE = 1  # the jwst data-quality bit
@@ -78,7 +78,7 @@ CLEARED_STEP_KEYS = {"bmjd", "max_sigma", "source"}
 STEP_PRIOR = 0.1  # uniform prior bound on the fractional flux step of a tilt event
 # An integration whose Stage 4 error falls below this fraction of its channel's median error, in any channel, has a
 # broken ramp fit: a whole-frame jump that leaves one group gives a near-zero error, and that point then takes up to
-# 1e8 times the weight of the others (WASP-107b SOSS integration 443; notes "SOSS pass-bar trace: WASP-107b").
+# 1e8 times the weight of the others (WASP-107b SOSS integration 443).
 # Across every visit on disk no other integration goes below 0.908 of its channel's median.
 LOW_ERROR_FRAC = 0.5
 MAX_LOW_ERROR_INTEGRATIONS = 3  # more than this is not a single bad frame: refused, to be looked at

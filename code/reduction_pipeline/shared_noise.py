@@ -56,9 +56,8 @@ def residual_correlation(residuals: FloatArray) -> FloatArray:
 def smooth(correlation: FloatArray) -> SharedNoise:
     """Fit a constant plus an exponential in bin distance to a correlation matrix, both at least 0.
 
-    The measured matrix carries the sampling noise of one visit, which would move the fit's results (notes.md "Error
-    matrix from the light-curve residuals"). Least squares over all pairs of bins; the decay length is the best of
-    `DECAY_BINS`.
+    The measured matrix carries the sampling noise of one visit, which would move the fit's results. Least
+    squares over all pairs of bins; the decay length is the best of `DECAY_BINS`.
     """
     n = len(correlation)
     distance = np.abs(np.subtract.outer(np.arange(n), np.arange(n)))

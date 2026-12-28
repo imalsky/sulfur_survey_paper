@@ -186,7 +186,7 @@ def test_the_miri_start_trim_removes_the_first_30_minutes(tmp_path, monkeypatch)
     ecf_dir = reduce.render_s5(s, tmp_path, "sci", "white", [0], fit, [])
     ecf = (ecf_dir / f"S5_{s['label']}.ecf").read_text()
     assert "manual_clip     [[0, 113]]" in ecf
-    assert "lsq_tol         1e-8" in ecf  # the converged start of the MIRI fits (notes.md "MIRI pilot")
+    assert "lsq_tol         1e-8" in ecf  # at 1e-6 the MIRI fits stop short
 
 
 # The first integration (BMJD_TDB), cadence (s) and integration count of each visit of the planets added by the

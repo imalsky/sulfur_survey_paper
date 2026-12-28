@@ -11,7 +11,7 @@ is templates/SOSS/run_DMS.yaml, the SOSS baseline record's. The first pass has t
 its pixel flags, white light curve and trace centroids feed the second pass, whose Stage 3 spectra
 soss_to_specdata.py converts for the driver's Stage 4. The light of the visit's field_stars is fitted in the first
 pass's deep frame (soss_field_stars.py) and subtracted in the second pass's part 2, before the 1/f step. Recipe and
-sources: extensive_methods.md "NIRISS SOSS"; notes.md "SOSS replica". The part form must run on Python 3.10.
+sources: extensive_methods.md "NIRISS SOSS". The part form must run on Python 3.10.
 """
 
 import argparse
@@ -432,7 +432,7 @@ def no_multiprocessing_locks() -> None:
     """Keep stcal's ramp fit and tqdm from creating multiprocessing semaphores (shared memory) in this process.
 
     stcal turns exoTEDRF's maximum_cores='quarter' into cpu_count() // 4 pool workers; with cpu_count 1 it takes
-    its single-process path, which gives bitwise the same slopes (notes.md "SOSS replica"). A thread lock replaces
+    its single-process path, which gives bitwise the same slopes. A thread lock replaces
     tqdm's multiprocessing RLock.
     """
     import threading  # noqa: PLC0415

@@ -26,12 +26,12 @@ PPM = 1e6
 SECONDS_PER_DAY = 86400.0
 NIRCAM_MODES = ("F322W2", "F444W")
 # Scatter of the depth from one detector column to the next beyond its noise, over the depth: 0.38-0.40 % on four
-# NIRCam spectra (notes.md "NIRCam depth errors of single detector columns"). It averages down over a bin's columns.
+# NIRCam spectra (extensive_methods.md "Errors added to the fit's"). It averages down over a bin's columns.
 NIRCAM_COLUMN_SCATTER = 0.0039
-# Fractional error of the MIRI sky correction's size, common to every bin (notes.md "MIRI sky light under the trace").
+# Fractional error of the MIRI sky correction's size, common to every bin (same section).
 MIRI_SKY_SCALE_ERROR = 0.15
 MIRI_APERTURE_HW = 5  # spec_hw of templates/miri/S3.ecf
-# The next constants: notes.md "MIRI counts that depend on brightness".
+# The next constants: same section, "MIRI counts that depend on brightness".
 FASTR1_FRAME_S = 0.15904  # time of one reading of the slitless subarray, s
 SLITLESS_FIRST_ROW = 528  # of the slitless subarray on the full detector, from 0
 RAMP_WEIGHT_POWER = 10  # stcal's ramp fit weights a reading by |reading - middle|^10 at signal-to-noise above 100

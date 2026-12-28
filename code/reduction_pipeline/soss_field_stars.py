@@ -2,7 +2,7 @@
 
 A star's light is the target's own trace, moved by the star's offset and multiplied by the ratio of the two stars'
 PHOENIX spectra (after Holmberg & Madhusudhan 2023, arXiv:2306.04676). Its offset and brightness are fitted beside
-the target's trace. Method, limits and results: notes.md "Light of neighbouring stars on the SOSS trace".
+the target's trace. Method, limits and results: extensive_methods.md "Changes and data left out".
 
 usage, to remake the two tables in templates/SOSS/:
   soss_field_stars.py profiles OUT DEEP_FRAME CENTROIDS [DEEP_FRAME CENTROIDS ...]

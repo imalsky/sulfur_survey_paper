@@ -55,7 +55,7 @@ ERROR_RATIO_RANGE = (0.7, 1.4)
 SLOPE_SIGMA_LIMIT = 3.0  # in the slope's error scaled by the scatter about the line
 MIN_BINS_FOR_SLOPE = 4  # fewer leave under two degrees of freedom for the scatter about a line
 EDGE_TOL_UM = 1e-5
-# Sampled against least-squares science fits (notes.md "Published bins by least squares"): on the 41 detectors with no
+# Sampled against least-squares science fits (extensive_methods.md "Accepting a spectrum"): on the 41 detectors with no
 # ramp a channel differs by at most 0.09 of its error, the spectrum's slope by at most 0.10 of its own, and the errors
 # by a factor of 0.977-1.039 (least squares over sampled), so a difference past these is a failed fit.
 MAX_FIT_SHIFT_SIGMA = 0.25
