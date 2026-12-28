@@ -2093,9 +2093,14 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
     | HD 189733b | 11 %, near 0.45 mbar | +4 % |
     | HD 209458b (about 1540 K at 1 mbar) | not given | no effect |
 
-    The other 12 planets are untested, and so is the effect on any fitted S/O.
-  - Size [E]: 12 % more SO2 is about 0.05 dex, some 0.2 of the 0.25 dex S/O error of the earlier WASP-39b fit. Expected direction, not tested: a fit needs more sulfur for the
-    same SO2, so S/O comes out high.
+  - **Effect on the fitted sulfur, all 15 planets** [M, `records/retrieval_method_checks/hso_reactions/`; an independent reading of the same solves agrees]. 24 random posterior
+    draws a planet were solved again from a cold start with eight HSO reactions added (photochem's seven and O + HSO -> OH + SO), and reweighted by the change in likelihood.
+    - Largest shifts: WASP-166b S/O -0.11 +- 0.06 dex (0.25 sigma), S/C -0.09 +- 0.04 and S/H -0.06 +- 0.02; WASP-96b about -0.07 +- 0.03 in all three (0.11 sigma). NGTS-2b and HAT-P-30b
+      move by up to 0.14 dex, within their errors and 0.13 sigma. WASP-15b's S/O goes up, by 0.08 +- 0.05 (0.11 sigma). WASP-39b: S/O +0.01 +- 0.03, S/H +0.02 +- 0.02 (0.16 sigma).
+    - Single draws do change: ln L falls by up to 9 on HAT-P-1b and 7 on WASP-39b, and the same draws solved cold on the fit's own network do not. The fits hold enough other draws
+      that keep their likelihood at the same S/O.
+    - 14 of the 360 solves were not certified; 11 of those fail from a cold start on the fit's own network too.
+    - Limits: a reweighting sees only compositions the finished fit already holds, on 24 draws, and HSO's own absorption stays out. No fit was run with the added reactions.
 - The UV cross sections are for room temperature in every layer (decided; reason under "Chemistry, radiative transfer, temperature").
   - The hot tables are worse for SO2 and doubtful for NH3 (the ExoMol 2020 paper lists its "562 K" data at 289 and 296 K). For CO2, H2O, SH, H2S, COS and
     CS2 they are better than the room ones for hot layers: CO2 absorbs 100 times or more as much above 195 nm at 600 K. So this is a known error, not only a noise term.

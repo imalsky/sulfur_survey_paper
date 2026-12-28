@@ -505,8 +505,8 @@ The numbers and sources behind each point are in [the same section of the long f
 - **Kzz is one number** for every height and gas. Circulation models give a Kzz that changes with height, temperature and gas.
 - **UV cross sections ignore temperature.** Hot tables would move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets. The shifts on WASP-39b,
   WASP-107b and HAT-P-1b are not known without a fit that uses them.
-- **The network has few reactions that destroy HSO**, a minor sulfur gas: adding the missing ones raises SO2 by about 12 % in a model of WASP-39b, so S/O may come out
-  slightly high, which no fit has tested.
+- **The network has few reactions that destroy HSO**, a minor sulfur gas: adding the missing ones raises SO2 by about 12 % in a model of WASP-39b. On 24 draws of each
+  finished fit, reweighted, it moves S/O, S/C and S/H by at most 0.25 sigma (S/O by at most 0.11 dex), and WASP-39b's S/O by 0.01 +- 0.03 dex. No fit was run with them.
 - **UV from similar stars** ignores stellar activity. WASP-107 is active, and GJ 3470b's stand-in star has a likely artefact (0.2 sigma in S/O).
 - **C/O above 1 is for the gas only**, since the model has no graphite. We report such a result as carbon-rich, never as a value (decided). Near C/O 1.2 about a quarter of
   the prior samples do not solve, so the prior is thinner there [M].
