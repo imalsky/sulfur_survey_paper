@@ -6,7 +6,7 @@ main result is the sulfur-to-oxygen ratio (S/O).
 
 - This page gives the main choices and the reasons for them. The smaller rules, the numbers, the sources and the notes on
   single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **The spectra are new, not all the fits are.** Every visit was reduced again in December 2026 with the choices on this page. The earlier atmospheric fits used the spectra before that. All 15 fits of the new ones were launched on 2026-12-24, and all have finished and passed their end checks. Three needed a new fit with a later MIRI error: WASP-80b's and HD 209458b's have finished, WASP-107b's is running, and all results are provisional until it is in. The results quoted on this page are still from the earlier fits.
+- **The spectra are new, not all the fits are.** Every visit was reduced again in December 2026 with the choices on this page. The earlier atmospheric fits used the spectra before that. All 15 fits of the new ones were launched on 2026-12-24, and all have finished and passed their end checks. Three were fitted again with a later MIRI error, WASP-80b, HD 209458b and WASP-107b, and passed too. The results quoted on this page are still from the earlier fits.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -183,7 +183,7 @@ The size of the errors is fitted for each light curve, and the atmospheric fit i
 - **[Three added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, the uncertainty of the
   sky correction on MIRI, and MIRI counts that do not follow a star's light exactly. The last makes transits look slightly too shallow at the blue end of MIRI, most on the
   brightest star. We measured it on stars alone, by one rule for all five planets. We do not correct the depths: the fit may shift the MIRI spectrum by this known shape.
-  This error was added last, so of the runs launched on 2026-12-24 none has it. WASP-80b and HD 209458b have been fitted again with it, and WASP-107b is being fitted again. On HAT-P-12b and WASP-39b it changes almost nothing, so they need no new fit.
+  This error was added last, so of the runs launched on 2026-12-24 none has it. WASP-80b, HD 209458b and WASP-107b have been fitted again with it. On HAT-P-12b and WASP-39b it changes almost nothing, so they need no new fit.
 
 ### Accepting a spectrum
 
@@ -196,7 +196,7 @@ HD 209458b NIRCam F444W, GJ 3470b NIRCam F322W2 and WASP-166b NIRSpec.
 
 - We fit 1.02 to 5.1 um, and MIRI from 5 to 10 um. Its longer wavelengths are not reliable enough. MIRI bins are 0.25 um wide.
 - Where two instruments overlap, the one with the smaller error is kept.
-- Each detector can shift by up to 600 ppm against the bluest one.
+- Each detector can shift by up to 600 ppm against the bluest one. Only WASP-107b's MIRI shift reaches that limit; a wider one would move no result by more than 0.3 of its error.
 - The NIRISS point at the 1.083 um helium line is dropped, because it traces escaping gas that our model does not have.
 - Outlier points in the final spectra are listed but never dropped.
 

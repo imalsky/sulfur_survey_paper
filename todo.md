@@ -7,21 +7,11 @@ Item numbers are kept because other files cite them.
 ## Decisions for you
 
 - **30. HAT-P-12b MIRI's published CASCADe bins sit on the wrong wavelength map**. Yours to decide: putting them on the right one. The spectrum itself is accepted: its gap to CASCADe is mostly the model of the start of the visit, and it passes against TEATRO.
-- **34. MIRI counts that depend on brightness make transits too shallow at the blue end**. Two effects, measured on stars alone, now enter every MIRI planet's fit as shared errors; no new reduction is needed.
-  WASP-80b's and HD 209458b's new fits have finished and passed their checks. WASP-107b's is running. Left: checking it. WASP-39b's and HAT-P-12b's finished fits need none.
 
 ## Work
 
-25. **Correct or rerun every retrieval** (approved). All 15 are
-    being fitted again on the spectra of the full rerun, started 2026-12-24.
-    Until a planet's new run finishes, its earlier run is quoted with its correction, which used the spectra before it.
-    - The photolysis grid is settled: 0.1 nm to 360 nm, in every case file. A correction of a run on the old grid is labelled so.
-    - The UV cross sections stay at room temperature for every gas (decided; `methods.md` "Atmospheric model and retrieval").
-    - Then redraw the posteriors and the comparison figure.
-13. **The full suite.** Finished, on the spectra before the full rerun: TOI-1130b, WASP-15b, WASP-96b, HAT-P-26b, WASP-166b, HD 189733b, GJ 3470b, HAT-P-30b, NGTS-2b, HAT-P-1b, and WASP-80b (to be
-    fitted again). Not finished: HD 209458b, WASP-39b and HAT-P-12b (time limit reached twice), and WASP-107b (stopped, to be rerun). No checkout changes while a planet runs or
-    waits to resume. A result is copied only when finished, n_eff >= 3000 and the cold check (with its second solve of lost rows) done with no
-    warning (the governor can exit 0 unfinished).
+25. **Correct or rerun every retrieval** (approved). Done: all 15 are fitted again on the spectra of the full rerun and passed their end checks, WASP-80b, HD 209458b and WASP-107b
+    with the later MIRI error. Left: redraw the posteriors and the comparison figure.
 12. **The review's should-fix list**, on each run as it finishes: the S/H corner, UV and mass sensitivity, the
     pile-up at the cloud slope limit, WASP-39b's mass, and S/O without the Mie cloud on HAT-P-12b, WASP-80b and WASP-107b.
 32. **Limb-darkening systematic for each planet, after the retrievals finish** (decided; nothing to run before then). Reweight each finished
