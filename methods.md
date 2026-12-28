@@ -2,11 +2,13 @@
 
 We measure how much sulfur, carbon and oxygen the atmospheres of 15 transiting giant planets hold. We reduce their public
 JWST transit data ourselves, in one way for every planet, and fit every planet with the same photochemical model. The
-main result is the sulfur-to-oxygen ratio (S/O).
+main result is the sulfur-to-carbon ratio (S/C). The sulfur-to-oxygen ratio (S/O) comes second.
 
-- This page gives the main choices and their reasons. The smaller rules, the numbers, the sources and the notes on
-  single visits are in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
-- **The spectra and the fits are new, most results quoted here are not.** Every visit was reduced again in December 2026. All 15 fits of the new spectra were launched on 2026-12-24, and all have finished and passed their end checks. WASP-80b, HD 209458b and WASP-107b were fitted again with a later MIRI error and passed too. Most results on this page are still from the earlier fits, on the spectra before that.
+- **Why S/C leads.** Formation models predict it (Crossfield 2023), and in our tests strongly different morning and evening sides distort it less than S/O.
+  Its limits: it is an average over the ten planets above 0.2 Jupiter masses, not a claim about each; that group was chosen after seeing the results; and it
+  depends on the photochemistry. Detail: [Reporting](extensive_methods.md#reporting).
+- This page gives the main choices and their reasons. Everything smaller is in [`extensive_methods.md`](extensive_methods.md), mostly under the same headings.
+- **The spectra and the fits are new, most results quoted here are not.** Every visit was reduced again in December 2026. All 15 new fits have finished and passed their end checks, three of them with a later MIRI error. Most results on this page are still from the earlier fits.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -427,7 +429,7 @@ allowed before seeing the data). "x solar" means relative to the Sun.
 | --- | --- | --- |
 | Metallicity (O and N together) | 0.1-300 x solar, log-uniform | Room for Neptune-mass planets |
 | C/O | 0.025-1.20, uniform | Shape from Ahrer et al. 2026; the edges are ours |
-| S/O | 0.01-100 x solar, log-uniform | The science target |
+| S/O | 0.01-100 x solar, log-uniform | With C/O it gives S/C, the main result |
 | Vertical mixing Kzz, the same at every height | 1e7-1e12 cm^2/s, log-uniform | Poorly known; the data cannot constrain a profile |
 | Irradiation temperature (Tirr) | 0.4-1.4 x sqrt(2) Teq, uniform | 1D fits to the limb run cooler than Teq |
 | Infrared opacity, log10 kappa_IR (cm^2/g) | -4 to 1, uniform | Floor from Line et al. 2013 |
@@ -482,7 +484,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
   Tsai et al. 2023). The spectrum is fitted twice, once with a free amount of SO2 and once with none, and the ratio of the two evidences is turned into sigma. SO2 has one amount
   at every height. We quote two numbers for each planet (decided): one with the other gases in chemical equilibrium, as in those papers, and one with a free amount of each gas at one
   temperature. Where they differ, the answer depends on the chemistry assumed. On the published WASP-39b spectra our first number is higher than the papers' (6.1 against 4.8 sigma, 5.2
-  against 2.7), so it is not to be compared with theirs directly. With free gases the first of the two gives 5.4. The likely reasons, not proven, are a stiffer model in one paper and too much H2S in the other's. Both models are simpler than the main fit's, so the numbers say how clearly the
+  against 2.7), so it is not to be compared with theirs directly. The [likely reasons](extensive_methods.md#reporting) are unproven. Both models are simpler than the main fit's, so the numbers say how clearly the
   spectrum shows SO2. They are not a second measurement of S/O. These fits are running on all 15 planets, and on TrES-4b, which is listed separately.
 - Two checks follow the main runs (approved, not run yet):
   - **Is H2S needed?** For every planet, the finished run's spectra are computed again without H2S, and we report how much worse the fit gets.

@@ -1596,7 +1596,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
    HCN barely constrain N.
 2. **C/O:** 0.025-1.20, uniform. The prior shape is from Ahrer et al. 2026, and the edges are ours. Above 1 the
    chemistry is gas-phase only, with no graphite.
-3. **S/O:** 0.01-100 x solar, log-uniform. It is the science target.
+3. **S/O:** 0.01-100 x solar, log-uniform. With C/O it gives S/C, the main result.
 4. **Kzz:** constant with height, 1e7-1e12 cm^2/s, log-uniform. It is poorly known, and a profile adds parameters the data cannot constrain.
 5. **Guillot Tirr:** 0.4-1.4 x sqrt(2) Teq, because 1D limb fits run cooler than Teq. There is no reweighting.
 6. **Guillot log10 kappa_IR (cm^2/g):** -4 to 1. The -4 floor is from Line et al. 2013.
@@ -1979,6 +1979,12 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 
 ## Reporting
 
+- **S/C is the main result and S/O the second** (decided by the maintainer, 2026-12-28; before that S/O was the main one). S/O stays the fitted parameter, and S/C is S/O divided by C/O, both against solar.
+  - Formation models predict it: about stellar C/S when a planet grows from planetesimals, more often above stellar when it grows from pebbles (Crossfield 2023, arXiv:2303.17622). They predict O/S too.
+  - It is less sensitive than S/O to unlike morning and evening sides. In noise-free fakes with two very different edges, fitted with one, both ratios read low, S/O by far more: C/O reads low as well, and that
+    cancels most of the error in S/C [M]. These fakes have equilibrium gases and stand for two planets that the limb cut leaves out, so they show the direction, not the size for the sample.
+  - Its limits, stated beside it wherever it is quoted: it is an average over the ten planets above 0.2 MJ and not a claim about each planet; that group was chosen after the results were seen; and it depends on
+    the gases following the photochemistry.
 - Each planet's report gives the metallicity, C/O, S/O, Kzz, S/H, the correlation of S/O with Tirr, the
   cold-check numbers, and chi-square by instrument.
 - Chi-square is descriptive, and offsets count as fitted freedom.
