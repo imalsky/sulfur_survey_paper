@@ -14,9 +14,6 @@ Item numbers are kept because other files cite them.
     with the later MIRI error. Left: redraw the posteriors and the comparison figure.
 12. **The review's should-fix list**, on each run as it finishes: the S/H corner, UV and mass sensitivity, the
     pile-up at the cloud slope limit, WASP-39b's mass, and S/O without the Mie cloud on HAT-P-12b, WASP-80b and WASP-107b.
-32. **Limb-darkening systematic for each planet, after the retrievals finish** (decided; nothing to run before then). Reweight each finished
-    posterior with the spectrum made from a second stellar grid, and quote the shift as that planet's systematic (`extensive_methods.md`
-    "Light curves"). No second set of retrievals. GJ 3470b has no second grid that covers its star, so its shift cannot be measured this way.
 33. **Test the missing HSO reactions, after the retrievals finish** (decided: the network stays as it is for these runs). The 2025 network has few ways
     to destroy HSO, so it may make too little SO2. Measure what the missing reactions do to S/O (`extensive_methods.md` "Limitations to state in the paper").
 3b. **Differences from published spectra with no shown cause.** Blocked on files that are not public: HAT-P-1b NRS2 (a 51 ppm step at 4.65 um; kept with the cause unknown),

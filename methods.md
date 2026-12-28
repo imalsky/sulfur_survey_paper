@@ -163,8 +163,8 @@ tests it makes the errors about the right size. The other modes get none, since 
 ### Limb darkening
 
 A star looks darker toward its edge, which changes the shape of a transit. We fix this from stellar models (MPS-ATLAS), matched to each star, and repaired how the
-software averages it over a wavelength bin. The effect of another set of models will be quoted as a systematic error. No rule for fitting it freely passed our
-tests, so C/O and O/H may be slightly off on cool hosts.
+software averages it over a wavelength bin. No rule for fitting it freely passed our tests. With two other model sets O/H, C/O and S/O move by at most 0.4 error
+bars on 12 planets, but C/O drops by 0.7 on GJ 3470b, 1 on WASP-107b and 2 to 3 on WASP-80b.
 
 ### Spots, mirror tilts and bad integrations
 
@@ -362,7 +362,7 @@ Data: NIRCam F322W2 and F444W, MIRI.
 1. **F444W starspot crossings.** We masked two stretches (integrations 321 to 330 and 357 to 450). Together they are 58 minutes, or 46% of the transit.
 2. **MIRI starspot crossings.** We masked two stretches (integrations 2232 to 2326 and 2690 to 3193). Together they are 48 minutes, or 37% of the transit.
 3. **MIRI start of visit.** The paper's own files cut 800 integrations, though its text says 200. We used our common 30 minutes.
-4. **Limb darkening.** The star falls between points of the model grid. Using the nearest point instead of interpolating would cost up to 40 ppm.
+4. **Limb darkening.** The star falls between points of the model grid. Using the nearest point instead of interpolating would cost up to 40 ppm. No other planet depends as much on the choice of stellar models: the two other sets lower C/O by about 2 to 3 error bars and S/O by about 1. These sizes are scaled up from a small part of the change, so an exact one needs a new fit.
 5. **MIRI sky.** The correction is about 40 ppm.
 6. **Overlap.** We dropped the F444W bin at 3.91 um in favour of F322W2.
 7. **Accepted difference, F322W2.** Our spectrum slopes against the published one because the paper shifted its limb darkening.
@@ -384,6 +384,7 @@ Data in the fit: NIRCam F322W2 and F444W, NIRSpec G395H (bluer detector only), M
 8. **MIRI sky.** The correction is up to about 50 ppm.
 9. **Accepted differences.** F322W2, the bluer NIRSpec detector and NIRISS slope against the published spectra. The main cause is that the papers treat limb darkening differently. On F322W2 the paper's curved time trend matters as well.
 10. **Longer retrieval.** The run gets a 72-hour limit instead of 24.
+11. **Limb darkening.** The two other sets of stellar models lower C/O by about 1.0 and 1.3 error bars and S/O by about 0.5. Our own set fits the planet's spectrum best.
 
 Left alone:
 
@@ -403,7 +404,7 @@ Data: NIRCam F322W2 and F444W. In the sample because of its SO2, although it bre
 2. **Longer light-curve fits.** F322W2 needed more sampling steps.
 3. **Accepted difference, F322W2, about half explained.** Our spectrum slopes strongly against the published one.
 4. **Accepted difference, F444W.** Our spectrum slopes against the published one because the paper used different limb darkening.
-5. **No limb-darkening systematic.** No other set of stellar models has a point near this star.
+5. **Limb darkening.** Only one other set of stellar models covers this star. It would lower O/H and C/O by about 0.6 and 0.7 error bars, but the light curves fit it worse than ours.
 
 Left alone: the paper masks rows with a background star, but those rows are outside our strip. The borrowed ultraviolet spectrum has a likely artefact, worth about 0.2 error bars in S/O. It is unclear whether the NIRCam jump at 2.89 um is present here. Removing it would move S/O by up to about 0.5 error bars. A second transit with NIRSpec exists but is not published, so we do not use it.
 
@@ -474,7 +475,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
 - Kzz and S/O are reported beside the share of the prior that the chemistry could not solve. That share is largest at low Kzz, so a lack of
   low-Kzz results is not read as a measurement.
 - A fit with MIRI also gives S/O from the samples where the mineral cloud is negligible, if there are any.
-- Planned, not done: an error on S/O and C/O for each planet from the uncertainty of the laboratory reaction rates, quoted next to the fit's own error and the limb-darkening shift.
+- Planned, not done: an error on S/O and C/O for each planet from the uncertainty of the laboratory reaction rates.
 - There are no S/O classes, no separate pilots and no injection runs with the full chemistry (decided). One small injection test with equilibrium
   gases checks what fitting one edge to a planet with two does to carbon and sulfur.
 - **How sure is the SO2?** Each planet gets the number that the WASP-39b papers give (Rustamkulov et al. 2023, 2.7 sigma; Alderson et al. 2023, 4.8 sigma; both quoted by

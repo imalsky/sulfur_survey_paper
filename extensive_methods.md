@@ -1056,13 +1056,46 @@ measured; the HAT-P-30b file has 10).
   - The grid choice is quoted as a systematic per planet, not fitted (decided by the maintainer). It is the one
     reduction choice the data accept that moves a spectrum beyond its errors, and it is largest on the cool
     hosts: Stagger or Kurucz minus MPS-ATLAS set 1 gives WASP-107b -78 (NRS2), -52 (NRS1), -46 ppm/um (SOSS),
-    WASP-80b -55 (F322W2), HAT-P-12b -31 (SOSS); HAT-P-30b, a hot host, +28 [M, `records/reduction_checks/robustness/`]. On the cool hosts the sign is shared, so if those grids are right our
-    C/O reads slightly high and O/H slightly low on all of them, which matters for population claims [I, from the
-    WASP-15b map]. On WASP-15b a slope moves O/H and C/O by about 0.008 sigma per ppm/um, in opposite directions,
-    and S/O by at most 0.09 sigma, and the radius absorbs a flat shift [M, `records/retrieval_method_checks/ld_composition/result_full.txt`]. The systematic is computed after each run by reweighting the finished posterior with that
-    visit's measured grid-minus-ours depths, about one GPU-hour a planet. Rejected: fitting several grids (doubles
-    a planet's GPU time) and a free slope per detector (more sampler time, and it can absorb a real molecular
-    slope). GJ 3470 has no other grid with a node near the star, so its grid systematic cannot be measured.
+    WASP-80b -55 (F322W2), HAT-P-12b -31 (SOSS); HAT-P-30b, a hot host, +28 [M, `records/reduction_checks/robustness/`]. On the five hosts below 4700 K the sign is shared: with those grids C/O is
+    lower on all of them (table below), which matters for population claims [M]. On WASP-15b a slope moves O/H and C/O by about 0.008 sigma per ppm/um, in opposite directions,
+    and S/O by at most 0.09 sigma, and the radius absorbs a flat shift [M, `records/retrieval_method_checks/ld_composition/result_full.txt`]. Rejected: fitting
+    several grids (doubles a planet's GPU time) and a free slope per detector (more sampler time, and it can absorb a
+    real molecular slope).
+  - **Size on each finished fit** [M, `records/retrieval_method_checks/ld_grid_shift/`]. The planet's orbit and every bin are
+    fitted again by least squares with the limb darkening of the other grid, and the change of depth is added to the data of the finished
+    fit, whose samples are then reweighted. Shift of O/H, C/O and S/O with the other grid, in the fit's own error bars:
+
+    | Planet | Stagger | Kurucz | Our grid, strength fitted |
+    |---|---|---|---|
+    | WASP-80b | +0.21, -2.00, -0.97 (1/8) | +0.50, -2.80, -1.38 (1/8) | +0.06, -0.58, -0.21 (1/2) |
+    | WASP-107b | +0.40, -1.00, -0.49 (1/2) | -0.08, -1.27, -0.46 (1/2) | +0.38, -0.09, -0.13 |
+    | GJ 3470b | none | -0.58, -0.73, +0.04 (1/2) | +0.18, +0.28, +0.09 |
+    | WASP-39b | -0.08, -0.36, +0.06 | +0.10, +0.13, +0.01 | -0.09, -0.49, -0.02 |
+    | HAT-P-12b | +0.32, -0.35, +0.30 (1/2) | +0.03, -0.26, +0.16 | -0.43, +0.79, -0.24 (1/4) |
+    | HD 209458b | +0.24, -0.28, -0.13 | +0.06, +0.02, +0.04 | -0.01, -0.05, -0.17 |
+    | HD 189733b | -0.20, +0.16, +0.07 | -0.12, +0.25, +0.11 | +0.02, -0.03, +0.03 |
+    | WASP-166b | -0.18, -0.23, +0.07 | +0.08, +0.08, -0.04 | -0.03, +0.01, +0.03 |
+    | HAT-P-30b | -0.22, +0.08, -0.19 | -0.06, -0.06, +0.07 | +0.06, +0.01, +0.09 |
+    | WASP-15b | -0.02, -0.13, +0.06 | -0.00, +0.03, +0.02 | +0.00, -0.08, +0.01 |
+    | WASP-96b | +0.08, +0.01, -0.01 | -0.01, +0.02, +0.01 | +0.02, +0.01, +0.01 |
+    | HAT-P-1b | -0.03, -0.06, +0.02 | +0.03, -0.04, -0.04 | +0.03, +0.00, -0.03 |
+    | TOI-1130b | -0.01, -0.04, +0.01 | -0.03, -0.03, -0.00 | -0.06, -0.08, -0.02 |
+    | NGTS-2b | +0.01, -0.03, +0.03 | -0.02, -0.01, +0.01 | +0.06, +0.06, +0.03 |
+    | HAT-P-26b | +0.01, -0.01, +0.01 | +0.02, +0.03, -0.01 | +0.00, -0.03, -0.01 |
+
+    A fraction in brackets means that the full change leaves too few samples (under 500 effective rows or 20 % of them, or a Pareto k over 0.7). The
+    shift is then that of this part of the change, scaled up. Where both can be done, full and quarter changes agree to 0.06.
+    - On WASP-80b only an eighth of the change can be made (for Kurucz not even that: 356 rows), and the scaled C/O (0.06 and 0.04) would lie near the lower edge of the prior (0.025).
+      So its direction is known and its size is not: C/O and S/O lower, Kzz higher (+0.9 and +1.4). Only a new fit would give the size.
+    - Kzz moves by at most 0.4 on every other planet. The spectra of three planets are fitted worse with either grid: ln Z falls by 6 to 8 on WASP-107b, by 5 on GJ 3470b (Kurucz only) and by 15 on WASP-80b with
+      Kurucz (0.7 with Stagger). It rises by 4.6 on HAT-P-12b with Stagger.
+    - The white light does not choose our grid. Summed over the planets, chi-square is 102 lower with Stagger (14 planets) and 87 higher with Kurucz
+      (15, GJ 3470b alone +41). With one factor for each detector on our coefficients it is 262 lower for 41 factors: most hosts want limb darkening 5 to 30 % weaker at 3-5 um,
+      GJ 3470b, HAT-P-12b and HAT-P-30b stronger. The last column is the shift with those factors.
+    - Our grid was chosen before this test and stays: one grid serves every planet, and Stagger has no node near GJ 3470, WASP-80 or TOI-1130.
+    - Checks [M]: the coefficients made for this equal the survey's to every digit, and so do the saved log-likelihoods (to 1e-6). An independent repeat gave the same depths (WASP-80b, HAT-P-1b: 0.01 ppm
+      with Kurucz, at most 6 with Stagger) and the same shifts (four planets, to 0.06). The MIRI and HD 189733b refits hold the ramp rate, which is free in the survey: freeing it changes the
+      shift of depth by at most 5 ppm on average (`results/depth_checks.log`). The Gaussian process of MIRI is left out of the refits.
   - Planned, not done (decided): after the retrievals finish, each planet also gets an error on S/O and C/O from the uncertainty of the laboratory reaction rates, computed with the model's
     gradients. It is quoted next to the retrieval's own error bar and the limb-darkening shift.
   - Stagger has no node within 140 K of TOI-1130 or 357 K of WASP-80, and none above [M/H] 0. MPS-ATLAS sets 1
