@@ -531,7 +531,7 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
 **Single planets**
 
 - WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts.
-- HAT-P-1b: the first readings of NIRSpec's bluer detector give deeper transits than the last ones, there and on WASP-107b (the two tested). We correct nothing. If
+- HAT-P-1b: the first readings of NIRSpec's bluer detector give deeper transits than the last ones, there, on WASP-107b and WASP-39b (all tested). We correct nothing. If
   half were real, S/C would drop by 0.46 dex (728 samples left) [M]. The full size is not settled (149 left).
 - TOI-1130b was observed in three exposures: before, during and after the transit. An offset between them of up to about 30 ppm (60 ppm on NRS1) cannot be told from
   the transit depth. We fit no step (decided).
