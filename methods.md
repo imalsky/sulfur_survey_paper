@@ -262,7 +262,7 @@ Data: NIRCam F322W2 and F444W.
 4. **Overlap.** We dropped the F322W2 bin at 3.90 um in favour of F444W.
 5. **Accepted difference, F322W2.** Our spectrum slopes against the published one, which comes from a different pipeline (SPARTA). It agrees with a second published reduction (Fu et al. 2024).
 
-Left alone: starspots the planet does not cross. They could move C/O by -0.4 to +0.7 error bars. The borrowed ultraviolet spectrum is also about three to five times fainter below 200 nm than the one published models used. That one is borrowed too.
+Left alone: starspots the planet does not cross. They could move C/O by -0.4 to +0.7 error bars, and typical spots would lower S/C by 0.22 dex (0.6 error bars). The borrowed ultraviolet spectrum is also about three to five times fainter below 200 nm than the one published models used. That one is borrowed too.
 
 ### HAT-P-12b
 
