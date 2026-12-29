@@ -1105,8 +1105,15 @@ measured; the HAT-P-30b file has 10).
     - Checks [M]: the coefficients made for this equal the survey's to every digit, and so do the saved log-likelihoods (to 1e-6). An independent repeat gave the same depths (WASP-80b, HAT-P-1b: 0.01 ppm
       with Kurucz, at most 6 with Stagger) and the same shifts (four planets, to 0.06). The MIRI and HD 189733b refits hold the ramp rate, which is free in the survey: freeing it changes the
       shift of depth by at most 5 ppm on average (`results/depth_checks.log`). The Gaussian process of MIRI is left out of the refits.
-  - Planned, not done (decided): after the retrievals finish, each planet also gets an error on S/C, S/O and C/O from the uncertainty of the laboratory reaction rates, computed with the model's
-    gradients. A test on WASP-39b is running; the other planets are not started. It is quoted next to the retrieval's own error bar and the limb-darkening shift.
+  - **Uncertain reaction rates: done for WASP-39b only.** The other planets are not started, and this size is not to be applied to them. It is quoted next to the fit's own error bar and the limb-darkening shift.
+    - Method: 12 random sets of rates. In each, all 595 reactions of `SNCHO_photo_network_2025.txt` change independently; 1 sigma is a factor 2 for a thermal rate (forward and reverse together) and 1.5 for
+      photolysis. The final fit is reweighted to each set with 1,942 exact chemistry solves (52 failed the convergence check and count as no fit), with no new sampler run.
+    - Result: log10 S/C shifts by 0.18 dex rms (0.13 to 0.21 at 68 % over the choice of sets, 0.07 to 0.27 at 95 %) and by -0.11 on average. The fit's own error is 0.196 dex; the two in quadrature give 0.27 [M].
+      Weighting the sets by how well they fit gives 0.07 dex, from about 5 effective sets [M]. The other ratios, unweighted: S/O 0.18 dex (fit 0.20), C/O 0.05 (0.11), O/H 0.10 (0.10) [M].
+    - Good to the rough size only: two of the 12 sets give -0.4 dex and the other ten 0.14 or less, and those two fit the data worst.
+    - Not covered: reactions missing from the network, errors shared between reactions or that change with temperature, the star's ultraviolet spectrum, and the ultraviolet cross sections. A photolysis rate was
+      changed by one factor at every height, so how hot gas changes the absorption with wavelength and depth was not varied.
+    - Record: `records/retrieval_method_checks/rate_errors/`.
   - Stagger has no node within 140 K of TOI-1130 or 357 K of WASP-80, and none above [M/H] 0. MPS-ATLAS sets 1
     and 2 have a node near every host [M, `records/reduction_checks/ld_grids/`].
   - The grid is interpolated to each host (decided by the maintainer). Eureka! 1.4 calls ExoTiC-LD with no

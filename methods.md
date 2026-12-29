@@ -477,14 +477,15 @@ Detail: [Starspots](extensive_methods.md#starspots).
 - Kzz and S/O are reported beside the share of the prior that the chemistry could not solve. That share is largest at low Kzz, so a lack of
   low-Kzz results is not read as a measurement.
 - A fit with MIRI also gives S/O from the samples where the mineral cloud is negligible, if there are any.
-- Planned: an error on S/C, S/O and C/O for each planet from the uncertain laboratory reaction rates. WASP-39b's is running; the others are not started.
+- **Uncertain reaction rates**, tested on WASP-39b only: they shift its S/C by about 0.18 dex rms, or 0.07 when rate sets that fit better count more. The fit's own
+  error is 0.20.
 - There are no S/O classes, no separate pilots and no injection runs with the full chemistry (decided). One small injection test with equilibrium
   gases checks what fitting one edge to a planet with two does to carbon and sulfur.
 - **How sure is the SO2?** Each planet gets the number that the WASP-39b papers give (Rustamkulov et al. 2023, 2.7 sigma; Alderson et al. 2023, 4.8 sigma; both quoted by
-  Tsai et al. 2023). The spectrum is fitted twice, once with a free amount of SO2 and once with none, and the ratio of the two evidences is turned into sigma. SO2 has one amount
+  Tsai et al. 2023). The spectrum is fitted with and without SO2, and the ratio of the evidences is turned into sigma. SO2 has one amount
   at every height. We quote two numbers for each planet (decided): one with the other gases in chemical equilibrium, as in those papers, and one with a free amount of each gas at one
   temperature. Where they differ, the answer depends on the chemistry assumed. On the published WASP-39b spectra our first number is higher than the papers' (6.1 against 4.8 sigma, 5.2
-  against 2.7), so it is not to be compared with theirs directly. The [likely reasons](extensive_methods.md#reporting) are unproven. Both models are simpler than the main fit's, so the numbers say how clearly the
+  against 2.7), so the two are not comparable. The [likely reasons](extensive_methods.md#reporting) are unproven. Both models are simpler than the main fit's, so the numbers say how clearly the
   spectrum shows SO2, not how much sulfur there is. All 15 planets and the added TrES-4b, HAT-P-11b and LTT 9779b are done (`data/so2_significance/so2_significance.csv`).
 - Two checks follow (approved, not yet run on the final fits):
   - **Is H2S needed?** For every planet, the finished run's spectra are computed again without H2S, and we report how much worse the fit gets.
