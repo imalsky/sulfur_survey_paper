@@ -1090,7 +1090,7 @@ measured; the HAT-P-30b file has 10).
       (-2.00, -0.97, +0.9) but too small a rise of O/H (+0.21): along this planet's fit O/H climbs faster and faster as C/O falls, which a small step does not see. Both fits describe the spectrum equally well
       (ln Z 707.0 and 706.7, chi-square 112 and 111 for 91 bins), so the spectrum does not choose between the grids; the white light prefers ours by 4.8 in chi-square, and the Stagger node is 357 K too hot.
       The fit with our grid stays the quoted one, and the Kurucz column stays a scaled estimate.
-    - The prior's lower edge (C/O 0.025) cuts the Stagger fit: 30 % of it lies below C/O 0.05, against 1 % with our grid. So its C/O is an upper bound rather than a value, and the fall is at least the one given.
+    - The prior's lower edge (C/O 0.025) cuts the Stagger fit: 30 % of it lies below C/O 0.05, against 1 % with our grid. So its C/O depends on that edge, and the fall is at least the one given.
     - 57 % of the Stagger fit lies at T(100 bar) below 1450 K, where the chemistry's bottom is not deep enough, against 7 % with our grid. C/O and S/O are the same on both sides of that line (C/O 0.067 and
       0.062). O/H is not: above it, O/H rises only by a factor of 1.4.
     - **S/C hardly depends on the grid** [M, `results/sc_shifts.csv`], because C/O and S/O move together. The WASP-80b fit gives +0.09 dex (+0.26 error bars). By reweighting it moves by at most 0.4 error bars
@@ -2021,7 +2021,8 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   3000 effective samples is resumed from its checkpoint automatically, at most twice (decided); HAT-P-12b and WASP-107b are not covered, and a run that crashes or fails its end check
   is looked into first. There are no injection
   runs, no S/O classes and no separate pilots (decided by the maintainer).
-- Two checks follow the main runs (approved by the maintainer, not run). Neither needs NAS time.
+- Two checks follow the main runs (approved by the maintainer). So far they ran only on earlier fits: the first for SO2 on HAT-P-26b, the second on
+  HAT-P-26b and HD 189733b (`records/retrieval_method_checks/sulfur_gas/` and `second_retrieval/`). Neither needs NAS time.
   - **Is H2S needed?** Every planet, one rule. The run keeps the chemistry of every certified sample. The spectra of all of them are
     computed again without H2S, with nothing else changed, and the samples are reweighted with the new likelihood. The report
     gives the ln Bayes factor, how much the best chi-square worsens and how far O/H, C/O, S/O and Kzz move. The gas is left out of the spectrum
