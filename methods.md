@@ -531,8 +531,8 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
 **Single planets**
 
 - WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts.
-- HAT-P-1b: early readings of NIRSpec's bluer detector give deeper transits than late ones, as on WASP-107b and WASP-39b. The detectors
-  lose light at low charge, making depths 0.3-0.5 % too deep. We correct nothing. Corrected, S/C would drop by 0.27 dex, not settled.
+- NIRSpec loses light at low charge, making depths 0.3-0.6 % too deep. NIRCam depths are about 0.2 % too shallow. We correct nothing.
+  Corrected, HAT-P-1b's S/C would drop by 0.27 dex, not settled.
 - TOI-1130b was observed in three exposures: before, during and after the transit. An offset between them of up to about 30 ppm (60 ppm on NRS1) cannot be told from
   the transit depth. We fit no step (decided).
 - HAT-P-26 may have a companion star (Piskorz et al. 2015, unconfirmed), which would dilute the depths near 4 um. Like every paper on the planet, we do not correct for it.
