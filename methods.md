@@ -486,7 +486,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
   at every height. We quote two numbers for each planet (decided): one with the other gases in chemical equilibrium, as in those papers, and one with a free amount of each gas at one
   temperature. Where they differ, the answer depends on the chemistry assumed. On the published WASP-39b spectra our first number is higher than the papers' (6.1 against 4.8 sigma, 5.2
   against 2.7), so it is not to be compared with theirs directly. The [likely reasons](extensive_methods.md#reporting) are unproven. Both models are simpler than the main fit's, so the numbers say how clearly the
-  spectrum shows SO2, not how much sulfur there is. These fits are running on all 15 planets, and TrES-4b, listed separately.
+  spectrum shows SO2, not how much sulfur there is. The fits of all 15 planets, and of TrES-4b, listed separately, are done (`data/so2_significance/so2_significance.csv`).
 - Two checks follow the main runs (approved, not run yet):
   - **Is H2S needed?** For every planet, the finished run's spectra are computed again without H2S, and we report how much worse the fit gets.
   - **Does a simpler model agree?** WASP-39b, HAT-P-26b and HD 189733b are fitted again with another code (petitRADTRANS) and a model with one

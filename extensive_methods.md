@@ -2067,6 +2067,8 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
   a bad fit makes the sigma less trustworthy. So each sigma is given beside the best chi-square of both fits and the number of bins.
 - **Check on the published WASP-39b spectra: not passed.** With equilibrium gases we get 6.1 sigma on G395H (published 4.8) and 5.2 on PRISM (2.7), outside the limits set before. Likely causes, inferred: the G395H paper's stiffer model,
   and too strong H2S in the PRISM paper's. With free gases G395H gives 5.4 sigma (ln B 12.6); PRISM was not run.
+- **The free gases' upper limit.** Some posteriors run against 10^-0.5. Cutting the samples of both fits at a lower limit gives ln B for a narrower prior: with every heavy gas under 10 % it moves by less than 0.5 on
+  every planet but WASP-80b, which keeps too few samples there [M].
 - **When it runs.** The user timer `so2-significance` starts `run_survey.py` every 15 minutes. The fits begin once the retrievals of all 15 planets are finished and their end checks gave no warning.
   A retrieval counts only if its bins, errors and correlations are the ones its run files hold now, so changed errors hold everything until the new fit is in. It
   takes a planet again only if the spectrum, the run's settings, the table or the method changes. It uses the threads that are free under this account's cap.
