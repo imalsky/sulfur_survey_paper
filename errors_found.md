@@ -45,6 +45,7 @@ items by number.
 | 35 | Feinstein et al. 2023 (WASP-39b NIRISS SOSS, supreme-SPOON box spectrum) | The extraction box follows a reference trace said to match the measured one "to within a pixel"; it is up to 1.6 pixels off in the red | Order 1 depths about 10 ppm in the mean and 38 ppm past 2.07 um | No. The paper's atmosphere results use another reduction. |
 | 36 | Powell et al. 2024 (WASP-39b MIRI LRS), all three reductions | The background subtracted under the trace is about 1 % lower than the signal there in blank exposures, and that light does not dim in transit | Depths too small: about 40 ppm at 5-6 um to 260 +- 60 ppm at 9-10 um (Eureka!, SPARTA); 140 to 250 ppm past 8 um (Tiberius) | Not for the SO2 detection, as far as checked: the correction does not weaken it. I don't know whether the SO2 amount changes, since the atmosphere fits have not been redone. |
 | 37 | CRDS NIRISS SOSS wavelength maps (`jwst_niriss_wavemap` 0022 and 0020), in use since July 2022 | The shape of the order 1 solution is wrong at the red end | Labels 0.5-0.9 nm too blue at 2.15-2.30 um and 1.2-1.5 nm at 2.30-2.60 um; under 0.4 nm below 2.1 um | No at the resolution tested: no point moves by as much as one error bar. I don't know for higher-resolution tables. |
+| 38 | Alderson et al. 2023 (WASP-39b NIRSpec G395H, Extended Data Table 3), journal and arXiv versions | The ln B of H2O and CO2 are in each other's rows [I]; ln B and sigma do not match in either row | ln B 402.6 and 229.0 | No, if it is the ln B column that is wrong, as inferred: the sigmas in the text and abstract (CO2 28.5, H2O 21.5) then stand. The SO2 row (4.8 sigma) is consistent. |
 
 ## 1. Published WASP-15b spectrum: cosmic rays left in the baseline after the transit
 
@@ -690,3 +691,14 @@ development branch since 1.4 [I, as the search read the commits; not re-read].
 - **At R = 100:** the largest change in any order 1 bin of six visits is 0.89 of its error, and the mean change past
   2.14 um is under 7 ppm.
 - **Limits:** no line list of a second standard star redward of 2.2 um yet, and nothing measured past 2.57 um.
+
+## 38. Alderson et al. 2023, WASP-39b G395H: two Bayes factors swapped in Extended Data Table 3
+
+- **Who:** Alderson et al. 2023 (Nature 614, 664), Extended Data Table 3, column "Bayesian Gas Removal". The journal's table and the only
+  arXiv version (2211.10488v1) print the same numbers.
+- **What:** the table gives H2O ln B 402.6 and 21.5 sigma, and CO2 ln B 229.0 and 28.5 sigma: the larger Bayes factor has the smaller sigma.
+- **Evidence [M, `records/retrieval_method_checks/so2_literature/alderson_table3.py`]:** the usual conversion (Sellke et al. 2001; Trotta 2008) turns 402.6 into
+  28.5 sigma and 229.0 into 21.5, each the value printed in the other row. It returns the SO2 row as printed (9.7, 4.8 sigma).
+- **Which column is wrong [I]:** the ln B one. In the paper's released best models (Zenodo 7185300) taking out CO2 raises chi-square by 871 and taking out H2O by
+  602, with a constant depth free, so CO2 has the larger Bayes factor. The paper's Gaussian test ranks them the same way (26.9 and 16.5 sigma).
+- **Does it change a result?** No, if the ln B column is the wrong one, as inferred: the sigmas in the text and abstract then stand. Only a reader who takes ln B from the table gets the two gases the wrong way round.
