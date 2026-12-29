@@ -256,7 +256,7 @@
 ### Extension of the sample, fixed before its fits
 
 Set on 26 Dec 2026, after the first fits of the 15 planets were seen and before any fit of an added planet. The aim is to test their mean
-S/C (in those first fits 4.6 [3.1, 6.6] x solar for the ten above 0.2 MJ, 0.62 [0.32, 1.14] for the five below) on planets that did not suggest it. The published H2S
+S/C on planets that did not suggest it. The published H2S
 and metallicity values of the added planets were known when the list was made, so it is not blind to them. It is inclusive instead: every
 planet that meets the rules is added, and none is dropped after its fit. A paper that appears later starts a new list.
 
@@ -1412,14 +1412,14 @@ The entries below are changes that were tested or proposed. Each says whether it
   - Caveat: the composition depends on this. Over the 30 best saved models (not a posterior) O/H goes from 13 to 86 x solar and S/O from 0.60 to 0.19 x solar when NIRISS is left out [M].
   - Record: `records/retrieval_method_checks/wasp107b_niriss/`.
 - **Noise shared between wavelength bins.** On HD 189733b the slope error with the shared part is 35 (F322W2) and 47
-  ppm/um (F444W), against 12 and 18 quoted [M], the slow-drift part uncertain by about 2 [E]. The finished posterior reweighted to that error matrix moves C/O by
+  ppm/um (F444W), against 12 and 18 quoted [M], the slow-drift part uncertain by about 2 [E]. The earlier fit's posterior reweighted to that error matrix moves C/O by
   +0.7, O/H by -0.2, S/H by -0.7 and S/O by -0.6 of its sigma and widens them by 1.2 to 1.4. That matrix added a drift and a 20 ppm term of our own.
   - Decided for the new fits: the published matrix (Holmberg & Madhusudhan 2023, section 6.3), one rule for every planet and detector. Bins i and j get C_ij = R_ij s_i s_j, with s the quoted errors and R the correlation of the
     light-curve residuals, smoothed as a + b exp(-|i-j|/L) with 1 on the diagonal. There is no matrix between detectors, orders or visits. Errors added to the fit's go on the diagonal only, except the two that all bins of a MIRI visit share
     ("Errors added to the fit's"). `shared_noise.py`
     measures R, run by hand on each visit once its comparison is done, and the spec builder writes the whole case's matrix beside its spectra. On MIRI the residuals are those left after the Gaussian process; the process's noise stays in each bin's own error and is hardly shared
     between bins. In a test on known answers the error over the quoted error falls from 1.19 to 1.08 on the ten planets
-    with NIRCam or SOSS and stays 0.99 on NIRSpec. It moves the finished fits by at most 0.45 sigma (WASP-80b S/O). The earlier runs lack it.
+    with NIRCam or SOSS and stays 0.99 on NIRSpec. It moves the earlier fits by at most 0.45 sigma (WASP-80b S/O). The earlier runs lack it.
     On the spectra of the full rerun, the part shared at any distance is 0.03-0.16 on NIRCam and at most 0.03 elsewhere; neighbouring bins share up to 0.30 more on NIRCam. The matrix makes a
     detector's slope error 1.01-1.56 times as large on NIRCam, 1.27-1.34 on SOSS order 1, 1.01-1.06 on NIRSpec and 1.02-1.04 on MIRI [M]. It is in the run file of every planet.
   - Record: `records/retrieval_method_checks/shared_noise/`.
@@ -1464,10 +1464,10 @@ The entries below are changes that were tested or proposed. Each says whether it
   on WASP-107b (groups 1-10 against 11-20) and 101 +- 18 ppm (0.7 %) on HAT-P-1b; all groups together lie halfway on WASP-107b. NRS2 has no mean difference on either planet, but a tilt [M]. The cause is not proven [I], no paper found
   corrects it, and the one independent test that can tell favours the full ramp. No other planet is tested, nor G395M.
   - A constant shift goes into the detector's free offset. If the effect held as measured and half of it were corrected, S/O on HAT-P-1b would move by -0.63 sigma and O/H by +0.39. The six other planets checked move
-    by at most 0.46 sigma [M]. Stated as a caveat for HAT-P-1b.
+    by at most 0.46 sigma [M, earlier fits]. Stated as a caveat for HAT-P-1b.
   - Record: `records/reduction_checks/unexplained_features/nirspec_ramp/`.
 - **NIRCam F322W2: jumps where the amplifiers meet.** At 2.893 um a jump is seen on WASP-39b and WASP-107b, not on HD 189733b and HD 209458b, and unclear on GJ 3470b. WASP-80b's comes from its low bins at 2.45-2.58 um: without them it is +2 +- 28 ppm (`records/reduction_checks/unexplained_features/nircam_blue/`). At 3.391 um only WASP-107b has a clear one [M]. The
-  cause is not known. Proposed: a caveat for these planets, with no mask and no jump term. Taking the jump out moves GJ 3470b by at most 0.51 sigma (S/O) [M]. A noise step
+  cause is not known. Proposed: a caveat for these planets, with no mask and no jump term. Taking the jump out moves GJ 3470b by at most 0.51 sigma (S/O) [M, earlier fit]. A noise step
   per amplifier on every raw reading, tried on WASP-107b, moves the 2.893 um jump by -2 +- 6 ppm, so the noise steps stay as they are [M]. Record: `records/reduction_checks/mode_and_detector_agreement/`.
 - **Free or drifting limb darkening.** Uniform rules were tested on WASP-80b and WASP-107b against limits set beforehand,
   and none passed. The fixed values are probably slightly off for cool hosts: 0.2-0.45 sigma in C/O and O/H [E]. Record:
@@ -1770,7 +1770,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - WASP-107b: Dyrek et al. 2024 prefer every silicate cloud they tried over a parametrised cloud: SiO alone at 7.8 sigma, MgSiO3 at 6.6, SiO2 at 5.1
     (their SI Table 3; `records/planet_papers/pdf/`). So the silicate is detected and the mineral is not.
   - Against it: on HD 209458b, Chubb et al. 2026 prefer Mg2SiO4 over MgSiO3 alone by 18.7 in ln Z once NIRCam and HST data join MIRI (1.4 on MIRI alone).
-  - What the choice does, on 400 saved models per planet at fixed chemistry, temperature and power-law cloud. Shifts are in sigma, from Mg2SiO4 to MgSiO3; a positive
+  - What the choice does, on 400 saved models per planet of the earlier fits, at fixed chemistry, temperature and power-law cloud. Shifts are in sigma, from Mg2SiO4 to MgSiO3; a positive
     ln B favours MgSiO3 [M, `records/retrieval_method_checks/cloud_mineral/`]:
 
     | Planet | ln B | Best chi-square, MgSiO3 / Mg2SiO4 (bins) | O/H | C/O | S/O | Kzz | Tirr |
@@ -1785,7 +1785,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     WASP-107b's saved models are not a settled posterior.
   - The priors on the cloud's amount and grain size follow Dubey et al. 2026 and Mullens et al. 2024.
 - Cloud freedom moves S/O. On WASP-39b, changing only the cloud law from a deck to the power law moved S/O from
-  0.17 to 2.70 x solar [M].
+  0.17 to 2.70 x solar [M, earlier fits].
 
 ### Sampler and warm starts
 
@@ -1853,12 +1853,9 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - No JWST population study fits one either (Dubey et al. 2026; Ahrer et al. 2026) [M].
 - A sensitivity test stands beside the spot-free fit: each posterior is reweighted to the spots and faculae typical of the
   host's spectral type, with the cloud free and no new fit (table in `records/retrieval_method_checks/reweighting/results/`).
-  - S/O moves by at most 0.1 sigma on nine of the thirteen planets tested and by +0.16 on GJ 3470b. C/O and O/H move by up
-    to 0.3 on the hosts below 6200 K [M].
-  - On the exposed planets S/O moves by at most 0.3 sigma (HD 189733b with its paper's covers), 0.22 (WASP-39b) and 0.1
-    (HAT-P-12b), but C/O by up to 0.9 on HAT-P-12b and 0.7 on HD 189733b. On
-    WASP-80b S/O does not move and C/O moves by 0.36. These are from earlier or unfinished runs. On the finished fits typical spots move S/O by +0.33 on WASP-80b, -0.31 on WASP-39b, -0.16 on HD 189733b and 0.00 on
-    HAT-P-12b, and C/O by +1.25, +0.04, +0.71 and +0.73 (next entry).
+  - Ten giants, final fits [M, `spots_sc.txt` in that folder]. Typical spots move S/O by at most 0.1 sigma on seven of them, and by -0.16 on HD 189733b, -0.31 on WASP-39b and +0.33 on WASP-80b.
+    They move C/O by at most 0.04 on seven, and by +0.71 on HD 189733b, +0.73 on HAT-P-12b and +1.25 on WASP-80b. With the covers of its own paper, HD 189733b moves by -0.87 in C/O and -0.52 in S/O.
+  - The small planets, earlier fits [M]: S/O moves by +0.16 on GJ 3470b and by at most 0.1 on HAT-P-26b, TOI-1130b and WASP-166b, C/O and O/H by up to 0.3.
   - It was not made for WASP-107b: too few rows of its stopped run fit the corrected spectra, and it was not repeated on the final fit. HD 189733b's was made with new
     samples, since its saved rows do not reach the spotted solution.
   - S/C, on the ten finished giant fits (six with new cold solves) [M, `records/retrieval_method_checks/reweighting/results/spots_sc.txt`]. Typical spots lower it on HD 189733b by 0.22 +- 0.04 dex
@@ -1956,12 +1953,12 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - The scripts, logs and results are in `records/retrieval_method_checks/`: `grid/` (model top and bottom, C/O
   bound), `starts/`, `spots/`, `opacity/` (absorber screen, H-, Mie), `sampler/` (resolution ladders, error pass,
   priors, the HD 189733b run) and `model/` (host UV, S/O contrast, the GPU end-to-end check).
-- **HD 189733b interim retrieval** [M].
-  - S/H is 35.2 [23.4, 55.4] x solar.
-  - S/O follows Tirr (correlation 0.80): it is 5.4 x in the coolest quarter of Tirr and 13 x in the hottest.
-  - The sulfur signal is mainly H2S. Leaving H2S out changes the depth by 175 ppm (5.7 sigma) at 3.78 um, and
+- **HD 189733b: sulfur and temperature** [M].
+  - Final fit: S/H is 11.4 [5.0, 25.2] x solar.
+  - Final fit: S/O follows Tirr (correlation of ln S/O 0.66): its median is 1.3 x solar in the coolest quarter of Tirr and 5.5 x in the hottest.
+  - From the earlier fit: the sulfur signal is mainly H2S. Leaving H2S out changes the depth by 175 ppm (5.7 sigma) at 3.78 um, and
     leaving SO2 out changes it by 52 ppm (2.0 sigma).
-- **Host UV** [M, `model/uv_sensitivity/`].
+- **Host UV** [M, `model/uv_sensitivity/`], all on earlier fits.
   - 200 weighted posterior rows of HD 189733b were solved cold with the UV file of Moses et al. 2011, and 197
     certified.
   - Reweighting (n_eff 112) moved `s_o` by -0.01 sigma, the log metallicity (`lnZ`) by -0.06, lnKzz by +0.12,
@@ -2134,7 +2131,7 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
 - The UV cross sections are for room temperature in every layer (decided; reason under "Chemistry, radiative transfer, temperature").
   - The hot tables are worse for SO2 and doubtful for NH3 (the ExoMol 2020 paper lists its "562 K" data at 289 and 296 K). For CO2, H2O, SH, H2S, COS and
     CS2 they are better than the room ones for hot layers: CO2 absorbs 100 times or more as much above 195 nm at 600 K. So this is a known error, not only a noise term.
-  - Effect of all eight hot tables at each layer's temperature, in posterior sigma [M, with errors; HD 209458b and HAT-P-12b from unfinished runs]:
+  - Effect of all eight hot tables at each layer's temperature, in posterior sigma [M, with errors; all from earlier fits, HD 209458b and HAT-P-12b from unfinished runs]:
 
     | Planet | O/H | C/O | S/O | Kzz |
     |---|---|---|---|---|
@@ -2193,7 +2190,7 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
   its tilts are at most 13 ppm across 0.1 um [M].
 - The mass is sampled, with a normal prior at the most precise published value and its error (decided). A mass 1 sigma
   higher in the radiative transfer, with the chemistry held, moves the model's CO2 band by 131 ppm (3.9 sigma) and SO2 by
-  15 ppm (0.5 sigma) on WASP-39b [M]. On five finished runs, cutting the posterior to the published mass moves S/O by at most 0.14 sigma (`records/retrieval_method_checks/reweighting/results/mass_corner.txt`); it was not done on WASP-39b's final run.
+  15 ppm (0.5 sigma) on WASP-39b [M]. On five earlier fits, cutting the posterior to the published mass moves S/O by at most 0.14 sigma (`records/retrieval_method_checks/reweighting/results/mass_corner.txt`); it was not done on WASP-39b's final run.
   - What published retrievals do: of 43 JWST papers with a free retrieval, 22 fix the mass in every code (10
     say so; for 12 it is implied by a prior table with no mass or gravity), 14 sample the mass or gravity in
     at least one code, and 7 do not say [M, `records/retrieval_method_checks/mass_treatment/`:
@@ -2215,9 +2212,9 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
   - The fit mass against other sources: the Archive composite differs by 4.1 of our sigma for HAT-P-30b, 3.1
     for HD 209458b and 2.7 for WASP-15b, and by at most 1.1 when both errors are combined [M,
     `mass_sources.csv`].
-- S/O may be only a limit for the three planets above 1500 K: HAT-P-30b, NGTS-2b and WASP-15b. In the corrected posteriors it
-  is a limit on WASP-15b (below 3.5 x solar, 95 %) and WASP-166b (below 0.29), and unconstrained on TOI-1130b, GJ 3470b, HAT-P-30b and
-  NGTS-2b [M].
+- S/O may be only a limit for the three planets above 1500 K: HAT-P-30b, NGTS-2b and WASP-15b. In the final fits it
+  reaches the low end of its prior ("Reporting") on seven planets. 95 % of it lies below 0.39 x solar on WASP-166b, 3.2 on HD 209458b, 3.7 on WASP-15b, 3.8 on WASP-96b, 24 on TOI-1130b and 28 on NGTS-2b.
+  On HAT-P-30b it reaches both ends [M].
 - Kzz is one constant, for every height and every species. Circulation models give a Kzz that rises with height (as P^-0.5 for HD 209458b;
   Parmentier et al. 2013) and with temperature, and that differs by species (Komacek et al. 2019; "Literature across planets"). A profile that
   varies with pressure is not tested.
@@ -2819,4 +2816,4 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
   The cases' own baseline C/O is 0.00295/0.00537, so the C/O prior's edges are 0.02502-1.20076, not
   0.025-1.200 (0.06 %), and their rounded S/H and O/H put the solar S/O at 0.998263 of Lodders' ratio
   (0.17 %, the same for every planet) [M, the built specs].
-  WASP-39b interim 1 sigma half-widths: S/O 0.20, O/H 0.10, C/O 0.12 dex [I].
+  WASP-39b 1 sigma half-widths in the final fit: S/O 0.19, O/H 0.09, C/O 0.10 dex [M].

@@ -8,7 +8,7 @@ main result is the sulfur-to-carbon ratio (S/C). The sulfur-to-oxygen ratio (S/O
   Its limits: it is an average over the ten planets above 0.2 Jupiter masses, not a claim about each; that group was chosen after seeing the results; and it
   depends on the photochemistry. Detail: [Reporting](extensive_methods.md#reporting).
 - This page gives the main choices and their reasons. Everything smaller is in [`extensive_methods.md`](extensive_methods.md).
-- **The spectra and the fits are new; most results quoted here are from the earlier fits.** Every visit was reduced again in December 2026. All 15 new fits have finished and passed their end checks, three of them with a later MIRI error.
+- **The spectra and the fits are new.** Every visit was reduced again in December 2026, and all 15 final fits passed their end checks. Some test results still come from earlier fits, and say so.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
@@ -238,7 +238,7 @@ Data: NIRCam F322W2 and F444W, MIRI.
 2. **MIRI sky.** The correction is small (up to about 26 ppm) and has the opposite sign to the other planets.
 3. **MIRI first reading.** Dropping it, as on every MIRI planet, makes this planet's errors 16% larger. The cost is 4% or less on the others.
 4. **Overlap.** We dropped the F444W bin at 3.91 um in favour of F322W2.
-5. **Mineral cloud.** We use enstatite, as on the other MIRI planets. One paper prefers forsterite here. The choice moves C/O and S/O by about half an error bar.
+5. **Mineral cloud.** We use enstatite, as on the other MIRI planets. One paper prefers forsterite here. The choice moves C/O and S/O by about half an error bar (earlier fit).
 6. **Accepted difference, F322W2.** Our errors are smaller than the published ones. Removing the row noise explains part of it.
 7. **Accepted difference, F444W, cause unknown.** Our errors are much smaller than the published ones, and part of the gap is not explained.
 
@@ -262,7 +262,7 @@ Data: NIRCam F322W2 and F444W.
 4. **Overlap.** We dropped the F322W2 bin at 3.90 um in favour of F444W.
 5. **Accepted difference, F322W2.** Our spectrum slopes against the published one, which comes from a different pipeline (SPARTA). It agrees with a second published reduction (Fu et al. 2024).
 
-Left alone: starspots the planet does not cross. They could move C/O by -0.4 to +0.7 error bars, and typical spots would lower S/C by 0.22 dex (0.6 error bars). The borrowed ultraviolet spectrum is also about three to five times fainter below 200 nm than the one published models used. That one is borrowed too.
+Left alone: starspots the planet does not cross. On the final fit they could move C/O by -0.9 to +0.7 error bars, and typical spots would lower S/C by 0.22 dex (0.6 error bars). The borrowed ultraviolet spectrum is also about three to five times fainter below 200 nm than the one published models used. That one is borrowed too.
 
 ### HAT-P-12b
 
@@ -276,7 +276,7 @@ Data: NIRISS, NIRSpec G395M, MIRI.
 6. **Accepted difference, MIRI.** Our depths are about 250 ppm larger than both published spectra, mostly from the settling curve and the sky correction. We pass against one of the two (TEATRO) and fail against the other (CASCADe). Our copy of the CASCADe spectrum also sits on slightly wrong wavelengths, which affects this comparison only. The published recipe is not public, so what its authors did is inferred.
 7. **Longer retrieval.** The run gets a 72-hour limit instead of 24.
 
-Left alone: starspots the planet does not cross. They could move C/O by up to 0.9 error bars, but S/O by only 0.1. These numbers come from an unfinished run. On the finished fit, typical spots would raise C/O by 0.7 error bars and lower S/C by 0.08 dex (0.2 error bars).
+Left alone: starspots the planet does not cross. On the final fit, typical ones would raise C/O by 0.7 error bars, leave S/O unchanged and lower S/C by 0.08 dex (0.2 error bars).
 
 ### WASP-15b
 
@@ -355,7 +355,7 @@ Data: NIRSpec G395H.
 
 1. **Accepted difference, cause unknown.** Our redder-detector spectrum slopes by about 70 ppm from end to end against the published one. It agrees with the same paper's second reduction (Tswift).
 
-Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings. If half of this effect were real and corrected, S/O would drop by about 0.6 error bars.
+Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings. If half of this effect were real and corrected, S/O would drop by about 0.6 error bars (earlier fit).
 
 ### WASP-80b
 
@@ -408,7 +408,7 @@ Data: NIRCam F322W2 and F444W. In the sample because of its SO2, although it bre
 4. **Accepted difference, F444W.** Our spectrum slopes against the published one because the paper used different limb darkening.
 5. **Limb darkening.** Only one other set of stellar models covers this star. It would lower O/H and C/O by about 0.6 and 0.7 error bars, but the light curves fit it worse than ours.
 
-Left alone: the paper masks rows with a background star, but those rows are outside our strip. The borrowed ultraviolet spectrum has a likely artefact, worth about 0.2 error bars in S/O. It is unclear whether the NIRCam jump at 2.89 um is present here. Removing it would move S/O by up to about 0.5 error bars. A second transit with NIRSpec exists but is not published, so we do not use it.
+Left alone: the paper masks rows with a background star, but those rows are outside our strip. The borrowed ultraviolet spectrum has a likely artefact, worth about 0.2 error bars in S/O. It is unclear whether the NIRCam jump at 2.89 um is present here. Removing it would move S/O by up to about 0.5 error bars. Both numbers are from the earlier fit. A second transit with NIRSpec exists but is not published, so we do not use it.
 
 Numbers, sources and tests behind each item: [Notes on single visits](extensive_methods.md#notes-on-single-visits) and [Accepting a spectrum](extensive_methods.md#accepting-a-spectrum).
 
@@ -442,7 +442,7 @@ allowed before seeing the data). "x solar" means relative to the Sun.
 | Planet mass | Normal, at the most precise published value and its error | It sets the gravity |
 
 **Why enstatite.** One mineral for all five planets avoids a choice planet by planet, and no paper on them pins the mineral down. Theory expects enstatite in silicate
-clouds whatever the star's magnesium-to-silicon ratio (Calamari et al. 2024). With forsterite (Mg2SiO4) instead, the abundances move by 0.05 sigma or less on
+clouds whatever the star's magnesium-to-silicon ratio (Calamari et al. 2024). With forsterite (Mg2SiO4) instead, in the earlier fits, the abundances move by 0.05 sigma or less on
 WASP-39b, HAT-P-12b and WASP-80b. HD 209458b fits better with enstatite, and the choice moves its C/O and S/O by about half a sigma. Chubb et al. 2026 prefer
 forsterite over enstatite alone for that planet once NIRCam and Hubble data join MIRI. On WASP-107b it fits MIRI better than the other silicates.
 
@@ -458,7 +458,7 @@ Detail: [Atmospheric model and retrieval](extensive_methods.md#atmospheric-model
 
 Ultraviolet light drives the sulfur chemistry, but only three of our hosts have a spectrum in the MUSCLES survey: HAT-P-26, HAT-P-12 and LTT 9779, which use their own. Every other host uses the
 MUSCLES star nearest in temperature, scaled to the host. Using another star's UV moves S/O by at most 0.2 sigma on eleven planets and 0.3 on WASP-39b.
-Lowering the UV by a factor of 1.5 to 10 moves WASP-39b's S/O by -0.85 sigma and fits worse (ln B -1.9). Both WASP-39b numbers are from an older run.
+Lowering the UV by a factor of 1.5 to 10 moves WASP-39b's S/O by -0.85 sigma and fits worse (ln B -1.9). These numbers are from earlier fits.
 Detail: [Stellar UV](extensive_methods.md#stellar-uv).
 
 ## Starspots
@@ -467,8 +467,7 @@ Detail: [Stellar UV](extensive_methods.md#stellar-uv).
 - Typical spots move S/O by at most about 0.3 sigma. They lower S/C by up to 0.6 sigma (HD 189733b; WASP-80b 0.5) and raise C/O by up to 1.25 (WASP-80b).
 - No paper on the 13 planets that pass the cuts prefers spots, but 8 never tested for them.
 - **WASP-107b may need a spot term.** Its NIRISS paper prefers spots at 5.2 sigma, and finds about 40 times too much water without them
-  (Krishnamurthy et al. 2026). We leave that spectrum out, but the same star
-  is behind the others, so the caveat stays.
+  (Krishnamurthy et al. 2026). We leave that spectrum out, but the star is the same.
 
 Detail: [Starspots](extensive_methods.md#starspots).
 
@@ -478,7 +477,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
 - Kzz and S/O are reported beside the share of the prior that the chemistry could not solve. That share is largest at low Kzz, so a lack of
   low-Kzz results is not read as a measurement.
 - A fit with MIRI also gives S/O from the samples where the mineral cloud is negligible, if there are any.
-- Planned: an error on S/C, S/O and C/O for each planet from the uncertain laboratory reaction rates. A test on WASP-39b is running; the other planets are not started.
+- Planned: an error on S/C, S/O and C/O for each planet from the uncertain laboratory reaction rates. WASP-39b's is running; the others are not started.
 - There are no S/O classes, no separate pilots and no injection runs with the full chemistry (decided). One small injection test with equilibrium
   gases checks what fitting one edge to a planet with two does to carbon and sulfur.
 - **How sure is the SO2?** Each planet gets the number that the WASP-39b papers give (Rustamkulov et al. 2023, 2.7 sigma; Alderson et al. 2023, 4.8 sigma; both quoted by
@@ -486,7 +485,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
   at every height. We quote two numbers for each planet (decided): one with the other gases in chemical equilibrium, as in those papers, and one with a free amount of each gas at one
   temperature. Where they differ, the answer depends on the chemistry assumed. On the published WASP-39b spectra our first number is higher than the papers' (6.1 against 4.8 sigma, 5.2
   against 2.7), so it is not to be compared with theirs directly. The [likely reasons](extensive_methods.md#reporting) are unproven. Both models are simpler than the main fit's, so the numbers say how clearly the
-  spectrum shows SO2, not how much sulfur there is. The fits of all 15 planets, and of TrES-4b, listed separately, are done (`data/so2_significance/so2_significance.csv`).
+  spectrum shows SO2, not how much sulfur there is. All 15 planets and TrES-4b are done (`data/so2_significance/so2_significance.csv`).
 - Two checks follow (approved, not yet run on the final fits):
   - **Is H2S needed?** For every planet, the finished run's spectra are computed again without H2S, and we report how much worse the fit gets.
   - **Does a simpler model agree?** WASP-39b, HAT-P-26b and HD 189733b are fitted again with another code (petitRADTRANS) and a model with one
@@ -504,17 +503,17 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
   difference, and the bias does not simply follow it: HD 209458b has a small one, yet its C/O is 0.12 from one column and 0.39 from two limbs (Maguire et al. 2026).
 - **Levels between instruments.** Two JWST instruments, or two detectors of one, can differ by up to about 1 % of the depth, and MIRI mostly sits low. On MIRI most of it is known: two effects of the counts,
   which are in the errors, and our way of adding up the light, which reads MIRI's shortest wavelengths about 0.3 % too shallow. The last is not corrected: it moves no result by more than its error.
-  A free offset for each instrument takes a constant step up. On HD 209458b and WASP-107b the MIRI offset trades against the mineral cloud: with it held at zero, HD 209458b's cloud is about 5 to 8 times thinner.
+  A free offset for each instrument takes a constant step up. On HD 209458b and WASP-107b the MIRI offset trades against the mineral cloud: with it held at zero, HD 209458b's cloud is about 5 to 8 times thinner (earlier fit).
 - **Kzz is one number** for every height and gas. Circulation models give a Kzz that changes with height, temperature and gas.
-- **UV cross sections ignore temperature.** Hot tables would move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets. The shifts on WASP-39b,
-  WASP-107b and HAT-P-1b are not known without a fit that uses them.
+- **UV cross sections ignore temperature.** Hot tables would move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets (earlier fits). WASP-39b,
+  WASP-107b and HAT-P-1b need a new fit to tell.
 - **The network has few reactions that destroy HSO**, a minor sulfur gas: adding the missing ones raises SO2 by about 12 % in a model of WASP-39b. On 24 to 48 draws of each
   finished fit, reweighted, it moves S/O, S/C and S/H by at most about a third of a sigma (WASP-166b: S/O by -0.13 +- 0.05 dex), and WASP-39b's S/O by 0.01 +- 0.03 dex.
 - **UV from similar stars** ignores stellar activity. WASP-107 is active.
 - **C/O above 1 is for the gas only**, since the model has no graphite. We report such a result as carbon-rich, never as a value (decided). Near C/O 1.2 about a quarter of
   the prior samples do not solve, so the prior is thinner there [M].
 - **Missing or poor opacities:** HSO, C6H6 and C2H6 have none, and the CS2 table lacks hot bands, so a CS2 abundance is less certain than the others.
-- **Cloud freedom moves S/O:** on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar [M].
+- **Cloud freedom moves S/O:** on WASP-39b the cloud law alone moved it from 0.17 to 2.70 x solar (earlier fits) [M].
 - **Tint is not a measurement of interior heat.** With a cold deep atmosphere and strong mixing the 100 bar bottom of the chemistry is wrong, by 60-150 ppm in the
   case tested. Each result states how much of it lies in that cold region.
 - **The mass is sampled** (decided), while most published retrievals fix it. A mass 1 sigma higher moves WASP-39b's CO2 band by 131 ppm (3.9 sigma) with the chemistry held.
@@ -522,16 +521,17 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
 
 **The sample and what it can show**
 
-- Models put the cool edge of SO2 near 600 K (Crossfield et al. 2025), and our floor is 700 K, so we do not test where it disappears with temperature. On the warm side SO2 needs
+- Models put the cool edge of SO2 near 600 K (Crossfield et al. 2025), and our floor is 700 K, so we do not test that edge. On the warm side SO2 needs
   about 7 x solar metallicity at 800-1000 K and about 21 x at 1650 K [E].
-- S/O is only a limit on WASP-15b and WASP-166b, and unconstrained on TOI-1130b, GJ 3470b, HAT-P-30b and NGTS-2b.
+- In the final fits S/O reaches the low end of its prior on seven planets (on HAT-P-30b both ends). 95 % lies below 0.39 x solar on WASP-166b, 3.2 on HD 209458b, 3.7 on WASP-15b, 3.8 on WASP-96b,
+  24 on TOI-1130b and 28 on NGTS-2b.
 - Ratios are relative to the Sun (Lodders 2020), not to the host star. Host sulfur is measured for about 9 of the 15 hosts checked, and the sources disagree by more than our S/O error.
 
 **Single planets**
 
 - WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts.
-- HAT-P-1b: the first readings of NIRSpec's bluer detector give deeper transits than the last ones, there and on WASP-107b, the two planets tested. We keep all readings and correct nothing. If
-  half of the effect were real and corrected, HAT-P-1b's S/O would drop by about 0.6 sigma [M].
+- HAT-P-1b: the first readings of NIRSpec's bluer detector give deeper transits than the last ones, there and on WASP-107b (the two tested). We correct nothing. If
+  half of the effect were real and corrected, HAT-P-1b's S/O would drop by about 0.6 sigma (earlier fit) [M].
 - TOI-1130b was observed in three exposures: before, during and after the transit. An offset between them of up to about 30 ppm (60 ppm on NRS1) cannot be told from
   the transit depth. We fit no step (decided).
 - HAT-P-26 may have a companion star (Piskorz et al. 2015, unconfirmed), which would dilute the depths near 4 um. Like every paper on the planet, we do not correct for it.
