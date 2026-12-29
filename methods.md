@@ -276,7 +276,7 @@ Data: NIRISS, NIRSpec G395M, MIRI.
 6. **Accepted difference, MIRI.** Our depths are about 250 ppm larger than both published spectra, mostly from the settling curve and the sky correction. We pass against one of the two (TEATRO) and fail against the other (CASCADe). Our copy of the CASCADe spectrum also sits on slightly wrong wavelengths, which affects this comparison only. The published recipe is not public, so what its authors did is inferred.
 7. **Longer retrieval.** The run gets a 72-hour limit instead of 24.
 
-Left alone: starspots the planet does not cross. They could move C/O by up to 0.9 error bars, but S/O by only 0.1. These numbers come from an unfinished run.
+Left alone: starspots the planet does not cross. They could move C/O by up to 0.9 error bars, but S/O by only 0.1. These numbers come from an unfinished run. On the finished fit, typical spots would raise C/O by 0.7 error bars and lower S/C by 0.08 dex (0.2 error bars).
 
 ### WASP-15b
 

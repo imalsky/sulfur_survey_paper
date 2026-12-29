@@ -1,15 +1,15 @@
 Starspots and S/C on the ten finished giant fits. S/C is x solar, sd is the spot-free posterior's own.
 Covers: Rackham et al. 2019 Table 4 (typical, plus1 = +1 sigma, each also with faculae); published = the planet's own paper; prior = half-normal at the +1 sigma cover, one cover a visit, 40 draws averaged.
-HD 189733b, HD 209458b, WASP-39b, WASP-80b, WASP-96b, HAT-P-12b: 1584 new cold solves a planet, exact likelihood weights; a case needs 50 effective rows. +- is a paired bootstrap error.
+HD 189733b, HD 209458b, WASP-39b, WASP-80b, WASP-96b, HAT-P-12b: 1584 new cold solves a planet, exact likelihood weights; a case needs 50 effective rows. WASP-80b and HAT-P-12b got 1584 more for typical spots and the prior, and the sets are joined by effective rows. +- is a paired bootstrap error.
 The other four: the fit's own rows weighed again by an emulated ln likelihood ratio; "exact" repeats it on cold solves without the emulator.
 
 hd189733b: 1335 new rows; no spots S/C 7.04 on 208 rows, the finished fit 7.36 (-0.020 dex), sd 0.35 and 0.37 dex
-   typical       exact rows  224, ln evidence +1.0; S/C -0.218 +- 0.044 dex; in sd: S/C -0.62, S/O -0.16, S/H +0.12, C/O +0.71
-   plus1         exact rows   29, ln evidence -5.5; S/C -0.869 +- 0.083 dex; in sd: S/C -2.45, S/O -1.02, S/H +0.99, C/O +1.84  NOT MEASURED
-   faculae       exact rows   38, ln evidence -17.4; S/C -0.503 +- 0.074 dex; in sd: S/C -1.42, S/O -0.15, S/H +0.70, C/O +1.88  NOT MEASURED
-   faculae_plus1 exact rows    4, ln evidence -70.5; S/C -0.601 +- 0.845 dex; in sd: S/C -1.70, S/O -0.09, S/H +0.64, C/O +2.32  NOT MEASURED
-   published     exact rows   97, ln evidence -0.8; S/C +0.045 +- 0.041 dex; in sd: S/C +0.13, S/O -0.52, S/H -0.39, C/O -0.87
-   prior         exact rows  389, ln evidence -0.3; S/C -0.217 +- 0.029 dex; in sd: S/C -0.61, S/O -0.23, S/H -0.05, C/O +0.67
+   typical       exact rows  224, largest 4%, ln evidence +1.0; S/C -0.218 +- 0.044 dex; in sd: S/C -0.62, S/O -0.16, S/H +0.12, C/O +0.71
+   plus1         exact rows   29, largest 10%, ln evidence -5.5; S/C -0.869 +- 0.083 dex; in sd: S/C -2.45, S/O -1.02, S/H +0.99, C/O +1.84  NOT MEASURED
+   faculae       exact rows   38, largest 10%, ln evidence -17.4; S/C -0.503 +- 0.074 dex; in sd: S/C -1.42, S/O -0.15, S/H +0.70, C/O +1.88  NOT MEASURED
+   faculae_plus1 exact rows    4, largest 37%, ln evidence -70.5; S/C -0.601 +- 0.845 dex; in sd: S/C -1.70, S/O -0.09, S/H +0.64, C/O +2.32  NOT MEASURED
+   published     exact rows   97, largest 5%, ln evidence -0.8; S/C +0.045 +- 0.041 dex; in sd: S/C +0.13, S/O -0.52, S/H -0.39, C/O -0.87
+   prior         exact rows  389, largest 2%, ln evidence -0.3; S/C -0.217 +- 0.029 dex; in sd: S/C -0.61, S/O -0.23, S/H -0.05, C/O +0.67
 
 hatp30b: S/C 8.99, sd 1.08 dex
    typical       rows  2915, ln ratio error 0.01, ln evidence +0.0; S/C +0.011 dex; in sd: S/C +0.01, S/O +0.00, S/H +0.01, C/O -0.01; exact +0.008 dex on 347
@@ -26,11 +26,11 @@ ngts2b: S/C 2.07, sd 1.01 dex
    prior         rows  3023, ln ratio error 0.02, effective covers 40; S/C +0.012 dex; in sd: S/C +0.01, S/O +0.01, S/H +0.01, C/O -0.01; exact +0.006 dex on 533
 
 hd209458b: 1439 new rows; no spots S/C 1.11 on 202 rows, the finished fit 1.28 (-0.063 dex), sd 0.77 and 0.81 dex
-   typical       exact rows  240, ln evidence -0.2; S/C +0.006 +- 0.077 dex; in sd: S/C +0.01, S/O +0.01, S/H -0.02, C/O -0.02
-   plus1         exact rows  136, ln evidence -0.8; S/C +0.023 +- 0.106 dex; in sd: S/C +0.03, S/O -0.35, S/H -0.07, C/O -0.65
-   faculae       exact rows  141, ln evidence -0.6; S/C +0.044 +- 0.122 dex; in sd: S/C +0.06, S/O +0.03, S/H -0.02, C/O -0.29
-   faculae_plus1 exact rows   86, ln evidence -1.2; S/C +0.087 +- 0.120 dex; in sd: S/C +0.11, S/O -0.27, S/H +0.07, C/O -0.55
-   prior         exact rows  410, ln evidence -0.5; S/C +0.041 +- 0.067 dex; in sd: S/C +0.05, S/O -0.08, S/H -0.02, C/O -0.31
+   typical       exact rows  240, largest 3%, ln evidence -0.2; S/C +0.006 +- 0.077 dex; in sd: S/C +0.01, S/O +0.01, S/H -0.02, C/O -0.02
+   plus1         exact rows  136, largest 4%, ln evidence -0.8; S/C +0.023 +- 0.106 dex; in sd: S/C +0.03, S/O -0.35, S/H -0.07, C/O -0.65
+   faculae       exact rows  141, largest 4%, ln evidence -0.6; S/C +0.044 +- 0.122 dex; in sd: S/C +0.06, S/O +0.03, S/H -0.02, C/O -0.29
+   faculae_plus1 exact rows   86, largest 5%, ln evidence -1.2; S/C +0.087 +- 0.120 dex; in sd: S/C +0.11, S/O -0.27, S/H +0.07, C/O -0.55
+   prior         exact rows  410, largest 1%, ln evidence -0.5; S/C +0.041 +- 0.067 dex; in sd: S/C +0.05, S/O -0.08, S/H -0.02, C/O -0.31
 
 wasp15b: S/C 0.44, sd 0.67 dex
    typical       rows  3349, ln ratio error 0.01, ln evidence +0.0; S/C +0.007 dex; in sd: S/C +0.01, S/O +0.00, S/H +0.00, C/O -0.00; exact +0.004 dex on 751
@@ -39,12 +39,12 @@ wasp15b: S/C 0.44, sd 0.67 dex
    faculae_plus1 rows  3315, ln ratio error 0.03, ln evidence -0.0; S/C +0.008 dex; in sd: S/C +0.01, S/O +0.00, S/H +0.01, C/O +0.00; exact +0.004 dex on 750
    prior         rows  3348, ln ratio error 0.02, effective covers 40; S/C +0.009 dex; in sd: S/C +0.01, S/O +0.00, S/H +0.01, C/O -0.00; exact +0.004 dex on 750
 
-wasp80b: 1484 new rows; no spots S/C 4.28 on 166 rows, the finished fit 4.33 (-0.005 dex), sd 0.36 and 0.36 dex
-   typical       exact rows    4, ln evidence -2.2; S/C -0.308 +- 0.132 dex; in sd: S/C -0.85, S/O +0.09, S/H -0.08, C/O +0.96  NOT MEASURED
-   plus1         exact rows    2, ln evidence -14.7; S/C -0.868 +- 0.221 dex; in sd: S/C -2.41, S/O -0.27, S/H +2.53, C/O +2.33  NOT MEASURED
-   faculae       exact rows   56, ln evidence +2.4; S/C +0.019 +- 0.061 dex; in sd: S/C +0.05, S/O +0.02, S/H +0.50, C/O -0.14
-   faculae_plus1 exact rows   25, ln evidence -2.6; S/C -0.216 +- 0.101 dex; in sd: S/C -0.60, S/O +0.09, S/H +1.30, C/O +0.57  NOT MEASURED
-   prior         exact rows   13, ln evidence -1.4; S/C -0.086 +- 0.149 dex; in sd: S/C -0.24, S/O +0.21, S/H +0.16, C/O +0.56  NOT MEASURED
+wasp80b: 2935 new rows; no spots S/C 4.46 on 281 rows, the finished fit 4.33 (+0.013 dex), sd 0.37 and 0.36 dex
+   typical       exact rows   94, largest 3%, ln evidence -2.2; S/C -0.193 +- 0.055 dex; in sd: S/C -0.53, S/O +0.33, S/H +1.16, C/O +1.25
+   plus1         exact rows    2, largest 66%, ln evidence -14.7; S/C -0.886 +- 0.220 dex; in sd: S/C -2.42, S/O -0.42, S/H +2.28, C/O +2.32  NOT MEASURED
+   faculae       exact rows   56, largest 9%, ln evidence +2.4; S/C +0.001 +- 0.057 dex; in sd: S/C +0.00, S/O -0.13, S/H +0.34, C/O -0.20
+   faculae_plus1 exact rows   25, largest 8%, ln evidence -2.6; S/C -0.234 +- 0.096 dex; in sd: S/C -0.64, S/O -0.06, S/H +1.10, C/O +0.52  NOT MEASURED
+   prior         exact rows  135, largest 4%, ln evidence -1.4; S/C -0.100 +- 0.051 dex; in sd: S/C -0.27, S/O +0.05, S/H +0.24, C/O +0.57
 
 hatp1b: S/C 12.26, sd 0.64 dex
    typical       rows  2959, ln ratio error 0.06, ln evidence -0.1; S/C +0.001 dex; in sd: S/C +0.00, S/O -0.00, S/H +0.00, C/O -0.01; exact +0.004 dex on 288
@@ -54,23 +54,23 @@ hatp1b: S/C 12.26, sd 0.64 dex
    prior         rows  2889, ln ratio error 0.10, effective covers 40; S/C +0.002 dex; in sd: S/C +0.00, S/O -0.00, S/H +0.00, C/O -0.02; exact +0.005 dex on 291
 
 wasp96b: 1510 new rows; no spots S/C 0.59 on 231 rows, the finished fit 0.58 (+0.011 dex), sd 0.63 and 0.62 dex
-   typical       exact rows  436, ln evidence +0.9; S/C -0.018 +- 0.054 dex; in sd: S/C -0.03, S/O -0.09, S/H +0.02, C/O +0.04
-   plus1         exact rows  101, ln evidence +1.4; S/C -0.061 +- 0.110 dex; in sd: S/C -0.10, S/O -0.01, S/H +0.20, C/O +0.34
-   faculae       exact rows  361, ln evidence +1.1; S/C -0.114 +- 0.068 dex; in sd: S/C -0.18, S/O -0.17, S/H -0.10, C/O +0.07
-   faculae_plus1 exact rows  139, ln evidence +1.9; S/C -0.157 +- 0.102 dex; in sd: S/C -0.25, S/O -0.11, S/H -0.09, C/O +0.30
-   published     exact rows    6, ln evidence +1.9; S/C -0.245 +- 0.281 dex; in sd: S/C -0.39, S/O -0.32, S/H +0.39, C/O +0.33  NOT MEASURED
-   prior         exact rows   31, ln evidence +1.3; S/C +0.060 +- 0.064 dex; in sd: S/C +0.09, S/O +0.47, S/H +0.58, C/O +0.63  NOT MEASURED
+   typical       exact rows  436, largest 1%, ln evidence +0.9; S/C -0.018 +- 0.058 dex; in sd: S/C -0.03, S/O -0.09, S/H +0.02, C/O +0.04
+   plus1         exact rows  101, largest 3%, ln evidence +1.4; S/C -0.061 +- 0.107 dex; in sd: S/C -0.10, S/O -0.01, S/H +0.20, C/O +0.34
+   faculae       exact rows  361, largest 1%, ln evidence +1.1; S/C -0.114 +- 0.064 dex; in sd: S/C -0.18, S/O -0.17, S/H -0.10, C/O +0.07
+   faculae_plus1 exact rows  139, largest 4%, ln evidence +1.9; S/C -0.157 +- 0.100 dex; in sd: S/C -0.25, S/O -0.11, S/H -0.09, C/O +0.30
+   published     exact rows    6, largest 33%, ln evidence +1.9; S/C -0.245 +- 0.290 dex; in sd: S/C -0.39, S/O -0.32, S/H +0.39, C/O +0.33  NOT MEASURED
+   prior         exact rows   31, largest 17%, ln evidence +1.3; S/C +0.060 +- 0.057 dex; in sd: S/C +0.09, S/O +0.47, S/H +0.58, C/O +0.63  NOT MEASURED
 
 wasp39b: 1543 new rows; no spots S/C 3.43 on 58 rows, the finished fit 4.29 (-0.097 dex), sd 0.28 and 0.20 dex
-   typical       exact rows   57, ln evidence +1.1; S/C -0.090 +- 0.073 dex; in sd: S/C -0.33, S/O -0.31, S/H -0.50, C/O +0.04
-   plus1         exact rows   12, ln evidence +0.5; S/C -0.066 +- 0.165 dex; in sd: S/C -0.24, S/O +0.29, S/H +0.16, C/O +0.53  NOT MEASURED
-   faculae       exact rows   30, ln evidence -4.5; S/C -0.051 +- 0.075 dex; in sd: S/C -0.19, S/O -0.12, S/H -0.32, C/O +0.20  NOT MEASURED
-   faculae_plus1 exact rows    7, ln evidence -8.2; S/C +0.094 +- 0.068 dex; in sd: S/C +0.34, S/O +0.05, S/H -0.46, C/O +0.52  NOT MEASURED
-   prior         exact rows   11, ln evidence +0.7; S/C -0.362 +- 0.128 dex; in sd: S/C -1.31, S/O -0.83, S/H -0.74, C/O -0.01  NOT MEASURED
+   typical       exact rows   57, largest 8%, ln evidence +1.1; S/C -0.090 +- 0.083 dex; in sd: S/C -0.33, S/O -0.31, S/H -0.50, C/O +0.04
+   plus1         exact rows   12, largest 19%, ln evidence +0.5; S/C -0.066 +- 0.172 dex; in sd: S/C -0.24, S/O +0.29, S/H +0.16, C/O +0.53  NOT MEASURED
+   faculae       exact rows   30, largest 13%, ln evidence -4.5; S/C -0.051 +- 0.083 dex; in sd: S/C -0.19, S/O -0.12, S/H -0.32, C/O +0.20  NOT MEASURED
+   faculae_plus1 exact rows    7, largest 34%, ln evidence -8.2; S/C +0.094 +- 0.074 dex; in sd: S/C +0.34, S/O +0.05, S/H -0.46, C/O +0.52  NOT MEASURED
+   prior         exact rows   11, largest 29%, ln evidence +0.7; S/C -0.362 +- 0.124 dex; in sd: S/C -1.31, S/O -0.83, S/H -0.74, C/O -0.01  NOT MEASURED
 
-hatp12b: 1422 new rows; no spots S/C 4.49 on 82 rows, the finished fit 4.06 (+0.044 dex), sd 0.55 and 0.55 dex
-   typical       exact rows   28, ln evidence -0.8; S/C -0.052 +- 0.082 dex; in sd: S/C -0.09, S/O +0.11, S/H +0.02, C/O +0.98  NOT MEASURED
-   plus1         exact rows    2, ln evidence -11.8; S/C -0.123 +- 0.248 dex; in sd: S/C -0.22, S/O +0.21, S/H +0.01, C/O +1.33  NOT MEASURED
-   faculae       exact rows   20, ln evidence -7.6; S/C +0.098 +- 0.118 dex; in sd: S/C +0.18, S/O +0.53, S/H +0.34, C/O +0.82  NOT MEASURED
-   faculae_plus1 exact rows    1, ln evidence +2.4; S/C -2.569 +- 1.313 dex; in sd: S/C -4.66, S/O -4.40, S/H -3.40, C/O +0.88  NOT MEASURED
-   prior         exact rows   54, ln evidence -2.1; S/C -0.108 +- 0.117 dex; in sd: S/C -0.20, S/O -0.15, S/H -0.08, C/O +0.44
+hatp12b: 2890 new rows; no spots S/C 4.10 on 202 rows, the finished fit 4.06 (+0.004 dex), sd 0.50 and 0.55 dex
+   typical       exact rows  245, largest 3%, ln evidence -0.8; S/C -0.081 +- 0.043 dex; in sd: S/C -0.16, S/O +0.00, S/H +0.04, C/O +0.73
+   plus1         exact rows    2, largest 63%, ln evidence -11.8; S/C -0.084 +- 0.248 dex; in sd: S/C -0.17, S/O +0.22, S/H +0.03, C/O +1.24  NOT MEASURED
+   faculae       exact rows   20, largest 11%, ln evidence -7.6; S/C +0.137 +- 0.115 dex; in sd: S/C +0.27, S/O +0.56, S/H +0.39, C/O +0.70  NOT MEASURED
+   faculae_plus1 exact rows    1, largest 94%, ln evidence +2.4; S/C -2.529 +- 1.301 dex; in sd: S/C -5.04, S/O -4.71, S/H -3.66, C/O +0.76  NOT MEASURED
+   prior         exact rows  189, largest 3%, ln evidence -2.1; S/C -0.206 +- 0.048 dex; in sd: S/C -0.41, S/O -0.31, S/H -0.12, C/O +0.45
