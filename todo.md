@@ -17,6 +17,11 @@ Item numbers are kept because other files cite them.
 3b. **Differences from published spectra with no shown cause.** Blocked on files that are not public: HAT-P-1b NRS2 (a 51 ppm step at 4.65 um; kept with the cause unknown),
     WASP-107b NRS2 (left out of the fit), and +24 and +55 ppm of WASP-96b G395H's offset. The same holds for the HD 209458b Eureka! error
     bars of Xue et al. 2024 (about 1.7 times ours in F444W, of which a factor of about 1.17 is unexplained; kept). The WASP-39b MIRI drop past 10 um (not fitted) needs a second visit.
+32. **The error bar on S/C from uncertain reaction rates, for the other 14 planets** (asked for; WASP-39b is done).
+    - Method: refit each planet under 12 random sets of reaction rates (1 sigma: a factor 2 for thermal rates, 1.5 for photolysis) by
+      reweighting its finished fit with exact chemistry solves, and take the spread of S/C.
+    - Cost: about 7 GPU hours a planet on the workstation, about 100 in total [E]. Needs a go-ahead first.
+    - Done when each planet's S/C has this error beside the fit's own.
 28. **Clear the last test files in `scratch/`** (approved; about 10 GB). The rest and the injection tests are gone; their scripts and logs are in
     `scratch/_archive/`. What is left is behind item 30: clear it when that is decided. The MIRI error term is decided: not used (`records/reduction_checks/miri_neighbour_rows/`).
 22. **Later, not to be built yet: average over radius and cloud after each chemistry solve.** The likelihood would
