@@ -4,7 +4,7 @@ We measure how much sulfur, carbon and oxygen the atmospheres of 15 transiting g
 JWST transit data ourselves, in one way for every planet, and fit every planet with the same photochemical model. The
 main result is the sulfur-to-carbon ratio (S/C). The sulfur-to-oxygen ratio (S/O) comes second.
 
-- **Why S/C leads.** Formation models predict it (Crossfield 2023), and in our tests strongly different morning and evening sides distort it less than S/O.
+- **Why S/C leads.** Formation models predict it (Crossfield 2023), and in simple tests strongly different morning and evening sides distort it less than S/O. A test with the full chemistry was undecided, and typical starspots lower it more than S/O.
   Its limits: it is an average over the ten planets above 0.2 Jupiter masses, not a claim about each; that group was chosen after seeing the results; and it
   depends on the photochemistry. Detail: [Reporting](extensive_methods.md#reporting).
 - This page gives the main choices and their reasons. Everything smaller is in [`extensive_methods.md`](extensive_methods.md).
@@ -29,7 +29,7 @@ The sample is 15 planets: 13 that pass every cut below, and 2 added by the sulfu
 
 The 13 were fixed before any of our fits. The limb cut came later and uses no sulfur result. The sulfur rule came after interim fits
 of WASP-39b and HD 189733b on published spectra, and before any final fit. It uses published detections only, never our
-results. A planet stays in even if its S/O turns out to be only a limit. Its condition on the binning was added later still, after we had seen the
+results. A planet stays in even if its S/O is only a limit. Its condition on the binning was added later still, after we had seen the
 first fits of ten planets and read the paper on the one planet it leaves out (V1298 Tau b). The paper must say so. Detail: [Cuts](extensive_methods.md#cuts).
 
 ### The 13 planets that pass the cuts
@@ -464,11 +464,11 @@ Detail: [Stellar UV](extensive_methods.md#stellar-uv).
 ## Starspots
 
 - No fit has a spot term (decided). The free offsets absorb the part of a spot signal that is the same at all wavelengths.
-- Typical spots move S/O by at most 0.1 sigma on nine planets and 0.16 on GJ 3470b. HD 189733b's C/O moves by -0.4 to +0.7 sigma.
+- Typical spots move S/O by at most about 0.3 sigma. They lower S/C by up to 0.6 sigma (HD 189733b; WASP-80b 0.5) and raise C/O by up to 1.25 (WASP-80b).
 - No paper on the 13 planets that pass the cuts prefers spots, but 8 never tested for them.
 - **WASP-107b may need a spot term.** Its NIRISS paper prefers spots at 5.2 sigma, and finds about 40 times too much water without them
-  (Krishnamurthy et al. 2026). That spectrum is left out of our new fit, so the 5.2 sigma no longer rests on data we fit. The caveat stays, since the same star
-  is behind the other spectra.
+  (Krishnamurthy et al. 2026). We leave that spectrum out, but the same star
+  is behind the others, so the caveat stays.
 
 Detail: [Starspots](extensive_methods.md#starspots).
 
@@ -478,7 +478,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
 - Kzz and S/O are reported beside the share of the prior that the chemistry could not solve. That share is largest at low Kzz, so a lack of
   low-Kzz results is not read as a measurement.
 - A fit with MIRI also gives S/O from the samples where the mineral cloud is negligible, if there are any.
-- Planned, not done: an error on S/O and C/O for each planet from the uncertainty of the laboratory reaction rates.
+- Planned: an error on S/C, S/O and C/O for each planet from the uncertain laboratory reaction rates. A test on WASP-39b is running; the other planets are not started.
 - There are no S/O classes, no separate pilots and no injection runs with the full chemistry (decided). One small injection test with equilibrium
   gases checks what fitting one edge to a planet with two does to carbon and sulfur.
 - **How sure is the SO2?** Each planet gets the number that the WASP-39b papers give (Rustamkulov et al. 2023, 2.7 sigma; Alderson et al. 2023, 4.8 sigma; both quoted by
@@ -486,7 +486,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
   at every height. We quote two numbers for each planet (decided): one with the other gases in chemical equilibrium, as in those papers, and one with a free amount of each gas at one
   temperature. Where they differ, the answer depends on the chemistry assumed. On the published WASP-39b spectra our first number is higher than the papers' (6.1 against 4.8 sigma, 5.2
   against 2.7), so it is not to be compared with theirs directly. The [likely reasons](extensive_methods.md#reporting) are unproven. Both models are simpler than the main fit's, so the numbers say how clearly the
-  spectrum shows SO2, not how much sulfur there is. These fits are running on all 15 planets, and on TrES-4b, which is listed separately.
+  spectrum shows SO2, not how much sulfur there is. These fits are running on all 15 planets, and TrES-4b, listed separately.
 - Two checks follow the main runs (approved, not run yet):
   - **Is H2S needed?** For every planet, the finished run's spectra are computed again without H2S, and we report how much worse the fit gets.
   - **Does a simpler model agree?** WASP-39b, HAT-P-26b and HD 189733b are fitted again with another code (petitRADTRANS) and a model with one
@@ -496,14 +496,14 @@ Detail: [Reporting](extensive_methods.md#reporting).
 
 ## Limitations to state in the paper
 
-Numbers and sources: [the same section of the long file](extensive_methods.md#limitations-to-state-in-the-paper).
+Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-in-the-paper).
 
 **The model**
 
 - **One column stands for both limbs.** On WASP-39b, dayside geometry moves the SO2 band by -122 ppm [M]. Only four planets have a measured limb
   difference, and the bias does not simply follow it: HD 209458b has a small one, yet its C/O is 0.12 from one column and 0.39 from two limbs (Maguire et al. 2026).
 - **Levels between instruments.** Two JWST instruments, or two detectors of one, can differ by up to about 1 % of the depth, and MIRI mostly sits low. On MIRI most of it is known: two effects of the counts,
-  which are in the errors, and our way of adding up the light, which reads MIRI's shortest wavelengths about 0.3 % too shallow. The last is not corrected, because it moves no result by more than its error.
+  which are in the errors, and our way of adding up the light, which reads MIRI's shortest wavelengths about 0.3 % too shallow. The last is not corrected: it moves no result by more than its error.
   A free offset for each instrument takes a constant step up. On HD 209458b and WASP-107b the MIRI offset trades against the mineral cloud: with it held at zero, HD 209458b's cloud is about 5 to 8 times thinner.
 - **Kzz is one number** for every height and gas. Circulation models give a Kzz that changes with height, temperature and gas.
 - **UV cross sections ignore temperature.** Hot tables would move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets. The shifts on WASP-39b,

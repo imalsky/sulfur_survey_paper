@@ -1097,8 +1097,8 @@ measured; the HAT-P-30b file has 10).
     - Checks [M]: the coefficients made for this equal the survey's to every digit, and so do the saved log-likelihoods (to 1e-6). An independent repeat gave the same depths (WASP-80b, HAT-P-1b: 0.01 ppm
       with Kurucz, at most 6 with Stagger) and the same shifts (four planets, to 0.06). The MIRI and HD 189733b refits hold the ramp rate, which is free in the survey: freeing it changes the
       shift of depth by at most 5 ppm on average (`results/depth_checks.log`). The Gaussian process of MIRI is left out of the refits.
-  - Planned, not done (decided): after the retrievals finish, each planet also gets an error on S/O and C/O from the uncertainty of the laboratory reaction rates, computed with the model's
-    gradients. It is quoted next to the retrieval's own error bar and the limb-darkening shift.
+  - Planned, not done (decided): after the retrievals finish, each planet also gets an error on S/C, S/O and C/O from the uncertainty of the laboratory reaction rates, computed with the model's
+    gradients. A test on WASP-39b is running; the other planets are not started. It is quoted next to the retrieval's own error bar and the limb-darkening shift.
   - Stagger has no node within 140 K of TOI-1130 or 357 K of WASP-80, and none above [M/H] 0. MPS-ATLAS sets 1
     and 2 have a node near every host [M, `records/reduction_checks/ld_grids/`].
   - The grid is interpolated to each host (decided by the maintainer). Eureka! 1.4 calls ExoTiC-LD with no
@@ -1849,11 +1849,12 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     to 0.3 on the hosts below 6200 K [M].
   - On the exposed planets S/O moves by at most 0.3 sigma (HD 189733b with its paper's covers), 0.22 (WASP-39b) and 0.1
     (HAT-P-12b), but C/O by up to 0.9 on HAT-P-12b and 0.7 on HD 189733b. On
-    WASP-80b S/O does not move and C/O moves by 0.36.
+    WASP-80b S/O does not move and C/O moves by 0.36. These are from earlier or unfinished runs. On the finished fits typical spots move S/O by +0.33 on WASP-80b, -0.31 on WASP-39b, -0.16 on HD 189733b and 0.00 on
+    HAT-P-12b, and C/O by +1.25, +0.04, +0.71 and +0.73 (next entry).
   - It was not made for WASP-107b: too few rows of its stopped run fit the corrected spectra, and it was not repeated on the final fit. HD 189733b's was made with new
     samples, since its saved rows do not reach the spotted solution.
   - S/C, on the ten finished giant fits (six with new cold solves) [M, `records/retrieval_method_checks/reweighting/results/spots_sc.txt`]. Typical spots lower it on HD 189733b by 0.22 +- 0.04 dex
-    (0.6 sigma; C/O +0.7, S/O -0.2). They move it by -0.19 +- 0.06 on WASP-80b (0.5 sigma), -0.09 +- 0.07 on WASP-39b, -0.08 +- 0.04 on HAT-P-12b, and by 0.02 or less on HAT-P-30b, NGTS-2b, WASP-15b, HAT-P-1b, HD 209458b and WASP-96b.
+    (0.6 sigma; C/O +0.7, S/O -0.2). They move it by -0.19 +- 0.06 on WASP-80b (0.5 sigma), -0.09 +- 0.08 on WASP-39b, -0.08 +- 0.04 on HAT-P-12b, and by 0.02 or less on HAT-P-30b, NGTS-2b, WASP-15b, HAT-P-1b, HD 209458b and WASP-96b.
     A spot prior in place of the typical cover gives -0.10 +- 0.05 on WASP-80b and -0.21 +- 0.05 on HAT-P-12b. It is not measured on WASP-39b and WASP-96b (too few rows).
   - An outside review had advised such a test beside a spot-free main fit, and against one spot parameter in every main fit:
     the G395-only planets cannot constrain it, the 1.02 um blue cut removes most of the leverage, and the prior would set
@@ -1987,6 +1988,9 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - Formation models predict it: about stellar C/S when a planet grows from planetesimals, more often above stellar when it grows from pebbles (Crossfield 2023, arXiv:2303.17622). They predict O/S too.
   - It is less sensitive than S/O to unlike morning and evening sides. In noise-free fakes with two very different edges, fitted with one, both ratios read low, S/O by far more: C/O reads low as well, and that
     cancels most of the error in S/C [M]. These fakes have equilibrium gases and stand for two planets that the limb cut leaves out, so they show the direction, not the size for the sample.
+  - With the full chemistry the test is undecided by the marks set beforehand (fakes of WASP-39b, HD 189733b and HAT-P-1b with solar S/C). Only HD 189733b with 200 K between its sides was read well enough to count, and its S/C did not
+    shift. With 500 K and the cool side overcast, S/C read 1.6 times too high on HD 189733b and 1.9 on HAT-P-1b: too few usable fakes to count, but a hint that uneven sides can also raise it. S/O was not clearly worse than S/C there.
+  - It is not safer against starspots: typical spots lower S/C more than they move S/O on HD 189733b and WASP-80b ("Starspots").
   - Its limits, stated beside it wherever it is quoted: it is an average over the ten planets above 0.2 MJ and not a claim about each planet; that group was chosen after the results were seen; and it depends on
     the gases following the photochemistry.
 - Each planet's report gives the metallicity, C/O, S/O, Kzz, S/H, the correlation of S/O with Tirr, the
