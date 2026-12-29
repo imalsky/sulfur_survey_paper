@@ -355,7 +355,7 @@ Data: NIRSpec G395H.
 
 1. **Accepted difference, cause unknown.** Our redder-detector spectrum slopes by about 70 ppm from end to end against the published one. It agrees with the same paper's second reduction (Tswift).
 
-Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings. If half of this effect were real and corrected, S/O would drop by about 0.6 error bars (earlier fit).
+Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings. If half of this effect were real and corrected, S/O and S/C would each drop by about 0.7 error bars. The full size is not settled.
 
 ### WASP-80b
 
@@ -408,7 +408,7 @@ Data: NIRCam F322W2 and F444W. In the sample because of its SO2, although it bre
 4. **Accepted difference, F444W.** Our spectrum slopes against the published one because the paper used different limb darkening.
 5. **Limb darkening.** Only one other set of stellar models covers this star. It would lower O/H and C/O by about 0.6 and 0.7 error bars, but the light curves fit it worse than ours.
 
-Left alone: the paper masks rows with a background star, but those rows are outside our strip. The borrowed ultraviolet spectrum has a likely artefact, worth about 0.2 error bars in S/O. It is unclear whether the NIRCam jump at 2.89 um is present here. Removing it would move S/O by up to about 0.5 error bars. Both numbers are from the earlier fit. A second transit with NIRSpec exists but is not published, so we do not use it.
+Left alone: the paper masks rows with a background star, but those rows are outside our strip. The borrowed ultraviolet spectrum has a likely artefact, worth about 0.2 error bars in S/O (earlier fit). It is unclear whether the NIRCam jump at 2.89 um is present here. Removing it would move S/O by about 0.5 error bars. A second transit with NIRSpec exists but is not published, so we do not use it.
 
 Numbers, sources and tests behind each item: [Notes on single visits](extensive_methods.md#notes-on-single-visits) and [Accepting a spectrum](extensive_methods.md#accepting-a-spectrum).
 
@@ -503,7 +503,7 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
   difference, and the bias does not simply follow it: HD 209458b has a small one, yet its C/O is 0.12 from one column and 0.39 from two limbs (Maguire et al. 2026).
 - **Levels between instruments.** Two JWST instruments, or two detectors of one, can differ by up to about 1 % of the depth, and MIRI mostly sits low. On MIRI most of it is known: two effects of the counts,
   which are in the errors, and our way of adding up the light, which reads MIRI's shortest wavelengths about 0.3 % too shallow. The last is not corrected: it moves no result by more than its error.
-  A free offset for each instrument takes a constant step up. On HD 209458b and WASP-107b the MIRI offset trades against the mineral cloud: with it held at zero, HD 209458b's cloud is about 5 to 8 times thinner (earlier fit).
+  A free offset for each instrument takes a constant step up. On HD 209458b and WASP-107b the MIRI offset trades against the mineral cloud: with it held at zero, HD 209458b's cloud seems thinner, but that is not settled.
 - **Kzz is one number** for every height and gas. Circulation models give a Kzz that changes with height, temperature and gas.
 - **UV cross sections ignore temperature.** Hot tables would move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets (earlier fits). WASP-39b,
   WASP-107b and HAT-P-1b need a new fit to tell.
@@ -531,7 +531,7 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
 
 - WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts.
 - HAT-P-1b: the first readings of NIRSpec's bluer detector give deeper transits than the last ones, there and on WASP-107b (the two tested). We correct nothing. If
-  half of the effect were real and corrected, HAT-P-1b's S/O would drop by about 0.6 sigma (earlier fit) [M].
+  half were real, S/C would drop by 0.46 dex (728 samples left) [M]. The full size is not settled (149 left).
 - TOI-1130b was observed in three exposures: before, during and after the transit. An offset between them of up to about 30 ppm (60 ppm on NRS1) cannot be told from
   the transit depth. We fit no step (decided).
 - HAT-P-26 may have a companion star (Piskorz et al. 2015, unconfirmed), which would dilute the depths near 4 um. Like every paper on the planet, we do not correct for it.
