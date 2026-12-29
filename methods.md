@@ -164,9 +164,9 @@ tests it makes the errors about the right size. The other modes get none, since 
 
 ### Limb darkening
 
-A star looks darker toward its edge, which changes the shape of a transit. We fix this from stellar models (MPS-ATLAS), matched to each star, and repaired how the
-software averages it over a wavelength bin. No rule for fitting it freely passed our tests. With two other model sets O/H, C/O and S/O move by at most 0.4 error
-bars on 12 planets, but C/O drops by 0.7 on GJ 3470b, 1 on WASP-107b and 2 to 3 on WASP-80b.
+A star looks darker toward its edge, which shapes the transit. We fix this from stellar models (MPS-ATLAS), matched to each star, and repaired how the
+software averages it over a bin. No rule for fitting it freely passed our tests. With two other model sets S/C moves by under half an error
+bar on every planet, S/O by about 1 on WASP-80b, and C/O by about 1 on GJ 3470b and WASP-107b and 2 to 3 on WASP-80b.
 
 ### Spots, mirror tilts and bad integrations
 
@@ -364,7 +364,7 @@ Data: NIRCam F322W2 and F444W, MIRI.
 1. **F444W starspot crossings.** We masked two stretches (integrations 321 to 330 and 357 to 450). Together they are 58 minutes, or 46% of the transit.
 2. **MIRI starspot crossings.** We masked two stretches (integrations 2232 to 2326 and 2690 to 3193). Together they are 48 minutes, or 37% of the transit.
 3. **MIRI start of visit.** The paper's own files cut 800 integrations, though its text says 200. We used our common 30 minutes.
-4. **Limb darkening.** The star falls between points of the model grid. Using the nearest point instead of interpolating would cost up to 40 ppm. No other planet depends as much on the choice of stellar models: the two other sets lower C/O by about 2 to 3 error bars and S/O by about 1. These sizes are scaled up from a small part of the change, so an exact one needs a new fit.
+4. **Limb darkening.** The star falls between points of the model grid. Using the nearest point instead of interpolating would cost up to 40 ppm. No other planet depends as much on the choice of stellar models. We ran the whole fit again with the Stagger set: C/O falls by at least 1.9 error bars, down to the edge of its prior, S/O falls by 0.9 and O/H rises by 0.9, but S/C moves by only 0.3. Both sets fit the spectrum equally well. We keep ours, because the nearest Stagger star is 357 K too hot. The Kurucz set would lower C/O by about 2.8, an estimate scaled up from a small part of the change.
 5. **MIRI sky.** The correction is about 40 ppm.
 6. **Overlap.** We dropped the F444W bin at 3.91 um in favour of F322W2.
 7. **Accepted difference, F322W2.** Our spectrum slopes against the published one because the paper shifted its limb darkening.

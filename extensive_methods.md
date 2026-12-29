@@ -1067,7 +1067,7 @@ measured; the HAT-P-30b file has 10).
 
     | Planet | Stagger | Kurucz | Our grid, strength fitted |
     |---|---|---|---|
-    | WASP-80b | +0.21, -2.00, -0.97 (1/8) | +0.50, -2.80, -1.38 (1/8) | +0.06, -0.58, -0.21 (1/2) |
+    | WASP-80b | +0.90, -1.86, -0.94 (new fit) | +0.50, -2.80, -1.38 (1/8) | +0.06, -0.58, -0.21 (1/2) |
     | WASP-107b | +0.40, -1.00, -0.49 (1/2) | -0.08, -1.27, -0.46 (1/2) | +0.38, -0.09, -0.13 |
     | GJ 3470b | none | -0.58, -0.73, +0.04 (1/2) | +0.18, +0.28, +0.09 |
     | WASP-39b | -0.08, -0.36, +0.06 | +0.10, +0.13, +0.01 | -0.09, -0.49, -0.02 |
@@ -1085,9 +1085,17 @@ measured; the HAT-P-30b file has 10).
 
     A fraction in brackets means that the full change leaves too few samples (under 500 effective rows or 20 % of them, or a Pareto k over 0.7). The
     shift is then that of this part of the change, scaled up. Where both can be done, full and quarter changes agree to 0.06.
-    - On WASP-80b only an eighth of the change can be made (for Kurucz not even that: 356 rows), and the scaled C/O (0.06 and 0.04) would lie near the lower edge of the prior (0.025).
-      So its direction is known and its size is not: C/O and S/O lower, Kzz higher (+0.9 and +1.4). Only a new fit would give the size:
-      one with Stagger is running as a side test, and the fit with our grid stays the quoted one.
+    - On WASP-80b only an eighth of the change can be made (for Kurucz not even that: 356 rows), so it was fitted again in full on the Stagger depths, with everything else equal (17 GPU hours) [M,
+      `results/wasp80b_stagger_fit.log`]. C/O falls by a factor of 3.2 and S/O by 2.5, O/H rises by 2.3 and Kzz by 6 (+1.02 error bars). The scaled eighth had given the same C/O, S/O and Kzz to 0.15
+      (-2.00, -0.97, +0.9) but too small a rise of O/H (+0.21): along this planet's fit O/H climbs faster and faster as C/O falls, which a small step does not see. Both fits describe the spectrum equally well
+      (ln Z 707.0 and 706.7, chi-square 112 and 111 for 91 bins), so the spectrum does not choose between the grids; the white light prefers ours by 4.8 in chi-square, and the Stagger node is 357 K too hot.
+      The fit with our grid stays the quoted one, and the Kurucz column stays a scaled estimate.
+    - The prior's lower edge (C/O 0.025) cuts the Stagger fit: 30 % of it lies below C/O 0.05, against 1 % with our grid. So its C/O is an upper bound rather than a value, and the fall is at least the one given.
+    - 57 % of the Stagger fit lies at T(100 bar) below 1450 K, where the chemistry's bottom is not deep enough, against 7 % with our grid. C/O and S/O are the same on both sides of that line (C/O 0.067 and
+      0.062). O/H is not: above it, O/H rises only by a factor of 1.4.
+    - **S/C hardly depends on the grid** [M, `results/sc_shifts.csv`], because C/O and S/O move together. The WASP-80b fit gives +0.09 dex (+0.26 error bars). By reweighting it moves by at most 0.4 error bars
+      on every other planet with either grid (HAT-P-12b +0.22 dex with Stagger, GJ 3470b +0.24 with Kurucz), and by about 0.45 on WASP-80b with Kurucz, scaled from an eighth. The largest shift with the fitted strengths is
+      -0.26 dex (-0.47) on HAT-P-12b, scaled from a quarter.
     - Kzz moves by at most 0.4 on every other planet. The spectra of three planets are fitted worse with either grid: ln Z falls by 6 to 8 on WASP-107b, by 5 on GJ 3470b (Kurucz only) and by 15 on WASP-80b with
       Kurucz (0.7 with Stagger). It rises by 4.6 on HAT-P-12b with Stagger.
     - The white light does not choose our grid. Summed over the planets, chi-square is 102 lower with Stagger (14 planets) and 87 higher with Kurucz
