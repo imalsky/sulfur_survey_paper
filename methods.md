@@ -355,7 +355,7 @@ Data: NIRSpec G395H.
 
 1. **Accepted difference, cause unknown.** Our redder-detector spectrum slopes by about 70 ppm from end to end against the published one. It agrees with the same paper's second reduction (Tswift).
 
-Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings. If half of this effect were real and corrected, S/O and S/C would each drop by about 0.7 error bars. The full size is not settled.
+Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings. The likely cause is charge moving between pixels. Corrected for that, S/C would drop by about 0.35 error bars, but this is not settled.
 
 ### WASP-80b
 
@@ -531,8 +531,8 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
 **Single planets**
 
 - WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts.
-- HAT-P-1b: the first readings of NIRSpec's bluer detector give deeper transits than the last ones, there, on WASP-107b and WASP-39b (all tested). We correct nothing. If
-  half were real, S/C would drop by 0.46 dex (728 samples left) [M]. The full size is not settled (149 left).
+- HAT-P-1b: early readings of NIRSpec's bluer detector give deeper transits than late ones, as on WASP-107b and WASP-39b. We correct nothing. The
+  likely cause is charge moving between pixels. At its unverified size, S/C would drop by 0.22 dex (too few samples), and WASP-39b's S/O by 0.5 to 0.95 error bars.
 - TOI-1130b was observed in three exposures: before, during and after the transit. An offset between them of up to about 30 ppm (60 ppm on NRS1) cannot be told from
   the transit depth. We fit no step (decided).
 - HAT-P-26 may have a companion star (Piskorz et al. 2015, unconfirmed), which would dilute the depths near 4 um. Like every paper on the planet, we do not correct for it.
