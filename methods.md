@@ -355,7 +355,7 @@ Data: NIRSpec G395H.
 
 1. **Accepted difference, cause unknown.** Our redder-detector spectrum slopes by about 70 ppm from end to end against the published one. It agrees with the same paper's second reduction (Tswift).
 
-Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings. The detector records slightly too little light at low charge. Corrected for that, S/C would drop by about 0.4 error bars, but this is not settled.
+Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings. The detector records slightly too little light at low charge. Corrected for that, S/C would drop by about 0.3 error bars, but this is not settled.
 
 ### WASP-80b
 
@@ -532,7 +532,7 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
 
 - WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts.
 - NIRSpec loses light at low charge, making depths 0.3-0.6 % too deep. NIRCam depths are about 0.2 % too shallow. We correct nothing.
-  Corrected, HAT-P-1b's S/C would drop by 0.27 dex, not settled.
+  Corrected, HAT-P-1b's S/C would drop by 0.21 dex, not settled.
 - TOI-1130b was observed in three exposures: before, during and after the transit. An offset between them of up to about 30 ppm (60 ppm on NRS1) cannot be told from
   the transit depth. We fit no step (decided).
 - HAT-P-26 may have a companion star (Piskorz et al. 2015, unconfirmed), which would dilute the depths near 4 um. Like every paper on the planet, we do not correct for it.
