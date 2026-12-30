@@ -229,7 +229,7 @@
   2. **WASP-131b** (0.273 MJ, 1464 K, host 5990 K; G395H 9709/10).
   3. **WASP-63b** (0.370 MJ, 1529 K, host 5550 K; G395H 5924/9). SOSS 2113/5 is also unpublished.
   4. **HATS-72b** (0.125 MJ, 740 K, host 4656 K; PRISM 5924/10). MIRI 7849/1 is proprietary until 2027.
-  5. **WASP-6b** (0.467 MJ, 1148 K, host 5438 K; PRISM 5924/16). Fu et al. have a paper in preparation.
+  5. **WASP-6b** (0.467 MJ, 1148 K, host 5438 K; PRISM 5924/16). Another team's paper is in preparation.
 - Five reserves rank below the sample. HAT-P-11b is fitted and reported apart ("Extension of the sample, fixed before its fits"), none of the others for now. Each would add one or two visits to reduce, and the two PRISM ones would need
   that mode back.
 - HAT-P-11b (arXiv:2612.27513, which finds no SO2) passes every cut; WASP-127b's own team has its analysis in preparation ("Extension of the sample, fixed
@@ -262,7 +262,7 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
 
 - Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2) and LTT 9779b (G395H 3231/1 and SOSS 1201/2). Both are reported apart from the first 15. Both fits have finished and passed their end checks.
 - WASP-127b is left out for now: Fu et al. 2025 (arXiv:2501.02081, with the program's PI) show its spectrum but leave the analysis to a paper of the
-  observing team, Allart et al., in preparation.
+  observing team, in preparation.
 - LTT 9779b (0.092 MJ, 1955 K, host 5443 K; G395H 3231/1) was added in the same way on the same day. The first search missed it: it marked this
   21 h phase curve "eclipse/phase only", but the curve holds a full transit, and the team published its spectrum in September 2026 (Stamer et al.,
   arXiv:2609.36206). A second search of every phase curve for a transit found one other planet inside the cuts, WASP-43b (G395H 1224/2), with no paper
@@ -394,7 +394,7 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
   of 20 Dec), and MRS is not a survey mode.
 - **WASP-80b F444W 1185/103 and MIRI 1177/1** rest on Triantafillides et al. 2026 (arXiv:2604.13168, revised after
   the referee, no journal reference yet), by the programs' own team; it counts as published.
-  - The MIRI reduction of 1281/1 in Heinke et al. 2026 is credited to Bouwman et al. in prep. It states no wavelength map; our pass-bar
+  - The MIRI reduction of 1281/1 in Heinke et al. 2026 is credited there to a paper in preparation. It states no wavelength map; our pass-bar
     reference assumes specwcs_0006, which is wrong: the bins are on 0009.
 - **Three MIRI LRS visits are not public yet**, none of a planet of the sample: Kepler-12b 7849/4 (until
   2027-06-13) and 7849/7 (until 2027-07-29), and HATS-72b 7849/1 (until 2027-06-03).
@@ -2772,7 +2772,7 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
     record 22896242 holds a morning and evening spectrum (see records).
 - **HAT-P-26b**
   - Pass-bar reference: Gressier et al. 2025, transitspectroscopy, R about 400 [M, `targets.toml`].
-  - SOSS (MacDonald et al.) and MIRI (Alderson et al.) are announced as in preparation [I].
+  - Papers on SOSS and MIRI are announced as in preparation [I].
   - Host [S/H] - [O/H] by source: +0.16, -0.32, +0.06, -0.28 (JEWELS II, Sun et al. 2024, Biazzo et al. 2022,
     Kolecki & Wang 2022) [I].
 - **HD 189733b**
