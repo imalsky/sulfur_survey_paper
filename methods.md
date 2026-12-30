@@ -185,21 +185,21 @@ bar on every planet, S/O by about 1 on WASP-80b, and C/O by about 1 on GJ 3470b 
 
 ### Error bars and noise shared between bins
 
-The size of the errors is fitted for each light curve, and the atmospheric fit inflates them no further. Two things are new in the fits launched on 2026-12-24 (decided):
+The size of the errors is fitted for each light curve, and the atmospheric fit inflates them no further. Two things are new (decided):
 
-- **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent, as the earlier fits did, makes slopes look too certain. Every new retrieval
+- **Shared noise.** Neighbouring wavelength bins share some noise. Treating them as independent makes slopes look too certain. Every retrieval
   uses a published error matrix that describes the sharing (Holmberg & Madhusudhan 2023), measured from what is left of each light curve after its fit.
   On NIRCam, 3 to 16 % of the noise is common to all bins of a detector, and neighbouring bins share up to 30 % more. Elsewhere at most 3 % is common to all bins [M].
 - **[Three added errors](extensive_methods.md#errors-added-to-the-fits)** that a light curve cannot show: uneven pixels on NIRCam, the uncertainty of the
   sky correction on MIRI, and MIRI counts that do not follow a star's light exactly. The last makes transits look slightly too shallow at the blue end of MIRI, most on the
-  brightest star. We measured it on stars alone, by one rule for all five planets. We do not correct the depths: the fit may shift the MIRI spectrum by this known shape.
-  This error was added after the launch, so WASP-80b, HD 209458b and WASP-107b were fitted again with it. On HAT-P-12b and WASP-39b it changes almost nothing, so they need no new fit.
+  brightest star. We measured it on stars alone. We do not correct the depths: the fit may shift the MIRI spectrum by this known shape.
+  The fits of HAT-P-12b and WASP-39b lack this error, because it changes almost nothing there.
 
 ### Accepting a spectrum
 
 Each spectrum must agree with a published one of the same visit within the errors and show no clear slope against it
 ([exact limits](extensive_methods.md#accepting-a-spectrum)). A failure stops the planet until the maintainer accepts it.
-Of the 33 visits, 18 pass, 11 differ for a known and tested reason, and 4 were kept with the cause unknown or only partly known: HAT-P-1b NIRSpec (one detector),
+Of the 38 visits, 22 pass, 11 differ for a known and tested reason, and 5 were kept with the cause unknown or only partly known: HAT-P-1b and LTT 9779b NIRSpec (one detector each),
 HD 209458b NIRCam F444W, GJ 3470b NIRCam F322W2 and WASP-166b NIRSpec.
 
 ### Building the fit input
@@ -210,7 +210,7 @@ HD 209458b NIRCam F444W, GJ 3470b NIRCam F322W2 and WASP-166b NIRSpec.
 - The NIRISS point at the 1.083 um helium line is dropped, because it traces escaping gas that our model does not have.
 - Outlier points in the final spectra are listed but never dropped.
 
-[Detail](extensive_methods.md#building-the-fit-input). See also [what is left out](extensive_methods.md#changes-and-data-left-out).
+[Detail](extensive_methods.md#building-the-fit-input).
 
 ### Still open
 
@@ -430,7 +430,7 @@ allowed before seeing the data). "x solar" means relative to the Sun.
 - **Spectrum:** 100 layers from 10 bar to 1e-8 bar, with pre-computed (correlated-k) opacities.
 - **Geometry:** one column at the day-night boundary, with the star 83 deg from overhead (decided), as Tsai et al. 2023 did for WASP-39b.
 - **Temperature:** the four-parameter profile of Guillot.
-- **Ultraviolet cross sections:** the room-temperature ones for every gas (decided). It is the simplest rule, it has the better data for SO2, and the
+- **Ultraviolet cross sections:** the room-temperature ones for every gas (decided). It has the better data for SO2, and the
   published VULCAN models of WASP-39b do the same (Tsai et al. 2023; Powell et al. 2024).
 
 | Parameter | Allowed range | Why |
@@ -444,7 +444,7 @@ allowed before seeing the data). "x solar" means relative to the Sun.
 | Visible-to-infrared opacity ratio, log10 gamma | -3 to log10 2, uniform | Allows mild temperature inversions |
 | Internal temperature (Tint) | 100-700 K, uniform | The WASP-39b fit is flat below 250 K; top from Thorngren et al. 2019 |
 | Radius at 1 mbar | +-20 % | Ahrer et al. 2026 |
-| Power-law cloud, every planet | log10 kappa -7 to 1 at 3.5 um; slope 0-12 | Every planet has the same. The slope limit of 12 is for the new fits; the earlier ones had 6, which WASP-96b pressed against |
+| Power-law cloud, every planet | log10 kappa -7 to 1 at 3.5 um; slope 0-12 | The same for every planet |
 | Mineral (Mie) cloud, fits with MIRI only | log10 mass fraction -11 to 0; log10 radius -3 to 1 (um); width 0.5 fixed | Added where a MIRI spectrum is fitted. The mineral is enstatite (MgSiO3) on all five planets |
 | Offset of each visit and detector | +-600 ppm | Measured JWST offsets reach 282-482 ppm |
 | Planet mass | Normal, at the most precise published value and its error | It sets the gravity |
@@ -454,7 +454,7 @@ clouds whatever the star's magnesium-to-silicon ratio (Calamari et al. 2024). Wi
 WASP-39b, HAT-P-12b and WASP-80b. HD 209458b fits better with enstatite, and the choice moves its C/O and S/O by about half a sigma. Chubb et al. 2026 prefer
 forsterite over enstatite alone for that planet once NIRCam and Hubble data join MIRI. On WASP-107b it fits MIRI better than the other silicates.
 
-The sampler is nautilus with 1000 live points, and a final run stops at 3000 effective samples. Most runs that reach their time limit first are continued, at most twice. To save time, each chemistry solve starts from a
+The sampler is nautilus with 1000 live points, and a final run stops at 3000 effective samples. To save time, each chemistry solve starts from a
 similar solved case. Every run therefore ends with a **cold check**: a batch of results is solved again from scratch, and the run fails if the mean metallicity, C/O, Kzz
 or S/O shifts by more than 0.125 sigma, or if more than 15 % of them do not solve. A result that does not solve gets one second try, with more steps and with
 very rare gases no longer slowing the solver. The second try only serves the check: the fit itself never uses it.
@@ -487,7 +487,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
 - A fit with MIRI also gives S/O from the samples where the mineral cloud is negligible, if there are any.
 - **Uncertain reaction rates**, tested on WASP-39b only: they shift its S/C by about 0.18 dex rms, or 0.07 when rate sets that fit better count more. The fit's own
   error is 0.20.
-- There are no S/O classes, no separate pilots and no injection runs with the full chemistry (decided). One small injection test with equilibrium
+- There are no S/O classes and no injection runs with the full chemistry (decided). One small injection test with equilibrium
   gases checks what fitting one edge to a planet with two does to carbon and sulfur.
 - **How sure is the SO2?** Each planet gets the number that the WASP-39b papers give (Rustamkulov et al. 2023, 2.7 sigma; Alderson et al. 2023, 4.8 sigma; both quoted by
   Tsai et al. 2023). The spectrum is fitted with and without SO2, and the ratio of the evidences is turned into sigma. SO2 has one amount

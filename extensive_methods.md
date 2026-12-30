@@ -10,9 +10,11 @@
 
 ## Sample
 
-- The sample is 15 transiting planets: 13 that pass every cut below (measured masses from 0.05 to 2 MJ,
-  equilibrium temperatures from 700 to 2000 K, stars hotter than 4000 K), and WASP-107b and GJ 3470b, added by
-  the sulfur rule ("Added by the sulfur rule"). Each cut the two break is stated as a limitation.
+- The sample is 18 transiting planets: 15 that pass every cut below (measured masses from 0.05 to 2 MJ,
+  equilibrium temperatures from 700 to 2000 K, stars hotter than 4000 K), WASP-107b and GJ 3470b, added by
+  the sulfur rule ("Added by the sulfur rule"), and TrES-4b, whose published masses disagree ("Extension of the
+  sample, fixed before its fits"). Each cut the sulfur-rule pair breaks, and
+  TrES-4b's mass, is stated as a limitation.
 - It is centred on public JWST NIRSpec and NIRCam transit spectra that cover 3.9-4.6 um, where SO2 and CO2 absorb.
 - NIRISS SOSS and MIRI LRS visits with a published spectrum are included too, reduced in house.
 
@@ -1494,7 +1496,7 @@ The entries below are changes that were tested or proposed. Each says whether it
     Under this law our depths are too deep by 0.28 % (WASP-107b), 0.48 % (HAT-P-1b) and 0.45 % (WASP-39b) on NRS1 and by 0.37 and 0.41 % (WASP-107b, HAT-P-1b) on NRS2, each +- 15 %. It is most at the blue end of NRS1 and least at the red end of NRS2. The pipeline's own weights give the same as a plain sum.
     WASP-39b's NIRCam spectrum cannot test it: the overlap with NRS2 is too short (+- 80 ppm).
     On the final fits, both detectors corrected (WASP-107b: NRS1, the only one it uses): HAT-P-1b -0.21 dex in S/C (-0.33 sigma; 366 effective samples with 608 new chemistry solves, 500 needed: not settled; -0.27 from the finished run's rows alone); WASP-107b -0.96 sigma in S/O and -1.33 in C/O (74 of 1,179: not settled); WASP-39b, with NRS2's loss taken from the other two, -0.02 to -0.08 dex in S/C and -0.25 to -0.68 sigma in S/O (893 or more of 1,713) [M].
-    The other six planets on this grating are not measured. With the mean loss of the three, S/C moves by at most 0.23 sigma and O/H by at most 0.54 (HAT-P-30b both) [E].
+    The other nine planets on this grating are not measured. With the mean loss of the three, S/C moves by at most 0.23 sigma and O/H by at most 0.54 (HAT-P-30b both) [E].
   - **G395M loses light the same way; NIRCam gains it** (HAT-P-12b and WASP-166b; WASP-107b F322W2 and F444W, WASP-80b F444W; HD 209458b as a check). Marks set beforehand; a blind repeat with other code gives the same depth errors within 0.1 % of the depth.
     One curve of rate against charge fits the four NRS1 sets of both gratings, within 0.2 % of the rate. Fitted to the two G395H visits alone, it predicts G395M's first reading pair (-1.49 % against -1.39 % seen on HAT-P-12b, -0.33 against -0.35 on WASP-166b). So G395M's depths are too deep by about 0.44 % (HAT-P-12b) and 0.6 % (WASP-166b) [M for the ramp, E for the depth].
     HAT-P-12b's own early-late gap has the right sign (+0.93 +- 0.18 % of the depth, +0.56 +- 0.34 in the repeat, 0.4 predicted) but is too noisy to measure the size. The loss follows the detector and its charge, not the target or grating, as an error in the shared linearity file would; that is not proven.
@@ -1655,7 +1657,7 @@ Every planet is fitted with the same model. Its parameters and priors are:
       +0.29 +- 0.06 and its S/O by -0.25 +- 0.05 sigma, and Tirr by -0.25; C/O and Kzz move by under 0.1 [M, by reweighting, on its
       old NIRISS spectrum; `records/retrieval_method_checks/reweighting/scripts/cloud_grid.py`].
     - Decided by the maintainer: every planet has the same cloud priors, at 12 in the full rerun. A result at 12 is never put beside
-      results at 6. All 15 run files hold it, and vulcan-retrieval's `tools/submit.py` refuses a survey launch while the cloud
+      results at 6. All 18 run files hold it, and vulcan-retrieval's `tools/submit.py` refuses a survey launch while the cloud
       settings of any of them differ.
 11. **Mie cloud** (fits with MIRI): log10 mass fraction -11 to 0, log10 radius -3 to 1 (um), width 0.5.
 12. **Offsets:** +-600 ppm per group, integrated out. Measured JWST offsets reach 282-482 ppm.
@@ -1679,7 +1681,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 - The radiative transfer has 100 layers from 10 bar to 1e-8 bar. It uses correlated-k opacity on ExoMolOP
   tables for 18 molecules: H2O, CO2, CO, CH4, SO2, HCN, C2H2, C2H4, H2S, NH3, OCS, SH, SO, H2CO, CS, CS2, CN and
   C2 [M,
-  `code/retrieval_spec_builder/spec_template.yaml`; all 15 specs in vulcan-retrieval `runs/survey/`].
+  `code/retrieval_spec_builder/spec_template.yaml`; all 18 specs in vulcan-retrieval `runs/survey/`].
   - H2CO and CS were added for every planet after a leave-one-out screen on six planets (the gate then was
     min(5 ppm, 0.1 sigma) per bin): H2CO reached 6.39 ppm on WASP-107b and CS 3.18 ppm on HD 189733b [M, `records/retrieval_method_checks/opacity/absorber_screen/`].
   - The gate is now a flat 10 ppm per bin (decided by the maintainer). On the 15 final specs no left-out species
@@ -1872,7 +1874,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     maintainer decided). At Kzz near 1e7 cm2/s trace gases hold a cold start at tiny steps, so it met the step cap before it was steady.
     At the looser floor 156 of 158 rows of HD 209458b, HAT-P-1b and WASP-15b that the first solve had lost certify, within 0.9 in ln L of
     the run's own columns and 0.09 or less on average [M, `records/retrieval_method_checks/starts/hd209458b_end_check/`]. The final
-    fits of all 15 planets ran with it. The run and the check's first solve keep 0.1.
+    fits of all 18 planets ran with it. The run and the check's first solve keep 0.1.
   - A guard counts warm rows with no physical start. A guard past its limit, or a check that crashes or is
     skipped, also ends the run with an error once its files are written [same entry].
   - This is the only per-planet evidence against bias from the starting state.
@@ -1886,7 +1888,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 ## Starspots
 
 - No fit has a spot term or a cloud fraction, and no planet gets a second fit with a spot term (decided by the maintainer: one
-  model for all 15).
+  model for every planet).
   - The free offsets absorb the grey part of an unocculted-spot signal.
   - No JWST population study fits one either (Dubey et al. 2026; Ahrer et al. 2026) [M].
 - A sensitivity test stands beside the spot-free fit: each posterior is reweighted to the spots and faculae typical of the
@@ -1894,6 +1896,8 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - Ten giants, final fits [M, `spots_sc.txt` in that folder]. Typical spots move S/O by at most 0.1 sigma on seven of them, and by -0.16 on HD 189733b, -0.31 on WASP-39b and +0.33 on WASP-80b.
     They move C/O by at most 0.04 on seven, and by +0.71 on HD 189733b, +0.73 on HAT-P-12b and +1.25 on WASP-80b. With the covers of its own paper, HD 189733b moves by -0.87 in C/O and -0.52 in S/O.
   - The small planets, final fits [M, `records/retrieval_method_checks/final_fit_repeats/`]. Typical spots move S/O by +0.10 sigma on GJ 3470b and by at most 0.05 on HAT-P-26b, TOI-1130b and WASP-166b, S/C by at most 0.05, and C/O and O/H by at most 0.13. With spots one sigma above typical, S/O moves by at most 0.27, S/C by 0.16 and C/O by 0.37.
+  - TrES-4b, HAT-P-11b and LTT 9779b, on 114 to 118 posterior draws each [M, `results/shifts_added_planets.csv` in the same folder]. Typical spots move S/C by at most 0.01 sigma, S/O by at most 0.07 and C/O by at most 0.17 (HAT-P-11b both).
+    With spots one sigma above typical, HAT-P-11b's C/O moves by +0.44 and its S/O by +0.12 (53 effective samples); the other two move by at most 0.05 in any of the three ratios.
   - It was not made for WASP-107b: too few rows of its stopped run fit the corrected spectra, and it was not repeated on the final fit. HD 189733b's was made with new
     samples, since its saved rows do not reach the spotted solution.
   - S/C, on the ten finished giant fits (six with new cold solves) [M, `records/retrieval_method_checks/reweighting/results/spots_sc.txt`]. Typical spots lower it on HD 189733b by 0.22 +- 0.04 dex
@@ -2129,7 +2133,7 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
 
   | Mode | Depth error, % of the depth | Basis |
   |---|---|---|
-  | NIRSpec G395H | 0.3 to 0.5 too deep | measured on WASP-107b, HAT-P-1b and WASP-39b (NRS2 on the first two), each +- 15 % of itself; the other six planets take their mean |
+  | NIRSpec G395H | 0.3 to 0.5 too deep | measured on WASP-107b, HAT-P-1b and WASP-39b (NRS2 on the first two), each +- 15 % of itself; the other nine planets take their mean |
   | NIRSpec G395M | about 0.44 (HAT-P-12b) and 0.6 (WASP-166b) too deep | from the raw ramps; the direct early-late check is too noisy to confirm the size |
   | NIRCam | about 0.2 too shallow (0.1 to 0.4) | direction clear, size to a factor of 2; HD 189733b and GJ 3470b, WASP-80b F322W2 and WASP-39b take the mean of other visits |
   | NIRISS, MIRI | not tested | |
@@ -2153,6 +2157,12 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
   | HD 209458b* | -0.09 (-0.11) | +0.17 (+0.23) | +0.26 (+0.90) | 353 |
   | HD 189733b* | -0.04 (-0.10) | +0.18 (+0.43) | +0.22 (+0.90) | 406 |
   | GJ 3470b | +0.01 (+0.02) | +0.03 (+0.04) | +0.02 (+0.07) | 1815 |
+  | TrES-4b* | +0.02 (+0.02) | +0.02 (+0.03) | +0.00 (+0.01) | 87 |
+  | HAT-P-11b* | -0.13 (-0.13) | -0.15 (-0.16) | -0.02 (-0.05) | 96 |
+  | LTT 9779b* | -0.06 (-0.05) | -0.06 (-0.05) | +0.00 (+0.01) | 113 |
+
+  The last three rows rest on 114 to 118 posterior draws each, solved again from a cold start, and not on every row of the fit; the draws alone leave
+  an error of 0.03, 0.05 and 0.01 dex on S/C [E, `records/retrieval_method_checks/final_fit_repeats/results/shifts_added_planets.csv`].
 
   S/C moves by at most 0.33 of its error. C/O moves most, down on most NIRSpec planets and up on NIRCam ones, so comparing C/O between the two groups carries this uncertainty.
 - Near C/O 1.2 about a quarter of the prior draws that solve at solar C/O do not converge within the step cap and are rejected, mostly at low
@@ -2279,7 +2289,7 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
       error, the largest of the sample [I].
     - The chemistry holds its radius near 1 bar and the radiative transfer holds the sampled reference
       radius, so the two gravities agree in GM, not at every pressure. The size of this is not measured.
-    - All 15 specs sample the mass.
+    - All 18 specs sample the mass.
   - The fit mass against other sources: the Archive composite differs by 4.1 of our sigma for HAT-P-30b, 3.1
     for HD 209458b and 2.7 for WASP-15b, and by at most 1.1 when both errors are combined [M,
     `mass_sources.csv`].
