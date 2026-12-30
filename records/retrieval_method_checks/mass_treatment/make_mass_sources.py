@@ -1,7 +1,8 @@
 """Write mass_sources.csv: each sample planet's mass from each source, and its distance from the builder's value.
 
 Reads records/planet_parameters/{mass_most_precise,mass_ps_rows,pscomppars}.csv and the Mass column of the
-methods.md sample table. The JWST-paper rows are typed in from the paper texts (file:line in the row).
+methods.md sample table. The JWST-paper rows are typed in from the paper texts (arXiv number, then
+file:line; the files are listed in records/planet_papers/papers.csv).
 Run: python3 -I make_mass_sources.py
 """
 
@@ -34,8 +35,6 @@ PLANETS = {
 }
 
 # Masses the planet's own JWST papers used in their retrievals: (value MJ, sigma MJ or None, how, source, where).
-PP_PDF = "records/planet_papers/pdf"
-FETCHED = "records/retrieval_method_checks/sampler/priors/review/fetched"
 JWST = {
     "WASP-39 b": [
         (
@@ -43,15 +42,15 @@ JWST = {
             None,
             "fixed in ARCiS, CHIMERA, NEMESIS, PyratBay, TauREx (Powell et al. 2024, MIRI)",
             "value only",
-            f"{PP_PDF}/powell.txt:1208,1267,1336,1375,1417",
+            "arXiv:2407.07965 powell.txt:1208,1267,1336,1375,1417",
         ),
-        (0.28, None, "fixed (Grubel et al., pRT)", "Faedi et al. 2011", f"{PP_PDF}/hdo39.txt:901-902"),
+        (0.28, None, "fixed (Grubel et al., pRT)", "Faedi et al. 2011", "arXiv:2607.19579 hdo39.txt:901-902"),
         (
             0.281,
             0.032,
             "Gaussian prior on mass (Tada et al., ExoJAX)",
             "Mancini et al. 2018",
-            f"{PP_PDF}/tada25_w39chromatic.txt:1811,1848-1849",
+            "arXiv:2503.08988 tada25_w39chromatic.txt:1811,1848-1849",
         ),
     ],
     "HD 209458 b": [
@@ -60,7 +59,7 @@ JWST = {
             0.0365,
             "uniform +-5 % about the literature mass (Maguire et al. 2026, pRT); sigma column = half-width",
             "literature value, not named in the table",
-            f"{PP_PDF}/maguire26_hd209limbs.txt:1694-1705",
+            "arXiv:2609.16834 maguire26_hd209limbs.txt:1694-1705",
         ),
     ],
     "HAT-P-12 b": [
@@ -69,7 +68,7 @@ JWST = {
             0.011,
             "fixed (Heinke et al. 2026 ARCiS; Crouzet et al. 2025 ARCiS and TauREx)",
             "Mancini et al. 2018",
-            f"{PP_PDF}/heinke_raw.txt:484-487,2032; {PP_PDF}/crouzet25.txt:430-435,1555",
+            "arXiv:2604.01219 heinke_raw.txt:484-487,2032; arXiv:2507.18722 crouzet25.txt:430-435,1555",
         ),
     ],
     "WASP-15 b": [
@@ -78,7 +77,7 @@ JWST = {
             0.054,
             "Gaussian on gravity (Kirk et al. 2025 pRT, BeAR N(2.828,0.041) in log g); fixed in PLATON",
             "Bonomo et al. 2017",
-            f"{FETCHED}/kirk25_w15.txt:614,919,926",
+            "arXiv:2410.08116 kirk25_w15.txt:614,919,926",
         ),
     ],
     "HAT-P-30 b": [
@@ -87,14 +86,14 @@ JWST = {
             0.0205,
             "Gaussian on gravity (Claringbold et al. 2026 pRT; BeAR N(2.96,0.03) in log g)",
             "Bonomo et al. 2017",
-            f"{PP_PDF}/hatp30.txt:160-165,777-778,979-982",
+            "arXiv:2601.13104 hatp30.txt:160-165,777-778,979-982",
         ),
         (
             0.711,
             0.028,
             "uniform 0.95-1.05 x Mp (Ahrer et al. 2026 survey, pRT); sigma column = published error",
             "Blazek et al. 2022",
-            f"{FETCHED}/ahrer26_survey.txt:224,258",
+            "arXiv:2612.07155 ahrer26_survey.txt:224,258",
         ),
     ],
     "WASP-166 b": [
@@ -103,7 +102,7 @@ JWST = {
             0.005,
             "Gaussian prior on mass (Mayo et al. 2025: POSEIDON, TauREx, PLATON)",
             "Hellier et al. 2019",
-            f"{PP_PDF}/mayo25.txt:1076-1125,1141-1143,196",
+            "arXiv:2501.00609 mayo25.txt:1076-1125,1141-1143,196",
         ),
     ],
     "TOI-1130 b": [
@@ -112,7 +111,7 @@ JWST = {
             None,
             "fixed at 19.8 Earth masses (Barat et al. 2026, pRT)",
             "Borsato et al. 2024",
-            f"{PP_PDF}/barat26.txt:364-365,877-878",
+            "arXiv:2605.02036 barat26.txt:364-365,877-878",
         ),
     ],
     "NGTS-2 b": [
@@ -121,7 +120,7 @@ JWST = {
             0.13,
             "Gaussian on log g N(2.858,0.026) (Fairman et al. 2026, POSEIDON and pRT)",
             "Raynard et al. 2018",
-            f"{PP_PDF}/fairman26.txt:670-732,919",
+            "arXiv:2603.18332 fairman26.txt:670-732,919",
         ),
     ],
     "HAT-P-1 b": [
@@ -130,18 +129,18 @@ JWST = {
             None,
             "fixed, log g 2.82 (Ashtari et al. 2026, POSEIDON; SANSAR log g 2.824)",
             "McCreery et al. 2026",
-            f"{PP_PDF}/ashtari26.txt:2229-2300,2368-2369",
+            "arXiv:2608.28538 ashtari26.txt:2229-2300,2368-2369",
         ),
     ],
 }
 NOT_STATED = {
-    "HAT-P-26 b": f"Gressier et al. 2025 (TauREx, POSEIDON): no mass or gravity in the text or prior table "
-    f"({PP_PDF}/gressier25.txt:528-560,1800-1850)",
-    "HD 189733 b": f"Fu et al. 2024 (CHIMERA, grid): no mass or gravity in the prior tables "
-    f"({FETCHED}/fu24_hd189.txt:1212-1221,2797-2830)",
-    "WASP-96 b": f"Radica et al. 2026, Taylor et al. 2023, Wang et al. 2026: not stated "
-    f"({PP_PDF}/radica26.txt:721-990; taylor23.txt:440-700; wasp96pan.txt:805-808)",
-    "WASP-80 b": f"Bell et al. 2023 (Aurora): 17 free parameters, no gravity ({FETCHED}/bell23.txt:522-529); "
+    "HAT-P-26 b": "Gressier et al. 2025 (TauREx, POSEIDON): no mass or gravity in the text or prior table "
+    "(arXiv:2509.16082 gressier25.txt:528-560,1800-1850)",
+    "HD 189733 b": "Fu et al. 2024 (CHIMERA, grid): no mass or gravity in the prior tables "
+    "(arXiv:2407.06163 fu24_hd189.txt:1212-1221,2797-2830)",
+    "WASP-96 b": "Radica et al. 2026, Taylor et al. 2023, Wang et al. 2026: not stated "
+    "(arXiv:2604.05049 radica26.txt:721-990; taylor23.txt:440-700; wasp96pan.txt:805-808)",
+    "WASP-80 b": "Bell et al. 2023 (Aurora): 17 free parameters, no gravity (arXiv:2309.04042 bell23.txt:522-529); "
     "Triantafillides et al. 2026: saved text has no method detail",
 }
 

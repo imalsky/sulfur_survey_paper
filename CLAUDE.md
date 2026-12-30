@@ -72,7 +72,7 @@ was made (a script beside the table or log it wrote), `paper_figures/` is the fi
 | `data/miri_blank_skies/` | The blank-sky exposures `miri_sky.py` reads |
 | `data/retrieval_results/<planet>/` | Certificate, posterior and figures of a finished retrieval run. Made when the first run is copied here |
 | `data/reduction_reference_files/` | Limb-darkening grids, a wavelength map and an old CRDS cache. Not in git |
-| `records/planet_selection/`, `records/planet_parameters/`, `records/planet_papers/` | The sample search, the system and stellar numbers, the saved papers |
+| `records/planet_selection/`, `records/planet_parameters/`, `records/planet_papers/` | The sample search, the system and stellar numbers, the papers read. `papers.csv` gives the arXiv number of every paper text that a record names by file (`powell.txt:773` is line 773). The texts are not in git, as most licences forbid reposting: they are in the workspace's `papers_fulltext/`, in the same folders. Never commit one |
 | `records/reduction_recipe_notes/` | Sources behind the recipe: the choice register, public control files, the driver check |
 | `records/reduction_checks/` | Checks of single reductions (`<Planet>_checks/`, `audit/`, `ephem_check/`) |
 | `records/retrieval_method_checks/` | Checks of the retrieval method (grid, model, opacity, sampler, spots, starts) |

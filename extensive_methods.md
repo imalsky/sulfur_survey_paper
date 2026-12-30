@@ -49,12 +49,12 @@
   - Two planets of the earlier 15-planet selection (before the limb cut and the sulfur rule) are out by this
     rule. WASP-94Ab: Mukherjee et al. 2026 measure a
     morning-evening temperature difference of 449 +- 83 K, with two limbs preferred at 6 sigma
-    [I, `records/planet_papers/pdf/mukherjee.txt`]. Kepler-12b: Holmberg et al. 2026 report a 650 (+130/-140) K contrast
-    between the limbs [I, `records/planet_papers/pdf/kepler12.txt`, abstract].
+    [I, `arXiv:2505.10910`]. Kepler-12b: Holmberg et al. 2026 report a 650 (+130/-140) K contrast
+    between the limbs [I, `arXiv:2611.41912`, abstract].
   - The limit is 300 K, on the central value of the temperature difference measured in a JWST paper on the
     planet's own data. Any limit from 200 to 400 K removes the same two planets. At 300 K, WASP-39b (177
     +65/-57 K, Espinoza et al. 2024) is 1.9 sigma below and WASP-94Ab 1.8 sigma above [I]; Kepler-12b's 95 %
-    lower limit is 408 K [M, `records/planet_papers/pdf/kepler12.txt`].
+    lower limit is 408 K [M, `arXiv:2611.41912`].
   - The screen of the 15 planets' papers: `records/planet_selection/limb_asymmetry/limb.csv`, read by hand,
     each row with its file and line. Four planets have a measured temperature difference: HD 209458b about
     40-45 K (Maguire et al. 2026), WASP-39b, WASP-94Ab, Kepler-12b. Five more have another limb test:
@@ -411,7 +411,7 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
 - **Companions and field stars of the 15 hosts screened** (the 13 of the sample, WASP-94A and Kepler-12)
   [I, the outside review of the G395H and G395M recipe; the
   arXiv ids are as it gives them and were not re-read here, except Carter et al. 2024, Triantafillides et al.
-  2026, Radica et al. 2026 and Mayo et al. 2025 in `records/reduction_recipe_notes/downloads/`]. The NIRSpec
+  2026, Radica et al. 2026 and Mayo et al. 2025 (arXiv:2407.13893, 2604.13168, 2604.05049, 2501.00609)]. The NIRSpec
   S1600A1 aperture is 1.6 arcsec square (Mayo et al. 2025, sec. II). Only HAT-P-26 can have a star inside it.
   The review did not measure diffracted or scattered light and set no 3-5 um dilution limit for any host. The
   screen is against this NIRSpec aperture only; the NIRCam, SOSS and MIRI visits are not screened (the WASP-94A
@@ -555,10 +555,10 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
     WASP-80b and WASP-107b [M for WASP-39b, HAT-P-12b and WASP-80b, from their Stage 4 time arrays; I for the
     other two, from the cadences in `records/planet_selection/visit_plan/visits.csv`]. The 9 is the
     record's Stage 5 file (`manual_clip [[None,9]]`, Zenodo 10055845); the paper's text says it trimmed the
-    first 10 [M, `records/planet_papers/pdf/powell.txt`]. A MIRI visit whose compared reduction trimmed more
+    first 10 [M, `arXiv:2407.07965`]. A MIRI visit whose compared reduction trimmed more
     took that trim, its record's Stage 5 file over its text (never chosen from our data):
     - WASP-107b 1630 s: the 250 integrations of Dyrek et al. 2024 Methods 1.2 (Welbanks et al. 2024 trim 800,
-      CASCADe 744, TEATRO 1.4 h) [M, `records/planet_papers/pdf/dyrek.txt` lines 1152-1155; `records/reduction_checks/miri_start_trim/summary.txt`].
+      CASCADe 744, TEATRO 1.4 h) [M, `arXiv:2311.12515` lines 1152-1155; `records/reduction_checks/miri_start_trim/summary.txt`].
     - HD 209458b 12724 s: the 10,000 integrations of the short-baseline branch with a linear baseline (Chubb et
       al. 2026 Sec. 3.3, "short cutting 10,000", and App. A), which their record shows is the compared spectrum,
       not the 2,000 cut the paper's Fig. 3 labels it with [I, `errors_found.md` item 29].
@@ -759,12 +759,12 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
   in-house Eureka! reduction shows it too. The chi-square difference above comes from the error
   bars and the coverage, not from the drop being absent in Tiberius.
 - **Red limits in the literature** (the outside audit): 12 um (Powell et al. 2024; WASP-17b; HD 209458b), 12.4 um (HAT-P-12b CASCADe [M,
-  `records/planet_papers/pdf/heinke.txt`, data table]) and about 11.9 um (its TEATRO reduction [I]), 11.83 um
-  (WASP-107b, Dyrek et al. 2024, arXiv:2311.12515, from 4.61 um [M, `records/planet_papers/pdf/dyrek.txt`]),
+  `arXiv:2604.01219`, data table]) and about 11.9 um (its TEATRO reduction [I]), 11.83 um
+  (WASP-107b, Dyrek et al. 2024, arXiv:2311.12515, from 4.61 um [M]),
   about 10.5 um (WASP-43b) and 10 um (GJ 1214b, Gao et al. 2023, arXiv:2305.05697; a WASP-39b retrieval, Grübel
   et al. 2026, arXiv:2607.19579). There is no common limit.
   - Why the 10 um papers cut: Grübel et al. remove "any wavelengths above 10 µm", a range of large scatter and
-    possible circumstellar debris [M, `records/planet_papers/pdf/hdo39.txt`]. Gao et al. (section 3.2) cut it
+    possible circumstellar debris [M, `arXiv:2607.19579`]. Gao et al. (section 3.2) cut it
     for uncertain background subtraction [I, as the audit quotes it; the paper exists, checked on arXiv, and was
     not re-read here].
   - Contrasts of 10-12 um minus 9-10 um, descriptive only (diagonal errors; reductions of one visit share
@@ -918,7 +918,7 @@ measured; the HAT-P-30b file has 10).
     jointly.
   - The NIRCam papers of the other three: on HD 209458b Xue et al. 2024 fit i and a/R* on the white curve of
     the less noisy F322W2 visit and a mid-transit time on each visit's white curve [M, the saved text
-    `records/retrieval_method_checks/sampler/priors/review/fetched/xue24_hd209.txt`], and Maguire et al. 2026
+    `arXiv:2310.03245`], and Maguire et al. 2026
     fit one orbit jointly with outside data; on HD 189733b Zhang et al. 2025 average the geometry of the two
     white-light fits; on WASP-80b Triantafillides et al. 2026 fit a broadband joint transit model [I, the PRISM
     and NIRCam audit].
@@ -955,7 +955,7 @@ measured; the HAT-P-30b file has 10).
 
 - **A visit without a complete transit.** HD 209458b MIRI 2667/51 holds the ingress and 19 % of the full transit
   (Chubb et al. 2026, arXiv:2606.00177, section 2), 28 % of the time from first to fourth contact ("Notes on single visits"). Published practice, each read in
-  `records/reduction_recipe_notes/downloads/`:
+  the paper itself:
   - Chubb et al. 2026, section 3.3: period, inclination 86.71 deg, a/R* 8.78 and the mid-transit time
     2460140.48408 are fixed; the paper names no source for them. Its retrieval uses the spectrum, and needs a
     "relatively large shift" against NIRCam that it links to the partial transit (section 4.3).
@@ -1334,7 +1334,7 @@ measured; the HAT-P-30b file has 10).
       told from depth; a part of it that changes with wavelength would tilt the spectrum.
   - No paper uses an automatic rule to stop a visit. One paper locates a known event automatically: the ExoTEP
     fit of Alderson et al. 2023 searched a running median of Eureka!'s `ydriftwidth` (the trace width) for the
-    largest offset [M, `records/reduction_recipe_notes/downloads/2211.10488.txt`, Fitting pipeline 5]. We also
+    largest offset [M, `arXiv:2211.10488`, Fitting pipeline 5]. We also
     look at Eureka!'s white-light figure of every visit.
 
 ### Accepting a spectrum
@@ -1766,7 +1766,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
 ### Stellar UV
 
 - Most MUSCLES files used are not all measured. Below about 175-250 nm they hold a proxy star scaled to the
-  near-UV data [M, Behr et al. 2023, `records/planet_parameters/downloads/arxiv/2306.05322.txt`; the files'
+  near-UV data [M, Behr et al. 2023, `arXiv:2306.05322`; the files'
   INSTRUMENT column]. SO2 is broken up only below 219 nm, so its photolysis rests on that part.
   - The proxy ends at 252 nm for HAT-P-26 (HD 40307), 238 nm for HAT-P-12, 232 nm for WASP-43, 227 nm for
     HD 149026 (the quiet Sun), 218 nm for TOI-193 (the quiet Sun), 195 nm for WASP-77A and 174 nm for WASP-17
@@ -1800,9 +1800,9 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - Why one mineral: one method for every planet. Taking each paper's mineral would need a paper that is confident of one, and none is ("What the papers on each
     planet did"): no feature on WASP-39b, HAT-P-12b and WASP-80b, no material singled out on WASP-107b, Mg2SiO4 or its mix with MgSiO3 on HD 209458b.
   - Why MgSiO3: Calamari et al. 2024 predict MgSiO3 with SiO2 below a bulk Mg/Si of about 0.9 and MgSiO3 with Mg2SiO4 above it, so it is in both cases
-    [M, `records/planet_papers/pdf/calamari24.pdf`].
+    [M, `arXiv:2401.11038`].
   - WASP-107b: Dyrek et al. 2024 prefer every silicate cloud they tried over a parametrised cloud: SiO alone at 7.8 sigma, MgSiO3 at 6.6, SiO2 at 5.1
-    (their SI Table 3; `records/planet_papers/pdf/`). So the silicate is detected and the mineral is not.
+    (their SI Table 3; arXiv:2311.12515). So the silicate is detected and the mineral is not.
   - Against it: on HD 209458b, Chubb et al. 2026 prefer Mg2SiO4 over MgSiO3 alone by 18.7 in ln Z once NIRCam and HST data join MIRI (1.4 on MIRI alone).
   - What the choice does, on 400 saved models per planet of the earlier fits, at fixed chemistry, temperature and power-law cloud. Shifts are in sigma, from Mg2SiO4 to MgSiO3; a positive
     ln B favours MgSiO3 [M, `records/retrieval_method_checks/cloud_mineral/`]:
@@ -2494,7 +2494,7 @@ Detector columns from the jwst 2.0.1 WCS of 1281 obs 2: the S1600A1 box starts a
 | Stage 2: skip_photom | True | R |
 | Stage 2: skip_flat_field True, skip_wavecorr False | as G395H | D; F |
 | Stage 3: optimal extraction, curvature correct, spec_hw 4, bg_deg 0, bg_thresh [5,5], p3thresh 5 | as G395H | R |
-| Stage 3: bg_hw | 8 (the G395H NRS1 value) | C; also published for G395M: Mayo et al. 2025 (WASP-166b) chose 8 from trials of 6, 8 and 9 (Table 11 of `records/reduction_recipe_notes/downloads/2501.00609.txt`), and the R = 100 and constant-width control files of Zenodo 14503925 have 8 |
+| Stage 3: bg_hw | 8 (the G395H NRS1 value) | C; also published for G395M: Mayo et al. 2025 (WASP-166b) chose 8 from trials of 6, 8 and 9 (Table 11 of `arXiv:2501.00609`), and the R = 100 and constant-width control files of Zenodo 14503925 have 8 |
 | Stage 3: xwindow | [766, 2040] | C (start); the G395H end column |
 | Stage 3: ywindow | [1, 30] | B (as G395H) |
 | Stage 3: bg_method median; src_pos_type, fittype, median_thresh, window_len, p5thresh, p7thresh | as G395H | C; D |
@@ -2710,15 +2710,15 @@ written; its published grid is not run (Eureka!'s bin reader fails on a one-bin 
   et al. 2024: fixing them to models is needed for consistency across resolutions [I].
 - (Light curves) Numbers behind fixed limb darkening [I]: Carter, May et al. 2024 find the G395H difference between
   binning before and after the fit at R = 100 is 110 +- 29 ppm with free coefficients (181 +- 51 above 4.5 um)
-  (`records/reduction_recipe_notes/downloads/2407.13893.txt`) and 37 +- 27 ppm with fixed ones (the G395 field
+  (`arXiv:2407.13893`) and 37 +- 27 ppm with fixed ones (the G395 field
   audit); this is a difference of binning methods, not the bias of fixed limb darkening. Kirk et al. 2025 (section
-  8.1.1): Tiberius with both coefficients free gives depths 32 ppm deeper than with both fixed (`downloads/
-  2410.08116.txt`). Carter et al., NIRCam F322W2 with fixed coefficients: native against lower resolution 13 +- 17
+  8.1.1): Tiberius with both coefficients free gives depths 32 ppm deeper than with both fixed
+  (arXiv:2410.08116). Carter et al., NIRCam F322W2 with fixed coefficients: native against lower resolution 13 +- 17
   ppm (the PRISM and NIRCam audit).
 - (Accepting a spectrum) Published agreement between pipelines, each by its own statistic, none a threshold [I]:
   ERS WASP-39b G395H, eleven analyses, mean spread 199 ppm against a mean error of 221 ppm (the G395 field audit);
   Crouzet et al. 2025 (HAT-P-12b G395M), 69 % of points within 1 sigma and 95 % within 2 sigma on the quadratic
-  mean of the two errors (`downloads/2507.18722.txt`); Ahrer et al. 2023 (WASP-39b F322W2), median 0.87 sigma on
+  mean of the two errors (arXiv:2507.18722); Ahrer et al. 2023 (WASP-39b F322W2), median 0.87 sigma on
   the larger error of each pair; Xue et al. 2024 (HD 209458b), weighted mean Eureka! minus SPARTA 1.67 sigma;
   Rustamkulov et al. 2023 (WASP-39b PRISM), pre-transit light-curve scatter 676, 725, 815 and 709 ppm, not depth
   residuals (the PRISM and NIRCam audit).
@@ -2764,7 +2764,7 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
   - Chubb et al. 2026: Mg silicates, Mg2SiO4 or Mg2SiO4 + MgSiO3; on LRS alone forsterite is not preferred over
     amorphous enstatite (Delta ln Z 1.4); SiO2 mixes not preferred [I]. With NIRCam and HST added, ln Z is 1759.46 for Mg2SiO4, 1758.47 for the
     mix and 1740.72 for MgSiO3 alone (their Table 3), while their BPICS separates Mg2SiO4 from MgSiO3 by only 5. The mix holds 14 % MgSiO3 on LRS
-    alone and 90 % on all data, and they "cannot meaningfully distinguish" Mg2SiO4 from the mix [M, `records/planet_papers/pdf/chubb.pdf`]. Host Mg/Si
+    alone and 90 % on all data, and they "cannot meaningfully distinguish" Mg2SiO4 from the mix [M, `arXiv:2606.00177`]. Host Mg/Si
     about 1 [I].
   - The MIRI reduction is ExoTiC-MIRI, not Eureka!; our spectrum is compared with its 1-leaf file [M,
     `targets.toml`].
@@ -2838,7 +2838,7 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
 
 - **SO2 shoreline (Crossfield et al. 2025, arXiv:2509.14318).** A grid for one HAT-P-26b-like planet (gravity
   4.58 m/s^2), one host spectrum, VULCAN with an SNCHO network, Kzz constant with height; the shoreline is
-  1 ppm of SO2 averaged over 1-100 microbar [M, `records/planet_papers/pdf/so2_shoreline.txt`].
+  1 ppm of SO2 averaged over 1-100 microbar [M, `arXiv:2509.14318`].
   - Below about 600 K SO2 is very low up to 300 x solar; above it the edge is a metallicity limit [M]. Traced
     from their Fig. 1, the limit is 7.3-7.6 x solar from 800 to 1000 K, 8.7 x at 1150 K, 14 x at 1450 K and
     21 x at 1650 K [I, `records/planet_selection/so2_shoreline/trace_shoreline.log`; the values below 950 K

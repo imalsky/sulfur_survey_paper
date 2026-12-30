@@ -1,6 +1,6 @@
 """NGTS-2b: split ours-minus-Fairman et al. 2026 Tiberius R100 into orbit, limb darkening and light curves.
 
-Their orbit: Table 1 Tiberius weighted mean (records/planet_papers/pdf/fairman26.txt): a/R* 7.709, i 87.276,
+Their orbit: Table 1 Tiberius weighted mean (arXiv:2603.18332 fairman26.txt): a/R* 7.709, i 87.276,
 T0 60501.389230 (BMJD_TDB); P 4.5111230. ngts2b/probe.log recovers the same orbit from their best-fit models.
 Their quadratic coefficients (Stagger via ExoTiC-LD, both fixed) are recovered per channel from their noiseless
 best-fit models (transit x line; Zenodo 18864528 Tiberius products), orbit held.

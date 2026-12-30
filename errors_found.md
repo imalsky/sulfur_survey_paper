@@ -112,10 +112,10 @@ items by number.
 - **Who:** Barat et al. 2026 (arXiv:2605.02036).
 - **What:** the tabulated errors are the fitted ones. Their own retrievals have a reduced chi-square of 1.81
   (free chemistry) and 1.9 (equilibrium) on them; the free one falls to 1.01 once it fits an inflation. So the errors
-  are about 1.35 to 1.38 times too small [M, `records/planet_papers/pdf/barat26.txt:493-500`, `:593`].
+  are about 1.35 to 1.38 times too small [M, `arXiv:2605.02036 barat26.txt:493-500`, `:593`].
 - **Does it change a result?** No for their results. Fitting the table as printed overstates the detections: in their own fits, leaving out the extra noise raises CH4 from 2.6 to 3.7 sigma and H2O from 7.5 to 9.5 sigma.
 - **In their own fits:** without the inflation term H2O, CH4, CO2 and SO2 are detected at 9.5, 3.7, 4.2 and 3.9 sigma;
-  with it at 7.5, 2.6, 3.3 and 3.6 [M, `records/planet_papers/pdf/barat26.txt:377`, `:497-501`].
+  with it at 7.5, 2.6, 3.3 and 3.6 [M, `arXiv:2605.02036 barat26.txt:377`, `:497-501`].
 
 ## 5. Eureka! 1.4: the gain map is cut one pixel off
 
@@ -184,12 +184,12 @@ the authors; the replicas follow the files.
 - **Does it change a result?** No, none found. These are mistakes in text or settings files, and none was found to move a published result.
 
 - **WASP-39b MIRI, Powell et al. 2024 (Zenodo 10055845):** the text trims "the first 10 integrations" and
-  extracts "columns 11–61" (`records/planet_papers/pdf/powell.txt:773`, `:739`). The record's Stage 5 file (in
+  extracts "columns 11–61" (`arXiv:2407.07965 powell.txt:773`, `:739`). The record's Stage 5 file (in
   `data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/`, `Eureka!_ECF_files/`)
   removes 9 (`manual_clip [[None,9]]`, `S5_wasp39b_transit_lrs.ecf:19`) and its Stage 3 file sets
   `xwindow [11, 60]` (`S3_wasp39b_transit_lrs.ecf:12`) [M].
 - **HAT-P-12b SOSS, Heinke et al. 2026 (Zenodo 19356398):** the text says CRDS context 1290
-  (`records/planet_papers/pdf/heinke.txt:175`); the record's run script
+  (`arXiv:2604.01219 heinke.txt:175`); the record's run script
   (`data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/run_DMS.py:23`) forces `jwst_1293.pmap` [M].
   The replica follows the code. CRDS now marks context 1290 as invalid, and with that set aside both
   contexts resolve to the same file for every reference type the reduction uses, so the mismatch changes
@@ -203,9 +203,9 @@ the authors; the replicas follow the files.
   root of n - 1) [M, code read and arithmetic]. The record's hand pixel mask covered for it. Its Stage 4 file also sets keys its comments mark
   as local additions (`clip_white`, `sigma_whitelc`, `whitelc_mask`, `S4_wasp39b_nirspec_prism.ecf:38-40`),
   which Eureka! 1.4 does not read [M, source searched]; the paper names a development build, Eureka! 0.10.dev0+g3c10926
-  [M, `records/planet_papers/pdf/schleich25_w39prism.txt:1157`].
+  [M, `arXiv:2511.05652 schleich25_w39prism.txt:1157`].
 - **WASP-39b NIRCam F322W2, the ERS record (Zenodo 10161743):** the paper and the public control file give an
-  extraction half-width of 9 pixels (Ahrer et al. 2023, `records/planet_papers/pdf/ahrer23_w39nircam.txt:551`;
+  extraction half-width of 9 pixels (Ahrer et al. 2023, `arXiv:2211.10489 ahrer23_w39nircam.txt:551`;
   `records/reduction_recipe_notes/public_control_files/ERS_NIRCam/ecf/S3_nircam_wasp39b.ecf:25`). The record's
   Stage 4 file names its input `S3_nircam_wasp39b_ap5_bg14_SpecData`, half-width 5, and with 5 our absolute
   flux matches the record to 0.7 % [M, `records/reduction_checks/baseline_nircam/pilot_f322w2/`]. Size: 15 ppm rms, 0.37 sigma at most. The
@@ -223,7 +223,7 @@ the authors; the replicas follow the files.
   the file that made the spectrum [I].
 - **WASP-80b MIRI, Triantafillides et al. 2026 (arXiv:2604.13168):** the text gives the MIRI date as
   24 September 2023 in one place and UT 2022 September 24 in the methods
-  (`records/planet_papers/pdf/triantafillides26_w80.txt:50`, `:126`); MAST has 1177/1 on 2022-09-24
+  (`arXiv:2604.13168 triantafillides26_w80.txt:50`, `:126`); MAST has 1177/1 on 2022-09-24
   (`records/planet_selection/all_jwst_visits.csv`) [M]. A typing error.
   Two more in the same record (Zenodo 25105532, `LRS_ECFs/`): the text says the LRS limb darkening was fixed to
   the poly-shifted MPS2 model (Sec. 3.8), while the spectroscopic fit file frees quadratic u1 and u2 with U(-1, 2)
@@ -570,7 +570,7 @@ development branch since 1.4 [I, as the search read the commits; not re-read].
   journal's data behind Figure 2 (`data/published_spectra/raw/aj172_275_HAT-P-1b/`).
 - **What:** Sec. 2.4 says the MPS-ATLAS set 2 limb-darkening coefficients are "applied as priors" (no width
   given), while the Fig. A2 caption says they are "fitted freely ... U(0, 1)" and that no model grid constrains them
-  [M, `records/planet_papers/pdf/ashtari26.txt:285`, `:2179-2181`].
+  [M, `arXiv:2608.28538 ashtari26.txt:285`, `:2179-2181`].
 - **How big:** fitted freely on our light curves the depth errors are 1.2-1.9 times theirs, against 1.05 with fixed
   coefficients, so their table reads as a fixed or tight-prior fit [I;
   `records/reduction_checks/HAT-P-1b_checks/nrs2_slope/logs/`].
@@ -591,7 +591,7 @@ development branch since 1.4 [I, as the search read the commits; not re-read].
 
 ## 33. Xue et al. 2024, HD 209458b NIRCam: the F444W readout pattern
 
-- **Who:** Xue et al. 2024 (ApJL 963, L5), Sec. 2 (`records/planet_papers/pdf/xue24_hd209.txt:166`).
+- **Who:** Xue et al. 2024 (ApJL 963, L5), Sec. 2 (`arXiv:2310.03245 xue24_hd209.txt:166`).
 - **What:** the paper says both visits used BRIGHT2. The raw headers of all 10 F444W files say BRIGHT1 (NFRAMES 1,
   GROUPGAP 1, 6 groups); the 13 F322W2 files say BRIGHT2 (NFRAMES 2, GROUPGAP 0, 4 groups) [M,
   `records/reduction_checks/HD209458b_checks/readout_pattern/`].
@@ -624,7 +624,7 @@ development branch since 1.4 [I, as the search read the commits; not re-read].
 - **Does it change a result?** Likely not for the conclusions: the paper says they still hold when refit with its other spectra, including a G395H one without this clip. The clip makes its G395H transits about half an error bar too shallow, and I don't know how far that alone moves the retrieved numbers.
 - **The paper's fits and the rest of the gap:** the retrievals fit free offsets, which absorb the mean but not the
   bin-to-bin scatter; the paper reports that its inferences still hold on its alternate NAMELESS NIRISS and Eureka!
-  NIRSpec spectra (`records/planet_papers/pdf/radica26.pdf`). The rest of the shallowness, +24 and +55 ppm, sits where
+  NIRSpec spectra (`arXiv:2604.05049`). The rest of the shallowness, +24 and +55 ppm, sits where
   the reset artifact crosses the extraction box; it depends on how the time-domain jump step treats the artifact, and
   the release that did it is not settled (`records/reduction_checks/WASP-96b_checks/exotedrf_clip/`). The paper's Eureka! spectrum agrees
   with its exoTEDRF one on average and does not use this clip. It does not carry the clip's bin-by-bin signature

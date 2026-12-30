@@ -1,6 +1,7 @@
 """Write mass_treatment.csv (one row per paper per retrieval code) and print the tallies.
 
-Every row was read in the saved paper text named in `where`. Categories:
+Every row was read in the paper text named in `where` (arXiv number, then file:line; the files are listed in
+records/planet_papers/papers.csv). Categories:
   fixed_stated        the mass or gravity is given as a fixed value in the text or a table
   fixed_implied       a full free-parameter list or prior table is given and has no mass or gravity [I]
   gaussian_mass       Gaussian prior on the planet mass
@@ -17,11 +18,9 @@ from collections import Counter
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent / "mass_treatment.csv"
-P = "records/planet_papers/pdf/"
-F = "records/retrieval_method_checks/sampler/priors/review/fetched/"
 NONFIXED = {"gaussian_mass", "gaussian_logg", "uniform_mass_narrow", "uniform_logg_wide"}
 
-# paper, arXiv, planet, JWST (yes/no), code, category, prior numbers, prior source, where (file:line), note
+# paper, arXiv, planet, JWST (yes/no), code, category, prior numbers, prior source, where (arXiv number and file:line), note
 ROWS = [
     (
         "Ahrer et al. 2025 (BOWIE-ALIGN)",
@@ -32,7 +31,7 @@ ROWS = [
         "gaussian_logg",
         "N(log g_p, log g_p,err)",
         "Mp 1.39+-0.22 MJ (Stassun et al. 2017), Rp 1.60+-0.06 RJ",
-        P + "ahrer25.txt:943-944,2262,146-175",
+        "arXiv:2509.12479 ahrer25.txt:943-944,2262,146-175",
         "",
     ),
     (
@@ -44,7 +43,7 @@ ROWS = [
         "gaussian_logg",
         "N(log g_p, log g_p,err)",
         "as above",
-        P + "ahrer25.txt:943-944,2316",
+        "arXiv:2509.12479 ahrer25.txt:943-944,2316",
         "",
     ),
     (
@@ -56,7 +55,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "ahrer25.txt:1006-1013,3120-3173",
+        "arXiv:2509.12479 ahrer25.txt:1006-1013,3120-3173",
         "HST+JWST run; prior table B2 has no gravity",
     ),
     (
@@ -68,7 +67,7 @@ ROWS = [
         "fixed_stated",
         "log g 3.09",
         "",
-        P + "ahrer26.txt:3682-3684",
+        "arXiv:2607.06708 ahrer26.txt:3682-3684",
         "file named ahrer26 but first author is Schmidt",
     ),
     (
@@ -80,7 +79,7 @@ ROWS = [
         "fixed_stated",
         "log g 3.129",
         "Ahrer et al. 2025 posterior",
-        P + "ahrer26.txt:3756,3784",
+        "arXiv:2607.06708 ahrer26.txt:3756,3784",
         "",
     ),
     (
@@ -92,7 +91,7 @@ ROWS = [
         "fixed_stated",
         "log g 2.9708",
         "Kataria et al. 2016",
-        P + "chubb.txt:1002-1004,1026-1060",
+        "arXiv:2606.00177 chubb.txt:1002-1004,1026-1060",
         "",
     ),
     (
@@ -104,7 +103,7 @@ ROWS = [
         "grid",
         "",
         "",
-        P + "chubb.txt:2190-2206",
+        "arXiv:2606.00177 chubb.txt:2190-2206",
         "",
     ),
     (
@@ -116,7 +115,7 @@ ROWS = [
         "fixed_stated",
         "fixed log g",
         "Exo.MAST gravity values",
-        P + "dubey.txt:1780-1806,13886-13889,14197-14210,15435",
+        "arXiv:2611.26548 dubey.txt:1780-1806,13886-13889,14197-14210,15435",
         "baseline: gravity fixed",
     ),
     (
@@ -128,7 +127,7 @@ ROWS = [
         "uniform_logg_wide",
         "U[2, 5.5] in log g, chosen over fixed by ln Z",
         "",
-        P + "dubey.txt:1780-1806,13886-13889,14197-14210,15435",
+        "arXiv:2611.26548 dubey.txt:1780-1806,13886-13889,14197-14210,15435",
         "free gravity only where the evidence preferred it; the U[2,5.5]-to-planet pairing is [I]",
     ),
     (
@@ -140,7 +139,7 @@ ROWS = [
         "fixed_stated",
         "log g 2.47",
         "",
-        P + "dyrek.txt:2066-2067,2781-2800",
+        "arXiv:2311.12515 dyrek.txt:2066-2067,2781-2800",
         "24 free parameters, none a gravity",
     ),
     (
@@ -152,7 +151,7 @@ ROWS = [
         "gaussian_logg",
         "N(2.43, 0.05)",
         "transit radius and RV mass (their ref. 1)",
-        P + "dyrek.txt:2085-2087,2781-2800",
+        "arXiv:2311.12515 dyrek.txt:2085-2087,2781-2800",
         "",
     ),
     (
@@ -164,7 +163,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "fournier.txt:1320-1420",
+        "arXiv:2310.14950 fournier.txt:1320-1420",
         "prior table has stellar log g only",
     ),
     (
@@ -176,7 +175,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "fournier.txt:1320-1420",
+        "arXiv:2310.14950 fournier.txt:1320-1420",
         "",
     ),
     (
@@ -188,7 +187,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "fournier.txt:1320-1420",
+        "arXiv:2310.14950 fournier.txt:1320-1420",
         "",
     ),
     (
@@ -200,7 +199,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "grant.txt:1440-1446",
+        "arXiv:2310.08637 grant.txt:1440-1446",
         "'...' in the log g row",
     ),
     (
@@ -212,7 +211,7 @@ ROWS = [
         "uniform_logg_wide",
         "U(2.2, 3.0)",
         "",
-        P + "grant.txt:1446",
+        "arXiv:2310.08637 grant.txt:1446",
         "",
     ),
     (
@@ -224,7 +223,7 @@ ROWS = [
         "grid",
         "",
         "",
-        P + "grant.txt:486-560",
+        "arXiv:2310.08637 grant.txt:486-560",
         "",
     ),
     (
@@ -236,7 +235,7 @@ ROWS = [
         "gaussian_logg",
         "Gaussian on gravity, numbers not in text",
         "Mp 0.746 +0.020/-0.021 MJ (Bonomo et al. 2017)",
-        P + "hatp30.txt:160-165,777-778",
+        "arXiv:2601.13104 hatp30.txt:160-165,777-778",
         "",
     ),
     (
@@ -248,7 +247,7 @@ ROWS = [
         "gaussian_logg",
         "N(2.96, 0.03)",
         "Bonomo et al. 2017 [I]",
-        P + "hatp30.txt:979-982",
+        "arXiv:2601.13104 hatp30.txt:979-982",
         "",
     ),
     (
@@ -260,7 +259,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "hats6.txt:6175-6230",
+        "arXiv:2608.16990 hats6.txt:6175-6230",
         "Table 8 has no planet gravity",
     ),
     (
@@ -272,7 +271,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "hats6.txt:1929",
+        "arXiv:2608.16990 hats6.txt:1929",
         "same planet priors as POSEIDON",
     ),
     (
@@ -284,7 +283,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "hats6.txt:1395-1412",
+        "arXiv:2608.16990 hats6.txt:1395-1412",
         "",
     ),
     (
@@ -296,7 +295,7 @@ ROWS = [
         "fixed_stated",
         "Mp 0.28 MJ",
         "Faedi et al. 2011",
-        P + "hdo39.txt:901-902,1176-1200",
+        "arXiv:2607.19579 hdo39.txt:901-902,1176-1200",
         "",
     ),
     (
@@ -308,7 +307,7 @@ ROWS = [
         "fixed_stated",
         "Mp 0.201 MJ",
         "Mancini et al. 2018",
-        P + "heinke_raw.txt:484-487,2032; heinke.txt:288-300",
+        "arXiv:2604.01219 heinke_raw.txt:484-487,2032; heinke.txt:288-300",
         "not in the prior table",
     ),
     (
@@ -320,7 +319,7 @@ ROWS = [
         "fixed_stated",
         "Mp 137 Earth masses",
         "Fortney et al. 2011",
-        P + "kepler12.txt:620-621",
+        "arXiv:2611.41912 kepler12.txt:620-621",
         "",
     ),
     (
@@ -332,7 +331,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "krishnamurthy.txt:929-995",
+        "arXiv:2505.20588 krishnamurthy.txt:929-995",
         "",
     ),
     (
@@ -344,7 +343,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "krishnamurthy.txt:1049-1052",
+        "arXiv:2505.20588 krishnamurthy.txt:1049-1052",
         "fitted list given, no gravity",
     ),
     (
@@ -356,7 +355,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "krishnamurthy.txt:1079-1082",
+        "arXiv:2505.20588 krishnamurthy.txt:1079-1082",
         "fitted list given, no gravity",
     ),
     (
@@ -368,7 +367,7 @@ ROWS = [
         "fixed_stated",
         "value not given",
         "Piaulet et al. 2021",
-        P + "krishnamurthy.txt:1116-1120",
+        "arXiv:2505.20588 krishnamurthy.txt:1116-1120",
         "",
     ),
     (
@@ -380,7 +379,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "louie.txt:3736-3745",
+        "arXiv:2412.03675 louie.txt:3736-3745",
         "'...' in the log g row; table order scrambled, pairing [I]",
     ),
     (
@@ -392,7 +391,7 @@ ROWS = [
         "uniform_logg_wide",
         "U(2.2, 3.0)",
         "",
-        P + "louie.txt:2629,3468",
+        "arXiv:2412.03675 louie.txt:2629,3468",
         "pairing in the scrambled table [I]",
     ),
     (
@@ -404,7 +403,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "mukherjee.txt:2456-2520",
+        "arXiv:2505.10910 mukherjee.txt:2456-2520",
         "same text as wasp94_arxiv.txt; counted once",
     ),
     (
@@ -416,7 +415,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "mukherjee.txt:1767-1771",
+        "arXiv:2505.10910 mukherjee.txt:1767-1771",
         "12 free parameters listed",
     ),
     (
@@ -428,7 +427,7 @@ ROWS = [
         "fixed_stated",
         "Mp 0.281 MJ",
         "",
-        P + "powell.txt:1208",
+        "arXiv:2407.07965 powell.txt:1208",
         "text says six codes; seven code sections",
     ),
     (
@@ -440,7 +439,7 @@ ROWS = [
         "fixed_stated",
         "log g 2.63",
         "",
-        P + "powell.txt:1246",
+        "arXiv:2407.07965 powell.txt:1246",
         "",
     ),
     (
@@ -452,7 +451,7 @@ ROWS = [
         "fixed_stated",
         "Mp 0.281 MJ",
         "",
-        P + "powell.txt:1267",
+        "arXiv:2407.07965 powell.txt:1267",
         "",
     ),
     (
@@ -464,7 +463,7 @@ ROWS = [
         "gaussian_logg",
         "Gaussian on surface gravity, numbers not in text",
         "measured value",
-        P + "powell.txt:1165,1305-1307",
+        "arXiv:2407.07965 powell.txt:1165,1305-1307",
         "",
     ),
     (
@@ -476,7 +475,7 @@ ROWS = [
         "fixed_stated",
         "Mp 0.281 MJ",
         "",
-        P + "powell.txt:1336",
+        "arXiv:2407.07965 powell.txt:1336",
         "",
     ),
     (
@@ -488,7 +487,7 @@ ROWS = [
         "fixed_stated",
         "as NEMESIS",
         "",
-        P + "powell.txt:1374-1375",
+        "arXiv:2407.07965 powell.txt:1374-1375",
         "",
     ),
     (
@@ -500,7 +499,7 @@ ROWS = [
         "fixed_stated",
         "Mp 0.281 MJ",
         "",
-        P + "powell.txt:1417",
+        "arXiv:2407.07965 powell.txt:1417",
         "",
     ),
     (
@@ -512,7 +511,7 @@ ROWS = [
         "grid",
         "",
         "",
-        P + "radica23.txt:1486-1600",
+        "arXiv:2305.17001 radica23.txt:1486-1600",
         "",
     ),
     (
@@ -524,7 +523,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "radica26.txt:721-990",
+        "arXiv:2604.05049 radica26.txt:721-990",
         "no gravity or planet mass anywhere in the text",
     ),
     (
@@ -536,7 +535,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "radica26.txt:721-990",
+        "arXiv:2604.05049 radica26.txt:721-990",
         "",
     ),
     (
@@ -548,7 +547,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "radica26.txt:721-990",
+        "arXiv:2604.05049 radica26.txt:721-990",
         "",
     ),
     (
@@ -560,7 +559,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "radica26.txt:721-990",
+        "arXiv:2604.05049 radica26.txt:721-990",
         "",
     ),
     (
@@ -572,7 +571,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "radica26.txt:721-990",
+        "arXiv:2604.05049 radica26.txt:721-990",
         "",
     ),
     (
@@ -584,7 +583,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "taylor23.txt:440-700",
+        "arXiv:2305.16887 taylor23.txt:440-700",
         "",
     ),
     (
@@ -596,7 +595,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "taylor23.txt:440-700",
+        "arXiv:2305.16887 taylor23.txt:440-700",
         "",
     ),
     (
@@ -608,7 +607,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "taylor23.txt:440-700",
+        "arXiv:2305.16887 taylor23.txt:440-700",
         "",
     ),
     (
@@ -620,7 +619,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "taylor23.txt:440-700",
+        "arXiv:2305.16887 taylor23.txt:440-700",
         "",
     ),
     (
@@ -632,7 +631,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "toi5205.txt:1241-1262,1660-1700",
+        "arXiv:2502.06966 toi5205.txt:1241-1262,1660-1700",
         "prior table seen in part; stellar log g only",
     ),
     (
@@ -644,7 +643,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "wasp178.txt:991-1012,1030-1074",
+        "arXiv:2503.15472 wasp178.txt:991-1012,1030-1074",
         "table lists 'selected' parameters",
     ),
     (
@@ -656,7 +655,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "wasp178.txt:1111-1114",
+        "arXiv:2503.15472 wasp178.txt:1111-1114",
         "10 free parameters listed",
     ),
     (
@@ -668,7 +667,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "wasp52_g395h.txt:536-640",
+        "arXiv:2609.21810 wasp52_g395h.txt:536-640",
         "",
     ),
     (
@@ -680,7 +679,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "wasp52_g395h.txt:536-640",
+        "arXiv:2609.21810 wasp52_g395h.txt:536-640",
         "",
     ),
     (
@@ -692,7 +691,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "wasp52_niriss.txt:640-760",
+        "arXiv:2412.17072 wasp52_niriss.txt:640-760",
         "",
     ),
     (
@@ -704,7 +703,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "wasp96pan.txt:805-808",
+        "arXiv:2511.16771 wasp96pan.txt:805-808",
         "fitted list: radius, temperature, offset, abundances",
     ),
     (
@@ -716,7 +715,7 @@ ROWS = [
         "gaussian_logg",
         "Gaussian on gravity, numbers not in text",
         "Bonomo et al. 2017",
-        F + "kirk25_w15.txt:614",
+        "arXiv:2410.08116 kirk25_w15.txt:614",
         "",
     ),
     (
@@ -728,7 +727,7 @@ ROWS = [
         "gaussian_logg",
         "N(2.828, 0.041)",
         "Bonomo et al. 2017 [I]",
-        F + "kirk25_w15.txt:926",
+        "arXiv:2410.08116 kirk25_w15.txt:926",
         "",
     ),
     (
@@ -740,7 +739,7 @@ ROWS = [
         "fixed_stated",
         "Mp 0.542 MJ",
         "Bonomo et al. 2017",
-        F + "kirk25_w15.txt:919,1495-1500",
+        "arXiv:2410.08116 kirk25_w15.txt:919,1495-1500",
         "a test with a Gaussian mass prior (Bonomo et al. 2017) made no difference to the posteriors",
     ),
     (
@@ -752,7 +751,7 @@ ROWS = [
         "uniform_mass_narrow",
         "U(0.95, 1.05) x Mp",
         "Table 1 masses (e.g. Bonomo et al. 2017; Blazek et al. 2022)",
-        F + "ahrer26_survey.txt:213-235,258",
+        "arXiv:2612.07155 ahrer26_survey.txt:213-235,258",
         "no reason for the 5 % range in the text read",
     ),
     (
@@ -764,7 +763,7 @@ ROWS = [
         "grid",
         "",
         "",
-        F + "ahrer26_survey.txt:330-352",
+        "arXiv:2612.07155 ahrer26_survey.txt:330-352",
         "generic grid rescaled to each planet's gravity",
     ),
     (
@@ -776,7 +775,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        F + "constantinou23.txt:275-290",
+        "arXiv:2301.02564 constantinou23.txt:275-290",
         "21 free parameters listed",
     ),
     (
@@ -788,7 +787,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        F + "bell23.txt:522-529",
+        "arXiv:2309.04042 bell23.txt:522-529",
         "17 transmission parameters listed",
     ),
     (
@@ -800,7 +799,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        F + "fu24_hd189.txt:1212-1221",
+        "arXiv:2407.06163 fu24_hd189.txt:1212-1221",
         "",
     ),
     (
@@ -812,7 +811,7 @@ ROWS = [
         "grid",
         "",
         "",
-        F + "fu24_hd189.txt:2797-2830",
+        "arXiv:2407.06163 fu24_hd189.txt:2797-2830",
         "grid priors list no gravity",
     ),
     (
@@ -824,7 +823,7 @@ ROWS = [
         "fixed_stated",
         "log g 2.45",
         "",
-        F + "welbanks24.txt:1205-1207",
+        "arXiv:2405.11018 welbanks24.txt:1205-1207",
         "",
     ),
     (
@@ -836,7 +835,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        F + "welbanks24.txt:1245-1247",
+        "arXiv:2405.11018 welbanks24.txt:1245-1247",
         "follows the CHIMERA setup [I]",
     ),
     (
@@ -848,11 +847,11 @@ ROWS = [
         "grid",
         "",
         "",
-        F + "welbanks24.txt:1092-1106",
+        "arXiv:2405.11018 welbanks24.txt:1092-1106",
         "",
     ),
-    ("Sing et al. 2024", "", "WASP-107b", "yes", "ATMO", "not_stated", "", "", F + "sing24.txt:409-543", ""),
-    ("Sing et al. 2024", "", "WASP-107b", "yes", "NEMESIS", "not_stated", "", "", F + "sing24.txt:645", ""),
+    ("Sing et al. 2024", "", "WASP-107b", "yes", "ATMO", "not_stated", "", "", "arXiv:2405.11027 sing24.txt:409-543", ""),
+    ("Sing et al. 2024", "", "WASP-107b", "yes", "NEMESIS", "not_stated", "", "", "arXiv:2405.11027 sing24.txt:645", ""),
     (
         "Xue et al. 2024",
         "2310.03245",
@@ -862,7 +861,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        F + "xue24_hd209.txt:183-203",
+        "arXiv:2310.03245 xue24_hd209.txt:183-203",
         "free parameter list has no mass",
     ),
     (
@@ -874,7 +873,7 @@ ROWS = [
         "grid",
         "",
         "",
-        F + "rustamkulov23.txt:713-716; alderson23.txt:905-960; feinstein23.txt:947-1052",
+        "arXiv:2211.10487 rustamkulov23.txt:713-716; alderson23.txt:905-960; feinstein23.txt:947-1052",
         "grids made for WASP-39b",
     ),
     (
@@ -886,7 +885,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "triantafillides26_w80.txt",
+        "arXiv:2604.13168 triantafillides26_w80.txt",
         "saved web text has no method detail",
     ),
     (
@@ -898,7 +897,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "gressier25.txt:528-534,1800-1850",
+        "arXiv:2509.16082 gressier25.txt:528-534,1800-1850",
         "prior table has no mass",
     ),
     (
@@ -910,7 +909,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "gressier25.txt:540-560,1800-1850",
+        "arXiv:2509.16082 gressier25.txt:540-560,1800-1850",
         "",
     ),
     (
@@ -922,7 +921,7 @@ ROWS = [
         "gaussian_mass",
         "N(0.101, 0.005) MJ",
         "Hellier et al. 2019",
-        P + "mayo25.txt:1076,1105,196",
+        "arXiv:2501.00609 mayo25.txt:1076,1105,196",
         "",
     ),
     (
@@ -934,7 +933,7 @@ ROWS = [
         "gaussian_mass",
         "N(0.101, 0.005) MJ",
         "Hellier et al. 2019",
-        P + "mayo25.txt:1091",
+        "arXiv:2501.00609 mayo25.txt:1091",
         "",
     ),
     (
@@ -946,7 +945,7 @@ ROWS = [
         "gaussian_mass",
         "N(0.101, 0.005) MJ",
         "Hellier et al. 2019",
-        P + "mayo25.txt:1123-1125",
+        "arXiv:2501.00609 mayo25.txt:1123-1125",
         "also a Gaussian on the stellar radius",
     ),
     (
@@ -958,7 +957,7 @@ ROWS = [
         "fixed_stated",
         "Mp 19.8 Earth masses",
         "Borsato et al. 2024",
-        P + "barat26.txt:364-365,2450-2451",
+        "arXiv:2605.02036 barat26.txt:364-365,2450-2451",
         "",
     ),
     (
@@ -970,7 +969,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "barat26.txt:541-551",
+        "arXiv:2605.02036 barat26.txt:541-551",
         "",
     ),
     (
@@ -982,7 +981,7 @@ ROWS = [
         "grid",
         "Mp 19.8 Earth masses",
         "Borsato et al. 2024",
-        P + "barat26.txt:876-878",
+        "arXiv:2605.02036 barat26.txt:876-878",
         "",
     ),
     (
@@ -994,7 +993,7 @@ ROWS = [
         "fixed_stated",
         "Mp 0.525 MJ, log g 2.82",
         "McCreery et al. 2026",
-        P + "ashtari26.txt:2229-2300,2368-2369",
+        "arXiv:2608.28538 ashtari26.txt:2229-2300,2368-2369",
         "",
     ),
     (
@@ -1006,7 +1005,7 @@ ROWS = [
         "fixed_stated",
         "log g 2.824",
         "McCreery et al. 2026",
-        P + "ashtari26.txt:2229-2300",
+        "arXiv:2608.28538 ashtari26.txt:2229-2300",
         "",
     ),
     (
@@ -1018,7 +1017,7 @@ ROWS = [
         "gaussian_logg",
         "N(2.858, 0.026)",
         "Mp 0.74, Rp 1.595 (Raynard et al. 2018)",
-        P + "fairman26.txt:670-732",
+        "arXiv:2603.18332 fairman26.txt:670-732",
         "footnote: log g and its error from Mp and Rp; 0.026 dex equals the radius error alone "
         "(2 x 0.047/1.595 / ln 10); with the 17 % mass error it would be about 0.08 dex [I]",
     ),
@@ -1031,7 +1030,7 @@ ROWS = [
         "gaussian_logg",
         "N(2.858, 0.026)",
         "Raynard et al. 2018",
-        P + "fairman26.txt:670-732,919",
+        "arXiv:2603.18332 fairman26.txt:670-732,919",
         "",
     ),
     (
@@ -1043,7 +1042,7 @@ ROWS = [
         "fixed_stated",
         "Mancini et al. 2018 mass",
         "Mancini et al. 2018",
-        P + "crouzet25.txt:430-435,1555",
+        "arXiv:2507.18722 crouzet25.txt:430-435,1555",
         "0.201+-0.011 MJ in Table A",
     ),
     (
@@ -1055,7 +1054,7 @@ ROWS = [
         "fixed_stated",
         "as ARCiS",
         "",
-        P + "crouzet25.txt:459",
+        "arXiv:2507.18722 crouzet25.txt:459",
         "'other assumptions and priors were identical'",
     ),
     (
@@ -1067,7 +1066,7 @@ ROWS = [
         "gaussian_mass",
         "N(0.456, 0.05) MJ",
         "the planet's mass",
-        P + "ahrer25_w94g395h.txt:805-806,2445-2480",
+        "arXiv:2505.11224 ahrer25_w94g395h.txt:805-806,2445-2480",
         "",
     ),
     (
@@ -1079,7 +1078,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "ahrer25_w94g395h.txt:2445-2480",
+        "arXiv:2505.11224 ahrer25_w94g395h.txt:2445-2480",
         "mass row only in the pRT block",
     ),
     (
@@ -1091,7 +1090,7 @@ ROWS = [
         "uniform_logg_wide",
         "U(2.5, 3.5)",
         "",
-        P + "maguire26_hd209limbs.txt:1452-1470",
+        "arXiv:2609.16834 maguire26_hd209limbs.txt:1452-1470",
         "posterior 2.535, near the lower edge",
     ),
     (
@@ -1103,7 +1102,7 @@ ROWS = [
         "uniform_mass_narrow",
         "U(0.6935, 0.7665) MJ (+-5 %)",
         "literature value",
-        P + "maguire26_hd209limbs.txt:1694-1705",
+        "arXiv:2609.16834 maguire26_hd209limbs.txt:1694-1705",
         "",
     ),
     (
@@ -1115,7 +1114,7 @@ ROWS = [
         "gaussian_mass",
         "N(0.281, 0.032) MJ",
         "Mancini et al. 2018",
-        P + "tada25_w39chromatic.txt:1795-1811,1848-1849",
+        "arXiv:2503.08988 tada25_w39chromatic.txt:1795-1811,1848-1849",
         "same RT code as the survey",
     ),
     (
@@ -1127,7 +1126,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "chen25_w39twolimb.txt:166-200",
+        "arXiv:2504.00419 chen25_w39twolimb.txt:166-200",
         "Table 1 free parameters, no mass",
     ),
     (
@@ -1139,7 +1138,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "espinoza24.txt:228-240",
+        "arXiv:2407.10294 espinoza24.txt:228-240",
         "",
     ),
     (
@@ -1151,7 +1150,7 @@ ROWS = [
         "grid",
         "",
         "",
-        P + "murphy24_w107.txt:938-948",
+        "arXiv:2406.09863 murphy24_w107.txt:938-948",
         "",
     ),
     # HST-era or method papers
@@ -1164,7 +1163,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "alderson22.txt:1873-1880",
+        "arXiv:2203.02434 alderson22.txt:1873-1880",
         "uniform prior table has no gravity",
     ),
     (
@@ -1176,7 +1175,7 @@ ROWS = [
         "fixed_implied",
         "",
         "",
-        P + "alderson22.txt:2746-2760",
+        "arXiv:2203.02434 alderson22.txt:2746-2760",
         "6 free parameters listed",
     ),
     (
@@ -1188,7 +1187,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "lewis20.txt:612-640",
+        "arXiv:2010.08551 lewis20.txt:612-640",
         "",
     ),
     (
@@ -1200,10 +1199,10 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "lewis20.txt:612-640",
+        "arXiv:2010.08551 lewis20.txt:612-640",
         "",
     ),
-    ("Lewis et al. 2020", "2010.08551", "HAT-P-41b", "no", "ATMO", "not_stated", "", "", P + "lewis20.txt:612-640", ""),
+    ("Lewis et al. 2020", "2010.08551", "HAT-P-41b", "no", "ATMO", "not_stated", "", "", "arXiv:2010.08551 lewis20.txt:612-640", ""),
     (
         "Rathcke et al. 2021",
         "2104.10688",
@@ -1213,7 +1212,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "wasp79.txt:1386-1660",
+        "arXiv:2104.10688 wasp79.txt:1386-1660",
         "",
     ),
     (
@@ -1225,7 +1224,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "wasp79.txt:1386-1660",
+        "arXiv:2104.10688 wasp79.txt:1386-1660",
         "",
     ),
     (
@@ -1237,7 +1236,7 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "wasp79.txt:1386-1660",
+        "arXiv:2104.10688 wasp79.txt:1386-1660",
         "",
     ),
     (
@@ -1249,10 +1248,10 @@ ROWS = [
         "not_stated",
         "",
         "",
-        P + "pinhas18.txt:470-478",
+        "arXiv:1808.10017 pinhas18.txt:470-478",
         "the fixed gravity there is the star's",
     ),
-    ("Welbanks et al. 2022", "", "HAT-P-41b", "no", "Aurora", "not_stated", "", "", P + "welbanks22.txt:446-480", ""),
+    ("Welbanks et al. 2022", "", "HAT-P-41b", "no", "Aurora", "not_stated", "", "", "arXiv:2212.03872 welbanks22.txt:446-480", ""),
     (
         "MacDonald & Madhusudhan 2017",
         "1701.01113",
@@ -1262,7 +1261,7 @@ ROWS = [
         "fixed_stated",
         "g(Rp) 9.192 m/s^2",
         "",
-        F + "macmad17.txt:263-265",
+        "arXiv:1701.01113 macmad17.txt:263-265",
         "",
     ),
 ]

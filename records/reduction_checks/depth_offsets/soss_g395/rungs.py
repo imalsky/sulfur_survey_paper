@@ -1,7 +1,7 @@
 """Rungs toward each paper's stated recipe on our Stage 4 pub light curves (least squares; base = rung 1 of base.py).
 
 Paper values, each from a file on disk:
-- HAT-P-12b SOSS, Heinke et al. 2026 Table A.1 (records/planet_papers/pdf/heinke.txt lines 1115-1160) and the
+- HAT-P-12b SOSS, Heinke et al. 2026 Table A.1 (arXiv:2604.01219 heinke.txt lines 1115-1160) and the
   record's fit_lcurves.py: t0 60115.447938, a/R* 11.69, b 0.258 (white fit, held per bin); per-bin LD fixed at
   ExoTiC-LD Stagger nearest node (ld_hatp12b.py); constant baseline only (mflux); every integration but 0 fitted.
 - WASP-107b SOSS, Krishnamurthy et al. 2026 (krishnamurthy.txt lines 439-448, Table 1): T0 and b per order, a from

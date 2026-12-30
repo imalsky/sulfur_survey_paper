@@ -1,5 +1,5 @@
 """HD 209458b F322W2 and F444W: our Stage 4 pub light curves refit by least squares with Xue et al. 2024's stated
-choices (paper text records/planet_papers/pdf/xue24_hd209.txt Sec. 2 and Table 1): orbit a/R* 8.84, i 86.74 (visit-2
+choices (paper text arXiv:2310.03245 xue24_hd209.txt Sec. 2 and Table 1): orbit a/R* 8.84, i 86.74 (visit-2
 white light, both visits), circular, P 3.52474859, t0 per visit (Eureka!: 59889.72649 F444W visit 1, 59893.25125
 F322W2 visit 2); start trim 990 (visit 1, F444W) and 1176 (visit 2, F322W2) integrations; quadratic limb darkening
 free in Kipping q1, q2 (uniform 0-1); linear trend c0 + c1 t (as ours). 2x2x2 over orbit, trim and limb darkening.

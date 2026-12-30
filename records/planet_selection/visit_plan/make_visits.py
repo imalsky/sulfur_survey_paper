@@ -11,8 +11,8 @@ Sources:
 - Ephemeris, system and stellar numbers: `records/planet_parameters/reduction_params.csv` (the values of the G395
   targets in code/reduction_pipeline/targets.toml); WASP-107 b and GJ 3470 b from the Archive pscomppars download
   `records/planet_parameters/downloads/nasa/all.csv`. TOI-1130 b uses its measured mid-transit time (TTVs).
-- Paper values (PAPER below): read by hand from the saved texts in records/planet_papers/pdf/ and
-  records/reduction_recipe_notes/downloads/; each entry names its paper and section.
+- Paper values (PAPER below): read by hand from the papers' texts; each entry names its paper (arXiv number, text
+  file as listed in records/planet_papers/papers.csv) and section.
 """
 
 import csv
@@ -106,7 +106,7 @@ PAPER = {
         tilt_note="none: 'No impactful tilt events were noted'",
         spot_phase=None,
         spot_note="none: NGTS/TESS monitoring shows no spot crossings",
-        src="records/planet_papers/pdf/ahrer23_w39nircam.txt (main text; Extended Data Fig. 2 caption)",
+        src="arXiv:2211.10489 ahrer23_w39nircam.txt (main text; Extended Data Fig. 2 caption)",
     ),
     "1274/2": dict(
         paper="Xue et al. 2024 (ApJL 963, L5; arXiv:2310.03245)",
@@ -122,7 +122,7 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="none mentioned",
-        src="records/planet_papers/pdf/xue24_hd209.txt (Sec. 2: 'the second observation' is F322W2, 9,473 ints)",
+        src="arXiv:2310.03245 xue24_hd209.txt (Sec. 2: 'the second observation' is F322W2, 9,473 ints)",
     ),
     "1274/3": dict(
         paper="Xue et al. 2024 (ApJL 963, L5; arXiv:2310.03245)",
@@ -137,7 +137,7 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="none mentioned",
-        src="records/planet_papers/pdf/xue24_hd209.txt (Sec. 2: 'the first observation' is F444W, 7,107 ints)",
+        src="arXiv:2310.03245 xue24_hd209.txt (Sec. 2: 'the first observation' is F444W, 7,107 ints)",
     ),
     "1633/4": dict(
         paper="Fu et al. 2024 (Nature 632, 752; arXiv:2407.06163), analysis A",
@@ -158,7 +158,7 @@ PAPER = {
         "phase range); analysis C uses -0.000519 to +0.00695, analysis D integrations 6500-7200. The phases are "
         "anchored here on the catalogue-predicted tc: the paper gives no fitted mid-time for this visit (its "
         "analysis B phases with the Baluev et al. 2019 ephemeris), so the offset from their anchor is not measured",
-        src="scratch download of arXiv:2407.06163, saved as records/planet_papers/pdf/fu24_hd189.txt (Methods, "
+        src="arXiv:2407.06163 fu24_hd189.txt (Methods, "
         "analyses A-D)",
     ),
     "1633/5": dict(
@@ -174,7 +174,7 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="no visible spot crossing in the F444W visit",
-        src="records/planet_papers/pdf/fu24_hd189.txt",
+        src="arXiv:2407.06163 fu24_hd189.txt",
     ),
     "1185/2": dict(
         paper="Bell et al. 2023 (Nature 623, 709; arXiv:2309.04042)",
@@ -189,7 +189,7 @@ PAPER = {
         tilt_note="none: 'No mirror tilt events were evident'",
         spot_phase=None,
         spot_note="none: 'nor any starspot crossings in the transit observations'",
-        src="records/planet_papers/pdf/bell23_w80.txt (Methods, Eureka! reduction and fits)",
+        src="arXiv:2309.04042 bell23_w80.txt (Methods, Eureka! reduction and fits)",
     ),
     "1185/103": dict(
         paper="Triantafillides et al. 2026 (arXiv:2604.13168)",
@@ -206,7 +206,7 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="occulted spot just before egress, fitted (Gaussian from F210M; fleck in Eureka!); no times given",
-        src="records/reduction_recipe_notes/downloads/2604.13168.txt (Sec. 3.2.2, 3.5)",
+        src="arXiv:2604.13168 (Sec. 3.2.2, 3.5)",
     ),
     "2783/1": dict(
         paper="Powell et al. 2024 (Nature 626, 979; arXiv:2407.07965), Eureka! reduction",
@@ -222,7 +222,7 @@ PAPER = {
         tilt_note="none: 'no evidence for mirror tilts'",
         spot_phase=None,
         spot_note="none mentioned",
-        src="records/planet_papers/pdf/powell.txt (Methods, Eureka!)",
+        src="arXiv:2407.07965 powell.txt (Methods, Eureka!)",
     ),
     "2667/51": dict(
         paper="Chubb et al. 2026 (arXiv:2606.00177), ExoTiC-MIRI 1-leaf spectrum",
@@ -239,7 +239,7 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="none mentioned",
-        src="records/planet_papers/pdf/chubb.txt (Sec. 2, 3; App. Eureka! comparison; Fig. 3)",
+        src="arXiv:2606.00177 chubb.txt (Sec. 2, 3; App. Eureka! comparison; Fig. 3)",
     ),
     "1281/1": dict(
         paper="Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), CASCADe reduction (Bouwman et al. in prep.)",
@@ -255,7 +255,7 @@ PAPER = {
         tilt_note="not stated",
         spot_phase=None,
         spot_note="not stated",
-        src="records/planet_papers/pdf/heinke_raw.txt (Sec. 2)",
+        src="arXiv:2604.01219 heinke_raw.txt (Sec. 2)",
     ),
     "1177/1": dict(
         paper="Triantafillides et al. 2026 (arXiv:2604.13168), Eureka! reduction",
@@ -270,7 +270,7 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="occulted spots just before egress, three fleck spots fitted; no times given",
-        src="records/reduction_recipe_notes/downloads/2604.13168.txt (Sec. 3.5, 3.6, 3.8.1)",
+        src="arXiv:2604.13168 (Sec. 3.5, 3.6, 3.8.1)",
     ),
     "1366/1": dict(
         paper="Carter et al. 2024 (Nat. Astron. 8, 1008), SOSS R=100",
@@ -286,8 +286,8 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="none mentioned",
-        src="arXiv:2211.10493 saved as records/planet_papers/pdf/feinstein23_w39soss.txt (main text); "
-        "records/reduction_recipe_notes/downloads/2407.13893.txt",
+        src="arXiv:2211.10493 feinstein23_w39soss.txt (main text); "
+        "arXiv:2407.13893",
     ),
     "1281/3": dict(
         paper="Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), exoTEDRF",
@@ -306,7 +306,7 @@ PAPER = {
         spot_phase=None,
         spot_note="suspected spot crossing at integrations 164-179 (25 min after mid-transit); the paper keeps the "
         "spotless model, so no window is listed for the driver",
-        src="records/planet_papers/pdf/heinke_raw.txt (Sec. 3, 5.1)",
+        src="arXiv:2604.01219 heinke_raw.txt (Sec. 3, 5.1)",
     ),
     "2062/4": dict(
         paper="Mayo et al. 2025 (AJ 170, 50; arXiv:2501.00609), Ahsoka + Eureka!",
@@ -321,7 +321,7 @@ PAPER = {
         tilt_note="none: no mirror tilt seen",
         spot_phase=None,
         spot_note="none mentioned",
-        src="records/planet_papers/pdf/mayo25.txt (App. A-B)",
+        src="arXiv:2501.00609 mayo25.txt (App. A-B)",
     ),
     "2734/2": dict(
         paper="Radica et al. 2026 (arXiv:2604.05049), exoTEDRF SOSS R=300",
@@ -345,7 +345,7 @@ PAPER = {
         "was disfavoured; Radica et al. 2026 remove it by PCA",
         spot_phase=None,
         spot_note="none mentioned",
-        src="records/planet_papers/pdf/radica23.txt (Sec. 3.1, App. C); radica26.txt (Sec. 2.2)",
+        src="arXiv:2305.17001 radica23.txt (Sec. 3.1, App. C); arXiv:2604.05049 radica26.txt (Sec. 2.2)",
     ),
     "3385/4": dict(
         paper="Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), exoTEDRF",
@@ -365,7 +365,7 @@ PAPER = {
         "given, so none is listed for the driver",
         spot_phase=None,
         spot_note="none mentioned",
-        src="records/planet_papers/pdf/barat26.txt (Sec. 3.2)",
+        src="arXiv:2605.02036 barat26.txt (Sec. 3.2)",
     ),
     "1224/3": dict(
         paper="Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), FIREFLy",
@@ -382,7 +382,7 @@ PAPER = {
         spot_phase=None,
         spot_note="spot crossing shortly after mid-transit, modelled empirically (masking gave equivalent results); "
         "no times given. Murphy et al. 2025 see a second one near third contact",
-        src="arXiv:2405.11027 saved as records/planet_papers/pdf/sing24_w107g395h.txt (Methods); murphy.txt (4.2.2)",
+        src="arXiv:2405.11027 sing24_w107g395h.txt (Methods); arXiv:2505.13602 murphy.txt (4.2.2)",
     ),
     "1201/502": dict(
         paper="",
@@ -398,7 +398,7 @@ PAPER = {
         tilt_note="",
         spot_phase=None,
         spot_note="",
-        src="arXiv:2601.00640 saved as records/planet_papers/pdf/wu26_w107ecl.txt",
+        src="arXiv:2601.00640 wu26_w107ecl.txt",
     ),
     "1185/8": dict(
         paper="Welbanks et al. 2024 (Nature 630, 836; arXiv:2405.11018), fiducial Eureka!",
@@ -413,7 +413,7 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="none: no spot crossings in NIRCam",
-        src="arXiv:2405.11018 saved as records/planet_papers/pdf/welbanks24_w107.txt (Methods)",
+        src="arXiv:2405.11018 welbanks24_w107.txt (Methods)",
     ),
     "1185/9": dict(
         paper="Welbanks et al. 2024 (Nature 630, 836; arXiv:2405.11018), fiducial Eureka!",
@@ -428,7 +428,7 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="none: no spot crossings in NIRCam",
-        src="records/planet_papers/pdf/welbanks24_w107.txt (Methods)",
+        src="arXiv:2405.11018 welbanks24_w107.txt (Methods)",
     ),
     "1280/1": dict(
         paper="Dyrek et al. 2024 (Nature 625, 51; arXiv:2311.12515), Eureka! reduction",
@@ -444,7 +444,7 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="none: no spot crossings in MIRI (Welbanks)",
-        src="records/planet_papers/pdf/dyrek.txt (Methods 1.2); welbanks24_w107.txt",
+        src="arXiv:2311.12515 dyrek.txt (Methods 1.2); arXiv:2405.11018 welbanks24_w107.txt",
     ),
     "1201/8": dict(
         paper="Krishnamurthy et al. 2026 (Nat. Astron. 10, 258; arXiv:2505.20588), exoTEDRF",
@@ -459,7 +459,7 @@ PAPER = {
         tilt_note="none mentioned",
         spot_phase=None,
         spot_note="Murphy et al. 2025 see possible spot crossings near second and third contact; no times given",
-        src="records/planet_papers/pdf/krishnamurthy.txt (Methods); murphy.txt (4.2.2)",
+        src="arXiv:2505.20588 krishnamurthy.txt (Methods); arXiv:2505.13602 murphy.txt (4.2.2)",
     ),
     "1185/16": dict(
         paper="Beatty et al. 2024 (arXiv:2406.04450)",
@@ -478,7 +478,7 @@ PAPER = {
         tilt_note="none: 'No mirror tilt events were evident in either observation'",
         spot_phase=None,
         spot_note="none mentioned",
-        src="records/planet_papers/pdf/beatty.txt (Sec. 2, App. A-B)",
+        src="arXiv:2406.04450 beatty.txt (Sec. 2, App. A-B)",
     ),
     "1185/17": dict(
         paper="Beatty et al. 2024 (arXiv:2406.04450)",
@@ -493,7 +493,7 @@ PAPER = {
         tilt_note="none: 'No mirror tilt events were evident in either observation'",
         spot_phase=None,
         spot_note="none mentioned",
-        src="records/planet_papers/pdf/beatty.txt",
+        src="arXiv:2406.04450 beatty.txt",
     ),
     "1201/10": dict(
         paper="",
@@ -509,7 +509,7 @@ PAPER = {
         tilt_note="",
         spot_phase=None,
         spot_note="",
-        src="arXiv:2612.25669 saved as records/planet_papers/pdf/flagg26_gj3470ecl.txt",
+        src="arXiv:2612.25669 flagg26_gj3470ecl.txt",
     ),
     "4536/1": dict(
         paper="",

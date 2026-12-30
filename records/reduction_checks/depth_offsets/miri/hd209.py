@@ -7,7 +7,7 @@ from lsqlib import OUT, PAPER, load, offset_change, run
 
 T = "HD209458b_MIRI_LRS"
 RAW = PAPER + "/data/published_spectra/raw/zenodo_20089901_HD209458b_MIRI_ChubbGrant/"
-# Chubb et al. 2026 Sec. 3 (records/planet_papers/pdf/chubb.txt lines 762-766): i 86.71, a/R* 8.78, t0 2460140.48408
+# Chubb et al. 2026 Sec. 3 (arXiv:2606.00177 chubb.txt lines 762-766): i 86.71, a/R* 8.78, t0 2460140.48408
 THEIRS = dict(t0=2460140.48408 - 2400000.5, a=8.78, inc=86.71)
 
 L = load(T)
