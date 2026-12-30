@@ -1893,7 +1893,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - It was not made for WASP-107b: too few rows of its stopped run fit the corrected spectra, and it was not repeated on the final fit. HD 189733b's was made with new
     samples, since its saved rows do not reach the spotted solution.
   - S/C, on the ten finished giant fits (six with new cold solves) [M, `records/retrieval_method_checks/reweighting/results/spots_sc.txt`]. Typical spots lower it on HD 189733b by 0.22 +- 0.04 dex
-    (0.6 sigma; C/O +0.7, S/O -0.2). They move it by -0.19 +- 0.06 on WASP-80b (0.5 sigma), -0.09 +- 0.08 on WASP-39b, -0.08 +- 0.04 on HAT-P-12b, and by 0.02 or less on HAT-P-30b, NGTS-2b, WASP-15b, HAT-P-1b, HD 209458b and WASP-96b.
+    (0.6 sigma; C/O +0.7, S/O -0.2). A spot cover left unknown (half-normal, one sigma 4.6 % a visit) lowers it by the same 0.21 dex and raises C/H by 0.16 dex, with C/H's 84 % limit going from 2.9 to 10 times solar (392 effective rows). Typical spots move it by -0.19 +- 0.06 on WASP-80b (0.5 sigma), -0.09 +- 0.08 on WASP-39b, -0.08 +- 0.04 on HAT-P-12b, and by 0.02 or less on HAT-P-30b, NGTS-2b, WASP-15b, HAT-P-1b, HD 209458b and WASP-96b.
     A spot prior in place of the typical cover gives -0.10 +- 0.05 on WASP-80b and -0.21 +- 0.05 on HAT-P-12b. It is not measured on WASP-39b and WASP-96b (too few rows).
   - An outside review had advised such a test beside a spot-free main fit, and against one spot parameter in every main fit:
     the G395-only planets cannot constrain it, the 1.02 um blue cut removes most of the leverage, and the prior would set
