@@ -355,7 +355,7 @@ Data: NIRSpec G395H.
 
 1. **Accepted difference, cause unknown.** Our redder-detector spectrum slopes by about 70 ppm from end to end against the published one. It agrees with the same paper's second reduction (Tswift).
 
-Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings. The detector records slightly too little light at low charge. Corrected for that, S/C would drop by about 0.3 error bars, but this is not settled.
+Left alone: on the bluer detector, the first half of the readings within each integration gives transits about 100 ppm deeper than the second half. We keep all readings and do not correct the depths (decided). The detector records slightly too little light at low charge. Corrected for that, S/C would drop by about 0.3 error bars, but this is not settled.
 
 ### WASP-80b
 
@@ -505,6 +505,8 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
 - **Levels between instruments.** Two JWST instruments, or two detectors of one, can differ by up to about 1 % of the depth, and MIRI mostly sits low. On MIRI most of it is known: two effects of the counts,
   which are in the errors, and our way of adding up the light, which reads MIRI's shortest wavelengths about 0.3 % too shallow. The last is not corrected: it moves no result by more than its error.
   A free offset for each instrument takes a constant step up. On HD 209458b and WASP-107b the MIRI offset trades against the mineral cloud: with it held at zero, HD 209458b's cloud seems thinner, but that is not settled.
+- **Light lost along the ramp.** NIRSpec depths are 0.3-0.6 % too deep, NIRCam's about 0.2 % too shallow; NIRISS and MIRI are untested. This is
+  an uncertainty, not corrected (decided). S/C moves by at most 0.33 errors, C/O by 1.3 (not settled).
 - **Kzz is one number** for every height and gas. Circulation models give a Kzz that changes with height, temperature and gas.
 - **UV cross sections ignore temperature.** Hot tables would move O/H, C/O, S/O and Kzz by at most about 0.6 sigma on 12 planets (earlier fits). WASP-39b,
   WASP-107b and HAT-P-1b need a new fit to tell.
@@ -531,8 +533,6 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
 **Single planets**
 
 - WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts.
-- NIRSpec loses light at low charge, making depths 0.3-0.6 % too deep. NIRCam depths are about 0.2 % too shallow. We correct nothing.
-  Corrected, HAT-P-1b's S/C would drop by 0.21 dex, not settled.
 - TOI-1130b was observed in three exposures: before, during and after the transit. An offset between them of up to about 30 ppm (60 ppm on NRS1) cannot be told from
   the transit depth. We fit no step (decided).
 - HAT-P-26 may have a companion star (Piskorz et al. 2015, unconfirmed), which would dilute the depths near 4 um. Like every paper on the planet, we do not correct for it.

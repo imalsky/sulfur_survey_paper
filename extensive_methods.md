@@ -1468,9 +1468,9 @@ The entries below are changes that were tested or proposed. Each says whether it
     their best fits without the first and last. The STScI and Eureka! defaults keep it, so this is a deliberate choice. Cost: errors 16 % larger on HD 209458b, 4 % or less on the others [M].
   - The 390 Hz signal is removed (decided), by jwst's `emicorr` step with its `joint` algorithm, which STScI's settings for MIRI time series also run; the earlier spectra keep it. Eureka!'s own `remove_390hz` does the same job
     and stays off, since only one of the two may run. 7 of 14 papers remove the signal, most of them with `emicorr`; of those that say, only Bouwman et al. 2023 leave it. It changes the depth of a 0.5 um band by 3 ppm at most on all five visits [M, `records/reduction_checks/miri_settling/emi_step.log`]. Record: `records/reduction_checks/miri_settling/one_rule/`.
-- **NIRSpec NRS1 depth and the readings used.** Settled by test: all groups are kept and nothing is corrected. The first half of the groups gives deeper NRS1 transits than the second, by 168 +- 14 ppm (0.8 %)
+- **NIRSpec NRS1 depth and the readings used.** All groups are kept and nothing is corrected (decided); the effect is stated as an uncertainty. The first half of the groups gives deeper NRS1 transits than the second, by 168 +- 14 ppm (0.8 %)
   on WASP-107b (groups 1-10 against 11-20) and 101 +- 18 ppm (0.7 %) on HAT-P-1b; all groups together lie halfway on WASP-107b. NRS2 has no mean difference on either planet, but a tilt [M]; that does not make its depth right (below). The likely cause is given below, no paper found
-  corrects it, and the one independent test that can tell (NIRCam F444W on WASP-107b) favours the full ramp on NRS2; on NRS1 no test can tell. G395M is not tested.
+  corrects it, and the one independent test that can tell (NIRCam F444W on WASP-107b) favours the full ramp on NRS2; on NRS1 no test can tell. G395M loses light the same way (below).
   - **WASP-39b shows it too** (published visit, groups 1-35 against 36-70): 101 +- 26 ppm deeper in the first half, 0.5 % of the depth. The marks were set beforehand. The two halves are centred 30 s apart in time, which the fit includes; without that
     term the difference is 126 +- 29 ppm (up to +- 54 with noise shared over time) [M]. A blind repeat with other code found 112 ppm, and 88 with the time term.
   - **Its size against brightness is not settled.** In units of the line (1.2 % of the depth per 1e5 electrons per column and integration), the growth of the difference with the light in a column is 0.91 +- 0.59 on WASP-39b, 1.37 +- 0.69 on HAT-P-1b
@@ -1497,7 +1497,7 @@ The entries below are changes that were tested or proposed. Each says whether it
     On NIRCam the first pairs are 0.4 to 1.2 % too bright, so depths are too shallow: about 0.2 %, between 0.1 and 0.4 %. The excess follows neither charge nor time alone (exponent 0.25 to 0.8) and differs between visits at equal charge, so it is not a linearity error. No early-late gap is seen (errors 0.4 to 0.7 % of the depth).
     On the final fits, every mode corrected (NIRCam at 0.55 of the charge law, 0.25 to 1 tried; NIRISS and MIRI unchanged) [E]: HAT-P-12b -0.51 sigma in S/O and -1.32 in C/O (54 of 1,369 samples: not settled); WASP-166b -0.41 in C/O; HD 209458b and HD 189733b +0.90 in C/O each (353 of 1,463 and 406 of 1,950: not settled; +0.39 and +0.41 at the low end);
     WASP-80b +0.26 in C/O; GJ 3470b at most 0.07 in any ratio. S/C moves by at most 0.16 sigma on these six. WASP-39b and WASP-107b change little from NIRSpec alone. C/O falls on most NIRSpec planets and rises on NIRCam ones, so correcting one mode alone would skew the comparison. HD 189733b and GJ 3470b have no measured curve and take the mean of the others.
-    Correcting the spectra is proposed, not decided. We correct nothing.
+    We do not correct the spectra: the effect is stated as an uncertainty, with its size on each planet (decided; "Limitations to state in the paper").
   - Record: `records/reduction_checks/unexplained_features/nirspec_ramp/`, the rows in its `row_test/`, the sums and the charge test in `sum_test/`, G395M and NIRCam in `mode_test/`, HAT-P-1b's new solves in `new_solves/`.
 - **NIRCam F322W2: jumps where the amplifiers meet.** At 2.893 um a jump is seen on WASP-39b and WASP-107b, not on HD 189733b and HD 209458b, and unclear on GJ 3470b. WASP-80b's comes from its low bins at 2.45-2.58 um: without them it is +2 +- 28 ppm (`records/reduction_checks/unexplained_features/nircam_blue/`). At 3.391 um only WASP-107b has a clear one [M]. The
   cause is not known. Proposed: a caveat for these planets, with no mask and no jump term. Taking the jump out moves GJ 3470b on its final fit by +0.47 sigma in S/O and +0.38 in S/C (jumps of 32 and -23 ppm), or +0.58 and +0.48 with the jumps that fit measures (40 and -28 ppm, each +- 23).
@@ -2121,6 +2121,36 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
 - The level of a spectrum can differ between instruments: NIRSpec reads 0.4-0.7 % of the depth above NIRCam on both planets that have both, and MIRI 0 to 1 % below the near infrared (up to 2 % against the survey's own models). Known parts at
   MIRI's blue end (5-5.5 um): the two count effects, 0.2-1.8 % and in the errors, and optimal extraction with a fixed profile, which reads 0.2-0.35 % too shallow because the star's image narrows in transit. The last is neither corrected nor in the errors:
   it can move no parameter of the five MIRI fits by more than 0.8 of its width. The free offset of each visit and detector (+-600 ppm) takes a constant step. A MIRI step and a mineral cloud look alike [M, `records/reduction_checks/miri_count_rate/`].
+- **Light lost or gained along the ramp, not corrected: stated as an uncertainty (decided).** The first readings of an integration record slightly too little light on NIRSpec and too much on NIRCam, which shifts the depths. The cause is not proven. Tests and sources: "NIRSpec NRS1 depth and the readings used", `records/reduction_checks/unexplained_features/nirspec_ramp/`.
+
+  | Mode | Depth error, % of the depth | Basis |
+  |---|---|---|
+  | NIRSpec G395H | 0.3 to 0.5 too deep | measured on WASP-107b, HAT-P-1b and WASP-39b (NRS2 on the first two), each +- 15 % of itself; the other six planets take their mean |
+  | NIRSpec G395M | about 0.44 (HAT-P-12b) and 0.6 (WASP-166b) too deep | from the raw ramps; the direct early-late check is too noisy to confirm the size |
+  | NIRCam | about 0.2 too shallow (0.1 to 0.4) | direction clear, size to a factor of 2; HD 189733b and GJ 3470b, WASP-80b F322W2 and WASP-39b take the mean of other visits |
+  | NIRISS, MIRI | not tested | |
+
+  What the final fits would do if every tested mode were corrected (NIRCam at 0.55 of the charge law), in dex, with the shift over the fit's own error in brackets. By reweighting [E]; a row marked * keeps too few samples (under 500 effective, or a poor weight tail) and is not settled. HAT-P-1b's row includes 608 new chemistry solves.
+
+  | Planet | S/C | S/O | C/O | Effective samples |
+  |---|---|---|---|---|
+  | WASP-39b | -0.02 (-0.08) | -0.05 (-0.26) | -0.04 (-0.34) | 899 |
+  | WASP-107b* | +0.01 (+0.04) | -0.14 (-0.78) | -0.15 (-1.31) | 66 |
+  | HAT-P-1b* | -0.21 (-0.33) | -0.17 (-0.24) | +0.04 (+0.14) | 366 |
+  | HAT-P-30b | -0.25 (-0.23) | -0.25 (-0.25) | -0.00 (-0.01) | 1032 |
+  | NGTS-2b | -0.15 (-0.15) | -0.17 (-0.17) | -0.01 (-0.04) | 1136 |
+  | WASP-15b | -0.06 (-0.09) | -0.10 (-0.14) | -0.04 (-0.17) | 616 |
+  | WASP-96b | -0.02 (-0.03) | -0.04 (-0.05) | -0.02 (-0.09) | 1585 |
+  | HAT-P-26b | +0.09 (+0.22) | +0.06 (+0.13) | -0.03 (-0.14) | 1016 |
+  | TOI-1130b | -0.03 (-0.03) | -0.05 (-0.05) | -0.02 (-0.05) | 1663 |
+  | HAT-P-12b* | -0.07 (-0.13) | -0.28 (-0.51) | -0.21 (-1.32) | 54 |
+  | WASP-166b | +0.07 (+0.16) | -0.02 (-0.04) | -0.09 (-0.41) | 912 |
+  | WASP-80b | +0.02 (+0.06) | +0.09 (+0.22) | +0.07 (+0.26) | 745 |
+  | HD 209458b* | -0.09 (-0.11) | +0.17 (+0.23) | +0.26 (+0.90) | 353 |
+  | HD 189733b* | -0.04 (-0.10) | +0.18 (+0.43) | +0.22 (+0.90) | 406 |
+  | GJ 3470b | +0.01 (+0.02) | +0.03 (+0.04) | +0.02 (+0.07) | 1815 |
+
+  S/C moves by at most 0.33 of its error. C/O moves most, down on most NIRSpec planets and up on NIRCam ones, so comparing C/O between the two groups carries this uncertainty.
 - Near C/O 1.2 about a quarter of the prior draws that solve at solar C/O do not converge within the step cap and are rejected, mostly at low
   Kzz, so the prior is thinner there than its stated uniform shape [M, 52 of 70 draws on four planets].
 - C6H6 and C2H6 reach mixing ratios of 1e-3 and 3e-4 at C/O above 0.9 in some draws and have no opacity table. C2H4, CN and C2 were added for
