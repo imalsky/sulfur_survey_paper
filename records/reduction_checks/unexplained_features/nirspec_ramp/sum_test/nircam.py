@@ -1,6 +1,6 @@
 """WASP-39b: G395H minus F322W2 in the overlap, by detector. python nircam.py (from the survey folder)."""
 import numpy as np, pandas as pd
-D = "data/inhouse_reductions/"; P = "data/published_spectra/pass_bar_references/WASP-39b/"
+D = "data/inhouse_reductions/"; P = "records/published_spectra/pass_bar_references/WASP-39b/"
 SETS = {"own": (D + "WASP-39b/spectrum/G395H_{}_R100.csv", D + "WASP-39b_F322W2/spectrum/F322W2_NRCALONG_R100.csv"), "published": (P + "G395H_{}_R100.csv", P + "F322W2_R100.csv")}
 
 

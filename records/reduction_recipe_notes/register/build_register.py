@@ -28,7 +28,7 @@ PAPER = HERE.parents[2]
 TARGETS = PAPER / "code" / "reduction_pipeline" / "targets.toml"
 TEMPLATES = PAPER / "code" / "reduction_pipeline" / "templates"
 PUBLIC = HERE.parent / "public_control_files"
-RAW = PAPER / "data" / "published_spectra" / "raw"
+RAW = PAPER / "records" / "published_spectra" / "raw"
 STAGES = (1, 2, 3, 4, 5)
 META = {
     1: "S1_detector_processing/s1_meta.py",

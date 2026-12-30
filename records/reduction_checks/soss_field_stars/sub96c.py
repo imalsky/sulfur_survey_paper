@@ -6,7 +6,7 @@ print("and near its mirror image, columns 1240-1270:", " ".join("%d:%+.2f" % (k,
 rm = np.array([np.nanmedian(r[max(k - 12, 0):k + 13]) for k in range(2048)])
 print("25-column medians, per cent, every 40 columns (column: record, predicted neighbour):", " ".join("%d:%+.2f,%+.2f" % (k, 100 * (rm[k] - 1), -100 * np.nanmedian((c30 / F30)[k - 12:k + 13])) for k in range(100, 1980, 40)))
 A = pickle.load(open(O + "bins.pkl", "rb"))["WASP-96b"]; c = .5 * (A["lo"] + A["hi"])
-rows = [l.split() for l in open("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/WASP-96b/WASP_96_b_3.11667_5310_1.tbl") if l[0] not in "\\|"]
+rows = [l.split() for l in open("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/WASP-96b/WASP_96_b_3.11667_5310_1.tbl") if l[0] not in "\\|"]
 W = np.array([[float(x) for x in z_[:4]] for z_ in rows]); print("Radica 2023 table:", len(W), W[0], W[-1]); W = W[(W[:, 0] > .87) & (W[:, 3] > 0)]; x, d, e = W[:, 0], W[:, 2] * 1e4, W[:, 3] * 1e4
 p = np.array([np.average(d[q_], weights=1 / e[q_] ** 2) if (q_ := (x >= a) & (x < b)).any() else np.nan for a, b in zip(A["lo"], A["hi"])])
 for top in (2.0, 2.8):

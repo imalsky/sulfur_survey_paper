@@ -10,7 +10,7 @@ from astropy.io import fits
 
 sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/powell_check")
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
-Z = P + "/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo"
+Z = P + "/records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo"
 S = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/powell_sky/calints/S2_2026-12-22_wasp39b_miri_lrs_mirimage_run1/"
 R = slice(140, 393)
 with fits.open("/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_flat_0789.fits") as h:

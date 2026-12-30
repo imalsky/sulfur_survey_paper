@@ -16,7 +16,7 @@ from scipy.optimize import least_squares
 
 PAPER = str(Path(__file__).resolve().parents[4])
 TOP = f"{PAPER}/data/inhouse_reductions/HD189733b_F444W"
-ZHANG = f"{PAPER}/data/published_spectra/pass_bar_references/HD189733b/F444W_Zhang.csv"
+ZHANG = f"{PAPER}/records/published_spectra/pass_bar_references/HD189733b/F444W_Zhang.csv"
 TIME_OFFSET = 59816.0
 CLIP = 660
 PER = 2.21857567

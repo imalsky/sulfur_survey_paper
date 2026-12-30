@@ -302,4 +302,4 @@ def test_a_new_planet_visit_loads_and_renders_stages_1_to_5(tmp_path, monkeypatc
                 clips.append([int(inside[0]), int(inside[-1]) + 1])
             assert (meta.manual_clip or []) == clips
     if missing:  # everything else above was still checked
-        pytest.skip(f"bin grids under data/published_spectra/raw/ not on this machine: {missing}")
+        pytest.skip(f"bin grids under records/published_spectra/raw/ not on this machine: {missing}")

@@ -4,8 +4,8 @@ onto our bin centres)."""
 import numpy as np, pandas as pd
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 b = pd.read_csv(f"{P}/scratch/depth_offsets/nircam/bins_HD209458b_F444W.csv")
-x = pd.read_csv(f"{P}/data/published_spectra/pass_bar_references/HD209458b/F444W_Xue.csv")
-pin = pd.read_csv(f"{P}/data/published_spectra/pass_bar_references/HD209458b/F444W_Xue_pinned.csv")
+x = pd.read_csv(f"{P}/records/published_spectra/pass_bar_references/HD209458b/F444W_Xue.csv")
+pin = pd.read_csv(f"{P}/records/published_spectra/pass_bar_references/HD209458b/F444W_Xue_pinned.csv")
 dx = x["rp/rs"].to_numpy() ** 2 * 1e6
 def off(d, e):
     s = np.hypot(b.e_ours, e); w = 1 / s**2; m = np.sum(w * (b.d_ours - d)) / np.sum(w)

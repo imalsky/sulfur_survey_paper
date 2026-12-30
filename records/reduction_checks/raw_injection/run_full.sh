@@ -138,10 +138,10 @@ finish() {  # export each detector's science spectrum, then compare an injected 
 }
 
 if [ "$mode" = reduce ]; then
-    mkdir -p "$D" "$R/uncal" "$R/logs" "$TREE/data/published_spectra"
+    mkdir -p "$D" "$R/uncal" "$R/logs" "$TREE/records/published_spectra"
     cp -r "$P/code/reduction_pipeline/." "$D/"
     set_ncpu
-    ln -sfn "$P/data/published_spectra/pass_bar_references" "$TREE/data/published_spectra/pass_bar_references"
+    ln -sfn "$P/records/published_spectra/pass_bar_references" "$TREE/records/published_spectra/pass_bar_references"
     for det in ${dets//+/ }; do
         ref() { grep "^$1 " "$W/tables/refs_$det.txt" | cut -d' ' -f2; }
         s3=$(newest "$SRC/$det/Stage3" 'S3_*_SpecData.h5')

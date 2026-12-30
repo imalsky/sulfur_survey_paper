@@ -1,6 +1,6 @@
 """Channel by channel: chi2/N of the record's own residuals; our raw errors against the record's errors divided by the scatter multiplier."""
 import h5py, numpy as np, xarray as xr, glob, re
-P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; R=P+"data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves/"
+P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; R=P+"records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves/"
 L=open(P+"records/reduction_checks/baseline_miri/pilot_w39/logs/compare_lc_rec.log").read(); er=np.array([float(x) for x in re.findall(r"ours/record - 1 median ([+-][0-9.]+)",L)])
 out=[]
 with h5py.File(R+"Eureka!_reduction-spectroscopic-light-curves.h5") as h:

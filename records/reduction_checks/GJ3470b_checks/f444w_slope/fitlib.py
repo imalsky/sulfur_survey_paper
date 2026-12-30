@@ -19,8 +19,8 @@ from scipy.optimize import least_squares
 
 PAPER = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 TOP = f"{PAPER}/data/inhouse_reductions/GJ3470b_F444W"
-REC = f"{PAPER}/data/published_spectra/raw/zenodo_10779292_GJ3470b_NIRCam/unpacked/FinalECFs/FinalECFs/F444W"
-RAW = f"{PAPER}/data/published_spectra/raw/beatty24_GJ3470b"
+REC = f"{PAPER}/records/published_spectra/raw/zenodo_10779292_GJ3470b_NIRCam/unpacked/FinalECFs/FinalECFs/F444W"
+RAW = f"{PAPER}/records/published_spectra/raw/beatty24_GJ3470b"
 NINT = 1009
 PER_OURS = 3.3366496  # targets.toml
 
@@ -231,7 +231,7 @@ def fixed_slope(wave_mid, delta, sigma):
 
 def reference():
     """The pass-bar reference as depth and depth error in ppm, 72 rows."""
-    z = pd.read_csv(f"{PAPER}/data/published_spectra/pass_bar_references/GJ3470b/F444W_R100.csv")
+    z = pd.read_csv(f"{PAPER}/records/published_spectra/pass_bar_references/GJ3470b/F444W_R100.csv")
     rp = z["rp/rs"].to_numpy()
     return z, rp**2 * 1e6, 2 * rp * 0.5 * (z["rp/rs_err_low"] + z["rp/rs_err_hih"]).to_numpy() * 1e6
 

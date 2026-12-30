@@ -3,7 +3,7 @@ binned onto our bins by inverse-variance mean of the published bins whose centre
 import numpy as np, pandas as pd, sys
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
 def tbl(f):
-    rows = [l.split() for l in open(P + f"data/published_spectra/raw/WASP-39b/WASP_39_b_3.11466_{f}.tbl") if l.strip() and l[0] not in "\\|"]
+    rows = [l.split() for l in open(P + f"records/published_spectra/raw/WASP-39b/WASP_39_b_3.11466_{f}.tbl") if l.strip() and l[0] not in "\\|"]
     return np.array([float(r[0]) for r in rows]), np.array([float(r[2]) for r in rows]) / 100, np.array([float(r[3]) for r in rows]) / 100
 def run(det, f, label):
     ours = pd.read_csv(P + f"data/inhouse_reductions/WASP-39b/spectrum/G395H_{det.upper()}_R100.csv", index_col=0)

@@ -10,7 +10,7 @@ import lcfit as L
 
 tr, dr, er, kr, mod = L.record()
 ld_r, t, d, e, k, ld_o, extra = (L.record_ld(), *L.ours())
-pub = pd.read_csv(L.P + "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv").iloc[:20]
+pub = pd.read_csv(L.P + "records/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv").iloc[:20]
 dpub = pub["rp/rs"].to_numpy() ** 2 * 1e6
 REC_ORB = dict(t0=59791.1120684 + 49 * 4.0552842, a=11.39, inc=87.7369)  # record epf, carried 49 periods
 Fr, Fr_lit = L.Fitter(tr), L.Fitter(tr, orb=REC_ORB, per=4.0552842)

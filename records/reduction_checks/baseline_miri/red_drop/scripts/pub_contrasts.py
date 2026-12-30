@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import xarray as xr
 
-D = Path(__file__).resolve().parents[5] / "data/published_spectra"
+D = Path(__file__).resolve().parents[5] / "records/published_spectra"
 
 
 def tbl(fn):

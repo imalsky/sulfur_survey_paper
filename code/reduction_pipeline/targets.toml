@@ -8,7 +8,7 @@
 # integrations removed from there on, and its source. The flux steps at the first one. white_fit.py stops on a
 # step in the trace width or in the white-light residuals that is not listed here.
 # sci_bins: the science grid. pub_file: the published spectrum the pass bar compares with, as a path from the
-# paper folder (a copy under data/published_spectra/pass_bar_references/, never a retrieval input); Stage 4-5 are
+# paper folder (a copy under records/published_spectra/pass_bar_references/, never a retrieval input); Stage 4-5 are
 # run a second time on its bin edges.
 
 [defaults]
@@ -77,14 +77,14 @@ xwindow = [600, 2040]
 ywindow = [1, 30]
 bg_hw = 8
 ignore_low = 600
-sci_bins = "data/published_spectra/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_nrs1.txt"
+sci_bins = "records/published_spectra/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_nrs1.txt"
 
 [defaults.G395H.nrs2]
 xwindow = [5, 2040]
 ywindow = [1, 30]
 bg_hw = 8
 ignore_low = -1
-sci_bins = "data/published_spectra/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_nrs2.txt"
+sci_bins = "records/published_spectra/raw/zenodo_23244472/transmission_spectra/HAT-P-30b_Eureka_R100_nrs2.txt"
 
 # G395M (NRS1 only). Columns from the jwst 2.0.1 WCS of 1281 obs 2 (S1600A1 box starts at column 750;
 # 2.88 um falls on column 766, 5.17 um on 2040). Bins: constant R = 100 over 2.88-5.17 um (C).
@@ -129,7 +129,7 @@ gain_from_stage1 = true
 xwindow = [11, 60]           # detector columns (cross-dispersion), as the baseline
 ywindow = [140, 393]         # detector rows (dispersion), as the baseline
 bg_hw = 11
-sci_bins = "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka.csv"
+sci_bins = "records/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka.csv"
 
 # NIRCam grism, long-wave channel. Baseline: the WASP-80b Eureka! files of Triantafillides et al. 2026 (Zenodo
 # 25105532); choices closed on the WASP-39b F322W2 pilot (extensive_methods.md "Where a setting comes from").
@@ -193,7 +193,7 @@ held_stage3_revisions = [2]
 eureka_repairs = false
 start_trim_s = 87
 crds_context = "jwst_1293.pmap"  # the record's run_DMS.py
-soss_background_file = "data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy"
+soss_background_file = "records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy"
 soss_spectrace_file = "jwst_niriss_spectrace_0023.fits"  # crds_context's trace file for SUBSTRIP256, in the CRDS cache
 # Neighbouring stars whose light is fitted in the deep frame and subtracted (soss_field_stars.py), brightest first. A
 # visit lists the stars that could move a fitted parameter by more than 0.25 sigma (extensive_methods.md
@@ -233,9 +233,9 @@ feh = 0.01
 tilt_events = [{first_integration = 270, n_removed = 3, source = "Alderson et al. 2023 (arXiv:2211.10488): a tilt event mid-transit over about 3 integrations; their Eureka! fit removes the three"}]
 pub_label = "Carter et al. 2024 (CM24), G395H R100"
 [WASP-39b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/WASP-39b/G395H_NRS1_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-39b/G395H_NRS1_R100.csv"
 [WASP-39b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/WASP-39b/G395H_NRS2_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-39b/G395H_NRS2_R100.csv"
 
 [HAT-P-26b]
 program = "1312"
@@ -253,9 +253,9 @@ feh = -0.04
 transit_evidence = "Gressier et al. 2025 PL_TRANMID 2460110.810782 lies inside the visit"
 pub_label = "Gressier et al. 2025, transitspectroscopy, R~400"
 [HAT-P-26b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-26b/G395H_NRS1.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-26b/G395H_NRS1.csv"
 [HAT-P-26b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-26b/G395H_NRS2.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-26b/G395H_NRS2.csv"
 
 [TOI-1130b]
 program = "3385"
@@ -276,9 +276,9 @@ t0_start_bjd = 2460543.0656
 transit_evidence = "x1dints white flux: 2600-3300 ppm dip (b, not c) centred at 2460543.0656 BJD_TDB; Barat et al. 2026 G395H transit of b dated 2460542.5 and SOSS transit of b (obs 4) 2460546.5, one b period later"
 pub_label = "Barat et al. 2026, G395H, errors times sqrt(1.9)"
 [TOI-1130b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/G395H_NRS1_errors_inflated.csv"
+pub_file = "records/published_spectra/pass_bar_references/TOI-1130b/G395H_NRS1_errors_inflated.csv"
 [TOI-1130b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/G395H_NRS2_errors_inflated.csv"
+pub_file = "records/published_spectra/pass_bar_references/TOI-1130b/G395H_NRS2_errors_inflated.csv"
 
 # A reserve, not in the sample: listed under [[excluded]], so the manifest marks it reduce = no and the queue
 # refuses it.
@@ -297,9 +297,9 @@ logg = 4.18
 feh = -0.193
 pub_label = "Fu et al. 2025, G395H"
 [WASP-127b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/WASP-127b/G395H_NRS1.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-127b/G395H_NRS1.csv"
 [WASP-127b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/WASP-127b/G395H_NRS2.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-127b/G395H_NRS2.csv"
 
 [WASP-96b]
 program = "4082"
@@ -316,9 +316,9 @@ logg = 4.42
 feh = 0.14
 pub_label = "arXiv:2604.05049 Eureka! R300, read from its figure"
 [WASP-96b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/WASP-96b/G395H_NRS1_R300_eureka_from_figure.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-96b/G395H_NRS1_R300_eureka_from_figure.csv"
 [WASP-96b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/WASP-96b/G395H_NRS2_R300_eureka_from_figure.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-96b/G395H_NRS2_R300_eureka_from_figure.csv"
 
 [HAT-P-12b]
 program = "1281"
@@ -336,7 +336,7 @@ feh = -0.29
 transit_evidence = "Crouzet et al. 2025 PL_TRANMID 2459987.425609 lies inside the visit"
 pub_label = "Crouzet et al. 2025, CASCADe"
 [HAT-P-12b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/G395M_CASCADe.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-12b/G395M_CASCADe.csv"
 
 [WASP-166b]
 program = "2062"
@@ -354,7 +354,7 @@ feh = 0.19
 transit_evidence = "Mayo et al. 2025 PL_TRANMID 2460326.2213 lies inside the visit"
 pub_label = "Mayo et al. 2025, G395M 0.018 um bins"
 [WASP-166b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/WASP-166b/G395M_0p018um.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-166b/G395M_0p018um.csv"
 
 [HAT-P-30b]
 program = "3838"
@@ -371,9 +371,9 @@ logg = 4.36
 feh = 0.13
 pub_label = "Claringbold et al. 2026 (arXiv:2601.13104), Eureka! R100"
 [HAT-P-30b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-30b/G395H_NRS1_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-30b/G395H_NRS1_R100.csv"
 [HAT-P-30b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-30b/G395H_NRS2_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-30b/G395H_NRS2_R100.csv"
 
 # The baseline visit: the driver's G395H recipe is this reduction's (extensive_methods.md "Reduction settings
 # and their sources", source key B).
@@ -392,9 +392,9 @@ logg = 4.35
 feh = -0.17
 pub_label = "Kirk et al. 2025 (MNRAS 537, 3027), Eureka! R100"
 [WASP-15b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/WASP-15b/G395H_NRS1_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-15b/G395H_NRS1_R100.csv"
 [WASP-15b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/WASP-15b/G395H_NRS2_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-15b/G395H_NRS2_R100.csv"
 
 [WASP-94Ab]
 program = "3154"
@@ -411,9 +411,9 @@ logg = 4.27
 feh = 0.26
 pub_label = "Ahrer et al. 2025 (BOWIE-ALIGN), Eureka! R100"
 [WASP-94Ab.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/WASP-94Ab/G395H_NRS1_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-94Ab/G395H_NRS1_R100.csv"
 [WASP-94Ab.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/WASP-94Ab/G395H_NRS2_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-94Ab/G395H_NRS2_R100.csv"
 
 # The record holds no Eureka! spectrum of this visit: the reference is the Tiberius reduction.
 [NGTS-2b]
@@ -431,9 +431,9 @@ logg = 4.197
 feh = -0.06
 pub_label = "Fairman et al. 2026 (BOWIE-ALIGN), Tiberius R100"
 [NGTS-2b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS1_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS1_R100.csv"
 [NGTS-2b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS2_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/NGTS-2b/G395H_NRS2_R100.csv"
 
 [TrES-4b]
 program = "3838"
@@ -450,9 +450,9 @@ logg = 4.06
 feh = 0.14
 pub_label = "Meech et al. 2025 (BOWIE-ALIGN), Eureka! R100"
 [TrES-4b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/TrES-4b/G395H_NRS1_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/TrES-4b/G395H_NRS1_R100.csv"
 [TrES-4b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/TrES-4b/G395H_NRS2_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/TrES-4b/G395H_NRS2_R100.csv"
 
 # A 21 h phase curve: the segment with the transit alone, the one Stamer et al. 2026 (arXiv:2609.36206, sec. 2) fit, with
 # a straight line for the slope around it. Period and t0_bjd: Edwards et al. 2023 (AJ 166, 158); the Archive's composite
@@ -476,9 +476,9 @@ feh = 0.27
 transit_evidence = "phase curve with one transit: Edwards et al. 2023's ephemeris puts it at 60600.801 BMJD; Stamer et al. 2026 (arXiv:2609.36206) fit it at 60600.8"
 pub_label = "Stamer et al. 2026 (arXiv:2609.36206), Eureka!"
 [LTT9779b.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/LTT9779b/G395H_NRS1_Stamer.csv"
+pub_file = "records/published_spectra/pass_bar_references/LTT9779b/G395H_NRS1_Stamer.csv"
 [LTT9779b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/LTT9779b/G395H_NRS2_Stamer.csv"
+pub_file = "records/published_spectra/pass_bar_references/LTT9779b/G395H_NRS2_Stamer.csv"
 
 # Period and t0_bjd of both visits: the TESS fit of Alderson et al. 2026 (arXiv:2612.27513, Table 2). The Archive's composite row
 # rounds the period to 4.888 d, which puts the transit 5 h late. The visits are numbered in time, as in that paper.
@@ -499,9 +499,9 @@ transit_evidence = "TESS ephemeris of Alderson et al. 2026 (Table 2) puts the tr
 pub_label = "Alderson et al. 2026 (arXiv:2612.27513), Eureka!"
 white_nsteps = 12000  # the NRS2 inclination chain of visit 1 is 19 autocorrelation times at 6000; both visits alike
 [HAT-P-11b_visit1.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-11b/G395H_NRS1_visit1.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-11b/G395H_NRS1_visit1.csv"
 [HAT-P-11b_visit1.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-11b/G395H_NRS2_visit1.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-11b/G395H_NRS2_visit1.csv"
 
 [HAT-P-11b_visit2]
 program = "4105"
@@ -520,9 +520,9 @@ transit_evidence = "TESS ephemeris of Alderson et al. 2026 (Table 2) puts the tr
 pub_label = "Alderson et al. 2026 (arXiv:2612.27513), Eureka!"
 white_nsteps = 12000  # as visit 1
 [HAT-P-11b_visit2.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-11b/G395H_NRS1_visit2.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-11b/G395H_NRS1_visit2.csv"
 [HAT-P-11b_visit2.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-11b/G395H_NRS2_visit2.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-11b/G395H_NRS2_visit2.csv"
 
 [HAT-P-1b]
 program = "5924"
@@ -542,9 +542,9 @@ pub_label = "Ashtari et al. 2026 (AJ 172, 275; arXiv:2608.28538), Eureka!"
 [HAT-P-1b.nrs1]
 # The Eureka! columns of the journal's Figure 2 table, split at the detector gap
 # (records/reduction_checks/hatp1b_reference).
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-1b/G395H_NRS1_Ashtari.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-1b/G395H_NRS1_Ashtari.csv"
 [HAT-P-1b.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-1b/G395H_NRS2_Ashtari.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-1b/G395H_NRS2_Ashtari.csv"
 
 [WASP-107b_G395H]
 planet = "WASP-107b"
@@ -565,9 +565,9 @@ feh = 0.02
 spot_windows = [{start_bmjd = 60118.457165, end_bmjd = 60118.465285, source = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), Methods 'Stellar Spot Crossing': a spot crossing shortly after mid-transit in both NRS1 and NRS2, masked in their transit fits (their window is not given); window set here from their white-light record (Zenodo 10891400) by the survey's spot-window rule (190 s smoothed residual above 1.5x its out-of-transit scatter, one refit, free orbit) where both detectors are above threshold: integrations 800-836, +0.20 to +0.39 h after mid-transit (records/reduction_checks/wasp107b_spot_window)"}]
 pub_label = "Sing et al. 2024 (Nature 630, 831; arXiv:2405.11027), FIREFLy"
 [WASP-107b_G395H.nrs1]
-pub_file = "data/published_spectra/pass_bar_references/WASP-107b/G395H_NRS1_Sing.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-107b/G395H_NRS1_Sing.csv"
 [WASP-107b_G395H.nrs2]
-pub_file = "data/published_spectra/pass_bar_references/WASP-107b/G395H_NRS2_Sing.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-107b/G395H_NRS2_Sing.csv"
 not_compared = "left out by the maintainer: fails the slope against Sing et al. 2024 (+82 ppm/um, 4.5 scaled errors) with no stated cause, until their TEATRO spectrum or the authors settle it (notes.md 'WASP-107b G395H slope trace')"
 
 # The NIRCam known-answer visit (the pilot's). System numbers as [WASP-39b].
@@ -587,7 +587,7 @@ logg = 4.453
 feh = 0.01
 pub_label = "Carter et al. 2024 (CM24), F322W2 R100"
 [WASP-39b_F322W2.nrcalong]
-pub_file = "data/published_spectra/pass_bar_references/WASP-39b/F322W2_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-39b/F322W2_R100.csv"
 
 [HD209458b_F322W2]
 planet = "HD209458b"
@@ -605,7 +605,7 @@ logg = 4.45
 feh = 0.01
 pub_label = "Xue et al. 2024 (ApJL 963, L5; arXiv:2310.03245)"
 [HD209458b_F322W2.nrcalong]
-pub_file = "data/published_spectra/pass_bar_references/HD209458b/F322W2_Xue_pinned.csv"
+pub_file = "records/published_spectra/pass_bar_references/HD209458b/F322W2_Xue_pinned.csv"
 
 [HD209458b_F444W]
 planet = "HD209458b"
@@ -623,7 +623,7 @@ logg = 4.45
 feh = 0.01
 pub_label = "Xue et al. 2024 (ApJL 963, L5; arXiv:2310.03245)"
 [HD209458b_F444W.nrcalong]
-pub_file = "data/published_spectra/pass_bar_references/HD209458b/F444W_Xue_pinned.csv"
+pub_file = "records/published_spectra/pass_bar_references/HD209458b/F444W_Xue_pinned.csv"
 
 [HD189733b_F322W2]
 planet = "HD189733b"
@@ -651,7 +651,7 @@ white_nsteps = 26000  # its white-light chains pass at 26000, and the planet's s
 [HD189733b_F322W2.nrcalong]
 # The archive table of Zhang et al., split by filter (records/reduction_checks/hd189733b_reference):
 # not corrected for nightside or stellar contamination, as ours.
-pub_file = "data/published_spectra/pass_bar_references/HD189733b/F322W2_Zhang.csv"
+pub_file = "records/published_spectra/pass_bar_references/HD189733b/F322W2_Zhang.csv"
 
 # The second NIRCam known-answer visit (F444W). No spot window: Fu et al. 2024 see "no visible starspot crossing
 # during the F444W visit".
@@ -677,7 +677,7 @@ white_nsteps = 6000  # its white-light chains pass at 6000, and the planet's sha
 [HD189733b_F444W.nrcalong]
 # The archive table of Zhang et al., split by filter (records/reduction_checks/hd189733b_reference):
 # not corrected for nightside or stellar contamination, as ours.
-pub_file = "data/published_spectra/pass_bar_references/HD189733b/F444W_Zhang.csv"
+pub_file = "records/published_spectra/pass_bar_references/HD189733b/F444W_Zhang.csv"
 
 [WASP-80b_F322W2]
 planet = "WASP-80b"
@@ -697,7 +697,7 @@ pub_label = "Triantafillides et al. 2026 (arXiv:2604.13168), Eureka! reduction"
 [WASP-80b_F322W2.nrcalong]
 # Their Eureka! spectrum of this visit (Zenodo 25105532), one reduction like ours. Bell et al. 2023 average
 # Eureka! and tshirt with errors inflated by their difference (extensive_methods.md "Accepting a spectrum").
-pub_file = "data/published_spectra/pass_bar_references/WASP-80b/F322W2_Triantafillides.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-80b/F322W2_Triantafillides.csv"
 
 [WASP-80b_F444W]
 planet = "WASP-80b"
@@ -716,7 +716,7 @@ logg = 4.663
 feh = -0.13
 pub_label = "Triantafillides et al. 2026 (arXiv:2604.13168)"
 [WASP-80b_F444W.nrcalong]
-pub_file = "data/published_spectra/pass_bar_references/WASP-80b/F444W_Triantafillides.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-80b/F444W_Triantafillides.csv"
 
 [WASP-107b_F322W2]
 planet = "WASP-107b"
@@ -734,7 +734,7 @@ logg = 4.633
 feh = 0.02
 pub_label = "Welbanks et al. 2024 (Nature 630, 836; arXiv:2405.11018), fiducial Eureka!"
 [WASP-107b_F322W2.nrcalong]
-pub_file = "data/published_spectra/pass_bar_references/WASP-107b/F322W2_Welbanks.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-107b/F322W2_Welbanks.csv"
 
 [WASP-107b_F444W]
 planet = "WASP-107b"
@@ -755,7 +755,7 @@ feh = 0.02
 removed_integrations = [{first_integration = 475, n_removed = 15, source = "Welbanks et al. 2024 (Nature 630, 836; arXiv:2405.11018), Methods: integrations 475-490 removed from the F444W observations, which exhibited a brief spike in noise; their Eureka! Stage 5 file (Zenodo 10780449) clips [[475,490]], integrations 475-489"}]
 pub_label = "Welbanks et al. 2024 (Nature 630, 836; arXiv:2405.11018), fiducial Eureka!"
 [WASP-107b_F444W.nrcalong]
-pub_file = "data/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv"
 
 [GJ3470b_F322W2]
 nsteps = 9000  # the white-light inclination chain reached 16 autocorrelation times at 6000
@@ -777,7 +777,7 @@ feh = 0.2
 # group-level background), so those rows are never read: no exclusion is needed.
 pub_label = "Beatty et al. 2024 (arXiv:2406.04450), Pegasus reduction (their fiducial)"
 [GJ3470b_F322W2.nrcalong]
-pub_file = "data/published_spectra/pass_bar_references/GJ3470b/F322W2_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/GJ3470b/F322W2_R100.csv"
 
 [GJ3470b_F444W]
 planet = "GJ3470b"
@@ -795,7 +795,7 @@ logg = 4.695
 feh = 0.2
 pub_label = "Beatty et al. 2024 (arXiv:2406.04450), Pegasus reduction (their fiducial)"
 [GJ3470b_F444W.nrcalong]
-pub_file = "data/published_spectra/pass_bar_references/GJ3470b/F444W_R100.csv"
+pub_file = "records/published_spectra/pass_bar_references/GJ3470b/F444W_R100.csv"
 
 # The MIRI LRS known-answer visit (the pilot's). System numbers as [WASP-39b].
 [WASP-39b_MIRI_LRS]
@@ -816,7 +816,7 @@ pub_label = "Powell et al. 2024 (Zenodo 10055845), Eureka! 0.25 um"
 [WASP-39b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the pinned map (the record binned on specwcs_0006;
 # records/reduction_checks/baseline_miri/pin_reference_edges.py). Rerun that script after a Stage 3 rerun.
-pub_file = "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv"
 
 [HAT-P-12b_MIRI_LRS]
 planet = "HAT-P-12b"
@@ -837,7 +837,7 @@ pub_label = "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), CASCADe reduc
 # The published edges carried to the same detector rows on the specwcs_0006 map
 # (records/reduction_checks/baseline_miri/pin_HAT-P-12b.log): the table cut to 4.95-12.0 um; the map is inferred,
 # as the reduction states none.
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
 
 [WASP-80b_MIRI_LRS]
 planet = "WASP-80b"
@@ -858,7 +858,7 @@ pub_label = "Triantafillides et al. 2026 (arXiv:2604.13168), Eureka! reduction"
 [WASP-80b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the specwcs_0006 map
 # (records/reduction_checks/baseline_miri/pin_WASP-80b.log).
-pub_file = "data/published_spectra/pass_bar_references/WASP-80b/MIRI_LRS_Triantafillides_pinned.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-80b/MIRI_LRS_Triantafillides_pinned.csv"
 
 [WASP-107b_MIRI_LRS]
 planet = "WASP-107b"
@@ -878,7 +878,7 @@ pub_label = "Dyrek et al. 2024 (Nature 625, 51; arXiv:2311.12515), Eureka! reduc
 [WASP-107b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the specwcs_0006 map
 # (records/reduction_checks/baseline_miri/pin_WASP-107b.log).
-pub_file = "data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv"
 
 # A partial transit: the exposure holds the ingress and 0.87 h of the 3.07 h transit, so the white-light fit holds
 # the orbit (methods.md "Data"; extensive_methods.md "A visit without a complete transit": Chubb et al. 2026 fix it
@@ -907,7 +907,7 @@ pub_label = "Chubb et al. 2026 (arXiv:2606.00177; Zenodo 20089901), ExoTiC-MIRI 
 [HD209458b_MIRI_LRS.mirimage]
 # The published edges carried to the same detector rows on the specwcs_0006 map
 # (records/reduction_checks/baseline_miri/pin_HD209458b.log).
-pub_file = "data/published_spectra/pass_bar_references/HD209458b/MIRI_LRS_Chubb_pinned.csv"
+pub_file = "records/published_spectra/pass_bar_references/HD209458b/MIRI_LRS_Chubb_pinned.csv"
 
 # NIRISS SOSS visits (Stages 1-3 by exoTEDRF, soss_stage123.py).
 ["HAT-P-12b_SOSS"]
@@ -929,9 +929,9 @@ transit_evidence = "transit (full): predicted mid-transit 2460115.95059 BJD_TDB,
 spot_windows = [{start_bmjd = 60115.464605, end_bmjd = 60115.481271, source = "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219) section 5.1: a localized deviation in both orders from about 25 min after mid-transit for about 25 min (integrations 164-179), possibly a spot crossing; their record's plots.ipynb and tweaks/spot_model/fit_lcurves.ipynb mark it as 0.4-0.8 h after their fitted mid-transit. Their standard spectrum keeps these integrations (spotless fit)"}]
 pub_label = "Heinke et al. 2026 (A&A 710, A305; arXiv:2604.01219), exoTEDRF"
 ["HAT-P-12b_SOSS".order1]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order1_Heinke.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order1_Heinke.csv"
 ["HAT-P-12b_SOSS".order2]
-pub_file = "data/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order2_Heinke.csv"
+pub_file = "records/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order2_Heinke.csv"
 
 ["WASP-39b_SOSS"]
 planet = "WASP-39b"
@@ -956,12 +956,12 @@ pub_label = "Carter et al. 2024 (Nat. Astron. 8, 1008), SOSS R=100"
 field_stars = [{gaia_dr3 = "3643098772089343104", rp_mag = 18.1114, host_rp_mag = 11.3158, teff = 3223, offset_px = [-944.8, -46.0], source = "Gaia DR3 (host 3643098875168270592): positions moved to 2022.57 by their proper motions and turned by the uncal header's PA_APER, 0.0658 arcsec per pixel; Teff from G - RP = 1.179 on the PHOENIX colours (records/reduction_checks/soss_field_stars/geom.py, model.py). Listed by the 0.25 sigma rule (notes.md \"Light of neighbouring stars on the SOSS trace\")"}]
 # Grid exclusions, not contaminant masks: the columns left out of every light-curve grid of Carter et al.'s record.
 ["WASP-39b_SOSS".order1]
-pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order1_Carter.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-39b/SOSS_order1_Carter.csv"
 masked_wavelengths_um = [[1.2547, 1.2565], [1.9965, 2.0209], [2.2384, 2.2403], [2.2975, 2.3121], [2.4315, 2.4334],
                          [2.4839, 2.4847], [2.4947, 2.5095], [2.5343, 2.5540], [2.7054, 2.7073], [2.8007, 2.8027]]
 masked_wavelengths_source = "the columns left out of every light-curve grid of Carter et al. 2024's record (Nat. Astron. 8, 1008; arXiv:2407.13893; Zenodo 10161743), whose Methods exclude about 100 SOSS columns for zeroth-order contamination without listing them. The record's time-series spectra keep every column; each range is a gap of its finest grid (bins_scale1, the same gaps as this pub_file) rounded inward to 0.1 nm: 80 order-1 columns. The four wide ones hold 66 columns flagged in Feinstein et al. 2023's supreme-SPOON pixel spectrum; the six of one or two columns are not flagged there and their reason is not stated. The ranges are on our wavelengths: the record's labels are exoTEDRF's uncorrected solution, 0.911 nm bluer than ours, so 0.9 nm is added and each range covers the record's own columns. Decided by the maintainer: the range near 2 um also covers columns 841-846, beside the record's gap (822-840), where the transit reads about 900 ppm shallow in our light curves and in the record's (records/reduction_checks/paper_differences/wasp39b_soss/wavelength_sign)"
 ["WASP-39b_SOSS".order2]
-pub_file = "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order2_Carter.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-39b/SOSS_order2_Carter.csv"
 masked_wavelengths_um = [[0.7202, 0.7308]]
 masked_wavelengths_source = "as order 1: the columns left out of every order-2 light-curve grid of Carter et al.'s record (one gap, 24 columns, 22 of them flagged by Feinstein et al. 2023), with 0.4 nm added: our order-2 labels sit 0.43 nm redder than the record's"
 
@@ -984,7 +984,7 @@ feh = 0.19
 transit_evidence = "transit (full): predicted mid-transit 2460309.88934 BJD_TDB, +0.82 h from the exposure mid (2460309.66858-2460310.04153); ephemeris records/planet_parameters/reduction_params.csv pl_tranmid; published PL_TRANMID 2460309.89093 (inside the visit: yes)"
 pub_label = "Mayo et al. 2025 (AJ 170, 50; arXiv:2501.00609), Ahsoka + Eureka!"
 ["WASP-166b_SOSS".order1]
-pub_file = "data/published_spectra/pass_bar_references/WASP-166b/SOSS_order1_Mayo.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-166b/SOSS_order1_Mayo.csv"
 
 # No tilt step: Radica et al. 2023 (Sec. 3.1) see the tilt event about integration 200 in the trace width but no
 # discontinuity in their 25-pixel box, and a jump term is disfavoured (Delta ln Z 9.2); Radica et al. 2026 remove
@@ -1009,11 +1009,11 @@ field_stars = [{gaia_dr3 = "4990044874536787328", rp_mag = 18.0834, host_rp_mag 
 ["WASP-96b_SOSS".order1]
 pass_bar_excluded_um = [[2.0451, 2.0589]]
 pass_bar_excluded_source = "Radica et al. 2023 sec. 2.2.4: the reference corrects these bins for a ~750 ppm zeroth-order dilution that we mask instead"
-pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order1_Radica.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-96b/SOSS_order1_Radica.csv"
 masked_wavelengths_um = [[2.0437, 2.0584]]
 masked_wavelengths_source = "Radica et al. 2023 (MNRAS; arXiv:2305.17001), sec. 2.2.4: a field-star zeroth order centred at column ~790 dilutes ~15 columns by ~750 ppm, which they subtract and we mask. The paper gives no exact columns: the range is columns 783-797 (790 -+ 7) on exoTEDRF 2.0.0's default order-1 solution (column mean of the CRDS jwst_1293 SUBSTRIP256 wavemap jwst_niriss_wavemap_0022.fits, 20-pixel padding removed), pixel edges rounded inward. The first-order field star (up to ~100 ppm) is subtracted (field_stars)"
 ["WASP-96b_SOSS".order2]
-pub_file = "data/published_spectra/pass_bar_references/WASP-96b/SOSS_order2_Radica.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-96b/SOSS_order2_Radica.csv"
 
 ["TOI-1130b_SOSS"]
 planet = "TOI-1130b"
@@ -1036,10 +1036,10 @@ tilt_events = [{first_integration = 217, n_removed = 1, source = "Barat et al. 2
 transit_evidence = "transit (full): predicted mid-transit 2460547.14015 BJD_TDB, -0.10 h from the exposure mid (2460547.01830-2460547.27040); ephemeris measured from 3385/2 (code/reduction_pipeline/targets.toml); published PL_TRANMID 2460546.50000 (inside the visit: no)"
 pub_label = "Barat et al. 2026 (ApJL 1002, L32; arXiv:2605.02036), exoTEDRF"
 ["TOI-1130b_SOSS".order1]
-pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order1_Barat.csv"
+pub_file = "records/published_spectra/pass_bar_references/TOI-1130b/SOSS_order1_Barat.csv"
 ["TOI-1130b_SOSS".order2]
 nsteps = 14000  # the white-light inclination chain reached 17 autocorrelation times at 6000 and 18 at 9000
-pub_file = "data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order2_Barat.csv"
+pub_file = "records/published_spectra/pass_bar_references/TOI-1130b/SOSS_order2_Barat.csv"
 not_compared = "Barat et al. 2026 bin order 2 into two channels, one inside the order-2 fit band; the pass bar needs 4 bins"
 
 # The five whole segments inside the integrations Radica et al. 2024 (arXiv:2401.15548, sec. 3.1) fit around the transit,
@@ -1063,9 +1063,9 @@ feh = 0.27
 transit_evidence = "phase curve with one transit: mid-transit 59767.54935 BMJD in Radica et al. 2024 (arXiv:2401.15548, Table 1)"
 pub_label = "Radica et al. 2024 (ApJL 962, L20; arXiv:2401.15548), supreme-SPOON"
 ["LTT9779b_SOSS".order1]
-pub_file = "data/published_spectra/pass_bar_references/LTT9779b/SOSS_order1_Radica.csv"
+pub_file = "records/published_spectra/pass_bar_references/LTT9779b/SOSS_order1_Radica.csv"
 ["LTT9779b_SOSS".order2]
-pub_file = "data/published_spectra/pass_bar_references/LTT9779b/SOSS_order2_Radica.csv"
+pub_file = "records/published_spectra/pass_bar_references/LTT9779b/SOSS_order2_Radica.csv"
 
 ["WASP-107b_SOSS"]
 planet = "WASP-107b"
@@ -1085,11 +1085,11 @@ feh = 0.02
 transit_evidence = "transit (full): predicted mid-transit 2460107.50589 BJD_TDB, +0.76 h from the exposure mid (2460107.34498-2460107.60380); ephemeris records/planet_parameters/downloads/nasa/all.csv (pscomppars) pl_tranmid; published PL_TRANMID 2460107.50585;2460107.50587 (inside the visit: yes;yes)"
 pub_label = "Krishnamurthy et al. 2026 (Nat. Astron. 10, 258; arXiv:2505.20588), exoTEDRF"
 ["WASP-107b_SOSS".order1]
-pub_file = "data/published_spectra/pass_bar_references/WASP-107b/SOSS_order1_Krishnamurthy.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-107b/SOSS_order1_Krishnamurthy.csv"
 masked_wavelengths_um = [[0.935, 0.945], [1.098, 1.112], [1.775, 1.785], [1.834, 1.844]]
 masked_wavelengths_source = "Krishnamurthy et al. 2026 (Nat. Astron. 10, 258; arXiv:2505.20588), Sec. 2.2: four zeroth-order contaminants on the target trace, masked in the rest of their analysis"
 ["WASP-107b_SOSS".order2]
-pub_file = "data/published_spectra/pass_bar_references/WASP-107b/SOSS_order2_Krishnamurthy.csv"
+pub_file = "records/published_spectra/pass_bar_references/WASP-107b/SOSS_order2_Krishnamurthy.csv"
 
 [[excluded]]
 planet = "WASP-39b"

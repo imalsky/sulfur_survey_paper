@@ -69,11 +69,17 @@ def average(sw, si, edges):
     return np.array([si[(sw >= a) & (sw < b)].mean(axis=0) for a, b in zip(edges[:-1], edges[1:], strict=True)])
 
 
+def reduction_folder(t):
+    """The host's in-house reduction."""
+    kept = "records/reduction_checks/not_in_survey" if t == "WASP-94Ab" else "data/inhouse_reductions"
+    return PAPER / kept / t
+
+
 def run(job):
     """Every arm on the science bins of one host and detector, as depth errors (ppm) against the truth."""
     t, det, direc, models, mode, feh, teff, logg, per = job
-    bins = PAPER / "data" / "inhouse_reductions" / t / det / "bins_sci.txt"
-    orbit_file = PAPER / "data" / "inhouse_reductions" / t / "orbit.json"
+    bins = reduction_folder(t) / det / "bins_sci.txt"
+    orbit_file = reduction_folder(t) / "orbit.json"
     if not orbit_file.exists():  # WASP-94Ab: removed at 731e7a1 pending its refit; the earlier one is saved here
         orbit_file = HERE / "orbits" / f"{t}.json"
         print(f"{t}: orbit from {orbit_file.name} (git 731e7a1^)", flush=True)
@@ -145,7 +151,7 @@ def main():
     for line in Path(hosts).read_text().splitlines():
         t, feh, teff, logg, mode, per = line.split()
         for det in ("nrs1", "nrs2"):
-            if (PAPER / "data" / "inhouse_reductions" / t / det / "bins_sci.txt").exists():
+            if (reduction_folder(t) / det / "bins_sci.txt").exists():
                 jobs.append((t, det, direc, models, mode, float(feh), int(float(teff)), float(logg), float(per)))
     with Pool(nproc) as pool:
         res = pool.map(run, jobs, chunksize=1)

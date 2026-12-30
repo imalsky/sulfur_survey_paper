@@ -4,7 +4,7 @@ C, R = L.C, L.R
 import least_squares_fit as LS
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
 def load(n):
-    rows = [l.split() for l in open(P + f"data/published_spectra/raw/HAT-P-12b/HAT_P_12_b_3.10993_5841_{n}.tbl") if l.strip() and l[0] not in "\\|"]
+    rows = [l.split() for l in open(P + f"records/published_spectra/raw/HAT-P-12b/HAT_P_12_b_3.10993_5841_{n}.tbl") if l.strip() and l[0] not in "\\|"]
     w = np.array([float(r[0]) for r in rows]); d = np.array([float(r[2]) for r in rows]) / 100; e = np.array([float(r[3]) for r in rows]) / 100
     rp = np.sqrt(d); er = e / (2 * rp)
     return pd.DataFrame({"wave": w, "wave_low": w - .01, "wave_hig": w + .01, "rp/rs": rp, "rp/rs_err_low": er, "rp/rs_err_hih": er})

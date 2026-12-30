@@ -1,7 +1,7 @@
 import numpy as np, pandas as pd, subprocess, io
 P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
 def run(det, rev=None):
-    pub=pd.read_csv(P+f"data/published_spectra/pass_bar_references/WASP-107b/G395H_{det.upper()}_Sing.csv")
+    pub=pd.read_csv(P+f"records/published_spectra/pass_bar_references/WASP-107b/G395H_{det.upper()}_Sing.csv")
     path=f"data/inhouse_reductions/WASP-107b_G395H/spectrum/G395H_{det.upper()}_R100.csv"
     ours=pd.read_csv(P+path,index_col=0) if rev is None else pd.read_csv(io.StringIO(subprocess.run(["git","-C",P,"show",f"{rev}:{path}"],capture_output=True,text=True,check=True).stdout),index_col=0)
     d_o=ours["rp/rs"]**2; e_o=2*ours["rp/rs"]*0.5*(ours["rp/rs_err_low"]+ours["rp/rs_err_hih"])

@@ -1,6 +1,6 @@
 """WASP-96b: published corrected minus ours, before and after our correction, one constant removed."""
 import sys, pickle, numpy as np
-O = sys.argv[1] + "/"; A = pickle.load(open(O + "bins.pkl", "rb"))["WASP-96b"]; PS = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/"
+O = sys.argv[1] + "/"; A = pickle.load(open(O + "bins.pkl", "rb"))["WASP-96b"]; PS = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/"
 rad = np.loadtxt(PS + "pass_bar_references/WASP-96b/SOSS_order1_Radica.csv", delimiter=",", skiprows=1); R = (rad[:, 1], rad[:, 4] ** 2 * 1e6, 2 * rad[:, 4] * rad[:, 5] * 1e6)
 rows = [l.split() for l in open(PS + "raw/WASP-96b/WASP_96_b_3.11667_5995_1.tbl") if l[0] not in "\\|"]; W = np.array([[float(x) for x in z[:4]] for z in rows]); W = W[W[:, 0] > 0.87]; Wg = (W[:, 0], W[:, 2] * 1e4, W[:, 3] * 1e4)
 c = .5 * (A["lo"] + A["hi"]); skip = (A["hi"] > 1.0806) & (A["lo"] < 1.0914)

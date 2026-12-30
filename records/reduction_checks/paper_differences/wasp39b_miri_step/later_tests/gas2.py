@@ -32,9 +32,9 @@ for n in T:
 [print("   %-32s chi2 change %.1f residual fall %+.0f"%(n,c,f)) for c,n,f in sorted(O)[:8]]
 print("\npublished reductions (their errors, our bins by interpolation of the model)")
 for i in (1,2,3):
-    f=P+f"sulfur_survey_paper/data/published_spectra/raw/WASP-39b/WASP_39_b_3.11466_5352_{i}.tbl"; L=[l for l in open(f)]; h=[l for l in L if l.startswith("|")][0]; print(i,h.strip()[:200]) if i==1 else None
+    f=P+f"sulfur_survey_paper/records/published_spectra/raw/WASP-39b/WASP_39_b_3.11466_5352_{i}.tbl"; L=[l for l in open(f)]; h=[l for l in L if l.startswith("|")][0]; print(i,h.strip()[:200]) if i==1 else None
 import h5py
-Z=P+"sulfur_survey_paper/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Figure2_Spectra/spectra/"
+Z=P+"sulfur_survey_paper/records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Figure2_Spectra/spectra/"
 for f in sorted(glob.glob(Z+"*.h5")):
     with h5py.File(f) as h: K={k:np.array(h[k]).astype(float) for k in h if np.issubdtype(h[k].dtype,np.number)}
     xx=K["wavelength"]; dd=K["dppm"]; ek=[k for k in K if "err" in k.lower() and "wave" not in k.lower()]; e=np.mean([abs(K[k]) for k in ek],0); 

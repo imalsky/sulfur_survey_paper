@@ -6,7 +6,7 @@ for arm in prod only none; do
   A=$W/$arm; mkdir -p $A/data/inhouse_reductions
   git -C $P archive HEAD code | tar -x -C $A
   ln -sfn $P/records $A/records
-  for d in published_spectra reduction_reference_files; do ln -sfn $P/data/$d $A/data/$d; done
+  ln -sfn $P/data/reduction_reference_files $A/data/reduction_reference_files
   for p in HAT-P-12b HD209458b WASP-107b WASP-39b WASP-80b; do
     t=${p}_MIRI_LRS; s=$P/data/inhouse_reductions/$t; d=$A/data/inhouse_reductions/$t
     mkdir -p $d/mirimage $d/logs

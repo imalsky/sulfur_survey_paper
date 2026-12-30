@@ -32,7 +32,7 @@ def main():
     x = fits.open(f"{EX}/secondpass/pipeline_outputs_directory/Stage3/WASP-39_box_spectra_fullres.fits")
     t = x[9].data.astype(float)
     t = t - 2400000.5 if t[0] > 2.4e6 else t
-    m = np.load(f"{P}/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
+    m = np.load(f"{P}/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
     cen = pd.read_csv(f"{EX}/firstpass/pipeline_outputs_directory/Stage2/jw01366001001_04101_00001_nis_centroids.csv",
                       comment="#")
     rows = np.arange(256)[:, None]

@@ -16,7 +16,7 @@ Prints, per detector, the mean depth of each (light curves, setup) and writes th
 
 Writes grid_fit.csv (or grid_fit_table.csv) to out/ of this record folder.
 The first argument is the folder where the Zenodo archive is unpacked (unzip of
-data/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip); it holds WASP-96b_Zenodo/.
+records/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip); it holds WASP-96b_Zenodo/.
 
 usage: grid_fit.py ZEN_PARENT [table]   ('table' bins on the paper's R300 table bins instead of
                                          bins_pub.txt; only their light curves can be fitted there)

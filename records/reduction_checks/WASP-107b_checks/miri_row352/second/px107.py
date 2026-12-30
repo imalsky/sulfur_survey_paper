@@ -20,7 +20,7 @@ for nm,opt,drop in (('box, centre used',0,0),('box, centre dropped',0,1),('optim
     f=f/np.array([(P[a]*w[a]).sum()/np.median(v.f[:,int(np.flatnonzero(v.x==rows[a])[0])]) if rows[a] in v.x else 1 for a in range(len(rows))])   # production flux scale (row weights)
     F[nm]=f;g=lambda *R:dep(f[:,[int(a-r0) for a in R]].sum(1))
     print('%-26s'%nm,*['%s %.0f+-%.0f |'%(l,*g(*R)) for l,R in (('350',(350,)),('351',(351,)),('352',(352,)),('353',(353,)),('350+351',(350,351)),('350-352',(350,351,352)))])
-q=pd.read_pickle(D_+'P107.pkl');pub=pd.read_csv('/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv',index_col=0);P_=pub.iloc[[int(np.argmin(abs(pub.wave_low-a))) for a in v.lo]];dpb=P_['rp/rs'].values**2*1e6;ep=P_['rp/rs'].values*(P_['rp/rs_err_low']+P_['rp/rs_err_hih']).values*1e6;w=.5*(v.lo+v.hi)
+q=pd.read_pickle(D_+'P107.pkl');pub=pd.read_csv('/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv',index_col=0);P_=pub.iloc[[int(np.argmin(abs(pub.wave_low-a))) for a in v.lo]];dpb=P_['rp/rs'].values**2*1e6;ep=P_['rp/rs'].values*(P_['rp/rs_err_low']+P_['rp/rs_err_hih']).values*1e6;w=.5*(v.lo+v.hi)
 for nm,f in F.items():
     g=lambda *R:dep(f[:,[int(a-r0) for a in R]].sum(1));A=g(350,351);B=g(350,351,352);d_=q.d.values.copy();e_=(.5*(q.dlo+q.dhi)).values.copy();d_[13]+=B[0]-A[0];e_[13]*=B[1]/A[1]
     for lab,fo,fp in (('352 in',1,1),('352 in, ours x1.83',1.83,1),('352 in, both x1.83',1.83,1.83)):

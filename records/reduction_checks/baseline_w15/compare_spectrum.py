@@ -14,7 +14,7 @@ import pandas as pd
 run, grid, arms = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3:]
 SPECTRA = (
     pathlib.Path(__file__).resolve().parents[3]
-    / "data"
+    / "records"
     / "published_spectra"
     / "raw"
     / "zenodo_14779026"

@@ -4,7 +4,7 @@ import sys
 import numpy as np
 sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/GJ3470b_checks/f322w2_slope")
 import fitlib as F
-RAW = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/beatty24_GJ3470b"
+RAW = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/beatty24_GJ3470b"
 def ac(v):
     dv = np.diff(v)
     dv = dv - dv.mean()

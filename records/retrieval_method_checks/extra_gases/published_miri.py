@@ -11,7 +11,7 @@ import numpy as np
 
 PAPER = Path(__file__).resolve().parents[3]
 NOW = Path("/scratch/imalsky/unknowns/now")
-TABLES = PAPER / "data/published_spectra/raw/WASP-107b"
+TABLES = PAPER / "records/published_spectra/raw/WASP-107b"
 PUBLISHED = {"Dyrek Eureka!": "5285_1", "Dyrek CASCADe": "5285_2", "Dyrek TEATRO": "5285_3", "Welbanks": "5453_1"}
 
 

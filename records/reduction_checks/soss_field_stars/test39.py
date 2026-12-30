@@ -9,7 +9,7 @@ def tbl(f):
         except ValueError: pass
     return note, np.array(out)
 S = {}
-for f in sorted(glob.glob(B + "published_spectra/raw/WASP-39b/*.tbl")):
+for f in sorted(glob.glob("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/WASP-39b/*.tbl")):
     n, a = tbl(f); print(f.split("/")[-1], len(a), " ".join(n)[:230], a[0, 0] if len(a) else "", a[-1, 0] if len(a) else "")
     if len(a) > 20 and a[:, 0].min() < 2.0 and a[:, 0].max() > 3 and a[0, 2] > .5: S[f.split("/")[-1][-10:-4] + " " + " ".join(n)[-60:]] = (a[:, 0], a[:, 2] * 1e4, a[:, 3] * 1e4)
 n = np.loadtxt(B + "inhouse_reductions/WASP-39b_F322W2/spectrum/F322W2_NRCALONG_R100.csv", delimiter=",", skiprows=1); S["our F322W2"] = (n[:, 1], n[:, 4] ** 2 * 1e6, n[:, 4] * (n[:, 5] + n[:, 6]) * 1e6)

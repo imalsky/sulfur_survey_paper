@@ -24,7 +24,7 @@ sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/dep
 import lib as L  # noqa: E402
 
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
-ZU = f"{P}/data/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/light curves"
+ZU = f"{P}/records/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/light curves"
 OUT = f"{P}/scratch/shared_shift"
 CASES = {
     "F444W": dict(spec=f"{P}/data/inhouse_reductions/HD209458b_F444W/nrcalong/Stage4_pub/S4_2026-12-18_hd209458b_f444w_nrcalong_run1/ap5_bg15/S4_hd209458b_f444w_nrcalong_ap5_bg15_SpecData.h5",

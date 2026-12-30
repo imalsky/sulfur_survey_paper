@@ -19,7 +19,7 @@ from scipy.optimize import least_squares
 
 PAPER = str(Path(__file__).resolve().parents[4])
 TOP = f"{PAPER}/data/inhouse_reductions/HD189733b_F322W2"
-REF = f"{PAPER}/data/published_spectra/pass_bar_references/HD189733b"
+REF = f"{PAPER}/records/published_spectra/pass_bar_references/HD189733b"
 ZHANG = f"{REF}/F322W2_Zhang.csv"
 FU = f"{REF}/F322W2_Fu.csv"
 HERE = str(Path(__file__).resolve().parent)

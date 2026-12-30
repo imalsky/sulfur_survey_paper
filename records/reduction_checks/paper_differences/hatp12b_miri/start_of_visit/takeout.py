@@ -5,7 +5,7 @@ d=xr.open_dataset(glob.glob(T+"mirimage/Stage4_pub/S4*/*/*LCData.h5")[0]); o=jso
 t=d.time.values; F=np.where(d.mask.values,np.nan,d.data.values); w=d.wavelength.values; LD=d["exotic-ld_quad"].values; y=d.centroid_y.values; s=d.centroid_sy.values
 print(len(t),"integrations, from",round((t[0]-o["t0_bmjd"])*24,2),"to",round((t[-1]-o["t0_bmjd"])*24,2),"h")
 def pub(f):
-    r=pd.read_csv(P+"data/published_spectra/pass_bar_references/HAT-P-12b/"+f); return r.wave.to_numpy(),r["rp/rs"].to_numpy()**2*1e6,(r["rp/rs"]*(r["rp/rs_err_low"]+r["rp/rs_err_hih"])).to_numpy()*1e6
+    r=pd.read_csv(P+"records/published_spectra/pass_bar_references/HAT-P-12b/"+f); return r.wave.to_numpy(),r["rp/rs"].to_numpy()**2*1e6,(r["rp/rs"]*(r["rp/rs_err_low"]+r["rp/rs_err_hih"])).to_numpy()*1e6
 wC,dC,eC=pub("MIRI_LRS_Heinke_pinned.csv"); wT,dT,eT=pub("MIRI_LRS_TEATRO.csv")
 C=np.interp(w,wC,dC); EC=np.interp(w,wC,eC); TE=np.interp(w,wT,dT)
 def tr(i,rp):

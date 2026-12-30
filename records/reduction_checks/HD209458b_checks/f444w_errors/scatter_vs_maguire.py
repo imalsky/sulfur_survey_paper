@@ -18,7 +18,7 @@ import fitlib as fl  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 MAG = (
-    f"{fl.PAPER}/data/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/"
+    f"{fl.PAPER}/records/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/"
     "light curves/HD209_f444w_Eureka_spectroscopic_light_curves.h5"
 )
 

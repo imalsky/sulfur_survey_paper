@@ -15,7 +15,7 @@ System numbers, masses and UV files come from the tables in records/planet_param
 from pathlib import Path
 from typing import Any
 
-RAW = Path(__file__).resolve().parents[2] / "data/published_spectra/raw"
+RAW = Path(__file__).resolve().parents[2] / "records/published_spectra/raw"
 MGSIO3 = "MgSiO3_amorph_sol-gel"
 TOTAL_ERROR = "_total_err"  # file ending of the driver's extra_errors.py
 SHARED_ERROR = "_shared_err"  # its file of the errors that all bins of a MIRI visit share

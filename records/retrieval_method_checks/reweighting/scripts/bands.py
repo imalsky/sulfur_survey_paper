@@ -64,7 +64,7 @@ for f in sorted(glob.glob(str(S / "data/inhouse_reductions/*/compare.json"))):
         if name == "ORDER2":
             continue
         ours = table(next(Path(f).parent.glob(f"spectrum/*{name}*.csv")))
-        pub = table(S / g["published_file"])
+        pub = table(S / g["published_file"].replace("data/", "records/", 1))
         wl = 0.5 * (ours[0] + ours[1])
         keep, on = [], []
         for a, b in zip(*ours[:2]):

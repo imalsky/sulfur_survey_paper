@@ -22,7 +22,7 @@ PAPER = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper")
 sys.path.insert(0, str(PAPER / "records/retrieval_method_checks/second_retrieval"))
 from fwd import GASES as ALL, Model  # noqa: E402
 
-RAW = PAPER / "data/published_spectra/raw/beatty24_GJ3470b"
+RAW = PAPER / "records/published_spectra/raw/beatty24_GJ3470b"
 FILES = {"F322W2": "apjlad55e9t3_mrt.txt", "F444W": "apjlad55e9t4_mrt.txt"}
 # runs/survey/gj3470b_all.yaml
 RP, RSTAR, GRAV, SIG_M, LNR0 = 2.935002e9, 3.805479e10, 652.44, 0.0922, (-0.2231435513142097, 0.1823215567939546)

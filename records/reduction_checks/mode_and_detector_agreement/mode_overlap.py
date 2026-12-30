@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 OURS = Path("data/inhouse_reductions")
-PUBLISHED = Path("data/published_spectra/pass_bar_references/WASP-107b")
+PUBLISHED = Path("records/published_spectra/pass_bar_references/WASP-107b")
 EDGES_UM = np.arange(2.80, 3.71, 0.10)
 
 

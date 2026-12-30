@@ -1,6 +1,6 @@
 import numpy as np, csv
 P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
-rows=[r for r in csv.reader(open(P+"data/published_spectra/raw/zenodo_10557924/spectra_final.csv"))][2:]
+rows=[r for r in csv.reader(open(P+"records/published_spectra/raw/zenodo_10557924/spectra_final.csv"))][2:]
 a=np.array([[float(x) for x in r] for r in rows])
 r=a[:,3]/a[:,8]; wv=a[:,:2].mean(1); w2=a[:,5:7].mean(1)
 b=slice(0,37); m=slice(37,44); d=slice(44,69)

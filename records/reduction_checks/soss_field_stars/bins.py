@@ -3,7 +3,7 @@ on WASP-96b against the two published corrected spectra. Depth change = depth x 
 import sys, csv; exec(open(sys.argv[1] + "/predict.py").read().split("ED = ")[0].replace("import sys; ", "", 1))
 import warnings; warnings.simplefilter("ignore")
 K = {"4990044874536787328": 1.07, "6715688452613057664": 0.045}   # measured in the frame (amp_rot96.log); every other star 1 (Gaia)
-PS = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/"
+PS = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/"
 def total(fr, idx, mode, a=0, b=0):
     ids = fr.off[0]; c = np.zeros(2048); ox, oy = fr.off[1].copy(), fr.off[2].copy()
     for i in idx:

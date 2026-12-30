@@ -21,8 +21,7 @@ from compare import fitted_rp  # noqa: E402
 from least_squares_fit import fit_channels  # noqa: E402
 from reduce import WHITE_BASELINE_KEYS, detectors, load_settings, topdir_of  # noqa: E402
 
-OUT = PAPER / "data" / "inhouse_reductions" / "trial_expected"
-OUT.mkdir(exist_ok=True)
+OUT = PAPER / "records/reduction_checks/trial_expected"
 MIRI_KEPT = 10000  # steps kept of the test copy's chains, which had 12000
 
 

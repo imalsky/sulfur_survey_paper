@@ -16,7 +16,7 @@ sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/dep
 import lib as L  # noqa: E402
 import run_wasp39b as W  # noqa: E402
 
-S = ("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/"
+S = ("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/"
      "unpacked/zenodo_upload/zenodo_upload/2_STELLAR_SPECTRA/2.1_ALL_STELLAR_SPECTRA")
 OUT = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/depth_offsets/round2/wasp39"
 

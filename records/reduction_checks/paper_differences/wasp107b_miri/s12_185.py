@@ -7,7 +7,7 @@ from jwst.lastframe import LastFrameStep; from jwst.reset import ResetStep; from
 from jwst.dark_current import DarkCurrentStep; from jwst.refpix import RefPixStep; from jwst.jump import JumpStep; from jwst.ramp_fitting import RampFitStep; from jwst.gain_scale import GainScaleStep
 from jwst.assign_wcs import AssignWcsStep; from jwst.srctype import SourceTypeStep; from jwst.flatfield import FlatFieldStep
 P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
-LIN=P+"data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits"
+LIN=P+"records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits"
 RSCD=P+"records/reduction_checks/miri_pass_bar_traces/wasp107b/stage13/rscd_4groups.fits"
 f,out=sys.argv[1:]; m=datamodels.RampModel(f)
 for S,k in ((GroupScaleStep,{}),(DQInitStep,{}),(SaturationStep,{}),(LastFrameStep,{}),(ResetStep,{}),(LinearityStep,{"override_linearity":LIN}),("RSCD",{}),

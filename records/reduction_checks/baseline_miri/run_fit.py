@@ -34,7 +34,7 @@ from eureka.S5_lightcurve_fitting.s5_fit import fitlc
 
 PAPER = pathlib.Path(__file__).resolve().parents[3]
 ZENODO = (
-    PAPER / "data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo"
+    PAPER / "records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo"
 )
 LC_DIR = ZENODO / "Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves"
 ECF_DIR = ZENODO / "Eureka!_ECF_files"

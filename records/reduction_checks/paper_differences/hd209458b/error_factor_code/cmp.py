@@ -5,7 +5,7 @@ q=pd.DataFrame([json.loads(l) for l in open("old.jsonl")])
 for flt,key in(("444","444xue"),("322","322ctrl")):
     k=pd.DataFrame([json.loads(l) for l in open(A+f"all{flt}.jsonl")]); 
     if flt=="444": print(k.key.unique(),k.v.unique())
-    r=pd.read_csv(P+f"data/published_spectra/pass_bar_references/HD209458b/F{'444W' if flt=='444' else '322W2'}_Xue.csv",comment="#"); 
+    r=pd.read_csv(P+f"records/published_spectra/pass_bar_references/HD209458b/F{'444W' if flt=='444' else '322W2'}_Xue.csv",comment="#"); 
     if flt=="444": print(r.head(2).to_string())
     k=k[k.v=="K"]
     for (nl,tol),g in q[q.flt==flt].groupby(["nlive","tol"]):

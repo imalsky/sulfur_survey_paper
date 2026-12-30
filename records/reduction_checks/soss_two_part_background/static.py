@@ -8,7 +8,7 @@ from astropy.io import fits
 v = sys.argv[1]
 A = Path(__file__).resolve().parent
 D = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions") / f"{v}_SOSS"
-M = np.load("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
+M = np.load("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
 FLAT = "/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits"
 b = json.loads(re.search(r"^baseline_ints\s*:\s*(\[.*\])", (D / "ecf/soss/secondpass.yaml").read_text(), re.M).group(1))
 out, sat = [], None

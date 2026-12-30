@@ -26,7 +26,7 @@ from survey_setup import INHOUSE, MIRI_BIN_UM, OUT, PAPER, R_BIN, VISITS, Star, 
 CADENCE_S = 30.0  # sampling of the noise-free light curves, s: the bias does not depend on it
 SEC_PER_DAY = 86400.0
 PPM = 1e6
-RAW = PAPER / "data/published_spectra/raw"
+RAW = PAPER / "records/published_spectra/raw"
 W80 = RAW / "zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/final_EurekaResults"
 W80_LD = {
     "F322W2_native": W80 / "F322W2_ECFs/F322W2_PolyShiftedOnlyq1_MPS2_Kipping2013_1p5.txt",

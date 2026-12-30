@@ -7,7 +7,7 @@ from pathlib import Path
 from scipy.ndimage import median_filter
 import soss_stage123 as M
 FO="/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/flat_offsets/soss"; H="/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/soss/emul"
-RAW="/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy"
+RAW="/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/frozen/860b015/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy"
 STEPS=set(M.STAGE1_STEPS)|set(M.STAGE2_STEPS); _c=M.check_signature
 M.check_signature=lambda fn,k:_c(fn,{a:b for a,b in k.items() if a not in STEPS})
 def wlc_of(cube,base):

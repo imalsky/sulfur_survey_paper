@@ -3,7 +3,7 @@ the 'bestfit' column (their retrieval best fit to the Eureka! spectrum), for all
 4.00-5.00 um, and the Eureka!/SPARTA error ratio. A well-calibrated error bar gives chi2/n near 1 minus the
 retrieval's share of the degrees of freedom (about 9 free parameters, xue24_hd209.txt:302-307 region)."""
 import numpy as np
-f = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_10557924/spectra_final.csv"
+f = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_10557924/spectra_final.csv"
 a = np.genfromtxt(f, delimiter=",", skip_header=2)
 s0, s1, dE, eE, bf, t0, t1, dS, eS = a.T
 dE, eE, dS, eS = dE * 1e4, eE * 1e4, dS * 1e4, eS * 1e4  # percent -> ppm

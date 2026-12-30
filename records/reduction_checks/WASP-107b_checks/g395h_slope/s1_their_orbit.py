@@ -20,7 +20,7 @@ from scipy.optimize import least_squares
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fitlib as fl  # noqa: E402
 
-ZEN = f"{fl.PAPER}/data/published_spectra/raw/zenodo_10891400"
+ZEN = f"{fl.PAPER}/records/published_spectra/raw/zenodo_10891400"
 D = pd.read_csv(f"{ZEN}/Sing_2024_Fig1_WASP107b_white_light_curve_data.csv")
 t = D.iloc[:, 0].to_numpy() - 2400000.5
 F = {"nrs1": D.NRS1_wlc_flux.to_numpy(), "nrs2": D.NRS2_wlc_flux.to_numpy()}

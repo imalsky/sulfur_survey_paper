@@ -3,7 +3,7 @@
 set -euo pipefail
 export TMPDIR=/home/imalsky/tmp
 ENV=/home/imalsky/VULCAN_Project/.exotedrf-env-baseline
-YML=/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/environments/exotedrf.yml
+YML=/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/environments/exotedrf.yml
 OUT=/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/baseline_soss/env_baseline
 WORK=/home/imalsky/tmp/exotedrf_build
 mkdir -p "$WORK" "$OUT"

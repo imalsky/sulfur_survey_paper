@@ -20,7 +20,7 @@ z, d_pub, e_pub = F.reference()
 idx = [int(np.flatnonzero(np.isclose(z.wave, w, atol=1e-5))[0]) for w in wave]
 d_pub, e_pub = d_pub[idx], e_pub[idx]
 peg = np.loadtxt(
-    f"{F.PAPER}/data/published_spectra/raw/zenodo_24953069/WASP80b_transmission_NIRCam444_gaussian_spot.txt", skiprows=1
+    f"{F.PAPER}/records/published_spectra/raw/zenodo_24953069/WASP80b_transmission_NIRCam444_gaussian_spot.txt", skiprows=1
 )
 pidx = [int(np.flatnonzero(np.isclose(peg[:, 0], w, atol=1e-5))[0]) for w in wave]
 d_peg, e_peg = peg[pidx, 2] * 1e6, peg[pidx, 3] * 1e6

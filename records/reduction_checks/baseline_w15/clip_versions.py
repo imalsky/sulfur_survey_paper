@@ -17,7 +17,7 @@ run, det, arm = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 sigma, box_width, maxiters = float(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
 PUB = (
     pathlib.Path(__file__).resolve().parents[3]
-    / "data"
+    / "records"
     / "published_spectra"
     / "raw"
     / "zenodo_14779026"

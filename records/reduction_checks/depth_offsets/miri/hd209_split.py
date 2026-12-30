@@ -9,7 +9,7 @@ from scipy.optimize import least_squares
 
 from lsqlib import OUT, PAPER
 
-RAW = PAPER + "/data/published_spectra/raw/zenodo_20089901_HD209458b_MIRI_ChubbGrant/"
+RAW = PAPER + "/records/published_spectra/raw/zenodo_20089901_HD209458b_MIRI_ChubbGrant/"
 nc = xr.open_dataset(RAW + "transmission_spectrum_and_light_curves_ExoTiC_vtree2_bin0.25_utc20240111_083853.nc")
 leaves = np.loadtxt(RAW + "hd209_ExoTiC_tree_four_leaf_spectra.txt", skiprows=1)
 base = pd.read_csv(OUT / "base_HD209458b_MIRI_LRS.csv")

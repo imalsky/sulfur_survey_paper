@@ -3,7 +3,7 @@ fiducial = pass-bar reference, tshirt, Pegasus; Zenodo 10780449 FinalSpectra), a
 other. Matching by bin centre within 1 nm. Weighted mean of A - B with the quadrature error, error scaled by scatter."""
 import numpy as np, pandas as pd
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
-F = f"{P}/data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/FinalSpectra"
+F = f"{P}/records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/FinalSpectra"
 def wm(d, e):
     w = 1 / e**2; m = np.sum(w * d) / np.sum(w)
     return m, np.sqrt(np.sum(w * (d - m) ** 2) / (len(d) - 1) / np.sum(w)), len(d)

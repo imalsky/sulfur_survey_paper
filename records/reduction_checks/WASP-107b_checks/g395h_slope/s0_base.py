@@ -32,12 +32,12 @@ def line(tag, s):
 
 
 # The reference against the Zenodo record of the paper (Fig. 2 data) and the archive table
-ZEN = f"{fl.PAPER}/data/published_spectra/raw/zenodo_10891400"
+ZEN = f"{fl.PAPER}/records/published_spectra/raw/zenodo_10891400"
 zen = pd.read_csv(f"{ZEN}/Sing_2024_Fig2_WASP107b_transit_spec_data.csv")
 zen.columns = ["wc", "hw", "rp", "rpe"]
 refs = pd.concat(
     [
-        pd.read_csv(f"{fl.PAPER}/data/published_spectra/pass_bar_references/WASP-107b/G395H_{d}_Sing.csv")
+        pd.read_csv(f"{fl.PAPER}/records/published_spectra/pass_bar_references/WASP-107b/G395H_{d}_Sing.csv")
         for d in ("NRS1", "NRS2")
     ],
     ignore_index=True,

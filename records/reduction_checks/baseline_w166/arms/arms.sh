@@ -30,9 +30,9 @@ mayo() {  # mayo RUN CPUS [KEY=VALUE ...]: Stages 3-4 of the published recipe in
 
 tree() {  # tree NAME NFILES: a copy of the driver with nfiles set, and its product folder
     local D=$T/$1/code/reduction_pipeline R=$T/$1/data/inhouse_reductions/$t
-    mkdir -p "$D" "$R/logs" "$R/nrs1" "$T/$1/data/published_spectra" || return 1
+    mkdir -p "$D" "$R/logs" "$R/nrs1" "$T/$1/records/published_spectra" || return 1
     cp -r "$P/code/reduction_pipeline/." "$D/" || return 1
-    ln -sfn "$P/data/published_spectra/pass_bar_references" "$T/$1/data/published_spectra/pass_bar_references"
+    ln -sfn "$P/records/published_spectra/pass_bar_references" "$T/$1/records/published_spectra/pass_bar_references"
     [ "$(grep -c '^nfiles          1 ' "$D/templates/S3.ecf")" = 1 ] || { say "$1: no single nfiles line"; return 1; }
     sed -i "s|^nfiles          1 |nfiles          $2 |" "$D/templates/S3.ecf"
     [ "$(grep -c '^ncpu = 18 ' "$D/targets.toml")" = 1 ] || { say "$1: no single ncpu line"; return 1; }
@@ -91,7 +91,7 @@ wait $b || fail ours_nf6
 # Least-squares depths of every arm, with the driver's model limb darkening
 mkdir -p "$T/results"
 LD=$(find "$P/data/inhouse_reductions/$t/nrs1/Stage4_pub" -name '*LCData.h5' | head -1)
-PUB=$P/data/published_spectra/pass_bar_references/$t/G395M_0p018um.csv
+PUB=$P/records/published_spectra/pass_bar_references/$t/G395M_0p018um.csv
 cd "$B" || fail cd
 for arm in mast mast_nf1 ours_nf1 ours_nf6; do
     lc=$(find -L "$T/$arm" -path '*Stage4*' -name '*LCData.h5' | head -1)

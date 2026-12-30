@@ -10,7 +10,7 @@ from astropy.convolution import Box1DKernel, convolve
 from astropy.stats import sigma_clip
 
 run, det, arm = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
-REC = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026"
+REC = pathlib.Path(__file__).resolve().parents[3] / "records" / "published_spectra" / "raw" / "zenodo_14779026"
 
 
 def clip_outliers(data, mask, sigma, box_width, maxiters=10):

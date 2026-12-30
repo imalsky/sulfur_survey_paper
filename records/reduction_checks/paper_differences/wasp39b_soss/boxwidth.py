@@ -5,7 +5,7 @@ is flat along the columns. Residual background in both frames of comparison is l
 import h5py, numpy as np
 from astropy.io import fits
 P="/home/imalsky/VULCAN_Project/sulfur_survey_paper"
-Z=P+"/data/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload"
+Z=P+"/records/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload"
 b,m=np.load(Z+"/7_MISC/7.1_EXAMPLE_BACKGROUNDS/supreme-SPOON_bkg_and_medframe.npy").astype(float)
 with h5py.File(Z+"/1_REDUCTION/1.1_EXAMPLE_TRACES/supreme-SPOON_order_traces.h5") as h: x,y=h["x"][()],h["order_1"][()]
 print("trace x range",x.min(),x.max(),"y",y.min(),y.max(),"x[:4]",x[:4])

@@ -28,7 +28,7 @@ from compare_lightcurves import light_curves, times  # noqa: E402
 from scipy.optimize import least_squares  # noqa: E402
 
 TOPDIR = P / "data/inhouse_reductions/HAT-P-12b_SOSS"
-REF = {o: P / f"data/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order{o}_Heinke.csv" for o in (1, 2)}
+REF = {o: P / f"records/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order{o}_Heinke.csv" for o in (1, 2)}
 BAND = {1: (0.85, 2.81), 2: (0.63, 0.85)}
 SPOT = (60115.464605, 60115.481271)
 SPECTRACE = Path("/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_spectrace_0023.fits")

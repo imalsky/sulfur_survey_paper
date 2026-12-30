@@ -2,7 +2,7 @@
 
 usage: make_references.py RAW_DIR OUT_DIR
 
-RAW_DIR is data/published_spectra/raw and OUT_DIR is data/published_spectra/pass_bar_references. Each reference is
+RAW_DIR is records/published_spectra/raw and OUT_DIR is records/published_spectra/pass_bar_references. Each reference is
 a CSV in the columns compare.py and reduce.py read: bin centre and edges (um), Rp/R* and its two errors.
 
 Three kinds of source table:

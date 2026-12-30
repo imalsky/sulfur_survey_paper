@@ -2,7 +2,7 @@
 
 usage: make_from_figures.py RAW_DIR OUT_DIR   (needs pdftocairo on the PATH)
 
-RAW_DIR is data/published_spectra/raw and OUT_DIR is data/published_spectra/pass_bar_references. Each point of these
+RAW_DIR is records/published_spectra/raw and OUT_DIR is records/published_spectra/pass_bar_references. Each point of these
 figures is two line segments, one along the bin and one along the error, so the bin edges, the depth and the error are
 read from the segments' ends. The scale of each axis is the straight line through its major ticks; the script
 refuses a figure whose ticks miss that line, whose points do not pair up, or whose bin count is not the paper's.

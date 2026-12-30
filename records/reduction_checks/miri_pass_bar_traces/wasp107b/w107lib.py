@@ -25,8 +25,8 @@ LCFILE = VISIT / (
     "S4_wasp107b_miri_lrs_mirimage_ap5_bg11_LCData.h5"
 )
 SPECFILE = LCFILE.with_name("S4_wasp107b_miri_lrs_mirimage_ap5_bg11_SpecData.h5")
-PINNED = PAPER / "data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv"
-WELB = PAPER / ("data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults")
+PINNED = PAPER / "records/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv"
+WELB = PAPER / ("records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults")
 HERE = Path(__file__).resolve().parent
 CLIP = 250  # manual_clip [[0, 250]]
 

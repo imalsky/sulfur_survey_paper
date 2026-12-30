@@ -25,9 +25,9 @@ step() {  # step NAME CPUS LOGFILE COMMAND...
 }
 tree() {  # tree NAME NFILES NCPU
     local D=$T/$1/code/reduction_pipeline R=$T/$1/data/inhouse_reductions/$t
-    mkdir -p "$D" "$R/logs" "$R/$det" "$T/$1/data/published_spectra" || return 1
+    mkdir -p "$D" "$R/logs" "$R/$det" "$T/$1/records/published_spectra" || return 1
     cp -r "$P/code/reduction_pipeline/." "$D/" || return 1
-    ln -sfn "$P/data/published_spectra/pass_bar_references" "$T/$1/data/published_spectra/pass_bar_references"
+    ln -sfn "$P/records/published_spectra/pass_bar_references" "$T/$1/records/published_spectra/pass_bar_references"
     [ "$(grep -c '^nfiles          1 ' "$D/templates/S3.ecf")" = 1 ] || { say "$1: no single nfiles line"; return 1; }
     sed -i "s|^nfiles          1 |nfiles          $2 |" "$D/templates/S3.ecf"
     [ "$(grep -c '^ncpu = 18 ' "$D/targets.toml")" = 1 ] || { say "$1: no single ncpu line"; return 1; }

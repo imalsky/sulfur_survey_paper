@@ -96,7 +96,7 @@ for planet, pname, (prog, obs), files, mode, sn, mn in FINE:
     fit = rv.Fit(st, win(planet, prog, obs))
     ss, sm = rv.sld("stagger", *sn), rv.sld("mps1", *mn)
     for f in files:
-        d = pd.read_csv(rv.PAPER / "data/published_spectra/pass_bar_references" / f)
+        d = pd.read_csv(rv.PAPER / "records/published_spectra/pass_bar_references" / f)
         d = (
             d[d.wave_low >= 2.87] if mode != "custom" else d
         )  # G395M throughput starts at 2.87 um; Eureka extends only G395H

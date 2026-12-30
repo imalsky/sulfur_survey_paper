@@ -1,5 +1,5 @@
 import numpy as np,h5py
-B1='/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_14779026/light_curves_and_models/Eureka_r1/Eureka_WASP-15_R100_lightcurves.h5'
+B1='/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_14779026/light_curves_and_models/Eureka_r1/Eureka_WASP-15_R100_lightcurves.h5'
 B2='/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/other_mismatches/tres4b_lc/light_curves_and_models/eureka/Eureka_R100_lightcurves.h5'
 for B in (B1,B2):
   h=h5py.File(B)

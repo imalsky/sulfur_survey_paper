@@ -24,7 +24,7 @@ import compare  # noqa: E402
 
 compare.MIN_CHAIN_OVER_TAU = 0.0
 PROD = PAPER / "data/inhouse_reductions/HAT-P-12b_MIRI_LRS"
-CAS = PAPER / "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
+CAS = PAPER / "records/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
 RUNS = [
     (
         PROD,

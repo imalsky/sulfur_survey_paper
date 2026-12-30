@@ -1,7 +1,7 @@
 from gp5 import *
 from astropy.io import fits
 M6=fits.getdata('/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/baseline_miri/specwcs_0006_map.fits',1).astype(float)
-B='/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/'
+B='/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/'
 REF={'HAT-P-12b':'MIRI_LRS_Heinke','HAT-P-12b TEATRO':'MIRI_LRS_TEATRO','WASP-39b':'MIRI_LRS_Eureka','WASP-80b':'MIRI_LRS_Triantafillides','WASP-107b':'MIRI_LRS_Dyrek','HD209458b':'MIRI_LRS_Chubb'}
 FR=np.round(np.arange(-1.5,3.01,.25),2)
 def row_edges(v,e,f):

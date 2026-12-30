@@ -7,7 +7,7 @@ import numpy as np
 
 M = pathlib.Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_mismatches/item2")
 Z = pathlib.Path(
-    "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/"
+    "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/"
     "unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Figure2_Spectra/spectra"
 )
 

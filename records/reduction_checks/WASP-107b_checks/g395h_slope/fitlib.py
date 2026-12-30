@@ -99,7 +99,7 @@ def production(det):
 
 def reference(det, prod):
     """The pass-bar reference (Sing et al. 2024 archive table) on our bins: depth, error (ppm), as compare.py."""
-    z = pd.read_csv(f"{PAPER}/data/published_spectra/pass_bar_references/WASP-107b/G395H_{det.upper()}_Sing.csv")
+    z = pd.read_csv(f"{PAPER}/records/published_spectra/pass_bar_references/WASP-107b/G395H_{det.upper()}_Sing.csv")
     idx = []
     for lo, hi in zip(prod.wave_low, prod.wave_hi):
         m = np.flatnonzero((np.abs(z.wave_low - lo) < 1e-5) & (np.abs(z.wave_hig - hi) < 1e-5))

@@ -20,7 +20,7 @@ from scipy.ndimage import gaussian_filter
 
 HERE = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w107b_nrs2/ld_fig"
 IMG = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w107b_nrs2/arxiv_src/e6.jpg"
-REF = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/WASP-107b"
+REF = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/WASP-107b"
 R_IN, R_OUT = float(os.environ.get("R_IN", 3.6)), float(os.environ.get("R_OUT", 6.8))
 GAP_MIN, VIS_MIN = 8, 0.25
 cal = json.load(open(f"{HERE}/calib.json"))

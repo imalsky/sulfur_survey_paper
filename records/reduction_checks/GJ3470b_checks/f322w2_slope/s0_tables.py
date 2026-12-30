@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fitlib as F  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "logs"
-RAW = f"{F.PAPER}/data/published_spectra/raw/beatty24_GJ3470b"
+RAW = f"{F.PAPER}/records/published_spectra/raw/beatty24_GJ3470b"
 
 
 def mrt(name):

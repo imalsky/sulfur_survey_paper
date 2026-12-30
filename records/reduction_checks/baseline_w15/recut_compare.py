@@ -15,7 +15,7 @@ import numpy as np
 import xarray as xr
 
 root, rules = pathlib.Path(sys.argv[1]), sys.argv[2:]
-RECORD = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026"
+RECORD = pathlib.Path(__file__).resolve().parents[3] / "records" / "published_spectra" / "raw" / "zenodo_14779026"
 CUTS = {"A": (230, 230, 225), "B": (343, 342), "C": (137,) * 5, "D": (77,) + (76,) * 8}
 BAND, SIDES = (3.95, 4.10), ((3.82, 3.92), (4.15, 4.25))
 EDGE = 20  # integrations each side of a file boundary

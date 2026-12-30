@@ -12,7 +12,7 @@ for shift in (2046, 2047, 2048):
         base = list(range(2, 2 + nb)); p, e, c2 = go([0, 1] + base); c0 = go(base)[2]; ct = go([0] + base)[2]; cm = go([1] + base)[2]
         if shift == 2047: print("baseline %d terms: true-column share %.2f +- %.2f, mirrored share %.2f +- %.2f | residual sum of squares relative to no neighbour: true only %.3f, mirrored only %.3f, both %.3f" % (nb, p[0], e[0], p[1], e[1], ct / c0, cm / c0, c2 / c0))
 print("order 0: flux missing in the record, columns 783-797: %.2f %%; columns 1250-1264: %.2f %%; edges of the missing block:" % (100 * (np.nanmedian(r[783:798]) - np.nanmedian(np.r_[r[765:780], r[801:815]])), 100 * (np.nanmedian(r[1250:1262]) - np.nanmedian(np.r_[r[1225:1238], r[1268:1280]]))), [int(k) for k in np.flatnonzero((np.abs(x - 1251) < 30) & (y < -.01))][::1][:1], [int(k) for k in np.flatnonzero((np.abs(x - 1251) < 30) & (y < -.01))][-1:], "wavelengths", wu[1240], wu[1263])
-A = pickle.load(open(O + "bins.pkl", "rb"))["WASP-96b"]; PS = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/"
+A = pickle.load(open(O + "bins.pkl", "rb"))["WASP-96b"]; PS = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/"
 rad = np.loadtxt(PS + "pass_bar_references/WASP-96b/SOSS_order1_Radica.csv", delimiter=",", skiprows=1)
 def tbl(n): 
     a = np.array([[float(v_) for v_ in l.split()[:4]] for l in open(PS + "raw/WASP-96b/" + n) if l[0] not in "\\|"]); return a[a[:, 3] > 0]

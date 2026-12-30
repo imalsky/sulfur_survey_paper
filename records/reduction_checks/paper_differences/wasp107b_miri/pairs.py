@@ -3,7 +3,7 @@ import numpy as np, pandas as pd
 R="/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/miri_pass_bar_traces/wasp107b/"
 r=pd.read_csv(R+"refs_dyrek_three.csv"); w=pd.read_csv(R+"refs_welbanks.csv"); p=pd.read_csv(R+"rows.csv") if False else None
 e=np.loadtxt("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/WASP-107b_MIRI_LRS/mirimage/bins_pub.txt"); x=e.mean(1)
-q=pd.read_csv("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv"); q=q.iloc[[int(np.flatnonzero((abs(q.wave_low-lo)<1e-5)&(abs(q.wave_hig-hi)<1e-5))[0]) for lo,hi in e]]; pd_=q["rp/rs"].values**2*1e6
+q=pd.read_csv("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv"); q=q.iloc[[int(np.flatnonzero((abs(q.wave_low-lo)<1e-5)&(abs(q.wave_hig-hi)<1e-5))[0]) for lo,hi in e]]; pd_=q["rp/rs"].values**2*1e6
 i=[int(np.argmin(abs(r.eureka_ppm.values-v)+1e3*(abs(r.wave.values-a)>.2))) for v,a in zip(pd_,x)]; print("largest depth mismatch in the match",abs(r.eureka_ppm.values[i]-pd_).max()); r=r.iloc[i].reset_index(drop=True); print("bin match max offset",abs(r.wave-x).max(),"bins",len(x),x[0],x[-1])
 S={k:(r[k+"_ppm"].values.astype(float),r[k+"_err_ppm"].values.astype(float)) for k in ("eureka","cascade","teatro")}
 S["welbanks"]=(np.interp(x,w.wave,w.depth_ppm),np.interp(x,w.wave,w.err_ppm)); print("welbanks grid",w.wave.values[:3],w.half_width.values[:2])

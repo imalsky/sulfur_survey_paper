@@ -18,7 +18,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 PUB = HERE / "published"
-RAW = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw")
+RAW = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw")
 SURVEY_W96 = Path("/home/imalsky/VULCAN_Project/vulcan-retrieval/data/survey/w96b/NIRISS_SOSS_R300.csv")
 PPM_PER_PERCENT = 1e4
 F23_ORDER_SPLIT_UM = 0.86

@@ -21,7 +21,7 @@ F.NINT, F.TOP = 625, TOP4
 lc = F.load(glob.glob(f"{TOP4}/nrcalong/Stage4_pub/S4_*/ap*/*_LCData.h5")[0])
 nch = len(lc["wave_low"])
 prod = F.production()
-z = pd.read_csv(f"{PAPER}/data/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv")
+z = pd.read_csv(f"{PAPER}/records/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv")
 keep = np.isin(np.round(z.wave_low, 4), np.round(lc["wave_low"], 4))
 z = z[keep].reset_index(drop=True)
 rp = z["rp/rs"].to_numpy()

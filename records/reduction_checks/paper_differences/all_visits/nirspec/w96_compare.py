@@ -3,8 +3,8 @@ import sys, glob, numpy as np, pandas as pd
 sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/paper_differences/all_visits/nirspec")
 import lib as L
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
-Z = P + "data/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo/Transmission_Spectra/"
-PB = P + "data/published_spectra/pass_bar_references/WASP-96b/"
+Z = P + "records/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo/Transmission_Spectra/"
+PB = P + "records/published_spectra/pass_bar_references/WASP-96b/"
 def zen(name):
     t = pd.read_csv(Z + name, comment="#"); return t.wave.to_numpy(), t.dppm.to_numpy(), t.dppm_err.to_numpy()
 def rp_csv(path):
@@ -30,7 +30,7 @@ S["ours_SOSS_o1"] = rp_csv(P + "data/inhouse_reductions/WASP-96b_SOSS/spectrum/S
 S["exoTEDRF_SOSS(Zenodo)"] = zen("WASP-96b_NIRISS_SOSS_transmission_spectrum_PriorLD_Slope_R300.csv")
 S["SOSS_o1_passbar_ref(Radica)"] = rp_csv(PB + "SOSS_order1_Radica.csv")
 for nm, f in (("Radica2023_5310", "WASP_96_b_3.11667_5310_1.tbl"), ("Wang2026_5995", "WASP_96_b_3.11667_5995_1.tbl")):
-    try: S[nm] = tbl(P + "data/published_spectra/raw/WASP-96b/" + f)
+    try: S[nm] = tbl(P + "records/published_spectra/raw/WASP-96b/" + f)
     except Exception as ex: print(nm, "parse failed", ex)
 for k, (w, d, e) in S.items(): print(f"{k:32s} n={len(w):4d} {w.min():.3f}-{w.max():.3f} um  median depth {np.median(d):8.0f} ppm  median err {np.median(e):6.1f}")
 

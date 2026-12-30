@@ -1,7 +1,7 @@
 """Where does the released custom linearity file (Welbanks record, pmap1084 name) differ from the default? Gain of the linearised ramp by row and column."""
 from astropy.io import fits; import numpy as np
 P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
-a=fits.getdata(P+"data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits",1)[:,528:944,:72].astype(float); b=fits.getdata("/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_linearity_0032.fits",1)[:,528:944,:72].astype(float)
+a=fits.getdata(P+"records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits",1)[:,528:944,:72].astype(float); b=fits.getdata("/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_linearity_0032.fits",1)[:,528:944,:72].astype(float)
 ev=lambda c,s:sum(c[k]*s**k for k in range(5))
 u=fits.open(P+"data/inhouse_reductions/WASP-107b_MIRI_LRS/uncal/jw01280001001_04103_00001-seg010_mirimage_uncal.fits",memmap=False)
 d=np.median(u["SCI"].data[-60:].astype(float),0); print(d.shape); g0,g1=5,d.shape[0]-2; S=d-d[0]

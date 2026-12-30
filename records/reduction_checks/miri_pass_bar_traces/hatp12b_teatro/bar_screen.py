@@ -20,7 +20,7 @@ import compare  # noqa: E402
 
 compare.MIN_CHAIN_OVER_TAU = 0.0  # report a short chain rather than refuse it; its value is printed
 REFS = {
-    "CASCADe": PAPER / "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv",
+    "CASCADe": PAPER / "records/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv",
     "TEATRO_screen": HERE / "MIRI_LRS_TEATRO_on_ours.csv",
     "TEATRO_screen_0006": HERE / "MIRI_LRS_TEATRO_0006_on_ours.csv",
 }

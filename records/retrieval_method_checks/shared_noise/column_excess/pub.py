@@ -1,6 +1,6 @@
 """Test 1: our columns on the Zhang et al. and Fu et al. bins, all against one model; and the column term's size in our bins."""
 import numpy as np, pandas as pd, cl
-SN = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/shared_noise"; PUB = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/HD189733b/F322W2_%s.csv"
+SN = "/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/shared_noise"; PUB = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/HD189733b/F322W2_%s.csv"
 n = np.load(cl.X + "native.npz"); o = np.argsort(n["wl"]); wl, base = n["wl"][o], n["base"][o]; r = np.load(SN + "/reweight/resid_F322W2.npz")
 fine = np.linspace(2.39, 4.05, 33201)
 def binit(lo, hi): f = np.interp(fine, wl, base); c = np.r_[0, np.cumsum(f)]; a, b = np.searchsorted(fine, lo), np.searchsorted(fine, hi); return (c[b] - c[a]) / (b - a)

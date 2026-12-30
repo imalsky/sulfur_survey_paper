@@ -19,7 +19,7 @@ for g in ("F322W2", "F444W"):
             col = (1 - np.exp(at(t) - at(5052)))[:, None]
             r1, _ = gls(y, C, np.hstack([a, col])); out.append(f"{t} K {c0 - r1 @ Ci @ r1:.1f}")
         print(g, f"{npc} PCs: chi2 {c0:.1f}; drop for one spot column:", ", ".join(out))
-    for f in glob.glob(f"/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/HD189733b/*{g}*.csv"):
+    for f in glob.glob(f"/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/HD189733b/*{g}*.csv"):
         t = pd.read_csv(f); c = {k.lower(): k for k in t.columns}
         wv = t[c.get("wave", t.columns[0])].values; dp = t["rp/rs"].values ** 2 if "rp/rs" in t else None
         if dp is None: print("columns", list(t.columns)); continue

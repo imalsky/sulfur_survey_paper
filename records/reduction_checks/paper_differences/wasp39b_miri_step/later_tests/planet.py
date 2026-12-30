@@ -3,7 +3,7 @@ import sys; sys.path[:0]=["/home/imalsky/VULCAN_Project/sulfur_survey_paper/scra
 import numpy as np,h5py,glob
 from mirilib import transit
 from lcfit5 import s3file,orbit
-P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/"; Z=P+"published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
+P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/"; Z="/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
 rd=lambda f:np.array([[float(v) for v in l.split()] for l in open(f) if l[:1].isdigit()])
 A=rd(Z+"ExtendedFigure3_PICASO_Grid/models_with_SO2_Fig_ED3a.txt"); B=rd(Z+"ExtendedFigure3_PICASO_Grid/models_without_SO2_Fig_ED3b.txt"); A=A[np.argsort(A[:,0])]; B=B[np.argsort(B[:,0])]
 bn=lambda x,y,a,b:float(np.mean(y[(x>=a)&(x<b)])*1e4)

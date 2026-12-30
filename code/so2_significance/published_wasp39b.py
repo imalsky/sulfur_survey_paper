@@ -19,7 +19,7 @@ import yaml
 
 ROOT = Path("/home/imalsky/VULCAN_Project")
 SPEC = ROOT / "vulcan-retrieval/runs/survey/wasp39b_all.yaml"
-RAW = ROOT / "sulfur_survey_paper/data/published_spectra/raw"
+RAW = ROOT / "sulfur_survey_paper/records/published_spectra/raw"
 PRISM = RAW / "zenodo_7388032_WASP-39b_PRISM_ERS/unpacked/W39_PRISM_data/transit_spectra/FIREFLy_transit_spec.h5"
 G395H = RAW / "WASP-39b/WASP_39_b_3.11466_5077_1.tbl"
 WL_MIN_UM = 1.02  # the survey's blue edge: the model has no Na or K

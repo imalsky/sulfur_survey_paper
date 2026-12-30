@@ -17,7 +17,7 @@ from scipy.ndimage import median_filter
 
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 S3 = glob.glob(f"{P}/data/inhouse_reductions/HD209458b_F444W/nrcalong/Stage3/*/ap5_bg15/*SpecData.h5")[0]
-MAG = (f"{P}/data/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/"
+MAG = (f"{P}/records/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/"
        "light curves/HD209_f444w_Eureka_spectroscopic_light_curves.h5")
 
 

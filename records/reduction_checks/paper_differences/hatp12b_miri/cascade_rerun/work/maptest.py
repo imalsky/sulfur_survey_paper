@@ -4,7 +4,7 @@ import sys, json
 sys.path.insert(0,'/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/hatp12b_cascade/work')
 import numpy as np, pandas as pd, engine as E, lcs
 from concurrent.futures import ProcessPoolExecutor
-P=lcs.PAPER; R=f'{P}/data/published_spectra/pass_bar_references/HAT-P-12b'
+P=lcs.PAPER; R=f'{P}/records/published_spectra/pass_bar_references/HAT-P-12b'
 pin=pd.read_csv(f'{R}/MIRI_LRS_Heinke_pinned.csv',index_col=0); raw=pd.read_csv(f'{R}/MIRI_LRS_Heinke.csv',index_col=0)
 raw=raw.set_index(np.round(raw['wave'],3))
 orb=E.orbit()

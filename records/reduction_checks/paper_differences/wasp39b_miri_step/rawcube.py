@@ -5,7 +5,7 @@ from astropy.io import fits
 P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; tgt,out=sys.argv[1:3]; fs=sorted(glob.glob(P+f"data/inhouse_reductions/{tgt}/uncal/*mirimage_uncal.fits"))
 if len(sys.argv)>3: fs=fs[-int(sys.argv[3]):]
 ref=lambda f:fits.getdata(f,1)[:,528+130:528+400,:72].astype(np.float32)
-CU=ref(P+"data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits"); DF=ref("/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_linearity_0032.fits")
+CU=ref(P+"records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits"); DF=ref("/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_linearity_0032.fits")
 ng=fits.getheader(fs[0],"SCI")["NAXIS3"]; W={"all":(5,ng-1),"early":(5,5+(ng-6)//3),"mid":(5+(ng-6)//3,5+2*(ng-6)//3),"late":(5+2*(ng-6)//3,ng-1),"no5":(0,ng-1),"last":(5,ng)}
 def wt(a,b): k=np.arange(ng,dtype=float); m=(k>=a)&(k<b); k=k-k[m].mean(); return (np.where(m,k,0)/(k[m]**2).sum()).astype(np.float32)
 R={k:[] for k in list(W)+["deflin","custom"]}; ramp=0; n=0

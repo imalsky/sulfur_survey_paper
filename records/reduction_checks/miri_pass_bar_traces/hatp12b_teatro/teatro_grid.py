@@ -13,7 +13,7 @@ from astropy.io import fits
 W = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
 rows = [
     ln.split()[:5]
-    for ln in open(W + "data/published_spectra/raw/HAT-P-12b/HAT_P_12_b_3.10993_6155_2.tbl")
+    for ln in open(W + "records/published_spectra/raw/HAT-P-12b/HAT_P_12_b_3.10993_6155_2.tbl")
     if ln.strip() and ln[0] not in "\\|"
 ]
 c = np.array([float(r[0]) for r in rows])

@@ -20,7 +20,7 @@ for f in glob.glob(T + "Stage5_pub/chunk*/S5_*/*/S5_emcee_fitparams_ch*.csv"):
             r[p] = t.loc[p, "50th"]
     rows.append(r)
 o = pd.DataFrame(rows).sort_values("ch").reset_index(drop=True)
-pub = pd.read_csv(P + "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv").iloc[:20]
+pub = pd.read_csv(P + "records/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv").iloc[:20]
 d_o = o.rp**2
 e_o = o.rp * (o.elo + o.ehi)
 d_p = pub["rp/rs"] ** 2

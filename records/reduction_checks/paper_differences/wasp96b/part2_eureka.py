@@ -41,7 +41,7 @@ PERIOD = 3.425256402
 ORB = dict(t0=60532.28316, a=8.989022994, inc=85.34301656)
 LD_DIR = P + "/data/reduction_reference_files/exotic_ld_data"
 ZEN = P + "/scratch/wasp96b_gap/zen/WASP-96b_Zenodo/Light_Curves"
-TAB = P + "/data/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo/Transmission_Spectra"
+TAB = P + "/records/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo/Transmission_Spectra"
 FIG = P + "/records/reduction_checks/WASP-96b_checks/published_{}_R300_from_figure.csv"
 R2 = P + "/scratch/wasp96b_gap/round2/out"
 rng = np.random.default_rng(7)

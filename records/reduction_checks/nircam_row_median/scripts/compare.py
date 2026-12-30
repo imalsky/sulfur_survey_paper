@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fitlabel import adapter  # noqa: E402
 from rowcfg import P, R, VISITS, inj_depth_ppm  # noqa: E402
 
-PUB = f"{P}/data/published_spectra/pass_bar_references"
+PUB = f"{P}/records/published_spectra/pass_bar_references"
 
 
 def ptp(x):

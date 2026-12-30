@@ -4,7 +4,7 @@ since both use the same SUBSTRIP256 frame and our time axis equals theirs)."""
 import h5py, numpy as np
 from astropy.io import fits
 S = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/flat_offsets/soss"
-E = ("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/"
+E = ("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/"
      "unpacked/zenodo_upload/zenodo_upload/2_STELLAR_SPECTRA/2.1_ALL_STELLAR_SPECTRA/supreme-SPOON_box_stellar_spectra.h5")
 with h5py.File(E) as h:
     fe = np.nanmedian(h["flux_order_1"][()], 0); we = np.nanmedian(0.5 * (h["wavelength_lower_order_1"][()] + h["wavelength_upper_order_1"][()]), 0)

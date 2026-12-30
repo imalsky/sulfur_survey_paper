@@ -6,7 +6,7 @@ import numpy as np, pandas as pd
 from astropy.io import fits
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 EX = f"{P}/data/inhouse_reductions/WASP-39b_SOSS/exotedrf"
-m = np.load(f"{P}/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
+m = np.load(f"{P}/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
 cen = pd.read_csv(f"{EX}/firstpass/pipeline_outputs_directory/Stage2/jw01366001001_04101_00001_nis_centroids.csv", comment="#")
 x = fits.open(f"{EX}/secondpass/pipeline_outputs_directory/Stage3/WASP-39_box_spectra_fullres.fits")
 wl = np.nanmedian(0.5 * (x[1].data + x[2].data), 0)

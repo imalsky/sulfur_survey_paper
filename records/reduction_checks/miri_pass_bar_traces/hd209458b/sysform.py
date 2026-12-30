@@ -1,7 +1,7 @@
 import numpy as np
 import xarray as xr
 
-R = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_20089901_HD209458b_MIRI_ChubbGrant/"
+R = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_20089901_HD209458b_MIRI_ChubbGrant/"
 ds = xr.open_dataset(R + "transmission_spectrum_and_light_curves_ExoTiC_vtree2_bin0.25_utc20240111_083853.nc")
 t = ds.times.values
 ts = t - t[0]

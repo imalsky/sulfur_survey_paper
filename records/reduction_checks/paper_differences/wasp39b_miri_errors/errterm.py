@@ -1,6 +1,6 @@
 """Are the record's per-point errors the photon error times the fitted scatter multiplier? Its own residuals say so if chi2/N = 1 in every channel."""
 import h5py, numpy as np, glob, sys
-R="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves/"
+R="/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves/"
 V="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/WASP-39b_MIRI_LRS/mirimage/"
 print(sorted(glob.glob(V+"*"))); 
 with h5py.File(R+"Eureka!_reduction-spectroscopic-light-curves.h5") as h:

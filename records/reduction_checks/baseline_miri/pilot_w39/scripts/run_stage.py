@@ -26,7 +26,7 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 PAPER = HERE.parents[4]  # the repository root, which holds data/ and code/
 RECORD = (
-    PAPER / "data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo"
+    PAPER / "records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo"
 )
 ECF_DIR = RECORD / "Eureka!_ECF_files"
 RECORD_CALINTS = (

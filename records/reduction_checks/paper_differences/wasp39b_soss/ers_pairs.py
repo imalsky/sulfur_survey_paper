@@ -1,7 +1,7 @@
 """Slope of the difference between every pair of ERS order-1 transmission spectra and ours, 0.9-2.8 um, on common 0.05 um bins.
 Errors formal (independent photon errors, so too large for a shared data set); the bin scatter about the line is given too."""
 import h5py,glob,numpy as np,re,sys
-Z="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload/4_TRANSMISSION_SPECTRA/"
+Z="/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload/4_TRANSMISSION_SPECTRA/"
 if len(sys.argv)>1:
     for f in sorted(glob.glob(Z+"*order_1.h5")):
         h=h5py.File(f); print(f.split("/")[-1],{k:(v.shape if hasattr(v,"shape") else list(v)) for k,v in h.items()},dict(h.attrs))

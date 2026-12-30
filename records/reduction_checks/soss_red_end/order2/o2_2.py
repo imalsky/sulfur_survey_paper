@@ -9,7 +9,7 @@ for g in ('kurucz','mps1','mps2','stagger','Sensitivity_files'):
             z=os.path.join(r,q).replace(REF.rstrip('/'),LDP)
             if not os.path.lexists(z): os.symlink(os.path.join(r,q),z)
 BOR=(87.49,(.052162,141.11));al=n>=6;t,x,w,f=D[2];k2=np.flatnonzero((w>=LO)&(w<HI));k2b=np.flatnonzero((w>=HI)&(w<1.022));kall=np.flatnonzero((w>=.6)&(w<1.02));k1=np.arange(len(D[1][1]))
-P1=pd.read_csv(R+'data/published_spectra/pass_bar_references/TOI-1130b/SOSS_order1_Barat.csv',index_col=0);dp=P1['rp/rs'].values**2*1e6;ep=P1['rp/rs'].values*(P1['rp/rs_err_low']+P1['rp/rs_err_hih']).values*1e6
+P1=pd.read_csv(R+'records/published_spectra/pass_bar_references/TOI-1130b/SOSS_order1_Barat.csv',index_col=0);dp=P1['rp/rs'].values**2*1e6;ep=P1['rp/rs'].values*(P1['rp/rs_err_low']+P1['rp/rs_err_hih']).values*1e6
 b1=[np.flatnonzero((D[1][2]>=a)&(D[1][2]<b)) for a,b in zip(P1.wave_low,P1.wave_hig)]
 wt=lambda o,k:np.nanmedian(D[o][3][:,k],0)
 class G:   # quadratic LD per column, 10 nm sampling

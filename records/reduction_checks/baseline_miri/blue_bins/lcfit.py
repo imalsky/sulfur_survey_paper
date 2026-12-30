@@ -16,7 +16,7 @@ from scipy.optimize import least_squares
 P = str(Path(__file__).resolve().parents[4]) + "/"
 TOP = P + "data/inhouse_reductions/WASP-39b_MIRI_LRS/"
 S4 = glob.glob(TOP + "mirimage/Stage4_pub/S4_*/ap5_bg11/")[0]
-Z = P + "data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
+Z = P + "records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
 LCD = Z + "Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves/"
 BJD = 2400000.5
 PER = 4.0552941

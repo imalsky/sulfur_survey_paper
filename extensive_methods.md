@@ -2829,7 +2829,7 @@ Visit status of every SOSS, MIRI, NIRSpec and NIRCam visit: `records/planet_sele
     bins of 0.015 um (100 and 72 bins), whatever the `_R100` in the names says. Their F322W2 table carries a
     -163 ppm offset that the authors applied (table note G1: Sec. 2.4 and Appendix B.3); the F444W table has no
     such note. The comparison fits one constant per detector, so the offset does not enter it [M, the tables in
-    `data/published_spectra/raw/beatty24_GJ3470b/`; the offset is the reference's, not ours].
+    `records/published_spectra/raw/beatty24_GJ3470b/`; the offset is the reference's, not ours].
 - **WASP-107b**
   - Welbanks et al. 2024 remove integrations 475-490 of the F444W visit (1185/9) for a brief noise spike; their
     Eureka! Stage 5 file has `manual_clip [[475,490]]`, so 475-489 counted from 0, on a Stage 4 light curve that

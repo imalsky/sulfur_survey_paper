@@ -37,7 +37,7 @@ o.columns = ["delta", "wave", "d", "e"]
 o = o[o.delta == 0]
 assert np.allclose(o.wave.to_numpy(), wv, atol=1e-5)
 r = dp - o.d.to_numpy()
-z = pd.read_csv(f"{P}/data/published_spectra/pass_bar_references/HAT-P-1b/G395H_NRS2_Ashtari.csv")
+z = pd.read_csv(f"{P}/records/published_spectra/pass_bar_references/HAT-P-1b/G395H_NRS2_Ashtari.csv")
 lo, hi = z.wave_low.to_numpy(), z.wave_hig.to_numpy()
 bph, babs, bspread = (np.full(len(wv), np.nan) for _ in range(3))
 for i in range(len(wv)):

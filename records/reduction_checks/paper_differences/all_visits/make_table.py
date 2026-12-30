@@ -56,7 +56,7 @@ def main() -> None:
                     "result": "passes" if now["pass"] else "accepted" if key in accepted else "not accepted",
                     "failed_checks": "; ".join(k for k, ok in now["checks"].items() if not ok),
                     "offset_ppm": round(now["offset_ppm"], 1),
-                    "offset_over_mean_error": round(now["offset_ppm"] / mean_error_ppm(now["published_file"], now["n_bins"]), 1),
+                    "offset_over_mean_error": round(now["offset_ppm"] / mean_error_ppm(now["published_file"].replace("data/", "records/", 1), now["n_bins"]), 1),
                     "slope_ppm_per_um": round(now["slope_ppm_per_um"], 1),
                     "slope_scaled_errors": round(now["slope_over_scaled_err"], 1),
                     "median_sigma": round(now["median_abs_resid_sigma"], 2),

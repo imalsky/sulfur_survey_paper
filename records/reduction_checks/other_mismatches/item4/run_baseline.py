@@ -22,7 +22,7 @@ import sys
 import numpy as np
 
 PAPER = pathlib.Path(__file__).resolve().parents[3]
-RECORD = PAPER / "data" / "published_spectra" / "raw" / "zenodo_17295045_WASP-39b_PRISM_Schleich2025" / "unpacked"
+RECORD = PAPER / "records" / "published_spectra" / "raw" / "zenodo_17295045_WASP-39b_PRISM_Schleich2025" / "unpacked"
 LABEL = "wasp39b_nirspec_prism"
 LD_DATA = PAPER / "data" / "reduction_reference_files" / "exotic_ld_data"
 DRIVER = PAPER / "code" / "reduction_pipeline"

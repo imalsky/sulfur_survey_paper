@@ -40,12 +40,12 @@ OLD = {"F322W2": "0060", "F444W": "0059"}
 A_GRID = np.round(np.arange(-0.5, 1.5001, 0.05), 2)
 PPM = 1e6
 W107 = (
-    "data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/FinalSpectra"
+    "records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/FinalSpectra"
 )
-HD209 = "data/published_spectra/raw/HD209458b"
-REFS = "data/published_spectra/pass_bar_references/HD189733b"
+HD209 = "records/published_spectra/raw/HD209458b"
+REFS = "records/published_spectra/pass_bar_references/HD189733b"
 MAGUIRE = (
-    "data/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/transmission spectra/"
+    "records/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/transmission spectra/"
     "HD209_JWST_NRC_EurHarm_MornEveSpec.txt"
 )
 

@@ -15,7 +15,7 @@ import re
 import zipfile
 from pathlib import Path
 
-RAW = Path("data/published_spectra/raw")
+RAW = Path("records/published_spectra/raw")
 PCF = Path("records/reduction_recipe_notes/public_control_files")
 TTV = PCF / "TTV_JWST_paper/LC/data"
 W166 = RAW / "zenodo_14503925/unpacked/Zenodo_WASP-166b_(202504xx)/2._Data_Reduction/2.2._NIRSpec"

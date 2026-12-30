@@ -4,14 +4,14 @@ P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; T=P+"data/inhouse_reducti
 d=xr.open_dataset(glob.glob(T+"mirimage/Stage4_pub/S4*/*/*LCData.h5")[0]); o=json.load(open(T+"orbit.json"))["detectors"]["mirimage"]
 
 S=xr.open_dataset(sorted(glob.glob(T+"mirimage/Stage3/S3_2026-12-24*/*/*SpecData.h5"))[0]); ww=S.wave_1d.values
-_r=pd.read_csv(P+"data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke.csv"); _r=_r[(_r.wave_low>=5-1e-6)&(_r.wave_hig<=10+1e-6)].reset_index(drop=True)
+_r=pd.read_csv(P+"records/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke.csv"); _r=_r[(_r.wave_low>=5-1e-6)&(_r.wave_hig<=10+1e-6)].reset_index(drop=True)
 sp=np.where(S.optmask.values,np.nan,S.optspec.values); FF=[]
 for lo,hi in zip(_r.wave_low,_r.wave_hig):
     q=sp[:,(ww>=lo)&(ww<hi)]; m_=np.nanmedian(q,0); FF.append(np.nansum(np.where(np.isfinite(q),q,m_),1))
 t=d.time.values; F=np.array(FF); w=_r.wave.to_numpy(); LD=np.array([[np.interp(x,d.wavelength.values,d["exotic-ld_quad"].values[:,k]) for k in (0,1)] for x in w]); y=d.centroid_y.values; s=d.centroid_sy.values
 print(len(t),"integrations, from",round((t[0]-o["t0_bmjd"])*24,2),"to",round((t[-1]-o["t0_bmjd"])*24,2),"h")
 def pub(f):
-    r=pd.read_csv(P+"data/published_spectra/pass_bar_references/HAT-P-12b/"+f); return r.wave.to_numpy(),r["rp/rs"].to_numpy()**2*1e6,(r["rp/rs"]*(r["rp/rs_err_low"]+r["rp/rs_err_hih"])).to_numpy()*1e6
+    r=pd.read_csv(P+"records/published_spectra/pass_bar_references/HAT-P-12b/"+f); return r.wave.to_numpy(),r["rp/rs"].to_numpy()**2*1e6,(r["rp/rs"]*(r["rp/rs_err_low"]+r["rp/rs_err_hih"])).to_numpy()*1e6
 wC,dC,eC=pub("MIRI_LRS_Heinke.csv"); wT,dT,eT=pub("MIRI_LRS_TEATRO.csv")
 C=np.interp(w,wC,dC); EC=np.interp(w,wC,eC); TE=np.interp(w,wT,dT)
 def tr(i,rp):

@@ -16,7 +16,7 @@ setups = sys.argv[2].split(",")
 R1GRID = (5, 7, 10, 14, 20, 28, 40, 55, 75, 100)
 LIT = {"t0": 59791.1120684, "inc": 87.7369, "a": 11.39}  # the record's fixed orbit (per 4.0552842 d)
 PER = 4.0552842
-ZEN = ("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/"
+ZEN = ("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/"
        "unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Eureka!_ECF_files/WASP39b_KippingLD_spectra.txt")
 KIP = ("record", "step_orbit", "step_band", "L0_noop", "T_record")  # record family: Kipping LD free with N(table, 0.1) priors, record's c0/c1/r0 priors
 

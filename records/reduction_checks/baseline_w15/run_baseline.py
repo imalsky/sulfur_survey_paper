@@ -21,7 +21,7 @@ import sys
 import numpy as np
 
 PAPER = pathlib.Path(__file__).resolve().parents[3]
-RECORD = PAPER / "data" / "published_spectra" / "raw" / "zenodo_14779026"
+RECORD = PAPER / "records" / "published_spectra" / "raw" / "zenodo_14779026"
 CONTROL = RECORD / "extraction_input_files" / "Eureka_r1" / "Eureka_WASP-15b_control_files"
 SPECTRA = RECORD / "transmission_spectra" / "Eureka_r1"
 SPECTRUM = {

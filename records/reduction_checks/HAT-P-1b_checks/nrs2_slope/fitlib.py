@@ -97,7 +97,7 @@ def reference(det="NRS2", column="EurTD"):
     journal table (unpacked copy in aj_unpacked/, read as text).
     """
     if column == "EurTD":
-        z = pd.read_csv(f"{PAPER}/data/published_spectra/pass_bar_references/HAT-P-1b/G395H_{det}_Ashtari.csv")
+        z = pd.read_csv(f"{PAPER}/records/published_spectra/pass_bar_references/HAT-P-1b/G395H_{det}_Ashtari.csv")
         rp = z["rp/rs"].to_numpy()
         return (
             z["wave"].to_numpy(),

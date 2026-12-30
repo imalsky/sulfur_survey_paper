@@ -11,7 +11,7 @@ import fitgen as G
 
 T = "WASP-107b_F444W"
 HERE = Path(__file__).parent
-RAW = f"{G.PAPER}/data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults"
+RAW = f"{G.PAPER}/records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults"
 OURS = G.our_orbit(T, 5.7214875)
 THEIRS = {"t0": 59958.247242129, "per": 5.72148722, "a": 18.03280, "inc": 89.564, "ecc": 0.054, "w": -1.92}
 OUR_CLIP, THEIR_CLIP = [(0, 44), (475, 490)], [(475, 490)]
@@ -19,7 +19,7 @@ lc = G.load(T)
 prod = G.production(T)
 bins = pd.read_csv(HERE / f"bins_{T}.csv")
 cur = pd.read_csv(HERE / "current_offsets.csv").set_index("target").loc[T]
-z = pd.read_csv(f"{G.PAPER}/data/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv")
+z = pd.read_csv(f"{G.PAPER}/records/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv")
 keep = np.isin(np.round(z.wave_low, 4), np.round(lc["wave_low"], 4))
 q = np.loadtxt(f"{RAW}/NIRCam_F444W_ECFs/LDCoeffs_ATLAS_F444W_nl77.txt")
 assert len(q) == len(z), (len(q), len(z))

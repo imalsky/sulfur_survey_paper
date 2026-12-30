@@ -4,7 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd, xarray as xr
 sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/miri_settling")
 import lib
-W = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_rows/"; R = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/"
+W = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/miri_rows/"; R = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/"
 F = {"HD209458b": "MIRI_LRS_Chubb", "WASP-107b": "MIRI_LRS_Dyrek", "HAT-P-12b": "MIRI_LRS_Heinke", "WASP-39b": "MIRI_LRS_Eureka", "WASP-80b": "MIRI_LRS_Triantafillides"}
 def job(a):
     p, arm, ch = a

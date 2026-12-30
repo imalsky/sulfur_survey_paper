@@ -3,7 +3,7 @@ Our errors: the production channel errors (Stage 5 'pub'), interpolated in wavel
 import sys; sys.path.insert(0,'/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/hatp12b_cascade/work')
 import numpy as np,pandas as pd,engine as E,lcs
 from concurrent.futures import ProcessPoolExecutor
-P=lcs.PAPER; R=f'{P}/data/published_spectra/pass_bar_references/HAT-P-12b'
+P=lcs.PAPER; R=f'{P}/records/published_spectra/pass_bar_references/HAT-P-12b'
 pin=pd.read_csv(f'{R}/MIRI_LRS_Heinke_pinned.csv',index_col=0); raw=pd.read_csv(f'{R}/MIRI_LRS_Heinke.csv',index_col=0); orb=E.orbit()
 def bar(o,eo,p,ep,x):
     s=np.hypot(eo,ep); w=1/s**2; off=np.sum(w*(o-p))/w.sum(); d=o-off-p; r=d/s; c,cov=np.polyfit(x-x.mean(),d,1,w=1/s,cov='unscaled'); ch=np.sum(((d-np.polyval(c,x-x.mean()))/s)**2)/(len(x)-2); es=np.sqrt(cov[0,0]*ch)

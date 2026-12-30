@@ -3,7 +3,7 @@ fiducial, Pegasus, tshirt) and of our production spectrum against each, on commo
 Mean = inverse-variance weighted (both errors); error = bin-scatter error of the mean (std/sqrt(n))."""
 import numpy as np, pandas as pd
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
-R = f"{P}/data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/FinalSpectra"
+R = f"{P}/records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/FinalSpectra"
 S = {"eureka": f"{R}/NIRCam_F444W_Fiducial_Eureka_Spectrum.txt", "pegasus": f"{R}/Pegasus_NIRCamSpectra/NIRCam_F444W_Pegasus_Spectrum.txt",
      "tshirt": f"{R}/tshirt_NIRCamSpectra/NIRCam_F444W_tshirt_Spectrum.txt"}
 sp = {k: pd.DataFrame(np.loadtxt(v), columns=["w", "bw", "d", "e"]).assign(d=lambda x: x.d * 1e6, e=lambda x: x.e * 1e6) for k, v in S.items()}

@@ -1,6 +1,6 @@
 """Published order 2 spectra (R=300), slope over 0.636-0.8436 um and mean, each against ours (depths of the 25 bins)."""
 exec(open("ord2.py").read().split('if __name__=="__main__":')[0]); import glob
-Z="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload/4_TRANSMISSION_SPECTRA/"
+Z="/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload/4_TRANSMISSION_SPECTRA/"
 def own(n):
     a=[]
     for k,i in units(D[n][0],"R100"): y=lc(D[n][1],i); g=np.logical_not(bad(y)); J=des["lin"][k][0]; c=np.linalg.lstsq(J[g],y[g],rcond=None)[0]; a.append((.0212+c[0]/c[1])*1e6)

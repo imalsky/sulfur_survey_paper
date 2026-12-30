@@ -10,7 +10,7 @@ import lcfit as L
 t, d, e, k, ld_o, extra = L.ours()
 tr, dr, er, kr, mod = L.record()
 ld_r = L.record_ld()
-pub = pd.read_csv(L.P + "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv").iloc[:20]
+pub = pd.read_csv(L.P + "records/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv").iloc[:20]
 dpub = pub["rp/rs"].to_numpy() ** 2 * 1e6
 epub = (pub["rp/rs"] * (pub["rp/rs_err_low"] + pub["rp/rs_err_hih"])).to_numpy() * 1e6
 mc = pd.read_csv(L.P + "records/reduction_checks/baseline_miri/blue_bins/mcmc_now.csv") if False else None

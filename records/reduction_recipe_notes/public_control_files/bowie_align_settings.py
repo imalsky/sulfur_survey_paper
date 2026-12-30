@@ -1,7 +1,7 @@
 """Tabulate the published BOWIE-ALIGN Eureka! control files beside this survey's templates.
 
 The files are those of Zenodo records 14779026 (WASP-15b, two Eureka! reductions), 15097695 (TrES-4b) and
-18682265 (HAT-P-30b), unpacked under data/published_spectra/raw/. One line per setting and stage; the mark says
+18682265 (HAT-P-30b), unpacked under records/published_spectra/raw/. One line per setting and stage; the mark says
 whether the published files agree with each other and with the survey. See notes.md (Published records on disk)
 for the records.
 """
@@ -11,7 +11,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PAPER = HERE.parents[2]
-RAW = PAPER / "data" / "published_spectra" / "raw"
+RAW = PAPER / "records" / "published_spectra" / "raw"
 OURS = PAPER / "code" / "reduction_pipeline" / "templates"
 W15_R1 = RAW / "zenodo_14779026" / "extraction_input_files" / "Eureka_r1" / "Eureka_WASP-15b_control_files"
 W15_R2 = RAW / "zenodo_14779026" / "extraction_input_files" / "Eureka_r2"

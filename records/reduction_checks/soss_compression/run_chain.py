@@ -26,7 +26,7 @@ import soss_stage123 as S  # noqa: E402
 PROD = P / "data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory"
 CENTROIDS = PROD / "Stage2/jw01366001001_04101_00001_nis_centroids.csv"
 FLAGS = PROD / "Stage1/jw01366001001_04101_00001-seg002_nis_pixelflags.fits"
-BACKGROUND = P / "data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy"
+BACKGROUND = P / "records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy"
 BASELINE = [55]
 WIDTH = 35
 

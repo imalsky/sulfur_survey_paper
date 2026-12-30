@@ -6,7 +6,7 @@ for t,(dts,J) in A.items():
     m=np.array([j['ours_red'][0]/j['ours'][1] for j in J])
     print(t,'n placements',len(dts),'factor %.2f +- %.2f (bins resampled)'%(rm(z),np.std(b)),'pre %.2f post %.2f'%(rm(z[:,dts<-.9]),rm(z[:,dts>.9]) if (dts>.9).any() else np.nan),'| <7.5 um %.2f >7.5 um %.2f'%(rm(z[s]),rm(z[np.logical_not(s)])),'| noise model <7.5 %.2f >7.5 %.2f'%(rm(m[s]),rm(m[np.logical_not(s)])))
 from p import stat
-q=pd.read_pickle(D_+'P107.pkl');v=load('WASP-107b');pub=pd.read_csv('/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv',index_col=0);P_=pub.iloc[[int(np.argmin(abs(pub.wave_low-a))) for a in v.lo]];dp=P_['rp/rs'].values**2*1e6;ep=P_['rp/rs'].values*(P_['rp/rs_err_low']+P_['rp/rs_err_hih']).values*1e6;w=.5*(v.lo+v.hi);e=(.5*(q.dlo+q.dhi)).values
+q=pd.read_pickle(D_+'P107.pkl');v=load('WASP-107b');pub=pd.read_csv('/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv',index_col=0);P_=pub.iloc[[int(np.argmin(abs(pub.wave_low-a))) for a in v.lo]];dp=P_['rp/rs'].values**2*1e6;ep=P_['rp/rs'].values*(P_['rp/rs_err_low']+P_['rp/rs_err_hih']).values*1e6;w=.5*(v.lo+v.hi);e=(.5*(q.dlo+q.dhi)).values
 def rng_(dd,ee,both):
     o=[]
     for f in np.arange(1,2.5,.01):

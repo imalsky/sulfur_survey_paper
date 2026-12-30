@@ -6,7 +6,7 @@ set -eu
 P=/home/imalsky/VULCAN_Project/sulfur_survey_paper
 PY=/home/imalsky/VULCAN_Project/.eureka-env/bin/python
 L=$P/data/reduction_reference_files/exotic_ld_data
-R=$P/data/published_spectra/raw
+R=$P/records/published_spectra/raw
 E=$R/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/final_EurekaResults/EurekaSpectra
 W=$P/scratch/ld_nircam
 CPUS=66-67

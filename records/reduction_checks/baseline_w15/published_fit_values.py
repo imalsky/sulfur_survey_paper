@@ -15,7 +15,7 @@ import numpy as np
 from scipy.optimize import least_squares
 
 run, grid = pathlib.Path(sys.argv[1]), sys.argv[2]
-RECORD = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026"
+RECORD = pathlib.Path(__file__).resolve().parents[3] / "records" / "published_spectra" / "raw" / "zenodo_14779026"
 SPECTRUM = {
     "R100": "WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat",
     "R400": "WASP-15b_Eureka_transmsission_spectrum_R400_17July24.dat",

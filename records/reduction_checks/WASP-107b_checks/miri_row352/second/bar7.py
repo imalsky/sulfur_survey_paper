@@ -1,7 +1,7 @@
 from sim5 import *
 from p import stat
 ALL=pickle.load(open(D_+'sim5.pkl','rb'));q=pd.read_pickle(D_+'P107.pkl')
-RR='/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv';pub=pd.read_csv(RR,index_col=0)
+RR='/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv';pub=pd.read_csv(RR,index_col=0)
 v=load('WASP-107b');ix=[int(np.argmin(abs(pub.wave_low-a))) for a in v.lo];P=pub.iloc[ix];assert np.abs(P.wave_low.values-v.lo).max()<1e-5 and np.abs(P.wave_hig.values-v.hi).max()<1e-5
 dp=P['rp/rs'].values**2*1e6;ep=P['rp/rs'].values*(P['rp/rs_err_low']+P['rp/rs_err_hih']).values*1e6;w=.5*(v.lo+v.hi);d=q.d.values.copy();e=(.5*(q.dlo+q.dhi)).values.copy()
 J=ALL['WASP-107b'][1];b=13;d352=d.copy();e352=e.copy();lsq=[20587.6,20072.1];d352[b]=d[b]+(lsq[1]-lsq[0]);e352[b]=69.1

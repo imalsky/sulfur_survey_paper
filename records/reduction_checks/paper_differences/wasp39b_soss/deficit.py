@@ -2,7 +2,7 @@
 import numpy as np,h5py,sys; from astropy.io import fits
 sys.path[:0]=["/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/depth_offsets/round2","/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/depth_offsets"]
 import wasp39_soss_stage3 as S3
-Z="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload"
+Z="/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload"
 b,m=np.load(Z+"/7_MISC/7.1_EXAMPLE_BACKGROUNDS/supreme-SPOON_bkg_and_medframe.npy").astype(float)
 with h5py.File(f"{S3.S}/supreme-SPOON_box_stellar_spectra.h5") as h: E=h["flux_order_1"][()]; wl=.5*(h["wavelength_lower_order_1"][0]+h["wavelength_upper_order_1"][0])
 E0=np.nanmedian(E[np.r_[0:200,400:518]],0); print("ERS spec shape",E.shape,"wave ends",wl[5],wl[-5],"frame",m.shape,"frame median off trace",np.nanmedian(m[225:250,300:500]),np.nanmedian(m[225:250,1200:1600]))

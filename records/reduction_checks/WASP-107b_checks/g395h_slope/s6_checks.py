@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fitlib as fl  # noqa: E402
 
 APER_ROWS = 9  # spec_hw 4 (Stage 3 control file): 2 * 4 + 1 rows
-ZEN = f"{fl.PAPER}/data/published_spectra/raw/zenodo_10891400"
+ZEN = f"{fl.PAPER}/records/published_spectra/raw/zenodo_10891400"
 log = open(fl.LOGS / "s6_checks.log", "w")
 
 

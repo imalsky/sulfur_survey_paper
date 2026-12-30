@@ -11,7 +11,7 @@ import sys
 import numpy as np
 
 root = pathlib.Path(sys.argv[1])
-RECORD = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026"
+RECORD = pathlib.Path(__file__).resolve().parents[3] / "records" / "published_spectra" / "raw" / "zenodo_14779026"
 PPM = 1e6
 
 centre, _, _, err_lo, err_hi = np.loadtxt(

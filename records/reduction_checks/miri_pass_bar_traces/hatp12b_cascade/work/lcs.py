@@ -14,7 +14,7 @@ PAPER = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 TOP = f"{PAPER}/data/inhouse_reductions/HAT-P-12b_MIRI_LRS/mirimage"
 S3 = glob.glob(f"{TOP}/Stage3/*/ap5_bg11/*SpecData.h5")[0]
 S4PUB = glob.glob(f"{TOP}/Stage4_pub/*/ap5_bg11/*LCData.h5")[0]
-PINNED = f"{PAPER}/data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
+PINNED = f"{PAPER}/records/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
 MASK_X = [192, 193, 194, 351, 352, 353]
 
 

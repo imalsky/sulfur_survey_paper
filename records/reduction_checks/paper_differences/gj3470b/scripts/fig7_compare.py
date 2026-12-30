@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 
-RAW = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/beatty24_GJ3470b"
+RAW = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/beatty24_GJ3470b"
 PEG322 = "rgb(14.572144%,29.353333%,49.845886%)"
 PEG444 = "rgb(42.353821%,16.934204%,42.581177%)"
 EUR322 = "rgb(24.928284%,56.484985%,55.865479%)"

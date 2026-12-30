@@ -6,7 +6,7 @@ P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 f = fits.getdata("/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits", 1)
 print("flat full shape", f.shape)
 f = f[1792:2048, :]  # SUBSTRIP256 rows (log: ystart=1792)
-M = np.load(f"{P}/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
+M = np.load(f"{P}/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
 cen = pd.read_csv(f"{P}/data/inhouse_reductions/WASP-39b_SOSS/exotedrf/firstpass/pipeline_outputs_directory/Stage2/jw01366001001_04101_00001_nis_centroids.csv", comment="#")
 def reg(a, r0, r1, c0, c1): return np.nanmedian(a[r0:r1, c0:c1])
 print(f"flat median: exoTEDRF region rows230-250 cols350-550 {reg(f,230,250,350,550):.4f}; ERS rows210-250 cols300-500 {reg(f,210,250,300,500):.4f}")

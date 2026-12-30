@@ -3,7 +3,7 @@ set -e; source /home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnigh
 [ -e $B/S12_DONE ]
 
 for a in b b2 c d db; do
-  mkdir -p $B/$a/data/inhouse_reductions/$T/mirimage; cp -r $B/s12/code $B/$a/; ln -sfn $P/records $B/$a/records; for x in published_spectra reduction_reference_files; do ln -sfn $P/data/$x $B/$a/data/$x; done
+  mkdir -p $B/$a/data/inhouse_reductions/$T/mirimage; cp -r $B/s12/code $B/$a/; ln -sfn $P/records $B/$a/records; ln -sfn $P/data/reduction_reference_files $B/$a/data/reduction_reference_files
   cp $P/data/inhouse_reductions/$T/orbit.json $B/$a/data/inhouse_reductions/$T/
   taskset -c 60-63 $PY $B/mk.py $a; red $a mirimage stage 3; red $a mirimage s4 sci
   rm -r $B/$a/data/inhouse_reductions/$T/mirimage/Stage2; touch $B/$a/DONE4; echo "== $a done $(date)"

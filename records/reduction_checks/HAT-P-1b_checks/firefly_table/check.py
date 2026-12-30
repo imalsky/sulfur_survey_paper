@@ -14,7 +14,7 @@ RED_UM = 4.45  # past the 30 nm bins at 4.418 and 4.448 um
 
 
 def main(paper: Path) -> None:
-    lines = [ln for ln in (paper / "data/published_spectra/raw/aj172_275_HAT-P-1b/dbf2.txt").read_text().splitlines()
+    lines = [ln for ln in (paper / "records/published_spectra/raw/aj172_275_HAT-P-1b/dbf2.txt").read_text().splitlines()
              if re.match(r"^\d\.\d{3} ", ln)]
     a = np.array([[float(ln[i:j]) for i, j in COLS] for ln in lines])
     w, eur, eur_lo, fire, fire_err, tsw_err = a[:, 0], a[:, 2], a[:, 3], a[:, 5], a[:, 6], a[:, 8]

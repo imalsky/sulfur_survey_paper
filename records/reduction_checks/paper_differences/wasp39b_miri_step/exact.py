@@ -3,7 +3,7 @@
 import h5py, numpy as np, glob, sys, xarray as xr, os
 sys.path.insert(0,"/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/soss"); from bootlib import transit
 from multiprocessing import Pool
-P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; B=P+"data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
+P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; B=P+"records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
 o=dict(t0=59791.1120684+49*4.0552842,per=4.0552842,a=11.39,inc=87.7369); ld=np.loadtxt(B+"Eureka!_ECF_files/WASP39b_KippingLD_spectra.txt")
 with h5py.File(B+"Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves/Eureka!_reduction-spectroscopic-light-curves.h5") as h:
     t=h["time"][()]-2400000.5; F=np.array([h[f"f_{i:04d}"][()] for i in range(28)]); E=np.array([h[f"fe_{i:04d}"][()] for i in range(28)]); Mo=np.array([h[f"model_{i:04d}"][()] for i in range(28)])

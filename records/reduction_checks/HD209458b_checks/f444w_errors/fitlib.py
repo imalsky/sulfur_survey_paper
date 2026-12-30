@@ -87,7 +87,7 @@ def production():
 
 def reference():
     """The pass-bar reference (pinned Xue Eureka!) as depth and depth error in ppm, in compare.py's conversion."""
-    z = pd.read_csv(f"{PAPER}/data/published_spectra/pass_bar_references/HD209458b/F444W_Xue_pinned.csv")
+    z = pd.read_csv(f"{PAPER}/records/published_spectra/pass_bar_references/HD209458b/F444W_Xue_pinned.csv")
     rp = z["rp/rs"].to_numpy()
     return z, rp**2 * 1e6, 2 * rp * 0.5 * (z["rp/rs_err_low"] + z["rp/rs_err_hih"]).to_numpy() * 1e6
 

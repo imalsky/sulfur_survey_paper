@@ -12,13 +12,13 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fitlib80 import PAPER, bar_slope, production  # noqa: E402
 
-RAW = f"{PAPER}/data/published_spectra/raw"
+RAW = f"{PAPER}/records/published_spectra/raw"
 EUR = (
     f"{RAW}/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/final_EurekaResults/"
     "EurekaSpectra/Bell_WASP80b_F444W_dl015_Bell_v2.dat"
 )
 PEG = f"{RAW}/zenodo_24953069/WASP80b_transmission_NIRCam444_gaussian_spot.txt"
-REF = f"{PAPER}/data/published_spectra/pass_bar_references/WASP-80b/F444W_Triantafillides.csv"
+REF = f"{PAPER}/records/published_spectra/pass_bar_references/WASP-80b/F444W_Triantafillides.csv"
 
 eur = np.loadtxt(EUR)
 peg = np.loadtxt(PEG, skiprows=1)

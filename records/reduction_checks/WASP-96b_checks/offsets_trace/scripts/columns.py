@@ -8,7 +8,7 @@ two regressions that separate an additive cause (difference grows as 1/flux) fro
 
 Writes columns_nrs1.txt and columns_nrs2.txt to out/ of this record folder.
 The first argument is the folder where the Zenodo archive is unpacked (unzip of
-data/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip); it holds WASP-96b_Zenodo/.
+records/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip); it holds WASP-96b_Zenodo/.
 
 usage: columns.py ZEN_PARENT
 """

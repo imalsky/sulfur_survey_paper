@@ -32,7 +32,7 @@ PRIOR_INFO = 12.0  # one over the variance of a uniform prior on 0 to 1
 
 def table(number):
     """Wavelength (um), depth and error of a NASA Exoplanet Archive table."""
-    lines = (ROOT / f"data/published_spectra/raw/WASP-107b/WASP_107_b_3.12045_{number}.tbl").read_text().splitlines()
+    lines = (ROOT / f"records/published_spectra/raw/WASP-107b/WASP_107_b_3.12045_{number}.tbl").read_text().splitlines()
     head = next(x for x in lines if x.startswith("|"))
     edge = [i for i, ch in enumerate(head) if ch == "|"]
     names = [x.strip() for x in head.strip("|").split("|")]

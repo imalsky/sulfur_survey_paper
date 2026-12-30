@@ -11,7 +11,7 @@ N = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/d
 sys.path.insert(0, N)
 import fitgen as G
 T = "WASP-107b_F444W"
-RAW = f"{G.PAPER}/data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults"
+RAW = f"{G.PAPER}/records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults"
 TH = {"t0": 59958.247242129, "per": 5.72148722, "a": 18.03280, "inc": 89.564, "ecc": 0.054, "w": -1.92}
 lc = G.load(T) if len(sys.argv) < 2 or not sys.argv[1] else None
 if lc is None:  # optional: a Stage 4 LCData file given on the command line
@@ -20,7 +20,7 @@ if lc is None:  # optional: a Stage 4 LCData file given on the command line
     fl[mk] = np.nan; er[mk] = np.nan
     lc = {"t": d.time.values.copy(), "flux": fl, "err": er, "wave_low": d.wave_low.values.copy(), "y": d.centroid_y.values.copy(), "sy": d.centroid_sy.values.copy()}
 bins = pd.read_csv(f"{N}/bins_{T}.csv")
-z = pd.read_csv(f"{G.PAPER}/data/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv")
+z = pd.read_csv(f"{G.PAPER}/records/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv")
 keep = np.isin(np.round(z.wave_low, 4), np.round(lc["wave_low"], 4))
 q = np.loadtxt(f"{RAW}/NIRCam_F444W_ECFs/LDCoeffs_ATLAS_F444W_nl77.txt")
 u = np.column_stack(G.q_to_u(q[:, 0], q[:, 1]))[keep]

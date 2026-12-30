@@ -20,7 +20,7 @@ from scipy.optimize import least_squares
 from scipy.ndimage import gaussian_filter1d
 
 ROOT = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
-D = pd.read_csv(ROOT + "data/published_spectra/raw/zenodo_10891400/Sing_2024_Fig1_WASP107b_white_light_curve_data.csv")
+D = pd.read_csv(ROOT + "records/published_spectra/raw/zenodo_10891400/Sing_2024_Fig1_WASP107b_white_light_curve_data.csv")
 OUT = ROOT + "records/reduction_checks/wasp107b_spot_window/results.csv"
 P = 5.7214875  # days, targets.toml [WASP-107b_G395H] period (fixed in the fit)
 T0, A_RS, INC = 2457584.329899 - 2400000.5, 18.164, 89.57  # targets.toml t0_bjd (as BMJD_TDB), a_rs, inc

@@ -16,7 +16,7 @@ print("ours, R = 100 (line through 0.93-1.04 um without 0.970-0.992)")
 for i in np.where(near)[0]:
     r = d[i] - np.polyval(c, w[i] - 0.98)
     print(f"  {w[i]:.4f} um {d[i]:7.0f} +- {s[i]:3.0f}  minus line {r:+5.0f} = {r / s[i]:+.1f} sigma")
-q = list(csv.reader(open(P / "data/published_spectra/pass_bar_references/WASP-39b/SOSS_order1_Carter.csv")))
+q = list(csv.reader(open(P / "records/published_spectra/pass_bar_references/WASP-39b/SOSS_order1_Carter.csv")))
 print(q[0])
 for r in q[1:]:
     if any(0.95 < float(x) < 1.02 for x in r[:3] if x): print("  ", r)

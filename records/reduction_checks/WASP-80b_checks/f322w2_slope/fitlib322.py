@@ -18,12 +18,12 @@ from scipy.optimize import least_squares
 
 PAPER = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 TOP = f"{PAPER}/data/inhouse_reductions/WASP-80b_F322W2"
-RAW = f"{PAPER}/data/published_spectra/raw"
+RAW = f"{PAPER}/records/published_spectra/raw"
 REC = f"{RAW}/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/final_EurekaResults"
 REC_ECF = f"{REC}/F322W2_ECFs"
 EUREKA_DAT = f"{REC}/EurekaSpectra/Bell_WASP80b_F322W2_dl015_Bell_v2.dat"
 PEGASUS = f"{RAW}/zenodo_24953069/WASP80b_transmission_NIRCam322_offset.txt"
-REF = f"{PAPER}/data/published_spectra/pass_bar_references/WASP-80b/F322W2_Triantafillides.csv"
+REF = f"{PAPER}/records/published_spectra/pass_bar_references/WASP-80b/F322W2_Triantafillides.csv"
 NINT = 1227
 
 # Our production white-light orbit (orbit.json: time_offset 59882 + t0 1.0370999175; period targets.toml)

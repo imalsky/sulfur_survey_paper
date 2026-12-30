@@ -16,7 +16,7 @@ import xarray as xr
 run, grid, arms = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3:]
 PUBLISHED = (
     pathlib.Path(__file__).resolve().parents[3]
-    / "data"
+    / "records"
     / "published_spectra"
     / "raw"
     / "zenodo_14779026"

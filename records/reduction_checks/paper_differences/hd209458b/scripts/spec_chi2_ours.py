@@ -7,7 +7,7 @@ import numpy as np
 sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/HD209458b_checks/f444w_errors")
 import fitlib as fl
 from scipy.stats import chi2 as C2
-a = np.genfromtxt("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_10557924/spectra_final.csv", delimiter=",", skip_header=2)
+a = np.genfromtxt("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_10557924/spectra_final.csv", delimiter=",", skip_header=2)
 s0, s1, dE, eE, bf, t0, t1, dS, eS = a.T
 sel = s0 >= 4.0 - 1e-9
 wx = 0.5 * (s0 + s1)[sel]

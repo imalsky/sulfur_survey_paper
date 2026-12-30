@@ -7,7 +7,7 @@ of our box spectrum (stdspec) against our optimal one, and of the NRS2 Stage 3 r
 against the one beyond 8.
 
 The first argument is the folder where the Zenodo archive is unpacked (unzip of
-data/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip); it holds WASP-96b_Zenodo/.
+records/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip); it holds WASP-96b_Zenodo/.
 
 usage: flux_ratio.py ZEN_PARENT
 """

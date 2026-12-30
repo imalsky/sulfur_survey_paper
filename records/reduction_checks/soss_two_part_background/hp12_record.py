@@ -2,7 +2,7 @@
 from pathlib import Path
 import numpy as np
 from astropy.io import fits
-R = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction")
+R = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction")
 rd = lambda p: np.genfromtxt(p / "fit_lcurves/transspec.csv", delimiter=",")
 a, b = rd(R), rd(R / "tweaks/background/differential")
 print("columns", a.shape, a[0])

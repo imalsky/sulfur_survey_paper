@@ -10,6 +10,6 @@ V=$T/v/$1
 mkdir -p $V/data/inhouse_reductions/WASP-96b/logs $V/records
 cp -r $T/frozen/code $V/code
 ln -sfn $P/data/reduction_reference_files $V/data/reduction_reference_files
-ln -sfn $P/data/published_spectra $V/data/published_spectra
+ln -sfn $P/records/published_spectra $V/records/published_spectra
 ln -sfn $T/uncal $V/data/inhouse_reductions/WASP-96b/uncal
 echo "$V"

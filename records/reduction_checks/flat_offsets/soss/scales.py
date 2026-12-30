@@ -7,7 +7,7 @@ import glob, json, sys
 import numpy as np
 from astropy.io import fits
 S = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/flat_offsets/soss"
-M = np.load("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
+M = np.load("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
 fl = fits.getdata("/scratch/imalsky/crds_cache/references/jwst/niriss/jwst_niriss_flat_0275.fits", 1)[1792:2048].astype(float)
 files = sorted(glob.glob(f"{S}/rerun/pipeline_outputs_directory/Stage1/*gainscalestep.fits"))
 cube = np.concatenate([fits.getdata(f, 1).astype(np.float32) for f in files])

@@ -10,7 +10,7 @@ import numpy as np
 run = pathlib.Path(sys.argv[1])
 names = sys.argv[2].split(",")
 Z = pathlib.Path(
-    "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/"
+    "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/"
     "unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Figure2_Spectra/spectra"
 )
 

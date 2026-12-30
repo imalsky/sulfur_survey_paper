@@ -7,7 +7,7 @@ if which=="hd209":
     import xarray as xr
     V=M.load("HD209458b_MIRI_LRS"); h=V["held"]; ctrl=M.run(V); print("prod",M.summ(M.bar_from(V,V["fits"]["rp"].to_numpy())),"b ours %.4f"%b_of(h))
     ch=dict(t0=60139.98408,per=h["per"],a=8.78,inc=86.71); print("Chubb b %.4f"%b_of(ch), "dt0 s %.1f"%((ch["t0"]-h["t0"]+0)*86400 if False else (ch["t0"]-(h["t0"]))*86400))
-    nc=xr.open_dataset(glob.glob("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_20089901_HD209458b_MIRI_ChubbGrant/*bin0.25*.nc")[0]); n=len(V["flux"])
+    nc=xr.open_dataset(glob.glob("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_20089901_HD209458b_MIRI_ChubbGrant/*bin0.25*.nc")[0]); n=len(V["flux"])
     ldc=np.stack([nc.limb_darkening_coeff_u1.values[:n],nc.limb_darkening_coeff_u2.values[:n]],1)
     print("LD ours first",V["ld"][:2].round(4).tolist(),"Chubb",ldc[:2].round(4).tolist())
     for name,kw in (("Chubb t0",dict(orbit=dict(h,t0=ch["t0"]))),("Chubb a",dict(orbit=dict(h,a=8.78))),("Chubb inc",dict(orbit=dict(h,inc=86.71))),("Chubb orbit",dict(orbit=ch)),("Chubb LD",dict(ld=ldc)),("Chubb orbit+LD",dict(orbit=ch,ld=ldc)),("cut 10000 no ramp (their branch)",dict(cut=10000,ramp=False)),("cut 10000 no ramp+Chubb orbit+LD",dict(cut=10000,ramp=False,orbit=ch,ld=ldc)),("free LD",dict(free_ld=True))):

@@ -4,7 +4,7 @@ import sys, csv; exec(open(sys.argv[1] + "/predict.py").read().split("ED = ")[0]
 PUBLISHED.update({"4990044874536787328": (-529.0, -20.6), "3643098772089343104": (-965.0, -52.5)})  # fitted in the deep frames (posfit.py)
 import warnings; warnings.simplefilter("ignore")
 K = {"4990044874536787328": 1.045, "3643098772089343104": 1.05, "6715688452613057664": 0.045}   # measured in the frame (amp_rot96.log); every other star 1 (Gaia)
-PS = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/"
+PS = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/"
 def total(fr, idx, mode, a=0, b=0):
     ids = fr.off[0]; c = np.zeros(2048); ox, oy = fr.off[1].copy(), fr.off[2].copy()
     for i in idx:

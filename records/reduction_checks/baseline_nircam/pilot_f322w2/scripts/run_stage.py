@@ -28,7 +28,7 @@ from eureka.S3_data_reduction import bright2flux, optspex
 PAPER = pathlib.Path(__file__).resolve().parents[5]  # the repository root, which holds methods.md
 UNCAL = pathlib.Path("uncal")  # in PILOT_DIR
 ERS = PAPER / "records" / "reduction_recipe_notes" / "public_control_files" / "ERS_NIRCam" / "ecf"
-RECORD = PAPER / "data" / "published_spectra" / "raw" / "zenodo_10161743"
+RECORD = PAPER / "records" / "published_spectra" / "raw" / "zenodo_10161743"
 RECORD_S4 = RECORD / "control_files" / "ZENODO" / "3_SPECTROSCOPIC_LIGHT_CURVES" / "NIRCam_F322W2" / "R100"
 # the record's Stage 4 light-curve folder, in PILOT_DIR
 RECORD_LC = pathlib.Path("record") / "ZENODO" / "3_SPECTROSCOPIC_LIGHT_CURVES" / "NIRCam_F322W2" / "R100"

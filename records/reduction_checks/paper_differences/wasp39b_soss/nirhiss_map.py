@@ -1,7 +1,7 @@
 """Which of our integrations is each nirHiss integration? High-passed white noise of nirHiss chunks correlated with SPOON's."""
 import h5py, numpy as np
 from scipy.ndimage import median_filter
-S="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload/2_STELLAR_SPECTRA/2.1_ALL_STELLAR_SPECTRA/"
+S="/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload/2_STELLAR_SPECTRA/2.1_ALL_STELLAR_SPECTRA/"
 with h5py.File(S+"nirHiss_stellar_spectra.h5") as h: F=h["flux_order_1"][()].astype(float)
 with h5py.File(S+"supreme-SPOON_box_stellar_spectra.h5") as h: G=h["flux_order_1"][()].astype(float)
 w=lambda F:(lambda q:np.nanmedian(q,1))((F/np.nanmedian(F,0)))

@@ -1,7 +1,7 @@
 """What the ERS archive (Zenodo 7709712) holds that bears on the box, background file and 1/f method."""
 import glob, h5py, numpy as np
-Z="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload"
-M=np.load("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
+Z="/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_7709712_WASP-39b_SOSS_ERS/unpacked/zenodo_upload/zenodo_upload"
+M=np.load("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
 print("our model",M.shape,np.nanpercentile(M,[1,50,99]))
 for f in sorted(glob.glob(Z+"/7_MISC/7.1*/*.npy")):
     try: d=np.load(f)                       # pickles are refused

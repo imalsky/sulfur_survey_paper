@@ -17,7 +17,7 @@ import xarray as xr
 from scipy.optimize import least_squares
 
 driver, base = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-RECORD = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026"
+RECORD = pathlib.Path(__file__).resolve().parents[3] / "records" / "published_spectra" / "raw" / "zenodo_14779026"
 PERIOD = 3.7520997  # days, as in the record's parameter files
 ORBIT = {"nrs1": (7.5263, 86.1373, 60336.166398), "nrs2": (7.5453, 86.2172, 60336.166484)}  # a/R*, deg, BMJD_TDB
 PPM = 1e6

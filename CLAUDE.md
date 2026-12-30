@@ -51,14 +51,17 @@ Rules:
   `todo.md` is a local file. A changed `.md` file is committed and pushed in the same pass.
 - The only other Markdown files are readme files that came inside a third-party download or clone (under
   `records/reduction_recipe_notes/public_control_files/`, `records/planet_parameters/downloads/`,
-  `data/published_spectra/raw/`) and throwaway files in `scratch/`. They are data.
+  `records/published_spectra/raw/`) and throwaway files in `scratch/`. They are data.
 - A result or decision is written for public reading: no personal names except cited authors, no machine paths
   outside this workspace, no chat quotes.
 
 ## Where things are
 
-Four top folders: `code/` is what runs, `data/` is spectra and reduction products, `records/` is how each choice
+Four top folders: `code/` is what runs, `data/` is what the paper uses, `records/` is the checks and how each choice
 was made (a script beside the table or log it wrote), `paper_figures/` is the figures of the paper.
+
+Keep `data/` to the survey's planets: our own reductions of their transits, what those reductions read, and results from their
+final fits. Published spectra, planets not in the survey, eclipses, fake planets and test reductions go in `records/`.
 
 | Path | What it is |
 | --- | --- |
@@ -66,15 +69,15 @@ was made (a script beside the table or log it wrote), `paper_figures/` is the fi
 | `code/retrieval_spec_builder/` | The builder of the retrieval specs (the specs themselves live in vulcan-retrieval), with `tests/` (pytest, run from this folder with the workspace `.venv`) |
 | `code/so2_significance/` | The SO2 significance of each planet: `chemistry_table.py` (equilibrium gas table), `atmosphere.py` (the model), `gas_removal.py` (the two fits of one planet, with equilibrium or free gases), `run_survey.py` (every planet that is due), `published_wasp39b.py` (the check cases), `tests/` |
 | `data/so2_significance/` | Its results: `<run>/<equilibrium or free>/result.json` and `so2_significance.csv`. Samples and logs are not in git |
-| `data/inhouse_reductions/<Planet>/` | Products of one planet: `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git. Identical large files are hard links to one copy, so never edit a finished product in place: write a new file and rename it over the old one |
+| `data/inhouse_reductions/<Planet>/` | Products of one planet of the survey (all 18): `spectrum/`, `orbit.json`, `compare.json`, logs. Stage folders and raw data are not in git. Identical large files are hard links to one copy, so never edit a finished product in place: write a new file and rename it over the old one |
 | `data/inhouse_reductions/queue/`, `manifest.csv` | The run's log and markers; the list of visits with the proof that each is a transit |
-| `data/published_spectra/` | Published spectra and their manifest; `raw/` holds downloads and is not in git |
 | `data/miri_blank_skies/` | The blank-sky exposures `miri_sky.py` reads |
 | `data/retrieval_results/<planet>/` | Certificate, posterior and figures of a finished retrieval run. Made when the first run is copied here |
 | `data/reduction_reference_files/` | Limb-darkening grids, a wavelength map and an old CRDS cache. Not in git |
 | `records/planet_selection/`, `records/planet_parameters/`, `records/planet_papers/` | The sample search, the system and stellar numbers, the papers read. `papers.csv` gives the arXiv number of every paper text that a record names by file (`powell.txt:773` is line 773). The texts are not in git, as most licences forbid reposting: they are in the workspace's `papers_fulltext/`, in the same folders. Never commit one |
 | `records/reduction_recipe_notes/` | Sources behind the recipe: the choice register, public control files, the driver check |
-| `records/reduction_checks/` | Checks of single reductions (`<Planet>_checks/`, `audit/`, `ephem_check/`) |
+| `records/published_spectra/` | Published spectra, for checks only: `pass_bar_references/` is what `compare.py` compares with, `raw/` holds downloads and is not in git. Three reduction settings are read from here, none of them a depth: the G395H bin edges (the HAT-P-30b record), the MIRI bin edges (a WASP-39b table) and the NIRISS background model. `compare.json` files and logs written earlier name it under `data/` |
+| `records/reduction_checks/` | Checks of single reductions (`<Planet>_checks/`, `audit/`, `ephem_check/`). `not_in_survey/` holds our reductions of WASP-94Ab and WASP-127b; the driver writes to `data/inhouse_reductions/`, so move a new one there |
 | `records/retrieval_method_checks/` | Checks of the retrieval method (grid, model, opacity, sampler, spots, starts) |
 | `paper_figures/` | The paper's figures as PNG, one file each. `_build/` holds the script of each, the shared style `science.mplstyle` and the PDFs (not in git) |
 | `scratch/` | Throwaway work, not in git. Nothing tracked imports from it |
@@ -119,7 +122,7 @@ Logs, saved control files and JSON results written before this layout name the o
   would download the raw files again. Some idle `scratch/` folders that scripts in `records/` read are zipped where they stood:
   unpack one beside its archive with `tar --zstd -xf <folder>.tar.zst`.
 - MAST downloads fail now and then; the queue tries again for about six hours. Zenodo refuses this machine: the maintainer
-  downloads a record by hand into `data/published_spectra/raw/zenodo_<record>/`.
+  downloads a record by hand into `records/published_spectra/raw/zenodo_<record>/`.
 - A failed pass bar stops that target with a `.failed` marker. Investigate before bringing it to the maintainer:
   trace the difference step by step, first to an explainable error in the published reduction (its code, control
   files or record) or to a stated difference of choice, with the size of each part. Bring the traced cause, or
@@ -153,7 +156,7 @@ Logs, saved control files and JSON results written before this layout name the o
   `white_fit.py` (seed, screen limits and window, prior-edge check); `compare.py` (pass bar, agreement of the two kinds of fit);
   `query_mast.py` (parallel downloads, stall limit, smallest science file).
 - `run_queue.py` top: `TRIAL`, `ORDER`, `LANES`, the disk limits, retries, the CRDS cache and context.
-  `trial_check.py` top: its limits; the spectra it expects are in `data/inhouse_reductions/trial_expected/`.
+  `trial_check.py` top: its limits; the spectra it expects are in `records/reduction_checks/trial_expected/`.
 - The driver handles the modes that have a `[defaults.<mode>]` table in `targets.toml`; `manifest.py` knows each
   mode's MAST filter token (its `MODES`) and refuses a visit whose filters do not hold it.
 - Spec builder: from `code/retrieval_spec_builder/`, `<workspace python> build_survey.py [case ...]`;

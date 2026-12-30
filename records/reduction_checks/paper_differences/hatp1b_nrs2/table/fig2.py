@@ -4,7 +4,7 @@ table. usage: fig2.py  (reads p6.svg from pdftocairo -svg; writes fig2.log, fig2
 import re
 import numpy as np, pandas as pd
 svg = open("p6.svg").read()
-P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/aj172_275_HAT-P-1b/dbf2.txt"
+P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/aj172_275_HAT-P-1b/dbf2.txt"
 rows = [[float(x) for x in l.split()] for l in open(P) if len(l.split()) == 9 and l.split()[0][0].isdigit() and "." in l.split()[0]]
 tab = np.array(rows)
 out = open("fig2.log", "w")

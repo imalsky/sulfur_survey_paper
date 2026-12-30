@@ -5,7 +5,7 @@ import numpy as np, pandas as pd
 from astropy.io import fits
 A = Path(__file__).resolve().parent
 R = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions")
-M256 = np.load("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
+M256 = np.load("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
 def scale(fr, m, y0, y1, x0, x1):
     q = fr[y0:y1, x0:x1] / m[y0:y1, x0:x1]
     a, b = np.nanpercentile(q, [25, 50])

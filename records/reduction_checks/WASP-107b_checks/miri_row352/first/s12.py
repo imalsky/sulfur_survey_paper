@@ -7,7 +7,7 @@ from jwst.ipc import IPCStep; from jwst.firstframe import FirstFrameStep; from j
 from jwst.dark_current import DarkCurrentStep; from jwst.refpix import RefPixStep; from jwst.jump import JumpStep; from jwst.ramp_fitting import RampFitStep; from jwst.gain_scale import GainScaleStep
 from jwst.assign_wcs import AssignWcsStep; from jwst.srctype import SourceTypeStep; from jwst.flatfield import FlatFieldStep
 P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; W=P+"scratch/w107_row_overnight/"
-LIN=P+"data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits"
+LIN=P+"records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits"
 V={"prod":{}, "jump2":{"jump":dict(rejection_threshold=5.0,minimum_sigclip_groups=1000000)}, "rscd4":{"rscd":4}, "lin":{"lin":LIN},
    "dyr":{"jump":dict(rejection_threshold=5.0,minimum_sigclip_groups=1000000),"rscd":4,"lin":LIN}, "emi":{"emi":1}, "ipc":{"ipc":1}, "nojump":{"jump":None}, "grp0":{"first":1}}
 C0,C1=4,68

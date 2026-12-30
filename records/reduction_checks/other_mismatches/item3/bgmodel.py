@@ -8,7 +8,7 @@ from astropy.io import fits
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = '/home/imalsky/VULCAN_Project/sulfur_survey_paper'
-model = np.load(R + '/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy')
+model = np.load(R + '/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy')
 print('model', model.shape, np.nanmedian(model))
 med = np.load(HERE + '/med_seg1.npy')  # median rate image of segment 1 (256, 2048)
 print('median image', med.shape)

@@ -17,7 +17,7 @@ import h5py
 import numpy as np
 
 RECORD_LC = pathlib.Path(__file__).resolve().parents[5] / (
-    "data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
+    "records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
     "Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves"
 )
 BJD_MINUS_BMJD = 2400000.5

@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 import numpy as np
 A = Path(__file__).resolve().parent
-m = np.load("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
+m = np.load("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy")
 for v in sys.argv[1:]:
     for a in ("one", "two"):
         for t in ("after_bkg", "after_1f"):

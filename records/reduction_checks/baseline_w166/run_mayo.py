@@ -22,7 +22,7 @@ import sys
 PAPER = pathlib.Path(__file__).resolve().parents[3]
 CONTROL = (
     PAPER
-    / "data"
+    / "records"
     / "published_spectra"
     / "raw"
     / "zenodo_14503925"

@@ -32,7 +32,7 @@ DEC = 6
 out = Path(sys.argv[1])
 rows_t = [
     ln.split()[:5]
-    for ln in open(W / "data/published_spectra/raw/HAT-P-12b/HAT_P_12_b_3.10993_6155_2.tbl")
+    for ln in open(W / "records/published_spectra/raw/HAT-P-12b/HAT_P_12_b_3.10993_6155_2.tbl")
     if ln.strip() and ln[0] not in "\\|"
 ]
 cen = np.array([float(r[0]) for r in rows_t])
@@ -173,7 +173,7 @@ pd.DataFrame(
     }
 ).to_csv(out / "MIRI_LRS_TEATRO_0006_on_ours.csv", float_format="%.10g")
 
-cas = pd.read_csv(W / "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv", index_col=0)
+cas = pd.read_csv(W / "records/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv", index_col=0)
 cas = cas[(cas.wave_low >= ours[0, 0] - 1e-6) & (cas.wave_hig <= ours[-1, 1] + 1e-6)].reset_index(drop=True)
 pd.DataFrame(
     {

@@ -11,7 +11,7 @@ import numpy as np
 from w107_light_curves import fit_terms
 
 EDGES_UM = (2.893, 3.391)
-OURS, RAW = Path("data/inhouse_reductions"), Path("data/published_spectra/raw")
+OURS, RAW = Path("data/inhouse_reductions"), Path("records/published_spectra/raw")
 WELBANKS = RAW / "zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/FinalSpectra"
 Spectrum = tuple[np.ndarray, np.ndarray, np.ndarray]  # wavelength (um), depth (ppm), error (ppm)
 
@@ -105,6 +105,6 @@ for planet, name, table in (
 ):
     mine = ours(f"{planet}_F322W2", "F322W2_NRCALONG")
     compare(f"{planet} {name} minus ours, same exposure", planet, archive(table), mine, same=True)
-beatty = rp_table(Path("data/published_spectra/pass_bar_references/GJ3470b/F322W2_R100.csv"))
+beatty = rp_table(Path("records/published_spectra/pass_bar_references/GJ3470b/F322W2_R100.csv"))
 mine = ours("GJ3470b_F322W2", "F322W2_NRCALONG")
 compare("GJ3470b Beatty 2024 minus ours, same exposure", "GJ3470b", depths_of(beatty), mine, same=True)

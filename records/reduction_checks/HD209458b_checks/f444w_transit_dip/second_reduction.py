@@ -3,7 +3,7 @@ import json, sys
 from pathlib import Path
 import h5py, numpy as np
 P = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper")
-F = P / "data/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/light curves/HD209_f444w_Eureka_spectroscopic_light_curves.h5"
+F = P / "records/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/light curves/HD209_f444w_Eureka_spectroscopic_light_curves.h5"
 h = h5py.File(F); h.visititems(lambda n, o: print(n, o.shape, o.dtype) if hasattr(o, "shape") else None)
 src = open(Path(__file__).with_name("dip.py")).read().split('d = read("sci"); t')[0]
 exec(src)

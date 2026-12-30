@@ -20,7 +20,7 @@ import fitlib as fl  # noqa: E402
 
 fl.NPROC = int(sys.argv[1])
 HERE = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/w107b_nrs2/ld_fig"
-REF = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/WASP-107b"
+REF = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/WASP-107b"
 SIG = {"q1": 0.0005, "q2": 0.0011}  # digitisation error per clear bin (about 0.5 px; see findings.md)
 NPERT, NBOOT, NNULL = 4, 2000, 2000
 rng = np.random.default_rng(20261222)

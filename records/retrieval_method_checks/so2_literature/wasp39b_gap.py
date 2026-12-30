@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "code/so2_significance"))
 import gas_removal  # noqa: E402  (needs the path above)
 from gas_removal import Case  # noqa: E402
 
-RELEASE = ROOT / "data/published_spectra/raw/zenodo_7185300/unpacked/G395H_paper_data"
+RELEASE = ROOT / "records/published_spectra/raw/zenodo_7185300/unpacked/G395H_paper_data"
 # The grid of Alderson et al. 2023, Extended Data Table 2 (PICASO).
 LOG_Z = np.log10([0.1, 0.3, 1, 3, 10, 30, 50, 100])
 C_TO_O = np.array([0.229, 0.458, 0.687, 0.916])

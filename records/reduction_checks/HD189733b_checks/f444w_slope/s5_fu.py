@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fitlib import PAPER, bar_slope, fixed_slope  # noqa: E402
 
 OUT = str(Path(__file__).resolve().parent / "logs")
-fu = pd.read_csv(f"{PAPER}/data/published_spectra/pass_bar_references/HD189733b/F444W_Fu.csv")
+fu = pd.read_csv(f"{PAPER}/records/published_spectra/pass_bar_references/HD189733b/F444W_Fu.csv")
 base = pd.read_csv(f"{OUT}/s1_baseline.csv")
 wave = base.wave.to_numpy()
 lo, hi = wave - 0.025, wave + 0.025

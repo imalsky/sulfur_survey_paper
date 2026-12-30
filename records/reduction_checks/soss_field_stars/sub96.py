@@ -4,7 +4,7 @@ import sys, io, zipfile, pickle, glob, numpy as np
 from astropy.io import fits
 from scipy.ndimage import median_filter, gaussian_filter1d
 O = sys.argv[1] + "/"; B = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/"
-z = zipfile.ZipFile(B + "published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip")
+z = zipfile.ZipFile("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip")
 th = fits.open(io.BytesIO(z.read("WASP-96b_Zenodo/Light_Curves/WASP-96_box_spectra_fullres_contamcorr.fits"))); th.info()
 us = fits.open(glob.glob(B + "inhouse_reductions/WASP-96b_SOSS/exotedrf/secondpass/*/Stage3/*fullres.fits")[0])
 def get(h):

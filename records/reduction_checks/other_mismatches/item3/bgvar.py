@@ -51,7 +51,7 @@ def extract():
     nint, ny, nx = sci.shape
     print('cube', sci.shape, flush=True)
     rows = np.arange(ny)
-    model = np.load('/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy')
+    model = np.load('/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/model_background256.npy')
     medimg = np.nanmedian(sci, axis=0)
     ratio = medimg[230:250, 350:550] / model[230:250, 350:550]
     q1, q2 = np.nanpercentile(ratio, 25), np.nanpercentile(ratio, 50)

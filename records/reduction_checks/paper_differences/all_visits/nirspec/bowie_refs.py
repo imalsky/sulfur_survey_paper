@@ -6,7 +6,7 @@ import lib as L
 C, R = L.C, L.R
 import least_squares_fit as LS
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/"
-Z = P + "data/published_spectra/raw/zenodo_23244472/transmission_spectra/"
+Z = P + "records/published_spectra/raw/zenodo_23244472/transmission_spectra/"
 def snap(ref, fits):
     lo, hi = fits["wave_low"].to_numpy(), fits["wave_hig"].to_numpy()
     for i, r in ref.iterrows():

@@ -4,7 +4,7 @@ usage: trial_check.py
 
 compare.py has already passed each visit against its published spectrum, or failed it only on checks accepted before,
 and its sampled fits against least squares. This compares the new spectra with the ones expected from the test copies
-(data/inhouse_reductions/trial_expected/, made by records/reduction_checks/trial_expected/build.py). Both use the same
+(records/reduction_checks/trial_expected/, made by build.py there). Both use the same
 photons, so they should agree far inside their errors: a mistake in the new steps, not noise, is what moves them. Some
 new steps move a spectrum by less than those limits, so the saved files of each run are also read for proof that every
 step ran, and that every fit used the planet's one orbit.
@@ -21,7 +21,7 @@ from planet_orbit import NOT_SETTING_ORBIT, visits_of
 from reduce import PAPER, STAGE3_COMPLETE, detectors, in_fit_band, load_settings, newest_dir, revision_of, topdir_of
 from scipy.stats import chi2
 
-EXPECTED = PAPER / "data" / "inhouse_reductions" / "trial_expected"
+EXPECTED = PAPER / "records/reduction_checks/trial_expected"
 PLANET = "WASP-39b"
 PPM = 1e6
 EDGE_TOL_UM = 1e-5

@@ -12,7 +12,7 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[4]
-REC = str(ROOT / "data/published_spectra/raw/zenodo_19356398/unpacked/Reduction")
+REC = str(ROOT / "records/published_spectra/raw/zenodo_19356398/unpacked/Reduction")
 OUT = str(Path(__file__).resolve().parent)
 if not os.path.isdir(REC):
     raise FileNotFoundError(f"record folder not found: {REC}; unpack the Zenodo record 19356398 there")

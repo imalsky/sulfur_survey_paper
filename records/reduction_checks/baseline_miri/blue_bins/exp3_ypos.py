@@ -16,7 +16,7 @@ yp, yw = ex["centroid_y"][idx], ex["centroid_sy"][idx]
 regs_r = ((yp - np.nanmedian(yp)), (yw - np.nanmedian(yw)))
 regs_o = ((ex["centroid_y"] - np.nanmedian(ex["centroid_y"])), (ex["centroid_sy"] - np.nanmedian(ex["centroid_sy"])))
 print("ypos rms px", np.nanstd(yp), "ywidth rms px", np.nanstd(yw))
-pub = pd.read_csv(L.P + "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv").iloc[:20]
+pub = pd.read_csv(L.P + "records/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv").iloc[:20]
 dpub = pub["rp/rs"].to_numpy() ** 2 * 1e6
 REC_ORB = dict(t0=59791.1120684 + 49 * 4.0552842, a=11.39, inc=87.7369)
 F, Fo = L.Fitter(tr, orb=REC_ORB, per=4.0552842), L.Fitter(t)

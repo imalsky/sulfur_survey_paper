@@ -131,7 +131,7 @@ OUR_S3 = {  # Stage 3 spectra of our two NIRCam runs on disk (glob under data/in
     "F322W2": "WASP-39b_F322W2/nrcalong/Stage3/*/ap*/S3_*_SpecData.h5",
     "F444W": "HD189733b_F444W/nrcalong/Stage3/*/ap*/S3_*_SpecData.h5",
 }
-ERS_ZIP = "data/published_spectra/raw/zenodo_10161743/ERS_DataSynthesis_Zenodo.zip"
+ERS_ZIP = "records/published_spectra/raw/zenodo_10161743/ERS_DataSynthesis_Zenodo.zip"
 ERS_MEMBER = "ZENODO/1_TIME_SERIES_SPECTRA/NIRCam_F322W2_Spectra.h5"
 
 
@@ -290,7 +290,7 @@ def coverage() -> None:
     x = np.arange(NCOL, dtype=np.float64)
     for target, rel, _, _ in REFS:
         filt = target.split("_")[1]
-        t = pd.read_csv(PAPER / "data/published_spectra/pass_bar_references" / rel, index_col=0)
+        t = pd.read_csv(PAPER / "records/published_spectra/pass_bar_references" / rel, index_col=0)
         for which in (0, len(t) - 1):
             a, b = t["wave_low"].iloc[which], t["wave_hig"].iloc[which]
             counts = []
@@ -357,7 +357,7 @@ def measure(out_csv: Path) -> None:
     rows = []
     for target, rel, name, source in REFS:
         filt = target.split("_")[1]
-        t = pd.read_csv(PAPER / "data/published_spectra/pass_bar_references" / rel, index_col=0)
+        t = pd.read_csv(PAPER / "records/published_spectra/pass_bar_references" / rel, index_col=0)
         wave = t["wave"].to_numpy()
         depth = t["rp/rs"].to_numpy() ** 2 * PPM
         err = 2 * t["rp/rs"].to_numpy() * 0.5 * (t["rp/rs_err_low"].to_numpy() + t["rp/rs_err_hih"].to_numpy()) * PPM
@@ -409,7 +409,7 @@ def pin(out_dir: Path) -> None:
         if name == "eureka":
             continue
         filt = target.split("_")[1]
-        src = PAPER / "data/published_spectra/pass_bar_references" / rel
+        src = PAPER / "records/published_spectra/pass_bar_references" / rel
         t = pd.read_csv(src, index_col=0)
         lo, hi = t["wave_low"].to_numpy(), t["wave_hig"].to_numpy()
         new_lo = np.round(eureka(filt, column_of(filt, name, lo)), BIN_EDGE_DECIMALS)

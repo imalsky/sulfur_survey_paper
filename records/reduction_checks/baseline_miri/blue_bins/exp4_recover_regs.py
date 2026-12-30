@@ -15,7 +15,7 @@ import lcfit as L
 NCH = 28
 tr, dr, er, kr, mod = L.record(nchan=NCH)
 ld_r = L.record_ld(nchan=NCH)
-pub = pd.read_csv(L.P + "data/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv")
+pub = pd.read_csv(L.P + "records/published_spectra/pass_bar_references/WASP-39b/MIRI_LRS_Eureka_pinned.csv")
 dpub = pub["rp/rs"].to_numpy() ** 2 * 1e6
 epub = (pub["rp/rs"] * (pub["rp/rs_err_low"] + pub["rp/rs_err_hih"])).to_numpy() * 1e6
 REC_ORB = dict(t0=59791.1120684 + 49 * 4.0552842, a=11.39, inc=87.7369)

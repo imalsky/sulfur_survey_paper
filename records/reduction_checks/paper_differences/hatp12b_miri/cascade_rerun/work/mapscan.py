@@ -5,7 +5,7 @@ import numpy as np, engine as E, lcs, xarray as xr, pandas as pd
 from concurrent.futures import ProcessPoolExecutor
 W=f'{lcs.PAPER}/scratch/h12_overnight/work'
 m=np.load(f'{W}/wavemaps.npz'); w6,w9=m['w0006'][:,36],m['w0009'][:,36]
-raw=pd.read_csv(f'{lcs.PAPER}/data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke.csv',index_col=0)
+raw=pd.read_csv(f'{lcs.PAPER}/records/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke.csv',index_col=0)
 raw=raw[(raw.wave>5)&(raw.wave<10)]; rp=raw['rp/rs'].to_numpy(); dp=rp**2*1e6; ep=2*rp*raw['rp/rs_err_low'].to_numpy()*1e6
 d=xr.open_dataset(lcs.S3); x=d.x.values.astype(int); t0=d.time.values.astype(float); pos=d.centroid_y.values.astype(float); wid=d.centroid_sy.values.astype(float)
 F0,E0=d.optspec.values.astype(float),d.opterr.values.astype(float)

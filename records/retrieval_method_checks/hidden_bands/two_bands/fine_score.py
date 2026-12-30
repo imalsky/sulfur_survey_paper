@@ -15,7 +15,7 @@ f = np.load(E.HERE / "fine_mie.npz")
 import sys
 from pathlib import Path
 
-RAW = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/WASP-107b")
+RAW = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/WASP-107b")
 
 
 def table(t):

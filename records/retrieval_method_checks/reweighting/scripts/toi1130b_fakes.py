@@ -14,7 +14,7 @@ import numpy as np
 import spots
 from scipy.special import logsumexp
 
-PUBLISHED = Path.cwd().parent / "sulfur_survey_paper/data/published_spectra/pass_bar_references/TOI-1130b"
+PUBLISHED = Path.cwd().parent / "sulfur_survey_paper/records/published_spectra/pass_bar_references/TOI-1130b"
 INFLATION = 1.38  # the paper's own error inflation (errors_found.md, the TOI-1130b table)
 MIN_ESS = 25  # a fake whose reweighted posterior has fewer effective rows is not used
 EDGES = {

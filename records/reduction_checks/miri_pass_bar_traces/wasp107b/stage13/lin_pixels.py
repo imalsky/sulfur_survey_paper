@@ -20,7 +20,7 @@ PAPER = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 UNCAL = f"{PAPER}/data/inhouse_reductions/WASP-107b_MIRI_LRS/uncal/jw01280001001_04103_00001-seg005_mirimage_uncal.fits"
 DEFAULT = "/scratch/imalsky/crds_cache/references/jwst/miri/jwst_miri_linearity_0032.fits"
 CUSTOM = (
-    f"{PAPER}/data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/"
+    f"{PAPER}/records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/"
     "MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits"
 )
 with fits.open(UNCAL) as h:

@@ -30,7 +30,7 @@ import h5py
 import numpy as np
 
 PAPER = pathlib.Path(__file__).resolve().parents[2]
-RAW = PAPER / "data" / "published_spectra" / "raw"
+RAW = PAPER / "records" / "published_spectra" / "raw"
 LD_DATA = PAPER / "data" / "reduction_reference_files" / "exotic_ld_data"
 EUREKA = pathlib.Path(str(importlib.util.find_spec("eureka").origin)).parent
 STAGES = {

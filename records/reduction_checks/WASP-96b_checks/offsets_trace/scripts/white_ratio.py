@@ -8,7 +8,7 @@ our y position (centroid_y), published orbit and Stagger coefficients, to see wh
 baseline.
 
 The first argument is the folder where the Zenodo archive is unpacked (unzip of
-data/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip); it holds WASP-96b_Zenodo/.
+records/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip); it holds WASP-96b_Zenodo/.
 
 usage: white_ratio.py ZEN_PARENT
 """

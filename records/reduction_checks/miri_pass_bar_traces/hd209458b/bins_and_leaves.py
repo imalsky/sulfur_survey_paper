@@ -16,8 +16,8 @@ import pandas as pd
 
 PAPER = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper")
 VISIT = PAPER / "data/inhouse_reductions/HD209458b_MIRI_LRS"
-RAW = PAPER / "data/published_spectra/raw/zenodo_20089901_HD209458b_MIRI_ChubbGrant"
-PINNED = PAPER / "data/published_spectra/pass_bar_references/HD209458b/MIRI_LRS_Chubb_pinned.csv"
+RAW = PAPER / "records/published_spectra/raw/zenodo_20089901_HD209458b_MIRI_ChubbGrant"
+PINNED = PAPER / "records/published_spectra/pass_bar_references/HD209458b/MIRI_LRS_Chubb_pinned.csv"
 HERE = Path(__file__).resolve().parent
 NBIN = 20  # the published bins inside the 5-10 um fit band
 

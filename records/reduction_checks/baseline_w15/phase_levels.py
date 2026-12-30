@@ -8,7 +8,7 @@ import numpy as np
 import xarray as xr
 
 run = pathlib.Path(sys.argv[1])
-REC = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026"
+REC = pathlib.Path(__file__).resolve().parents[3] / "records" / "published_spectra" / "raw" / "zenodo_14779026"
 PPM = 1e6
 for det, arm in zip(sys.argv[2::2], sys.argv[3::2]):
     with h5py.File(REC / "light_curves_and_models/Eureka_r1/Eureka_WASP-15_R100_lightcurves.h5") as h:

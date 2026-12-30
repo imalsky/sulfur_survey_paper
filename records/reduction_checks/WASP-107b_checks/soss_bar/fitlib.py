@@ -19,7 +19,7 @@ from scipy.optimize import least_squares
 
 PAPER = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 TOP = f"{PAPER}/data/inhouse_reductions/WASP-107b_SOSS"
-REF = f"{PAPER}/data/published_spectra/pass_bar_references/WASP-107b"
+REF = f"{PAPER}/records/published_spectra/pass_bar_references/WASP-107b"
 PER = 5.7214875  # targets.toml
 NINT = 678
 OUR_CLIP = [(0, 3)]  # production S5 ecf manual_clip

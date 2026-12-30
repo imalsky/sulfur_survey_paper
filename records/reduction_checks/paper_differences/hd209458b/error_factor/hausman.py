@@ -1,7 +1,7 @@
 """If a fit is less informative its depth moves by sqrt(e_X^2-e_K^2): calibrated on our own pairs, then applied to Xue-K."""
 import json,csv,numpy as np
 P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; W=P+"scratch/xue_errors/logs/"
-T=np.array([[float(x) for x in r] for r in list(csv.reader(open(P+"data/published_spectra/raw/zenodo_10557924/spectra_final.csv")))[2:]]); T={"322":T[:37],"444":T[44:]}
+T=np.array([[float(x) for x in r] for r in list(csv.reader(open(P+"records/published_spectra/raw/zenodo_10557924/spectra_final.csv")))[2:]]); T={"322":T[:37],"444":T[44:]}
 rng=np.random.default_rng(1)
 for flt in T:
     R={}

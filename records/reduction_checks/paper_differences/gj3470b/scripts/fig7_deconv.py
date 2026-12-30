@@ -21,7 +21,7 @@ for c in (40.0,):
     for i in range(93):
         dd[i + 7] = dd[i] + 7 * (R[i + 1] - R[i])
     print("recursion with delta(0..6) = 0 and delta(i+7)-delta(i) = 7 dR; check window 0:", (R[0] - c - dd[:7].sum() / 7).round(3))
-    T3 = np.loadtxt("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/beatty24_GJ3470b/apjlad55e9t3_mrt.txt", skiprows=20)
+    T3 = np.loadtxt("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/beatty24_GJ3470b/apjlad55e9t3_mrt.txt", skiprows=20)
     for i in np.nonzero(np.abs(dd) > 1)[0]:
         print(f"  bin {i:3d} {T3[i,0]:.3f}-{T3[i,1]:.3f}: Table 3 {T3[i,2]:.0f} +- {T3[i,3]:.0f}; figure implies {T3[i,2] + c + dd[i]:.1f} (Table 3 + {c:.0f} {dd[i]:+.1f})")
     np.savetxt("/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/overnight/item3/logs/fig7_unsmoothed.csv", np.column_stack([T3[:, :2].mean(1), T3[:, 2], T3[:, 2] + c + dd]), delimiter=",", header="wave_um,table3_ppm,fig7_implied_ppm", comments="")

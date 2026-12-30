@@ -18,7 +18,7 @@ for n in PER:
         d1,d2=dep(k1,ld[i]),dep(k2,ld[i]);e=2*c['rp/rs'].iloc[i]*.5*(c['rp/rs_err_low'].iloc[i]+c['rp/rs_err_hih'].iloc[i])*1e6;rows.append((.5*(a+b_),d2-d1,(d2-d1)/e,e,d1))
     r=np.array(rows);red=r[:,0]>2.14;bl=r[:,0]<=2.14;j=np.argmax(abs(r[:,2]))
     print('%-10s label const %+.2f nm, bins %d of %d | <2.14: rms %.0f ppm, max %.2f sigma | >2.14: rms %.0f ppm, mean %+.1f, max %.0f ppm, max %.2f sigma | largest %.2f sigma at %.3f um | over 1 sigma: %s | chi2 of change %.2f; median bin error %.0f'%(n,dl,len(r),len(c),r[bl,1].std(),abs(r[bl,2]).max(),r[red,1].std(),r[red,1].mean(),abs(r[red,1]).max(),abs(r[red,2]).max(),r[j,2],r[j,0],[(round(z[0],3),round(z[1]),round(z[2],2)) for z in r if abs(z[2])>1],(r[:,2]**2).sum(),np.median(r[:,3])),flush=True)
-wa=np.sort(np.loadtxt(glob.glob(R+'data/published_spectra/raw/zenodo_14193061*/unpacked/Data_reduction_Ahsoka/*/Ahsoka_Transmission_Spectra/*order1_LDfitPixelLevel*')[0])[:,0])[::-1];best=[]
+wa=np.sort(np.loadtxt(glob.glob(R+'records/published_spectra/raw/zenodo_14193061*/unpacked/Data_reduction_Ahsoka/*/Ahsoka_Transmission_Spectra/*order1_LDfitPixelLevel*')[0])[:,0])[::-1];best=[]
 for p in np.arange(245.60,246.0,.005):
     L=past(np.arange(-10,2060.),p);xx=np.interp(wa,L[::-1],np.arange(-10,2060.)[::-1]);best.append((np.std(xx-np.arange(len(wa))),p,np.median(xx-np.arange(len(wa)))))
 print('Ahsoka WASP-17b pixel labels: against PASTASOSS, best',min(best),'| against map: sd of column residual',np.std(np.interp(wa,MAP[::-1],X[::-1])-np.arange(len(wa))))

@@ -24,10 +24,10 @@ HERE=$PAPER/records/reduction_checks/miri_pass_bar_traces/wasp107b/stage13
 FROZEN=$PAPER/scratch/frozen/8834282/code/reduction_pipeline
 root=$S/$v
 [ -e "$root" ] && { echo "$root exists"; exit 1; }
-mkdir -p "$root/code" "$root/data/inhouse_reductions/WASP-107b_MIRI_LRS"
+mkdir -p "$root/code" "$root/records" "$root/data/inhouse_reductions/WASP-107b_MIRI_LRS"
 cp -r "$FROZEN" "$root/code/reduction_pipeline"
 rm -rf "$root/code/reduction_pipeline/__pycache__" "$root/code/reduction_pipeline/tests"
-ln -s "$PAPER/data/published_spectra" "$root/data/published_spectra"
+ln -s "$PAPER/records/published_spectra" "$root/records/published_spectra"
 ln -s "$PAPER/data/reduction_reference_files" "$root/data/reduction_reference_files"
 ln -s "$PAPER/data/inhouse_reductions/WASP-107b_MIRI_LRS/uncal" "$root/data/inhouse_reductions/WASP-107b_MIRI_LRS/uncal"
 D=$root/code/reduction_pipeline
@@ -47,7 +47,7 @@ case $v in
     cp "$HERE/rscd_4groups.fits" "$D/rscd_4groups.fits" ;;
   lin)
     printf '\ncustom_linearity    True\nlinearity_file      %s\n' \
-      "$PAPER/data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits" \
+      "$PAPER/records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits" \
       >> "$T/S1.ecf" ;;
   hw4) sub "$T/S3.ecf" "spec_hw             5 " "spec_hw             4 " ;;
   bgmed) sub "$T/S3.ecf" "bg_method           mean" "bg_method           median" ;;
@@ -64,7 +64,7 @@ case $v in
     sub "$T/S1.ecf" "skip_rscd           True" "skip_rscd           False"
     cp "$HERE/rscd_4groups.fits" "$D/rscd_4groups.fits"
     printf '\ncustom_linearity    True\nlinearity_file      %s\n' \
-      "$PAPER/data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits" \
+      "$PAPER/records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults/MIRI_LRS_ECFs/jwst_miri_linearity_slitless_pmap1084_WASP107b.fits" \
       >> "$T/S1.ecf" ;;
   dyrek_s13)  # dyrek_s1's Stage 2 with Dyrek's Stage 3: half-width 4 and the bga background (Stage 3 only)
     sub "$T/S3.ecf" "spec_hw             5 " "spec_hw             4 "

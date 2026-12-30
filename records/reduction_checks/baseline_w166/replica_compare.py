@@ -16,7 +16,7 @@ from astropy.table import Table
 root = pathlib.Path(sys.argv[1])
 RECORD = (
     pathlib.Path(__file__).resolve().parents[3]
-    / "data"
+    / "records"
     / "published_spectra"
     / "raw"
     / "zenodo_14503925"

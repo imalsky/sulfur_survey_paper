@@ -1,6 +1,6 @@
 import json,csv,numpy as np
 P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; W=P+"scratch/xue_errors/logs/"
-rows=[r for r in csv.reader(open(P+"data/published_spectra/raw/zenodo_10557924/spectra_final.csv"))][2:]
+rows=[r for r in csv.reader(open(P+"records/published_spectra/raw/zenodo_10557924/spectra_final.csv"))][2:]
 T=np.array([[float(x) for x in r] for r in rows]); T={"322":T[:37],"444":T[44:]}
 import warnings; warnings.filterwarnings("ignore"); np.seterr(all="ignore")
 rng=np.random.default_rng(0)

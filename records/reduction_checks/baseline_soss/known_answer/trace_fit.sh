@@ -9,7 +9,7 @@ PY=/home/imalsky/VULCAN_Project/.exotedrf-env-baseline/bin/python
 P=/home/imalsky/VULCAN_Project/sulfur_survey_paper
 F="Stage3/GSC 03033-00706_box_spectra_fullres.fits"
 NEW="$P/data/inhouse_reductions/HAT-P-12b_SOSS/exotedrf/secondpass/pipeline_outputs_directory/$F"
-REC="$P/data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/pipeline_outputs_directory/$F"
+REC="$P/records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/pipeline_outputs_directory/$F"
 export MPLBACKEND=Agg OMP_NUM_THREADS=1 TMPDIR=/home/imalsky/tmp
 mkdir -p "$W"
 run() { local cpu=$1 st=$2 lab=$3; shift 3

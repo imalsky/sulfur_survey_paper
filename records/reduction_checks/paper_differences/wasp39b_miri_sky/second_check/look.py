@@ -6,7 +6,7 @@ import numpy as np
 from astropy.io import fits
 
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
-Z = P + "/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo"
+Z = P + "/records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo"
 for f in sorted(glob.glob(Z + "/ExtendedFigure1*/*.npy")):
     a = np.load(f, allow_pickle=False)
     print(os.path.basename(f), a.shape, a.dtype, np.nanmin(a), np.nanmedian(a), np.nanmax(a))

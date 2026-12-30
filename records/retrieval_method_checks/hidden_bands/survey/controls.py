@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 H = Path("/home/imalsky/VULCAN_Project/vulcan-retrieval/scratch/excess")
-RAW = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw")
+RAW = Path("/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw")
 f, g = np.load(H / "out/hatp26b.npz"), np.load(H / "gone_all/hatp26b.npz")
 o = np.load(H.parents[1] / "output/survey/hatp26b_all_nautilus/observations.npz")
 wl = o["wl"]

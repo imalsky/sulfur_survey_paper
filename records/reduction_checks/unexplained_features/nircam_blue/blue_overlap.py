@@ -3,7 +3,7 @@ import glob
 import numpy as np
 import pandas as pd
 D = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/"
-R = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/"
+R = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/"
 def ours(d, stem):
     t = glob.glob(D + d + "/spectrum/" + stem + "_total_err.csv")
     s = pd.read_csv(t[0] if t else D + d + "/spectrum/" + stem + ".csv"); r = s["rp/rs"].to_numpy()

@@ -28,7 +28,7 @@ from astroquery.mast import Observations
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-RAW = "data/published_spectra/raw/"
+RAW = "records/published_spectra/raw/"
 PARAMS = REPO / "records/planet_parameters/reduction_params.csv"
 ARCHIVE = REPO / "records/planet_parameters/downloads/nasa/all.csv"
 QUERY = HERE.parent / "new_mode_visits/query.py"

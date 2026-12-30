@@ -30,7 +30,7 @@ PROD = PAPER / "data/inhouse_reductions/WASP-80b_MIRI_LRS"
 HERE = PAPER / "scratch/par/w80_miri/runs"
 LABEL = "wasp80b_miri_lrs_mirimage"
 REC = PAPER / (
-    "data/published_spectra/raw/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/"
+    "records/published_spectra/raw/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/final_EurekaResults/"
     "final_EurekaResults/LRS_ECFs"
 )
 THEIR_P, THEIR_T0 = 3.06785192079346, 56486.92500202

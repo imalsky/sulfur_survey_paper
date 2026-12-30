@@ -14,7 +14,7 @@ lc() { ls "$1"/S4_*/ap*/*_LCData.h5; }
 flux() { ls "$1"/S3_*/ap*/*_FluxData_seg0000.h5; }
 spec() { ls "$1"/S3_*/ap*/*_SpecData.h5; }
 F=rec+oldwave
-RCAL=/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/ExtendedFigure1_BackgroundModeling_Subtraction/jw02783001001_04103_00001-seg002_mirimage_calints.fits
+RCAL=/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/ExtendedFigure1_BackgroundModeling_Subtraction/jw02783001001_04103_00001-seg002_mirimage_calints.fits
 JOBS=(
     "jump_stats|$S/jump_stats.py $M/runs/rec $M/runs/sig7 $M/runs/sig6 $M/runs/tp6 $M/runs/first $M/runs/nolast"
     "compare_lc_rec|$S/compare_lc.py $(lc $R/Stage4_$F)"

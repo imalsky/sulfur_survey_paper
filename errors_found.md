@@ -185,12 +185,12 @@ the authors; the replicas follow the files.
 
 - **WASP-39b MIRI, Powell et al. 2024 (Zenodo 10055845):** the text trims "the first 10 integrations" and
   extracts "columns 11–61" (`arXiv:2407.07965 powell.txt:773`, `:739`). The record's Stage 5 file (in
-  `data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/`, `Eureka!_ECF_files/`)
+  `records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/`, `Eureka!_ECF_files/`)
   removes 9 (`manual_clip [[None,9]]`, `S5_wasp39b_transit_lrs.ecf:19`) and its Stage 3 file sets
   `xwindow [11, 60]` (`S3_wasp39b_transit_lrs.ecf:12`) [M].
 - **HAT-P-12b SOSS, Heinke et al. 2026 (Zenodo 19356398):** the text says CRDS context 1290
   (`arXiv:2604.01219 heinke.txt:175`); the record's run script
-  (`data/published_spectra/raw/zenodo_19356398/unpacked/Reduction/run_DMS.py:23`) forces `jwst_1293.pmap` [M].
+  (`records/published_spectra/raw/zenodo_19356398/unpacked/Reduction/run_DMS.py:23`) forces `jwst_1293.pmap` [M].
   The replica follows the code. CRDS now marks context 1290 as invalid, and with that set aside both
   contexts resolve to the same file for every reference type the reduction uses, so the mismatch changes
   no number [M, `records/reduction_checks/baseline_soss/replica/logs/crds_context_jwst_1290.log` and
@@ -567,7 +567,7 @@ development branch since 1.4 [I, as the search read the commits; not re-read].
 ## 31. Ashtari et al. 2026, HAT-P-1b G395H: limb darkening stated two ways
 
 - **Who:** Ashtari et al. 2026 (AJ 172, 275; arXiv:2608.28538), HAT-P-1b NIRSpec G395H (program 5924); the
-  journal's data behind Figure 2 (`data/published_spectra/raw/aj172_275_HAT-P-1b/`).
+  journal's data behind Figure 2 (`records/published_spectra/raw/aj172_275_HAT-P-1b/`).
 - **What:** Sec. 2.4 says the MPS-ATLAS set 2 limb-darkening coefficients are "applied as priors" (no width
   given), while the Fig. A2 caption says they are "fitted freely ... U(0, 1)" and that no model grid constrains them
   [M, `arXiv:2608.28538 ashtari26.txt:285`, `:2179-2181`].
@@ -579,7 +579,7 @@ development branch since 1.4 [I, as the search read the commits; not re-read].
 ## 32. Ashtari et al. 2026, HAT-P-1b G395H: the FIREFLy columns of the journal table
 
 - **Who:** Ashtari et al. 2026 (AJ 172, 275; arXiv:2608.28538), the data behind Figure 2
-  (`data/published_spectra/raw/aj172_275_HAT-P-1b/dbf2.txt`), FIREFLy columns.
+  (`records/published_spectra/raw/aj172_275_HAT-P-1b/dbf2.txt`), FIREFLy columns.
 - **What:** every NRS2 FIREFLy error (65 of 65) and 29 of 41 NRS1 errors equal the Eureka! lower error exactly,
   against 3 and 11 for the Tswift errors [M]. Past 4.45 um the FIREFLy depths match the Eureka! depths one bin
   bluer: the scatter of FIREFLy minus Eureka! is 127.8 ppm in the same bin and 57.5 ppm with FIREFLy one bin

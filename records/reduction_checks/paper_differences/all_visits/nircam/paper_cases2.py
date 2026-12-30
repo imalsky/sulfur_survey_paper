@@ -20,10 +20,10 @@ if V.startswith("HD209458b"):
             for ln,fq in (("fixed",False),("free",True)):
                 cases[f"orbit_{on}|trim_{cn}|ld_{ln}"]=dict(orb=orb,clip=cl,u=U,fit_q=fq)
 elif V=="WASP-107b_F444W":
-    RAW=f"{G.PAPER}/data/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults"
+    RAW=f"{G.PAPER}/records/published_spectra/raw/zenodo_10780449_WASP-107b_NIRCam_MIRI/unpacked/FinalResults/FinalResults"
     TH={"t0":59958.247242129,"per":5.72148722,"a":18.03280,"inc":89.564,"ecc":0.054,"w":-1.92}
     OC,TC=[(0,44),(475,490)],[(475,490)]
-    z=pd.read_csv(f"{G.PAPER}/data/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv")
+    z=pd.read_csv(f"{G.PAPER}/records/published_spectra/pass_bar_references/WASP-107b/F444W_Welbanks.csv")
     keep=np.isin(np.round(z.wave_low,4),np.round(lc["wave_low"],4))
     q=np.loadtxt(f"{RAW}/NIRCam_F444W_ECFs/LDCoeffs_ATLAS_F444W_nl77.txt"); uth=np.column_stack(G.q_to_u(q[:,0],q[:,1]))[keep]
     # their t0 is for their epoch; our time axis holds one transit: shift their t0 by whole periods

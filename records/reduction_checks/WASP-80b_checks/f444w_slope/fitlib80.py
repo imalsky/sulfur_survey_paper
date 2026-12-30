@@ -22,7 +22,7 @@ from scipy.optimize import least_squares
 PAPER = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
 TOP = f"{PAPER}/data/inhouse_reductions/WASP-80b_F444W"
 REC = (
-    f"{PAPER}/data/published_spectra/raw/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/"
+    f"{PAPER}/records/published_spectra/raw/zenodo_25105532_WASP-80b_NIRCam_MIRI_ecf/unpacked/"
     "final_EurekaResults/final_EurekaResults/F444W_ECFs"
 )
 NINT = 639
@@ -253,7 +253,7 @@ def fixed_slope(wave_mid, delta, sigma):
 
 def reference():
     """The pass-bar reference (their Eureka! table) as depth and depth error in ppm, 77 rows."""
-    z = pd.read_csv(f"{PAPER}/data/published_spectra/pass_bar_references/WASP-80b/F444W_Triantafillides.csv")
+    z = pd.read_csv(f"{PAPER}/records/published_spectra/pass_bar_references/WASP-80b/F444W_Triantafillides.csv")
     rp = z["rp/rs"].to_numpy()
     return z, rp**2 * 1e6, 2 * rp * 0.5 * (z["rp/rs_err_low"] + z["rp/rs_err_hih"]).to_numpy() * 1e6
 

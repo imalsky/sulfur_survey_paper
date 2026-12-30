@@ -16,7 +16,7 @@ import h5py
 import numpy as np
 
 FRAMES = pathlib.Path(__file__).resolve().parents[5] / (
-    "data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
+    "records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
     "ExtendedFigure1_BackgroundModeling_Subtraction"
 )
 SRC, HW = 25, 11  # trace row in the window and the record's bg_hw

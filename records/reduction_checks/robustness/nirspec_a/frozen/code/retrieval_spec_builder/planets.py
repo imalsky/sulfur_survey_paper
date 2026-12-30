@@ -14,7 +14,7 @@ System numbers, masses and UV files come from the tables in records/planet_param
 from pathlib import Path
 from typing import Any
 
-RAW = Path(__file__).resolve().parents[2] / "data/published_spectra/raw"
+RAW = Path(__file__).resolve().parents[2] / "records/published_spectra/raw"
 MGSIO3 = "MgSiO3_amorph_sol-gel"
 
 Source = tuple[Any, ...]  # ("inhouse", ...), ("csv", ...) or (reader, path, lo, hi, keep): see the module docstring

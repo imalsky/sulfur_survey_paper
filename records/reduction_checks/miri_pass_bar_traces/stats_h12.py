@@ -18,7 +18,7 @@ sys.path.insert(0, str(PAPER / "code" / "reduction_pipeline"))
 import compare  # noqa: E402
 
 compare.MIN_CHAIN_OVER_TAU = 0.0
-PUB = PAPER / "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
+PUB = PAPER / "records/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
 
 
 def one(topdir: Path) -> tuple[dict, pd.DataFrame]:

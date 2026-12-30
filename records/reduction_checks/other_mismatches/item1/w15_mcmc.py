@@ -4,7 +4,7 @@ Usage: script DET START STEP"""
 import sys, json
 import numpy as np, h5py, batman, emcee
 from scipy.optimize import least_squares
-B = '/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_14779026/light_curves_and_models/Eureka_r1/Eureka_WASP-15_R100_lightcurves.h5'
+B = '/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_14779026/light_curves_and_models/Eureka_r1/Eureka_WASP-15_R100_lightcurves.h5'
 PER = 3.75209970
 det, start, step = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 NW, NS, NB = 40, 4000, 1500

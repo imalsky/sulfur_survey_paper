@@ -21,7 +21,7 @@ compare.MIN_CHAIN_OVER_TAU = 0.0
 from reduce import ChainLength  # noqa: E402
 
 compare.chain_over_tau = lambda *a: ChainLength(float("nan"), "rp", None, None, {})  # chains deleted
-PUB = PAPER / "data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
+PUB = PAPER / "records/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke_pinned.csv"
 
 
 def one(topdir: Path) -> tuple[dict, pd.DataFrame]:

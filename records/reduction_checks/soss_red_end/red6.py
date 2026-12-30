@@ -1,6 +1,6 @@
 from red2 import *
 import pandas as pd
-RAW=R+'data/published_spectra/raw/';np.set_printoptions(linewidth=200,precision=3,suppress=True)
+RAW=R+'records/published_spectra/raw/';np.set_printoptions(linewidth=200,precision=3,suppress=True)
 Z,Y,E,com,cw=pickle.load(open('/scratch/imalsky/tmp_redend/red4.pkl','rb'))
 print('== form of the map: residual (nm, max) of polynomials in column / of column as polynomial in wavelength (pixels, max)')
 x=X[4:2044];u=(x-1024)/1024;m=MAP[4:2044];l=(m-1.85)/1
@@ -39,4 +39,4 @@ for f in sorted(glob.glob(Q+'2_STELLAR_SPECTRA/2.2_EXAMPLE_STELLAR_SPECTRA/*.npy
     except Exception as ex: print(f.split('/')[-1],'failed',repr(ex)[:150])
 print('== bin edges of published binned spectra');
 for t,fn in (('TOI-1130b','SOSS_order1_Barat'),('WASP-96b','SOSS_order1_Radica'),('HAT-P-12b','SOSS_order1_Heinke'),('WASP-107b','SOSS_order1_Krishnamurthy'),('WASP-39b','SOSS_order1_Carter')):
-    P=pd.read_csv(R+f'data/published_spectra/pass_bar_references/{t}/{fn}.csv',index_col=0);against(P.wave,t+' '+fn[12:]+' centres');dl=np.diff(P.wave);print('      bin width in map columns: first, middle, last', [round(float(np.interp(P.wave_low.iloc[i],MAP[::-1],X[::-1])-np.interp(P.wave_hig.iloc[i],MAP[::-1],X[::-1])),2) for i in (1,len(P)//2,-2)])
+    P=pd.read_csv(R+f'records/published_spectra/pass_bar_references/{t}/{fn}.csv',index_col=0);against(P.wave,t+' '+fn[12:]+' centres');dl=np.diff(P.wave);print('      bin width in map columns: first, middle, last', [round(float(np.interp(P.wave_low.iloc[i],MAP[::-1],X[::-1])-np.interp(P.wave_hig.iloc[i],MAP[::-1],X[::-1])),2) for i in (1,len(P)//2,-2)])

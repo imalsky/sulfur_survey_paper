@@ -52,9 +52,9 @@ MODES = {
     "MIRI 5-12 (0.25 um)": np.arange(5.0, 12.0 + 1e-9, 0.25),
 }
 for det in ("NRS1", "NRS2"):
-    d = pd.read_csv(rv.PAPER / f"data/published_spectra/pass_bar_references/HAT-P-26b/G395H_{det}.csv")
+    d = pd.read_csv(rv.PAPER / f"records/published_spectra/pass_bar_references/HAT-P-26b/G395H_{det}.csv")
     MODES[f"HAT-P-26b pub {det} (R~400)"] = np.append(d.wave_low.to_numpy(), d.wave_hig.to_numpy()[-1])
-d = pd.read_csv(rv.PAPER / "data/published_spectra/pass_bar_references/WASP-166b/G395M_0p018um.csv")
+d = pd.read_csv(rv.PAPER / "records/published_spectra/pass_bar_references/WASP-166b/G395M_0p018um.csv")
 MODES["WASP-166b pub G395M 0.018 um"] = np.append(d.wave_low.to_numpy(), d.wave_hig.to_numpy()[-1])
 print("\nmodel rows strictly inside a bin (ExoTiC-LD uses one nearest row as a constant when fewer than 2):")
 for k, e in MODES.items():

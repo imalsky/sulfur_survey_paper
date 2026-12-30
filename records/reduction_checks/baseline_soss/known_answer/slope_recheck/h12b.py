@@ -53,7 +53,7 @@ for nm,ar in (('joint, their settings (spot kept, flat baseline, priors)',(B2,al
 print('ours (b, a/Rs):',{o:(round(OUR[o]['a_rs']*np.cos(np.radians(OUR[o]['inc'])),3),round(OUR[o]['a_rs'],3)) for o in OUR})
 TA='Table A.1 (b .258, a/Rs 11.69, t0 .447938)';JO[TA]=dict(t0_bmjd=60115.447938,a_rs=11.69,inc=np.degrees(np.arccos(.258/11.69)),rp=.1373)
 for o in ('order1','order2'):
-    N=post(B0,None,o,var='pub');E=np.loadtxt(B0+f'/{o}/bins_pub.txt');P=pd.read_csv(R+f'data/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order{o[-1]}_Heinke.csv',index_col=0);P=P.iloc[[int(np.argmin(abs(P.wave_low-a)+abs(P.wave_hig-b))) for a,b in E]];dp=P['rp/rs'].values**2*1e6;ep=P['rp/rs'].values*(P['rp/rs_err_low']+P['rp/rs_err_hih']).values*1e6;e=.5*(N.dlo+N.dhi).values;w=E.mean(1);l=L[o];t=l['time'].astype(np.float64);l0=l['exotic-ld_quad']
+    N=post(B0,None,o,var='pub');E=np.loadtxt(B0+f'/{o}/bins_pub.txt');P=pd.read_csv(R+f'records/published_spectra/pass_bar_references/HAT-P-12b/SOSS_order{o[-1]}_Heinke.csv',index_col=0);P=P.iloc[[int(np.argmin(abs(P.wave_low-a)+abs(P.wave_hig-b))) for a,b in E]];dp=P['rp/rs'].values**2*1e6;ep=P['rp/rs'].values*(P['rp/rs_err_low']+P['rp/rs_err_hih']).values*1e6;e=.5*(N.dlo+N.dhi).values;w=E.mean(1);l=L[o];t=l['time'].astype(np.float64);l0=l['exotic-ld_quad']
     print('\n'+o,'LD theirs minus ours, median u1 %+.3f u2 %+.3f;'%tuple(np.median(HL[o]-l0,0)),'along the band',(HL[o]-l0)[::max(len(w)//6,1)].round(3).tolist())
     def run(tag,orb,ld,spot=False,lin=True):
         d=[]

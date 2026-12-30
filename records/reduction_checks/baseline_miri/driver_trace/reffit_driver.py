@@ -19,7 +19,7 @@ import reduce  # noqa: E402
 
 TARGET = "WASP-39b_MIRI_LRS"
 REC = pathlib.Path(
-    "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/"
+    "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/"
     "zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"
     "Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves"
 )

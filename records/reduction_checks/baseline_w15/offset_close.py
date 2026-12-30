@@ -14,7 +14,7 @@ import xarray as xr
 from scipy.optimize import least_squares
 
 driver, base = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-RECORD = pathlib.Path(__file__).resolve().parents[3] / "data" / "published_spectra" / "raw" / "zenodo_14779026"
+RECORD = pathlib.Path(__file__).resolve().parents[3] / "records" / "published_spectra" / "raw" / "zenodo_14779026"
 PERIOD, ORBIT = 3.7520997, (7.5263, 86.1373, 60336.166398)
 centre, _, depth_pub, _, _ = np.loadtxt(
     RECORD / "transmission_spectra/Eureka_r1/WASP-15b_Eureka_transmsission_spectrum_R100_4July24.dat", unpack=True

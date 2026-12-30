@@ -1,7 +1,7 @@
 """Ours (current Stage5_pub) against the exoTEDRF table, the figure's exoTEDRF and the figure's Eureka!.
 
 The first argument is the folder where the Zenodo archive is unpacked (unzip of
-data/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip); it holds WASP-96b_Zenodo/.
+records/published_spectra/raw/zenodo_17065171/WASP-96b_Zenodo.zip); it holds WASP-96b_Zenodo/.
 
 usage: compare_now.py ZEN_PARENT
 """

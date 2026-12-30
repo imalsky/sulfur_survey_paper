@@ -1,5 +1,5 @@
 import h5py, numpy as np
-P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/light curves/HD209_f444w_Eureka_spectroscopic_light_curves.h5"
+P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload/light curves/HD209_f444w_Eureka_spectroscopic_light_curves.h5"
 with h5py.File(P) as h:
     def show(n,o):
         print(n, getattr(o,'shape',None), getattr(o,'dtype',None))

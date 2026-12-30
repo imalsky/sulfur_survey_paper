@@ -1,7 +1,7 @@
 """Score CASCADe runs against the published spectrum: score.py TAG [TAG ...]. Depths in ppm, 25 bins 5-10 um, published nominal bins."""
 import sys,numpy as np
 W='/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/h12_overnight'
-P='/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke.csv'
+P='/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/pass_bar_references/HAT-P-12b/MIRI_LRS_Heinke.csv'
 p=np.genfromtxt(P,delimiter=',',skip_header=1); pw=p[:,1]; r=p[:,4]; pub=r**2*1e6; perr=2*r*p[:,5]*1e6
 sel=(pw>5)&(pw<10)
 def fit(x,y,s,deg):

@@ -16,7 +16,7 @@ import pandas as pd
 sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/reduction_checks/WASP-107b_checks/g395h_slope")
 import fitlib as fl  # noqa: E402
 
-RAW = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/WASP-107b"
+RAW = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/WASP-107b"
 OURS_F444W = "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/inhouse_reductions/WASP-107b_F444W/spectrum/F444W_NRCALONG_R100.csv"
 log = open("/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/nirspec_slopes/logs/w107_f444w.log", "w")
 

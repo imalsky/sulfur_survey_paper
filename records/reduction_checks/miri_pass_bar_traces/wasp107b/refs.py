@@ -83,7 +83,7 @@ with h5py.File(SPECFILE, "r") as f:
     rows_all = f["x"][()].astype(int)
     our_wave = f["wave_1d"][()]
 step = 5.139237953770544 - 4.988989541607519
-pinned = pd.read_csv(PAPER / "data/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv")
+pinned = pd.read_csv(PAPER / "records/published_spectra/pass_bar_references/WASP-107b/MIRI_LRS_Dyrek_pinned.csv")
 print("\n-- rows per compared bin: rounded edges (the pinned file) vs the implied grid, on specwcs_0006")
 diffs = 0
 edges = np.loadtxt(VISIT / "mirimage/bins_pub.txt")

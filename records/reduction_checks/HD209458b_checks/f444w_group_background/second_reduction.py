@@ -21,7 +21,7 @@ sys.path.insert(0, "/home/imalsky/VULCAN_Project/sulfur_survey_paper/scratch/dep
 import lib as L  # noqa: E402
 
 P = "/home/imalsky/VULCAN_Project/sulfur_survey_paper"
-ZU = f"{P}/data/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload"
+ZU = f"{P}/records/published_spectra/raw/zenodo_22896242_HD209458b_NIRCam/unpacked/Zenodo_upload"
 SPEC = sys.argv[2]
 OUT = sys.argv[3]
 XUE = dict(t0=59889.72649, per=3.52474859, a=8.84, inc=86.74)

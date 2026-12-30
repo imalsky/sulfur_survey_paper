@@ -1,7 +1,7 @@
 """Raw optimal-extraction errors from the record's own Stage 2 file (segment 2), with Eureka! 0.9's formulas at gain 3.1."""
 import h5py, numpy as np
 from astropy.io import fits
-P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; B=P+"data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"; R=B+"Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves/"
+P="/home/imalsky/VULCAN_Project/sulfur_survey_paper/"; B=P+"records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/unpacked/miri_lrs_zenodo/miri_lrs_zenodo/"; R=B+"Figure1_ExtendedFigure2_WhiteLightcurves_SpectroscopicLightcurves/"
 with fits.open(B+"ExtendedFigure1_BackgroundModeling_Subtraction/jw02783001001_04103_00001-seg002_mirimage_calints.fits") as h:
     d=h["SCI"].data[:,140:393,11:60].astype(float); v=h["VAR_RNOISE"].data[:,140:393,11:60].astype(float); dq=h["DQ"].data[:,140:393,11:60]; w=h["WAVELENGTH"].data[140:393,36]; T=h[0].header["EFFINTTM"]; t=h["INT_TIMES"].data["int_mid_BJD_TDB"]+2400000.5
 g=3.1; bad=(dq%2==1)|np.logical_not(np.isfinite(d)); d=np.where(bad,np.nan,d)*T*g; v0=v*T*g*g; c=36-11   # rate2count scales v0 by T once (bright2flux.py:39 in 0.9)

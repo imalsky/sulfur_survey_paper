@@ -5,7 +5,7 @@ import h5py
 import numpy as np
 
 Z = (
-    "/home/imalsky/VULCAN_Project/sulfur_survey_paper/data/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/"
+    "/home/imalsky/VULCAN_Project/sulfur_survey_paper/records/published_spectra/raw/zenodo_10055845_WASP-39b_MIRI_Powell/"
     "unpacked/miri_lrs_zenodo/miri_lrs_zenodo/Figure2_Spectra/spectra/Eureka!-wasp-39b-spectrum.h5"
 )
 f = h5py.File(Z)
