@@ -28,7 +28,7 @@
     brackets the SO2 shoreline). Crossfield et al. 2025 put the steep temperature edge of SO2 near 600 K, so
     all 13 planets (824-1650 K), and every planet that could pass the cut, are on its warm side. The limit is
     stated in the paper. Among the candidates with a public 4 um transit, the ones cooler than the sample are
-    HAT-P-11b (805 K, fitted, reported apart), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, in by the sulfur rule) [M,
+    HAT-P-11b (805 K, in the sample), HATS-72b (740 K, no paper yet) and WASP-107b (734 K, in by the sulfur rule) [M,
     `records/planet_selection/candidates.csv`]. Which planets a lower floor would add was not searched: that
     table starts at 700 K.
   - It is Teq = Teff / sqrt(2 a/R*), which assumes zero albedo and full redistribution.
@@ -122,15 +122,17 @@
 - The search counts a visit as a transit when its midpoint is within 0.1 in phase of mid-transit.
 - The reduction then checks each visit's own light curve (`data/inhouse_reductions/manifest.csv`).
 
-### The 13 planets that pass the cuts
+### The 15 planets that pass the cuts
 
+- The sample is these 15, the two sulfur-rule planets and TrES-4b ("Extension of the sample, fixed before its fits"). Elsewhere on this page "the 13 planets" are the ones below without
+  HAT-P-11b and LTT 9779b, and "the 15 planets" are those 13 and the two sulfur-rule planets: a check with one of these numbers was made on them only.
 - Fifteen were chosen from the ranked table of 13 Dec. WASP-94Ab and Kepler-12b were then removed for limb
-  asymmetry ("Cuts"). All 13, and the two sulfur-rule planets, have retrieval specs built on our own spectra.
+  asymmetry ("Cuts"). All 18 planets have retrieval specs built on our own spectra.
 - The wavelength range in the `methods.md` table is that of the spectra in the fit [M, the bin centres of the built fit inputs]. G395H
   has a gap between its detectors near 3.7-3.8 um. MIRI ends at 10.0 um, where every MIRI spectrum is cut ("MIRI LRS past 10 um").
 - Mass, radius, Teq and host Teff are from the Archive composite table
   [M, `records/planet_selection/candidates.csv`].
-- **In house** is every visit in the fit, 26 in all: NIRSpec, NIRCam, NIRISS SOSS and MIRI LRS. The paper in
+- **In house** is every visit in the fit, 30 in all: NIRSpec, NIRCam, NIRISS SOSS and MIRI LRS. The paper in
   brackets has the published spectrum that ours is compared with.
 - **Published data used** is empty: published spectra are comparisons only ("Reduction").
 - **Non-public data** is the NIRISS SOSS and MIRI LRS data with no public spectrum, so they are not in the fit.
@@ -154,6 +156,8 @@
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | G395H 3838/3 (Fairman et al. 2026) |  | **SOSS 5924/5 (unpublished)** |
 | HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | G395H 5924/8 (Ashtari et al. 2026) |  | **SOSS 1201/3 (unpublished)**; **MIRI 2950/1 (unpublished)** |
 | WASP-80b | 0.538 | 1.00 | 824 | 4143 | F322W2 1185/2 (Triantafillides et al. 2026); F444W 1185/103 (Triantafillides et al. 2026); MIRI 1177/1 (Triantafillides et al. 2026) |  | **SOSS 5924/3, limb spectra only** |
+| HAT-P-11b | 0.079 | 0.39 | 805 | 4653 | G395H 4105/1 and 4105/2 (arXiv:2612.27513) |  |  |
+| LTT 9779b | 0.092 | 0.42 | 1955 | 5443 | G395H 3231/1 (Stamer et al. 2026); SOSS 1201/2 (Radica et al. 2024) |  |  |
 
 ### Added by the sulfur rule
 
@@ -230,7 +234,7 @@
   3. **WASP-63b** (0.370 MJ, 1529 K, host 5550 K; G395H 5924/9). SOSS 2113/5 is also unpublished.
   4. **HATS-72b** (0.125 MJ, 740 K, host 4656 K; PRISM 5924/10). MIRI 7849/1 is proprietary until 2027.
   5. **WASP-6b** (0.467 MJ, 1148 K, host 5438 K; PRISM 5924/16). Another team's paper is in preparation.
-- Five reserves rank below the sample. HAT-P-11b is fitted and reported apart ("Extension of the sample, fixed before its fits"), none of the others for now. Each would add one or two visits to reduce, and the two PRISM ones would need
+- Five reserves ranked below the first sample. HAT-P-11b has joined it ("Extension of the sample, fixed before its fits"), none of the others for now. Each would add one or two visits to reduce, and the two PRISM ones would need
   that mode back.
 - HAT-P-11b (arXiv:2612.27513, which finds no SO2) passes every cut; WASP-127b's own team has its analysis in preparation ("Extension of the sample, fixed
   before its fits"). TOI-4010c, HAT-P-65b and
@@ -260,7 +264,7 @@ S/C on planets that did not suggest it. The published H2S
 and metallicity values of the added planets were known when the list was made, so it is not blind to them. It is inclusive instead: every
 planet that meets the rules is added, and none is dropped after its fit. A paper that appears later starts a new list.
 
-- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2) and LTT 9779b (G395H 3231/1 and SOSS 1201/2). Both are reported apart from the first 15. Both fits have finished and passed their end checks.
+- Added under the cuts as they stand: HAT-P-11b (G395H 4105/1 and 4105/2) and LTT 9779b (G395H 3231/1 and SOSS 1201/2). Both fits have finished and passed their end checks.
 - WASP-127b is left out for now: Fu et al. 2025 (arXiv:2501.02081, with the program's PI) show its spectrum but leave the analysis to a paper of the
   observing team, in preparation.
 - LTT 9779b (0.092 MJ, 1955 K, host 5443 K; G395H 3231/1) was added in the same way on the same day. The first search missed it: it marked this
@@ -274,15 +278,15 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
 - LTT 9779b crosses near the star's edge (impact parameter 0.92 +- 0.01, Radica et al. 2024), so its depth leans on the limb darkening. The two published SOSS
   spectra differ by 170 ppm in the mean and by about 100 ppm more past 2.4 um [M, the two reference files in `pass_bar_references/LTT9779b/`]. The pass bar compares with
   Radica et al., whose code became exoTEDRF; Stamer et al. themselves warn about the shape of theirs near 2.4 um.
-- Added with one cut relaxed, reported apart: TrES-4b (disputed mass; every published value is above 0.2 MJ, and the fit takes the most precise one, as
-  for every planet), WASP-94Ab and Kepler-12b (limb temperature difference above 300 K).
+- Added with one cut relaxed: TrES-4b (disputed mass; every published value is above 0.2 MJ, and the fit takes the most precise one, as
+  for every planet), fitted. WASP-94Ab and Kepler-12b (limb temperature difference above 300 K) were allowed too, and are not fitted.
 - Condition for the last two: noise-free fakes with solar S/C, made with two edges at the published contrast on the planet's own bins and errors and fitted
   with one edge, read back a median S/C within a factor 1.5 of solar. If not, they are not added.
-- Averages to report, all with the method used for the first 15: (1) the 15; (2) the 15 and the planets added under the cuts as they stand; (3) all; (4) the added
-  planets alone, which is the independent test; (5) each of them without WASP-107b and GJ 3470b, which came in by the sulfur rule.
+- All 18 planets are the sample, and every average and trend uses all of them (decided 30 Dec 2026, after their fits; before that the three were to be reported apart).
+  The first 15 alone are given for comparison, and each average also without WASP-107b and GJ 3470b, which came in by the sulfur rule.
 - The mass split stays at 0.2 MJ. It was chosen after the first 15 were seen, so the slope with log mass is given beside it, and the split is repeated with
   HAT-P-12b (0.208 MJ) in the lower group. The difference between the groups is given with one scatter for both and with one each.
-- The high mean of the planets above 0.2 MJ holds if average (3) is above solar at 0.977 or more, fails below 0.84, and is weaker between.
+- The high mean of the planets above 0.2 MJ holds if the average with the added planets is above solar at 0.977 or more, fails below 0.84, and is weaker between.
 - Expected gain [E, simulation with the present posteriors as stand-ins]: with three added giants the error of their mean falls from 0.167 to about 0.145 dex; if
   the mean is real, the three alone show it at 95 % in about 1 trial of 5; ten would in about 3 of 4.
   An independent calculation gives the same means, errors and probabilities for the first 15. The chance for the three alone depends on the largest
@@ -291,13 +295,13 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
 
 ### Planets left out
 
-- Five planets pass the cuts on mass, temperature, star and data but fail another, so adding one of them would change a sample rule. One of them, WASP-107b, is back in.
+- Five planets pass the cuts on mass, temperature, star and data but fail another, so adding one of them would change a sample rule. Two of them, WASP-107b and TrES-4b, are back in.
   - WASP-107b (0.104 MJ, 734 K, host 4425 K; G395H 1224/3, F444W 1185/9): its paper prefers spots at 5.2 sigma.
     It is in the sample by the sulfur rule ("Added by the sulfur rule").
   - WASP-52b (0.460 MJ, 1301 K, host 5000 K; G395H 3969/3): its paper prefers spots at 3.8 sigma on G395H.
   - HAT-P-18b (0.175 MJ, 847 K, host 4870 K; G395M 5844/1): its paper prefers spots at 5.8 sigma on NIRISS.
   - TrES-4b (0.780 MJ, 1784 K, host 6200 K; G395H 3838/1): its published masses differ by a factor of 1.85.
-    It is fitted as an added planet and reported apart ("Extension of the sample, fixed before its fits").
+    It is in the sample all the same, with that limitation stated ("Extension of the sample, fixed before its fits").
   - WASP-17b (0.780 MJ, 1546 K, host 6550 K; G395H 1353/3): it needs H-, which the model does not have.
 - Two planets of the earlier 15-planet selection were removed for limb asymmetry ("Cuts").
   - WASP-94Ab (0.500 MJ, 1502 K, host 6170 K; G395H 3154/1, Ahrer et al. 2025; SOSS 5924/4, Mukherjee et al.
@@ -324,7 +328,7 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
 
 ## Data
 
-- The table in "The 13 planets that pass the cuts" gives the data of each planet, by instrument.
+- The table in "The 15 planets that pass the cuts" gives the data of each planet, by instrument.
 - Six of the 13 have no NIRISS or MIRI spectrum in the fit: HAT-P-26b, HD 189733b, WASP-15b,
   HAT-P-30b, NGTS-2b and HAT-P-1b.
 - The reductions' start values (ephemeris, orbit, host) of every sample planet, the two sulfur-rule planets
@@ -339,7 +343,7 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
 - The survey uses only published visits. It neither waits for nor asks for data with no paper by their own team (decided). They are listed as a
   record of what is left out [I, `extensive_methods.md` "What the papers on each planet did"]:
   - the 4 um visits of the five planets that could still be added, and of the reserves TOI-4010c, HAT-P-65b and TOI-2031 Ab;
-  - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 13 planets that pass the cuts";
+  - the nine NIRISS SOSS and MIRI LRS data sets in bold in "The 15 planets that pass the cuts";
   - WASP-39b G140H 8017/1 and G235H 8017/2 ("Notes on single visits").
   - GJ 3470b G395H 4536/1 (program 4536, "Constraining the SO2 Abundance of GJ 3470 b"; public
     2026-03-07; no paper found) [M, MAST, the data audit].
@@ -472,9 +476,9 @@ planet that meets the rules is added, and none is dropped after its fit. A paper
 
 ## Reduction
 
-- We reduce every published JWST transit of the 15 planets ourselves, with Eureka! (exoTEDRF for SOSS
-  Stages 1-3), at R = 100. For the 13 that pass the cuts: 26 visits, 17 of
-  NIRSpec (G395H, G395M) and NIRCam grism, 5 of NIRISS SOSS and 4 of MIRI LRS [M, the table in "The 13
+- We reduce every published JWST transit of the 18 planets ourselves, with Eureka! (exoTEDRF for SOSS
+  Stages 1-3), at R = 100. For the 15 that pass the cuts: 30 visits, 20 of
+  NIRSpec (G395H, G395M) and NIRCam grism, 6 of NIRISS SOSS and 4 of MIRI LRS [M, the table in "The 15
   planets that pass the cuts"].
 - The NIRSpec recipe is the BOWIE-ALIGN Eureka! reduction of WASP-15b (Kirk et al. 2025) ("Where a setting comes
   from").
@@ -942,7 +946,7 @@ measured; the HAT-P-30b file has 10).
     TOI-1130b; +10.8 % and +0.27 deg for HAT-P-26b at e = 0.124). So for these two planets the fitted a/R* is
     not the physical one [I]. Each stays inside the white-light prior of 0.6 to 1.4 times the catalogue
     value.
-  - HAT-P-11b, an added planet, has the largest eccentricity, e = 0.218 (Yee et al. 2018): 0.12 ppm in white light for any direction of the
+  - HAT-P-11b has the largest eccentricity, e = 0.218 (Yee et al. 2018): 0.12 ppm in white light for any direction of the
     orbit, and under 0.06 ppm in a bin against white light [M, the same log].
   - So no planet gets an eccentric orbit, and the rule stays one for every planet.
   - Xue et al. 2024 fix e = 0 on HD 209458b [M, the same saved text].
@@ -2032,7 +2036,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - With the full chemistry the test is undecided by the marks set beforehand (fakes of WASP-39b, HD 189733b and HAT-P-1b with solar S/C). Only HD 189733b with 200 K between its sides was read well enough to count, and its S/C did not
     shift. With 500 K and the cool side overcast, S/C read 1.6 times too high on HD 189733b and 1.9 on HAT-P-1b: too few usable fakes to count, but a hint that uneven sides can also raise it. S/O was not clearly worse than S/C there.
   - It is not safer against starspots: typical spots lower S/C more than they move S/O on HD 189733b and WASP-80b ("Starspots").
-  - Its limits, stated beside it wherever it is quoted: it is an average over the ten planets above 0.2 MJ and not a claim about each planet; that group was chosen after the results were seen; and it depends on
+  - Its limits, stated beside it wherever it is quoted: it is an average over the eleven planets above 0.2 MJ and not a claim about each planet; that group was chosen after the results were seen; and it depends on
     the gases following the photochemistry.
 - Each planet's report gives the metallicity, C/O, S/O, Kzz, S/H, the correlation of S/O with Tirr, the
   cold-check numbers, and chi-square by instrument.

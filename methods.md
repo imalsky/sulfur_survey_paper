@@ -1,20 +1,20 @@
 # JWST sulfur survey: methods
 
-We measure how much sulfur, carbon and oxygen the atmospheres of 15 transiting giant planets hold. We reduce their public
+We measure how much sulfur, carbon and oxygen the atmospheres of 18 transiting giant planets hold. We reduce their public
 JWST transit data ourselves, in one way for every planet, and fit every planet with the same photochemical model. The
 main result is the sulfur-to-carbon ratio (S/C). The sulfur-to-oxygen ratio (S/O) comes second.
 
 - **Why S/C leads.** Formation models predict it (Crossfield 2023), and in simple tests strongly different morning and evening sides distort it less than S/O. A test with the full chemistry was undecided, and typical starspots lower it more than S/O.
-  Its limits: it is an average over the ten planets above 0.2 Jupiter masses, not a claim about each; that group was chosen after seeing the results; and it
+  Its limits: it is an average over the eleven planets above 0.2 Jupiter masses, not a claim about each; that group was chosen after seeing the results; and it
   depends on the photochemistry. Detail: [Reporting](extensive_methods.md#reporting).
 - This page gives the main choices and their reasons. Everything smaller is in [`extensive_methods.md`](extensive_methods.md).
-- **The spectra and the fits are new.** Every visit was reduced again in December 2026, and all 15 final fits passed their end checks. Some test results still come from earlier fits, and say so.
+- **The spectra and the fits are new.** Every visit was reduced again in December 2026, and all 18 final fits passed their end checks. Some test results still come from earlier fits, and say so.
 - [M] is measured, [E] estimated. A visit (one JWST observation) is written program/observation. "Sigma" is the error of the
   quantity named.
 
 ## Sample
 
-The sample is 15 planets: 13 that pass every cut below, and 2 added by the sulfur rule.
+The sample is 18 planets: 15 that pass every cut below, 2 added by the sulfur rule, and TrES-4b, whose published masses disagree.
 
 ### Cuts
 
@@ -24,15 +24,17 @@ The sample is 15 planets: 13 that pass every cut below, and 2 added by the sulfu
 - **Data:** a public JWST transit over 3.9-4.6 um, where SO2 and CO2 absorb, with a paper by the team that took it.
 - **No strong starspots.** A planet is out when its own JWST paper prefers unocculted spots at about 3 sigma or more.
 - **No strong difference between morning and evening limbs**, because our model is one column. The limit is a measured
-  difference of 300 K. Eleven of the 13 planets have no such measurement and pass by default.
+  difference of 300 K. Eleven of the first 13 planets have no such measurement and pass by default.
 - **No need for H- opacity**, which the model does not have.
 
-The 13 were fixed before any of our fits. The limb cut came later and uses no sulfur result. The sulfur rule came after interim fits
-of WASP-39b and HD 189733b on published spectra, and before any final fit. It uses published detections only, never our
-results. A planet stays in even if its S/O is only a limit. Its condition on the binning was added later still, after we had seen the
-first fits of ten planets and read the paper on the one planet it leaves out (V1298 Tau b). The paper must say so. Detail: [Cuts](extensive_methods.md#cuts).
+Thirteen planets were fixed before any of our fits. HAT-P-11b, LTT 9779b and TrES-4b were added after the first 15 fits and
+before their own. The limb cut came later and uses no sulfur result. The sulfur rule came after interim fits of WASP-39b and
+HD 189733b on published spectra, and before any final fit. It uses published detections only, never our results. A planet
+stays in even if its S/O is only a limit. Its condition on the binning was added later still, after we had seen the first
+fits of ten planets and read the paper on the one planet it leaves out (V1298 Tau b). The paper must say so. Detail:
+[Cuts](extensive_methods.md#cuts).
 
-### The 13 planets that pass the cuts
+### The 15 planets that pass the cuts
 
 | Planet | Mass (MJ) | Radius (RJ) | Teq (K) | Host Teff (K) | Wavelengths (um) | JWST modes in the fit |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,10 +51,12 @@ first fits of ten planets and read the paper on the one planet it leaves out (V1
 | NGTS-2b | 0.740 | 1.59 | 1649 | 6478 | 2.78-5.13 | NIRSpec G395H |
 | HAT-P-1b | 0.525 | 1.32 | 1347 | 5980 | 2.78-5.13 | NIRSpec G395H |
 | WASP-80b | 0.538 | 1.00 | 824 | 4143 | 2.46-9.88 | NIRCam F322W2 and F444W, MIRI LRS |
+| HAT-P-11b | 0.079 | 0.39 | 805 | 4653 | 2.78-5.13 | NIRSpec G395H (two transits) |
+| LTT 9779b | 0.092 | 0.42 | 1955 | 5443 | 1.02-5.13 | NIRSpec G395H, NIRISS SOSS |
 
-These are 26 visits. The masses are the NASA Exoplanet Archive composite values, which the cuts use; the fits use the most precise published
+These are 30 visits. The masses are the NASA Exoplanet Archive composite values, which the cuts use; the fits use the most precise published
 mass ([The two masses](extensive_methods.md#the-two-masses)). Visit numbers and the paper we compare each visit with:
-[the longer table](extensive_methods.md#the-13-planets-that-pass-the-cuts).
+[the longer table](extensive_methods.md#the-15-planets-that-pass-the-cuts).
 
 ### Added by the sulfur rule
 
@@ -72,10 +76,15 @@ spectrum changes. GJ 3470b is a stated exception (below). H2S alone does not cou
 With them, the sample holds the four clear SO2 detections (WASP-39b, WASP-107b, HAT-P-26b, GJ 3470b; Crossfield et al. 2025) and
 TOI-1130b (3.6 sigma, not tested with other bins, but it passes every cut). Detail: [Added by the sulfur rule](extensive_methods.md#added-by-the-sulfur-rule).
 
+### Added with a disputed mass
+
+- **TrES-4b** (0.780 MJ, 1784 K, host 6200 K; 2.78-5.13 um) passes the cuts above, but its published masses differ by a factor of 1.85. We use the most precise one, as for
+  every planet, and state the dispute as a limitation. Data: NIRSpec G395H.
+
 ### Planets that could still be added
 
 WASP-69b, WASP-131b, WASP-63b, HATS-72b and WASP-6b pass every cut, but nobody has published their 4 um visit. They join only if it is
-published. HAT-P-11b and LTT 9779b pass every cut and are reported apart from the first 15. Both are fitted. WASP-127b waits for its own team's paper.
+published. WASP-127b waits for its own team's paper.
 HAT-P-65b, TOI-4010c and TOI-2031 Ab pass all but one: we found no paper by their own teams on their 4 um visits. Detail: [Planets that could still be added](extensive_methods.md#planets-that-could-still-be-added).
 
 ### Unpublished data, not used
@@ -87,7 +96,6 @@ The survey uses only JWST visits that their own team has published. It does not 
 
 - WASP-52b and HAT-P-18b: strong starspots (3.8 and 5.8 sigma).
 - WASP-94Ab and Kepler-12b: strong limb differences (449 +- 83 K and 650 K). They were in the earlier sample.
-- TrES-4b: its published masses differ by a factor of 1.85. Fitted and reported apart.
 - WASP-17b: its paper detects H-.
 - DS Tuc Ab: only an upper limit on its mass.
 - V1298 Tau b: below the mass and temperature floors (0.041 MJ, 688 K). Its paper reports SO2 at 4 sigma, but not when the spectrum is put in wider
@@ -332,20 +340,20 @@ Data: NIRSpec G395H.
 
 ### TrES-4b
 
-Data: NIRSpec G395H. Added after the first 15 and reported apart, because its published masses differ by a factor of 1.85.
+Data: NIRSpec G395H. Its published masses differ by a factor of 1.85.
 
 1. **Star radius.** We use 1.81 solar radii, from the paper that gives the mass, and not the archive's 1.66. With 1.66 the planet's gravity came out 26% above the value that the transit and the star's velocity give. With 1.81 it is 6% above.
 
 ### HAT-P-11b
 
-Data: NIRSpec G395H, two transits. Added after the first 15 and reported apart. Its fit has finished and passed its end check.
+Data: NIRSpec G395H, two transits. Its fit has finished and passed its end check.
 
 1. **Star radius.** We use 0.76 solar radii, from the paper that gives the mass, and not the archive's 0.683. With 0.683 the planet's gravity came out 22% above the value that the transit and the star's velocity give for that paper's orbit. With 0.76 it agrees within about 1%. The published orbits differ, and two of the six would favour 0.683.
 2. **Longer chains.** The white-light fits take 12,000 steps and not 6,000, because one of them had not settled.
 
 ### LTT 9779b
 
-Data: NIRSpec G395H and NIRISS, each cut from a phase curve around its transit. Added after the first 15 and reported apart. Its fit has finished and passed its end check.
+Data: NIRSpec G395H and NIRISS, each cut from a phase curve around its transit. Its fit has finished and passed its end check.
 
 1. **Accepted difference.** The redder NIRSpec detector slopes against the published spectrum, by 3.3 times the slope's error where we allow 3. We accept it with the cause not known. Its other checks pass, and so do all checks on the bluer detector and on NIRISS. With the slope taken out of our spectrum, the fitted O/H and S/O move by at most 0.2 of their errors.
 
@@ -465,7 +473,7 @@ Detail: [Stellar UV](extensive_methods.md#stellar-uv).
 
 - No fit has a spot term (decided). The free offsets absorb the part of a spot signal that is the same at all wavelengths.
 - Typical spots move S/O by at most about 0.3 sigma. They lower S/C by up to 0.6 sigma (HD 189733b; WASP-80b 0.5) and raise C/O by up to 1.25 (WASP-80b).
-- No paper on the 13 planets that pass the cuts prefers spots, but 8 never tested for them.
+- No paper on the first 13 planets that pass the cuts prefers spots, but 8 never tested for them.
 - **WASP-107b may need a spot term.** Its NIRISS paper prefers spots at 5.2 sigma, and finds about 40 times too much water without them
   (Krishnamurthy et al. 2026). We leave that spectrum out, but the star is the same.
 
@@ -486,7 +494,7 @@ Detail: [Starspots](extensive_methods.md#starspots).
   at every height. We quote two numbers for each planet (decided): one with the other gases in chemical equilibrium, as in those papers, and one with a free amount of each gas at one
   temperature. Where they differ, the answer depends on the chemistry assumed. On the published WASP-39b spectra our first number is higher than the papers' (6.1 against 4.8 sigma, 5.2
   against 2.7), so the two are not comparable. The [likely reasons](extensive_methods.md#reporting) are unproven. Both models are simpler than the main fit's, so the numbers say how clearly the
-  spectrum shows SO2, not how much sulfur there is. All 15 planets and the added TrES-4b, HAT-P-11b and LTT 9779b are done (`data/so2_significance/so2_significance.csv`).
+  spectrum shows SO2, not how much sulfur there is. All 18 planets are done (`data/so2_significance/so2_significance.csv`).
 - Two checks follow (approved, not yet run on the final fits):
   - **Is H2S needed?** For every planet, the finished run's spectra are computed again without H2S, and we report how much worse the fit gets.
   - **Does a simpler model agree?** WASP-39b, HAT-P-26b and HD 189733b are fitted again with another code (petitRADTRANS) and a model with one
@@ -526,13 +534,13 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
 
 - Models put the cool edge of SO2 near 600 K (Crossfield et al. 2025), and our floor is 700 K, so we do not test that edge. On the warm side SO2 needs
   about 7 x solar metallicity at 800-1000 K and about 21 x at 1650 K [E].
-- In the final fits S/O reaches the low end of its prior on seven planets (on HAT-P-30b both ends). 95 % lies below 0.39 x solar on WASP-166b, 3.2 on HD 209458b, 3.7 on WASP-15b, 3.8 on WASP-96b,
+- In the final fits S/O reaches the low end of its prior on seven of the first 15 planets (on HAT-P-30b both ends). 95 % lies below 0.39 x solar on WASP-166b, 3.2 on HD 209458b, 3.7 on WASP-15b, 3.8 on WASP-96b,
   24 on TOI-1130b and 28 on NGTS-2b.
 - Ratios are relative to the Sun (Lodders 2020), not to the host star. Host sulfur is measured for about 9 of the 15 hosts checked, and the sources disagree by more than our S/O error.
 
 **Single planets**
 
-- WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts.
+- WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts. TrES-4b's published masses differ by a factor of 1.85.
 - TOI-1130b was observed in three exposures: before, during and after the transit. An offset between them of up to about 30 ppm (60 ppm on NRS1) cannot be told from
   the transit depth. We fit no step (decided).
 - HAT-P-26 may have a companion star (Piskorz et al. 2015, unconfirmed), which would dilute the depths near 4 um. Like every paper on the planet, we do not correct for it.
