@@ -2316,6 +2316,11 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
 - WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots"). Its composition also depends on leaving its NIRISS spectrum out ("Changes and data left out").
   Its O/H also depends strongly on which reductions are fitted: published spectra give lower values with the same model. NIRCam and NIRSpec disagree in shape at 2.8-3.7 um, where the fit uses NIRSpec alone. The quoted error does not include this. GJ 3470b breaks the host, mass and temperature cuts.
   Every result is given with and without both.
+- GJ 3470b's sulfur depends on the reduction. The published spectrum has a larger bump at 3.9-4.15 um than ours and gives an S/C about ten times higher with the same model. The cause is not known, and the quoted error does not include it.
+- HAT-P-1b's NRS2 spectrum tilts by about 70 ppm from end to end against the published Eureka! one, for no known cause. The same paper's Tswift spectrum agrees with ours. How much its fitted ratios depend on the tilt is not reliably known: too few samples of the fit reach the other slope.
+- HAT-P-11b's light curves have a small ramp in the first 20 minutes on NRS1 that our model does not hold. Leaving that part out makes the depths about 7 and 4 ppm larger on the two visits, equally at all wavelengths and at most 0.4 of a bin's error [M, eight channels, one test]. The detector's free offset takes a flat shift.
+- LTT 9779b's irradiation temperature sits against the lower limit of its prior (1106 K), with 44 % of the weight in the lowest 5 % of the range [M]. A lower limit might change its composition; no such fit was made.
+- Sixteen of the 18 fits ran with numpy 2.2.6, HAT-P-11b and LTT 9779b with 1.26.4 [M, the certificate of each run]. No effect on a result is known; the two versions were not compared on one fit.
 - HD 209458b's MIRI visit holds a partial transit, fitted with the planet's orbit held fixed; its mid-transit comes from our own full NIRCam transits of the planet.
 - WASP-96b's cloud slope pressed its prior limit of 6 in the earlier fit: up to 12, the limit of the new fits, O/H moves by +0.29 and S/O by -0.25 sigma.
 - The HD 189733b H2S band can shift by -20 ppm at typical spot coverage [E]. The paper names the planets whose
