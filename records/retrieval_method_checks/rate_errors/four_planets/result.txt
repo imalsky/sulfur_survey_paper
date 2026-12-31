@@ -1,0 +1,114 @@
+Shift of log10 S/C and four other ratios under 12 random sets of reaction rates ("networks"), for WASP-39b, HD 189733b, HAT-P-1b and WASP-80b.
+Public table and method: extensive_methods.md, "Uncertain reaction rates". This replaces the first test (../results/wasp39b.txt).
+
+Scripts, copied unchanged; they run from the vulcan-retrieval checkout, in its scratch/rate_errors/, with
+VULCAN3_NETWORK=thermo/SNCHO_photo_network_2025.txt and VULCAN3_ATOM_LIST=H,O,C,N,S set:
+  jobs.py (one folder up)  the 12 networks, drawn with a fixed seed
+  planet.py                picks the draws of each round and gives each network's shift, error and effective draws
+  perturb.py               solves the chemistry and spectrum of each draw under its network, on one GPU
+  fill.py                  WASP-39b only: draws between the fit's nested points, for the networks where those are sparse
+Order: planet.py CASE OUT 0 960, perturb.py on its jobs, then planet.py for the next round, until every network has at least 10 effective draws
+and an error of at most 0.10 dex. For WASP-39b: seven rounds, the first four being the solves of
+the first test in planet.py's file layout, then fill.py draw and perturb.py twice (tags c1, c2), and fill.py read.
+Solves, and how many of them converged: HD 189733b 977 (951), HAT-P-1b 1834 (1733), WASP-80b 2683 (2639), WASP-39b 5976 (5788).
+
+Not in this folder:
+  - the script that joins the planets and printed the result below: it also computes averages over the survey, which are not part of this record
+  - the draws, columns and spectra of each round (30 to 90 MB a file), and the saved spectra of each final fit that planet.py starts from
+  - the file of the 12 networks (4.6 MB), which jobs.py makes again
+So the shifts can be made again with new solves, but not from this folder alone.
+
+How to read it: the networks of WASP-39b listed after "draws between the nested points" take their values from there, which replace the ones in its first table (network -1 is
+the unchanged network, a check). The table in extensive_methods.md quotes "rms". Effective draws there are summed over two rounds of solves; put in one
+pool, networks 1 and 7 have about 4 each, not 9 and 12. The ln evidences are not reliable and are not used.
+
+--------
+wasp39b: log10 S/C of the fit +0.621 +- 0.196
+  network  0: S/C shift -0.129 +- 0.021, effective draws  45.6 of 292, best ln L 1423.4, ln evidence -1.1
+  network  1: S/C shift -0.145 +- 0.048, effective draws   3.9 of 644, best ln L 1418.3, ln evidence -4.2
+  network  2: S/C shift -0.041 +- 0.022, effective draws  49.0 of 200, best ln L 1424.6, ln evidence +1.1
+  network  3: S/C shift -0.041 +- 0.026, effective draws  22.0 of 451, best ln L 1424.3, ln evidence -0.0
+  network  4: S/C shift -0.097 +- 0.059, effective draws   8.3 of 557, best ln L 1423.7, ln evidence -1.1
+  network  5: S/C shift +0.121 +- 0.042, effective draws  46.4 of 205, best ln L 1424.3, ln evidence -0.2
+  network  6: S/C shift -0.009 +- 0.006, effective draws   1.5 of 292, best ln L 1422.8, ln evidence +1.1
+  network  7: S/C shift -0.522 +- 0.105, effective draws   6.1 of 634, best ln L 1418.3, ln evidence -4.7
+  network  8: S/C shift -0.018 +- 0.021, effective draws  11.3 of 417, best ln L 1424.9, ln evidence +0.7
+  network  9: S/C shift -0.005 +- 0.013, effective draws   2.0 of 644, best ln L 1423.7, ln evidence +0.6
+  network 10: S/C shift +0.011 +- 0.020, effective draws  38.1 of 200, best ln L 1423.6, ln evidence -0.5
+  network 11: S/C shift -0.048 +- 0.042, effective draws   7.9 of 287, best ln L 1423.9, ln evidence +0.4
+  mean -0.077, rms 0.169, less sampling noise 0.163; settled 6 of 12
+hd189733b: log10 S/C of the fit +0.821 +- 0.370
+  network  0: S/C shift -0.017 +- 0.016, effective draws  68.2 of 80, best ln L 641.1, ln evidence -0.1
+  network  1: S/C shift +0.017 +- 0.022, effective draws  57.6 of 80, best ln L 640.5, ln evidence -0.5
+  network  2: S/C shift +0.000 +- 0.021, effective draws  69.4 of 80, best ln L 641.0, ln evidence -0.1
+  network  3: S/C shift -0.010 +- 0.012, effective draws  69.5 of 80, best ln L 640.5, ln evidence -0.2
+  network  4: S/C shift -0.035 +- 0.023, effective draws  60.6 of 80, best ln L 641.1, ln evidence +0.1
+  network  5: S/C shift +0.097 +- 0.033, effective draws  17.7 of 80, best ln L 641.3, ln evidence +0.3
+  network  6: S/C shift +0.051 +- 0.019, effective draws  51.7 of 80, best ln L 640.9, ln evidence -0.2
+  network  7: S/C shift -0.019 +- 0.015, effective draws  63.7 of 80, best ln L 640.6, ln evidence -0.0
+  network  8: S/C shift -0.030 +- 0.022, effective draws  60.6 of 80, best ln L 640.7, ln evidence -0.1
+  network  9: S/C shift +0.029 +- 0.024, effective draws  50.1 of 80, best ln L 641.1, ln evidence -0.1
+  network 10: S/C shift +0.014 +- 0.016, effective draws  68.0 of 80, best ln L 641.0, ln evidence -0.0
+  network 11: S/C shift -0.019 +- 0.028, effective draws  64.1 of 80, best ln L 640.9, ln evidence +0.1
+  mean +0.006, rms 0.037, less sampling noise 0.030; settled 12 of 12
+  check, rates unchanged: 24 of 24 certified, |change of ln L| median 0.000, largest 0.01
+hatp1b: log10 S/C of the fit +0.886 +- 0.641
+  network  0: S/C shift -0.116 +- 0.035, effective draws  67.2 of 126, best ln L 515.4, ln evidence -0.4
+  network  1: S/C shift +0.125 +- 0.062, effective draws  31.6 of 263, best ln L 516.0, ln evidence +0.1
+  network  2: S/C shift -0.066 +- 0.054, effective draws  57.8 of 126, best ln L 516.2, ln evidence -0.1
+  network  3: S/C shift -0.068 +- 0.039, effective draws  64.3 of 126, best ln L 515.7, ln evidence -0.1
+  network  4: S/C shift -0.148 +- 0.041, effective draws  58.5 of 126, best ln L 515.5, ln evidence -0.3
+  network  5: S/C shift +0.201 +- 0.076, effective draws  17.7 of 126, best ln L 516.2, ln evidence +0.2
+  network  6: S/C shift -0.016 +- 0.057, effective draws  40.6 of 126, best ln L 515.3, ln evidence -0.4
+  network  7: S/C shift -0.581 +- 0.090, effective draws  46.2 of 263, best ln L 514.8, ln evidence -1.0
+  network  8: S/C shift +0.093 +- 0.038, effective draws  64.3 of 126, best ln L 516.2, ln evidence +0.2
+  network  9: S/C shift -0.126 +- 0.065, effective draws  70.7 of 263, best ln L 515.6, ln evidence -0.5
+  network 10: S/C shift +0.031 +- 0.042, effective draws  40.5 of 126, best ln L 516.1, ln evidence +0.0
+  network 11: S/C shift +0.048 +- 0.049, effective draws  62.9 of 126, best ln L 517.0, ln evidence -0.1
+  mean -0.052, rms 0.197, less sampling noise 0.189; settled 12 of 12
+  check, rates unchanged: 24 of 24 certified, |change of ln L| median 0.003, largest 0.10
+  check, solved again from another column: 23 of 24 certified, |change of ln L| median 0.002, largest 0.14
+wasp80b: log10 S/C of the fit +0.669 +- 0.359
+  network  0: S/C shift -0.014 +- 0.019, effective draws  58.0 of 339, best ln L 728.2, ln evidence +0.2
+  network  1: S/C shift -0.029 +- 0.031, effective draws  56.3 of 179, best ln L 726.5, ln evidence +0.1
+  network  2: S/C shift -0.032 +- 0.050, effective draws  37.3 of 179, best ln L 726.6, ln evidence -0.6
+  network  3: S/C shift +0.004 +- 0.038, effective draws  47.6 of 179, best ln L 725.9, ln evidence -0.8
+  network  4: S/C shift +0.013 +- 0.039, effective draws  48.0 of 179, best ln L 726.5, ln evidence -0.6
+  network  5: S/C shift -0.153 +- 0.038, effective draws  49.9 of 316, best ln L 725.7, ln evidence -0.8
+  network  6: S/C shift +0.064 +- 0.035, effective draws  31.3 of 179, best ln L 729.4, ln evidence +1.0
+  network  7: S/C shift +0.069 +- 0.066, effective draws  56.2 of 476, best ln L 726.9, ln evidence -0.4
+  network  8: S/C shift -0.023 +- 0.029, effective draws  67.5 of 179, best ln L 728.5, ln evidence +0.3
+  network  9: S/C shift +0.240 +- 0.095, effective draws  12.3 of 316, best ln L 726.8, ln evidence +0.4
+  network 10: S/C shift -0.044 +- 0.019, effective draws  71.9 of 179, best ln L 726.6, ln evidence -0.6
+  network 11: S/C shift -0.117 +- 0.037, effective draws  35.3 of 179, best ln L 726.4, ln evidence -1.2
+  mean -0.002, rms 0.095, less sampling noise 0.083; settled 12 of 12
+  check, rates unchanged: 24 of 24 certified, |change of ln L| median 0.004, largest 0.35
+  check, solved again from another column: 24 of 24 certified, |change of ln L| median 0.004, largest 0.09
+wasp39b, draws between the nested points, tags ['c1', 'c2']
+  network -1: S/C shift +0.033 +- 0.032, effective draws 30.9; +0.043 +- 0.043 (15.7 of 110, best ln L 1424.8); +0.022 +- 0.047 (15.1 of 110, best ln L 1424.1)
+  network  1: S/C shift +0.060 +- 0.031, effective draws 8.5; +0.009 +- 0.034 (6.0 of 110, best ln L 1422.5); +0.184 +- 0.067 (2.5 of 110, best ln L 1423.4)
+  network  4: S/C shift -0.190 +- 0.028, effective draws 37.2; -0.165 +- 0.037 (23.3 of 110, best ln L 1424.3); -0.232 +- 0.044 (13.9 of 110, best ln L 1421.8)
+  network  6: S/C shift +0.013 +- 0.019, effective draws 19.8; +0.174 +- 0.040 (2.2 of 110, best ln L 1422.3); -0.006 +- 0.021 (17.6 of 110, best ln L 1422.1)
+  network  7: S/C shift -0.196 +- 0.033, effective draws 11.8; -0.172 +- 0.096 (2.1 of 110, best ln L 1421.3); -0.201 +- 0.034 (9.7 of 110, best ln L 1421.9)
+  network  9: S/C shift -0.035 +- 0.041, effective draws 24.8; -0.062 +- 0.054 (18.7 of 110, best ln L 1424.2); +0.048 +- 0.029 (6.1 of 110, best ln L 1424.1)
+  network 11: S/C shift -0.056 +- 0.026, effective draws 44.5; -0.095 +- 0.042 (19.2 of 110, best ln L 1423.9); -0.027 +- 0.034 (25.3 of 110, best ln L 1423.5)
+S/C: rms shift less noise wasp39b 0.095 (rms 0.099, mean -0.042; fit's sd 0.196), hd189733b 0.030 (rms 0.037, mean +0.006; fit's sd 0.370), hatp1b 0.189 (rms 0.197, mean -0.052; fit's sd 0.641), wasp80b 0.083 (rms 0.095, mean -0.002; fit's sd 0.359)
+S/O: rms shift less noise wasp39b 0.077 (rms 0.083, mean -0.032; fit's sd 0.203), hd189733b 0.041 (rms 0.048, mean +0.005; fit's sd 0.412), hatp1b 0.201 (rms 0.211, mean -0.047; fit's sd 0.719), wasp80b 0.118 (rms 0.134, mean +0.000; fit's sd 0.437)
+C/O: rms shift less noise wasp39b 0.022 (rms 0.030, mean +0.009; fit's sd 0.109), hd189733b 0.016 (rms 0.024, mean -0.001; fit's sd 0.239), hatp1b 0.019 (rms 0.033, mean +0.005; fit's sd 0.260), wasp80b 0.037 (rms 0.054, mean +0.001; fit's sd 0.272)
+S/H: rms shift less noise wasp39b 0.129 (rms 0.131, mean -0.038; fit's sd 0.145), hd189733b 0.031 (rms 0.040, mean +0.004; fit's sd 0.405), hatp1b 0.194 (rms 0.201, mean -0.040; fit's sd 0.581), wasp80b 0.092 (rms 0.113, mean -0.006; fit's sd 0.521)
+O/H: rms shift less noise wasp39b 0.072 (rms 0.073, mean -0.005; fit's sd 0.103), hd189733b 0.021 (rms 0.026, mean -0.004; fit's sd 0.230), hatp1b 0.034 (rms 0.043, mean +0.006; fit's sd 0.246), wasp80b 0.050 (rms 0.067, mean -0.006; fit's sd 0.339)
+
+shifts of log10 S/C (* not settled)
+  wasp39b    -0.13  +0.06* -0.04  -0.04  -0.19  +0.12  +0.01  -0.20  -0.02  -0.04  +0.01  -0.06 
+  hd189733b  -0.02  +0.02  +0.00  -0.01  -0.04  +0.10  +0.05  -0.02  -0.03  +0.03  +0.01  -0.02 
+  hatp1b     -0.12  +0.12  -0.07  -0.07  -0.15  +0.20  -0.02  -0.58  +0.09  -0.13  +0.03  +0.05 
+  wasp80b    -0.01  -0.03  -0.03  +0.00  +0.01  -0.15  +0.06  +0.07  -0.02  +0.24  -0.04  -0.12 
+agreement A, all shifts: +0.11, 68 % over the networks +0.03 to +0.18
+agreement A, settled only: +0.10, 68 % over the networks +0.01 to +0.17
+correlation of the shifts between planets
+ [[ 1.    0.77  0.82 -0.35]
+ [ 0.77  1.    0.44 -0.1 ]
+ [ 0.82  0.44  1.   -0.53]
+ [-0.35 -0.1  -0.53  1.  ]]
+ln evidence of each network, the planets together: [-1.4 -0.9  0.2 -1.2 -2.4 -0.4  0.2 -2.   1.1  0.4 -1.1 -1.2] effective networks 6.0
+

@@ -1124,11 +1124,11 @@ measured; the HAT-P-30b file has 10).
       | WASP-80b | 0.10 (0.36) | 0.13 (0.44) | 0.05 (0.27) | 0.11 (0.52) | 0.07 (0.34) |
 
     - The S/C shifts mostly differ between planets: the mean product of two planets' shifts is 0.11 of their mean square (0.03 to 0.18 at 68 % over the choice of sets) [M].
-    - Weak points: only 12 sets. Two of WASP-39b's sets rest on only about 9 and 12 effective draws. On HAT-P-1b one set gives -0.58 dex and the others 0.20 or less. On WASP-80b the largest shift, +0.24, rests on about 12 effective draws.
+    - Weak points: only 12 sets. Two of WASP-39b's sets rest on few effective draws: about 9 and 12 summed over two rounds of solves, about 4 each in one pool. On HAT-P-1b one set gives -0.58 dex and the others 0.20 or less. On WASP-80b the largest shift, +0.24, rests on about 12 effective draws.
     - With the rates unchanged, the method returns WASP-39b's S/C to +0.03 +- 0.03 dex. Sets are counted alike, not weighted by how well they fit, because the evidences needed for that are not reliable.
     - Not covered: reactions missing from the network, errors shared between reactions or that change with temperature, the star's ultraviolet spectrum, and the ultraviolet cross sections. A photolysis rate was
       changed by one factor at every height, so how hot gas changes the absorption with wavelength and depth was not varied.
-    - Record: `records/retrieval_method_checks/rate_errors/` holds the first test, on WASP-39b alone. Its shifts are superseded by the table above: two of its 12 sets had too few good draws.
+    - Record: `records/retrieval_method_checks/rate_errors/four_planets/` (scripts and result). The folder above it holds the first test, on WASP-39b alone, which the table above replaces: two of its 12 sets had too few good draws.
   - Stagger has no node within 140 K of TOI-1130 or 357 K of WASP-80, and none above [M/H] 0. MPS-ATLAS sets 1
     and 2 have a node near every host [M, `records/reduction_checks/ld_grids/`].
   - The grid is interpolated to each host (decided by the maintainer). Eureka! 1.4 calls ExoTiC-LD with no
