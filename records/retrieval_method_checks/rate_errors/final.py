@@ -1,6 +1,8 @@
 """Shift of the fit's abundance ratios under the 12 random networks, from the exact ln L of every round's draws.
 
 python scratch/rate_errors/final.py COLUMNS     from the vulcan-retrieval checkout
+
+Superseded by the four-planet test in extensive_methods.md, "Uncertain reaction rates": two of the 12 networks had too few good draws here.
 """
 
 import sys

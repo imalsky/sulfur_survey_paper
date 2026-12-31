@@ -1111,15 +1111,24 @@ measured; the HAT-P-30b file has 10).
     - Checks [M]: the coefficients made for this equal the survey's to every digit, and so do the saved log-likelihoods (to 1e-6). An independent repeat gave the same depths (WASP-80b, HAT-P-1b: 0.01 ppm
       with Kurucz, at most 6 with Stagger) and the same shifts (four planets, to 0.06). The MIRI and HD 189733b refits hold the ramp rate, which is free in the survey: freeing it changes the
       shift of depth by at most 5 ppm on average (`results/depth_checks.log`). The Gaussian process of MIRI is left out of the refits.
-  - **Uncertain reaction rates: done for WASP-39b only.** The other planets are not started, and this size is not to be applied to them. It is quoted next to the fit's own error bar and the limb-darkening shift.
-    - Method: 12 random sets of rates. In each, all 595 reactions of `SNCHO_photo_network_2025.txt` change independently; 1 sigma is a factor 2 for a thermal rate (forward and reverse together) and 1.5 for
-      photolysis. The final fit is reweighted to each set with 1,942 exact chemistry solves (52 failed the convergence check and count as no fit), with no new sampler run.
-    - Result: log10 S/C shifts by 0.18 dex rms (0.13 to 0.21 at 68 % over the choice of sets, 0.07 to 0.27 at 95 %) and by -0.11 on average. The fit's own error is 0.196 dex; the two in quadrature give 0.27 [M].
-      Weighting the sets by how well they fit gives 0.07 dex, from about 5 effective sets [M]. The other ratios, unweighted: S/O 0.18 dex (fit 0.20), C/O 0.05 (0.11), O/H 0.10 (0.10) [M].
-    - Good to the rough size only: two of the 12 sets give -0.4 dex and the other ten 0.14 or less, and those two fit the data worst.
+  - **Uncertain reaction rates: done for WASP-39b, HD 189733b, HAT-P-1b and WASP-80b.** The other planets are not started, and these sizes are not to be applied to them. Each is quoted next to the fit's own error bar and the limb-darkening shift.
+    - Method: 12 random sets of rates, the same for every planet. In each, all 595 reactions of `SNCHO_photo_network_2025.txt` change independently; 1 sigma is a factor 2 for a thermal rate (forward and reverse together) and 1.5 for
+      photolysis. The final fit is reweighted to each set with exact chemistry solves, with no new sampler run. A solve that fails the convergence check counts as no fit.
+    - Result, rms shift over the 12 sets in dex, with the fit's own error in brackets [M]:
+
+      | Planet | S/C | S/O | C/O | S/H | O/H |
+      |---|---|---|---|---|---|
+      | WASP-39b | 0.10 (0.20) | 0.08 (0.20) | 0.03 (0.11) | 0.13 (0.15) | 0.07 (0.10) |
+      | HD 189733b | 0.04 (0.37) | 0.05 (0.41) | 0.02 (0.24) | 0.04 (0.41) | 0.03 (0.23) |
+      | HAT-P-1b | 0.20 (0.64) | 0.21 (0.72) | 0.03 (0.26) | 0.20 (0.58) | 0.04 (0.25) |
+      | WASP-80b | 0.10 (0.36) | 0.13 (0.44) | 0.05 (0.27) | 0.11 (0.52) | 0.07 (0.34) |
+
+    - The S/C shifts mostly differ between planets: the mean product of two planets' shifts is 0.11 of their mean square (0.03 to 0.18 at 68 % over the choice of sets) [M].
+    - Weak points: only 12 sets. Two of WASP-39b's sets rest on only about 9 and 12 effective draws. On HAT-P-1b one set gives -0.58 dex and the others 0.20 or less. On WASP-80b the largest shift, +0.24, rests on about 12 effective draws.
+    - With the rates unchanged, the method returns WASP-39b's S/C to +0.03 +- 0.03 dex. Sets are counted alike, not weighted by how well they fit, because the evidences needed for that are not reliable.
     - Not covered: reactions missing from the network, errors shared between reactions or that change with temperature, the star's ultraviolet spectrum, and the ultraviolet cross sections. A photolysis rate was
       changed by one factor at every height, so how hot gas changes the absorption with wavelength and depth was not varied.
-    - Record: `records/retrieval_method_checks/rate_errors/`.
+    - Record: `records/retrieval_method_checks/rate_errors/` holds the first test, on WASP-39b alone. Its shifts are superseded by the table above: two of its 12 sets had too few good draws.
   - Stagger has no node within 140 K of TOI-1130 or 357 K of WASP-80, and none above [M/H] 0. MPS-ATLAS sets 1
     and 2 have a node near every host [M, `records/reduction_checks/ld_grids/`].
   - The grid is interpolated to each host (decided by the maintainer). Eureka! 1.4 calls ExoTiC-LD with no
@@ -2299,7 +2308,8 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
 - Kzz is one constant, for every height and every species. Circulation models give a Kzz that rises with height (as P^-0.5 for HD 209458b;
   Parmentier et al. 2013) and with temperature, and that differs by species (Komacek et al. 2019; "Literature across planets"). A profile that
   varies with pressure is not tested.
-- WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots"). Its composition also depends on leaving its NIRISS spectrum out ("Changes and data left out"). GJ 3470b breaks the host, mass and temperature cuts.
+- WASP-107b may need a spot term, which no fit has: its O/H may be too high ("Starspots"). Its composition also depends on leaving its NIRISS spectrum out ("Changes and data left out").
+  Its O/H also depends strongly on which reductions are fitted: published spectra give lower values with the same model. NIRCam and NIRSpec disagree in shape at 2.8-3.7 um, where the fit uses NIRSpec alone. The quoted error does not include this. GJ 3470b breaks the host, mass and temperature cuts.
   Every result is given with and without both.
 - HD 209458b's MIRI visit holds a partial transit, fitted with the planet's orbit held fixed; its mid-transit comes from our own full NIRCam transits of the planet.
 - WASP-96b's cloud slope pressed its prior limit of 6 in the earlier fit: up to 12, the limit of the new fits, O/H moves by +0.29 and S/O by -0.25 sigma.

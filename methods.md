@@ -481,12 +481,12 @@ Detail: [Starspots](extensive_methods.md#starspots).
 
 ## Reporting
 
-- Each planet's report gives its abundances, the cold-check numbers and how well each instrument is fitted (chi-square).
+- Each planet's report gives its abundances, the cold-check numbers and each instrument's chi-square.
 - Kzz and S/O are reported beside the share of the prior that the chemistry could not solve. That share is largest at low Kzz, so a lack of
   low-Kzz results is not read as a measurement.
-- A fit with MIRI also gives S/O from the samples where the mineral cloud is negligible, if there are any.
-- **Uncertain reaction rates**, tested on WASP-39b only: they shift its S/C by about 0.18 dex rms, or 0.07 when rate sets that fit better count more. The fit's own
-  error is 0.20.
+- A fit with MIRI also gives S/O from any samples where the mineral cloud is negligible.
+- **Uncertain reaction rates**, tested on four planets, shift log S/C by 0.10 dex rms on WASP-39b, 0.04 on HD 189733b, 0.20 on HAT-P-1b and 0.10 on WASP-80b.
+  The fits' own errors are 0.20, 0.37, 0.64 and 0.36. The shifts mostly differ between planets.
 - There are no S/O classes and no injection runs with the full chemistry (decided). One small injection test with equilibrium
   gases checks what fitting one edge to a planet with two does to carbon and sulfur.
 - **How sure is the SO2?** Each planet gets the number that the WASP-39b papers give (Rustamkulov et al. 2023, 2.7 sigma; Alderson et al. 2023, 4.8 sigma; both quoted by
@@ -543,5 +543,5 @@ Numbers and sources: [the long file](extensive_methods.md#limitations-to-state-i
 - WASP-107b fails the spot rule, so its O/H may be too high, and its composition depends on leaving NIRISS out. GJ 3470b breaks the star, mass and temperature cuts. TrES-4b's published masses differ by a factor of 1.85.
 - TOI-1130b was observed in three exposures: before, during and after the transit. An offset between them of up to about 30 ppm (60 ppm on NRS1) cannot be told from
   the transit depth. We fit no step (decided).
-- HAT-P-26 may have a companion star (Piskorz et al. 2015, unconfirmed), which would dilute the depths near 4 um. Like every paper on the planet, we do not correct for it.
+- HAT-P-26 may have a companion star (Piskorz et al. 2015, unconfirmed), which would dilute the depths near 4 um. Like every paper on it, we leave it uncorrected.
 - HD 209458b's MIRI visit holds only part of the transit, so its orbit is fixed; the mid-transit time comes from our own NIRCam transits.
