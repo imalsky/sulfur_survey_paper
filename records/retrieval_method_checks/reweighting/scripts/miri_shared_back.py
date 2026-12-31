@@ -18,7 +18,7 @@ from retrieval_framework.nuisance import make_nuisance_marginal
 
 SURVEY = Path(__file__).resolve().parents[5] / "vulcan-retrieval" / "output" / "survey"
 case, folder = sys.argv[1], Path(sys.argv[2])
-new, old = SURVEY / f"{case}_all_nautilus", SURVEY / f"{case}_all_nautilus_before_miri"
+new, old = SURVEY / f"{case}_all_nautilus", SURVEY.with_name("survey_checks") / f"{case}_all_nautilus_before_miri"
 cfg = config_from_json(new / "config.json")
 obs_new, obs_old = np.load(new / "observations.npz"), np.load(old / "observations.npz")
 groups = obs_new["group"].astype(str)

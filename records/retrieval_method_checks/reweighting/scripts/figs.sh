@@ -1,4 +1,4 @@
-# The figure set of a corrected run, on the CPU: figs.sh output/survey/<case>_corrected/run
+# The figure set of a corrected run, on the CPU: figs.sh output/survey_checks/<case>_corrected/run
 # It works in a folder that holds the run's own atmosphere and stellar-flux files (casefiles.py).
 R=/home/imalsky/VULCAN_Project/vulcan-retrieval; H=$R/scratch/survey_checks/exact
 cd $R; set -a; . /home/imalsky/VULCAN_Project/.env; set +a
