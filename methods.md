@@ -104,7 +104,7 @@ The survey uses only JWST visits that their own team has published. It does not 
 ## Data
 
 We reduce every published JWST transit of the sample planets ourselves, in five modes, at a resolution of R = 100. Published spectra only check ours
-and never enter a fit. Hubble spectra are left out (decided): a test on six planets showed little gain. What single planets needed on top of
+and never enter final fits. Hubble spectra are left out (decided): a test on six planets showed little gain. What single planets needed on top of
 these methods is in [Corrections for each planet](#corrections-for-each-planet).
 
 ### One published recipe per mode

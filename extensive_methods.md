@@ -2032,6 +2032,22 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     state and 2.6 at another.
   - HAT-P-26b, Kepler-12b and WASP-127b did not certify at the prior midpoint.
   - This test is therefore not a condition for running a planet.
+- **Published spectra in place of ours, all 18 planets** [M]. Tests how much the fitted ratios depend on the reduction. No published spectrum enters a final fit.
+  - The model, priors and free offsets between detectors are those of the final fits; only the depths and their errors change. Published bins are kept where they
+    lie in the range we fit, and their errors are taken as independent. A second version adds a free slope on each detector.
+  - An emulator, trained on cold solves, only proposes samples. The results come from the exact solves, weighted by their likelihood. The same procedure on our own spectra gives back the
+    final fits' O/H and S/C (within 0.11 dex on 17 planets; WASP-107b was a separate, earlier run). The giants' results rest on 40 (WASP-80b) to 796 (TrES-4b) effective samples.
+  - Spectra used. NIRSpec: Ashtari et al. 2026 (HAT-P-1b), Claringbold et al. 2026 (HAT-P-30b), Fairman et al. 2026 (NGTS-2b), Kirk et al. 2025 (WASP-15b), Meech et al. 2025 (TrES-4b),
+    Gressier et al. 2025 (HAT-P-26b), Alderson et al. 2026 (HAT-P-11b), Crouzet et al. 2025 (HAT-P-12b), Carter et al. 2024 (WASP-39b), Radica et al. 2026 (WASP-96b), Barat et al. 2026 (TOI-1130b),
+    Mayo et al. 2025 (WASP-166b), Stamer et al. 2026 (LTT 9779b).
+    NIRISS: Carter et al. 2024, Heinke et al. 2026 (HAT-P-12b), Radica et al. 2026, Barat et al. 2026, Mayo et al. 2025, Stamer et al. 2026.
+    NIRCam: Zhang et al. 2025 (HD 189733b), Xue et al. 2024 (HD 209458b), Triantafillides et al. 2026 (WASP-80b), Carter et al. 2024, Beatty et al. 2024 (GJ 3470b).
+    MIRI: Chubb et al. 2026 (HD 209458b), Triantafillides et al. 2026, Powell et al. 2024 (WASP-39b), Heinke et al. 2026.
+    WASP-107b: Welbanks et al. 2024, with the Hubble data that paper fits.
+  - Second papers, as a further test: Fu et al. 2024 (HD 189733b), Radica et al. 2024 (LTT 9779b, NIRISS), Sing et al. 2024 (WASP-107b, NIRSpec).
+  - Result for single planets: S/C can move a lot with the reduction. It moves most on HAT-P-1b (down), GJ 3470b (up), LTT 9779b (down) and HAT-P-12b (up), and by more than a factor of 2 also on
+    HD 189733b (up), HAT-P-30b (down), TrES-4b (down), WASP-107b (up) and WASP-166b (up). On HAT-P-1b most of it comes from NRS2. LTT 9779b's move goes away with the second paper's NIRISS spectrum.
+  - Limits: the model is the same, and the papers used the same raw data, so this tests the reduction and not the observation.
 - **Numerics.**
   - Every likelihood entry comes from a chemistry solve that VULCAN certifies as converged at the stated rtol
     and step cap.
@@ -2317,7 +2333,8 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
   Its O/H also depends strongly on which reductions are fitted: published spectra give lower values with the same model. NIRCam and NIRSpec disagree in shape at 2.8-3.7 um, where the fit uses NIRSpec alone. The quoted error does not include this. GJ 3470b breaks the host, mass and temperature cuts.
   Every result is given with and without both.
 - GJ 3470b's sulfur depends on the reduction. The published spectrum has a larger bump at 3.9-4.15 um than ours and gives an S/C about ten times higher with the same model. The cause is not known, and the quoted error does not include it.
-- HAT-P-1b's NRS2 spectrum tilts by about 70 ppm from end to end against the published Eureka! one, for no known cause. The same paper's Tswift spectrum agrees with ours. How much its fitted ratios depend on the tilt is not reliably known: too few samples of the fit reach the other slope.
+- HAT-P-1b's NRS2 spectrum tilts by about 70 ppm from end to end against the published Eureka! one, for no known cause. The same paper's Tswift spectrum agrees with ours. Its fitted ratios depend strongly on it: with the published Eureka! spectrum S/C is much lower and O/H higher ("Checks").
+- A single planet's S/C can move a lot with the reduction, and the quoted error does not include this. HAT-P-1b, GJ 3470b, HAT-P-12b and HD 189733b move out of their quoted 68 % range, and LTT 9779b moves far inside a wide one ("Checks", published spectra in place of ours).
 - HAT-P-11b's light curves have a small ramp in the first 20 minutes on NRS1 that our model does not hold. Leaving that part out makes the depths about 7 and 4 ppm larger on the two visits, equally at all wavelengths and at most 0.4 of a bin's error [M, eight channels, one test]. The detector's free offset takes a flat shift.
 - LTT 9779b's irradiation temperature sits against the lower limit of its prior (1106 K), with 44 % of the weight in the lowest 5 % of the range [M]. A lower limit might change its composition; no such fit was made.
 - Sixteen of the 18 fits ran with numpy 2.2.6, HAT-P-11b and LTT 9779b with 1.26.4 [M, the certificate of each run]. No effect on a result is known; the two versions were not compared on one fit.
