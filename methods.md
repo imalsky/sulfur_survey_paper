@@ -349,7 +349,8 @@ Data: NIRSpec G395H. Its published masses differ by a factor of 1.85.
 Data: NIRSpec G395H, two transits. Its fit has finished and passed its end check.
 
 1. **Star radius.** We use 0.76 solar radii, from the paper that gives the mass, and not the archive's 0.683. With 0.683 the planet's gravity came out 22% above the value that the transit and the star's velocity give for that paper's orbit. With 0.76 it agrees within about 1%. The published orbits differ, and two of the six would favour 0.683.
-2. **Longer chains.** The white-light fits take 12,000 steps and not 6,000, because one of them had not settled.
+2. **Distance from the star.** The finished fit used 0.0591 AU, from the archive's most precise orbit measurement. Kepler's third law gives 0.0526 AU, so the fit had 21% too little starlight. Future fits use 0.0526 AU. We did not repeat this one.
+3. **Longer chains.** The white-light fits take 12,000 steps and not 6,000, because one of them had not settled.
 
 ### LTT 9779b
 

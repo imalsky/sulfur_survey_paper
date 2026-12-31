@@ -20,7 +20,7 @@ import nominal
 import numpy as np
 import uv
 from numpy.typing import NDArray
-from planets import LONG_RUNS, PLANETS, RAW, STAR_RADII, fit_suffix
+from planets import LONG_RUNS, ORBIT_DISTANCES, PLANETS, RAW, STAR_RADII, fit_suffix
 
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1]
@@ -550,15 +550,22 @@ def _spec_text(p: Planet, f: dict[str, Any]) -> str:
 
 
 def _system(p: Planet, comp: Table, mass: Table, ars: Table) -> System:
-    """Return the host star (composite table, `STAR_RADII` first), and the mass and a/R* of the most precise rows."""
+    """Return the host star (composite table, `STAR_RADII` first), and the mass and a/R* of the most precise rows.
+
+    A planet of `ORBIT_DISTANCES` takes its a/R* from that distance.
+    """
     c, m, a = comp[p["pl_name"]], mass[p["pl_name"]], ars[p["pl_name"]]
     rstar, rstar_ref = STAR_RADII.get(p["case"], (float(c["st_rad"]), ""))
+    ars_value, ars_ref = float(a["ratdor"]), a["reference"]
+    if p["case"] in ORBIT_DISTANCES:
+        a_au, ars_ref = ORBIT_DISTANCES[p["case"]]
+        ars_value = a_au * AU / (rstar * RSUN)
     return {
         "rstar": rstar,
         "rstar_ref": f" from {rstar_ref}" if rstar_ref else "",
         "teff": float(c["st_teff"]),
-        "ars": float(a["ratdor"]),
-        "ars_ref": a["reference"],
+        "ars": ars_value,
+        "ars_ref": ars_ref,
         "logg": float(c["st_logg"]),
         "teff_err": 0.5 * (float(c["st_tefferr1"]) - float(c["st_tefferr2"])),
         "mp_mj": float(m["mass_mjup"]),

@@ -1620,6 +1620,11 @@ and all three have been fitted again with it. Those of WASP-39b and HAT-P-12b do
     sqrt(1 - e^2) / (1 + e sin w), w being the argument of periastron of the star's orbit. The choice was made before any fit of this planet.
 - The planet mass and a/R* are the single most precise Archive measurement.
   - That a/R* sets Teq, the irradiation and the stellar flux in the fit.
+  - HAT-P-11b's distance is the exception, for future fits: 0.0526 AU (`ORBIT_DISTANCES` in `planets.py`), from Kepler's third law with the period
+    (4.888 days) and the composite's star mass (0.811 M_Sun). The most precise a/R* (16.72, the Kepler DR24 table) comes from a circular fit and this
+    orbit is eccentric; times 0.76 R_Sun it gives 0.0591 AU. The finished fit used 0.0591 AU, so it had 0.79 of the right stellar flux and a Teq of 805 K
+    in place of 853 K, which sets its temperature prior. It was not repeated, and its input files in vulcan-retrieval are kept as it used them: run
+    `build_survey.py hatp11b` before a new fit [M].
   - The white-light a/R* is used only inside the reduction.
 
 ### Results so far

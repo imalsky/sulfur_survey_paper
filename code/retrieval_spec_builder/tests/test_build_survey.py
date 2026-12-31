@@ -466,3 +466,14 @@ def test_the_chemistry_template_has_every_key_vulcan3_requires() -> None:
     default = yaml.safe_load((Path(vulcan3.__file__).parent / "configs/default.yaml").read_text())
     template = yaml.safe_load((Path(b.__file__).parent / "vulcan_template.yaml").read_text())
     assert sorted(set(default) - set(template)) == []
+
+
+def test_the_orbit_distance_of_hatp11b_obeys_keplers_third_law() -> None:
+    planet = next(p for p in planets.PLANETS if p["case"] == "hatp11b")
+    comp = b._table("pscomppars.csv", "pl_name")
+    mass = b._table("mass_most_precise.csv", "pl_name")
+    ars = b._table("ars/ars_most_precise.csv", "pl_name")
+    s = b._system(planet, comp, mass, ars)
+    row = comp[planet["pl_name"]]
+    kepler_au = (float(row["st_mass"]) * (float(row["pl_orbper"]) / 365.25) ** 2) ** (1 / 3)
+    assert s["ars"] * s["rstar"] * b.RSUN / b.AU == pytest.approx(kepler_au, rel=0.01)

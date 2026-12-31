@@ -26,6 +26,11 @@ STAR_RADII = {
     "tres4b": (1.81, "Bonomo et al. 2017, the paper of the mass"),
     "hatp11b": (0.76, "Basilicata et al. 2024, the paper of the mass"),
 }
+# Orbit distances (AU, source) used in place of the most precise Archive a/R* times the star radius, which breaks
+# Kepler's third law for this planet (reason and size: extensive_methods.md, "HAT-P-11b's distance")
+ORBIT_DISTANCES = {
+    "hatp11b": (0.0526, "Kepler's third law with 0.811 M_Sun, in place of the archive's value"),
+}
 
 Source = tuple[Any, ...]  # ("inhouse", ...), ("csv", ...) or (reader, path, lo, hi, keep): see the module docstring
 Product = tuple[str, str, str, Source]  # (group, visit, file written, source)
