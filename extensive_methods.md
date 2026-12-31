@@ -1862,8 +1862,8 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     posterior with its measured cold-warm differences, it fails 72 % of trials that have no bias. The mean
     shift at 0.125 sigma fails 1.0 % of them and finds 95 to 100 % of a 0.2 sigma tilt in S/O [M,
     `records/retrieval_method_checks/pre_final_review/mean_shift_sim.out`; the review's own simulation gave
-    0.9 % and 94 %]. The percentile shift is still recorded. The eleven finished survey runs passed it, with
-    mean shifts of at most 0.022 sigma (TOI-1130b's C/O).
+    0.9 % and 94 %]. The percentile shift is still recorded. The final fits of all 18 planets passed it, with
+    mean shifts of at most 0.041 sigma (LTT 9779b's Kzz; then 0.037, WASP-39b's C/O).
   - It also fails when the reweighting's effective sample size is under 10 % of the certified rows, so that a
     few rows cannot carry the comparison (the maintainer approved it). On the WASP-39b posterior the share is
     0.45 at the median and 0.31 at the 1 % point [M, same file].
@@ -1877,8 +1877,8 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
     and +0.091 sigma (Kzz), under the limit, and lose 21.3 % and 19.2 % of the rows, over the 15 % limit [M,
     `records/retrieval_method_checks/starts/cold_check/`]. The lost rows sit low in Kzz, and the same row is
     lost in both batches. The maintainer decided: the 15 % limit stays, and a row counts as lost only after a
-    second cold solve of the lost rows at a higher step cap (30,000). It ran in the eleven finished survey runs, which lost
-    at most 5.3 % of the weight. HD 209458b's unfinished run failed with it (19.3 %).
+    second cold solve of the lost rows at a higher step cap (30,000). It ran in the final fits of all 18 planets, which lost
+    at most 0.8 % of the weight (HAT-P-1b). HD 209458b's unfinished run failed with it (19.3 %).
   - In the new fits that second solve also takes the solver's absolute error floor (`atol`) at 1e4 cm-3 in place of 0.1 (the
     maintainer decided). At Kzz near 1e7 cm2/s trace gases hold a cold start at tiny steps, so it met the step cap before it was steady.
     At the looser floor 156 of 158 rows of HD 209458b, HAT-P-1b and WASP-15b that the first solve had lost certify, within 0.9 in ln L of
