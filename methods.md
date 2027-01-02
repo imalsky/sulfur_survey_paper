@@ -497,9 +497,9 @@ Detail: [Starspots](extensive_methods.md#starspots).
   against 2.7), so the two are not comparable. The [likely reasons](extensive_methods.md#reporting) are unproven. Both models are simpler than the main fit's, so the numbers say how clearly the
   spectrum shows SO2, not how much sulfur there is. All 18 planets are done (`data/so2_significance/so2_significance.csv`).
 - Two checks follow (approved, not yet run on the final fits):
-  - **Is H2S needed?** For every planet, the finished run's spectra are computed again without H2S, and we report how much worse the fit gets.
-  - **Does a simpler model agree?** WASP-39b, HAT-P-26b and HD 189733b are fitted again with another code (petitRADTRANS) and a model with one
-    temperature and a free, constant amount of each gas. Its gas amounts are compared with ours.
+  - **Is H2S needed?** Each run's spectra are computed without H2S, to see how they fit.
+  - **Does a simpler model agree?** WASP-39b, HAT-P-26b and HD 189733b are fitted again in petitRADTRANS with one
+    temperature and constant gases, and the amounts compared. Such fits can read O/H high and S/C low: constant gases cannot thin with height, and miss sulfur in S2 and S.
 
 Detail: [Reporting](extensive_methods.md#reporting).
 

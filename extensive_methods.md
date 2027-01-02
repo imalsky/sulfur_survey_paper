@@ -2048,6 +2048,20 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - Result for single planets: S/C can move a lot with the reduction. It moves most on HAT-P-1b (down), GJ 3470b (up), LTT 9779b (down) and HAT-P-12b (up), and by more than a factor of 2 also on
     HD 189733b (up), HAT-P-30b (down), TrES-4b (down), WASP-107b (up) and WASP-166b (up). On HAT-P-1b most of it comes from NRS2. LTT 9779b's move goes away with the second paper's NIRISS spectrum.
   - Limits: the model is the same, and the papers used the same raw data, so this tests the reduction and not the observation.
+- **Constant gases in place of the chemistry, all 18 planets** [M]. Shows what a model without chemistry reads from these spectra.
+  - Each planet's final spectrum is fitted again with one amount at every height for H2O, CO2, CO, CH4, NH3, HCN, SO2 and H2S (log10 -12 to -0.5, uniform), and CS2 on WASP-80b, HAT-P-12b and WASP-107b.
+    The temperature profile, clouds, mass, radius, offsets, bins and errors are those of the final fit.
+  - **Test on fake planets.** For each planet, one atmosphere solved with the full chemistry, near the final fit's O/H and among its best matches, gives a noiseless fake spectrum. The constant-gas model then fits it
+    with the real errors. 17 of the 18 fakes are fitted (not HAT-P-30b), with 300 to 600 live points, fewer than on the real spectra, and about 500 effective samples or more, except HD 189733b (377) and NGTS-2b (132).
+  - **Oxygen reads high.** O/H of the fake and as read, x solar: HD 209458b 5.3 and 88 [65, 116], WASP-80b 1.8 and 155 [118, 201], WASP-39b 6.2 and 59 [41, 84]. The real spectra of the three read 80, 156 and 47 with constant gases.
+    The cause is a gas that thins out with height: water on HD 209458b, methane on WASP-80b, CO2 on WASP-39b. A constant gas cannot do that, and the fit makes up for it with more oxygen. Giving only that
+    gas its height profile brings back most of the fit quality at low oxygen. NGTS-2b is different: its spectrum fits low and high oxygen equally well.
+  - **S/C reads low on most planets, and poorly on nearly all.** In solved atmospheres of eight giants the gases this model counts hold 98 to 100 % of the carbon but only 22 to 65 % of the sulfur at 0.1 to 10 mbar. The chemistry puts the rest mainly in S2, S, HSO and SO.
+    WASP-80b is the exception and reads high. On 12 of the 17 fakes the S/C range spans a factor of 100 or more.
+  - **The reverse holds too.** Fakes made with constant gases are read too low in oxygen by the chemistry on most giants (HD 209458b: 79 read as 4.8). So these tests do not show from the spectra alone which model is right.
+  - **Is the constant-gas answer possible once its gases react?** Two samples of each of three planets were put through the chemistry at three strengths of mixing, and clouds, temperature, mass and radius refitted. WASP-80b's fail at every mixing.
+    WASP-39b's fit worse than the final fit at every mixing, least so at the strongest. One of HD 209458b's two still fits as well as the final fit ("Limitations to state in the paper").
+  - So the constant-gas fits are not an independent check of O/H or S/C: where they differ from the final fits, they neither contradict nor confirm them.
 - **Numerics.**
   - Every likelihood entry comes from a chemistry solve that VULCAN certifies as converged at the stated rtol
     and step cap.
@@ -2335,6 +2349,9 @@ Code: `code/so2_significance/`. Results: `data/so2_significance/`.
 - GJ 3470b's sulfur depends on the reduction. The published spectrum has a larger bump at 3.9-4.15 um than ours and gives an S/C about ten times higher with the same model. The cause is not known, and the quoted error does not include it.
 - HAT-P-1b's NRS2 spectrum tilts by about 70 ppm from end to end against the published Eureka! one, for no known cause. The same paper's Tswift spectrum agrees with ours. Its fitted ratios depend strongly on it: with the published Eureka! spectrum S/C is much lower and O/H higher ("Checks").
 - A single planet's S/C can move a lot with the reduction, and the quoted error does not include this. HAT-P-1b, GJ 3470b, HAT-P-12b and HD 189733b move out of their quoted 68 % range, and LTT 9779b moves far inside a wide one ("Checks", published spectra in place of ours).
+- How the sulfur is shared among its gases is a prediction of the chemistry. Much of it sits in S2, S and HSO, which our spectra do not measure, so S/C rests on the model for that part. Fits with constant gases do not test it ("Checks", constant gases in place of the chemistry).
+- HD 209458b's O/H depends on the lower limit of C/O, 0.025. In the final fit 35 % of the weight lies below C/O 0.05, and O/H is higher there (6.9 against 3.7 x solar). A solved atmosphere below the limit, with C/O 0.003 and O/H 28 x solar, fits as well as the best
+  sample of the final fit (best ln L 818.5 against 818.2) [M]. The quoted error does not include such atmospheres.
 - HAT-P-11b's light curves have a small ramp in the first 20 minutes on NRS1 that our model does not hold. Leaving that part out makes the depths about 7 and 4 ppm larger on the two visits, equally at all wavelengths and at most 0.4 of a bin's error [M, eight channels, one test]. The detector's free offset takes a flat shift.
 - LTT 9779b's irradiation temperature sits against the lower limit of its prior (1106 K), with 44 % of the weight in the lowest 5 % of the range [M]. A lower limit might change its composition; no such fit was made.
 - Sixteen of the 18 fits ran with numpy 2.2.6, HAT-P-11b and LTT 9779b with 1.26.4 [M, the certificate of each run]. No effect on a result is known; the two versions were not compared on one fit.
