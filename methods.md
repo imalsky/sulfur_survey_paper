@@ -488,8 +488,8 @@ Detail: [Starspots](extensive_methods.md#starspots).
 - A fit with MIRI also gives S/O from any samples where the mineral cloud is negligible.
 - **Uncertain reaction rates**, tested on four planets, shift log S/C by 0.10 dex rms on WASP-39b, 0.04 on HD 189733b, 0.20 on HAT-P-1b and 0.10 on WASP-80b.
   The fits' own errors are 0.20, 0.37, 0.64 and 0.36. The shifts mostly differ between planets.
-- There are no S/O classes and no injection runs with the full chemistry (decided). One small injection test with equilibrium
-  gases checks what fitting one edge to a planet with two does to carbon and sulfur.
+- There are no S/O classes (decided). No fake spectrum had a full retrieval. Fakes made with the full chemistry were fitted on 12 planets
+  with our model through an emulator, and on 17 with constant gases.
 - **How sure is the SO2?** Each planet gets the number that the WASP-39b papers give (Rustamkulov et al. 2023, 2.7 sigma; Alderson et al. 2023, 4.8 sigma; both quoted by
   Tsai et al. 2023). The spectrum is fitted with and without SO2, and the ratio of the evidences is turned into sigma. SO2 has one amount
   at every height. We quote two numbers for each planet (decided): one with the other gases in chemical equilibrium, as in those papers, and one with a free amount of each gas at one

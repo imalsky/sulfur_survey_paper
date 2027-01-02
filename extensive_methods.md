@@ -2062,6 +2062,15 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - **Is the constant-gas answer possible once its gases react?** Two samples of each of three planets were put through the chemistry at three strengths of mixing, and clouds, temperature, mass and radius refitted. WASP-80b's fail at every mixing.
     WASP-39b's fit worse than the final fit at every mixing, least so at the strongest. One of HD 209458b's two still fits as well as the final fit ("Limitations to state in the paper").
   - So the constant-gas fits are not an independent check of O/H or S/C: where they differ from the final fits, they neither contradict nor confirm them.
+- **Fake spectra: what was made and how each set was fitted** [M]. No fake had a full retrieval with the chemistry, that is, a sampler run that solves the chemistry at every point.
+  - *Read by the survey's model through an emulator.* Each planet's emulator of the spectrum is trained on cold solves of the full chemistry, and the model, priors, errors and offsets are the survey's. Every fake has one draw of noise at the real errors. An earlier version, which only
+    reweighted saved solves, left too few effective samples and is not used.
+    - Ten giants (all but TrES-4b), 60 fakes each: 24 made with the full chemistry at solar S/C, 12 with it at 4 x solar, and 24 with constant gases at solar S/C. WASP-80b's emulator just missed the accuracy set beforehand.
+    - WASP-107b and WASP-166b, 60 fakes each, all made with the full chemistry: 24 at S/C 3.6 x solar, 12 at solar S/C and 24 at O/H near 12.6 x solar.
+    - WASP-39b, HD 189733b and HAT-P-1b: full-chemistry fakes with unlike morning and evening sides, fitted with one column ("Reporting").
+    - HD 189733b: further full-chemistry fakes of its transit and its dayside, to compare its two sides.
+  - *Fitted with constant gases.* 17 planets, one noiseless full-chemistry fake each (the entry above).
+  - *Fitted with equilibrium gases.* One fake at solar S/C for each of ten giants; the search was too thin and the result is not used. Fakes made with equilibrium gases served the limb cut, for WASP-94Ab and Kepler-12b ("Cuts").
 - **Numerics.**
   - Every likelihood entry comes from a chemistry solve that VULCAN certifies as converged at the stated rtol
     and step cap.
@@ -2073,7 +2082,7 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   - The leave-one-out absorber screen ran on six planets and added H2CO and CS, then on all 15 final specs over
     the full band at C/O up to 0.70: all pass the 10 ppm gate. Above C/O 1 it failed on hot columns, and CN and C2
     were added ("Chemistry, radiative transfer, temperature").
-  - The RT test to 12 um has not been run. There are no S/O injection runs (decided by the maintainer).
+  - The RT test to 12 um has not been run. No fake spectrum had a full retrieval with the chemistry ("Fake spectra", above).
 
 ## Reporting
 
@@ -2104,8 +2113,8 @@ The sampled temperature profile is the four Guillot numbers (5 to 8), each with 
   read as a measurement.
 - Each planet runs as its own NAS job on one GPU, and all 15 run at the same time (decided; launched 2026-12-24, all finished, with the three new fits for the shared MIRI errors). A run that reaches its time limit before
   3000 effective samples is resumed from its checkpoint automatically, at most twice (decided); HAT-P-12b and WASP-107b are not covered, and a run that crashes or fails its end check
-  is looked into first. There are no injection
-  runs, no S/O classes and no separate pilots (decided by the maintainer).
+  is looked into first. There are no
+  S/O classes and no separate pilots (decided by the maintainer), and no fake spectrum had a full retrieval with the chemistry. The fakes that were fitted are under "Checks", "Fake spectra".
 - Two checks follow the main runs (approved by the maintainer). So far they ran only on earlier fits: the first for SO2 on HAT-P-26b, the second on
   HAT-P-26b and HD 189733b (`records/retrieval_method_checks/sulfur_gas/` and `second_retrieval/`). Neither needs NAS time.
   - **Is H2S needed?** Every planet, one rule. The run keeps the chemistry of every certified sample. The spectra of all of them are
